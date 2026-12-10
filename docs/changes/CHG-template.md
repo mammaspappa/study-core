@@ -1,0 +1,18 @@
+# CHG-nnnn — <short title>
+
+Copy this file to `docs/changes/CHG-nnnn.md` (next free number) for every Kritisk or Kritisk-Studie change, and for any change to a frozen path (`docs/freeze.json`). See `docs/implementation-plan.md` §13 and `docs/claude-code-playbook.md` §4.
+
+| Field | Value |
+|---|---|
+| Date | YYYY-MM-DD |
+| Class | Standard / Normal / Kritisk / Kritisk-Studie |
+| Description | What changes, in one or two sentences |
+| IDs | REQ-…, RDR-…, BL-…, WP… |
+| Files | Every changed path under a frozen path, listed in full |
+| Risk assessment | What could go wrong for participants, data or the MDR boundary; mitigations |
+| Ändringsansökan behövs? | ja / nej — skäl (written by the PI for the forskningshuvudman; required for Kritisk-Studie) |
+| EPM amendment reference | Dnr, if an amendment was needed (code blocks activation until it is verified) |
+| Verification | Tests (IDs), UAT/OQ evidence |
+| CONSORT-EHEALTH change note | Text for the release notes (date, what changed, why) |
+| Approved by | Name, role, date (humans only) |
+| Release | Tag the change ships in |

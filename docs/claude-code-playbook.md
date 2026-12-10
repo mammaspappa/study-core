@@ -142,3 +142,10 @@ Paste the prompt into a new Claude Code session in the study repository. Each on
 | WP18 | "Implement WP18 automation: validation-plan skeleton, soak/chaos test (200 × 28 days, worker kill, DST), load-test scripts, release-notes generator from CHG records. Do not contract or run external pen tests. Branch `feat/afa-wp18-validation`." |
 | WP19 | "Draft the WP19 phase-<A/B/C> documents listed in plan §14. Draft only: never set VER, approval, ethics or registry fields. Every legal citation keeps its EXT/VER status. Branch `docs/afa-wp19-<phase>`." |
 | WP20 | "Implement WP20 tooling: runbook checklists, deviation and reconciliation report commands, logguppföljning export. Never run against production. Branch `feat/afa-wp20-ops-conduct`." |
+
+## History
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-09 | 0.1 | Session protocol, tripwires T1–T16, change classes, PR template, data handling, human-only actions |
+| 2026-12-10 | 0.2 | Paths for `study-core`; T6/T8 re-targeted; T17–T18 added; per-WP starter prompts |

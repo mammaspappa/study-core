@@ -22,9 +22,9 @@ SRC-…  (what the application, ethics decision, law or guidance says)
 BL-nn  (defect in the donor code) ── prevented by REQ-…; that REQ's regression test carries the BL ID
 ```
 
-Rules (a CI guard test, `tests/docs/study-traceability.test.ts`, is created in WP00 to enforce them):
+Rules, enforced in CI by `tests/docs/study-traceability.test.ts` (WP00):
 
-1. Every `REQ-` row names at least one `SRC-` or `RC-` and exactly one primary WP.
+1. Every `REQ-` row names at least one `SRC-`, `RC-`, `BL-` (do-not-repeat) or `Q-` (sponsor decision) reference, and exactly one primary WP. That WP lists the REQ under **Traces:** in implementation-plan §11.
 2. A row may be set to `implemented` only when every `T:` file it names exists and contains a test whose title includes the REQ ID.
 3. A row may be set to `verified` only when its `D:`/`I:` evidence is recorded in `progress.md` with a date and the name of the person who checked it.
 4. Every `RDR-` ID cited exists in `regulatory-decision-records.md` with status `approved` before the REQ that depends on it is `implemented`.
@@ -177,7 +177,7 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 | REQ-GOV-003 | An ethics approval record shall hold: EPM Dnr; decision date; kind (original/amendment); law version (before/after SFS 2026:1229); covered protocol, text and release IDs; SHA-256 of the decision document; SHA-256 of the signed sponsor MDR memo; and the minors' consent rule. One study member enters it and the PI verifies it. | SRC-LAW-01 / RC-14, RC-16, RC-27 | RDR-01, RDR-13 | WP07 | T:tests/study/ethics-approval.test.ts | planned |
 | REQ-GOV-004 | Opening a sub-study for enrolment shall require two distinct study members (PI and data manager). | RC-14 | RDR-12 | WP07 | T:tests/study/gates.test.ts | planned |
 | REQ-GOV-005 | A content release or protocol version flagged "ändringsansökan krävs" shall not be activatable until an amendment approval that covers it is verified. | SRC-GUIDE-03 / RC-26 | — | WP07 | T:tests/study/gates.test.ts | planned |
-| REQ-GOV-006 | Every change from G2 onwards that meets a Kritisk-Studie trigger shall carry a CHG record with the PI's written "ändringsansökan behövs? ja/nej + skäl", referenced in the PR. | SRC-GUIDE-03 / RC-26 | — | WP00 | I:`changes/` + PR template | planned |
+| REQ-GOV-006 | Every change from G2 onwards that meets a Kritisk-Studie trigger shall carry a CHG record with the PI's written "ändringsansökan behövs? ja/nej + skäl", referenced in the PR. | SRC-GUIDE-03 / RC-26 | — | WP00 | I:docs/changes/CHG-template.md; I:.github/pull_request_template.md | implemented |
 | REQ-GOV-007 | The sponsor's MDR qualification memo shall be signed before G2. A "MDSW" conclusion shall stop study-feature merges until re-baselined. | SRC-LAW-08, SRC-LAW-09 / RC-13, RC-27 | RDR-01 | WP19 | I:signed memo; T:tests/docs/study-traceability.test.ts | planned |
 | REQ-GOV-008 | Participant data shall exist only in production. Dev and staging hold synthetic data only, and a fake-clock offset shall be refused at startup in production. | RC-25 | RDR-02 | WP05 | T:tests/ops/env-guards.test.ts | planned |
 | REQ-GOV-009 | The study system shall have its own intended-purpose statement, approved before G2, with an MDCG walk per function and the honest limit stated. | SRC-SC-01 / RC-01, RC-13 | RDR-02 | WP19 | I:intended-purpose-statement.md | planned |
@@ -270,7 +270,7 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 | REQ-INT-005 | ProtocolConfig shall freeze the checklist's reference-day rule, token validity and late-registration rule. Registrations shall be attributed by token, never by timestamp. | Q-14 | RDR-03 | WP09 | T:tests/study/checklist-attribution.test.ts | planned |
 | REQ-INT-006 | The personal goal shall be chosen from a catalogue at the start of the participant's own programme and stored encrypted as an option code. It shall be echoed statically, changeable at most weekly with history kept, and never evaluated. | SRC-APP-14 / RC-02 | RDR-17 | WP10 | T:tests/study/personal-goal.test.ts | planned |
 | REQ-INT-007 | Participant-facing dynamic text shall be factual only. There shall be no progress component, and no streaks, counts or praise conditioned on data. A template-context test proves that no count, percentage or score reaches a participant template. | RC-02 | RDR-06 | WP04 | T:tests/study/template-context.test.ts; T:tests/e2e/participant-pages.spec.ts | planned |
-| REQ-INT-008 | A terminology and diacritics lint, with an exemption list, shall run in CI. | RC-08, RC-09 | RDR-06 | WP00 | T:tests/docs/terminology-lint.test.ts | planned |
+| REQ-INT-008 | A terminology and diacritics lint, with an exemption list, shall run in CI. | RC-08, RC-09 | RDR-06 | WP00 | T:tests/docs/terminology-lint.test.ts | in-progress |
 | REQ-INT-009 | SMS templates shall be neutral and fit one GSM-7 segment, carry a STOPP footer, and choose variants by day index only. Production startup shall fail without a reply-capable numeric sender. | RC-10 | RDR-06 | WP10 | T:tests/sms/templates.test.ts | planned |
 | REQ-INT-010 | The content importer shall accept only files under `content/afa-20260248/`, and the terminology lint shall run on import. No demo or seed content with claims can be loaded. | BL-32 / RC-09 | RDR-06 | WP10 | T:tests/study/content-import.test.ts | planned |
 | REQ-INT-011 | Co-design decisions shall be logged with IDs and traced to content changes. | SRC-APP-16 | — | WP10 | I:`content/afa-20260248/CODESIGN-LOG.md` | planned |
@@ -285,7 +285,7 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 | REQ-FBK-003 | Consent, arm, phase and withdrawal shall be checked before the feedback row is created. `study_feedback` shall be refused (409 + audit) outside an active programme. `study_admin` requires a category and is allowed in all arms. | SRC-APP-18 | RDR-05 | WP11 | T:tests/integration/feedback.test.ts | planned |
 | REQ-FBK-004 | The composer shall show raw data since the last feedback, with no totals or trends. A frozen phrase bank may be inserted by hand only. | RC-02, RC-04 | RDR-05 | WP11 | T:tests/study/feedback-composer.test.ts | planned |
 | REQ-FBK-005 | The feedback worklist shall be derived only from the protocol feedback calendar and the clinicians' own sends. | RC-03 | RDR-05 | WP11 | T:tests/study/feedback-worklist.test.ts | planned |
-| REQ-FBK-006 | No AI shall be used: no LLM SDK in the dependency tree, startup refusal if AI-provider variables are present, and no study data sent to any AI service. | RC-06, RC-28 | RDR-07 | WP06 | T:tests/study/ai-absent.test.ts | planned |
+| REQ-FBK-006 | No AI shall be used: no LLM SDK in the dependency tree, startup refusal if AI-provider variables are present, and no study data sent to any AI service. | RC-06, RC-28 | RDR-07 | WP06 | T:tests/study/ai-absent.test.ts | in-progress |
 | REQ-FBK-007 | A fidelity record (sent, delivered and read times; length; SHA-256) shall be exportable without text. A restricted content export shall be available to designated raters. | SRC-GUIDE-05 24a / RC-24 | RDR-05, RDR-18 | WP16 | T:tests/study/export.test.ts | planned |
 
 ### 4.10 SAF — safety review support
@@ -384,7 +384,7 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 | REQ-OPS-007 | A load test (160 sends/min, webhook burst, 80 concurrent pages) shall pass before G5. | RC-24 | — | WP18 | D:validation/load-test.md | planned |
 | REQ-OPS-008 | Runbooks shall exist for: daily dispatch check, SMS outage, incident/breach (processor → controller within 24 h), restore, key rotation and release. | RC-22, RC-25 | — | WP20 | I:`docs/runbooks/` | planned |
 | REQ-OPS-009 | A named reviewer shall do logguppföljning quarterly. | RC-22 | — | WP20 | I:review records | planned |
-| REQ-OPS-010 | The development environment (CI and Claude Code sessions) shall run PostgreSQL 18 and Node 26, so that catalogue and privilege tests never pass against an older server. | BL-31 | — | WP00 | T:db/tests/server-version.sql | planned |
+| REQ-OPS-010 | The development environment (CI and Claude Code sessions) shall run PostgreSQL 18 and Node 26, so that catalogue and privilege tests never pass against an older server. | BL-31 | — | WP00 | T:db/tests/server-version.sql | in-progress |
 
 ### 4.17 ACC — accessibility
 
@@ -398,11 +398,11 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 
 | ID | Requirement | Sources / RC | RDR | WP | Verification | Status |
 |---|---|---|---|---|---|---|
-| REQ-MDR-001 | Boundary invariants shall hold: participant templates import no scoring code; worker-path and review-queue objects depend on no answer-value or free-text column (`pg_depend`, I-05); scheduling and dispatch code read no response values; no AI, analytics, Next.js or Prisma package is in the dependency tree. | RC-01 … RC-06, RC-11 | RDR-02, RDR-03, RDR-07, RDR-19 | WP00 | T:tests/study/boundary-invariants.test.ts; T:db/tests/value-opacity.sql | planned |
-| REQ-MDR-002 | A tripwire word list, with an allowlist, shall be checked in participant, queue and scheduler code. | RC-02 … RC-05 | RDR-06 | WP00 | T:tests/study/boundary-invariants.test.ts | planned |
+| REQ-MDR-001 | Boundary invariants shall hold: participant templates import no scoring code; worker-path and review-queue objects depend on no answer-value or free-text column (`pg_depend`, I-05); scheduling and dispatch code read no response values; no AI, analytics, Next.js or Prisma package is in the dependency tree. | RC-01 … RC-06, RC-11 | RDR-02, RDR-03, RDR-07, RDR-19 | WP00 | T:tests/study/boundary-invariants.test.ts; T:db/tests/value-opacity.sql | in-progress |
+| REQ-MDR-002 | A tripwire word list, with an allowlist, shall be checked in participant, queue and scheduler code. | RC-02 … RC-05 | RDR-06 | WP00 | T:tests/study/boundary-invariants.test.ts | in-progress |
 | REQ-MDR-003 | Every HTTP route shall be listed in the route inventory with its capability. An unlisted route shall fail CI. | RC-12 | RDR-02 | WP06 | T:tests/study/route-inventory.test.ts | planned |
 | REQ-MDR-004 | Before a function is enabled, the study system's intended-purpose statement shall contain an MDCG 2019-11 rev.1 walk for it. | RC-12 | RDR-02 | WP19 | I:intended-purpose-statement.md | planned |
-| REQ-MDR-005 | The lint shall check that repo-authored content and docs contain no therapeutic or efficacy claims. | RC-09 | RDR-06 | WP00 | T:tests/docs/terminology-lint.test.ts | planned |
+| REQ-MDR-005 | The lint shall check that repo-authored content and docs contain no therapeutic or efficacy claims. | RC-09 | RDR-06 | WP00 | T:tests/docs/terminology-lint.test.ts | in-progress |
 
 ### 4.19 AUD — audit
 
@@ -417,9 +417,9 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 
 | ID | Requirement | Sources / RC | RDR | WP | Verification | Status |
 |---|---|---|---|---|---|---|
-| REQ-DOC-001 | A traceability guard test shall enforce matrix rules 1–5. | RC-12, RC-26 | — | WP00 | T:tests/docs/study-traceability.test.ts | planned |
-| REQ-DOC-002 | A test shall check that compliance docs carry a version header and a history row, and that internal links resolve. | RC-12 | — | WP00 | T:tests/docs/regulatory-docs.test.ts | planned |
-| REQ-DOC-003 | A freeze guard shall block changes to `content/` and participant routes during a freeze unless a CHG is present. | RC-26 | — | WP00 | T:tests/docs/freeze-guard.test.ts | planned |
+| REQ-DOC-001 | A traceability guard test shall enforce matrix rules 1–5. | RC-12, RC-26 | — | WP00 | T:tests/docs/study-traceability.test.ts | implemented |
+| REQ-DOC-002 | A test shall check that compliance docs carry a version header and a history row, and that internal links resolve. | RC-12 | — | WP00 | T:tests/docs/regulatory-docs.test.ts | implemented |
+| REQ-DOC-003 | A freeze guard shall block changes to `content/` and participant routes during a freeze unless a CHG is present. | RC-26 | — | WP00 | T:tests/docs/freeze-guard.test.ts | implemented |
 | REQ-DOC-004 | A system description shall exist per ethics application, versioned and tagged, with its hash recorded on the approval. | RC-14, RC-26 | RDR-01 | WP19 | I:`system-description/` | planned |
 | REQ-DOC-005 | Each gate shall have a review snapshot and a human-review checklist. A gate shall not pass while it relies on EXT sources. | RC-12 | — | WP19 | I:`reviews/` | planned |
 | REQ-DOC-006 | The documents listed in implementation-plan §14 shall be published by their gates, each with a version header and history row. | RC-12 | RDR-02 | WP19 | I:each doc's history row | planned |
@@ -480,3 +480,10 @@ The owner decided on 2026-12-10 that the study runs on a separate system (ADR), 
 | BL-38 | low | Participant copy is framed as care ("skickats till din behandlare"). | `src/messages/sv.json` (`alreadySubmittedDescription`) | REQ-INT-008 | do-not-repeat |
 | BL-39 | medium | No 46elks Art. 28 DPA on record (request dated 2026-03-09, no reply). | `docs/correspondence/46elks-dpa-request.md` | RDR-21; Q-04 | still open (G3) |
 | BL-40 | medium | The hosting provider is not named anywhere ("to be specified"). | `docs/regulatory/data-processing-agreement.md` §7.1 | RDR-21; Q-04 | still open (G0) |
+
+## 6. History
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-09 | 0.1 | Source register, regulatory constraints RC-01…RC-28, baseline defect register BL-01…BL-40, requirements (148) |
+| 2026-12-10 | 0.2 | Re-based on the separate study system; 157 requirements; BL register turned into a do-not-repeat specification; rule 1 accepts BL-/Q- references as sources |

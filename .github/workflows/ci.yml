@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**", "feat/**", "fix/**", "chore/**", "docs/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    name: guards (traceability, docs, boundary)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the freeze guard diffs against the freeze base commit
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.29.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Dependency audit (blocking at high)
+        run: pnpm audit --audit-level=high

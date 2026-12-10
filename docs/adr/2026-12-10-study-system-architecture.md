@@ -1,5 +1,6 @@
 # ADR 2026-12-10 — The study runs on a separate, purpose-built study system
 
+**Version:** 1.0
 **Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
 **Decision date:** 2026-12-10
 **Related:** `implementation-plan.md` §7–§11; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
@@ -102,3 +103,9 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 ## Sources
 
 `evidence/2026-12-09-architecture-options/` (all six cases, `judges-and-critic.md`), `evidence/2026-12-09-design-panel/`, `evidence/2026-12-09-codebase-mapping/`, `evidence/source-documents/`.
+
+## History
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-10 | 1.0 | Decision recorded after the broad architecture review and the owner's answers |

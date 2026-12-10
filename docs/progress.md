@@ -29,6 +29,24 @@
 | P7 | Adversarial review of the plan (MDR, ethics/GDPR, trial methodology, codebase accuracy, Claude Code executability, completeness) | ☐ | — |
 | P8 | Apply review fixes; final commit | ☐ | — |
 
+## Implementation status
+
+### WP00 — Repository, governance and traceability scaffolding (branch `claude/kind-newton-x64czl`)
+
+| Task | Summary | Status | Commits |
+|---|---|---|---|
+| T01 | Private repository created by the owner (`mammaspappa/study-core`) | ✅ done 2026-12-10 | — |
+| T02 | Plan set moved into `docs/`, root `CLAUDE.md`, pointer left in Egenvård | ✅ done 2026-12-10 | d271306 |
+| T03 | `tests/docs/study-traceability.test.ts` — matrix rules 1–5, plan ↔ matrix, ID existence, EXT list | ✅ done | this commit |
+| T04 | `tests/docs/regulatory-docs.test.ts` — version header + history row; internal links | ✅ done | this commit |
+| T05 | `tests/docs/terminology-lint.test.ts` — terms, claims, diacritics, exemptions | ✅ done (REQ-INT-008/REQ-MDR-005 stay in-progress until RDR-06 is approved) | this commit |
+| T06 | `tests/study/boundary-invariants.test.ts` — dependency/env deny-lists, import rules, tripwires | ✅ skeleton (grows per WP) | this commit |
+| T07 | `tests/docs/freeze-guard.test.ts` + `docs/freeze.json` | ✅ done | this commit |
+| T08 | PR template, CHG template, CODEOWNERS (informational) | ✅ done | this commit |
+| T09 | Dev environment: `scripts/setup-dev-env.sh`, `scripts/dev-db.sh` (Node 26.15.0, pnpm 11.29.0, PostgreSQL 18.7) | ◐ scripts verified locally; environment setup script not yet saved | this commit |
+
+Every guard is proven by a broken fixture that must fail. 30 tests pass locally on Node 26.15.0.
+
 ## Log
 
 - **2026-12-09** — The owner provided the approved Afa application (Dnr 20260248, 12 pp.) and `Studiedesign RCT.pdf`, and asked for an implementation plan for the study system. Regulatory considerations must be overt, documented and traceable; reuse of old code and concepts is allowed; implementation will be done with Claude Code. The mapping found that Egenvård is the intended platform but is not ready for an RCT (40 baseline defects, CI red since 2026-04). The owner asked for the architecture review to be scoped broadly, including other programming languages, and for files to be committed continuously.

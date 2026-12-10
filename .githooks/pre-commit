@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Pre-commit: typecheck and the guard tests (traceability, docs, boundary).
+# Bypass with --no-verify only when you know why, and say so in the PR.
+set -euo pipefail
+if [ -f .git/MERGE_HEAD ] || [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+  echo "  [pre-commit] merge/rebase in progress — skipping"; exit 0
+fi
+echo "  [pre-commit] typecheck + guards…"
+pnpm -s typecheck
+pnpm -s test:guards

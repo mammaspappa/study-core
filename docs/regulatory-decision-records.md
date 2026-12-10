@@ -704,3 +704,10 @@ Filled in by the named humans only. One row per RDR approval event.
 | RDR | Decision | PI (date) | Operator (date) | DPO consulted (date) | Notes |
 |---|---|---|---|---|---|
 | — | — | — | — | — | — |
+
+## History
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-09 | 0.1 | RDR-01…RDR-21 drafted, system-agnostic, from the design panel's verdicts |
+| 2026-12-10 | 0.2 | Re-based on the separate study system (RDR-02, RDR-19 rewritten; RDR-03, -05, -06, -07, -15, -18, -21 amended); RDR-22 added |

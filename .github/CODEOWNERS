@@ -1,0 +1,8 @@
+# Informational in a solo-owner repository: a PR author cannot approve their own PR,
+# so approvals for Kritisk / Kritisk-Studie changes are recorded in CHG and RDR records
+# (docs/implementation-plan.md §13).
+/docs/regulatory-decision-records.md   @mammaspappa
+/docs/intended-purpose-statement.md    @mammaspappa
+/docs/traceability-matrix.md           @mammaspappa
+/content/                              @mammaspappa
+/db/                                   @mammaspappa

@@ -483,13 +483,13 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - [x] **T01 (human).** Create the private repository and give the Claude GitHub App access. *Done 2026-12-10: `mammaspappa/study-core`.*
 - [x] **T02.** Move the plan set from Egenvård `docs/studies/afa-20260248/` into `docs/`, put the seed `CLAUDE.md` at the root, and leave a pointer README in Egenvård. *Done 2026-12-10; the history before the move is on the Egenvård branch `claude/kind-newton-x64czl`.*
-- [ ] **T03.** Write `tests/docs/study-traceability.test.ts`. It parses `docs/traceability-matrix.md` and enforces rules 1–5: every REQ has a source and a WP; `implemented` requires a test whose title carries the ID; `verified` requires evidence in `progress.md`; RDR approval comes before an `implemented` REQ; no ID is reused. It also lists EXT sources per gate.
-- [ ] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every file under `docs/regulatory/` and every RDR, ADR and system description has a version header and a history row, and that internal links resolve.
-- [ ] **T05.** Write `tests/docs/terminology-lint.test.ts`. It checks the banned words, efficacy claims and Swedish diacritics in `content/` and participant templates, with an exemption list for EPM-approved texts and licensed instrument wording.
-- [ ] **T06.** Write `tests/study/boundary-invariants.test.ts` (skeleton; it grows per WP). It checks import rules, a dependency deny-list (no LLM SDKs, no analytics, no Next.js/Prisma), and the tripwire word allowlist in participant, queue and worker code.
-- [ ] **T07.** Write `tests/docs/freeze-guard.test.ts`. While `docs/freeze.json` declares a freeze, changes to `content/**` or participant routes fail unless a `docs/changes/CHG-nnnn.md` record references them.
-- [ ] **T08.** Add `.github/pull_request_template.md` (playbook §5), `docs/changes/CHG-template.md`, `docs/adr/` (move the architecture ADR here), and `CODEOWNERS` (informational).
-- [ ] **T09.** Write the cloud-environment setup script that installs Node 26 and PostgreSQL 18 (PGDG). Propose it through the environment tools only with the owner's approval. Verify that `psql --version` reports 18 in a fresh session.
+- [x] **T03.** Write `tests/docs/study-traceability.test.ts`. It parses `docs/traceability-matrix.md` and enforces rules 1–5: every REQ has a source and a WP; `implemented` requires a test whose title carries the ID; `verified` requires evidence in `progress.md`; RDR approval comes before an `implemented` REQ; no ID is reused. It also lists EXT sources per gate.
+- [x] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every file under `docs/regulatory/` and every RDR, ADR and system description has a version header and a history row, and that internal links resolve.
+- [x] **T05.** Write `tests/docs/terminology-lint.test.ts`. It checks the banned words, efficacy claims and Swedish diacritics in `content/` and participant templates, with an exemption list for EPM-approved texts and licensed instrument wording.
+- [x] **T06.** Write `tests/study/boundary-invariants.test.ts` (skeleton; it grows per WP). It checks import rules, a dependency deny-list (no LLM SDKs, no analytics, no Next.js/Prisma), and the tripwire word allowlist in participant, queue and worker code.
+- [x] **T07.** Write `tests/docs/freeze-guard.test.ts`. While `docs/freeze.json` declares a freeze, changes to `content/**` or participant routes fail unless a `docs/changes/CHG-nnnn.md` record references them.
+- [x] **T08.** Add `.github/pull_request_template.md` (playbook §5), `docs/changes/CHG-template.md`, `docs/adr/` (move the architecture ADR here), and `CODEOWNERS` (informational).
+- [ ] **T09.** Write the cloud-environment setup script that installs Node 26 and PostgreSQL 18. Propose it through the environment tools only with the owner's approval. Verify in a fresh session that the server reports 18. *Partly done 2026-12-10:* `scripts/setup-dev-env.sh` installs Node 26.15.0 (SHA-256-verified) and pnpm 11.29.0 from nodejs.org/npm. PostgreSQL 18.7 comes from the npm package `@embedded-postgres/linux-x64`, because PGDG apt is blocked. `scripts/dev-db.sh` runs the server as an unprivileged user (PostgreSQL refuses root). Both were verified in the planning session. Saving the script as the environment's setup script is still pending.
 
 **Acceptance**
 
@@ -1045,3 +1045,11 @@ The full study risk file (RSK-nn, ISO 14971-style hazards with design, protectiv
 | RSK-18 | Recycled or shared phone numbers answer the 3-, 6- and 12-month questionnaires | Name and age-band check on the questionnaire start page; contact attempt by phone for T4; deviations recorded |
 | RSK-19 | Erasure versus immutable ledgers and Object Lock | Per-participant data-key destruction on a controller decision; backups expire under the documented lock period (RDR-15, RDR-21) |
 | RSK-20 | Domain or number lapses after 2030, so old links can be hijacked | Ownership and continuity per Q-24; tokens expire; a static notice page after close |
+
+## History
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-09 | 0.1 | Stack-independent sections: scope, roles, regulatory position, study→system mapping, gates G0–G7, change control, documentation programme, open questions, risks |
+| 2026-12-10 | 0.2 | §7–§10 for the separate study system (owner decision): architecture, data model and invariants, journeys, reuse and porting |
+| 2026-12-10 | 0.3 | §11 work packages WP00–WP20; §2/§4/§6/§14 re-based; Q-21…Q-28, RSK-15…RSK-20; moved to `mammaspappa/study-core` |

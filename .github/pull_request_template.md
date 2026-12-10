@@ -1,0 +1,28 @@
+## What changed
+
+## Why
+<!-- WP-NN, REQ-…, BL-…, RDR-… -->
+
+## Testing
+<!-- Tests whose titles carry the IDs; typecheck; unit; integration; e2e if participant-facing -->
+
+## Change class
+<!-- Standard | Normal | Kritisk | Kritisk-Studie — link the risk assessment / CHG record for Kritisk and Kritisk-Studie -->
+
+## MDR boundary (tick every line or explain)
+- [ ] No participant-facing aggregation, score, streak or progress (T1)
+- [ ] No logic reads response values to decide sends, shows or order (T2, T3)
+- [ ] No scores, labels or thresholds shown for study instruments (T4, T5)
+- [ ] No AI dependency, variable or call (T6)
+- [ ] No therapeutic or efficacy claims in copy, code, commit or PR text (T10)
+- [ ] Nothing from the never-port list; no new DELETE or table grant for app roles (T17, T18)
+
+## Ethics / data impact
+- [ ] Changes participant-facing content, timing, measures, eligibility or data flow → Kritisk-Studie, CHG with the PI's ändringsansökan assessment attached
+- [ ] Touches participant-data paths → per-participant audit verified
+- [ ] Touches retention, deletion or export → RDR cited
+
+## Docs updated
+<!-- Regulatory docs (version + history row), traceability matrix statuses, docs/progress.md -->
+
+## Deployment notes

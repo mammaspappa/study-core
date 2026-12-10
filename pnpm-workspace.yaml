@@ -1,0 +1,15 @@
+# pnpm 11 settings (pnpm 11 does not read the `pnpm` field in package.json).
+# Docs: https://pnpm.io/settings
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# Supply-chain policy (REQ-SEC-008; plan §7.4). A version published less than
+# 24 h ago is refused. Emergency same-day security patch:
+#   pnpm install --config.minimumReleaseAge=0  — and record a CHG.
+minimumReleaseAge: 1440
+
+# Packages allowed to run install scripts. Anything new that needs a build
+# fails the install until it is listed here on purpose.
+allowBuilds:
+  esbuild: true
