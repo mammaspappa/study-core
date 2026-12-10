@@ -4,7 +4,7 @@
 **Date:** 2026-12-10
 **Issued by:** the legal entity responsible for the study system's intended purpose, decided at G0 together with Q-02, Q-03 and Q-21 (assumed: the forskningshuvudman, signed by its authorised representative and the PI). Not yet decided.
 **System:** the study system described in `implementation-plan.md` §7 (working name "Study Core"), release tags vX.Y.Z
-**Binds to:** RDR-01 … RDR-22; `implementation-plan.md` v0.6; `traceability-matrix.md` v0.5; `adr/2026-12-10-study-system-architecture.md`.
+**Binds to:** RDR-01 … RDR-22; `implementation-plan.md` v0.7; `traceability-matrix.md` v0.6; `adr/2026-12-10-study-system-architecture.md`.
 **Legal sources:** MDR (EU) 2017/745 Art. 2(1), 2(12) and Recital 19 (SRC-LAW-08, EXT); MDCG 2019-11 rev.1 (SRC-GUIDE-01, EXT); Läkemedelsverket's reply to the donor platform's guidance request (SRC-GUIDE-02, INT); CJEU C-427/24 paras 22, 28, 44–45 and C-329/16 (SRC-GUIDE-16, EXT); the Manual on borderline and classification for medical devices, version 5 (April 2026), of the Borderline and Classification Working Group (an MDCG subgroup; not a European Commission document) (SRC-GUIDE-23, EXT). All citations must be verified before this statement is approved (WP19-T01; REQ-DOC-005).
 
 ## 1. Intended purpose

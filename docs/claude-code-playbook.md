@@ -2,7 +2,7 @@
 
 **Version:** 0.5 (DRAFT)
 **Date:** 2026-12-10
-**Binds to:** `implementation-plan.md` v0.6, `traceability-matrix.md` v0.5, `regulatory-decision-records.md` v0.6, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.1, and the root `CLAUDE.md`
+**Binds to:** `implementation-plan.md` v0.7, `traceability-matrix.md` v0.6, `regulatory-decision-records.md` v0.7, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.2, and the root `CLAUDE.md`
 
 ## 1. Purpose
 

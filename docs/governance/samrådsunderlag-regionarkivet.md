@@ -1,7 +1,7 @@
 # Underlag för samråd med Regionarkivet om införande av studiesystemet för Afa Dnr 20260248
 
 **Titel:** Underlag för samråd med Regionarkivet om införande av studiesystemet för Afa Dnr 20260248
-**Version:** 0.3 (UTKAST)
+**Version:** 0.4 (UTKAST)
 **Datum:** 2026-12-10
 **Status:** utkast. Inget beslut är fattat och inget samråd är begärt.
 **Myndighet (forskningshuvudman):** [ATT FYLLA I: S-01]
@@ -11,7 +11,7 @@
 **Kontaktperson för samrådet:** [ATT FYLLA I: S-05]
 **Bilagor:** se avsnitt 10
 **Hör till:** Afa Dnr 20260248; genomförandeplanen §6 (G0, G3, G4, G7) och WP19-T15
-**Spårbarhet:** Q-02, Q-17, Q-37, Q-38, Q-39, Q-40 · RDR-12, RDR-15, RDR-18, RDR-21 · REQ-DAT-014, REQ-DAT-015, REQ-DAT-016, REQ-DOC-009, REQ-OPS-013 · JF-17 … JF-22 · SRC-LAW-05, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25 · RSK-24, RSK-25 · WP19-T15, WP19-T16, WP20-T06, WP20-T07
+**Spårbarhet:** Q-02, Q-17, Q-37, Q-38, Q-39, Q-40 · RDR-12, RDR-15, RDR-18, RDR-21 · REQ-DAT-014, REQ-DAT-015, REQ-DAT-016, REQ-DOC-009, REQ-OPS-013, REQ-OPS-014 · JF-17 … JF-22 · SRC-LAW-05, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25 · RSK-24, RSK-25 · WP19-T15, WP19-T16, WP20-T06, WP20-T07, WP20-T08
 
 ---
 
@@ -138,6 +138,7 @@ Den fullständiga kartläggningen, med tabeller och källhänvisningar, finns i 
 | Avbrott och begäranden | avbrott, återupptag, begäranden från registrerade | avbrott: 10 år (s. 12) [bedömning]; begäran om utplåning: bevaras (s. 9); övriga begäranden: saknas | ja |
 | Gallringsdokumentation | gallringsbeslut, raderingsposter, förstörelseprotokoll | Dokumentation av bevarande och gallring av forskningsregister: bevaras (s. 12) [bedömning] | ja |
 | Avvikelser | protokollavvikelser, PI:s klassning | Loggböcker: 10 år efter att resultaten redovisats (s. 10) [bedömning] | ja |
+| Drifthändelser | daterad incident- och avbrottslogg: kodad typ, start och slut, berörda komponenter och delstudier, hänvisningar till ändrings-, avvikelse- och versionsposter; inga uppgifter om enskilda deltagare | Loggböcker: 10 år efter att resultaten redovisats (s. 10) [bedömning] | delvis |
 | Revisionslogg | händelselogg med hashkedja, logguppföljning | saknas, se gallringsframställan | ja |
 | Exporter | exportposter, separat exporterad nyckelfil, kodbok, låsningsdumpar | kodbok: samma frist som databasen (s. 10); överföringsavtal: bevaras (s. 8); separat nyckelfil och dumpar: saknas | ja |
 | Drift och teknik | driftmätningar, tekniska loggar, säkerhetskopior, nycklar | saknas, se gallringsframställan | delvis |
@@ -330,7 +331,7 @@ Myndigheten begär en juridisk bedömning av om arrangemanget är utlån eller t
 | SQ-03 | CSV: avsnitt 6.4 (s. 28) anger både lodstreck och ¤ som avgränsare; vilket gäller? Räknas tabeller med datum- och sant/falskt-kolumner som icke-komplexa (ARK 92 avsnitt 6.1, s. 27; 1.3, s. 7)? Godtas fritext som separata textfiler med hänvisning från tabellen? |
 | SQ-04 | Räcker det för ARK 112 regel 2 att varje kod har sin klartext i samma rad, eller krävs något annat? |
 | SQ-05 | Godtas ett samtyckesdokument i PDF/A som skapas vid exporten ur den oförändrade posten, med de godkända texterna som egna PDF/A-filer? Eller ska dokumentet skapas när samtycket lämnas? Om knapptrycket räknas som en enkel elektronisk underskrift: gäller kravet på PDF/A för elektroniskt underskrivna handlingar som ska bevaras (ARK 92 avsnitt 3.2, s. 15), trots att regeln om validering och konvertering (s. 14) gäller avancerade underskrifter? |
-| SQ-06 | Hur klassas följande? Deltagarnas SMS och klinikerns meddelanden: korrespondens eller primärdata (BG s. 9–10)? SMS från okända avsändare till studiens nummer: korrespondens (s. 10: "Övrig korrespondens gallras vid projektavslut"), eller saknas de i planen (gallringsframställan rad B)? Granskningsposter och avvikelser: loggböcker (s. 10)? Deltagarnas länksidor: "webbsida för forskningsprojektet" (s. 12)? |
+| SQ-06 | Hur klassas följande? Deltagarnas SMS och klinikerns meddelanden: korrespondens eller primärdata (BG s. 9–10)? SMS från okända avsändare till studiens nummer: korrespondens (s. 10: "Övrig korrespondens gallras vid projektavslut"), eller saknas de i planen (gallringsframställan rad B)? Granskningsposter, avvikelser och incident- och avbrottsloggen: loggböcker (s. 10)? Deltagarnas länksidor: "webbsida för forskningsprojektet" (s. 12)? |
 | SQ-07 | Täcker raden Excerpter, "även andra typer av avskrifter/kopior" (BG s. 9), kopior hos biträdet: låsningsdumpar, säkerhetskopior, kopior hos SMS-leverantören och den levande databasen efter att arkivkopian kvitterats? Eller krävs gallringsbeslut? Bilaga 2 utgår från att beslut krävs. |
 | SQ-08 | Tre rader berör protokollversionerna: Forskningsbeskrivningar bevaras (BG s. 7); bara första och sista projektplanen bevaras, mellanliggande gallras 10 år efter projektavslut (s. 8); och raden Protokoll (s. 11), vars anmärkning nämner "forskningsprotokoll" men inleds "Protokoll från större nationella/internationella samarbetsprojekt eller projekt av stor vetenskaplig betydelse bevaras". Vilken rad gäller protokollversionerna? Gäller raden Protokoll (s. 11) detta projekt, som inte är ett större nationellt/internationellt samarbetsprojekt? Om den gäller: omfattar den även ändringsposter, grindgranskningar och mötesanteckningar från projektmöten? |
 | SQ-09 | Ska plattformens källkod bevaras, och i så fall i vilket format? TEXT anges med filändelsen .txt (ARK 92 avsnitt 6.1, s. 26), medan koden har andra filändelser. |
@@ -395,3 +396,4 @@ Fälten fylls i endast av behöriga personer. Utvecklingsverktyget fyller aldrig
 | 2026-12-10 | 0.1 | Första utkast, byggt på ARK 2026/112, ARK 2026/92 version 1.0, RS 2019-0549 och BG-plan Forskningsverksamhet 3.0 (ARK 2026/179) samt genomförandeplanen version 0.4. |
 | 2026-12-10 | 0.2 | Rättelser efter kontroll mot källorna: arkivansvar "i regel"; PDF/A-krav skilda från egna val och rekommendationer; underskriftsregler (s. 14 och 15) åtskilda; webbarkivering; förvaring utan kryptering på filnivå men skyddad; juridisk bedömning ännu inte beställd; nya frågor SQ-18–SQ-20; protokollraden och okända avsändare i SQ-06 och SQ-08; terminologi. |
 | 2026-12-10 | 0.3 | Infört i repot som G0/G2-utkast; ID:n fastställda (JF-17–JF-22, Q-37–Q-40, SRC-LAW-05 och SRC-LAW-22–25); hänvisningar till planen v0.5 |
+| 2026-12-10 | 0.4 | Ny informationstyp Drifthändelser: daterad incident- och avbrottslogg som biträdet för utanför studiesystemet (REQ-OPS-014; RDR-18 p. 11 rad 31), med förslaget Loggböcker [bedömning]; SQ-06 omfattar även incident- och avbrottsloggen |

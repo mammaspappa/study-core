@@ -1,13 +1,13 @@
 # Underlag till informationsredovisningen — forskningsprojektet Afa Dnr 20260248 och studiesystemet
 
 **Titel:** Underlag till informationsredovisningen — forskningsprojektet Afa Dnr 20260248 och studiesystemet
-**Version:** 0.3 (UTKAST)
+**Version:** 0.4 (UTKAST)
 **Datum:** 2026-12-10
 **Status:** utkast. Inte infört i myndighetens informationsredovisning.
 **Myndighet (arkivbildare):** [ATT FYLLA I: IR-01]
 **Arkivansvarig och arkivredogörare:** [ATT FYLLA I: IR-02]
 **Hör till:** `governance/samrådsunderlag-regionarkivet.md` (bilaga 3); WP19-T16
-**Spårbarhet:** Q-02, Q-17, Q-24, Q-37, Q-38, Q-39, Q-40 · RDR-18, RDR-21 · REQ-DAT-014, REQ-DAT-015, REQ-OPS-013 · SRC-LAW-05, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25 · WP19-T16
+**Spårbarhet:** Q-02, Q-17, Q-24, Q-37, Q-38, Q-39, Q-40 · RDR-18, RDR-21 · REQ-DAT-014, REQ-DAT-015, REQ-OPS-013, REQ-OPS-014 · SRC-LAW-05, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25 · WP19-T16
 
 ---
 
@@ -103,6 +103,7 @@ Kolumnen "Registrering" är ett förslag som registratorn tar ställning till (R
 | P6 | Granskningsposter | SS | Data | Loggböcker: 10 år (BG s. 10) [bedömning]; annars gallringsframställan rad D | Ja | Del av SS |
 | P6 | Säkerhetskontakter, remisskoder, skadehändelser (kodade) | SS | Data | 10 år efter projektavslut (BG s. 9–11) [bedömning] | Ja | SS som register? |
 | P6 | Protokollavvikelser och PI:s bedömningar | SS | Data | Loggböcker: 10 år efter att resultaten redovisats; bevaras om rådata bevaras (BG s. 10) [bedömning] | Ja | Del av SS |
+| P6 | Incident- och avbrottslogg (drifthändelser) | Biträdet, utanför SS; kopia till PI med varje låsningsexport | Data | Loggböcker: 10 år efter att resultaten redovisats (BG s. 10) [bedömning] | Delvis | Hålls ordnade |
 | P6 | Revisionslogg och logguppföljning | SS | Data, med beskrivning av hashkedjan | Gallringsframställan rad E | Ja | Fortlöpande register |
 | P7 | Avbrott, paus, återkallade delar, återupptag | SS | Data | 10 år efter projektavslut (BG s. 12) [bedömning] | Ja | Inkomna; SS som register? |
 | P7 | Begäran om utplåning av uppgifter | SS; PUA:s registrator | Data och Dok | Bevaras (BG s. 9) | Ja | Diarieförs |
@@ -193,3 +194,4 @@ Kolumnen "Registrering" är ett förslag som registratorn tar ställning till (R
 | 2026-12-10 | 0.1 | Första utkast. |
 | 2026-12-10 | 0.2 | Rättelser efter kontroll mot källorna: regeln om unika rådata (bevaras) skild från regeln om databaser (kan förvaras längre), BG avsnitt 5.1; personer som inte deltar; protokollraden som villkorad; registrering av lottningslistan som bedömning; "inklusion" i stället för "behörighet"; egen plan och plan för personalhandlingar. |
 | 2026-12-10 | 0.3 | Infört i repot som G0/G2-utkast; ID:n fastställda (JF-17–JF-22, Q-37–Q-40, SRC-LAW-05 och SRC-LAW-22–25); hänvisningar till planen v0.5 |
+| 2026-12-10 | 0.4 | Ny rad under P6: incident- och avbrottslogg (drifthändelser) som biträdet för utanför studiesystemet (REQ-OPS-014; RDR-18 p. 11 rad 31) |
