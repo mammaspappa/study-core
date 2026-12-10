@@ -1,0 +1,284 @@
+===== 18
+  id : RDR-04 receipt; IPS §2 crisis numbers; REQ-INT-012; RDR-13 youth texts (new, challenger missed item)
+  summary : The crisis numbers (112, 1177, Självmordslinjen 90101) are marked 'to be verified'. The youth texts may need a youth line.
+  affectsDesign : False
+  designImpact : Text constants in the frozen release only.
+  existingPractice : RDR-04: 'The numbers must be verified before freeze.' Bris (116 111) is the commonly published child helpline for people under 18; it was not verified in this session.
+  practiceStrength : moderate
+  proposal : confirm-fact
+  proposedHandling : Before the pilot-1.0 freeze, the PI or the coordinator checks each number against the service's own page. The PI decides whether the youth text and the crisis block add Bris (116 111). Text only, through EPM.
+  riskIfWrong : medium
+  riskNote : A wrong number in a crisis block is a safety defect. It is cheap to prevent.
+  effortSaved : 0
+  whoAnswers : PI
+===== 19
+  id : REQ-FBK-001; REQ-STU-002 (legitimation for feedback.send); WP06-T01; PROC-clinician-delegation (new, challenger missed item)
+  summary : feedback.send requires a recorded legitimation. Who will send feedback, and do they all hold a legitimation?
+  affectsDesign : True
+  designImpact : If a planned sender (for example the doctoral student) has no legitimation, the gate blocks the planned staffing, or the delegation rule must change.
+  existingPractice : - The application: 'en kliniker' (p.1, p.5); the doctoral student's other time is 'finansieras externt/kliniskt' (p.9).
+- The legitimation requirement is the plan's own (RDR-05 pt 1). No law was found that requires it for research feedback.
+  practiceStrength : weak
+  proposal : confirm-fact
+  proposedHandling : Add to the G0 email with Q-08: the names and legitimation of the intended senders. If someone has none, the PI decides the delegation rule (an owner edit of REQ-STU-002). The 'named clinician' non-negotiable is untouched as long as every send is a named person's click.
+  riskIfWrong : medium
+  riskNote : Found late, it blocks pilot feedback or forces a rushed rule change.
+  effortSaved : 0
+  whoAnswers : PI
+===== 20
+  id : RDR-05 pts 1, 2, 4, 5; REQ-FBK-001; REQ-FBK-002; REQ-FBK-003; REQ-FBK-005; WP11-T01, T03, T04; I-06, I-11; F-08
+  summary : Feedback is a deliberate click by a named clinician, with a compose_key. The participant gets a neutral SMS and a message-only read link. A consent, arm, phase and withdrawal guard runs before the row is created. The worklist comes from the protocol calendar.
+  affectsDesign : True
+  designImpact : The core of the feedback function.
+  existingPractice : - CLAUDE.md non-negotiable: one deliberate click by a named clinician.
+- Egenvård's Veckoöversikt click-to-send.
+- RC-10 neutral SMS (Egenvård ToS §10.2, DPA §4.2.4).
+- The arm guard protects the wait-list control.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as designed (M1 slice 2027-03-24): one SQL guard function and one UNIQUE constraint.
+  riskIfWrong : low
+  riskNote : Required by the non-negotiables and trial validity.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 21
+  id : RDR-05 pt 3 (phrase bank part); REQ-FBK-004; WP11-T02; F-07
+  summary : A raw-blocks-only composer with a view-context test, plus an optional frozen phrase bank inserted by hand.
+  affectsDesign : True
+  designImpact : The raw-only composer enforces 'no interpretation'. The in-app phrase bank adds a versioned content type, an insertion UI and freeze handling.
+  existingPractice : - Egenvård Veckoöversikt (the composer is stricter than this donor).
+- Q-29 option 1 makes the SOP and the phrase list the content control.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Keep the raw-block composer and its test. Publish the approved phrase list in the clinician handbook and in each release's reviewer export (WP10-T04, PDF/A); clinicians copy from it by hand. The MDR position is unchanged, because insertion was manual anyway.
+  riskIfWrong : low
+  riskNote : Copy slips are covered by the SOP. An in-app bank can come later behind a CHG.
+  effortSaved : 1–2 dev days
+  whoAnswers : PI
+===== 22
+  id : RDR-05 pt 3 and pt 6; REQ-FBK-004; REQ-FBK-007; WP11-T05; WP16 restricted content export; Q-29 compliance (challenger R5)
+  summary : There is a fidelity record and a restricted content export for raters. But no staff view shows feedback bodies already sent, so neither a deputy clinician nor the PI can read what was sent.
+  affectsDesign : True
+  designImpact : The fidelity fields are cheap columns. The rater export needs a role, an approval path and a format.
+
+Without a history view:
+- deputies write without context;
+- the pilot has no check that feedback stays inside Q-29 option 1, the limit on which the JF-01 narrowed question, RDR-01 and RDR-16 rest.
+  existingPractice : - CONSORT-EHEALTH and TIDieR ask for delivery data, which the fields cover.
+- The application mentions no fidelity rating.
+- Verified: no feedback-history view exists in the plan (roles memo §9; plan §8 has fb.feedback_body only in the restricted export).
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Keep the fidelity fields (WP11-T05). Add the participant's earlier feedback bodies, newest first and as raw text with no counts, to the composer, visible to study_clinician and pi. The PI samples them monthly as the Q-29 compliance check recorded in the handbook.
+
+Defer the separate rater role and content export to G4. Trigger: the protocol or SAP specifies fidelity rating of feedback content. If care is found (JF-01), the vårdgivare journals from this view.
+  riskIfWrong : low
+  riskNote : A one-off export can still be added before pilot lock if the PI wants pilot rating. The bodies are kept either way.
+  effortSaved : About 1–1.5 dev days net before the pilot (export deferred, about 0.5 day for the history list)
+  whoAnswers : PI
+===== 23
+  id : RDR-05 pt 7; WP18-T06 (read-rate criterion)
+  summary : Pilot criterion: if fewer than 50% of feedback messages are opened, consider plain-text SMS (new RDR plus amendments).
+  affectsDesign : False
+  designImpact : A decision rule only; it uses open events that are recorded anyway.
+  existingPractice : Progression criteria are standard for feasibility pilots.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep as a documented rule; nothing to build.
+  riskIfWrong : low
+  riskNote : None.
+  effortSaved : 0
+  whoAnswers : PI
+===== 24
+  id : RDR-05 pt 8 (pre-drafted MFA/eID fallback)
+  summary : If feedback is care, participant access needs MFA: an eID-gated page, or delivery through the vårdgivare's own channel.
+  affectsDesign : True
+  designImpact : A BankID gate adds an eID broker as sub-processor and guardian checks for 16–17-year-olds, about 4–6 weeks of work (RDR-12 pt 6). Under HSLF-FS 3 kap. 15 § 2 and 4 kap. 11 § it would cover every login-free page that shows the participant's own data, not only the read page.
+  existingPractice : - journalsystem gates clinical read pages by OTP or BankID, but that needs a personnummer or e-mail that this study does not collect.
+- Idura is 'flagged for replacement' (journalsystem/docs/research-signicat-bankid.md).
+  practiceStrength : moderate
+  proposal : defer
+  proposedHandling : Build and design nothing now (aligned with F02). Trigger: the JF-01 core answer is 'care', or the controller chooses route C under JF-23. Both are decided before the G2 texts. When triggered, scope the fallback to all login-free participant pages. A typed birth year plus possession of the phone is not MFA.
+  riskIfWrong : medium
+  riskNote : If care is found late, see the JF-01 core item. The deferral itself loses nothing, provided the answer comes before G2.
+  effortSaved : 2–3 person-days of premature design, and an eID sub-processor kept off the G0 list
+  whoAnswers : huvudman legal function or controller signatory (trigger)
+===== 25
+  id : RDR-07; REQ-FBK-006; WP06-T05
+  summary : No AI: no LLM SDK, no AI environment variables, no study data sent to any AI service.
+  affectsDesign : True
+  designImpact : A deny-list test and a startup check.
+  existingPractice : CLAUDE.md non-negotiable 'No AI'. REQ-FBK-006 is in progress.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as designed.
+  riskIfWrong : low
+  riskNote : Non-negotiable.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 26
+  id : RDR-10 pt 1; REQ-SAF-001; WP12-T01; IPS §2 ('every incoming item') and §3a Monitoring
+  summary : Review items are created for every assessment, every inbound SMS and every withdrawal note, and one per participant per course week of daily checklists.
+  affectsDesign : True
+  designImpact : The checklist-week items add a scheduled generator and about 720 queue items (4 weeks × about 180 courses) of Ja/Nej ticks. The MDR and safety narrative says that a named human sees 'every incoming item' (IPS §2, verified), so dropping them needs a wording change.
+  existingPractice : - Checklists are Ja/Nej ticks with no free text (WP10-T01).
+- The composer shows every checklist submission at each slot (REQ-FBK-004).
+- RDR-10 pt 3 already excludes checklist weeks from the SLA as noise (verified, PC-14).
+- The application says 'övervakar löpande deltagarnas data' (PC-13).
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Keep the review items for assessments, inbound SMS and withdrawal notes. Drop the per-course-week checklist item, under four conditions:
+- (a) Before the G2 IPS signature, reword IPS §2, the Monitoring paragraph and RDR-10's MDR reasoning: checklist entries are reviewed in the composer at each protocol slot.
+- (b) A missed slot is recorded as `missed_feedback_slot`, detected_by=system, from the calendar against sends. This is independent of responses.
+- (c) The T0 item may be closed from the eligibility screen only by a reviewer who holds the review capability and explicitly marks it reviewed (an audit row).
+- (d) The PI confirms in writing that this meets SRC-APP-06.
+
+This edits a proposed RDR and touches no non-negotiable.
+  riskIfWrong : low
+  riskNote : Ticks carry almost no distress signal, and with (b) a skipped slot does not go unnoticed. If the PI declines (d), keep the items.
+  effortSaved : About 0.75 dev day net (generator dropped, about 0.25 day for (b)), plus about 720 queue reviews (about 12–24 clinician-hours)
+  whoAnswers : PI
+===== 27
+  id : RDR-10 pt 2; REQ-SAF-002; REQ-SAF-003; WP12-T02; I-05; F-10
+  summary : The queue is oldest-first, uncapped, paginated and team-wide, with a true total. There is no content sort, filter, colour or label, and it is identical in all arms. Mark-reviewed is audited.
+  affectsDesign : True
+  designImpact : The MDR boundary: the system supports a human routine and does not monitor anyone. It also fixes BL-23 (the donor's 50-item cap).
+  existingPractice : - Egenvård's factual unanswered list.
+- journalsystem H5 'Inga automatiska varningar'.
+- LMV reply on raw display.
+- I-05.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as designed.
+  riskIfWrong : low
+  riskNote : Invariant.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 28
+  id : RDR-10 pt 3; REQ-SAF-004; WP12-T03; F-11
+  summary : A count-only safety_queue_sla notification when items are older than the SOP limit (1 working day for inbound, 2 for assessments).
+  affectsDesign : True
+  designImpact : One scheduled count query and a staff notification; a tier-A exception (F-11).
+  existingPractice : Plan §7 already routes dispatch_alarm and safety_queue_sla through the same SMTP relay to named staff addresses (verified). WP04-T04: dispatch_alarm 'pages the operator'.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as planned: the same relay, with separate recipient lists. The SLA goes to the clinician team and its deputy only, never to the operator, because Klara ops staff hold no study role (Q-03; RDR-21 pt 3).
+  riskIfWrong : low
+  riskNote : If the lists are merged, an unread distress item can sit while only ops staff are alerted (RSK-05).
+  effortSaved : 0 (the analyst's 0.5-day saving was already in the plan)
+  whoAnswers : nobody
+===== 29
+  id : RDR-10 pt 4; REQ-SAF-008; REQ-INT-012
+  summary : No suicide or self-harm items. Acute risk is an eligibility criterion after consent. A static crisis block appears on every page, the consent page, the information sheet and the receipt.
+  affectsDesign : True
+  designImpact : Avoids any response-dependent alert (tier A, T2). The crisis block is static content.
+  existingPractice : E-15: Swedish ICBT trials exclude obvious suicidal intent at a structured clinical interview. A MADRS-S item-9 trigger would be an automated alert, which is not allowed here.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep. How acute risk is assessed is the separate Q-07 method item.
+  riskIfWrong : low
+  riskNote : Matches practice and the non-negotiables.
+  effortSaved : 0
+  whoAnswers : PI
+===== 30
+  id : Q-07 (acute-risk criterion method); RDR-12 pt 5; REQ-ELG-001; JF-01(d) (new, challenger missed item)
+  summary : The plan makes acute risk an eligibility criterion decided by a delegated clinician after consent, but never says how it is assessed. The platform holds no suicide items, and the approved application lists no such exclusion.
+  affectsDesign : False
+  designImpact : None in code: the coded per-criterion eligibility decision exists. The method sets the largest clinician workload after feedback. A scripted call to every consented participant (about 200–250 including screen failures) costs about 65–85 clinician-hours and needs a call worklist (the coordinator lists already exist).
+  existingPractice : - E-15 (moderate): treatment ICBT trials use a structured interview to exclude obvious suicidal intent.
+- The application describes a preventive intervention for 'unga med begynnande stress' and names no acute-risk exclusion (pdftotext check).
+- E-14: EPM expects bifynd handling.
+  practiceStrength : moderate
+  proposal : huvudman-decision
+  proposedHandling : The PI decides in the protocol before G2. Recommended default: the delegated clinician decides the criterion from what is known at the eligibility decision (the T0 raw answers, inbound messages and the information-call record), and phones the participant only when they judge it necessary. That call is a tier-B human act. The information text states that the study does not replace care in an acute crisis, and gives the crisis block. Alternative: a scripted call to everyone, if EPM or the PI wants structured screening. Then add it to the staffing estimate (RSK-13); no code change.
+  riskIfWrong : medium
+  riskNote : If EPM asks for structured screening after submission, this is a staffing change and a komplettering, with no code change. With the default, 'no known acute risk' is a weaker criterion, and the PI must accept that explicitly.
+  effortSaved : About 65–85 clinician-hours if the default holds
+  whoAnswers : PI (protocol); EPM through the application
+===== 31
+  id : RDR-12 pt 3; plan §9.2; RDR-10 pt 4 (acute risk in the pre-consent call) (new, challenger missed item)
+  summary : The pre-consent call is made by a PI-delegated researcher (a coordinator), not a clinician. Nothing says how a non-clinician hands over if acute risk comes up.
+  affectsDesign : False
+  designImpact : None: nothing is stored except `not_proceeding` (REQ-ENR-004).
+  existingPractice : RDR-12 pt 3 (verified): 'If it comes up in the call, the clinician acts outside the platform per the safety SOP.' Directing a caller to 112, 1177 or akutpsykiatri is the standard step for non-clinical staff.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : A handbook step: the coordinator directs the person to 112, 1177 or akutpsykiatri. Where possible, the coordinator also makes a warm phone handover to the on-duty study clinician outside the system. Nothing is stored beyond `not_proceeding`. Change 'the clinician acts' in RDR-12 pt 3 to 'the caller acts'.
+  riskIfWrong : low
+  riskNote : SOP text only.
+  effortSaved : 0
+  whoAnswers : PI
+===== 32
+  id : RDR-10 pt 5 (records); REQ-SAF-005; WP12-T04; F-12
+  summary : Coded, append-only safety-contact, referral and harm records: destination and disclosure-ground codes with a legal-ground reference; seriousness, relatedness and outcome follow-up rows; harm ascertainment_source; no free text.
+  affectsDesign : True
+  designImpact : Needed for the referral routine (SRC-APP-06) and for harms reporting by arm (CONSORT 2025 item 15).
+  existingPractice : - CONSORT 2025 harms items (SRC-GUIDE-05).
+- CLAUDE.md 'no clinical free text'.
+- WP02-T03 append-only triggers are generic over the ledger list, which includes `safety.*` (verified, PC-18).
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as designed. The table layout is the implementer's choice; the analyst's one-table merge is withdrawn, because it saves nothing and complicates the no-free-text test. Make the legal-ground reference a fixed code list set per huvudman at G3 (JF-03(b) item), not free text.
+  riskIfWrong : low
+  riskNote : Unchanged design.
+  effortSaved : 0
+  whoAnswers : nobody (implementer); PI approves the code lists
+===== 33
+  id : RDR-10 pt 6; REQ-SAF-009; WP19-T10; G3 'Safety SOP signed'; PROC-safety-SOP
+  summary : A PI-signed safety SOP covering deterioration, SLA, deputy rota, escalation, the emergency route, orosanmälan, disclosure rules, pause and stop rules, the DMC decision, the pre-consent route and the ground per measure.
+  affectsDesign : False
+  designImpact : Not software; it sets the SLA values and the code lists.
+  existingPractice : - The application commits to 'en fastställd rutin' (SRC-APP-06).
+- E-14: EPM expects bifynd handling.
+- Employers' routines exist only if the employer is a vårdgivare (Q-08).
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Write one clinician handbook after the Q-08 answer at G0. It carries a short, research-specific emergency route of its own: direct the participant to 1177, akutpsykiatri or 112, with no assessment beyond that. This matches the conditions in the JF-01 narrowed question. Reference the employer's routines only for the mechanics of an orosanmälan.
+
+The handbook also covers:
+- feedback rules (Q-29 option 1) and the phrase list;
+- the review routine and SLA;
+- the ground table;
+- the deputy rota;
+- pause and stop rules;
+- the DMC decision;
+- the coordinator handover.
+
+The PI signs it at G3.
+  riskIfWrong : low
+  riskNote : Adopting a care employer's suicide-risk routine wholesale would frame the work as care, which counts as evidence against the research answer in JF-01. Hence the short research-specific route.
+  effortSaved : 2–4 person-days (PI and clinicians)
+  whoAnswers : PI
+===== 34
+  id : Q-13
+  summary : The feedback calendar, staffing and deputy rota, the SLA, pause and stop rules, and the DMC decision.
+  affectsDesign : True
+  designImpact : The calendar lives in ProtocolConfig, so any co-designed calendar works without code. The SLA values feed F-11.
+  existingPractice : - Application 'två gånger i veckan' (p.5).
+- The receipt promises weekday reading.
+- Small low-risk behavioural trials rarely appoint a DMC.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : Adopt:
+- feedback days 4, 7, 11, 14, 18, 21, 25, 28;
+- an SLA of 1 working day for inbound messages and 2 for assessments;
+- no DMC, with harms reviewed weekly by the PI (formally a huvudman-decision, default none).
+
+The calendar stays configurable for the co-design output (G3).
+  riskIfWrong : low
+  riskNote : Any change is a ProtocolConfig value plus a CHG.
+  effortSaved : 0.5 person-day of debate
+  whoAnswers : PI
+===== 35
+  id : Q-29 (no individual sleep-restriction advice); RDR-16
+  summary : May clinicians give individual sleep-window or time-in-bed advice in feedback?
+  affectsDesign : True
+  designImpact : Option 1 (no) keeps feedback educational, supports the research classification in JF-01, and supports not-MDSW (T5). Option 2 needs sleep-time collection, a new RDR and MDR re-analysis.
+  existingPractice : The application describes sleep content 'utifrån KBT-I:s grundprinciper' as one of three education areas.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep option 1, stated in the handbook and in the feedback delegation. Checked by the PI's monthly sample of the feedback history (RDR-05 pt 6 item).
+  riskIfWrong : low
+  riskNote : Option 2 would reopen JF-01 and RDR-01.
+  effortSaved : 0
+  whoAnswers : PI

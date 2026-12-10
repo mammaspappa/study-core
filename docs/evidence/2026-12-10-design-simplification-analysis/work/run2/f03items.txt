@@ -1,0 +1,216 @@
+===== 0 RC-19 | keep | nobody (VER by a named person) | risk low
+S: Study records are the controller's allmänna handlingar; no gallring without a decision; samråd; approved archive formats; research secrecy applies; Region rules apply only if a Region authority is huvudman.
+H: Keep as the field's constraint. State in RC-19 that secrecy follows from OSL 24:8 2nd paragraph with OSF 7 § and, for questionnaire answers, from 24:1. A named-person VER records which OSF 7 § row covers the CPF unit (the medical-studies row covers it as a forskningsinrättning). Region-specific parts stay conditional on Q-02.
+Saved: 0
+===== 1 JF-02 a–b | cut | nobody (statute); registrator applies | risk low
+S: Which damage test and duration apply; does secrecy cover the fact of participation; does it keep the promise that nothing individual reaches employers, unions or the funder, even on a TF request?
+H: Remove from the legal order. Record in regelverk-forskning.md (WP19-T08): participation is a personal circumstance traceable to the person; an identified-data request from an employer, union or the funder is refused under 24:8 (and 24:1 for questionnaire answers); release only under the 24:8 3rd-paragraph test. The registrator applies the huvudman's normal secrecy routine.
+Saved: ≈1 PD coordination; ≈1 lawyer-day avoided
+===== 2 JF-02 (i),(ii),(iv), c–g; RDR-21 pt 3; Q-23 (owner as deputy) | huvudman-decision | huvudman DPO and legal function (own assessment), signed by the controller signatory | risk medium
+S: Is disclosure to the IaaS host, the backup provider and the operator assignment (processor staff and owner with decrypting CLI) covered by OSL 10:2a and lag 2020:914?
+H: The controller writes its 10:2a assessment as one section of the controller DPIA input (WP19-T06), filled from the eSam checklist, recommended default 'covered' for (i) and (iv). Conditions: Swedish hosting; DPA confidentiality clause; decrypting commands only on a recorded controller instruction, output encrypted to the controller's key; named operators with no study role; access logged. State that (ii) is no disclosure while the backup key never reaches the backup provider. d: lag 2020:914 3 § covers the owner as subcontractor under the same conditions. Merge the G3 criterion 'OSL outsourcing opinion received' into 'controller DPIA signed, with its 10:2a section'. Redo it on a provider change in the §13 Kritisk-Studie CHG (answers g).
+Saved: ≈2–3 PD coordination; ≈3–5 lawyer-days avoided
+===== 3 JF-02 h; Q-03 (role separation) | robust-design | owner (staffing); huvudman (contracts) | risk medium
+S: Does the operator assignment stay purely technical if Klara Psykiatri staff also hold study or care roles, or if referrals are journaled at Klara?
+H: Two contracts and two person sets. (1) Operator DPA: named ops staff with no study or care role and no web-staff study capabilities. (2) Any clinical-services assignment for clinicians, made by the huvudman, so they take part in the authority's activity under OSL 2:1, with no production access or CLI rights. Enforce in the capability matrix (REQ-STU-003) and the access review. Works whether or not clinicians are Klara staff (Q-08).
+Saved: ≈1 lawyer-day avoided; adds ≈0.5 PD of contract wording
+===== 4 JF-02 (iii) | robust-design | huvudman DPO (records the basis); 46elks (letter A, F02) | risk medium
+S: Is SMS through 46elks (outbound content, delivery reports, stored inbound bodies) a disclosure, and on what OSL basis?
+H: The controller's 10:2a section names 46elks, with OSL 10:2 as the alternative basis, and records the content minimisation already designed: only neutral text and a link go out, so 46elks learns only that a number receives study SMS. The secrecy basis then does not wait for 46elks. Art. 28 terms and inbound deletion stay with JF-16 (F02 field, letter A).
+Saved: ≈1 lawyer-day avoided
+===== 5 RSK-09 (OSL-outsourcing part) | simplify | huvudman DPO | risk low
+S: Legal uncertainty on OSL outsourcing, mitigated by opinions commissioned at G0.
+H: Re-word the OSL part of the mitigation: 'controller DPIA carries the 10:2a section (preliminary at G0, signed by G3); role separation per JF-02 h; fallback RDR-21 pt 3'. Drop 'opinion commissioned' for the OSL part. The journal-duty, minors and 4 kap. 3 § parts of RSK-09 belong to other fields.
+Saved: ≈0.5 PD
+===== 6 JF-06 e (records-law part); RDR-15 pt 5; REQ-WDR-005; REQ-WDR-007 | robust-design | huvudman DPO; controller signatory | risk low
+S: When can an erasure request for allmänna handlingar be granted, and must erasure carry both a DSR decision and a gallring basis?
+H: Keep the decision row plus gallring reference. Remove the records-law part of JF-06 e from the paid order. The controller signatory confirms the refusal wording in the notices from the EPM template after DPO consultation (consistent with the F02 field).
+Saved: ≈1–2 lawyer-days avoided
+===== 7 Q-36; RDR-15 erasure footprint vs PDL 3 kap. 14 § (new) | robust-design | huvudman (JF-01, care field); nobody for the build | risk medium
+S: If JF-01 (due G2) finds clinician feedback is care, fb.feedback_body and free text in safety records may be journalhandlingar, which may not be made unreadable; Q-36 fixes the erasure footprint at G1, before JF-01, and makes feedback bodies 'Unreadable'.
+H: In the G1 schema, leave fb.feedback_body and safety free text out of the erasure scope until JF-01 is answered. Under the plan's per-person keys, encrypt them under a key that erasure.apply() does not destroy; under the F02 field's proposed participant-scoped overwrite path, exclude them from the overwrite map. If JF-01 says 'not care', add them to the scope by a CHG.
+Saved: adds ≈0.5–1 PD
+===== 8 JF-07 (a, b, d, f, g) | simplify | Regionarkivet (samråd); registrator | risk low
+S: Which system records are allmänna handlingar; which BG-plan or KI rows cover each type; end-package format; destruction-record content; does PDL retention apply?
+H: a: answer from TF 2:6, 2:9 and 2:13 st 2 (backups excluded); ask the registrator only about processor-only technical logs. b: map the database as Databas/Primärdata plus Samtycken plus Kod- och variabellistor; the rest goes to the reduced gallringsframställan. d: CSV and text per the REQ-DAT-012 item. f: the destruction record follows Regionarkivet's template in the decommissioning samråd. g: retention is consistent under either JF-01 answer because the BG frist is at least as long as PDL 3:17; the erasure conflict is handled in the Q-36 item. Remove JF-07 from the legal order except c.
+Saved: ≈1–2 PD
+===== 9 JF-07 c; Q-17(b) prospects; REQ-ENR-005; gallringsframställan row A; G3 criterion Q-17(b) | keep | huvudman (decision); Regionarkivet (tillstyrkan, SQ-19) | risk medium
+S: A gallringsbeslut for identifying data of prospects who never join, tillstyrkt before the first prospect is recorded, or a milestone criterion in the notices.
+H: Keep row A as a decision needed before G3 (archive rules are non-negotiable). Put SQ-19 in the first samråd request. Store for a decliner only coded status, channel code and month, with no reason (RDR-12 pt 2). Default window 3 months after 'not proceeding' or link expiry. Keep the milestone criterion in the notices so G3 does not hang on the decision date. Every executed row-A run goes into the off-host destruction register (REQ-OPS-011 item).
+Saved: ≈0.5 PD (smaller prospect record)
+===== 10 PROC-gallringsframställan rows B–N | simplify | Regionarkivet; arkivredogörare | risk low
+S: Thirteen further proposed gallring rows: unknown senders, technical fields, review items, audit log, telemetry, technical logs, backups/WAL/keys, lock dumps, 46elks copies, live DB after handover, allocation import file, key file, other DSRs.
+H: Split by when the decision acts. File A, B (unless the unknown-sender part of SQ-06 says Korrespondens), C, F and G with the introduction samråd. Move D, E, J, K, L, M and N to the G4 decommissioning framställan, each with 'struck if Regionarkivet confirms the Excerpter or Databas row'. Drop the backup and WAL part of H (TF 2:13 st 2); move key destruction (VM keys at decommissioning, the backup key when the last backup expires) into row K and the destruction record. Drop I (no lock dumps).
+Saved: ≈1–2 PD reconciliation; shorter first filing on the RSK-25 path
+===== 11 JF-14; RDR-21 pt 4 | assume-default | huvudman DPO (objection only) | risk low
+S: Is it compatible with GDPR and arkivlagen that erasure or gallring takes effect in Object-Lock backups only when the lock expires, and how long may the lock be?
+H: Assume: erasure and gallring take effect in backups at expiry; lock period 90 days, stated in the DPA and DPIA; every restore path, local server backups included, re-applies the destruction register (REQ-OPS-011); the destruction record states the last backup expiry date (c). Backups need no gallring row (d). Prefer a Swedish S3 with Object Lock; otherwise the controller's 10:2a section covers the EU provider, which holds ciphertext only (f). Remove from the legal order.
+Saved: ≈1–2 PD; ≈1–2 lawyer-days avoided
+===== 12 REQ-OPS-011; WP05-T12 (off-host register) | keep | nobody | risk medium
+S: Every restore or PITR re-applies the erasures in an off-host append-only register; a drill proves it. It does not cover executed type-level gallring (row A).
+H: Keep and extend: the register records every executed retention.apply() and erasure.apply() run (decision reference, scope selector, time), so it becomes the destruction register the F02 field also proposes. restore.sh, pitr-restore.sh and any local-backup restore re-apply it before reopening. The drill shows that a participant erased and a prospect gallrad after the restore point stay gone. Drop the lock-dump reconciliation.
+Saved: net +0.25 PD (+0.5 for gallring runs, −0.25 for no dump reconciliation)
+===== 13 RSK-19 | simplify | huvudman DPO | risk low
+S: Erasure versus immutable ledgers and Object Lock.
+H: Mitigation: decision-referenced erasure, destruction register re-applied on every restore, backups expiring at 90 days. Remove the lock-dump branch. If the F02 field's overwrite path is adopted, the residual-ciphertext analysis also goes.
+Saved: ≈0.5 PD
+===== 14 Q-17(a) | assume-default | huvudman DPO (objection only) | risk low
+S: The Object Lock period and the retention criteria in the notices and the DPA, decided by G2.
+H: 90-day lock. Notice wording as drafted in WP19-T07 ('minst tio år efter att projektet har avslutats ... kan bevaras'), which matches the BG frist and keeps preservation open. Adopting these defaults meets the G2 criterion.
+Saved: ≈0.5 PD
+===== 15 JF-17; RDR-21 pt 12 | confirm-fact | Regionarkivet; huvudman if the answer is utlån | risk high
+S: Is Klara Psykiatri's operation and storage of the system 'utlån till privat aktör' under RS 2019-0549 §2.8, which needs a regionfullmäktige decision?
+H: Ask Regionarkivet in the G0 samråd request and present both readings: the literal §2.8/§2.9 text, and the TF 2:21-footnote reading with prop. 2022/23:97 pp. 16–17 and the authority's retained access, export and gallring rights. Record the answer with the tillstyrkan. No paid opinion: an outside lawyer cannot bind the Region's reading of its own riktlinje. If the answer is utlån, the controller picks a fallback (huvudman-decision): (1) regionfullmäktige decision; (2) authority hosting, Klara as developer only; (3) KI as forskningshuvudman under Q-02, which takes RS 2019-0549 out of scope. Replace the G3 criterion 'utlån opinion received' with 'Regionarkivet's answer recorded, and the fallback chosen if utlån'. Rewrite samrådsunderlag §8, which now routes the question to a legal opinion.
+Saved: ≈2–4 lawyer-days avoided
+===== 16 RSK-24 | simplify | Regionarkivet (via JF-17) | risk low
+S: Processor operation turns out to be utlån, so a fullmäktige decision is needed and cannot be had before G3.
+H: Keep RSK-24 at its current rating until Regionarkivet's answer is recorded. No separate action: it points to JF-17's answer and lists the three fallbacks (fullmäktige decision, authority hosting, KI as huvudman).
+Saved: ≈0.5 PD
+===== 17 JF-18; Q-38; PU-10 | confirm-fact | registrator | risk medium
+S: Which study records must be registered under OSL 5 kap.; when an SMS counts as inkommen; can the system's ledgers be the register?
+H: First store both the provider's created time and the system receipt time on inbound_message (today only received_at), so b needs no answer before the build. Then ask the registrator at G0 (PU-10): is the project one ärende; are the ledgers the register; are templated programme SMS and delivery receipts of 'ringa betydelse' under 5:1 st 4 (they may not be, as they are fidelity data). Default yes. Remove JF-18 from the legal order. If the registrator refuses the ledgers, the controller decides the workaround; a lawyer cannot change the registrator's call.
+Saved: ≈1–2 lawyer-days avoided; +0.1 PD for the extra timestamp
+===== 18 REQ-DAT-014; WP16-T09; IPS F-31 | defer | registrator | risk low
+S: Register extract (record ID, type, direction, time; no content or identity) with an audit row, only if the registrator accepts the ledgers.
+H: Build at G3 only after the registrator's yes (PU-10), as an export profile under REQ-DAT-001's approved-export machinery rather than a separate register.extract capability. Until then, the operator runs the same query on a recorded instruction. No data-model change.
+Saved: ≈1–1.5 PD if not adopted; ≈0.5–1 PD if adopted as a profile
+===== 19 JF-19 | confirm-fact | Regionarkivet | risk low
+S: Is deleting the processor's copies after the archive package is transferred gallring that needs a gallringsbeslut; technical fields, 46elks copies and pilot data after avställning?
+H: Settle in the decommissioning samråd with the archive plan at G4 (SQ-07 moved there). Deletion already waits for Regionarkivet's written confirmation or a gallringsbeslut (G7). Remove from the legal order. d disappears if no separate pilot avställning is made; if the pilot runs on its own instance (RDR-21 pt 11, different controllers), that instance needs its own decommissioning samråd and gallring basis.
+Saved: ≈1–2 lawyer-days avoided
+===== 20 JF-20 | robust-design | nobody before G4 | risk low
+S: How the notices describe the storage period consistently with BG-plan 3.0, the ethics decision and the grant terms.
+H: Use the drafted formula ('minst tio år ... kan i stället bevaras'), valid under every answer to Q-40(a) and (b) and under KI. Sub-question e (gallring of identity in preserved unique material) goes to SQ-18 at G4. Remove from the legal order.
+Saved: ≈0.5–1 PD; ≈1 lawyer-day avoided
+===== 21 Q-40(a), Q-40(c) | assume-default | PI (a); Afa grant officer (c) | risk low
+S: Definition of projektavslut for frist purposes; retention terms in the Afa grant and the ethics decision.
+H: (a) Assume 2030-01-01 and record it in the G4 archive plan; drop 'Q-40 decided' from the G2 criteria and keep only 'notice wording uses the robust formula'. (c) Ask the Afa grant officer in the same e-mail as Q-20 and Q-25.
+Saved: ≈0.5 PD and one G2 decision
+===== 22 Q-40(b) | defer | PI and huvudman; Regionarkivet | risk low
+S: Is the RCT dataset unique or of value to future research, so that raw data are kept (bevaras) with a reason?
+H: Decide at G4 with the archive plan or at G7. Because the answer could make consents Bevaras, JF-21 assumes the worst case and gets SQ-05 answered before G3.
+Saved: ≈0.5 PD at G2
+===== 23 JF-21; Q-17(d); REQ-DAT-016; WP16-T10 | defer | Regionarkivet (SQ-05) | risk medium
+S: What is the original consent record, and must a PDF/A consent record per participant be rendered at consent time or at export?
+H: Now: the immutable ledger row (text version ID, SHA-256 of the text shown) is the original; export it as CSV with the approved texts as UTF-8 text. Keep SQ-05 in the first samråd request with a hard trigger: answered before G3. If Regionarkivet requires a record made at consent time, build the rendering before G3 (≈2–3 PD). If rendering at export is accepted, render deterministically from the ledger at G7 only if required.
+Saved: ≈2–3 PD if not triggered (PDF/A toolchain counted under REQ-DAT-012)
+===== 24 JF-22; RDR-18 pt 13 | assume-default | huvudman registrator | risk low
+S: Transfers of study records to KI or another authority (statistician exports, change of huvudman, the pilot/RCT exclusion query).
+H: (a, d) A pseudonymised export to a KI-employed statistician is disclosure of a copy after the huvudman's secrecy assessment, under a DTA classed Bevaras that also names the BG rows for the statisticians' analysis copies (Analyser/syntax, Resultat). (b) Assume no change of huvudman; handle any change by a §13 CHG with samråd. (c) Avoid by RDR-21 pt 11 option (a) or a single controller. Remove from the legal order.
+Saved: ≈1 PD; ≈1 lawyer-day avoided
+===== 25 RDR-18 pt 6; REQ-DAT-006; WP16-T05 (lock dumps) | simplify | PI (objection only) | risk low
+S: Encrypted, hashed database dumps at the T1 and final locks as processor-side integrity evidence, deleted only under a gallringsbeslut and reconciled with the erasure register.
+H: Drop the lock dumps outright, with no tagged backup. The hashed, receipted lock export, the append-only ledgers and the hash-chain anchors are the lock evidence. Remove 'lock dumps' from the G7 deletion criterion and from RSK-19.
+Saved: ≈1–2 PD; removes gallring row I and one reconciliation
+===== 26 RDR-18 pt 7; REQ-DAT-007; REQ-SEC-014; REQ-AUD-003 | keep | nobody | risk low
+S: No purge job, no app role with DELETE, deletion only through retention.apply()/erasure.apply() under a recorded two-person decision with a gallring reference; audit log kept until handover.
+H: Keep as is. Cheap, already specified, and holds under every archive answer and under either F02 erasure mechanism.
+Saved: 0
+===== 27 WP16-T06 (type-level gallring engine); ARK 2026/112 rules 5–6 | simplify | Regionarkivet (SQ-11) | risk low
+S: An engine that marks every information type with a frist and executes type-level gallring (dry-run/apply), overwriting hashes and codes.
+H: Make retention.apply() data-driven from retention-map.yaml (type maps to tables and columns plus a selector), one code path shared with erasure (fits the F02 overwrite path). During conduct, test and execute only row A and erasure; all other types are executed once at G7 by destroying the instance and keys under the decommissioning decision, recorded in the destruction record. Ask SQ-11 in the samråd. This meets rule 5 whatever Regionarkivet decides.
+Saved: ≈1–2 PD (hardcoding would save ≈1 PD more but fails rule 5 if the samråd applies it)
+===== 28 Q-17(e) | assume-default | Regionarkivet (objection only) | risk low
+S: Who executes a type-level gallring: the operator within a DPA deadline, or controller staff (ARK 112 rule 6 NOT).
+H: The operator executes within 5 working days of the controller's two-person-approved decision (DPA annex); the result is shown in web-staff; the departure from the 'bör' is recorded in the samråd.
+Saved: ≈0.5 PD
+===== 29 RDR-18 pt 8 formats; REQ-DAT-012; WP16-T07; Q-17(c); G3 proof-export criterion | simplify | Regionarkivet (leveransspecifikation, SQ-02/03) | risk low
+S: Decrypted archive export in ARK 92 formats: XML with an approved schema or pipe-CSV; PDF/A level a with veraPDF; UTF-8 text; SHA-256 manifest; readability test; proof export on synthetic data before G3.
+H: Structured data as pipe-CSV in UTF-8, a column-description CSV per table, clear-text codes in the same row; free text as UTF-8 .txt by object ID; SHA-256 manifest as CSV. An export test fails if '|' or '¤' occurs in any field; the replacement rule is in the column description. No XML schema and no in-app PDF/A: approved texts go out as UTF-8 text; protocol, approvals and decisions are converted in the authority's diarium with its standard tools. 'No XML' covers step 1 (delivery to the authority's own archive); step 2 to Regionarkivet follows the leveransspecifikation, possibly an XML envelope, so obtain it (SQ-02) before the G3 proof export. Keep the readability test and the synthetic proof export before G3. Under KI, convert to SIARD only if KI requires it (G4).
+Saved: ≈5–8 PD (XML schema ≈2–3; in-app PDF/A level-a generation and veraPDF in CI ≈3–5)
+===== 30 REQ-DOC-009; WP18-T10; ARK 2026/112 rule 4 | simplify | nobody | risk low
+S: Schema document with information model and retention map at each release tag, rendered to PDF/A; catalogue test that every table and column has a COMMENT.
+H: Keep the COMMENT catalogue test (it feeds the column descriptions). Generate the schema document as CSV (tables, columns, types, relations, comments) plus a plain-text model description. Convert once to PDF at G4 and G7 for the samråd with a standard tool, not in CI on every tag.
+Saved: ≈0.5–1 PD (toolchain counted under REQ-DAT-012)
+===== 31 RDR-18 pt 11; REQ-DAT-015; WP02-T11 (retention map) | simplify | Regionarkivet (samråd) | risk low
+S: 31-row retention table and a versioned retention-map.yaml mapping every table and column group to a BG row or gallringsbeslut, rendered as CSV and PDF/A; catalogue test.
+H: Keep the YAML and the 'every table mapped' catalogue test with about 11 coarse types: Databas/Primärdata; Samtycken; Kod- och variabellistor (codebook, column descriptions); prospects (row A); unknown senders (row B); technical and security fields (row C); audit log (row E); staff accounts and access; configuration and method (Bevaras); DSR, erasure requests and gallring documentation (Bevaras); feedback bodies and safety free text flagged pending JF-01. Render as CSV only. Keep the 31-row table as background evidence, not a maintained artefact.
+Saved: ≈1–2 PD over the project
+===== 32 RDR-18 pt 8 handover; REQ-DAT-008; WP20-T04; G7 criteria | keep | huvudman arkivansvarig; Regionarkivet | risk low
+S: Two-step handover, controller receipt, decommissioning samråd, deletion only under a gallring basis, destruction record.
+H: Keep (non-negotiable if Region; KI equivalent otherwise). One decommissioning decision covers the live DB, technical fields, keys and the instance; backups expire. The destruction record uses Regionarkivet's or KI's template and records key destruction (moved from row H) and the last backup expiry date. Remove 'lock dumps' from the G7 criterion.
+Saved: ≈1–2 PD
+===== 33 RDR-18 pt 9; REQ-DAT-011 | keep | nobody | risk low
+S: OSL, TF and Art. 15 requests handled by the controller's registrator; the processor supplies a per-participant extract on instruction.
+H: Keep (cheap; reuses the export path). Add to the DPA annex a processor turnaround of at most 2 working days for extracts supporting TF and OSL requests, matching REQ-WDR-005 for DSRs.
+Saved: 0
+===== 34 RDR-18 pt 12; Q-37; WP19-T15; samrådsunderlag-regionarkivet.md; G0 criterion 15; G3 tillstyrkan criterion | keep | huvudman arkivansvarig; Regionarkivet | risk medium
+S: Samråd with Regionarkivet on introducing the system (requested at G0, tillstyrkt before any study record at G3) and on decommissioning (archive plan at G4), plus samråd before storage, huvudman or operating-arrangement changes.
+H: Keep (non-negotiable if Region). One request covering both sub-studies and the operating arrangement, sent as soon as Q-02 lands, before 2027-01-31 if possible. Rewrite §8 to put the utlån question to Regionarkivet (JF-17). Trim §9 (PROC-samråd-questions). For later changes, the §13 archive check records the arkivansvarig's yes/no rather than presuming a samråd for each DB major-version upgrade.
+Saved: ≈0.5 PD (draft exists); faster handling
+===== 35 PROC-samråd-questions SQ-01…SQ-20 | simplify | Regionarkivet | risk low
+S: Twenty questions to Regionarkivet in samrådsunderlag §9.
+H: First request: SQ-01, -02, -03, -04, -05, -11, -12, -13, -19, the unknown-sender part of SQ-06, the JF-17 utlån question with both readings, and the Q-37 question on staff accounts and release approval in production before tillstyrkan. Defer to the G4 decommissioning samråd: SQ-07 (with rows J–L), -08, -09, -10, -14, -15, -16, -17, -18, -20 and the rest of SQ-06.
+Saved: ≈0.5–1 PD; shorter Regionarkivet review on the RSK-25 path
+===== 36 RSK-25 | keep | Regionarkivet | risk medium
+S: Regionarkivet's tillstyrkan is not received by G3, so production cannot hold study records.
+H: Keep. Add an immediate confirm-fact: phone or e-mail Regionarkivet's samråd function in December 2026 on typical lead time and on whether staff accounts and release approval in production before tillstyrkan are acceptable.
+Saved: 0
+===== 37 RDR-21 pt 13; WP19-T05 (archive clauses) | keep | huvudman legal function | risk low
+S: DPA and operator agreement carry the ARK 112 clauses: controller owns all data, metadata, logs and timestamps; export at any time and at contract end; owner label; gallring only on the controller's decision; custody limited to the term; sub-processor copies covered.
+H: Keep, as a one-page archive annex to the controller's standard PUB-avtal (confirm whether the Region template already has archive clauses), not a bespoke DPA.
+Saved: ≈0.5–1 PD
+===== 38 Q-39; PU-11 | defer | huvudman arkivansvarig | risk low
+S: Custody of the archive package 2030 to about 2040: system, access, search without studyctl, gallring at each frist, when Bevaras records go to Regionarkivet, cost.
+H: The G4 archive plan states the two-step default (full package to the authority's own storage; Bevaras records to Regionarkivet under a leveransöverenskommelse when no longer needed). The controller confirms custody at G7 handover planning (trigger: final-lock scheduling, about 2029-09). Pipe-CSV with study-code columns is searchable with ordinary tools.
+Saved: ≈0.5 PD
+===== 39 WP19-T16; informationsredovisning-underlag.md; G3 informationsredovisning criterion | simplify | arkivredogörare | risk low
+S: Input to the controller's informationsredovisning before G3, updated by every Kritisk-Studie change touching information types, systems, storage or gallring.
+H: Hand the arkivredogörare a one-page entry in their template at G3, updated at G4 and G7 and on a storage change via §13, not on every Kritisk-Studie CHG. Note in it that records the research team keeps outside the system (coordinator notes, e-mails, paper) are covered by the controller's normal routine.
+Saved: ≈1 PD over the project
+===== 40 WP19-T12 (archive plan as preservation strategy); G4 archive-plan criterion | simplify | huvudman arkivansvarig | risk low
+S: Archive plan written as a preservation strategy, drafted by G3 and final at G4.
+H: A 2–3 page plan at G4 in Regionarkivet's or KI's template: package contents, CSV and text formats, readability test, handover timeline, deletion steps. No G3 draft beyond the samråd underlag.
+Saved: ≈1–2 PD
+===== 41 REQ-OPS-013; WP20-T06 (web archiving) | simplify | nobody | risk low
+S: Capture public study pages as WARC/WACZ at each change and before the post-close redirect, plus each release's participant token pages on staging.
+H: Region huvudman: capture the public pages only, with one documented tool at each change and before the redirect. Participant pages: per-release screenshots on staging for CONSORT-EHEALTH (content is also in the item catalogue). SQ-14 (accepted capture format) waits for G4; captures made earlier are kept as-is. Under KI, follow KI's rule.
+Saved: ≈0.5–1 PD
+===== 42 WP20-T07; G5 pilot-archive-package criterion; ARK 2026/112 rule 7; SQ-12 | defer | Regionarkivet (SQ-12); huvudman (Q-02) | risk low
+S: Pilot avställning: deliver and receipt the closed pilot's archive package before G5.
+H: Keep the per-sub-study export. If pilot and RCT share one controller and instance, make no separate pilot delivery unless Regionarkivet asks (SQ-12) and remove the G5 criterion; the G7 package covers the pilot. If Q-02 gives different controllers, keep WP20-T07 and the G5 criterion: the pilot instance needs its own delivery, decommissioning samråd and gallring basis.
+Saved: ≈2–3 PD plus one gate criterion (single-controller case only)
+===== 43 PROC-archive-check (plan §13); WP20-T02 | keep | huvudman arkivansvarig | risk low
+S: Every CHG touching storage, records routines, retention, archive format, the huvudman or the operating arrangement records the arkivansvarig's samråd yes/no; a DB major-version migration or hosting move records a readability check.
+H: Keep (non-negotiable and cheap). The arkivansvarig's yes/no decides whether a samråd is needed.
+Saved: 0
+===== 44 REQ-OPS-014 | keep | nobody | risk low
+S: Incident and outage log kept by the operator outside the system as CSV with a column description; delivered in the archive package.
+H: Keep as specified; apply the same separator test as the export. Its BG class (Loggböcker) is an SQ-06 detail deferred to G4.
+Saved: 0
+===== 45 W-19 | defer | nobody | risk low
+S: Dir. 2026:116 inquiry on TF, allmänna handlingar, AI and cloud services (report due 2027-11-15).
+H: Remove the action to ask the registrator about processor-only records. One look at the report at G7, only if it proposes ordinary-law (OSL) changes.
+Saved: ≈0.5 PD
+===== 46 W-14 | defer | KI archive (if KI) | risk low
+S: Riksarkivet: RA-FS 2009:2 repealed and RA-FS 2009:1 amended from 2027-02-01; relevant only if KI is huvudman.
+H: Check only if Q-02 lands on KI, at G4 when the format is agreed. CSV converts to SIARD if KI requires it.
+Saved: ≈0.5 PD
+===== 47 W-15 | defer | nobody | risk low
+S: EHDS secondary use of archived study data from 2031.
+H: One check at G4 when the archive format is agreed.
+Saved: ≈0.25 PD
+===== 48 PROC-G0-legal-order (secrecy and archive part); G0 legal-opinion criterion; G3 'OSL opinion received' and 'utlån opinion received' | simplify | huvudman DPO and legal; Regionarkivet; registrator | risk medium
+S: G0 requires commissioning paid opinions on OSL outsourcing, erasure of allmänna handlingar, utlån and registration; G3 requires the OSL and utlån opinions.
+H: G0 criterion for this field: the controller DPIA input carries a preliminary 10:2a section (JF-02); the utlån and registration questions are sent to Regionarkivet and the registrator (JF-17, JF-18); the erasure wording is confirmed by the controller signatory after DPO consultation (JF-06 e). G3: 'controller DPIA signed with its 10:2a section' and 'Regionarkivet's answer on utlån recorded'. No paid escalation for JF-17 or JF-18, because the Region's own bodies decide; a paid opinion only if Klara cannot staff the JF-02 h separation and the huvudman wants one.
+Saved: ≈10–18 lawyer-days avoided across JF-02, JF-06 e, JF-14, JF-17–JF-22 (sum of the items, not additional)
+===== 49 PROC-arkivansvar (G0 criterion 14; PU-09; BG-plan 3.0 §5) | huvudman-decision | huvudman (both parties if KI–Region) | risk low
+S: Archive responsibility settled in a signed agreement before project start; arkivansvarig and arkivredogörare named.
+H: A signed archive-responsibility clause in the roles memo or the KI–Region collaboration agreement at G0, with the default 'the forskningshuvudman named in the ethics application holds archive responsibility', whoever administers the funds. If signed after 2027-01-01, record that no study record existed before signature. Name the arkivansvarig and arkivredogörare.
+Saved: ≈0.5 PD
+===== 50 PROC-delegation (G0 criterion 18) | keep | huvudman | risk low
+S: The controller's delegation reference covers samråd requests, the gallringsframställan, gallringsbeslut and the leveransöverenskommelse.
+H: Keep: one line in the roles memo citing the delegationsordning paragraph.
+Saved: 0
+===== 51 Q-22 (archive-cost part) | defer | Regionarkivet | risk low
+S: Regionarkivet's charges, archive storage 2030 to about 2040, PDF/A tooling and web capture costs.
+H: Move SQ-15 (fees) to the G4 decommissioning samråd; fees arise only at delivery from 2030. Storage of a few hundred MB of CSV is negligible; PDF/A tooling is no longer needed.
+Saved: 0 (shortens the first request)
+===== 52 G4 archive criteria (format agreed; gallringsframställan for remaining NOT COVERED types; archive plan for the decommissioning samråd) | simplify | Regionarkivet | risk low
+S: Archive format agreed, remaining gallring rows filed and archive plan submitted at G4.
+H: Format agreement becomes a confirmation of pipe-CSV plus text, answered via SQ-02/03/04 by G2, with the step-2 metadata envelope taken from the leveransspecifikation. The G4 framställan carries rows D, E, J, K, L, M, N unless struck. Archive plan per the WP19-T12 item.
+Saved: ≈0.5 PD
+===== 53 PROC-avgränsning (RS 2019-0549 §2.5; ARC-18) (new) | assume-default | huvudman registrator or arkivredogörare | risk low
+S: The study-core repository (developer's working copy) holds controller records (signed RDRs, gates.json, rdr-01-status.json, VER and approval records); RS §2.5 requires non-official material to be kept apart from archive records.
+H: One paragraph in the roles memo: the repository is the developer's working copy; each signed or final controller document is delivered to the controller as PDF at its gate and registered there (conversion to an archive format is the diarium's routine); the archive package draws on the controller's copies; Klara's internal operations material is not part of the study archive; one instance per controller (RDR-21 pt 11) keeps controllers' archives apart.
+Saved: adds ≈0.25 PD

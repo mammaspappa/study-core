@@ -16,9 +16,11 @@ These are the deliberations behind `docs/regulatory/design-basis-method.md` and 
 
 - **`review-wf_6cbe854f-091/` and `fix-verification-wf_23078995-a92/`.** Every agent's returned result, verbatim from the workflow journal. Each agent has a raw `.json` file and an `.md` rendering, and `index.md` lists the agents with their tools.
 - **`review-findings-48.json`.** The 48 findings of the first review, each with the verifier's verdict, reason and refined fix. The fix-verification agents worked from this file.
-- **`probes/`.** The working files of the fix-verification agents:
+- **`probes/`.** The working files of the review and fix-verification agents:
   - the closure checker's note on each finding (`f00.txt`–`f47.txt`);
   - the throwaway TypeScript probes the agents ran against the guard to reproduce each gap (`probe*.ts`; `fresh/` holds the fresh pass's probes).
+
+  - the probes the first review's guard reviewer and guard verifier wrote (`review-wf/review-guard/` and `review-wf/verify-guard/`). `verify-guard/lib/basis.ts` is the verifier's own edited copy of the guard, used to test its refined fixes; it is not the committed guard.
 
   The probes were run once at the time. They are not part of the test suite.
 

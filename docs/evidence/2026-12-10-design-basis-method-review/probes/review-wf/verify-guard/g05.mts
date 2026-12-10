@@ -1,0 +1,10 @@
+import { p, entry, register, idx, parseDbrEntries } from "./common.mts";
+const reg = register([entry("DBR-001", { Readings: "A | B" })], [idx("proposed")]);
+p("unescaped pipe", reg); console.log(" stored:", JSON.stringify(parseDbrEntries(reg).entries[0]?.fields.get("Readings")));
+p("template why text", register([entry("DBR-001", { "Why no further answer was sought": "practice: the practice and its strength; robust-design: the readings it covers; stricter-reading: \"the five criteria hold\" (see Criteria); practice-lenient: why the stricter reading is not minor" })], [idx("proposed")]));
+p("template evidence text", register([entry("DBR-001", { Evidence: "Paths under evidence/ or URLs with retrieval date, each with a short verbatim quote" })], [idx("proposed")]));
+p("template question", register([entry("DBR-001", { Question: "The question as it was open, with its IDs (JF-nn sub-question, Q-nn, RDR-nn pt n, REQ-…)" })], [idx("proposed")]));
+p("template design", register([entry("DBR-001", { Design: "REQ, WP, RDR and test IDs that implement it" })], [idx("proposed")]));
+p("autolink", register([entry("DBR-001", { Evidence: "<https://www.epm.se/vagledning> (retrieved 2026-12-10): \"…\"" })], [idx("proposed")]));
+p("br", register([entry("DBR-001", { Readings: "A (lenient)<br>B (strict)" })], [idx("proposed")]));
+p("history with <placeholder text>", register([entry("DBR-001", { History: "2026-12-10 proposed (…)" })], [idx("proposed")]));

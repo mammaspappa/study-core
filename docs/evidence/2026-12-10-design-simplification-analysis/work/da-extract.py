@@ -1,8 +1,9 @@
-"""Extract every agent result of workflow run wf_49e893ec-6e7 from its journal.
+"""Extract every agent result of a workflow run from its journal (run ID = the journal's folder name).
 Usage: python3 -I da-extract.py <journal.jsonl> <outdir>"""
 import json, os, re, sys
 
 jpath, out = sys.argv[1], sys.argv[2]
+run = os.path.basename(os.path.dirname(os.path.abspath(jpath)))
 os.makedirs(out, exist_ok=True)
 
 def cell(v):
@@ -47,7 +48,7 @@ for e in events:
     elif e.get('type') == 'result':
         results[e['agentId']] = e
 
-index = ['# Agent results: workflow run wf_49e893ec-6e7', '',
+index = [f'# Agent results: workflow run {run}', '',
          'Every agent\'s returned result, extracted verbatim from the workflow journal. '
          '`.json` is the raw result; `.md` is the same data rendered as tables. '
          'Agents are numbered in start order.', '',
@@ -67,7 +68,7 @@ for n, s in enumerate(started, 1):
     tools = r.get('toolsUsed') or []
     tools = sorted(set(tools)) if isinstance(tools, list) else tools
     md = [f'# {label}', '',
-          f'- Workflow run: wf_49e893ec-6e7', f'- Phase: {s.get("phase","")}',
+          f'- Workflow run: {run}', f'- Phase: {s.get("phase","")}',
           f'- Agent ID: {aid}', f'- Tools used: {", ".join(tools) if isinstance(tools, list) else tools}',
           '- Content: the agent\'s returned result, verbatim (raw JSON beside this file).', '']
     md.append(render(res) if not isinstance(res, str) else res)

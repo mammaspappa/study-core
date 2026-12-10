@@ -1,0 +1,208 @@
+===== 0 RDR-14 pt 1; Q-11 (strata, block sizes, max_t0_to_allocation_days); REQ-RND-008; REQ-RND-009; F-18; WP14-T06
+PROPOSAL: robust-design | risk: low | who: PI with the list generator (G4 entry)
+SUMMARY: Allocation uses stratified permuted blocks of varying size (no size 2), with at most 4 strata built from self-reported gender plus an optional 16–19/20–25 age band. Web-staff derives the stratum from the T0 gender answer at baseline_complete and freezes it after allocation. Baseline may be at most 14 days old at allocation.
+HANDLING: Build the generic identity.participant.stratum_code that alloc.assign() reads, and the pg_depend test (REQ-RND-008), now. A single value 'ALL' is valid, so the build fits any randomisation plan. Cut the age-band branch from REQ-RND-008/009, F-18 and ProtocolConfig. Recommended default for the randomisation plan: gender only, small categories merged, at most 3 strata, because the application promises sex-specific analyses. Ask for the strata choice at G4 entry (2027-10-01), before WP14-T06 is built. If the plan chooses 'ALL', WP14-T06 (derivation, merge rule, freeze trigger) is not built, and gender becomes a covariate in the SAP. Block sizes (varying, never 2) and max_t0_to_allocation_days = 14 stay parameters in a 1–2 page randomisation plan.
+===== 1 RDR-14 pt 2; Q-11 (roles); Q-28 (KTA part); plan §3 rows 'Randomisation statistician (unblinded)' and 'Trial statistician (blinded)'; G4 'Randomisation statistician's randomisation plan'; G5 'Allocation list hash in the TMF'
+PROPOSAL: confirm-fact | risk: low | who: PI
+SUMMARY: The plan assumes two statisticians: an unblinded randomisation statistician (list, randomisation plan, reconciliation) and a different, blinded trial statistician.
+HANDLING: Ask the PI one question by G4 entry: who generates the list? Default: an independent person with no enrolment, eligibility, feedback or follow-up role. That can be a research-group member outside those tasks, or KTA, if KTA will produce a list file only; ask its price in the same e-mail (Q-28's KTA part is folded in here). The list generator uses a documented script and seed, writes the short randomisation plan and files the list hash in the TMF before upload. Rename the role 'list generator' in plan §3; it need not be a statistician. Whether the analysing statistician stays blind is part of Q-34.
+===== 2 RDR-14 pts 3–5; REQ-RND-001; REQ-RND-002; REQ-RND-003; REQ-RND-004; REQ-RND-005; I-07; RSK-07; G5 (list hash, staging OQ, two-person activation); WP14-T01…T04
+PROPOSAL: simplify | risk: low | who: owner (non-negotiable I-07); PI
+SUMMARY: Allocation is concealed inside the system. The list is imported with a SHA-256 commitment, a balance report and a second-person check. Arms sit in alloc.slot and are readable only through alloc.assign(), which runs inside the eligibility-confirmation transaction. There is no slot API, used slots are immutable, and nobody is re-randomised. A staging OQ runs at least 10,000 simulated allocations, a concurrency test and a separate leakage test. Activation needs two people.
+HANDLING: Keep alloc.assign(), I-07, grant-based concealment, the 10,000-allocation OQ and the concurrency test. Concealment is a trial-validity requirement, and allocating in the same transaction saves a hand-off per participant. Remove two duplicates: (1) The separate second-person check at import goes. Instead, the second person at the two-person activation compares the imported list hash with the hash the list generator filed in the TMF. (2) The separate staging leakage test goes. The existing catalogue grants test (REQ-RND-002) and the REQ-RND-004 integration test ('no API returns unused slots'), run against staging, serve as the OQ leakage evidence. Replacing in-system allocation with offline or KTA allocation is 'owner decision needed: touches non-negotiable I-07 (allocation runs only through alloc.assign())', not a cut.
+===== 3 RDR-14 pt 4 ('baseline is repeated'); REQ-RND-003; REQ-ASM-003; plan §8.1 sched.assessment_event (one per participant and timepoint)
+PROPOSAL: robust-design | risk: low | who: PI (protocol rule)
+SUMMARY: If baseline is older than max_t0_to_allocation_days, the plan says that 'baseline is repeated or the participant is excluded with a reason code'. It never says how a repeated baseline is stored.
+HANDLING: Model a repeat as a separate ProtocolConfig timepoint, `T0R`, with the same instruments and its own assessment_event and token, anchored on the eligibility call. Leave the original T0 rows unchanged. Stratum derivation and the eligibility view read the latest complete baseline. The export carries both baselines, and the codebook says which one is the analysis baseline. Add an exclusion reason code, `baseline_expired`, for the exclusion path. The PI decides by G4 whether repeating or excluding is the protocol rule; the build supports both.
+===== 4 RDR-14 pt 6; REQ-RND-006; WP14-T05; REQ-OPS-012 and WP20-T01 (monthly allocation reconciliation); RDR-14 residual risk; DPIA input
+PROPOSAL: simplify | risk: low | who: PI; owner (runbook)
+SUMMARY: An alloc.reconcile() report compares slots with allocations and gives days from baseline_complete to allocation by arm. It goes to the randomisation statistician monthly and at each lock, each time with a runbook and an evidence record.
+HANDLING: Run it on events instead of monthly. Run alloc.reconcile() via studyctl at these points: after the first ≈20 RCT allocations; after any deploy or CHG during enrolment that touches allocation, eligibility or strata; at mid-enrolment (≈80 allocations); and at the T1 and final locks. That is about 4–5 reports instead of about 9. Deliver each to the list generator only. Drop the monthly row from REQ-OPS-012 and WP20-T01. Update the RDR-14 residual-risk text and the DPIA input to name the new trigger points.
+===== 5 REQ-RND-007
+PROPOSAL: keep | risk: low | who: nobody
+SUMMARY: The pilot sub-study has one arm and no allocation.
+HANDLING: Keep. It is a configuration test.
+===== 6 RDR-14 pt 7; RDR-21 pt 11 (a)/(b); REQ-ENR-006; JF-15 (d); JF-22 (c); WP19-T06/T07 (option (b) notice and consent text)
+PROPOSAL: robust-design | risk: low | who: PI (protocol exclusion criterion); controller (instance choice, Q-02)
+SUMMARY: Pilot participants are kept out of the RCT. On a shared instance this is a phone-hash lookup. Otherwise it is either self-declaration, or a one-bit query that the pilot instance answers under an inter-controller arrangement with an OSL ground and a clause in the pilot consent text.
+HANDLING: Always ask '[PLATSHÅLLARE] Har du deltagit i pilotstudien?' in the RCT screening call, and record a yes as an exclusion with a reason code (REQ-ELG-003). Also run the phone-hash lookup when one instance hosts both sub-studies; this needs no extra build (see the WP20-T07 item on keeping the data it needs). Cut option (b), its consent clause, the inter-controller arrangement, JF-15 (d) and JF-22 (c). Decide by G2, as RDR-21 pt 11 requires, so that the pilot texts carry no hashed-number clause.
+===== 7 WP20-T07 (pilot avställning before G5); JF-19; REQ-ENR-006; RDR-18 pt 7
+PROPOSAL: robust-design | risk: low | who: controller's arkivansvarig with the PI (G4 archive plan)
+SUMMARY: The pilot is handed over to the archive (avställning) before G5. Removing pilot data from the live instance needs a gallring basis. If pilot identity data and phone hashes were removed before RCT enrolment closes, the phone-hash exclusion lookup would stop working.
+HANDLING: Record in the G4 archive plan that pilot avställning delivers a copy, and that pilot records stay on the live instance at least until G6 (enrolment closed). Any earlier gallring decision for pilot identity data names `phone_hmac` as a field that remains until G6. The screening question (item above) stays the primary control either way.
+===== 8 RDR-03 pt 1; RDR-03 pt 3; REQ-SCH-001; REQ-SCH-008 (crossover date fixed at allocation); SRC-APP-18
+PROPOSAL: keep | risk: low | who: nobody
+SUMMARY: Wait-list control. Both arms' plans are materialised at allocation. The crossover date (R + T1 window close + 1) is fixed at allocation, depends only on time and never on whether T1 was completed.
+HANDLING: Keep as planned.
+===== 9 RDR-03 pt 2(c); REQ-SCH-008 (hold/postpone, 7-day pre-start worklist); F-19; ProtocolConfig max_crossover_postponement_days; REQ-SCH-009 (overlap validation after maximum postponement); WP09-T06
+PROPOSAL: huvudman-decision | risk: medium | who: PI
+SUMMARY: For safety reasons, a clinician may hold or postpone a wait-list crossover. This needs a coded reason linked to a SafetyContact row and creates a crossover_hold deviation. A 7-day pre-start worklist is a queue_owner view, and timepoint windows are checked for overlap after the maximum postponement.
+HANDLING: The PI decides before the rct-1.0 freeze (2027-12-15) what a safety concern at crossover means in the protocol. Recommended default has two parts. (1) One clinician action, 'postpone crossover to date D', with D at most the fixed date + max_crossover_postponement_days. It re-runs the WP09-T01 crossover materialiser and records a coded reason, the SafetyContact link and a crossover_hold deviation. (2) If the clinician judges that the programme should not start at all, a clinician-initiated discontinuation is recorded through the withdrawal service. It gets its own channel and actor code, not the participant's pause channel, so CONSORT keeps it apart from participant pauses. There is no open-ended 'hold' state. Keep the plain 7-day worklist inside the I-05 test. If the wait-list promise is affected, add the chosen meaning to the departures table (REQ-GOV-012).
+===== 10 RDR-03 pt 2(d); REQ-SCH-018; F-29; WP09-T08; plan §13 'Applying an amendment to active participants'
+PROPOSAL: defer | risk: medium | who: PI (policy); owner
+SUMMARY: Pending rows can be migrated to a newly activated release or protocol version, independently of responses, for a cohort defined in advance. Each migrated row records release_before and release_after, and the migration cites a CHG.
+HANDLING: Keep release_id NOT NULL on every row (I-09) and the exposure export now. Default policy: a new release applies only to new activations. Do the crisis-block exception first (REQ-INT-012 item). Build WP09-T08 when the first approved Kritisk-Studie CHG must reach participants who are already active; in any case, take a build or no-build decision at G4 for rct-1.0. Keep the F-29 row in the IPS, marked 'not built until a CHG requires it'. That costs nothing, and building it later then triggers no T19 stop for a function missing from the IPS.
+===== 11 REQ-INT-012; RDR-10 pt 4; REQ-INT-002 (pages render only the frozen release); I-09
+PROPOSAL: robust-design | risk: medium | who: owner; PI (approves crisis-block versions)
+SUMMARY: Every participant page shows a versioned crisis-information block, but the block is pinned to each token's frozen release. A corrected crisis number or opening hours therefore cannot reach pages that active participants already hold, and RCT T2–T4 links stay open until about 2029-10.
+HANDLING: Version the crisis block separately from the content release. Every participant page renders the latest PI-approved crisis-block version, whatever the token's release, and records which version it showed (for example on the token_open row). Write this exception into RDR-03, RDR-10 and REQ-INT-002/-012 before the pilot-1.0 freeze (2027-06-15). Any change to the crisis block still follows change control and the ethics assessment (Kritisk-Studie).
+===== 12 RDR-03 pt 2 (exposure history); REQ-INT-002; I-09; REQ-DAT-002 (release-exposure history); REQ-ASM-004; RC-24
+PROPOSAL: keep | risk: low | who: nobody
+SUMMARY: Every outbox row, token, submission and consent carries its content release. Each participant's release-exposure history is exported, and corrections are made with invalidation rows.
+HANDLING: Keep. It is cheap, and it is the evidence for any report of changes.
+===== 13 REQ-DOC-007; WP18-T05 (release notes generated from CHG records); GC gate 'CONSORT item-10 change log'
+PROPOSAL: simplify | risk: low | who: owner
+SUMMARY: The CHANGELOG and release notes carry CONSORT-EHEALTH change notes, generated from the CHG records.
+HANDLING: Keep one hand-maintained table, 'Ändringar efter studiestart', in the CHANGELOG. Columns: date, release or tag, CHG id, cohort affected, reason and ändringsansökan reference. No generator.
+===== 14 RDR-09 pts 1–4; REQ-ASM-006 (re-sends); F-13; WP13-T04; IPS §2 tier-B list; plan §8.1 dedupe key asm:<participant>:<timepoint>:<send_no>
+PROPOSAL: huvudman-decision | risk: low | who: PI
+SUMMARY: Each timepoint invite goes once, when the window opens. An arm-masked list of open windows shows non-responders. Protocol-fixed re-sends (default 2) go only to non-responders, as batches a coordinator confirms, each with a ContactAttempt row and an audit row per participant.
+HANDLING: The PI decides once, for both sub-studies, before IPS v1.0 is signed at G2 (2027-03-31). Option A is the plan's human-confirmed batch re-sends to non-responders. Option B, recommended: two reminder SMS per timepoint, on window day +3 and +6, materialised at activation for every participant in both arms whatever they answered. They carry the invite's link and neutral wording ('[PLATSHÅLLARE] Om du redan har svarat kan du bortse från detta'). A consumed token shows the factual text that the form is already submitted. Option B is a protocol-scheduled F-03 send under RDR-03, needs no human confirmation and keeps tier A intact. If B is chosen, rewrite REQ-ASM-006, RDR-09 and the F-13 row, and describe the reminders in the system description. Keep the arm-masked open-window list for the T4 phone contact under either option.
+===== 15 RDR-09 pt 5 (RDR-09b contingency); G4 'RDR-09b decision taken from pilot data'
+PROPOSAL: defer | risk: low | who: PI; owner (non-negotiable)
+SUMMARY: RDR-09b is a contingency: automated reminders that ignore answer content and are identical in both arms, adopted if completion falls below an SAP threshold. It is decided at G4 from pilot data.
+HANDLING: Keep it deferred to G4. Trigger: pilot T1 completion below the threshold set in advance. If option B of the previous item is adopted, RDR-09b is probably never needed. A version that depends on responses is 'owner decision needed: touches non-negotiable "Nothing is sent by the system's own decision because of what, or whether, someone answered"'. The G4 decision must say which completion figures a single-arm pilot can inform.
+===== 16 RSK-18; RDR-09 pt 6; REQ-ASM-009; Q-10 (T2–T4 birth-year check); F-26; WP13-T06; REQ-ASM-006 (number confirmed before each follow-up window); RDR-15 pt 3 ('Avsluta deltagande' link with no one-time code)
+PROPOSAL: defer | risk: medium | who: PI (G4)
+SUMMARY: Two controls guard against recycled or shared phone numbers: a typed birth-year check on the T2–T4 start pages, and a coordinator confirming the number before every follow-up window and at the T4 contact attempt.
+HANDLING: Take F-26 out of the pilot-1.0 scope, since the pilot has no T2–T4. Make the RCT control a mandatory G4 decision for rct-1.0, not an 'if adopted'. Recommended default: build F-26 for T2–T4 in rct-1.0. That is the Q-10 default, and the salted hash can be written for every RCT prospect from G5. Replace routine per-window number confirmation with checks triggered by exceptions: a failed delivery report, an inbound 'wrong person' message, or a STOPP that matches several participants. Keep the T4 contact attempt. Fallback if the PI rejects the birth-year text: the coordinator confirms the number before T3 and T4 only (about 320 contacts). Exceptions-only checking is acceptable for T1 and T2.
+===== 17 Q-12 (1) and (3); REQ-SCH-009; REQ-ASM-008 (T1b); REQ-STU-001 (ProtocolConfig anchors, windows, shortened-T4 cut-off); REQ-ASM-007 (sickness-absence recall periods tile the timepoints)
+PROPOSAL: robust-design | risk: medium | who: PI
+SUMMARY: Open timepoint choices: the T2–T4 anchor (R or end of the intervention), the windows, max_resends, an optional wait-list T1b, the shortened-T4 cut-off and the estimands after crossover.
+HANDLING: Build the generic anchors and the optional T1b as planned. The PI fixes the anchor (default R), T1b on or off, and the estimand after crossover by G4 entry (2027-10-01). The recall wording and the hard-stop arithmetic are then settled before the rct-1.0 freeze (2027-12-15). A choice that departs from p.4 goes into the departures table (REQ-GOV-012).
+===== 18 Q-12 (2)
+PROPOSAL: confirm-fact | risk: medium | who: PI
+SUMMARY: Which timepoints the pilot protocol includes. Any timepoint after T1 must ship in pilot-1.0.
+HANDLING: Ask the PI one question at G0: does the pilot protocol include any timepoint after T1? Recommended answer: T0 and T1 only. T2–T4 are then qualified on staging for the RCT (WP18-T08).
+===== 19 RDR-18 pt 1; REQ-DAT-001; WP16-T01
+PROPOSAL: keep | risk: low | who: owner
+SUMMARY: A data manager requests exports in web-staff after MFA re-authentication. Unblinded runs and key-file runs also need a second approver. studyctl executes only approved runs, under app_export, records the hash and row counts, and encrypts the output to the controller's key. No exports run as worker jobs, there is no web download, and a catalogue test checks the export grants.
+HANDLING: Keep. Dropping the web-staff request form for single-approval runs (challenger S-06) saves almost nothing, because two-person runs need the same screen. The form also gives in-system evidence that the controller, not the operator, ordered each export of personal data (GDPR Art. 28(3)(a)).
+===== 20 RDR-18 pt 2; REQ-DAT-002 (long format, day offsets, codebook); REQ-DAT-009
+PROPOSAL: keep | risk: low | who: nobody
+SUMMARY: Datasets are pseudonymised, in long format and keyed by study code, with day offsets plus year-month instead of dates. A codebook is generated from the frozen instruments. A decryption failure on a row without a tombstone aborts the export.
+HANDLING: Keep.
+===== 21 RDR-18 pt 3; REQ-DAT-003; WP16-T03; RDR-18 pt 11 row 24; gallringsframställan row M; G7 'Final export and key file receipted'
+PROPOSAL: cut | risk: low | who: controller; owner
+SUMMARY: The key file links study code to name, phone and date of birth. It is a separate export, approved by two people and delivered only to the controller.
+HANDLING: Cut the separate key-file export kind. Identity goes to the controller only inside the archive extract: at pilot avställning, at G7, or in an on-demand archive export. Remove row M from the gallringsframställan and reword G7 to 'final export and archive package receipted'. Do this through the same archive-checked CHG as the lock dumps (T13), before the G0 samråd request (by 2027-01-31).
+===== 22 RDR-18 pt 4; REQ-DAT-004; WP16-T02; WP16-T08 (known-arms separation test); RSK-12; RDR-20 ('days since own programme start')
+PROPOSAL: simplify | risk: low | who: PI with the trial statistician
+SUMMARY: Exports come in three packages: a blinded outcomes package built from an allowlist with a masked arm label (A/B), a process package and an unblinded package. A golden-file test on a synthetic study with known arms fails if the presence or timing of any blinded variable alone separates the arms.
+HANDLING: Keep the allowlisted outcomes package with the masked A/B label; the data manager or the list generator holds the key. Keep the three package kinds: merging the process and unblinded packages would put every pilot process export behind two-person approval. In the blinded package, give timing relative to each timepoint's window opening, not to allocation, so it reveals no arm under any Q-12 anchor. Keep the cheap check 'no blinded variable is present for only one arm' inside the golden-file export test that WP16 needs anyway. Drop the distributional criterion ('presence or timing alone separates the arms') from REQ-DAT-004 and WP16-T08.
+===== 23 Q-34; G4 'Unblinding plan recorded'; SPIRIT 2025 items 24a and 24c
+PROPOSAL: assume-default | risk: low | who: PI and the trial statistician (only if they object)
+SUMMARY: When are arm codes revealed to the trial statistician, and what may be disseminated before the final lock? The plan's default reveals the arms only at the final lock (no later than 2029-11-15).
+HANDLING: Assume the following. The trial statistician learns the arms at the T1 lock, for the pre-specified primary analysis. The primary results may be published scientifically after the T1 lock. Dissemination aimed at participants, meaning the lay summary on the study page and any press release, waits until the final lock, because participants self-report T2–T4 until about 2029-10. For SPIRIT 2025 24a/24c, state: 'open trial; participants and clinicians know the allocation; no emergency unblinding procedure'. Record this in the SAP hand-off and the registry entry at G4. Revisit only if the PI or the statistician objects.
+===== 24 RDR-18 pt 5; REQ-DAT-013; F-28; G2/G3 operational adherence and feasibility definition; WP18-T06 (pilot technical validation report, progression metrics)
+PROPOSAL: keep | risk: medium | who: PI (definition at G3)
+SUMMARY: Per planned day and per feedback message, the process package records: planned; sent or missed (with system_caused); delivered; open events with user-agent class; submitted, with its lag; and items answered versus presented. Adherence and the >70% feasibility measure are computed offline. The pilot report gives progression metrics against pre-set thresholds.
+HANDLING: Keep, computed offline only. Small trim: one simple user-agent class rule (bot or not bot), and no codebook text on rate-limit traces.
+===== 25 RDR-18 pt 6; REQ-DAT-006; WP16-T05; G6 'T1 lock export … lock dump'; G7 final lock; gallringsframställan row I; samrådsunderlag SQ-07
+PROPOSAL: simplify | risk: low | who: controller (authorised representative); PI
+SUMMARY: There is a T1 lock and a final lock. Each produces a lock export with deviation counts by kind and arm, and an encrypted, hashed database dump kept by the processor as integrity evidence. The dumps may be deleted only under a tillstyrkt gallringsbeslut.
+HANDLING: A lock becomes an approved export run with its SHA-256, row counts and deviation counts by kind and arm, receipted by the controller. Drop the processor-side encrypted dump, its gallring handling (row I) and the erasure-register checks against it. Do this as an archive-checked CHG (T13 and the CLAUDE.md archive rule) before the G0 samråd request (by 2027-01-31), together with the key-file change. Take lock dumps out of SQ-07. The question itself stays, because it still covers backups, 46elks copies and the live database.
+===== 26 REQ-DAT-005; WP16-T04; F-22; REQ-ELG-003; REQ-ENR-005 (coded CONSORT counts of prospects who do not enrol)
+PROPOSAL: simplify | risk: low | who: owner
+SUMMARY: CONSORT counts come from one pure module covered by characterisation tests. It separates pause from leave_study and records declined consent. Exclusions carry mandatory reason codes.
+HANDLING: Keep the mandatory reason codes and the coded, non-identifying counts for declined and not_proceeding. Replace the separate counter module with one SQL view (or export query) over study.phase_transition, the withdrawals and the reason codes. Keep one characterisation test covering pause versus leave_study by channel. Counts split by arm exist only in the process or unblinded export. Any web-staff view shows only the flow before allocation and the allocation total. The data manager draws the flow diagram offline.
+===== 27 REQ-FBK-007; WP11-T05
+PROPOSAL: simplify | risk: low | who: PI
+SUMMARY: A fidelity record for clinician feedback (sent, delivered and read times, length, SHA-256) can be exported without the text. A restricted export with the content is planned for designated raters.
+HANDLING: Keep the metadata fidelity record in the process package. Defer the restricted content export for raters until the protocol or SAP names a fidelity-rating procedure (trigger at G4).
+===== 28 REQ-DAT-010; RDR-18 pt 10
+PROPOSAL: keep | risk: high | who: nobody
+SUMMARY: There is no role, view or export for an employer, union, reference group or funder. Group-level outputs are made offline, with cells under 5 suppressed.
+HANDLING: Keep.
+===== 29 REQ-DEV-001; REQ-DEV-002; REQ-DEV-003; plan §8.1 deviation kinds; WP12-T06
+PROPOSAL: keep | risk: medium | who: nobody
+SUMMARY: Protocol deviations are coded and append-only, detected by the system or recorded by staff, with append-only major/minor classification rows from the PI.
+HANDLING: Keep the table, the capability and the trigger. The review cadence is handled in the next item.
+===== 30 REQ-OPS-012 (daily dispatch, weekly deviation review, monthly reconciliation, monthly recruitment check, STOPP/pause rates); WP20-T01; WP20-T05; REQ-DEV-004 (monthly eligibility audit); WP20-T08 (incident log reviewed weekly)
+PROPOSAL: simplify | risk: low | who: PI; owner (runbooks)
+SUMMARY: During conduct there are five separate routines, each with a runbook and a dated evidence record: a daily dispatch check, a weekly deviation review with PI classification, monthly reconciliation, a monthly recruitment check, and STOPP and pause rates. On top comes a monthly offline eligibility audit.
+HANDLING: Keep the daily dispatch check: it catches system-caused missed sends while they can still be fixed. Merge the rest into one monthly conduct-review record holding three things. (1) New deviations with the PI's classification. (2) The recruitment count against 22 per month, with a one-line trigger: 'two months in a row below 18 → the PI contacts Afa'. (3) The incident log. Deviation kinds that concern safety go to the PI at once. Run the offline eligibility audit once at the pilot lock and, in the RCT, at the same points as reconciliation: after the first ≈20 allocations, at ≈80 and at the T1 lock.
+===== 31 REQ-GOV-002; I-02; RC-23; G5 'Trial registered, and the registry-ID gate active'
+PROPOSAL: keep | risk: high | who: nobody
+SUMMARY: A sub-study flagged registry_required cannot open, and no consent can be recorded in it, without a registry ID. Each consent stores the ID.
+HANDLING: Keep. It is a cheap code gate.
+===== 32 Q-18 (registry, pilot registration, data-sharing statement, IPD access, PPI, dissemination); G2/G3 'Pilot registered'; G4 'Complete RCT registry entry'
+PROPOSAL: assume-default | risk: low | who: PI
+SUMMARY: Open registration questions: which registry; whether the pilot is registered before its first consent; the data-sharing statement; evidence of patient and public involvement (PPI); dissemination to participants; and who posts summary results after G7.
+HANDLING: Register both sub-studies on ClinicalTrials.gov, the PI group's practice; the pilot before its first consent. Submit each registration at least about 4 weeks before G3 and G5. Data-sharing statement: '[PLATSHÅLLARE] Pseudonymiserade (kodade) data kan lämnas ut på begäran efter sekretessprövning enligt OSL 24 kap. 8 §, ett nytt etikgodkännande och avtal; protokoll, SAP och kodbok kan delas.' The word is pseudonymised, not 'de-identified', because the exports are pseudonymised personal data (RDR-18 pt 1). PPI evidence = reference-group and co-design records. Dissemination to participants: a lay summary on the static study page after the final lock (see the Q-34 item). No further analysis.
+===== 33 REQ-GOV-012 (departures from the approved application); RDR-22 pt 5
+PROPOSAL: keep | risk: medium | who: PI
+SUMMARY: A table of 'Departures from the approved application', signed by the PI before G2 and re-checked at G4.
+HANDLING: Keep it as one table, and add a row for each decision in this field as it is made. No separate analysis per row.
+===== 34 W-24; SRC-GUIDE-08 (WHO TRDS version)
+PROPOSAL: simplify | risk: low | who: PI
+SUMMARY: Watch row for the aligned CONSORT-EHEALTH, CONSORT-SPI, TIDieR and pilot extensions, the WHO TRDS version and WHO results guidance, re-checked at G2, G4, G5 and G7.
+HANDLING: The PI checks once while drafting the RCT registry entry (G4) and when writing each manuscript. Take it off the list of re-checks in the gate snapshots.
+===== 35 W-30; W-26
+PROPOSAL: cut | risk: low | who: nobody
+SUMMARY: Watch rows for a future CONSORT/SPIRIT extension for decentralised trials (W-30) and for ICH E6(R3) GCP as an optional benchmark (W-26).
+HANDLING: Remove both from the watch list. The PI applies any new extension when writing the manuscript.
+===== 36 W-25; Q-20 (results-posting duties, slutrapport deadline)
+PROPOSAL: cut | risk: low | who: PI / Afa grant officer (governance field)
+SUMMARY: Duties to post results or register under the Afa grant terms, Vetenskapsrådet or the huvudman's local rules, and the slutrapport deadline.
+HANDLING: Cut from this field as a duplicate. Track it only under the governance field, as a confirm-fact: one e-mail from the PI to Afa FoU about the slutrapport deadline and any duty to post results, naming who posts them.
+===== 37 PROC-reporting-guideline-selection (plan §14 phase C; RDR-18 pt 4 'Reporting and protocol standards'; RDR-03 pt 2 TREND note; RDR-14 pt 6 CONSORT-C items; RDR-20; SRC-GUIDE-05, -06, -07, -14, -15; CONSORT-EHEALTH crosswalk)
+PROPOSAL: simplify | risk: low | who: PI
+SUMMARY: The plan set fixes the reporting standards and maps them item by item: SPIRIT 2025 with SPIRIT-C for the RCT protocol, CONSORT 2025 with CONSORT-C for the RCT report, TREND for the pilot, and CONSORT-EHEALTH items 5-iii and 6a-ii mapped to CONSORT 2025 items.
+HANDLING: Keep in the plan only the list of data elements the guidelines need. Move the choice of guidelines into the PI's protocol work, including whether CONSORT-C applies to a 16–25 sample and whether to use TREND or an adapted CONSORT pilot extension. Drop the item crosswalks from RDR-03, RDR-14, RDR-18, RDR-20 and plan §14. Coordinate with the concurrent CONSORT-EHEALTH citation workflow so the two do not edit the same rows twice.
+===== 38 PROC-guideline-VER (REQ-DOC-005 applied to SRC-GUIDE-05, -06, -07, -08, -14, -15; WP19-T01; verification/source-verification-checklist.md)
+PROPOSAL: simplify | risk: low | who: owner; PI
+SUMMARY: Reporting-guideline citations count as PRIM or EXT sources. Under REQ-DOC-005 a gate cannot pass while it relies on them until a named human has set each quoted pinpoint to VER. CONSORT 2025, CONSORT-EHEALTH and SPIRIT 2025 alone account for dozens of rows.
+HANDLING: Reclassify SRC-GUIDE-05, -06, -07, -14 and -15 as design rationale that does not block gates; this changes the scope of REQ-DOC-005 and is the owner's call. Keep VER for legal sources. For ICMJE §III.L.1, keep it only for the rule that registration comes before first consent.
+===== 39 PROC-SAP-handoff (G4: SAP estimands incl. post-crossover, withdrawal-by-arm sensitivity analysis, harms-ascertainment note; plan §14 phase C 'SAP hand-off notes'; G5 'Export validated on pilot data')
+PROPOSAL: simplify | risk: low | who: PI with the trial statistician
+SUMMARY: System gates G4 and G5 carry SAP content items and the validation of the export against pilot data.
+HANDLING: Keep two system gate items. (1) At G4: the estimand after crossover is decided, so T1b on or off and the T2–T4 anchor are fixed in ProtocolConfig before the rct-1.0 freeze. (2) The statistician reviews the codebook and data dictionary before the pilot-1.0 freeze (2027-06-15), and the export is validated on pilot data before G5. Move the withdrawal-by-arm sensitivity analysis, the harms-ascertainment note and the other SAP items to the PI's protocol checklist.
+===== 40 RDR-20; Q-05; RSK-08; G2 'Primary-outcome definition settled'
+PROPOSAL: huvudman-decision | risk: high | who: PI
+SUMMARY: The primary outcome must be measurable in both arms. A recovery-behaviour questionnaire goes to both arms, and the daily registrations become process measures. This departs from application p.6.
+HANDLING: The PI decides before G2. Recommended default: the RDR-20 proposal, plus a row in the departures table. The build works under either answer, because capture-only instruments and the daily process package exist in both cases.
+===== 41 Q-32; REQ-ASM-007 (optional arm-neutral adverse-events set at T1/T1b)
+PROPOSAL: robust-design | risk: low | who: PI
+SUMMARY: Should both arms get a short, arm-neutral set of adverse-event items at T1? The default is no; harms are recorded only as records coded by clinicians. The analyst cited REQ-SAF-008 here, which is the rule that no suicide or self-harm items are collected; the item set is in REQ-ASM-007.
+HANDLING: The instrument library handles either answer. The PI decides by G2 for the pilot and by G4 for the RCT. The default stays no item set, with the asymmetry stated in the SAP. Any item set contains no self-harm or suicidality items (REQ-SAF-008).
+===== 42 Q-33; REQ-ASM-006 (phone mode); plan §8.1 resp.submission mode/entered_by
+PROPOSAL: defer | risk: low | who: PI
+SUMMARY: Is the T4 phone follow-up only a reminder, or may staff collect outcomes by phone, recorded with mode='phone' and entered_by?
+HANDLING: Keep the nullable `mode` column (default 'web') and the `entered_by` column, which the data model already has (plan §8.1, resp.submission). They cost nothing and record how each questionnaire was given. Build the staff entry path only if the PI chooses phone collection at G4.
+===== 43 RSK-21; REQ-OPS-012 (STOPP and pause rates by phase and arm); WP20-T01; WP18-T06 (pilot rates by phase)
+PROPOSAL: simplify | risk: low | who: PI
+SUMMARY: Withdrawal may differ by arm before T1, because the STOPP footer reaches mostly the intervention arm. Planned mitigations: monthly STOPP and pause rates by arm, the CONSORT split and a pre-specified sensitivity analysis in the SAP.
+HANDLING: Pilot report: STOPP and pause rates by phase, as in WP18-T06. RCT: one interim count of STOPP and pause by arm after about 40 allocations, taken from the process export together with wait-list T1 completion. It goes to the list generator and the PI only and never appears in a coordinator view. Then report by arm again at the T1 lock. Drop the monthly by-arm runbook. The SAP sensitivity analysis for withdrawal by arm stays with the PI. Correct RSK-21's text. Q-30 (the PAUS keyword) belongs to the withdrawal field.
+===== 44 RSK-22; REQ-OPS-012 (monthly recruitment-rate check with decision rule); G4 escalation decision; ProtocolConfig shortened-T4 cut-off
+PROPOSAL: simplify | risk: low | who: PI
+SUMMARY: If recruitment runs below about 22 per month, or G5 comes late, the trial falls short of 160 by the enrolment hard stop. Mitigations: a monthly check against a pre-set decision rule, and an Afa extension or a shortened T4, decided at G4.
+HANDLING: Keep the configurable shortened T4 and the G4 escalation decision. Make the monthly allocation count one line in the monthly conduct-review record (see the cadence item), with the trigger 'two months in a row below 18 → the PI contacts Afa'. Drop the separate runbook.
+===== 45 Q-35 (seasonal recruitment, July enrolment pause)
+PROPOSAL: confirm-fact | risk: medium | who: PI
+SUMMARY: What monthly recruitment rate is assumed in summer, when retail has summer jobs, and does RCT enrolment pause in July?
+HANDLING: Ask the PI one question at G4 entry (2027-10-01), together with the escalation decision: is a July enrolment pause planned, and what summer rate is assumed? If a pause is planned, put it into the recruitment arithmetic and the summer rota. No system change.
+===== 46 RSK-14
+PROPOSAL: keep | risk: low | who: PI
+SUMMARY: Workplace contamination: colleagues may end up in different arms. It is recorded as a limitation in the protocol, and no workplace identifiers are collected.
+HANDLING: Keep as a stated limitation. No system work.
+===== 47 Q-28 (REDCap API part; KTA part folded into Q-11)
+PROPOSAL: cut | risk: low | who: nobody
+SUMMARY: Questions kept for option value: can KTA do the randomisation, and can an external server use the KI or Karolinska REDCap API?
+HANDLING: Cut from this field. The KTA question moves into the list-generator confirm-fact. The REDCap question has no role in trial methodology; it stays, if anywhere, with the architecture and hosting field.
+===== 48 Q-16 (trial-method parts: a meaningful 16–17 share; age-band stratum; CONSORT-C age-group reporting)
+PROPOSAL: cut | risk: low | who: PI (recruitment field)
+SUMMARY: The plan asks the statistician whether ads limited to ages 18–25 leave a meaningful share of 16–17-year-olds. That bears on the age-band stratum and on reporting by age group.
+HANDLING: Cut the question to the statistician. Age-group reporting is done offline from age_at_consent. Whether paid ads run at all, and for which ages, stays a confirm-fact under the recruitment field.
+===== 49 JF-22 (a), (d); RDR-18 pt 13
+PROPOSAL: confirm-fact | risk: low | who: PI; huvudman research office or registrator
+SUMMARY: Is a pseudonymised export to a statistician employed by KI or another authority a disclosure of a copy, a loan or something else? Does each transfer need a data-transfer agreement, classed Bevaras?
+HANDLING: First confirm one fact with the PI or the huvudman's research office: the employer and assignment of the statistician and of the list generator. If they work under the forskningshuvudman's assignment, deliver exports only to the controller's own storage, where the analysis takes place; then no transfer to another authority happens. If the statistician is employed only by KI under a Region Stockholm huvudman, use the huvudman's standard data-transfer agreement (classed Bevaras, RDR-18 pt 13) after a secrecy review. No legal opinion.
+===== 50 WP14-T03; REQ-SCH-001; RDR-14 pt 4 (arm-specific frozen allocation notices)
+PROPOSAL: keep | risk: low | who: PI
+SUMMARY: Allocation notices are built from frozen texts specific to each arm, queued inside the send window, and both arms' plans are materialised at the same time.
+HANDLING: Keep. Write the texts after the reminder decision: before G2 for the pilot's enrolment confirmation, and before the rct-1.0 freeze for the arm notices. They stay [PLATSHÅLLARE] until approved.
+===== 51 REQ-SCH-015 (time-travel run, ≥160 synthetic participants); REQ-OPS-007 (load test at 160 sends/min, webhook burst, 80 concurrent pages); G5
+PROPOSAL: simplify | risk: low | who: owner (V&V field)
+SUMMARY: G5 requires a 400-day staging time-travel run of the full journey and a load test at 160 sends per minute, a burst of delivery webhooks and 80 concurrent pages.
+HANDLING: Keep the time-travel run; it is the evidence for CONSORT 24a that both arms received their scheduled sends. Base the load-test target on the computed peak, about 20 programme SMS at the default send time plus invitations, with a safety factor of about 2–3, instead of 160 sends per minute. This belongs to the V&V field and is listed here because it gates the RCT.

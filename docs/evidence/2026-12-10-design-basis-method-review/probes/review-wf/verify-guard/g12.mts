@@ -1,0 +1,10 @@
+import { p, entry, register, idx, checkDbrCitations } from "./common.mts";
+p("practice no strength", register([entry("DBR-001", { Basis: "practice", Criteria: "n/a", "Why no further answer was sought": "Everybody does this" })], [idx("proposed", "practice")]));
+p("practice-lenient no reason", register([entry("DBR-001", { Basis: "practice-lenient", Criteria: "n/a", "Why no further answer was sought": "Everybody does this" })], [idx("proposed", "practice-lenient")]));
+p("JF-99c, JF-7 a", register([entry("DBR-001", { Question: "See JF-99c and JF-7 a" })], [idx("proposed")]));
+p("JF-07 z", register([entry("DBR-001", { Question: "JF-07 z" })], [idx("proposed")]));
+console.log(JSON.stringify(checkDbrCitations("x.md", "see DBR-1 and DBR-0012 and DBR-01", new Set(["DBR-001"]))));
+console.log(JSON.stringify(checkDbrCitations("x.md", "DBR-001…004", new Set(["DBR-001"]))));
+console.log(JSON.stringify(checkDbrCitations("x.md", "`DBR-004`", new Set(["DBR-001"]))));
+p("index wrong title", register([entry("DBR-001")], ["| DBR-001 | Totally different title | stricter-reading | proposed | — |"]));
+p("index 3 cells", register([entry("DBR-001")], ["| DBR-001 | t | stricter-reading |"]));

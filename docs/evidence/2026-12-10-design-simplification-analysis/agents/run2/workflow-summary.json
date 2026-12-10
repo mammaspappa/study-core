@@ -1,0 +1,153 @@
+{
+ "fields": [
+  "F01-ethics-consent-minors",
+  "F02-data-protection",
+  "F03-secrecy-records-archives",
+  "F04-care-boundary-safety",
+  "F05-mdr-intended-purpose",
+  "F06-trial-methodology-reporting",
+  "F07-security-infrastructure-ops",
+  "F08-sms-messaging",
+  "F09-accessibility-ux-content-recruitment",
+  "F10-governance-contracts-budget",
+  "F11-engineering-process-documentation"
+ ],
+ "tally": {
+  "keep-question-not-interpretive": 116,
+  "no-open-question": 402,
+  "stricter-default-plus-confirm": 31,
+  "stricter-default": 51,
+  "keep-question-conflict": 24,
+  "keep-question-not-minor": 18
+ },
+ "reversals": 57,
+ "jfSubs": 162,
+ "missingFields": [],
+ "synthesisCounts": {
+  "rowsRun2": 642,
+  "rowsRun1": 641,
+  "byProposalRun2": {
+   "keep": 177,
+   "simplify": 163,
+   "assume-default": 23,
+   "robust-design": 45,
+   "confirm-fact": 39,
+   "huvudman-decision": 39,
+   "legal-opinion": 1,
+   "cut": 31,
+   "defer": 43,
+   "stricter-default": 81
+  },
+  "byProposalRun1": {
+   "keep": 189,
+   "simplify": 196,
+   "assume-default": 57,
+   "robust-design": 54,
+   "confirm-fact": 43,
+   "huvudman-decision": 24,
+   "legal-opinion": 1,
+   "cut": 32,
+   "defer": 45
+  },
+  "rowsWithStricterDecision": 82,
+  "rowsNeedingNoNewQuestion": 563,
+  "verifierChangedDecisions": 145,
+  "proposedRegisterEntries": {
+   "total": 119,
+   "stricterReading": 77,
+   "robustDesign": 32,
+   "practice": 9,
+   "practiceLenient": 1,
+   "byGroup": {
+    "A_authorisedRepresentative": 36,
+    "B_authorisedRepresentativeAndPI": 28,
+    "C_authorisedRepresentativeAndArkivansvarig": 19,
+    "D_arkivansvarig": 15,
+    "E_registrator": 2,
+    "F_PI": 11,
+    "G_issuerWithPI": 8
+   }
+  },
+  "entriesPerConfirmingRole": {
+   "authorisedRepresentative": 86,
+   "PI": 51,
+   "PIconditional": 1,
+   "arkivansvarig": 35,
+   "issuerWithPI": 9,
+   "registrator": 3,
+   "ownerOwnNonNegotiable": 2
+  },
+  "jfSubQuestions": {
+   "total": 153,
+   "run1Closed": 90,
+   "run1Open": 63,
+   "closedRun1BasisKept": 31,
+   "closedByStricterDefault": 58,
+   "closedOtherRun2": 3,
+   "open": 61,
+   "rebasedOnStricter": 37,
+   "reopened": 22,
+   "openedToClosed": 22,
+   "openByRoute": {
+    "legalOpinion": 4,
+    "decision": 28,
+    "confirmFact": 26,
+    "adsConditional": 3
+   },
+   "jfFullyClosedRun1": 8,
+   "jfFullyClosedRun2": 4,
+   "jfFullyClosedRun2Ids": [
+    "JF-09",
+    "JF-12",
+    "JF-18",
+    "JF-22"
+   ]
+  },
+  "qRows": {
+   "run1": {
+    "decision": 8,
+    "fact": 12,
+    "closed": 21
+   },
+   "run2": {
+    "decision": 14,
+    "fact": 10,
+    "proposedClosedStricter": 6,
+    "proposedClosedOther": 11
+   }
+  },
+  "deduplicated": {
+   "run1": {
+    "legalOpinion": 1,
+    "huvudmanDecisions": 15,
+    "confirmFacts": 36,
+    "ownerDecisions": 8,
+    "assumptions": 47,
+    "robustDesigns": 40
+   },
+   "run2": {
+    "legalOpinion": 1,
+    "huvudmanDecisions": 27,
+    "confirmFacts": 39,
+    "ownerDecisions": 10,
+    "ownerDecisionsWithdrawn": 2
+   }
+  },
+  "lenientReversed": {
+   "total": 53,
+   "toStricter": 41,
+   "toRobust": 7,
+   "reopened": 5
+  },
+  "lenientStillRelied": 22,
+  "effortPD": {
+   "addedOneOff": "25-32",
+   "addedRecurring": "0.6-1.25 over 2027-2029 plus about 3 h/year scans",
+   "avoidedLegalDpoAnalysis": "15-24",
+   "savingVsPlanRun1": "230-360",
+   "savingVsPlanRun2": "215-355"
+  },
+  "questionSheetItems": 50
+ },
+ "gapFixSummary": "Gap fill applied all 29 critic findings, each checked against the files on disk: the method, tests/lib/basis.ts, G0 pack §7, RDR-18 pt 11, the matrix, EPM Vägledning p.38 and MCFFS 2026:11 4:2. Some were narrowed. The suggestion to cite REQ-DOC-010 or REQ-GOV-006 was rejected, because both rows are implemented and the checkReqDbrGate test would fail.\n\nMain changes:\n- Neither the owner nor Klara confirms entries any more. OD-2 and OD-9 are adoptions only; D12 and D13 are confirmed by the arkivansvarig and Regionarkivet.\n- 14 stricter entries became robust designs:\n  - contract clauses: A3, A7, A15, A33, C13;\n  - reserved 10:2a questions: A4, A16;\n  - registration: E1, E2, now routed to a new decision H28;\n  - C16 (default-off flag; SQ-05 answered before G3);\n  - recurring effort above negligible: A26, C18, F11, G2, chosen by the owner through the new OD-12.\n- B10 became decision H29 (the non-acute case). B2 (consent copy) is now robust, quoting Vägledning p.38.\n- G4 is conditional on ISI-only cut-offs.\n- C12 now covers row B only; row C moves to C10.\n- A new entry B29 covers JF-06 c, f and g.\n- §l gains REQ rows and RDR-18 pt 11 rows, with gaps flagged.\n- REQ-DOC-010 is added to F11. Q-17(b) is added as decision H34. Klara sends letter A.\n- Change classes fixed: B13 Kritisk (export), A12 Kritisk (access control), B28 T3, C18 T16.\n- The sheet is renumbered to 55 questions.\n\nUpdated counts:\n- Rows: 643 (keep 178, simplify 162, stricter 67, robust 59, defer 43, confirm 39, huvudman 42, cut 31, assume 21, legal 1).\n- Entries: 119 (62 stricter, 48 robust, 9 practice, 0 lenient).\n- Confirming roles: authorised representative 91, PI 51 (+1 conditional), arkivansvarig 38, IPS issuer with PI 9, registrator 3.\n- JF (153): 72 proposed closed (19 entry, 41 stricter, 12 robust), 14 step 1 (VER or approval), 67 open (legal 4, decisions 40, facts 15, conditional 8). Fully closed: JF-09, JF-12, JF-22.\n- Q rows: 21 decision, 11 fact, 9 proposed closed (2 stricter), 7 partly closed.\n- Huvudman decisions: 34. Facts: 39. Owner decisions: 11.\n- Reversals: 53 (31 stricter, 15 robust, 7 reopened), plus 1 error correction.\n- Verification log: 146 rows, 73 of which changed a decision.\n- Effort: ≈25–31 PD one-off against run 1. Avoided ≈15–24 PD. Saving ≈215–355 PD."
+}

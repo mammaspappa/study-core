@@ -1,0 +1,4 @@
+import { p, entry, register, idx } from "./common.mts";
+p("P2f proposed superseded before adoption", register([entry("DBR-001", { Status: "superseded by DBR-002" }), entry("DBR-002")], [idx("superseded by DBR-002"), idx("proposed", "stricter-reading", "DBR-002")]));
+p("P2g adopted->withdrawn no reason", register([entry("DBR-001", { Status: "withdrawn" })], [idx("withdrawn")]));
+p("P2e cycle", register([entry("DBR-001", { Status: "superseded by DBR-002", "Adopted by": "owner, progress.md 2027-01-20" }), entry("DBR-002", { Status: "superseded by DBR-001", "Adopted by": "owner, progress.md 2027-01-20" })], [idx("superseded by DBR-002"), idx("superseded by DBR-001", "stricter-reading", "DBR-002")], ), { progress: "- 2027-01-20 — Owner direction: adopt DBR-001 and DBR-002.", jfIds: new Set(["JF-07"]) });

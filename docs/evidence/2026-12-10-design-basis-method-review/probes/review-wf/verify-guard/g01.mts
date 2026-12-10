@@ -1,0 +1,10 @@
+import { p, entry, register, idx, ctx } from "./common.mts";
+const ad = (ab: string) => register([entry("DBR-001", { Status: "adopted", "Adopted by": ab })], [idx("adopted")]);
+p("G01a not the owner", ad("not the owner; Claude Code, progress.md 2027-01-20"));
+p("G01b log-only", ad("owner, progress.md 2027-01-20"), { progress: "- 2027-01-20 — Claude Code proposed something.\n- 2026-12-11 — DBR-001 drafted (proposed).", jfIds: new Set() });
+p("G01c declined", ad("owner, progress.md 2027-01-20"), { progress: "- 2027-01-20 — Owner declined DBR-001.", jfIds: new Set() });
+p("G01d DBR-0010", ad("owner, progress.md 2027-01-20"), { progress: "- 2027-01-20 — Owner direction: adopt DBR-0010.", jfIds: new Set() });
+p("G01e owner and Claude", ad("owner, see progress.md 2027-01-20 and Claude Code"));
+p("G01f impossible date", ad("owner, progress.md 2027-13-45"), { progress: "- 2027-13-45 — Owner direction: adopt DBR-001.", jfIds: new Set() });
+p("G01g impossible date, progress without it", ad("owner, progress.md 2027-13-45"));
+p("G01h proposed with filled Adopted by", register([entry("DBR-001", { "Adopted by": "owner, progress.md 2027-01-20" })], [idx("proposed")]));

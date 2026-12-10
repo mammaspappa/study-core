@@ -1,0 +1,288 @@
+===== 36
+  id : Q-32; RDR-10 pt 5 (CONSORT-C 15.1 / SPIRIT-C 17.1 paragraph)
+  summary : Should an arm-neutral adverse-events or negative-experiences item set be added at T1/T1b? How is CONSORT-C 15.1 handled?
+  affectsDesign : False
+  designImpact : None: any instrument is captured raw by WP13. This is a protocol choice.
+  existingPractice : - The Q-32 default is already written: none added; harms clinician-coded, with ascertainment_source.
+- Swedish internet-intervention groups commonly use the Negative Effects Questionnaire (WebSearch 2026-12-10). Its item list is unverified, because neqscale.com was unreachable.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : Default: none, recorded in the protocol. The protocol states how 15.1 is handled or that it is not applicable. If the PI adds an instrument, check its items against REQ-SAF-008 before it enters a release.
+  riskIfWrong : low
+  riskNote : Adding one later is an instrument plus an ethics amendment, with no code change.
+  effortSaved : 0 (removes one G2 decision item)
+  whoAnswers : PI (when writing the protocol)
+===== 37
+  id : REQ-DEV-001; REQ-DEV-002; WP12-T06; F-25
+  summary : Coded, append-only protocol-deviation records and a staff 'record deviation' function.
+  affectsDesign : True
+  designImpact : Supplies CONSORT change and deviation reporting and the safety-related kinds (crossover_hold, late_feedback, missed_feedback_slot).
+  existingPractice : CONSORT 2025 items 10 and 22b (SRC-GUIDE-05).
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep: one table, the taxonomy and one capability.
+  riskIfWrong : low
+  riskNote : Trial validity.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 38
+  id : REQ-DEV-003; ops.deviation_assessment; WP20-T05
+  summary : The PI's major/minor classification is stored as append-only ops.deviation_assessment rows, with their own capability and UI action.
+  affectsDesign : True
+  designImpact : One table, one capability and one UI action.
+  existingPractice : The PI already classifies deviations in an offline weekly review (WP20-T05). A deviation log in the TMF keyed by ID is standard trial practice. CONSORT needs the classification reported, not stored in the platform.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Keep ops.deviation. Record the PI classification in the TMF deviation log, keyed by the deviation ID from the export. Drop ops.deviation_assessment and its capability.
+  riskIfWrong : low
+  riskNote : The log is a controlled document. If the PI wants it in-system later, the table can be re-added behind a CHG.
+  effortSaved : 0.5–1 dev day
+  whoAnswers : PI
+===== 39
+  id : REQ-AUD-003 (care branch); REQ-OPS-009 (care branch); WP20-T01 (logguppföljning)
+  summary : If JF-01 finds care: keep the audit log at least 5 years from each entry and add suspicion-triggered log controls (HSLF-FS 2016:40 4 kap. 9–9 b §§).
+  affectsDesign : True
+  designImpact : Today these are conditional branches waiting on JF-01.
+  existingPractice : - journalsystem's logguppföljning v1.4 runs systematic and suspicion-triggered checks quarterly.
+- BG-plan 3.0 keeps databases for 10 years after project end.
+  practiceStrength : strong
+  proposal : robust-design
+  proposedHandling : Set the audit-log frist to at least 5 years after the last entry, and run suspicion-triggered checks in every quarterly logguppföljning, whatever JF-01 says. The branches disappear.
+  riskIfWrong : low
+  riskNote : A little more review effort, already covered by the ported practice.
+  effortSaved : 0.5 person-day
+  whoAnswers : nobody; the archive confirms the frist in the samråd
+===== 40
+  id : REQ-SCH-008; WP09-T06; F-19 (crossover hold and 7-day pre-start worklist)
+  summary : A clinician may hold or postpone a wait-list crossover, with a coded reason linked to a SafetyContact. A 7-day pre-start worklist supports this.
+  affectsDesign : True
+  designImpact : A tier-B action with a deviation, a view inside the I-05 test and an IPS row. RCT only.
+  existingPractice : Standard clinical judgement for someone referred to care while waiting.
+
+The proposed substitute, a staff-recorded pause_program_sms, is not equivalent: it cancels the remaining programme sends, and cancelled sends are never replayed (RDR-15 pts 1–2). So the participant would lose the programme that the application promises to the wait-list.
+  practiceStrength : moderate
+  proposal : defer
+  proposedHandling : Defer the build to the RCT freeze (G4). Trigger: the RCT safety SOP states that clinicians must be able to postpone a crossover without the participant's request. If pilot experience gives no such case, the PI may decide at G4 to drop it.
+  riskIfWrong : low
+  riskNote : Nothing is needed for pilot-1.0. If it is built at G4, the effort is unchanged.
+  effortSaved : 0 before the pilot; 1–2 dev days if dropped at G4
+  whoAnswers : PI
+===== 41
+  id : RSK-05
+  summary : A distress message goes unseen.
+  affectsDesign : True
+  designImpact : Mitigated by inbound storage, the receipt, the complete queue, the SLA counts and the SOP.
+  existingPractice : See the RDR-04 and RDR-10 items.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. Add the crisis line in the STOPP confirmation and the post-withdrawal safety call. Separate SLA recipients. Dropping the checklist-week items reduces queue noise.
+  riskIfWrong : low
+  riskNote : The core safety risk.
+  effortSaved : 0
+  whoAnswers : PI
+===== 42
+  id : RSK-09
+  summary : Legal uncertainty: journal duty, OSL outsourcing, minors, dataskyddslagen 4 kap. 3 §, and HSLF-FS MFA if feedback is care.
+  affectsDesign : True
+  designImpact : Drives the G0, G2 and G3 legal dependencies.
+  existingPractice : Primary texts on file answer JF-03 and the acute and statutory parts of JF-23. The Socialstyrelsen handbook answers JF-04 for healthcare authorities.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : The mitigation for this field becomes:
+- a step-1 confirm-fact with the PI;
+- one narrowed JF-01 question to the huvudman's legal function, asked at G0 and answered before the G2 texts;
+- the JF-23 route as a controller decision taken in the same step;
+- recorded defaults for JF-03 and for the acute and statutory parts of JF-23;
+- a confirm-fact on orosanmälan coverage;
+- robust design for the rest.
+
+JF-02 and JF-05 belong to other fields.
+  riskIfWrong : medium
+  riskNote : The residual risk sits on the JF-01 core question and on the KI branch of orosanmälan.
+  effortSaved : Counted in the JF items
+  whoAnswers : owner (plan edit)
+===== 43
+  id : RSK-13; plan §6 recruitment arithmetic
+  summary : Coordinator and clinician capacity.
+  affectsDesign : True
+  designImpact : Clinician time is the binding constraint, against the application's 'mycket låg tidsåtgång' (p.5).
+
+Reconciler's estimate (assumptions stated):
+- feedback: about 1,440 messages at 5–10 min, 120–240 h;
+- assessment review: about 920 submissions (RCT T0–T4 plus T1b; pilot T0–T1) at 2–4 min, 30–60 h;
+- inbound SMS: 1–3 per course at 2–3 min, 6–27 h;
+- eligibility decisions: 17–21 h.
+
+Total about 175–350 h over 2027-09 to 2029-11 (plus 65–85 h if every participant gets an acute-risk call). The RCT enrolment peak is about 175 feedback messages a month, 15–30 h a month for feedback alone.
+  existingPractice : Plan §6 estimates 300–400 coordinator calls and calls clinician time the binding constraint, but gives no clinician hours. The analyst's 'no estimate' claim held only in part (PC-16).
+  practiceStrength : weak
+  proposal : keep
+  proposedHandling : Keep the risk. Add the clinician-hours estimate to RSK-13 and the G0 pack, so the PI can plan staffing. Reduce load by dropping the checklist-week items, using the phrase list, setting the Q-07 default, the idle-timeout change and SLA counts only.
+  riskIfWrong : medium
+  riskNote : An understaffed rota is both a safety risk and a fidelity risk.
+  effortSaved : See the over-engineering list
+  whoAnswers : PI
+===== 44
+  id : W-20
+  summary : Dir. 2026:99, a review of personal-data rules in health care; report due 2028-11-30.
+  affectsDesign : False
+  designImpact : None; no change in law is expected during the study.
+  existingPractice : Not applicable.
+  practiceStrength : none
+  proposal : defer
+  proposedHandling : Check only at the annual review and at G7, with no gate dependency.
+  riskIfWrong : low
+  riskNote : None.
+  effortSaved : About 0.25 person-day per gate review
+  whoAnswers : nobody
+===== 45
+  id : W-03
+  summary : EDPB Guidelines 1/2026 (draft): never promise participants that their data will not be used to affect them.
+  affectsDesign : False
+  designImpact : Wording only.
+  existingPractice : Not applicable.
+  practiceStrength : none
+  proposal : keep
+  proposedHandling : Keep as a watch item. It is consistent with routes A and B for JF-23.
+  riskIfWrong : low
+  riskNote : None.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 46
+  id : G0 criterion 'legal opinions commissioned' (journal duty incl. acute risk; referral disclosure; orosanmälan; dataskyddslagen 4 kap. 3 §); FH-04; G0 item 16; JF prioritisation §6
+  summary : G0 requires opinions to be commissioned on JF-01, JF-03, JF-04 and JF-23, among others.
+  affectsDesign : False
+  designImpact : Process only.
+  existingPractice : See the JF items.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : At G0, from this field:
+- step 1 of the JF-01 core item, Q-08 and the legitimation item, asked in one PI meeting;
+- the narrowed JF-01 question to the huvudman's legal function, if needed;
+- orosanmälan coverage asked of the same legal function;
+- the JF-03 and the acute and statutory JF-23 defaults recorded in the roles memo for the DPO to note.
+  riskIfWrong : low
+  riskNote : A default that the DPO rejects goes back into the order. The loss is small.
+  effortSaved : Counted in the JF items (about 6–10 person-days in total for this field)
+  whoAnswers : huvudman (authorised representative); DPO; PI
+===== 47
+  id : G2 criteria: 'JF-01 answered, including its MFA question (Q-08)'; 'Q-41 principle settled'; adult and youth texts state the RDR-10 pt 5 disclosure rules
+  summary : G2 entry items in this field.
+  affectsDesign : False
+  designImpact : Process only. The texts must describe safety handling for the pilot application.
+  existingPractice : E-14: EPM expects bifynd handling.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : - JF-01: the core answer, scoped to all login-free pages, before the texts are drafted.
+- Q-41: the controller's route choice.
+- The texts add the emergency sentence, the post-withdrawal safety-call sentence and 'kan vara skyldiga' for orosanmälan.
+- IPS §2 and the Monitoring wording are updated if the checklist-week items are dropped.
+  riskIfWrong : low
+  riskNote : None beyond the items.
+  effortSaved : Counted above
+  whoAnswers : PI; controller signatory; DPO
+===== 48
+  id : G3 criteria: 'Journal-duty opinion received; RDR-11 approved'; 'Safety SOP signed'; 'SOP states the ground for each measure (Q-41) and the orosanmälan disclosure ground'; 'MFA enrolled'
+  summary : G3 entry items in this field.
+  affectsDesign : False
+  designImpact : Process only.
+  existingPractice : See the items above.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Keep:
+- RDR-11 approval by the controller signatory, including the narrative-location decision;
+- the handbook signature;
+- staff MFA (REQ-SEC-004).
+
+The 'journal-duty opinion' becomes the JF-01 core answer. The 'ground per measure' becomes one table in the handbook, plus the per-huvudman `necessity_other` code list.
+  riskIfWrong : low
+  riskNote : None.
+  effortSaved : 1 person-day (no separate grounds memo)
+  whoAnswers : PI; controller signatory
+===== 49
+  id : G5 criterion: signed summer 2028 rota with feedback-calendar cover, plus inbound-review and follow-up cover for summer 2029; WP20-T03
+  summary : A signed rota for clinicians, operator and deputy.
+  affectsDesign : False
+  designImpact : Process only; protects RSK-05 and feedback fidelity in summer.
+  existingPractice : Employers already plan vacation cover.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep. Use the employer's vacation plan as the rota document, and add the year-round 2028–2029 review staffing from the RSK-13 estimate.
+  riskIfWrong : low
+  riskNote : Without cover, inbound messages go unread in July.
+  effortSaved : 0.5 person-day
+  whoAnswers : PI
+===== 50
+  id : PROC-reauth-before-feedback (plan §7.6; WP02-T06; roles memo §9)
+  summary : Staff must re-authenticate before every feedback send.
+  affectsDesign : True
+  designImpact : A step-up flow on each of about 1,440 sends, against 'mycket låg tidsåtgång'.
+  existingPractice : - Verified: plan §7.6 and WP02-T06 require it. No REQ row and no law backs the feedback part.
+- Staff already have MFA at login, an 8-hour absolute and 60-minute idle timeout, SameSite=Strict and Origin checks (REQ-SEC-011).
+- Export re-authentication is in REQ-DAT-001.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Owner decision on §7.6. Drop the feedback step-up flow, and set a shorter idle timeout (about 15–30 min, long enough not to lose a message being typed) on sessions that hold feedback.send. Keep re-authentication for exports (REQ-DAT-001). Attribution to the named clinician is kept. No non-negotiable is touched.
+  riskIfWrong : low
+  riskNote : Residual risk: someone using an unattended session within the idle window. This is covered by the cookie and Origin controls.
+  effortSaved : About 0.5 dev day plus clinician time on every send
+  whoAnswers : owner
+===== 51
+  id : PROC-clinician-delegation (REQ-STU-002 legitimation and feedback.send delegation; WP06-T01)
+  summary : Clinicians are appointed by the PI, with legitimation recorded and a feedback.send delegation that references the handbook.
+  affectsDesign : True
+  designImpact : Supports the named-clinician non-negotiable and the Q-29 content control.
+  existingPractice : Leaver accounts are deactivated, never deleted (journalsystem operations calendar).
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep: a few fields on StudyMember. Whether every sender holds a legitimation is the separate confirm-fact item.
+  riskIfWrong : low
+  riskNote : Cheap.
+  effortSaved : 0
+  whoAnswers : PI
+===== 52
+  id : IPS F-07…F-12, F-21; MDR reasoning in RDR-04, RDR-05, RDR-10
+  summary : The MDCG 2019-11 walk for the composer, feedback, inbound and receipt, queue, SLA, safety records and STOPP confirmation.
+  affectsDesign : False
+  designImpact : Already written; no new MDR analysis is needed for the changes here.
+  existingPractice : - Egenvård's Veckoöversikt and unanswered-list patterns.
+- The LMV reply on raw display.
+- journalsystem H5.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. Line edits only:
+- F-10, IPS §2 and §3a Monitoring: checklist entries reviewed at feedback slots;
+- F-21: the confirmation carries fixed crisis numbers;
+- F-07: the composer also shows earlier feedback bodies (raw, no counts).
+  riskIfWrong : low
+  riskNote : None, if the edits land before the G2 IPS signature.
+  effortSaved : 0
+  whoAnswers : nobody (issuer and PI sign the IPS at G2)
+#### overEngineering
+- {'what': 'A four-opinion legal programme for this field: JF-01 with eight sub-questions, plus JF-03, JF-04 and JF-23, all commissioned at G0 and gating G2/G3.', 'why': 'Primary texts on file settle JF-03 (OSL 12 kap. 2–3 §§; 25 kap. 12–13 §§ for a Region huvudman) and the acute and statutory parts of JF-23 (the 4 kap. 3 § vital-interest exception; 1 kap. 6 §). JF-04 needs only a coverage confirmation. JF-01(c)(d)(g) do not change the build. Only JF-01(a)(b)(e)(f)(h) is costly if wrong and has no practice behind it, and the JF-23 route is a controller choice.', 'proposal': "Step 1: a PI confirm
+- {'what': 'The RDR-11 contingency to enable a journal module in the study system (spärr, aktivt val, break-glass, 5-year logs).', 'why': "It breaches 'No journal' and T8, and every candidate vårdgivare already runs a PDL journal.", 'proposal': "Cut the branch. The vårdgivare's existing journal is the only care route.", 'effortSaved': 'Avoids a 20–40 person-day contingency'}
+- {'what': 'One review item per participant per course week for daily checklists.', 'why': 'Ja/Nej ticks are already shown in the composer at every slot, and the SLA already excludes them as noise.', 'proposal': 'Drop them, under four conditions: IPS and RDR-10 rewording before G2; system-detected missed_feedback_slot; explicit T0 closure by a holder of the review capability; PI confirmation against SRC-APP-06.', 'effortSaved': 'About 0.75 dev day net plus about 720 queue reviews (about 12–24 clinician-hours)'}
+- {'what': 'A pre-drafted MFA/eID (BankID) fallback for the read page.', 'why': "It is needed only if JF-01 finds care or the controller picks route C. Idura is flagged for replacement in the owner's notes.", 'proposal': 'Defer until the JF-01 and JF-23 answers before G2. If triggered, scope it to all login-free pages.', 'effortSaved': '2–3 person-days of design now; about 4–6 weeks of build if never triggered'}
+- {'what': 'An in-app, release-frozen phrase bank with insertion in the composer.', 'why': 'Insertion is manual anyway; an approved list in the handbook and the reviewer export gives the same control.', 'proposal': 'Publish the phrase list as a document.', 'effortSaved': '1–2 dev days'}
+- {'what': 'A restricted feedback-content export for PI-designated raters before the pilot.', 'why': 'The application mentions no fidelity rating. A feedback-history list in the composer gives deputies context and gives the PI the Q-29 compliance check.', 'proposal': 'Add the history list; defer the rater role and export to G4 (trigger: the protocol or SAP specifies content rating).', 'effortSaved': 'About 1–1.5 dev days net'}
+- {'what': 'Re-authentication before every feedback send.', 'why': 'No REQ or law requires it, and login MFA plus the session controls cover the risk. It adds friction to about 1,440 sends.', 'proposal': 'Use a shorter idle timeout for feedback.send sessions; keep export re-authentication.', 'effortSaved': 'About 0.5 dev day plus clinician time'}
+- {'what': 'A bespoke safety SOP written from scratch.', 'why': "Standard emergency steps and employers' orosanmälan mechanics already exist. A wholesale care routine would frame the work as care.", 'proposal': 'One clinician handbook with a short research-specific emergency route, referencing the employer only for orosanmälan mechanics.', 'effortSaved': '2–4 person-days'}
+- {'what': 'Analysis of the outer secrecy boundary (SOU 2023:76) and of OSL 40 kap. 7 g § coverage.', 'why': 'The consent-or-statute rule, and treating the restricted export as secret, work under every reading.', 'proposal': 'Drop both questions and the citations that support only them.', 'effortSaved': '1–2 person-days'}
+- {'what': 'In-system PI deviation classification (ops.deviation_assessment with its own capability and UI).', 'why': 'The classification is made offline in the weekly review anyway, and CONSORT needs it reported, not stored in the platform.', 'proposal': 'Keep it in the TMF deviation log, keyed by deviation ID.', 'effortSaved': '0.5–1 dev day'}
+- {'what': "A separate contact.reveal capability (the analyst's own fix for the phone-access gap).", 'why': 'The review-item detail and the composer are already audited participant-data routes.', 'proposal': 'Show the phone number there to study_clinician, including for withdrawn participants.', 'effortSaved': 'About 0.5 dev day'}
+- {'what': 'The crossover hold and 7-day worklist designed into the pilot-era plan.', 'why': "RCT only. Whether clinicians need to postpone without the participant's request is best decided from pilot experience.", 'proposal': 'Defer to G4, with a trigger in the RCT safety SOP. Do not substitute pause_program_sms, which cancels the programme.', 'effortSaved': '0 now; 1–2 dev days if dropped at G4'}
+#### gaps
+- Acute-risk method at eligibility is undefined (Q-07, RDR-12 pt 5, REQ-ELG-001). The platform holds no suicide items and the application names no such exclusion. A call to every consented participant would cost about 65–85 clinician-hours. The PI must choose before G2 (recommended default: decide from what is known and call only when judged necessary).
+- The study clinician's own narrative of a safety call has no home. RDR-10 pt 5 assumes a care provider's journal, which may not exist under the research-staff default and a KI huvudman. This needs a huvudman-decision before G3: the employer's journal, or a huvudman-kept research safety file outside the system. It must never become free text in the system.
+- RDR-11 assumes that 'the clinician's vårdgivare' exists. The text should say that a care provider documents only the care it provides, that study clinicians only direct participants to care (1177, akutpsykiatri, 112), and that the receiving unit journals its own assessment.
+- The STOPP confirmation has no specified text. Because no other SMS follows a leave_study, a distress STOPP gets no crisis numbers. Add fixed crisis numbers to the confirmation (tier A, the same for everyone).
+- A safety call after withdrawal is not covered. 'leave_study' means 'no further contact or collection', so the EPM-approved texts (G2) must announce a one-off safety call. Tests must show that the guards still allow reading the phone number and recording a coded safety record. Post-withdrawal safety records must stay out of the analysis exports.
+- Clinicians have no view of a participant's phone number, under-18 status or earlier feedback. Add all three to the existing audited review-item detail and composer header; none of them is a queue column.
+- The coordinator, not a clinician, makes the pre-consent call (RDR-12 pt 3). The handbook needs the non-clinician handover (direct to 112, 1177 or akutpsykiatri; warm handover outside the system), and RDR-12 pt 3 should say 'the caller acts'.
+- Emergency route with minimal identity data: the system holds only a first name, phone number and date of birth (no address, no personnummer). The texts and the handbook must state that the 112 route works through the phone number, and the PI must accept this explicitly. No new field by default.
+- Q-08, the legitimation of the intended feedback senders, and the JF-01 core question are scheduled for G2/G3. They are G0 inputs: the processor contract (JF-02 h), the youth and adult texts, and the staffing.
+- The MFA consequence of a 'care' answer covers every login-free participant page (HSLF-FS 2016:40 3 kap. 15 § 2, 16 §, 4 kap. 11 §), not only the read link. RDR-05 pt 8, JF-01(h) and roles memo §8.3 should be widened.
+- There is no clinician-hours estimate. The reconciler's arithmetic gives about 175–350 h over 2027–2029 (plus 65–85 h with universal acute-risk calls), with an RCT peak of about 15–30 h a month for feedback alone. RSK-13 and the G0 pack should carry it. The G5 rota covers summer 2028 and summer 2029; year-round review staffing for 2028–2029 is not planned.
+- The crisis numbers are 'to be verified', and no youth line (for example Bris 116 111) is considered for 16–17-year-olds.
+- No PI check that feedback stays inside Q-29 option 1 during the pilot. The JF-01 narrowed question, RDR-01 and RDR-16 all rest on that limit. Use a monthly PI sample through the composer's history list.
+- If the PI adds a negative-effects instrument under Q-32, check its items against REQ-SAF-008. The NEQ item list was not verified: neqscale.com was unreachable from this session, and reaching it would need the host allowed in the network settings.

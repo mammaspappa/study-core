@@ -1,0 +1,684 @@
+===== 0 JF-06(a); Q-02 (Art. 6(3) task-basis part); REQ-CON-006 (gdpr_task_basis); G3 criterion 'notices state the Art. 6(3) task basis'
+  summary : Which national provision lays down the research task for Region Stockholm or KI (Art. 6(3)). Does it reach RCT participants outside Stockholm county, and must the notices name it?
+  affectsDesign : False
+  designImpact : None on code. Today it is a G3 blocker for the notices and a column in study.controller; neither changes what the system does.
+  existingPractice : Prop. 2017/18:298 p. 54 (on file, verified 2026-12-10): an ethics approval 'ger en sådan grund för behandlingen som är fastställd i enlighet med nationell rätt enligt artikel 6.3'. EPM FAQ rättslig grund (on file): public research bodies 'nästan utan undantag' rely on allmänt intresse. EPM Stödmall forskningspersonsinformation 2026-07 (on file) asks only for 'den rättsliga grunden enligt EU:s dataskyddsförordning'.
+  practiceStrength : strong
+  proposal : assume-default
+  proposedHandling : Drop JF-06(a) from the legal order, together with its reglemente and outside-county sub-questions (with the ethics approval as the basis, territorial reach is moot). The notices state Art. 6(1)(e) + 9(2)(j) + 89(1) in EPM Stödmall wording: 'uppgift av allmänt intresse (forskningsprojekt godkänt enligt etikprövningslagen)'. The controller may add its own statutory provision to its Art. 30 register as routine. Reword the G3 criterion to 'legal basis stated as in the EPM template'. Which nämnd or styrelse is controller stays in Q-02 for the G0 roles memo: that is a signatory question, not F02.
+  riskIfWrong : low
+  riskNote : If the DPO wants the provision named in the notice, it is a one-line text CHG before G3. Reversible at near-zero cost.
+  effortSaved : 1–2 person-days plus a share of any external fee; removes a G3 notice dependency
+  whoAnswers : nobody (controller's Art. 30 routine; DPO may comment)
+===== 1 JF-06(b), (c), (d), (f), (g), (h), (i), (j)
+  summary : Is 9(2)(j) + Art. 89 + the ethics approval enough? Are pre-consent prospect data Art. 9 data? Art. 21(6) objection; EPL 19 § use after withdrawal; partial withdrawal; resuming after an erroneous STOPP; Art. 20; the Art. 13 notice at first contact.
+  affectsDesign : True
+  designImpact : The design is already robust to every plausible answer: prospect tables carry participant-level controls (c); an objection goes to the withdrawal service (d); the withdrawal timestamp is the cut-off and is exported (f); scopes are recorded per withdrawal (g); REQ-WDR-010 handles erroneous withdrawals (h); there is no Art. 20 export (i); a scripted Art. 13 notice is logged at first contact (j).
+  existingPractice : (b) Prop. 2017/18:298 p. 54 (on file) and the EPM FAQ. (i) GDPR recital 68 (on file) and Art. 20(3) exclude portability for public-task processing. (d) Art. 21(6) limits objection only for research processing under Art. 89(1). (f), (g), (j) The EPM Stödmall pattern (on file) and the RDR-15 pt 4 wording.
+  practiceStrength : strong
+  proposal : assume-default
+  proposedHandling : Remove the eight sub-questions from the legal order. Record each default as an assumption in RDR-15/RDR-12, signed by the controller signatory with RDR-15 ('assume-default', not 'cut' as the analyst wrote, because the defaults stay on record: R-05). (c) stays as robust-design: prospect data are treated as possible Art. 9 data. (d) If JF-23 declares intervention delivery and safety as purposes of their own, objections to them fall under Art. 21(1), not 21(6). Honour such an objection as pause_program_sms or leave_study through the existing withdrawal service, with no code change, and word the notices to match. (f) Write one DPIA paragraph on use after withdrawal, for the whole study.
+  riskIfWrong : low
+  riskNote : Each default is either the regulation's own text or EPM's template. A DPO objection changes notice or DPIA text, not code.
+  effortSaved : 2–3 person-days of question drafting and answer handling plus an external fee
+  whoAnswers : nobody (controller signatory records the assumptions; DPO consulted)
+===== 2 JF-06(e); RDR-15 pt 5 (legal premise for erasure); G0 criterion 'legal opinion commissioned: erasure of allmänna handlingar'
+  summary : When, if ever, can a request to erase research records that are allmänna handlingar be granted, and on which Art. 17(3) ground is it refused?
+  affectsDesign : True
+  designImpact : It decides whether erasure is an engineered routine or a rare controller decision. If it is rare, the per-person crypto-shredding machinery is over-built (see the erasure-mechanism item).
+  existingPractice : EPM Stödmall 2026-07 (on file, verified): 'Rätten till radering och till begränsning av behandling av personuppgifter gäller dock inte när uppgifterna är nödvändiga för den aktuella forskningen.' KI integritetsskyddspolicy: research data are kept after the project 'för att efterleva arkivlagen' (https://ki.se/om-ki/integritetsskyddspolicy, search snippet 2026-12-10). Örebro universitet guidance says arkivlagen governs gallring of allmänna handlingar (snippet, not opened). Karolinska Universitetssjukhuset's wording ('rätten till radering gäller inte' under allmänt intresse; snippet) is legally overbroad and is not copied. The analyst's Linköping source is the municipality, not a university, and is dropped.
+  practiceStrength : strong
+  proposal : assume-default
+  proposedHandling : Adopt the controller's routine. The registrator diarises a request and the controller decides it. Research records are normally kept under Art. 17(3)(b) (arkivlagen) and 17(3)(d). An erasure is executed only where a gallringsbeslut covers the records. The notices use the EPM template sentence. Record the routine as a controller-signatory decision in RDR-15, after DPO consultation (R-04). Remove 'erasure of allmänna handlingar' from the G0 legal-opinion list.
+  riskIfWrong : low
+  riskNote : If the controller does grant an erasure, the single destruction path executes it. The cost is one decision memo.
+  effortSaved : 2–3 person-days plus an external fee; enables the WP15 savings
+  whoAnswers : huvudman registrator (routine); controller signatory (decision); DPO consulted
+===== 3 JF-23; Q-41; RDR-05 pt 9; RDR-10 pt 5; G0 criterion 'legal opinion: dataskyddslagen 4 kap. 3 §'; G2 'Q-41 principle settled'; G3 'safety SOP states the ground for each measure'
+  summary : Are protocol feedback, safety contacts, referrals, advice and orosanmälan 'åtgärder i fråga om den registrerade' that use data processed enbart for research (dataskyddslagen 4 kap. 3 §)? Which declared purpose and which Art. 6/9 basis carries each?
+  affectsDesign : True
+  designImpact : Code is the same under every answer except one. If feedback rests on Art. 9(2)(h) (care), JF-01 and the RDR-05 pt 8 fallback follow: an eID-gated read page or delivery through the vårdgivare's own channel (RDR-12 pt 6 estimates 4–6 weeks). Everything else is purpose and basis text in Art. 30, the DPIA, the notices and the safety SOP.
+  existingPractice : Statute on file: 4 kap. 3 § covers only data processed 'enbart för forskningsändamål'. Prop. 2017/18:298 pp. 67–69 (on file, read 2026-12-10): under PUL, a project 'upplagt så att personuppgifterna ska användas för att vidta åtgärder rörande enskilda' was allowed only with consent (prop. 1997/98:44). The consent exception was dropped because consent to a new purpose is a new Art. 6.1(a) collection, and PUL practice remains guidance. The prop does not say that such a project must declare a separate purpose (analyst claim P-02 withdrawn); that route is an inference from the word 'enbart'. Dataskyddslagen 3 kap. 3 § första stycket 3 (on file) lets an authority process sensitive data under 9(2)(g) where needed for an important public interest without undue intrusion, and 3 kap. 5 § maps 9(2)(h). Under 1 kap. 6 §, a deviating provision in another law prevails (orosanmälan, SoL 19 kap. 1 §). No verified wording from a comparable CPF/KI internet-intervention trial is on file.
+  practiceStrength : weak
+  proposal : huvudman-decision
+  proposedHandling : Step 1 (confirm-fact): ask the controller which purpose and basis wording its own current therapist-guided internet-intervention trials use in their forskningspersonsinformation and Art. 30 entries, and copy it. Step 2: the controller signatory decides after DPO consultation, together with JF-01, before the G2 draft texts (target early March 2027). Choose ONE route for feedback, not a mix (R-01). (A) Feedback is part of the approved research intervention and not an 'åtgärd': 9(2)(j) only. (B) Recommended default: 'genomförande av insatsen' as a declared purpose of its own, on 6(1)(e) + 9(2)(g) with dataskyddslagen 3 kap. 3 § första stycket 3. This keeps the plan's separate-purpose default without classing feedback as care. (C) Feedback is care: 9(2)(h) via 3 kap. 5 §, which triggers JF-01 and the RDR-05 pt 8 eID fallback. Fixed defaults that need no debate: acute safety contacts rest on 4 kap. 3 §'s own vital-interest exception (and 9(2)(c) where consent cannot be given); orosanmälan rests on 6(1)(c) and SoL 19 kap. 1 §, which prevails through 1 kap. 6 §. Drop JF-23 from the paid G0 order. Use legal-opinion only if the controller has no existing wording AND cannot choose among A–C.
+  riskIfWrong : medium
+  riskNote : A wrong route found after G2 means an ethics komplettering and a notice CHG: weeks. Choosing C late adds the eID gate before G3. Deciding before the G2 texts leaves about 4.5 months before G3, against a 4–6-week build. Route B is the reconciler's reading of the statute on file, not verified practice.
+  effortSaved : 3–5 person-days of commissioning and coordination plus an external fee (no legal budget line, SRC-APP-25)
+  whoAnswers : huvudman (controller signatory) after DPO consultation; PI supplies the JF-01 context
+===== 4 JF-10; Q-16 (paid-ad rules); RDR-12 pt 9; W-06; W-07; G4 criterion 'platform policy evidence and zero-spend review'
+  summary : DSA, TTPA and Art. 26 joint controllership for targeted social-media recruitment ads in the RCT.
+  affectsDesign : False
+  designImpact : Code is touched only through REQ-PRV-006 (strip fbclid/gclid) and the static interest page (REQ-ENR-002, REQ-PRV-002). Both are robust: no pixels, SDKs, Conversions API or custom audiences under any answer.
+  existingPractice : The approved application commits to the ads: 'Inför huvudstudien i Fas 2 kompletteras detta med riktad annonsering i sociala medier som frekventeras av målgruppen 16-25 år' (afa-ansokan p. 6, read 2026-12-10). Its budget motivation names 'annonsering' (p. 9), but the Övrig kostnad table funds no ads (p. 10). Mechler et al. 2022 recruited 15–19-year-olds with social-media ads (external dossier). Meta's Page Insights Controller Addendum is the standard Art. 26 arrangement for page owners after C-210/16; that it covers the controller's institutional page is an inference. A factual recruitment ad from a public research body is not political advertising (TTPA Art. 3(2); RDR-12 pt 9).
+  practiceStrength : moderate
+  proposal : defer
+  proposedHandling : Now: a confirm-fact with the PI on which budget pays for the ads, since no line exists. At G4, assume-default: the plan's rule set (18–25 only, already a recorded departure from the application's 16–25); ads run from the controller's existing institutional advertiser account and page, with its existing Meta addendum and social-media privacy notice; TTPA is treated as not applicable. Cut W-06 (TTPA guidelines matter only for political ads). Keep W-07 as one platform-policy check before the G4 ad pack. If the PI drops ads, record that in the RDR-22 departures table and cut JF-10, W-07 and the ad pack. No legal opinion either way.
+  riskIfWrong : low
+  riskNote : If a platform refuses the ad, the Q-16 fallback channels apply. An extra joint-controllership step would be a notice paragraph before G4.
+  effortSaved : 1–3 person-days (legal question, TTPA analysis, W-06 monitoring); more if the PI drops ads
+  whoAnswers : PI (budget), then the huvudman communications unit
+===== 5 JF-14; Q-17(a) (Object Lock period); RDR-21 pt 4; gallringsframställan row H
+  summary : May an erasure or gallring decision take effect in Object Lock backups only when the lock expires? How long may the lock be, and what do the notices say?
+  affectsDesign : True
+  designImpact : One configuration value (BACKUP_S3_RETENTION_DAYS) and the DPA/DPIA wording. The backup chain is unchanged whatever the answer.
+  existingPractice : TF 2 kap. 13 § andra stycket (on file): a säkerhetskopia is not an allmän handling. Backup expiry therefore needs no gallringsbeslut, which answers JF-14(d). The rule does not cover lock dumps or delivered exports, which are integrity evidence and deliverables. journalsystem uses compliance-mode Object Lock with a configurable period. '90' appears only as an example in backup.sh l.26 and in a commented-out line of .env.example l.180; no production value is evidenced (P-08). Expiry-based deletion from immutable backups is common GDPR practice.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : The owner sets the lock at 90 days as its own choice, not as donor practice. The DPA and DPIA state that erasure and gallring take effect in backups at expiry, and that the destruction register is re-applied on any restore. Lock dumps and earlier exports or key files are named separately: they are reconciled against the destruction register, and their recipients are told under Art. 19 through the export_run log (R-07). State the lock period in the DPA and DPIA only, not in the notices; amend the G2 Q-17(a) wording, since the EPM template asks for no backup period. Drop JF-14 from the legal order. Ask in the samråd only whether lock dumps count as backups. Whether row H keeps backups and WAL as a gallring proposal or as a TF note is for the archive field.
+  riskIfWrong : low
+  riskNote : A shorter period is a configuration change plus a DPA edit, reversible at any time.
+  effortSaved : 1–2 person-days plus an external fee
+  whoAnswers : owner (period); archive (lock-dump question in the samråd)
+===== 6 JF-16; RDR-21 pt 2; Q-04 (46elks part); RSK-10; BL-39; G3 criterion '46elks Art. 28(3) contract signed'
+  summary : Will 46elks sign Art. 28 terms covering message content and stored inbound bodies, or is it treated as an operator or independent controller?
+  affectsDesign : True
+  designImpact : Under every answer, outbound text is minimised (dontlog=message, a neutral body plus a link). If 46elks refuses Art. 28 terms and inbound copies cannot be removed, the SMS adapter (REQ-SCH-014) switches provider: a Kritisk-Studie change plus a new samråd.
+  existingPractice : The owner asked 46elks for an Art. 28 DPA on 2026-03-09 (egenvard/docs/correspondence/46elks-dpa-request.md) and got no reply; letter A is drafted. The 46elks GDPR page reportedly says customers should list 46elks as a controller and that no separate agreement is needed (snippet 2026-12-10; 46elks.com was unreachable from this session). journalsystem lists 46elks with its privacy page as the 'DPA', for outbound links only (personuppgiftsbitraden.md l.19). Egenvård DPIA R10 ('accept the residual risk if refused') assumes 'No health data transmitted' and is 'pending v2.4 legal review', so it does not carry over to stored inbound replies (R-03).
+  practiceStrength : weak
+  proposal : confirm-fact
+  proposedHandling : Send letter A now with two questions. (1) Will you sign Art. 28 terms for message content and stored inbound bodies? (2) Can inbound messages be deleted from the traffic history by API or in the dashboard, and how quickly? Build the robust design (next item) meanwhile. If 46elks refuses Art. 28 terms, it becomes a huvudman-decision by the controller signatory. Recommended default: G3 is met by 'verified deletion of inbound bodies after storage plus a controller-signed RDR-21 amendment accepting 46elks as LEK operator for transmission and traffic data' (S-08); otherwise switch provider. Never adopt 'stored inbound bodies without Art. 28 terms' as the default. No legal opinion.
+  riskIfWrong : medium
+  riskNote : This is the field's one hard G3 dependency. A late answer forces a provider switch near the pilot. The adapter makes that reversible, at about a week plus a samråd note.
+  effortSaved : 1–3 person-days of legal analysis; avoids a late G3 surprise
+  whoAnswers : 46elks; then the controller signatory if 46elks refuses
+===== 7 RDR-21 pt 8 (inbound bodies at 46elks); gallringsframställan row J; WP03 inbound webhook (new design point)
+  summary : Inbound replies, which may hold distress or health details, stay in the 46elks account history unless they are deleted.
+  affectsDesign : True
+  designImpact : One adapter method (deleteInbound), called after the body is committed in the study database. If the API lacks it: a staff dashboard step; if that also fails: a documented residual risk. It shrinks JF-16 to transmission and traffic data.
+  existingPractice : The challenger's snippet of the 46elks privacy policy says traffic-history items can be deleted by API and in the dashboard. A web search on 2026-12-10 found only the documented SMS-history GET endpoint (https://46elks.se/docs/sms-history, search result) and no delete endpoint. 46elks.com was unreachable from this session, so deletion is unverified. Gallringsframställan row J already proposes 'Gallras så snart leverantörens tjänst medger det'. Other CPaaS providers offer message deletion (Twilio DELETE API, https://twilio.com/blog/introducing-delete-api-nt.html, search result); that is common practice, not a 46elks fact.
+  practiceStrength : weak
+  proposal : robust-design
+  proposedHandling : Build delete-after-store into the WP03 inbound webhook, behind the SMS adapter. Store and commit the body, then delete the provider copy. A failed delete raises an ops alert and never blocks storage. Enable it once letter A confirms the API. If only the dashboard allows deletion, a named staff member deletes weekly and logs it. If neither works, record the residual risk in the DPIA. Dependency: if a Region Stockholm authority is huvudman, deleting provider copies needs row J tillstyrkt before go-live (archive field).
+  riskIfWrong : medium
+  riskNote : Without deletion, inbound health details sit at a sub-processor whose Art. 28 status is open. The call costs about half a day to build.
+  effortSaved : 0 (adds about 0.5 person-day); removes the main residual risk behind JF-16
+  whoAnswers : 46elks (API fact); owner (build); archive (row J)
+===== 8 RDR-21 pt 8 (account controls); REQ-PRV-001 (account part)
+  summary : Study sub-account, MFA, named dashboard users, access review; LEK traffic-data retention at 46elks.
+  affectsDesign : False
+  designImpact : Operational controls and DPIA text only.
+  existingPractice : Egenvård DPIA R13 and §9.2 already make these mandatory deployment controls: neutral sender name, credentials held by one named person, a manual access log and quarterly checks (verified). Plan §10.3 already drops Egenvård's wrong 60-day LEK and 90-day figures.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Reuse the R13 control set as is. Record LEK traffic-data retention in the DPIA as a residual risk in one sentence. Keep the 'do not send sensitive details by SMS' line in the information text.
+  riskIfWrong : low
+  riskNote : Cheap and already written.
+  effortSaved : 0 (reuse)
+  whoAnswers : owner
+===== 9 RDR-21 pt 1; RC-25; Q-04 (hosting and backup); W-16
+  summary : Swedish-owned IaaS in a Swedish data centre; a second EU/Swedish Object Lock provider; no US-headquartered provider in any data path; no third-country transfers.
+  affectsDesign : False
+  designImpact : Configuration only: the ported scripts accept any S3-compatible endpoint.
+  existingPractice : The application commits only to 'säkra servrar inom EU' (p. 1). RDR-21 pt 1 already excludes US-headquartered providers. journalsystem runs its VM in a Swedish data centre but keeps backups at Backblaze B2 EU, a US-headquartered provider (katastrofaterhamtning.md l.29); the study departs from that donor choice on purpose. 46elks is based in Stockholm (Egenvård DPIA §5.1).
+  practiceStrength : strong
+  proposal : robust-design
+  proposedHandling : Pick an EU-headquartered S3 provider with compliance-mode Object Lock. It satisfies every plausible controller policy, so the controller need not be asked (S-02). Confirm with that provider that compliance mode is supported, and with Klara whether its existing IaaS contract template can be reused. Cut W-16 while no US provider or ad tool touches study data.
+  riskIfWrong : low
+  riskNote : A later provider change is a configuration change plus a new samråd for the storage change (plan §6).
+  effortSaved : 1–2 person-days of provider analysis; removes W-16 monitoring
+  whoAnswers : owner; backup provider (Object Lock fact)
+===== 10 Q-02 (Art. 26 part); JF-15(b); W-17; REQ-CON-006 (art26_ref); RDR-18 pt 13 (transfers to KI)
+  summary : Are Region Stockholm and KI joint controllers (Art. 26), and must the essence of the arrangement be published?
+  affectsDesign : True
+  designImpact : With two controllers: separate instances or an inter-controller arrangement, per-controller rows, the Art. 26 essence in the notices, and W-17 monitoring. With one controller, all of these disappear.
+  existingPractice : The approved application names Region Stockholm, Centrum för psykiatriforskning, as medelsförvaltare (p. 2). IMY's researcher page (on file) says the controller is normally the organisation. A joint KI–Region guidance for choosing one forskningshuvudman per project is reported in the external dossier (not re-checked). RDR-18 pt 13 and JF-22 already require a data-transfer agreement or a loan assessment for any transfer to KI staff.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : One huvudman and one controller per ethics application, chosen at G0; no Art. 26 arrangement. Add a confirm-fact to the G0 roles memo: where are the analysis copies processed, and on whose instruction (R-06)? If KI researchers analyse in KI storage, record either that they act for the controller, or the existing RDR-18 pt 13 data-transfer route with an OSL 24:8 assessment from a template. Cut W-17, to be re-added only if an Art. 26 arrangement is created; the no-tracker rule stands on minimisation alone.
+  riskIfWrong : medium
+  riskNote : Joint control is a question of fact: who co-determines the purposes and means. If it is found, an Art. 26 arrangement and a notice paragraph are needed before G2. That is documentation only, as long as one instance holds one controller's data.
+  effortSaved : 1–2 person-days (Art. 26 drafting, W-17 monitoring)
+  whoAnswers : PI with the huvudman (G0 roles memo)
+===== 11 RDR-21 pt 11; REQ-ENR-006; JF-15(d); WP19-T07 (option (b) text)
+  summary : How pilot participants are kept out of the RCT if the sub-studies have different controllers: (a) self-declaration, or (b) a one-bit query under an inter-controller arrangement.
+  affectsDesign : True
+  designImpact : Option (b) needs a pub endpoint between instances, an inter-controller agreement with an OSL 12 kap. 2 § ground, and pilot-text wording. Option (a) needs one screening question.
+  existingPractice : One instance per organisation is standing practice (egenvard/docs/operations/multi-org.md). The plan's own default is one controller and one instance, with a plain lookup.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Keep the single-controller default, so the exclusion is a phone-hash lookup. If the controllers differ, use option (a) only. Cut option (b), its inter-controller arrangement and the JF-15(d) disclosure question. See the gaps list: the pilot notice must disclose the lookup in the default case too.
+  riskIfWrong : low
+  riskNote : A self-declared exclusion may miss a few people; the protocol records that as a limitation. Option (b) can be added later through a new RDR.
+  effortSaved : 2–3 person-days (design, agreement, legal question)
+  whoAnswers : PI / huvudman
+===== 12 REQ-CON-006; RC-17
+  summary : Research consent must never be modelled as the GDPR basis. One study.controller row per controller holding its Art. 6(3) provision, reglemente reference and art26_ref, with a test.
+  affectsDesign : True
+  designImpact : The rule shapes the consent wording ('ticks are never consent to processing'), which matters. The legal-reference columns and their test store documentation as data and have no runtime use.
+  existingPractice : EPM FAQ (on file): 'den rättsliga grunden samtycke i GDPR är något annat än det informerade samtycke till att delta i forskning'. Controllers keep the legal basis in their Art. 30 register.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Keep the rule and the consent-wording test. Replace the legal-reference columns (gdpr_task_basis, reglemente reference, art26_ref) and their test with one config record per sub-study naming the controller, for display in notices and archive metadata. The legal provisions live in the Art. 30 register and the DPIA.
+  riskIfWrong : low
+  riskNote : Columns can be added later by migration if the archive or the registrator wants them in the data.
+  effortSaved : 0.5–1 person-day
+  whoAnswers : owner
+===== 13 RDR-15 pt 1; REQ-WDR-001; WP15-T00, T01; RSK-04; I-10
+  summary : One idempotent, transactional withdrawal service that cancels pending sends, revokes tokens, blocks feedback and serialises with dispatch.
+  affectsDesign : True
+  designImpact : The core safety and ethics path: no SMS after withdrawal.
+  existingPractice : Application p. 1 (verified): 'Deltagaren har när som helst rätt att avbryta sitt deltagande utan att ange skäl.' EPL 19 § requires immediate effect.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as planned, including both interleaving tests with dispatch step B.
+  riskIfWrong : high
+  riskNote : Cutting it risks a send after withdrawal (RSK-04), an ethics breach.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 14 RDR-15 pt 2; REQ-WDR-008; WP15-T08
+  summary : Withdrawal scopes: leave_study, pause_program_sms and withdraw_optional:<scope>.
+  affectsDesign : True
+  designImpact : Parameters of the same service; little extra code.
+  existingPractice : Discontinued intervention versus withdrawal is standard CONSORT practice. Separate consent for optional elements follows the EPM Stödmall pattern.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. JF-06(g) is answered by the withdrawal ledger as designed. pause_program_sms is also the route for objections to programme messages (Art. 21(1)) and for granted Art. 18 restrictions.
+  riskIfWrong : low
+  riskNote : Cheap. Removing the pause would worsen differential withdrawal by arm (RSK-21).
+  effortSaved : 0
+  whoAnswers : nobody
+===== 15 Q-30; REQ-WDR-002 (keyword rules); RSK-21
+  summary : Should programme SMS carry a PAUS keyword besides STOPP, and how tolerant should STOPP matching be?
+  affectsDesign : True
+  designImpact : Footer text and keyword table. STOPP normalisation is the only content parsing (IPS F-21).
+  existingPractice : No external practice found; the plan's default is a reasoned trial-validity choice.
+  practiceStrength : none
+  proposal : huvudman-decision
+  proposedHandling : The PI decides by G2, with EPM approval of the wording. Recommended default: a PAUS footer mapped to pause_program_sms, and STOPP matched tolerantly as leave_study, both in one GSM-7 segment. Every STOPP still creates a review item.
+  riskIfWrong : medium
+  riskNote : Differential withdrawal before T1 could bias the primary analysis. After G2, a change needs an ändringsansökan assessment.
+  effortSaved : 0
+  whoAnswers : PI
+===== 16 RDR-15 pt 3 (multi-match); REQ-WDR-009; WP15-T03 (multi-match part); IPS F-20
+  summary : A STOPP matching several participants pauses them all and goes to a dedicated staff list showing phone-hash metadata only.
+  affectsDesign : True
+  designImpact : A dedicated staff list, a pause state and tests for a case that the consent gate (REQ-CON-003: one number per non-withdrawn participant) makes near-unreachable within one instance.
+  existingPractice : None needed: matching against non-withdrawn participants only, plus REQ-CON-003, already prevents most multi-matches.
+  practiceStrength : weak
+  proposal : simplify
+  proposedHandling : Match STOPP only against non-withdrawn participants. Keep a defensive rule: on more than one match, pause sends to all matched participants and raise the normal review item flagged 'multi-match', with no separate list or screen. This needs a CHG to the IPS F-20 wording and an RDR-15 amendment. No new function is added, so T19 is not triggered.
+  riskIfWrong : low
+  riskNote : If multi-matches turn out frequent (numbers recycled across years), a dedicated list can be added by CHG.
+  effortSaved : about 1 person-day
+  whoAnswers : owner
+===== 17 REQ-WDR-003; REQ-WDR-004; WP15-T02, T04
+  summary : A self-service 'Avsluta deltagande' link on every page, with no code and no required reason; staff-recorded withdrawal with an effective time.
+  affectsDesign : True
+  designImpact : A participant page link and a staff action.
+  existingPractice : The application commits to withdrawal at any time without reasons and to login-free access (p. 1).
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as planned.
+  riskIfWrong : high
+  riskNote : Required by the approved application and EPL 19 §.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 18 REQ-WDR-006; WP15-T07; RSK-18 (privacy part)
+  summary : A phone-number change is verified by a staff call; tokens sent to the old number are revoked; a deviation is recorded if a message reached a reassigned number.
+  affectsDesign : True
+  designImpact : A staff action plus token revocation.
+  existingPractice : Coordinator confirmation of numbers is the plan's pilot control. Login-free SMS studies (NEXit Junior, external dossier) rely on the number.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep. It is the main control against health-research links reaching a stranger. The typed birth-year check (REQ-ASM-009) is a separate field.
+  riskIfWrong : medium
+  riskNote : Without it, a reassigned number could receive study links: a personal-data breach (Art. 33).
+  effortSaved : 0
+  whoAnswers : nobody
+===== 19 RDR-15 pt 7; REQ-WDR-010; WP15-T09; JF-06(h)
+  summary : Undo a withdrawal that was never the participant's own act through an audited reinstatement with a deviation record.
+  affectsDesign : True
+  designImpact : One audited staff action that restores only future schedules.
+  existingPractice : Standard deviation handling; no legal question arises once the reinstatement is documented.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep as a simple staff action. JF-06(h) is closed by the JF-06 group item.
+  riskIfWrong : low
+  riskNote : Cheap.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 20 RDR-15 pt 4; RDR-15 pt 6
+  summary : Data collected before withdrawal are kept and used as the information text says (EPL 19 §); re-joining after withdrawal needs new consent and is not allowed by default.
+  affectsDesign : True
+  designImpact : Withdrawal day, scope and channel are exported; no re-join path is built.
+  existingPractice : EPL 19 §, the EPM Stödmall, and KI and Karolinska keeping research data under arkivlagen.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep; the notice wording follows the EPM template.
+  riskIfWrong : low
+  riskNote : Matches the law and practice.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 21 RDR-15 pt 5 (DSR register); REQ-WDR-005; WP15-T05; IPS F-24 (register part); gallringsframställan row N; Q-38 (link)
+  summary : An in-system DSR register with a 2-working-day forwarding deadline and per-request structured fields (Art. 17(1) ground, Art. 17(3) exception, 17(3)(d) reasoning from the EDPB draft); Art. 20 export disabled.
+  affectsDesign : True
+  designImpact : Dropping it removes the wdr.dsr table, its UI, deadline tracking and tests. The controller's registrator must diarise such requests anyway (OSL 5 kap.).
+  existingPractice : RDR-18 pt 9 (verified) already gives Art. 15 and OSL requests to the controller's registrator. KI: rights requests go in writing to KI's registrator (https://medarbetare.ki.se/media/96635/download, snippet 2026-12-10). Karolinska answers a registerutdrag within one month (https://www.karolinska.se/for-patienter/dina-rattigheter-som-patient/registerutdrag, snippet). The EPM Stödmall (verified) tells participants to contact the huvudansvarig forskare. BG-plan classes 'Begäran om utplåning av uppgifter' as Bevaras (RDR-18 table row 21), which the registrator's diarium covers. The structured decision fields come from EDPB Guidelines 1/2026, still a consultation draft (W-03).
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Drop the in-system register. Add one SOP and DPA clause: any study staff member, including the PI to whom the EPM template routes requests, forwards a rights request to the controller's registrator within 2 working days (Art. 28(3)(e)). A request that arrives as an inbound SMS is closed on its review item with the outcome code 'dsr_forwarded' and the diarienummer (R-09): one value in an existing code list, with no table and no UI. Destruction decision rows store the diarienummer. Nothing is built for Art. 20. This needs a CHG to IPS F-24 ('a request register') and an RDR-15 amendment. Reduce gallringsframställan row N to a note that such requests follow the controller's diarium (S-05; the archive field confirms). Align with Q-38: if the ledgers become the OSL 5 kap. register, the inbound SMS is already registered.
+  riskIfWrong : low
+  riskNote : If the controller wants request tracking in the system, a small table can be added later. Expected volume with about 180 participants is near zero.
+  effortSaved : 2–3 person-days
+  whoAnswers : huvudman registrator (confirm routine)
+===== 22 RDR-15 pt 5 (erasure mechanism); REQ-WDR-007; WP15-T06; RSK-19; RDR-21 pt 4 (erasure register); REQ-OPS-011; WP05-T12; REQ-DAT-007 (dek_wrapped clause); REQ-CON-004; §7.2 DEK and participant-write key rows; WP02-T05, T10; WP08-T01, T04; RDR-18 pt 8 (data-key escrow); gallringsframställan rows A and C; W-05
+  summary : Erasure by destroying a per-person data key (crypto-shredding), with per-person participant-write key pairs, tombstones, exporter exclusion and an erasure-only off-host register re-applied on every restore.
+  affectsDesign : True
+  designImpact : Per-person DEKs do two jobs. They enable crypto-shredding, and they hold the private half of the per-person participant-write key pair, so that web-participant writes _enc values without any decryption key (§7.2; analyst claim P-16 corrected). Gallring already needs a field-overwrite path (RDR-18 pt 7). The KEK sits on the same VM, so DEKs add no protection against a compromise (RDR-21 pt 7). Removing per-person keys deletes the key wrap/unwrap layer, the prospect-to-participant key handover (REQ-CON-004), per-matched-participant copies of inbound bodies, the dek_wrapped catalogue test and the residual-ciphertext analysis (W-04, W-05).
+  existingPractice : journalsystem uses one AES-256-GCM field key and no per-person keys; plan §10.1 says packages/crypto is 'extended with per-person data keys'. Research controllers rarely grant erasure (JF-06(e) item). Backups expire under the lock in both designs. RDR-18 pt 7 (verified): gallring 'removes or overwrites every field of the type in scope, including hashes, HMACs and codes'.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : An owner decision inside the key-custody ADR (WP02-T10, due 2027-02-19). (1) Keep the invariant 'web-participant holds no decryption key' with ONE study-wide X25519 participant-write key pair: the public half in web-participant, the private half under the KEK (R-02). (2) Drop per-person DEKs and crypto-shredding; field encryption runs under the KEK, as in journalsystem. (3) Erasure becomes a participant-scoped overwrite. It is executed by the same retention_owner function as type-level gallring, on a two-person-approved controller decision carrying the diarienummer and the gallring basis. The decision names any coded fields that remain. (4) Replace the dek_wrapped catalogue test with one proving that every column holding participant-linked personal data is in the participant-scoped overwrite map: completeness by test instead of by construction. (5) The off-host register becomes a destruction register for every executed gallring and erasure decision. restore.sh and pitr-restore.sh re-apply it, and the drill step stays. (6) Before the samråd underlag and the gallringsframställan go out at G0, either decide this or reword rows A and C key-agnostically ('krypterade (omslutna) datanycklar'). No CLAUDE.md non-negotiable is touched: no app role gains DELETE; retention_owner stays the only destruction path, exactly as for gallring today; the audit chain covers audit rows that hold IDs and codes only (REQ-AUD-006) and stays verifiable. Needs a CHG with the §13 archive check.
+  riskIfWrong : low
+  riskNote : The effect for the participant is the same, because backups expire in both designs. The new risk is an incomplete overwrite through a missed column, and the catalogue test closes it. Adding per-person keys after go-live would need a data migration. That is needed only if a controller demands per-record cryptographic deletion, which practice does not show.
+  effortSaved : 5–8 person-days (per-person key layer, key handover, ADR sections, erasure-only tooling, residual-ciphertext analysis); a little less than the analyst's 6–9 because a study-wide write key pair stays
+  whoAnswers : owner (ADR); controller signatory informed through RDR-15; DPO consulted
+===== 23 Q-36 (a), (b); identity.phone_block
+  summary : The erasure footprint: are answer codes encrypted under the participant's key, and is phone_hmac kept in a side table so that an erased pilot participant stays out of the RCT?
+  affectsDesign : True
+  designImpact : It blocks the WP04 schema at G1 and adds a side table that studyctl erase overwrites.
+  existingPractice : RDR-18 pt 7's gallring rule already lets a decision name the coded fields that remain. RDR-21 pt 11 option (a), self-declaration in the RCT call, is an existing fallback.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : With a single destruction path, Q-36 becomes a field list on each destruction decision. Default: identity, contact and free text are overwritten; coded answers remain only where the controller relies on 17(3)(d). Cut identity.phone_block: an erased pilot participant is caught at RCT screening by self-declaration. Q-36 no longer blocks the G1 schema.
+  riskIfWrong : low
+  riskNote : An erased pilot participant could re-enrol in the RCT without self-declaring. That is an expected 0–1 case, recorded as a deviation.
+  effortSaved : 0.5–1 person-day; removes a G1 blocker
+  whoAnswers : owner; huvudman at the time of any decision
+===== 24 REQ-DAT-011; RDR-18 pt 9; REQ-AUD-004 (per-participant log extract part)
+  summary : A per-participant extract for Art. 15 access and OSL requests, produced on the controller's instruction; per-participant audit-log extracts.
+  affectsDesign : True
+  designImpact : One extract command.
+  existingPractice : Art. 15 is mandatory, and the processor must assist (Art. 28(3)(e)). RDR-18 pt 9 routes requests to the registrator. The export machinery exists already (RDR-18 pts 1 and 8).
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Implement it as 'studyctl export --participant <code>' on the existing approved-run path, not as a second code path (S-09). Output: pipe-CSV plus a PDF/A cover in the archive formats, delivered to the registrator and never to the participant directly. Include the participant's audit rows (IDs and codes only). The same command then serves a PDL loggutdrag if JF-01 finds care, and any Art. 15 claim to information about consultations (CJEU C-579/21; EXT, not on file). Coordinate with the audit field, which owns REQ-AUD-004.
+  riskIfWrong : medium
+  riskNote : Without it, an Art. 15 request cannot be answered within one month.
+  effortSaved : 0.5–1 person-day (no second code path or test set)
+  whoAnswers : nobody
+===== 25 REQ-PRV-001; REQ-PRV-007; REQ-PRV-008; RDR-21 pt 6; RC-10
+  summary : Neutral domains, sender name and SMS bodies; vCard; DNSSEC and CAA; the exact domain and number stated in the texts.
+  affectsDesign : True
+  designImpact : Template tests and DNS records.
+  existingPractice : Egenvård DPIA R3/R13: neutral sender name. journalsystem's 46elks register entry: 'Telefonnummer + formulärlänk (inga kliniska uppgifter)'. RC-10 derives from Egenvård ToS §10.2.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. Cheap and mostly configuration.
+  riskIfWrong : medium
+  riskNote : Health words on lock screens or in a hostname would disclose participation (Art. 32).
+  effortSaved : 0
+  whoAnswers : nobody
+===== 26 REQ-PRV-002; REQ-PRV-004
+  summary : No third-party scripts, trackers, analytics or CDN on participant pages (CSP); only delivery, open and submit events recorded.
+  affectsDesign : True
+  designImpact : A CSP header and the schema scope; it simplifies the system.
+  existingPractice : Data minimisation (Art. 5(1)(c)) alone carries it; the W-17 judgment is not needed.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. It costs nothing and removes the joint-controllership question for the system's own pages.
+  riskIfWrong : low
+  riskNote : Low cost.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 27 REQ-PRV-003; REQ-PRV-006
+  summary : Token pages are noindex with no-referrer; token paths, webhook secrets and query strings (fbclid/gclid) are redacted from logs, with a logger-capture test.
+  affectsDesign : True
+  designImpact : Caddy configuration plus a Fastify serializer and a test.
+  existingPractice : Egenvård DPIA R14 and §5.1: 'Server access logs must be configured to redact query strings.'
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. The fbclid/gclid part matters only if RCT ads run, but it is the same redaction rule.
+  riskIfWrong : low
+  riskNote : Cheap; prevents token leakage.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 28 REQ-PRV-005; REQ-DAT-010; Q-20; RC-20
+  summary : No employer or workplace identifiers; no employer, union, reference-group or funder role or export; group-level output offline with n<5 suppression.
+  affectsDesign : True
+  designImpact : No such roles or exports exist.
+  existingPractice : Application p. 1 (verified): 'Vi garanterar att inga individuella data eller svar kommuniceras till deltagarnas arbetsgivare eller fackliga företrädare'.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. No analysis is needed for funder reporting.
+  riskIfWrong : high
+  riskNote : An approval commitment.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 29 RDR-05 pt 2
+  summary : Feedback is delivered as a fixed neutral SMS plus a message-only read link (14–30 days), not as SMS body text.
+  affectsDesign : True
+  designImpact : A message-only token type and a read page in WP11.
+  existingPractice : journalsystem sends links only, with no clinical content in the SMS. Egenvård ToS §10.2 and DPA §4.2.4 forbid health content in SMS. A link keeps feedback text out of the 46elks history and off lock screens.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep as designed.
+  riskIfWrong : medium
+  riskNote : Plain-text feedback SMS would put individual health-related text at a sub-processor without settled Art. 28 terms.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 30 RDR-05 pt 6; REQ-FBK-007
+  summary : A fidelity record without text in the analysis exports; the feedback body only in fb.feedback_body; a restricted content export for PI-designated fidelity raters.
+  affectsDesign : True
+  designImpact : An export allowlist plus one restricted, two-person export and a rater role.
+  existingPractice : Minimisation for Art. 89(1). The pilot is 'för teknisk testning och utvärdering av användarupplevelse' (afa-ansokan p. 3); no fidelity rating is planned for it in any document on file.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Keep the fb.feedback_body separation and the hash/length fidelity record, which are cheap. Defer the restricted content export and the rater role to G4; the trigger is the RCT SAP naming fidelity raters (S-03).
+  riskIfWrong : low
+  riskNote : If the PI wants pilot fidelity rating, the export reuses the existing two-person primitive: about a day.
+  effortSaved : about 1 person-day before G3
+  whoAnswers : PI (at G4)
+===== 31 RDR-05 pt 7
+  summary : If fewer than 50% of feedback messages are opened in the pilot, plain-text SMS may be considered, but only with a new RDR and ToS/DPA/DPIA amendments.
+  affectsDesign : False
+  designImpact : A revisit trigger only.
+  existingPractice : None needed.
+  practiceStrength : none
+  proposal : keep
+  proposedHandling : Keep as a revisit trigger. If it fires, the JF-16 outcome decides whether plain text is possible at all.
+  riskIfWrong : low
+  riskNote : No build cost now.
+  effortSaved : 0
+  whoAnswers : PI at G4
+===== 32 RDR-05 pt 8
+  summary : If feedback is care (JF-01) or rests on Art. 9(2)(h) (JF-23 route C), HSLF-FS 2016:40 as amended probably requires MFA on the read page; the fallback is an eID-gated read page or the vårdgivare's own channel.
+  affectsDesign : True
+  designImpact : Only under care classification: an eID gate on the read page, or delivery through another channel.
+  existingPractice : BUP Stockholm research documents care in the care provider's own journal system (external dossier E-16). No source was found for research-only feedback.
+  practiceStrength : weak
+  proposal : defer
+  proposedHandling : Build nothing now. The trigger is the controller classing routine feedback as care under JF-01/Q-08, or choosing route C under JF-23. Both are decided before the G2 draft texts. The fallback stays pre-drafted.
+  riskIfWrong : medium
+  riskNote : A late care classification adds an eID integration (4–6 weeks, RDR-12 pt 6) before G3.
+  effortSaved : 0 now (avoids building the eID gate speculatively, about 4–6 person-weeks)
+  whoAnswers : huvudman (via the PI)
+===== 33 RDR-05 pts 1, 3, 4, 5
+  summary : Click-to-send by a named clinician, a composer without aggregation, the arm guard and the calendar worklist.
+  affectsDesign : True
+  designImpact : No F02-specific impact; these points rest on MDR and CLAUDE.md non-negotiables.
+  existingPractice : Egenvård Veckoöversikt pattern (IUD v2.2).
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : No data-protection change; assessed in the MDR and feedback fields.
+  riskIfWrong : low
+  riskNote : Out of F02 scope.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 34 RC-18; M-DPIA (≤2027-05-10); WP19-T06; RSK-15
+  summary : A controller DPIA before the first prospect record, built from a long input pack on the IMY/EDPB templates, with a residual-risk conclusion 14 weeks before G3.
+  affectsDesign : False
+  designImpact : Documentation; its content follows the design decisions.
+  existingPractice : IMY's Art. 35(4) list (on file, verified): its research example meets criteria 4 and 7, and minors and employees add criterion 7. journalsystem's DPIA (docs/dpia.md §7.1) found no IMY prior consultation needed for more sensitive psychiatric journal data with personnummer. The analyst's claim that SLSO requires a DPIA for every study is unverified (P-19) and is dropped; the IMY list is enough.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Keep the DPIA and the 2027-05-10 date: cheap insurance. Write it in the controller's own DPIA template, pre-filled from the journalsystem DPIA skeleton, and have it signed by the controller (R-04). Trim the input list to what survives: no inter-controller route, no crypto-shredding or per-person key-holder analysis, no DPF item; the ad rule set goes in at the G5 DPIA re-check if ads run. Assume-default that no prior consultation is expected, and revisit if the controller's conclusion differs.
+  riskIfWrong : low
+  riskNote : A legal requirement, so it stays. Only its form and length change.
+  effortSaved : 3–5 person-days
+  whoAnswers : controller (template, signature); DPO consulted; owner (input)
+===== 35 WP19-T07 (Art. 30 input and adult/youth notices); G2 draft-text and G3 published-notice criteria (F02 elements)
+  summary : Art. 30 input and notices: Art. 6(3) basis, recipients of pseudonymised data, a contact point by phone and e-mail or post, Art. 26 essence, the erasure sentence, retention wording, RDR-10 pt 5 disclosure rules.
+  affectsDesign : False
+  designImpact : Text only (frozen release content).
+  existingPractice : The EPM Stödmall 2026-07 (on file) already carries the GDPR paragraph: controller, rights, the erasure and restriction limitation, the contact via huvudansvarig forskare, the DPO and the IMY complaint route. Egenvård article-30-records.md Segment 2 has a research controller with 9(2)(j) and an ethics precondition. journalsystem registerforteckning.md gives a per-activity layout.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Draft the notices from the EPM Stödmall plus the controller's standard paragraph. Keep the Art. 13 elements: recipients or categories, storage criteria ('minst tio år efter projektets slut', robust under BG-plan 3.0 and KI), the contact point (PI and registrator), and the purposes as decided under JF-23. Drop the national Art. 6(3) provision as a requirement, and the Art. 26 essence unless an arrangement exists. Add three lines the plan misses: the pilot-RCT exclusion lookup in all cases; objection to programme messages honoured by pausing or leaving (Art. 21(1)); answers corrected only by invalidation rows (Art. 16). Write the Art. 30 input in the controller's own register format (confirm-fact), adapting Egenvård Segment 2.
+  riskIfWrong : low
+  riskNote : EPM reviews the texts in the ethics application anyway, and any extra element is a text edit.
+  effortSaved : 2–3 person-days
+  whoAnswers : huvudman DPO (format); PI (texts)
+===== 36 WP19-T05 (DPA, sub-processor list); RC-25
+  summary : A DPA equivalent to Egenvård v1.3 plus a study annex, a sub-processor list, Object Lock and erasure clauses, and archive and NIS2 flow-down clauses.
+  affectsDesign : False
+  designImpact : Contract text only.
+  existingPractice : Regions use an SKL/SKR personuppgiftsbiträdesavtal template (e.g. https://www.regionkronoberg.se/contentassets/1d4f299ed6dd49f8ab9a6b25f077f75a/bilaga-pub-avtal-enligt-skl-mall.pdf; snippet 2026-12-10). Egenvård has an unexecuted Art. 28(3)(a)–(h) template. journalsystem personuppgiftsbitraden.md is a ready sub-processor register.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Confirm-fact first: does the controller require its own standard PUB-avtal? If so, write only the study annex: instructions, sub-processors (VPS, S3, 46elks, uptime monitor, SMTP relay), lock period, archive clauses, breach deadline, delete-after-store at 46elks, and assistance with Art. 15–19 requests. If not, adapt the Egenvård template. Adapt journalsystem's sub-processor register for the list.
+  riskIfWrong : low
+  riskNote : The template choice is the controller's anyway.
+  effortSaved : 2–4 person-days
+  whoAnswers : huvudman procurement / DPO
+===== 37 WP19-T10; WP05-T09; REQ-OPS-008 (breach track); Q-27(b)
+  summary : Breach procedure: processor-to-controller step within the DPA deadline (until set, at most 8 h), Art. 33 to IMY within 72 h, data-subject notice templates.
+  affectsDesign : False
+  designImpact : Runbook only.
+  existingPractice : journalsystem incidenthantering.md v1.0 (severity classes, six steps, IMY within 72 h). Egenvård breach-notification-procedure.md (IMY and data-subject templates in Swedish). Egenvård's DPA template sets 24 h from processor to controller.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Adapt both documents. Take the deadline from the controller's PUB-avtal or NIS2 procedure (confirm-fact) instead of deriving it. Add an Art. 34 participant route: a neutral SMS with a read link, or a call, with wording pre-approved, since RC-10 forbids health content in any SMS.
+  riskIfWrong : low
+  riskNote : Reuse of existing text.
+  effortSaved : 1–2 person-days
+  whoAnswers : huvudman (deadline)
+===== 38 WP19-T08 (GDPR and dataskyddslagen part of regelverk-forskning.md); REQ-DOC-005 (VER of F02 sources)
+  summary : A research statute compendium, plus named-human verification of every EXT source before each gate.
+  affectsDesign : False
+  designImpact : None.
+  existingPractice : Most F02 primary texts are now on file: GDPR, dataskyddslagen, prop. 2017/18:298, the EPM templates and FAQ, the IMY list, TF.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Limit the F02 part to a citation list. VER covers only what the notices, the DPIA and the RDR-15/21 decisions rely on: GDPR Art. 5, 6, 9, 13, 15–19, 21, 28, 30, 33–36 and 89; dataskyddslagen 1 kap. 6 §, 3 kap. 3 and 5 §§, 4 kap. 3 §; TF 2 kap. 13 §; the EPM FAQ and Stödmall. EDPB consultation drafts are cited as context and never relied on at a gate.
+  riskIfWrong : low
+  riskNote : Fewer sources to verify.
+  effortSaved : 1–2 person-days per gate cycle
+  whoAnswers : owner
+===== 39 Q-26 (KMS/HSM sub-question); RDR-21 pt 7
+  summary : Keys sit next to the data on the VM. Would off-host KMS or HSM lower the residual risk enough to avoid an IMY prior consultation?
+  affectsDesign : True
+  designImpact : A KMS/HSM integration versus 0600 secret files plus a vault.
+  existingPractice : journalsystem's DPIA accepted keys in a 0600 env file plus an encrypted vault held by at least two persons, with no prior consultation (docs/dpia.md §5.2, §7.1; katastrofaterhamtning.md).
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : No KMS or HSM. The controller's DPIA states the keys-next-to-data limitation plainly (RDR-21 pt 7) and keeps the backup key off-host.
+  riskIfWrong : low
+  riskNote : If the controller's DPIA concludes high residual risk, the M-DPIA date leaves time to add a KMS.
+  effortSaved : 1–3 person-days of KMS evaluation
+  whoAnswers : owner; controller (DPIA conclusion)
+===== 40 Q-06
+  summary : No personnummer and no register linkage.
+  affectsDesign : True
+  designImpact : No personnummer field; identity is phone plus first name plus date of birth.
+  existingPractice : Application p. 6: all outcomes are self-reported digitally; no linkage is mentioned.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep the default (minimisation). Note the consequence for identifying Art. 15 requesters (see gaps).
+  riskIfWrong : low
+  riskNote : Adding linkage later would need a new ethics approval anyway.
+  effortSaved : 0
+  whoAnswers : PI
+===== 41 Q-18 (data-sharing / IPD part)
+  summary : No open IPD; access on request only after an OSL 24 kap. 8 § assessment, a new ethics approval and a data-transfer agreement.
+  affectsDesign : False
+  designImpact : None beyond the existing export.
+  existingPractice : Template-based OSL 24:8 assessments are used by universities (Umeå template; SND checklist; external dossier).
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : Adopt the plan default and the controller's disclosure template; no system function.
+  riskIfWrong : low
+  riskNote : Registry text only.
+  effortSaved : 0.5 person-day
+  whoAnswers : PI
+===== 42 REQ-ENR-001; REQ-ENR-003; REQ-ENR-007; RDR-12 pts 1–2 (minimisation part)
+  summary : Pre-consent minimisation (first name, phone, DOB, retail yes/no, channel, source); self-referral only (no Art. 14 route); no bulk import; Art. 13 notice logged.
+  affectsDesign : True
+  designImpact : The prospect schema and gate tests.
+  existingPractice : EPM FAQ on otillbörlig påverkan: registering people who decline is not acceptable. The application says employers and unions get no individual data.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep. Self-referral only avoids Art. 14 notices and third-party-source questions entirely.
+  riskIfWrong : low
+  riskNote : Cheap, and it keeps the legal picture simple.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 43 REQ-ENR-004; REQ-ENR-007 (notice log); identity.art13_notice
+  summary : The Art. 13 notice is recorded in a separate identity.art13_notice table besides the prospect row and the oral-information record.
+  affectsDesign : True
+  designImpact : One table and its test.
+  existingPractice : None external; a design-hygiene point. The two notice events (short notice at first recording, full notice with the consent link) each occur once per person.
+  practiceStrength : none
+  proposal : simplify
+  proposedHandling : Record the notice version, time and staff member as columns on the prospect row (first-recording notice) and on the oral-information record (full notice). Drop the separate table and its test (S-06; there are two notice events, not three logs as the challenger said).
+  riskIfWrong : low
+  riskNote : A notice repeated after a text change is recorded as a new oral-information record, which the ledger already allows.
+  effortSaved : about 0.5 person-day
+  whoAnswers : owner
+===== 44 REQ-ENR-002
+  summary : RCT static interest page with an Art. 13 notice, a channel path segment and abuse controls.
+  affectsDesign : True
+  designImpact : A public page, in the RCT only.
+  existingPractice : The plan already defers the public page past the pilot (RSK-02). The application commits to targeted ads for the RCT (p. 6), so some landing route will be needed.
+  practiceStrength : moderate
+  proposal : defer
+  proposedHandling : Defer to G4. Decide then whether ads land on this page or on a static 'skicka SMS till <nummer>' self-referral page, which needs no form and no abuse controls.
+  riskIfWrong : low
+  riskNote : Not needed for the pilot.
+  effortSaved : 0 now; 2–3 person-days if the RCT uses SMS self-referral only
+  whoAnswers : PI
+===== 45 REQ-AUD-006; REQ-DAT-002; REQ-DAT-003
+  summary : Audit metadata holds IDs and codes only; exports are long-format with day offsets; the key file is a separate two-person export to the controller.
+  affectsDesign : True
+  designImpact : Constraints and exports already in the design.
+  existingPractice : Art. 89(1) safeguards (pseudonymisation). The EPM Stödmall expects a key file kept separately ('Kodnyckel förvaras …').
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Keep; cheap, and the ethics review expects it.
+  riskIfWrong : low
+  riskNote : None.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 46 W-02
+  summary : Digital Omnibus amending the GDPR (proposal).
+  affectsDesign : False
+  designImpact : None. The plan rightly does not design on the proposal.
+  existingPractice : none found
+  practiceStrength : none
+  proposal : defer
+  proposedHandling : Check once in the G2 and G4 gate snapshots; no interim monitoring.
+  riskIfWrong : low
+  riskNote : No in-force change is expected before G3.
+  effortSaved : 0.5 person-day
+  whoAnswers : owner
+===== 47 W-03; W-04
+  summary : Final EDPB Guidelines 1/2026 (research) and 01/2025 / 02/2026 (pseudonymisation and anonymisation); W-03 is checked monthly.
+  affectsDesign : False
+  designImpact : After the simplifications nothing in the design depends on the drafts: erasure becomes overwrite, and the DSR decision fields leave the system.
+  existingPractice : The EPM Stödmall and Swedish controller routines predate the drafts and do not depend on them.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Drop the monthly check. Look once at each listed gate: W-03 at G2, G3 (the notices are published then: R-08) and G4; W-04 at G3 and G4. Keep the 'pseudonymous, not anonymous' wording for exports.
+  riskIfWrong : low
+  riskNote : A final text that tightens the notices would be a text CHG.
+  effortSaved : 1–2 person-days over the project
+  whoAnswers : owner
+===== 48 W-05; W-18
+  summary : The EDPB DPIA template (consultation version) and the C-413/23 P remand.
+  affectsDesign : False
+  designImpact : None. The DPIA uses the controller's template; crypto-shredding leaves the design; exports are treated as personal data whatever the remand decides (RDR-18 pt 1).
+  existingPractice : IMY and controller templates; RDR-18 pt 1 is already robust.
+  practiceStrength : strong
+  proposal : cut
+  proposedHandling : Remove both from the watch list.
+  riskIfWrong : low
+  riskNote : Nothing in the design depends on them.
+  effortSaved : 0.5–1 person-day
+  whoAnswers : owner
+===== 49 W-15; W-19; W-20; W-22
+  summary : EHDS secondary use; Dir. 2026:116 (allmänna handlingar at suppliers and in the cloud); Dir. 2026:99 (personal data in health care); EU data-retention follow-up.
+  affectsDesign : False
+  designImpact : None. The notices promise nothing absolute about secondary use; TF 2 kap. 13 § andra stycket already answers the backup part of W-19; LEK retention is one DPIA residual-risk line.
+  existingPractice : TF 2 kap. 13 § (on file).
+  practiceStrength : none
+  proposal : defer
+  proposedHandling : W-15 at G7 only, keeping the robust notice wording. W-19 at G7 only, limited to lock dumps held by the processor. W-20 is not an F02 item; the journal field (RDR-11) may keep it at G6/G7 or cut it. W-22 at the annual review only.
+  riskIfWrong : low
+  riskNote : Text-level effects only.
+  effortSaved : 0.5–1 person-day
+  whoAnswers : owner
+===== 50 RSK-09 (data-protection part)
+  summary : Legal uncertainty on 4 kap. 3 § and erasure, mitigated by G0 opinions.
+  affectsDesign : False
+  designImpact : Planning only.
+  existingPractice : Prop. 2017/18:298 and the EPM, KI and Karolinska practice above.
+  practiceStrength : moderate
+  proposal : simplify
+  proposedHandling : Restate the F02 part as 'controller decision recorded after DPO consultation before G2' (R-04), with a legal opinion only as the JF-23 fallback. The JF-01, JF-02, JF-04 and JF-05 parts belong to other fields.
+  riskIfWrong : low
+  riskNote : See the JF-23 and JF-06(e) items.
+  effortSaved : included above
+  whoAnswers : controller signatory; DPO consulted
+===== 51 RSK-23
+  summary : A bug in a coordinator route exposes answer values or the arm; residual risk in the DPIA.
+  affectsDesign : True
+  designImpact : Capability matrix and route-by-role tests (WP06).
+  existingPractice : Standard Art. 32 access control; the journalsystem access-model tests.
+  practiceStrength : moderate
+  proposal : keep
+  proposedHandling : Keep the tests and the DPIA line. The optional per-role DB roles stay optional.
+  riskIfWrong : medium
+  riskNote : Unblinding or an over-broad view would be both a trial-validity and an Art. 32 issue.
+  effortSaved : 0
+  whoAnswers : nobody
+===== 52 Q-39 (Art. 15 search after 2030)
+  summary : After handover, the search procedure for OSL and Art. 15 requests without studyctl.
+  affectsDesign : False
+  designImpact : Archive package structure, already readable without processor keys.
+  existingPractice : KI and Region archive routines (external dossier).
+  practiceStrength : moderate
+  proposal : defer
+  proposedHandling : Defer to G4 with the archive plan (archive field).
+  riskIfWrong : low
+  riskNote : Not needed before G4.
+  effortSaved : 0 now
+  whoAnswers : archive
+===== 53 GDPR Art. 30(2) processor record (missing from WP19)
+  summary : The processor (Klara Psykiatri, and the owner's company if a sub-processor) must keep its own record of processing activities carried out for the controller.
+  affectsDesign : False
+  designImpact : Documentation only.
+  existingPractice : journalsystem registerforteckning.md gives a per-activity layout that can be adapted.
+  practiceStrength : strong
+  proposal : keep
+  proposedHandling : Add a WP19 task: the processor's Art. 30(2) record, adapted from journalsystem registerforteckning.md. Confirm-fact who keeps it (Klara or the owner's company) in the G0 roles memo.
+  riskIfWrong : low
+  riskNote : A legal duty under Art. 30(2), and under a day of work.
+  effortSaved : 0 (adds under 1 person-day)
+  whoAnswers : owner; Klara Psykiatri
+===== 54 GDPR Art. 16, 18 and 19 (no handling rule in RDR-15 or WP19)
+  summary : Rectification, restriction and the duty to tell recipients after rectification or erasure are not mapped.
+  affectsDesign : True
+  designImpact : None if mapped onto existing actions; otherwise ad hoc staff edits.
+  existingPractice : EPM Stödmall (on file) names rectification and restriction, and says restriction does not apply where the data are necessary for the research. RDR-18 pt 6: after a lock, corrections are invalidation rows. export.export_run already lists every recipient of earlier exports and key files.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : Art. 16: staff correct identity fields (name, date of birth) through an audited action, while questionnaire answers are never edited and corrections are invalidation rows. Art. 18: the controller decides case by case; a granted restriction is executed as pause_program_sms plus an exclusion line in the next export instruction, with no new code. Art. 19: one SOP step in WP19-T10 and RDR-15 that notifies export and key-file recipients through the export_run log after any rectification or erasure.
+  riskIfWrong : low
+  riskNote : Expected volume is near zero; if a case arises, an SOP line is enough.
+  effortSaved : 0 (avoids building restriction flags)
+  whoAnswers : controller (case decisions); owner (SOP)
+===== 55 Personal data outside the system; REQ-ENR-008 (interview list); interview recordings and transcripts; staff personal data
+  summary : Self-referrals by e-mail, SMS or phone to a researcher's own channels, coordinator call notes, interview and focus-group recordings and transcripts, and staff data (audit rows, MFA, capability assignments) have no stated routine or Art. 30 line.
+  affectsDesign : False
+  designImpact : None on code; Art. 30 input, DPIA and SOP text.
+  existingPractice : Controllers have standard secure research storage and a personnel-records Art. 30 activity (confirm-fact). Interview material is normally kept in the controller's research storage under its own information-security classification.
+  practiceStrength : moderate
+  proposal : assume-default
+  proposedHandling : State in the Art. 30 input and the SOP that recordings and transcripts are kept in the controller's own research storage, never in the study system. Prospect contacts arriving outside the system are entered by staff (REQ-ENR-007) and the outside copies deleted under the row A/B gallring basis. Staff data are covered by the employer's personnel-records activity (confirm-fact with the controller).
+  riskIfWrong : low
+  riskNote : Text only; the archive field checks the gallring basis for outside copies.
+  effortSaved : 0 (avoids an ad hoc solution later)
+  whoAnswers : PI; controller (confirm-fact)
+===== 56 PROC-legal-order-F02
+  summary : The G0/G2/G3 legal-opinion order (frågor-till-juridisk-bedömning §6) for JF-06, JF-10, JF-14, JF-16 and JF-23.
+  affectsDesign : False
+  designImpact : Schedule and budget only.
+  existingPractice : See the individual items.
+  practiceStrength : strong
+  proposal : simplify
+  proposedHandling : Remove JF-06(a)–(j) and JF-14 from the paid order. Hold one DPO consultation meeting before the G2 texts, covering the Art. 13 notice template, the erasure routine, the JF-23 route and the Art. 16/18/19 SOP lines. Record its outcomes as controller-signatory decisions under the delegation reference from the G0 roles memo, in the RDR-15 and RDR-21 rows (R-04), not as 'DPO confirmation'. Send letter A to 46elks now. Hold JF-10 at G4 pending the budget fact. A paid opinion only for JF-23 if the controller has no wording and cannot choose, and for JF-16(c) only if 46elks refuses Art. 28 terms AND inbound deletion is impossible AND the controller wants to keep 46elks.
+  riskIfWrong : low
+  riskNote : If the controller rejects a default, the question can still go to counsel before G2, with about 8 weeks of margin.
+  effortSaved : 5–10 person-days of coordination plus external fees (no legal budget line)
+  whoAnswers : controller signatory; DPO consulted
