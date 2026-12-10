@@ -1,0 +1,305 @@
+{
+  "riskObjections": [
+    {
+      "id": "R-01",
+      "objection": "The analyst bases conclusion A, and the new IPS §3a sentences, on reading MDCG 2019-11 rev.1 pp. 9–10 as 'personalisation from patient input is the MDSW side'. The guidance does not draw that line.\n- Its MDSW list also contains software with no response-driven personalisation that is MDSW because of a declared treatment purpose: the dyslexia training software and the VR phantom-limb software.\n- The p. 9 non-MDSW list covers only 'software ONLY intended for non-medical purposes'. Whether this intervention's purpose is non-medical is the very question the memo must answer, for an intervention titled 'Prevention av sjukfrånvaro' with CBT-I content.\n- If the IPS and memo state a personalisation line, the system's own RDR-17 goal echo (REQ-INT-006) and F-04 send-time change fall on the wrong side of it.\n- A reviewer can show that the line is not MDCG's. This weakens A rather than strengthening it.",
+      "evidence": "MDCG-2019-11-rev1 txt (docs/evidence/primary-sources/auto-2026-12-10/guidance/mdcg-ec/), lines 554–557: 'software only intended for non-medical purposes … e-mailing, web or voice messaging … wellness or fitness apps, do not qualify as MDSW'.\nLines 585–606: the eating-disorder MDSW; 'MDSW intended to treat children with dyslexia…'; the VR amputation MDSW; the schizophrenia MDSW 'personalised medical interventions based on their response to daily surveys'.\nTemplate §4.8: 'Underlaget avgör inte frågan' and 'Försiktighetsregel: om sponsorn anger ett medicinskt ändamål … bör slutsatsen bli B'.\nLMV reply #3: 'den omgivande kontexten kan medföra att ett annars generellt datainsamlingsverktyg bedöms som medicinteknisk produkt'.",
+      "recommended": "robust-design.\n- Cite p. 9 with its qualifier.\n- Cite pp. 9–10 as showing that a declared treatment or alleviation purpose, including psycho-education and a sleep module, makes software MDSW. The decisive memo items are therefore MK-05, MK-08 and MK-09 (T-03, T-05). Response-driven personalisation aggravates; it is not the test.\n- Keep the template §4.8 caution rule (a stated medical purpose leads to B) permanently. Remove only its 'until V-06 is verified' limit, not the rule (the analyst's 'delete the caution rule that waits on V-06' is ambiguous)."
+    },
+    {
+      "id": "R-02",
+      "objection": "Marking C-427/24 'supporting, not relied on', and walking only content and feedback in the short memo, misreads the case's role in this plan.\n- Para 28 (objective function counts as well as the stated purpose) is a constraint on A, not a support. The template uses it to make the RDR-03…17 design limits conditions of A, and to say that wording cannot rescue a product that objectively does something medical.\n- Adopting the IPS by reference is circular. Every IPS §3 step-2 cell says 'conditional on RDR-01 concluding not-MDSW'.\n- The short-memo outline therefore lacks the one assessment that decides the outcome: software, CBT-I content and feedback taken as one product, which is where MDSW status would attach.",
+      "evidence": "- Template §3.2 pt 4 and §4.8.\n- RDR-01 Decision item 2: 'assesses the system functions, the CBT-I content and the clinicians' feedback separately against both elements of C-427/24 para 28'.\n- IPS §3 step-2 column (every row).\n- V-06: the primary text of C-427/24 is on file under evidence/primary-sources/auto-2026-12-10/eu/.",
+      "recommended": "simplify (not cut). The 3–5 page memo keeps:\n- one 'whole intervention' paragraph (§4.8, with the caution rule);\n- one paragraph applying para 28.\n\nVerify V-06 (paras 22, 28, 44, 45) by a named human; this is about 0.5 day, with the text already on file. Only V-16 becomes moot if F-16 is not built."
+    },
+    {
+      "id": "R-03",
+      "objection": "The proposed one-page G1 statement ('On the design in IPS v0.4, with Q-29 option 1 and no displayed sum … not-MDSW') rests only on the system design. It omits the two inputs most likely to produce B:\n- T-03/MK-08: does the intervention aim to prevent a disease ('stressrelaterad utmattning')?\n- MK-05: the decided intended-purpose wording.\n\nRDR-01 places the preliminary position at G1 precisely because most features are built between G1 and G2. A flip to B at G2 after that build is the costliest outcome in this field. Requiring only D-01 at G0 leaves two weeks to draft both.",
+      "evidence": "- RDR-01 Reasoning: 'Signing a preliminary position at G1 keeps the stop condition meaningful, because most study features are built between G1 and G2'.\n- Template T-03: 'ansökans tydligaste formulering om att förebygga sjukdom … Om ja: §7 B'.\n- G0 pack FH-06 and GB-18.",
+      "recommended": "simplify, keeping the content. The G1 page still fits on one page and must contain:\n- the draft MK-05 wording;\n- an explicit answer to MK-08 (not intended to prevent a disease);\n- the MK-09 description of the CBT-I origin;\n- the Q-29 assumption.\n\nG0 requires D-01 plus a first draft of MK-05."
+    },
+    {
+      "id": "R-04",
+      "objection": "Taken together, the cuts remove every second-person check on the MDR conclusion:\n- MK-20 (independent reviewer) becomes optional;\n- the IPS authorised-representative signature is removed;\n- the PI alone signs under delegation, and the PI designed the intervention and has the strongest interest in A.\n\nA wrong A cannot be repaired. Under the MDR route the plan's own text requires guardian consent as well for 16–17-year-olds (lag 2021:600 2 kap. 2 §, per RDR-01 and RC-27). Minors enrolled on their own consent under EPL 18 § would then lack it, and the RCT would have run as an unapproved investigation. The analyst also removes this minors' consequence from the documents the sponsor reads when choosing A or B.",
+      "evidence": "- RDR-01 option (a) and template §7.2 'Underåriga'; RC-27.\n- EPM all-FAQ txt l.1704: 'En ansökan om etikprövning måste signeras av en behörig företrädare för forskningshuvudmannen och av den ansvariga forskaren'.\n- l.1702: behörig företrädare = 'prefekt, enhetschef eller verksamhetschef'.",
+      "recommended": "robust-design with no extra signing event.\n- Attach the memo and the IPS (SHA-256, REQ-GOV-003) to the Ethix application, which the huvudman's behörig företrädare must sign anyway. Record that signature as the huvudman's acceptance.\n- Keep two informational lines (not relied on) in the memo's conclusion: under B, a Läkemedelsverket route of about 3–6 months, and guardian consent for 16–17-year-olds."
+    },
+    {
+      "id": "R-05",
+      "objection": "The 6-point external claims check drops three checks that exist nowhere else:\n- K-16/MK-21: the notice to people not included is neutral and carries no health verdict. This rule exists only in the memo template; no RDR or REQ carries it. With an ISI cut-off, a message such as 'your score was too high' is a diagnosis-type statement.\n- The registry field 'health condition or problem studied'. For a preventive trial WHO TRDS asks for the condition being prevented, which makes it the most explicit Art. 2(12) statement in the trial (V-13). The pilot is registered at G3 if Q-18 so decides.\n- RC-08 terminology for documents outside the repository lint. The protocol and the Ethix forms are written by the PI outside the repository.\n\nIt also routes the application's planned media and podcasts (p.7) to 'the communications contact', but the spokespeople are the PI and the co-applicants.",
+      "evidence": "- Template K-16, MK-21 (§4.6 row 1) and V-13.\n- A grep finds no RDR, REQ or plan row with the neutral-ineligibility rule.\n- RC-08: never 'behandling', 'terapi', 'diagnos'.\n- REQ-MDR-005 covers only 'repo-authored content and docs'.",
+      "recommended": "simplify to a 7-point check:\n- the analyst's six points;\n- the neutral ineligibility notice with no health verdict (also move this rule into RDR-12 or the eligibility SOP);\n- point 1 names the registry health-condition field explicitly;\n- RC-08 terms are checked in external documents;\n- the one-time briefing goes to the PI and co-applicants."
+    },
+    {
+      "id": "R-06",
+      "objection": "The REQ-ASM-006 'desk check' and the REQ-ASM-009 deferral ('could be cut entirely') together leave RSK-18 with no mitigation for the RCT's T2–T4 windows.\n- A reassigned (recycled) number reports 'delivered'. Delivery receipts catch dead numbers, not the case RSK-18 names. Over 12 months in a 16–25 population this is the realistic failure.\n- A stranger's answers corrupt the follow-up outcomes, and the study invitation reaches a non-participant.\n- The cited practice does not support 'no per-window re-verification'. The STAD source says only that follow-up was online.",
+      "evidence": "- RSK-18: 'Recycled or shared phone numbers answer the 3-, 6- and 12-month questionnaires'.\n- Deviation kind `reassigned_number` (plan §8).\n- Dossier STAD quote: 'Recruitment, informed consent, randomisation, intervention and follow-up will be implemented online.'\n- Q-10 default: 'birth-year check on T2–T4'.",
+      "recommended": "robust-design:\n- Pilot (T0/T1, about 29 days): desk check only.\n- RCT: build REQ-ASM-009 by G5 as the Q-10 default. That is about 3 developer days, cheaper than about 480 calls. Use the desk check instead of calls.\n- Only if the PI rejects the birth-year check does the per-window number confirmation stay for T2–T4."
+    },
+    {
+      "id": "R-07",
+      "objection": "Replacing the per-function flags (REQ-GOV-011) with one release-level check turns any approval outside the operator's control into a G3 blocker.\n- F-09, the inbound receipt, needs RDR-04 approval and acceptance by the PI and the ethics review, and has a no-receipt fallback.\n- If it is not accepted, a release-level check either blocks pilot-1.0 activation or forces a Kritisk change that removes code from a frozen release.\n- The same applies to F-16, F-26 and F-31 if they are built.",
+      "evidence": "- WP09-T05: 'Inbound receipt … built behind a flag that stays off until RDR-04 is approved'.\n- Template §4.9: 'kvittot förutsätter godkännande av PI och i etikprövningen'.\n- IPS §2: F-09 'only once RDR-04 is approved'.",
+      "recommended": "robust-design at the same effort: one generic mechanism with per-function granularity.\n- The release-activation record lists the enabled F-rows.\n- Startup refuses any enabled F-row whose RDR is not approved.\n- Disabled rows are allowed.\n- One config list, with no per-feature plumbing."
+    },
+    {
+      "id": "R-08",
+      "objection": "A privilege-based proof of I-05 is sound: grants are enforced at runtime and even cover dynamic SQL. As written, though, it loses two paths the pg_depend closure covered:\n- (a) Triggers on tables that app_worker or queue-path functions write. A SECURITY DEFINER trigger function owned by a role with answer access fires without any EXECUTE grant to the worker. A worker-path write could then cause an action that depends on answer values, breaching tier A and I-05 undetected.\n- (b) Role membership. A NOINHERIT membership passes has_table_privilege, yet the role can still SET ROLE.\n\nThe coupled pg_depend test in WP09-T02a (REQ-RND-008: alloc.assign() depends on no resp.* column) is not addressed either.",
+      "evidence": "- REQ-MDR-001: '…triggers on tables they write…'.\n- RDR-19 pt 5.\n- Plan §7.5 role table: queue_owner cannot SELECT answer or free-text tables.\n- WP09-T02a.",
+      "recommended": "simplify, but add two assertions to the analyst's three:\n- (4) Every trigger on a table written by app_worker or queue_owner objects uses a SECURITY INVOKER function, or one whose owner lacks SELECT on resp.answer, inbound.inbound_body and fb.feedback_body.\n- (5) app_worker, queue_owner and alloc_owner are members of no role (pg_auth_members).\n\nApply the same privilege test to alloc_owner for REQ-RND-008."
+    },
+    {
+      "id": "R-09",
+      "objection": "Deferring F-16 is right, and LMV even supports it, but the mitigation is weaker than stated.\n- Allocation runs at the eligibility confirmation (F-17), and RDR-14 pt 5 forbids re-randomisation.\n- A hand-summing error on reverse-keyed PSS-10 items, or near an ISI cut-off, therefore becomes an irreversible `ineligible_randomised` ITT case. The monthly REQ-DEV-004 check finds it only weeks later.\n- A late build costs more than '2–3 dev days': it needs a new IPS row, a memo delta, and possibly a komplettering because the EPM system description changes (RDR-22).",
+      "evidence": "- RDR-14 pt 5: 'no re-randomisation; errors become deviations under ITT (kinds `ineligible_randomised` …)'.\n- LMV reply: 'Den räcker ofta att den t.ex. samlar in och behandlar data och presenterar dessa på ett sådant sätt att ansvarig läkare får nödvändigt stöd i sitt beslutsfattande'.\n- RDR-08 pt 3.\n- G2 criterion: system description v1.0 tagged.",
+      "recommended": "defer as proposed, with two conditions:\n- The PI's Q-07 decision is final at G2, not open-ended.\n- SOP control at no system cost: an offline scoring sheet outside the system, plus a second-person check before confirmation when the hand sum is within 2 points of the cut-off.\n\nKeep REQ-DEV-004."
+    },
+    {
+      "id": "R-10",
+      "objection": "The Q-07 handling invites the PI to choose 'a broad or sub-clinical threshold plus exclusion of diagnosed sleep disorder or ongoing treatment' because it 'keeps the memo simplest'.\n- Eligibility must follow the scientific question. The template itself says the memo does not steer the criteria.\n- Extra exclusions also shrink a recruitment pool that the plan already treats as binding (about 22 per month, RSK-22).",
+      "evidence": "- Template §3.5: 'promemorian styr inte behörighetskriterierna'.\n- RSK-22.\n- SRC-FLOW-01: 'elevated levels of stress and sleep problems'.",
+      "recommended": "Keep the one-line MDR-consequence note in Q-07. Drop the recommendation to choose a threshold or exclusions for regulatory convenience."
+    },
+    {
+      "id": "R-11",
+      "objection": "Aligning IPS §5 with plan §13 is right, but the analyst's example of an exempt function is wrong. F-31 (register extract) adds a data flow to the controller's registrator and changes a records-handling routine. Plan §13 routes such a change through Kritisk-Studie and the archive check, not through Normal.",
+      "evidence": "- Plan §13 Kritisk-Studie triggers: 'data categories, flows'; 'retention, archiving, the storage method'.\n- The archive check covers 'records-handling routines'.\n- IPS F-31 note (OSL 5 kap.).",
+      "recommended": "simplify as proposed, but:\n- the Normal-class examples are only staff-only display or listing functions with step 3 = no and no new recipient;\n- F-31 stays Kritisk-Studie."
+    },
+    {
+      "id": "R-12",
+      "objection": "The headline saving of 25–35 person-days double-counts and counts sunk work. An inflated figure pushes the owner toward cuts whose real benefit is small.\n- The template is already written, so 'template upkeep' is mostly sunk.\n- W-28 already runs only at the annual review and only if RDR-07 is revisited, so its saving is about 0.\n- Route-wording consistency across the same five documents is counted in both the memo item and the route item.",
+      "evidence": "- W-28 row in the traceability-matrix §2.4.\n- Template v0.3 exists (797 lines).\n- Analyst items 'memo' (4–6 days) and 'route' (3–4 days) both claim consistency work.",
+      "recommended": "Restate savings net of overlap, at roughly 15–22 person-days. The real large items are:\n- memo depth;\n- route VER;\n- RCT per-window calls, if REQ-ASM-009 is built instead."
+    },
+    {
+      "id": "R-13",
+      "objection": "The T19 clarification is correctly flagged as an owner decision, but the proposed 'content scope' list leaves out three kinds of change:\n- wording that names a condition (insomni, utmattning, depression);\n- stimulus-control or time-in-bed instructions short of a formal 'sleep window';\n- any change to the memo's or IPS's 'Vilka avgränsningar' answer.\n\nCo-design is exactly where CBT-I wording arrives. Sessions do not author participant text (CLAUDE.md placeholder rule), so the stop cost is also below the claimed 1–3 days.",
+      "evidence": "- CLAUDE.md: 'Participant-facing text you write is a placeholder prefixed [PLATSHÅLLARE]'.\n- Template T-05.\n- WP10-T05: per-item MDR boundary tests in CONTENT-DESIGN.md.",
+      "recommended": "If the owner adopts the clarification:\n- include those three kinds of change in 'content scope';\n- make 'WP10-T05 per-item MDR boundary test re-run and PI-approved' the condition for not stopping."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "S-01",
+      "objection": "IPS issuer signature, memo signature and the 'Operator (reviewed)' row are separate signing events. Existing EPM practice already gives the huvudman's authorisation: every ethics application is signed by a behörig företrädare and the ansvarig forskare.",
+      "evidence": "EPM all-FAQ txt l.1702–1704: 'En ansökan om etikprövning måste signeras av en behörig företrädare för forskningshuvudmannen och av den ansvariga forskaren'.\nREQ-GOV-003 already stores the memo SHA-256 on the ethics-approval record.",
+      "recommended": "simplify:\n- The PI signs the IPS and the memo.\n- Both are attached by SHA-256 to the Ethix application that the behörig företrädare signs; no separate authorised-representative block.\n- Drop the 'Operator (reviewed)' signature row.\n- G3 re-confirmation is one line in the gate snapshot.\n\nThis also meets R-04."
+    },
+    {
+      "id": "S-02",
+      "objection": "The operator's memo template may be redundant if the huvudman or the PI's group already has a routine.",
+      "evidence": "LMV reply: qualification is the manufacturer's responsibility and is documented in its own technical file; no format is prescribed.\nThe PI's prior KI digital sleep studies (NCT04771234, NCT05826002) went through EPM. Their MDR handling is unverified; the dossier says the registry pages could not be read.",
+      "recommended": "confirm-fact in one G0 meeting, merged with PROC-PI-prior-practice:\n- (1) Ask the PI what the group's earlier EPM applications stated on medical devices, and whether a qualification note exists.\n- (2) Ask the huvudman's research support (KI research support, Karolinska Trial Alliance or the Region FoU office) whether a standard MDR qualification checklist exists.\n\nIf either exists, use it as the memo format and retire the 797-line template. It is unverified that such a checklist exists."
+    },
+    {
+      "id": "S-03",
+      "objection": "Q-29 is treated as a separate huvudman-decision, and the analyst adds a new monthly fidelity review. Both duplicate steps the plan already has.\n- Option 2 cannot ship without a new RDR and changes that touch the 'no clock-time fields' non-negotiable.\n- The exclusion of sleep restriction is a departure from the application ('kärnprinciper från KBT-I'), which G2 already requires the PI to sign in the departures table.",
+      "evidence": "- G2 criteria: 'Q-29 decided' and 'Departures-from-the-application table signed by the PI'.\n- Q-29 row (option 2 needs a new RDR and rework).\n- REQ-FBK-007: the restricted content export for designated raters already exists.",
+      "recommended": "assume-default option 1, recorded as one departures-table row that the PI signs at G2; no separate D-07 step.\n\nReplace the monthly fidelity review with:\n- one full review of all pilot feedback bodies at pilot close (about 20 × 8 messages);\n- one sample before the RCT T1 lock;\n\nboth through the existing REQ-FBK-007 export."
+    },
+    {
+      "id": "S-04",
+      "objection": "IPS §3 answers steps 4 and 5 'for completeness' even where step 3 is 'no', and repeats the conditional step-2 text in all 31 rows. Every new row inherits that upkeep and its VER surface.",
+      "evidence": "- MDCG 2019-11 rev.1, step 3: '…then it may be a MDSW … proceed to step 4'.\n- IPS §3 preamble: 'Where step 3 is \"no\", steps 4 and 5 are not reached; they are answered for completeness.'",
+      "recommended": "simplify, for new rows only (existing rows stay):\n- stop at step 3 when it is 'no';\n- state the step-2 conditional once in the §3 preamble."
+    },
+    {
+      "id": "S-05",
+      "objection": "Two of the analyst's gap items, the NMI note and the Borderline Manual §1.1.9.1 STI analogy, add sources. Under REQ-DOC-005 each new cited source is a G2 VER blocker. Neither is needed:\n- NMI concerns national information systems used in care, which this system is not.\n- The STI case says a risk calculation based on behaviour rather than physiological parameters 'appears to be an epidemiologic tool'. That reasoning does not map onto delivering CBT-I-derived sleep content.",
+      "evidence": "- Borderline Manual v5 txt, lines 620–633.\n- REQ-DOC-005: 'A gate shall not pass while it relies on an unverified source'.\n- The analyst's own note: 'The NMI scope must be verified before the note is relied on'.",
+      "recommended": "cut both gap items."
+    },
+    {
+      "id": "S-06",
+      "objection": "The displayed-sum part of Q-07, D-03 and the F-16 defer item all restate the plan default three times.",
+      "evidence": "- Q-07 default: 'a displayed sum only if the PI decides it is needed, otherwise REQ-ELG-002 is withdrawn'.\n- REQ-ELG-002: 'If the PI decides no sum is needed, this row is withdrawn'.",
+      "recommended": "simplify:\n- remove D-03 from the memo and the displayed-sum clause from Q-07;\n- record 'no sum' as the assumption;\n- build F-16 only on a PI request at G2 (see R-09)."
+    },
+    {
+      "id": "S-07",
+      "objection": "The W-01 and W-29 merge can rest on existing owner practice, and the memo duplicates the watch row.",
+      "evidence": "Egenvård IUD v2.2 Compliance Commitment #13: 'Annual review of this declaration against current MDR guidance'.\nTemplate V-15 duplicates W-01.",
+      "recommended": "simplify:\n- merge W-01 and W-29 into the annual review per Commitment #13;\n- drop V-15 from the memo."
+    },
+    {
+      "id": "S-08",
+      "objection": "With §8 cut, two parallel re-assessment trigger lists remain: RDR-01 'Revisit if' and template §7.3. They include an LMV-reply trigger and a V-06 trigger that become moot.",
+      "evidence": "Template §7.3 bullets 'Läkemedelsverket svarar på en fråga (§8)' and 'en namngiven person har verifierat … C-427/24 (V-06)'; RDR-01 'Revisit if'.",
+      "recommended": "simplify:\n- delete the LMV-reply and V-06 triggers;\n- point §7.3 to T19 and the plan §13 Kritisk-Studie triggers, so that one list exists."
+    },
+    {
+      "id": "S-09",
+      "objection": "At G2 to G5 the plan produces three overlapping documents: the claims-check result (MK-15), the boundary-audit snapshot (playbook §6) and the IPS re-confirmation at G3.",
+      "evidence": "Playbook §6 (reviews/gate-GN); template §6.3; IPS §5 re-confirmation at G3.",
+      "recommended": "simplify to one 'MDR boundary snapshot' per audited gate (G2, G3, G4 if code changed, G5), holding:\n- CI guard output;\n- the IPS delta line;\n- the claims-check result."
+    },
+    {
+      "id": "S-10",
+      "objection": "The memo is meant to walk the CBT-I content, and WP10-T05 already requires per-item MDR boundary tests for the same content in CONTENT-DESIGN.md. That is a second assessment of the same items.",
+      "evidence": "WP10-T05: 'the per-item MDR boundary tests (pattern from adhd-parent-material-design.md) in content/afa-20260248/CONTENT-DESIGN.md'.",
+      "recommended": "simplify: the memo's content section adopts CONTENT-DESIGN.md by reference, just as it adopts the IPS for functions, so the content is assessed once. Keep the §4.8 whole-product paragraph (R-02)."
+    }
+  ],
+  "missedItems": [
+    "WP10-T05 per-item MDR boundary tests for the checklist, goal catalogue and SMS templates (CONTENT-DESIGN.md). This is the main content-level MDR control and the natural carrier for both the memo's content walk and the T19 'content scope' check. The analyst does not list it.",
+    "Template K-16 / MK-21: the notice to people not included is neutral and carries no health verdict. No RDR or REQ carries this rule, so the shortened claims check would drop it. Move it into RDR-12 or the eligibility SOP.",
+    "RDR-17 / REQ-INT-006 personal goal: catalogue choice with a static echo. It is personalisation from participant input, so it must be argued correctly if the IPS or memo cite the MDCG pp. 9–10 examples. Not in the table.",
+    "RDR-09 pt 5 / RDR-09b contingency: automated, arm-identical reminders decided at G4 from pilot data. This would extend tier A, needs a new IPS row, and needs a memo delta check. It should appear as defer-to-G4 and be named in the G4 delta check.",
+    "Q-30 PAUS keyword: it extends the only content parsing (RDR-04 STOPP normalisation). It needs an IPS row and a tier entry if adopted. Not listed.",
+    "REQ-FBK-004 (composer view-context test), REQ-INT-007 (participant template-context test) and REQ-SCH-002 (no response-dependent schedule change). These are the TypeScript-side proofs on which the IPS §3a decision-support and tier-A arguments rest; I-05 covers database objects only. Keep them.",
+    "WP09-T02a / REQ-RND-008 (pg_depend test that alloc.assign() reads no resp.* column) and the RDR-14 / F-18 rule that a health-based stratum needs a new RDR. Both are coupled to the REQ-MDR-001 change of proof method.",
+    "Q-08 / JF-01 coupling. If clinician feedback is classed as hälso- och sjukvård, the memo's 'Av vem?' answer, T-09 and the §5 Recital-19 row ('forskning, inte hälso- och sjukvård') change. The G2 memo must take the JF-01 answer as an input.",
+    "V-13 coupling. The registry field for the health condition or problem studied (WHO TRDS: the condition being prevented) must match MK-05, for the pilot registration at G3 if Q-18 adopts one, as well as at G4.",
+    "RC-08 participant terminology (never 'behandling', 'terapi', 'diagnos') applied to documents outside the repository lint (protocol, Ethix forms, registry text).",
+    "RDR-01 'Revisit if: Läkemedelsverket replies' and template §7.3 trigger list. Both need tidying once §8 is cut (S-08).",
+    "Inconsistent RDR-01 area lists: DEV is in RDR-01, matrix rule 7 and RDR01_AREAS, but missing from template §7.1 and the G0 pack FH-06 and risk table. The analyst found this; it is confirmed and harmless to code, since the CI set is authoritative.",
+    "Egenvård IUD Compliance Commitment #13 (annual review against current MDR guidance). This is existing owner practice supporting the W-01/W-29 merge, and the analyst did not cite it."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "P-01",
+      "claim": "MDCG 2019-11 rev.1, printed p. 9: 'e-mailing, web or voice messaging, data parsing … wellness or fitness apps, do not qualify as MDSW'",
+      "holds": true,
+      "note": "The quote is verbatim at txt lines 554–557, printed p. 9. It is qualified by 'software ONLY intended for non-medical purposes', so it cannot settle the intervention's purpose by itself."
+    },
+    {
+      "id": "P-02",
+      "claim": "MDCG pp. 9–10: the MDSW examples personalise from patient input, which marks the line that tier A holds",
+      "holds": false,
+      "note": "The eating-disorder and schizophrenia ('daily surveys', sleep module) quotes are accurate (lines 585–606). The 'line' does not hold: the dyslexia and VR phantom-limb examples are MDSW without response-driven personalisation, because of their declared treatment purpose."
+    },
+    {
+      "id": "P-03",
+      "claim": "MDCG step 4 (pp. 12–13): software intended only for epidemiological studies or registers is not for individual patients",
+      "holds": true,
+      "note": "Verbatim at lines 737–747. It applies to the export and register functions, not to delivering content and feedback to individual participants."
+    },
+    {
+      "id": "P-04",
+      "claim": "LMV gives no förhandsbesked and declined questions #1–2, 4 and 5",
+      "holds": true,
+      "note": "journalsystem/docs/läkemedelsverket-correspondance.md l.203 and l.219."
+    },
+    {
+      "id": "P-05",
+      "claim": "LMV: displaying answers 'utan att på något sätt behandla denna data' can be decisive; the reply concerned a platform with no scoring",
+      "holds": true,
+      "note": "Holds (l.231; the request's 'Ingen poängberäkning' at l.76). The same reply also says processing and presenting data to support a decision 'räcker ofta' for MDSW, which supports not building F-16."
+    },
+    {
+      "id": "P-06",
+      "claim": "LMV #6 recommends QMS, lifecycle and risk standards even for non-devices",
+      "holds": true,
+      "note": "l.240. It is a recommendation, not a requirement, so using the RSK register as the risk file is defensible."
+    },
+    {
+      "id": "P-07",
+      "claim": "Borderline Manual v5 §1.1.9.1: 'appears to be an epidemiologic tool rather than a prevention tool'",
+      "holds": true,
+      "note": "Verbatim, lines 620–633. The reasoning rests on a risk calculation from behaviour rather than physiological parameters, which is a weak analogy for CBT-I-derived content."
+    },
+    {
+      "id": "P-08",
+      "claim": "Borderline Manual §1.1.9.2 is the calculator counter-case to F-16",
+      "holds": true,
+      "note": "Lines 635–668. A score by formula is beyond simple search and is for individual patients."
+    },
+    {
+      "id": "P-09",
+      "claim": "Egenvård IUD v2.2 §Research Instrument Framing gives the sponsor the study's MDR qualification",
+      "holds": true,
+      "note": "egenvard/docs/regulatory/intended-use-declaration.md l.114–126."
+    },
+    {
+      "id": "P-10",
+      "claim": "Egenvård IUD Commitment #12 requires an MDR assessment per new feature, not an RDR",
+      "holds": true,
+      "note": "l.584–586: 'fresh MDR qualification assessment … before being enabled'. Commitment #13 (annual review) also supports the W-01/W-29 merge."
+    },
+    {
+      "id": "P-11",
+      "claim": "journalsystem's risk file says scoring with interpretation may be MDSW",
+      "holds": true,
+      "note": "risk-form-scoring.md l.25: 'Programvara som gör tolkning utifrån erhållen poäng kan kvalificera som medicinteknisk produkt'."
+    },
+    {
+      "id": "P-12",
+      "claim": "EPM medicintekniska-produkter page: where no MDR application or notification is required, EPL applies",
+      "holds": true,
+      "note": "EPM-medicintekniska-produkter.txt l.104."
+    },
+    {
+      "id": "P-13",
+      "claim": "Comparable Swedish trials (STAD, NEXit Junior, Topooco, Mechler) ran under EPL alone",
+      "holds": true,
+      "note": "Holds only as absence of evidence, as the analyst says. It cannot carry weight in the memo."
+    },
+    {
+      "id": "P-14",
+      "claim": "STAD and NEXit Junior collected follow-ups online without phone re-verification each window",
+      "holds": false,
+      "note": "The dossier quote says only that follow-up 'will be implemented online'. Nothing is said about re-verifying numbers. This is an inference presented as practice."
+    },
+    {
+      "id": "P-15",
+      "claim": "Delivery receipts flag most dead or changed numbers (REQ-ASM-006 desk check)",
+      "holds": false,
+      "note": "A deactivated number fails delivery, but a reassigned number reports 'delivered'. The case RSK-18 names, recycled numbers answering T2–T4, is therefore not detected."
+    },
+    {
+      "id": "P-16",
+      "claim": "Template v0.3 is 797 lines with MK-01…MK-26, D-01…D-07, V-01…V-17, K-01…K-17 and T-01…T-13",
+      "holds": true,
+      "note": "Confirmed by wc and grep."
+    },
+    {
+      "id": "P-17",
+      "claim": "Template §3.2 pt 4 makes conclusion A partly wait on V-06",
+      "holds": true,
+      "note": "Partly. The §4.8 caution rule 'gäller … tills en namngiven person har verifierat punkterna i domen (V-06)'. Removing the time limit is fine; removing the rule is not."
+    },
+    {
+      "id": "P-18",
+      "claim": "The RDR-01 gate, RDR01_AREAS including DEV and the shared-wording guard exist; 84 guard tests pass",
+      "holds": true,
+      "note": "tests/docs/rdr01-gate.test.ts and tests/lib/trace.ts l.223 exist. progress.md records '84 tests pass locally'; not re-run here (read-only). DEV is missing from template §7.1 and the G0 pack, as the analyst says."
+    },
+    {
+      "id": "P-19",
+      "claim": "REQ-DOC-005 makes the MDSW-route citations in the system description G2 blockers",
+      "holds": true,
+      "note": "The G2 criterion says 'System description v1.0 … with every cited source verified'. The system description cites lag 2021:600 and 2021:603 (l.248), and the G0 pack also cites them."
+    },
+    {
+      "id": "P-20",
+      "claim": "IPS §5 requires an RDR and a Kritisk-Studie change for every new function",
+      "holds": true,
+      "note": "Holds, but plan §13 already limits the RDR and IPS-row requirement to non-negotiable or tripwire functions. The analyst's simplification resolves an existing inconsistency."
+    },
+    {
+      "id": "P-21",
+      "claim": "The plan's privilege model already denies queue_owner SELECT on answer and free-text tables",
+      "holds": true,
+      "note": "Plan §7.5 role table and RDR-19 pt 5. This supports a privilege-based proof of I-05, which needs the trigger and membership additions (R-08)."
+    },
+    {
+      "id": "P-22",
+      "claim": "EPM practice: an ethics application is signed by the huvudman's behörig företrädare and the ansvarig forskare",
+      "holds": true,
+      "note": "EPM-vanliga-fragor_all-FAQ.txt l.1704 (not cited by the analyst; supports S-01 and R-04)."
+    },
+    {
+      "id": "P-23",
+      "claim": "W-28 checks cost about 0.5 person-day and should be dropped",
+      "holds": false,
+      "note": "The W-28 row already says 'Every annual review (and only if RDR-07 is revisited)', so the saving is about 0."
+    },
+    {
+      "id": "P-24",
+      "claim": "The F-09 receipt has its own fallback, so a release-level RDR check suffices (REQ-GOV-011)",
+      "holds": false,
+      "note": "The fallback (no receipt) needs a way to turn the function off. WP09-T05 builds F-09 behind a flag until RDR-04 is approved, so a release-level check would block the whole release."
+    }
+  ]
+}

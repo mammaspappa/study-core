@@ -1,0 +1,1127 @@
+{
+  "entries": [
+    {
+      "topic": "Forskningshuvudman / controller signal in the application",
+      "finding": "The approved application names Region Stockholm, Centrum för psykiatriforskning, as medelsförvaltare. This does not make it huvudman automatically (roles memo), but it is the strongest document on file. Proposal: assume-default Region Stockholm as huvudman and controller for all sub-studies, plus confirm-fact with the PI on which huvudman the EPM application will name. Every 'only if Region Stockholm' branch (archive, samråd, utlån) then becomes the default path rather than a conditional one.",
+      "source": "study-core/docs/evidence/source-documents/afa-ansokan-dnr-20260248.pdf p.3 (Medelsförvaltare)",
+      "quote": "Medelsförvaltare … REGION STOCKHOLM … Centrum för psykiatriforskning",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-02",
+        "JF-15",
+        "JF-22",
+        "RDR-21",
+        "RDR-18",
+        "Q-37"
+      ]
+    },
+    {
+      "topic": "Ethics applications per sub-study",
+      "finding": "The application commits to EPM review of every sub-study before it starts, and budgets three ethics applications (10 000 / 5 000 / 0 kr). This matches the Q-01 default of focus group, pilot, RCT. Proposal: keep the Q-01 default with no further analysis. The REQ-GOV-001 code gate puts this commitment into code and is cheap.",
+      "source": "afa-ansokan p.1 (Etiska överväganden); p.10 (Övrig kostnad)",
+      "quote": "Samtliga delstudier i projektet kommer att genomgå etikprövning via Etikprövningsmyndigheten innan de påbörjas.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-01",
+        "REQ-GOV-001",
+        "RC-14",
+        "SRC-APP-01",
+        "SRC-APP-25"
+      ]
+    },
+    {
+      "topic": "Ethics status",
+      "finding": "No ethics review has been done yet. Every SRC-ETH, SRC-PROT and SRC-FPI source stays PEND until G2 or later. Proposal: keep (fact).",
+      "source": "afa-ansokan p.2",
+      "quote": "Har etikprövning genomförts? Kommer prövas",
+      "strength": "strong",
+      "relevantItems": [
+        "SRC-APP-08",
+        "G2"
+      ]
+    },
+    {
+      "topic": "Consent procedure: written and oral information",
+      "finding": "The application already commits to informed consent after written AND oral information. This is the RDR-12 default (oral call plus written text plus SMS consent link). Proposal: keep. For identity assurance (Q-10), assume-default the oral call plus SMS link, with no participant BankID.",
+      "source": "afa-ansokan p.1",
+      "quote": "baseras på informerat samtycke efter skriftlig och muntlig information",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-12",
+        "REQ-ENR-004",
+        "REQ-CON-002",
+        "Q-10",
+        "SRC-APP-02"
+      ]
+    },
+    {
+      "topic": "Withdrawal at any time without reasons",
+      "finding": "Withdrawal without giving reasons is committed. The single withdrawal service and self-service withdrawal follow directly from it. Proposal: keep. Q-30 (a PAUS keyword) is a convenience on top, not a commitment, so it can follow the co-design.",
+      "source": "afa-ansokan p.1",
+      "quote": "Deltagaren har när som helst rätt att avbryta sitt deltagande utan att ange skäl.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-15",
+        "REQ-WDR-001",
+        "REQ-WDR-003",
+        "Q-30",
+        "SRC-APP-02"
+      ]
+    },
+    {
+      "topic": "No individual data to employers or unions",
+      "finding": "The application gives a guarantee: no individual data to employers or union representatives, and only group-level results and de-identified quotes in reports. The Q-20 default (aggregate only, n<5 suppression) is therefore already committed. Proposal: keep. No analysis is needed for funder reporting content.",
+      "source": "afa-ansokan p.1",
+      "quote": "Vi garanterar att inga individuella data eller svar kommuniceras till deltagarnas arbetsgivare eller fackliga företrädare",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-DAT-010",
+        "REQ-PRV-005",
+        "Q-20",
+        "RC-20",
+        "SRC-APP-03"
+      ]
+    },
+    {
+      "topic": "Safety routine: monitor and refer",
+      "finding": "The application commits to one clinician monitoring continuously, with a fixed routine to refer participants who deteriorate to ordinary care or företagshälsovård. It frames the clinical action as referral, not treatment, which supports the RDR-11 default (research record plus referral). Proposal: keep the routine (RDR-10, safety SOP). For the journal question, use robust-design (see the JF-01 entry).",
+      "source": "afa-ansokan p.1",
+      "quote": "En kliniker övervakar löpande deltagarnas data och det finns en fastställd rutin för att fånga upp och hänvisa deltagare som uppvisar tecken på allvarlig psykisk försämring till ordinarie vård eller företagshälsovård.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-10",
+        "RDR-11",
+        "REQ-SAF-001",
+        "REQ-SAF-009",
+        "Q-08",
+        "JF-01",
+        "JF-03",
+        "SRC-APP-06"
+      ]
+    },
+    {
+      "topic": "Login-free participant access",
+      "finding": "Login-free token access is a committed design feature. BankID or any login for participants would depart from the application. Proposal: keep no-login, and treat any participant eID as out of scope. RDR-22 already corrects the wording 'krypterade länkar' and 'anonymitet'.",
+      "source": "afa-ansokan p.1",
+      "quote": "unika, krypterade länkar (tokens). Detta möjliggör en tröskelfri användning (\"no login\")",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-10",
+        "RDR-12",
+        "RDR-22",
+        "REQ-ASM-009",
+        "SRC-APP-07"
+      ]
+    },
+    {
+      "topic": "Hosting location committed: EU",
+      "finding": "The application commits only to EU servers. RDR-21 pt 1 adds requirements that are neither in the application nor in the owner's practice: a Swedish-owned provider in a Swedish data centre, and no US-headquartered provider in any data path. Proposal: huvudman-decision on whether the stricter rule is wanted (default: Swedish data centre as in the journalsystem practice; the US-HQ ban only if the Region's policy requires it).",
+      "source": "afa-ansokan p.1",
+      "quote": "All hantering av personuppgifter sker enligt GDPR och data lagras på säkra servrar inom EU.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-21",
+        "Q-04",
+        "RC-25",
+        "SRC-APP-07"
+      ]
+    },
+    {
+      "topic": "Age range 16–25",
+      "finding": "The approved target group is 16–25. The owner directs keeping minors; the PI confirms at G0. Proposal: keep. The application says nothing about guardians, so robust-design applies: build the guardian path only if the ethics decision requires it (RDR-13 default).",
+      "source": "afa-ansokan p.3 (Syfte)",
+      "quote": "unga anställda (16–25 år) i detaljhandeln",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-09",
+        "RDR-13",
+        "REQ-CON-007",
+        "JF-05",
+        "SRC-APP-10"
+      ]
+    },
+    {
+      "topic": "Pilot purpose: technical testing and user experience",
+      "finding": "The pilot (n=20) is for technical testing and user experience. Qualitative interviews run throughout. Proposal for Q-31: assume-default interviews only, so no in-system acceptability item. For Q-12(2): assume-default that the pilot carries only T0 and T1, which removes T2–T4 features from pilot-1.0.",
+      "source": "afa-ansokan p.3 (Genomförande); p.5 (Fas 1)",
+      "quote": "Först görs en pilotstudie (n=20) för teknisk testning och utvärdering av användarupplevelse.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-31",
+        "Q-12",
+        "REQ-RND-007",
+        "SRC-APP-11",
+        "SRC-APP-17"
+      ]
+    },
+    {
+      "topic": "Follow-up anchor ambiguity",
+      "finding": "The application is internally inconsistent. p.4 says follow-ups at 3, 6 and 12 months 'efter avslutad insats'. The operative data-collection section on p.6 says 'uppföljningar efter 3, 6 och 12 månader' counted from study start. Existing text cannot settle this. Proposal: huvudman-decision (PI), default R anchor, recorded in the departures table.",
+      "source": "afa-ansokan p.4 and p.6",
+      "quote": "vid uppföljning 3, 6 och 12 månader efter avslutad insats?",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-12",
+        "REQ-SCH-009",
+        "REQ-GOV-012",
+        "RDR-22",
+        "SRC-APP-12",
+        "SRC-APP-21"
+      ]
+    },
+    {
+      "topic": "Feasibility metric",
+      "finding": "The feasibility hypothesis is >70 % completed modules or answers. This is a researcher-side offline metric, which fits REQ-DAT-013 (process package) and the no-aggregation rule. Proposal: keep. Compute offline from the export, with no in-system counter.",
+      "source": "afa-ansokan p.4",
+      "quote": "(definierat som >70 % genomförda moduler/svar)",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-DAT-013",
+        "RDR-18",
+        "SRC-APP-13"
+      ]
+    },
+    {
+      "topic": "Intervention content",
+      "finding": "Three daily focus areas: recovery, sleep built on KBT-I core principles, and a self-chosen behaviour from a list of recommended activities. The catalogue personal goal (RDR-17) and education-only sleep content (RDR-16; Q-29 option 1) match the application. Proposal: keep.",
+      "source": "afa-ansokan p.5 (Metod)",
+      "quote": "Ett självvalt beteende utifrån en lista med rekommenderade aktiviteter",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-16",
+        "RDR-17",
+        "Q-29",
+        "REQ-INT-004",
+        "REQ-INT-006",
+        "SRC-APP-14"
+      ]
+    },
+    {
+      "topic": "Delivery model and clinician time",
+      "finding": "Committed: daily SMS reminders with unique links, clinician feedback by SMS twice a week, the rest automated, at 'very low time'. Proposal: keep. For Q-13, assume-default the twice-weekly calendar (days 4, 7, 11 … 28). Keep the SLA and deputy rota minimal, because the application promises low clinician effort.",
+      "source": "afa-ansokan p.5",
+      "quote": "Deltagarna får dagliga SMS-påminnelser med unika länkar för registrering, och en kliniker ger personlig feedback via SMS två gånger i veckan.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-03",
+        "RDR-05",
+        "Q-13",
+        "REQ-SCH-001",
+        "REQ-FBK-001",
+        "SRC-APP-15"
+      ]
+    },
+    {
+      "topic": "Co-design of content, tone and timing",
+      "finding": "Content, tone and time intervals are to be co-created with the target group, so send times, reference day and wording cannot be fixed in advance. Proposal: defer the Q-14 details to the co-design output at G3. Keep the scheduler configurable (ProtocolConfig).",
+      "source": "afa-ansokan p.5",
+      "quote": "innehåll, tonläge och tidsintervaller att samskapas med representanter från målgruppen",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-14",
+        "REQ-INT-011",
+        "REQ-SCH-010",
+        "REQ-STU-001",
+        "SRC-APP-16"
+      ]
+    },
+    {
+      "topic": "Wait-list crossover",
+      "finding": "The wait-list gets the intervention after the main measurement (T1). Proposal: keep REQ-SCH-008, with the crossover date fixed at allocation.",
+      "source": "afa-ansokan p.5 (Fas 2)",
+      "quote": "Väntelistan fungerar som kontrollgrupp och får tillgång till insatsen efter avslutad huvudmätning.",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-SCH-008",
+        "RDR-03",
+        "SRC-APP-18"
+      ]
+    },
+    {
+      "topic": "Recruitment channels and ad age range",
+      "finding": "Committed channels: industry channels and social partners at workplaces. Phase 2 adds social-media ads targeted at 16–25. The plan's Q-16 default (paid ads to 18–25 only) narrows the application. Proposal: if ads run, record a departures-table row; first confirm-fact whether paid ads will run at all (next entry).",
+      "source": "afa-ansokan p.6 (Rekrytering)",
+      "quote": "riktad annonsering i sociala medier som frekventeras av målgruppen 16-25 år",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-16",
+        "JF-10",
+        "RDR-12",
+        "REQ-GOV-012",
+        "SRC-APP-20"
+      ]
+    },
+    {
+      "topic": "No ad money in the budget tables",
+      "finding": "The budget motivation lists 'annonsering', but the cost tables have no advertising line. The only Övrig kostnad lines are focus group, reference group and ethics applications. Proposal: confirm-fact with the PI on whether paid ads will run. If not, defer JF-10 (DSA/TTPA/platform rules) to G4 or cut it, along with the paid-ad rule set in Q-16.",
+      "source": "afa-ansokan p.9 (Motivering) vs p.10 (Övrig kostnad table)",
+      "quote": "Övriga kostnader: tre etikansökningar, SMS-trafikavgifter, annonsering, fokusgruppsersättning, referensgruppsmöten samt internationell konferens.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-16",
+        "JF-10",
+        "RSK-22",
+        "SRC-APP-25"
+      ]
+    },
+    {
+      "topic": "Outcome collection mode and register linkage",
+      "finding": "All quantitative data come from digital self-report. Sickness absence is a self-reported secondary outcome, and no register linkage is mentioned. Proposal: for Q-06, assume-default no personnummer and no register linkage. For Q-33, assume-default phone contact as a reminder only (digital collection is committed).",
+      "source": "afa-ansokan p.6 (Datainsamling och analys)",
+      "quote": "Kvantitativa data samlas in via självskattningsformulär digitalt vid studiestart, efter 4 veckor, samt vid uppföljningar efter 3, 6 och 12 månader.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-06",
+        "Q-33",
+        "REQ-ASM-006",
+        "REQ-ASM-007",
+        "SRC-APP-21"
+      ]
+    },
+    {
+      "topic": "Primary outcome recorded via the SMS platform",
+      "finding": "The application makes daily SMS-platform registrations the primary outcome alongside ISI. The wait-list arm has no such registrations, so RDR-20 (a measure available in both arms) departs from the application on a trial-validity ground. Practice cannot answer this. Proposal: huvudman-decision (PI) before G2, with a departures-table row.",
+      "source": "afa-ansokan p.6",
+      "quote": "Primära utfallsmått är återhämtningsbeteenden, som registreras via SMS-plattformen, samt sömnkvalitet mätt med Insomnia Severity Index (ISI).",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-05",
+        "RDR-20",
+        "REQ-GOV-012",
+        "RSK-08",
+        "SRC-APP-21"
+      ]
+    },
+    {
+      "topic": "Statistician staffing",
+      "finding": "Statistical competence comes from one co-applicant at 10 %. No second (unblinded randomisation) statistician is budgeted. Q-11 assumes two different people. Proposal: confirm-fact with the PI on who generates the allocation list. Fallback: an outside party such as Karolinska Trial Alliance (Q-28, letter D already drafted).",
+      "source": "afa-ansokan p.6 (Projektgrupp); p.9–10 (Löner)",
+      "quote": "… samt statistisk kompetens.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-11",
+        "Q-28",
+        "RDR-14",
+        "RSK-07"
+      ]
+    },
+    {
+      "topic": "'Interna tester' and the existing infrastructure",
+      "finding": "The application's stability evidence is journalsystem's SMS and form sending at Klara Psykiatri (owner confirmation 2026-12-10, plan §2). The plan already treats this as a disclosure item, not as validation. Proposal: keep RDR-22/REQ-GOV-010 as planned. No further analysis is needed.",
+      "source": "afa-ansokan p.6; implementation-plan.md §2",
+      "quote": "Interna tester har verifierat stabiliteten i den valda SMS-interventionen utan krav på inloggning.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-22",
+        "REQ-GOV-010",
+        "Q-25",
+        "SRC-APP-22"
+      ]
+    },
+    {
+      "topic": "Reference group as PPI evidence",
+      "finding": "A reference group of union and employer representatives is set up at project start. It reviews content and supports recruitment. Together with the co-design (p.5), this is existing patient and public involvement evidence. Proposal: for the PPI part of Q-18, keep as evidence. REQ-ENR-001 (no names passed on by social partners) still applies.",
+      "source": "afa-ansokan p.7 (Samarbeten och partssamverkan)",
+      "quote": "En referensgrupp med representanter från fackförbund och arbetsgivarparten etableras vid projektstart.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-18",
+        "REQ-DAT-010",
+        "REQ-ENR-001",
+        "SRC-APP-26"
+      ]
+    },
+    {
+      "topic": "Klara Psykiatri as technical partner and operator",
+      "finding": "The application says the technical system was developed with the care provider Klara Psykiatri and gives the project a 'färdig och säker' SMS infrastructure. This fixes Klara as the technical partner. Proposal: for Q-03, assume-default Klara Psykiatri AB as the processor and operator.",
+      "source": "afa-ansokan p.8",
+      "quote": "Det tekniska systemet har utvecklats tillsammans med vårdgivaren Klara Psykiatri.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-03",
+        "RDR-21",
+        "RDR-22",
+        "SRC-APP-23"
+      ]
+    },
+    {
+      "topic": "Post-project maintenance at cost",
+      "finding": "Klara Psykiatri is committed to keeping the SMS system updated and secure after the project, at a cost that covers maintenance only. The RDR-02 post-project clause and Q-21 licence terms build on this. Proposal: confirm-fact from the Intyg (next entry). The licence is a huvudman-decision, with the plan default as recommendation.",
+      "source": "afa-ansokan p.8",
+      "quote": "Klara Psykiatri ansvarar för att SMS-systemet hålls uppdaterat och följer gällande krav på datasäkerhet.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-03",
+        "Q-21",
+        "RDR-02",
+        "SRC-APP-24"
+      ]
+    },
+    {
+      "topic": "Intyg Klara Psykiatri (attachment)",
+      "finding": "Klara's written commitment is attached to the approved application but is not on file (SRC-APP-27 is PEND). It may already answer who maintains the system, what Klara commits to and on what terms. Proposal: confirm-fact; the PI sends the PDF, which is stored with its SHA-256. One email.",
+      "source": "afa-ansokan p.12 (Bilagor); traceability-matrix SRC-APP-27",
+      "quote": "Intyg Klara Psykiatri - Intyg Klara.pdf",
+      "strength": "strong",
+      "relevantItems": [
+        "SRC-APP-27",
+        "Q-03",
+        "Q-21",
+        "Q-23",
+        "RSK-16"
+      ]
+    },
+    {
+      "topic": "Budget has no IT, test, audit, legal, archive or insurance lines",
+      "finding": "Project-specific costs are SMS traffic 25 000 kr, one conference, focus-group compensation, reference-group meetings and three ethics applications. There is nothing for system development, hosting, backup storage, pen tests, the accessibility audit, legal opinions, Regionarkivet charges or insurance. The total is 4 106 626 kr. Proposal: confirm-fact with the PI and Klara on who funds the Q-22 items. Each JF item routed to a paid lawyer needs an explicit justification against this budget.",
+      "source": "afa-ansokan p.10 (Projektspecifika kostnader); p.11 (Sammanställning)",
+      "quote": "SMS Trafikavgifter 5 000 15 000 5 000",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-22",
+        "REQ-SEC-009",
+        "REQ-ACC-001",
+        "JF-01",
+        "JF-02",
+        "JF-23",
+        "SRC-APP-25"
+      ]
+    },
+    {
+      "topic": "Participant incentives",
+      "finding": "Compensation is budgeted only for the focus group in year 1. Pilot and RCT participants get none. Proposal: for the incentive part of Q-16, assume-default no incentives. No incentive feature or legal analysis is needed.",
+      "source": "afa-ansokan p.10 (Övrig kostnad)",
+      "quote": "Ersättning fokusgrupp 5 000 0 0",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-16"
+      ]
+    },
+    {
+      "topic": "Clinician capacity signal",
+      "finding": "The doctoral student's remaining time is financed 'externally/clinically', and the application names 'en kliniker' without a salary line. The feedback clinicians may well be care staff of a vårdgivare (Region unit or Klara). That is an inference. Proposal: confirm-fact with the PI on the clinicians' employer and capacity (Q-08), which also tells whose journal and whose orosanmälan routine apply.",
+      "source": "afa-ansokan p.9 (Budget, Motivering)",
+      "quote": "Resterande tid för doktorand finansieras externt/kliniskt.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-08",
+        "Q-13",
+        "Q-23",
+        "RDR-11",
+        "JF-01",
+        "JF-04"
+      ]
+    },
+    {
+      "topic": "Gender perspective",
+      "finding": "Men and women are both included, with sex-specific analyses and results reported by sex. This supports the self-reported kön item and the gender stratum. Proposal: keep (REQ-ASM-007, REQ-RND-008/009).",
+      "source": "afa-ansokan p.2 (Köns- och genusperspektiv)",
+      "quote": "Genom att inkludera både män och kvinnor i studierna och genomföra könsspecifika analyser",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-ASM-007",
+        "REQ-RND-008",
+        "REQ-RND-009",
+        "Q-11",
+        "SRC-APP-09"
+      ]
+    },
+    {
+      "topic": "Eligibility population",
+      "finding": "The study-flow figure defines the population as young retail workers with elevated stress and sleep problems, followed up to 12 months on sickness absence and sustained behaviour change. Cut-offs are a protocol matter. Proposal: huvudman-decision (Q-07). Whether a displayed sum is needed stays as the plan has it (RDR-08).",
+      "source": "studiedesign-rct.pdf (SRC-FLOW-01)",
+      "quote": "Young people in retail with elevated levels of stress and sleep problems",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-07",
+        "RDR-08",
+        "REQ-ELG-002",
+        "SRC-FLOW-01"
+      ]
+    },
+    {
+      "topic": "Open access",
+      "finding": "Three articles, published open access through the library agreement. No funding or dissemination feature is needed in the system. Proposal: keep. The registry and data-sharing parts of Q-18 are covered by the D01 entry.",
+      "source": "afa-ansokan p.9 (Motivering)",
+      "quote": "Open Access sker via biblioteksavtal.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-18"
+      ]
+    },
+    {
+      "topic": "What the application is silent on",
+      "finding": "A term search over all 12 pages finds no mention of participant insurance, archiving or retention, guardians, secrecy, patient journal, controller or processor, DPO or the SMS provider. 'arkiv', 'gallr', 'vårdnadshavar', 'sekretess', 'personuppgiftsansvar', 'biträd' and '46elks' give 0 hits; 'försäkr' appears only in 'Afa Försäkring' and 'försäkringssystemet'. These are free choices the application does not constrain. Proposal: choose the cheapest compliant default from practice (sections below) rather than analyse departures.",
+      "source": "afa-ansokan pp.1–12 (pdftotext term search)",
+      "quote": "(0 hits for arkiv, gallr, vårdnadshavar, sekretess, personuppgiftsansvar, biträd, 46elks)",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-04",
+        "Q-09",
+        "Q-17",
+        "Q-19",
+        "JF-02",
+        "JF-11",
+        "RDR-11"
+      ]
+    },
+    {
+      "topic": "PI group's earlier SMS practice",
+      "finding": "The application cites the group's own earlier work with automated SMS in digital self-help (Hentati et al. 2025). A WebSearch on 2026-12-10 found that trial registered as ClinicalTrials.gov NCT05826002. The search summary attributes it to Karolinska Institutet, which pulls against the Region Stockholm medelsförvaltare signal. The record and the article could not be fetched because clinicaltrials.gov and www.ncbi.nlm.nih.gov are outside this session's allowed network. Proposal: confirm-fact in one meeting with the PI on which huvudman, registry, participant insurance, identity check, platform and archive routine that trial used, and adopt them where they carry over.",
+      "source": "afa-ansokan p.6 (reference Hentati et al. 2025); WebSearch 2026-12-10 result: https://clinicaltrials.gov/study/NCT05826002",
+      "quote": "Optimization of a Digital Self-guided Psychological Intervention for Insomnia: A Randomized Factorial Experiment",
+      "strength": "weak",
+      "relevantItems": [
+        "Q-02",
+        "Q-18",
+        "Q-19",
+        "Q-10",
+        "JF-11",
+        "JF-15"
+      ]
+    },
+    {
+      "topic": "journalsystem in production at Klara Psykiatri",
+      "finding": "journalsystem runs in production for Klara. On 2026-04-18 a cron-watchdog run on the klarapsykiatri host showed daily backup, weekly base backup and WAL archiving all OK, and the per-org migration baseline was completed on the klarapsykologi-platform org by 2026-04-22. Klara therefore already operates the backup, WAL, PITR and watchdog chain the plan ports. Proposal: confirm-fact on who operates it day to day (Q-23 default: Klara staff with the owner as deputy).",
+      "source": "journalsystem/docs/journalsystem-recommendations.md §1b; journalsystem/docs/plans/pitr-followups-plan.md (§11 Phase 2)",
+      "quote": "Observed output during a run on klarapsykiatri (2026-04-18)",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-03",
+        "Q-23",
+        "RSK-16",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "Klara already runs a TypeScript + PostgreSQL stack",
+      "finding": "The production stack Klara uses is TypeScript (Next.js), PostgreSQL 17, Docker Compose and Caddy, operated via platform-admin. RSK-16 (Klara cannot maintain TypeScript + PostgreSQL) and the ADR's pre-approved Django variant (A3) guard against a risk that existing practice largely rebuts. Proposal: simplify by dropping the Django-variant preparation and keeping only the 2027-01-31 written maintainer confirmation as the check.",
+      "source": "journalsystem/CLAUDE.md (Stack); journalsystem/docs/deployment.md §1; study-core ADR 2026-12-10 (A3, kill criteria)",
+      "quote": "PostgreSQL | 17 (med WAL-arkivering för PITR)",
+      "strength": "strong",
+      "relevantItems": [
+        "RSK-16",
+        "Q-03",
+        "Q-26"
+      ]
+    },
+    {
+      "topic": "One instance per organisation is standing practice",
+      "finding": "The owner's systems already run single-tenant: each organisation has its own database, keys, domain and backups, managed by platform-admin. RDR-21 pt 11 (one instance per controller) is existing practice. Proposal: assume-default.",
+      "source": "egenvard/docs/operations/multi-org.md; journalsystem/CLAUDE.md (Multi-Org Management)",
+      "quote": "Each organisation gets its own database, encryption keys, domain, and backups — providing complete data isolation by design.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-21",
+        "REQ-ENR-006"
+      ]
+    },
+    {
+      "topic": "Egenvård is dormant; its documents are templates",
+      "finding": "Contrary to the task premise, Egenvård is not in production. The plan records it as dormant since 2026-04-16 with CI never green, and the study was moved out of it. Its regulatory documents are templates or unsigned self-assessments (DPA 'TEMPLATE'; DPIA 'pending v2.4 legal review'). Reuse covers their text and control sets, not executed contracts. Proposal: keep RDR-02 (Egenvård stays out of the study path).",
+      "source": "study-core implementation-plan.md §2; egenvard/docs/studies/afa-20260248/README.md; egenvard/docs/regulatory/data-processing-agreement.md header",
+      "quote": "No study data are processed here, and no study feature is added to Egenvård.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-02",
+        "WP19"
+      ]
+    },
+    {
+      "topic": "Hosting practice: Swedish data centre, named providers",
+      "finding": "The journalsystem deployment rule requires a Swedish data centre and recommends GleSYS, Binero, City Network and Bahnhof, the same candidates as RDR-21 pt 1 apart from Safespring. The VPS DPA is signed per organisation. Proposal: confirm-fact on which VPS provider hosts Klara's journalsystem and whether a DPA is signed. Then assume-default the same provider and contract template for the study instance instead of a new selection exercise.",
+      "source": "journalsystem/docs/deployment.md §1; journalsystem/docs/personuppgiftsbitraden.md",
+      "quote": "Rekommenderade leverantörer: GleSYS, Binero, City Network, Bahnhof.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-04",
+        "RDR-21",
+        "BL-40",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "Backup chain and RPO/RTO already in production",
+      "finding": "Production practice: daily pg_dump, weekly pg_basebackup, WAL every 5 minutes, all encrypted with AES-256-CBC client-side, uploaded to S3 with a COMPLIANCE-mode Object Lock and a write-only key; local copies kept 90 days. RPO is <5 min and RTO <1 h (platform-admin) or <4 h (manual). Proposal: keep (port as planned in WP05-T02/T10).",
+      "source": "journalsystem/docs/katastrofaterhamtning.md §1–2",
+      "quote": "Backblaze B2 (extern) | Krypterade filer + checksummor | Konfigurerbar (Object Lock) | Write-only nyckel, COMPLIANCE-lås",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-OPS-002",
+        "WP05",
+        "RDR-21",
+        "Q-17"
+      ]
+    },
+    {
+      "topic": "Backup provider: plan diverges from practice",
+      "finding": "Practice stores client-side-encrypted backups at Backblaze B2 EU (Frankfurt), a US-headquartered provider. RDR-21 pt 1 removes it ('No US-headquartered provider in any data path') and requires a second Swedish/EU S3 provider. The ported scripts already accept 'Backblaze B2, Hetzner, or any S3-compatible provider'. Proposal: robust-design, since the provider is a configuration value. Add a huvudman-decision on whether the Region accepts a US-headquartered provider for ciphertext only. Default: follow the Region's policy, otherwise a Swedish S3 with Object Lock.",
+      "source": "journalsystem/docs/registerforteckning.md §2.9; journalsystem/scripts/backup.sh l.19; study-core RDR-21 pt 1",
+      "quote": "Mottagare | Backblaze B2 (extern lagring)",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-21",
+        "Q-04",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "PITR drill is standing practice",
+      "finding": "journalsystem made a scripted three-pass PITR drill a mandatory gate. The drill found three latent bugs in pitr-restore.sh (PR #53, merged 2026-04-19). REQ-OPS-002 and REQ-OPS-011 continue this practice. Proposal: keep. It is cheap and the drill scripts already exist.",
+      "source": "journalsystem/docs/plans/backup-and-wal-hardening.md §7",
+      "quote": "The three-pass drill caught three real bugs in `pitr-restore.sh` that had been latent since the PITR support was first added",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-OPS-002",
+        "REQ-OPS-011",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "Ops guards: watchdog, alerts, env parity, deploy guard",
+      "finding": "Existing guards: a cron-watchdog every 6 h with ALERT_* heartbeat; sync-env-prod with 0600 healing and the env-parity test; deploy-update.sh with {} grouping and a re-exec guard, plus its test. All are already listed for porting in plan §10.1. Proposal: keep.",
+      "source": "journalsystem/CLAUDE.md (Backup & Recovery; Scripts)",
+      "quote": "Cron watchdog (`scripts/cron-watchdog.sh`) — runs every 6h, checks all jobs ran, re-runs missed ones",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-OPS-003",
+        "REQ-OPS-005",
+        "REQ-SEC-007",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "OS patching routine",
+      "finding": "Production practice is unattended-upgrades with no automatic reboot, plus a manual kernel-reboot runbook. This fits plan §7.9 (patches outside the send window) and WP05-T07. Proposal: keep (reuse as is).",
+      "source": "journalsystem/docs/kernel-updates.md",
+      "quote": "Servern är provisionerad med `unattended-upgrades` och flaggan **`Automatic-Reboot \"false\"`**",
+      "strength": "strong",
+      "relevantItems": [
+        "WP05",
+        "REQ-OPS-004"
+      ]
+    },
+    {
+      "topic": "Sub-processor register format",
+      "finding": "A Swedish Art. 28 sub-processor register exists with per-vendor DPA, location, CLOUD Act assessment and [VERIFIERA] markers. It lists 46elks (Sweden) with a link to 46elks's published privacy/DPA page. Proposal: adapt for the study (VPS, S3, 46elks, uptime monitor, SMTP relay; no AI). The work is a short edit, not a new analysis.",
+      "source": "journalsystem/docs/personuppgiftsbitraden.md v1.2",
+      "quote": "46elks (valfritt) | SMS-leverans av formulär och intag | Telefonnummer + formulärlänk (inga kliniska uppgifter) | Sverige | [46elks DPA](https://46elks.se/privacy)",
+      "strength": "strong",
+      "relevantItems": [
+        "WP19",
+        "Q-04",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "46elks agreement status at Klara is unrecorded",
+      "finding": "Klara already sends patient SMS through 46elks. The ISMS claims 'DPA med alla biträden' (A.5.19), but the infosec policy leaves 46elks DPA status as '[Status per organisation]'. No signed 46elks agreement is evidenced in either repository. Proposal: confirm-fact, asking Klara (owner) what 46elks agreement or accepted terms are in place.",
+      "source": "journalsystem/docs/informationssakerhetspolicy.md (sub-processor table, l.203); journalsystem/docs/isms-scope.md A.5.19",
+      "quote": "46elks (valfritt) | SMS-leverans | [Status per organisation]",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-04",
+        "JF-16",
+        "RDR-21",
+        "BL-39",
+        "RSK-10"
+      ]
+    },
+    {
+      "topic": "46elks DPA already requested; follow-up drafted",
+      "finding": "The owner asked 46elks on 2026-03-09 for an Art. 28 DPA, retention, access, sub-processor and transfer information. No reply is recorded. Letter A in study-core is a ready follow-up. Proposal: confirm-fact by sending letter A now. JF-16 should wait for 46elks's answer before any analysis.",
+      "source": "egenvard/docs/correspondence/46elks-dpa-request.md; study-core/docs/correspondence/utkast-2026-12-10.md §A",
+      "quote": "**Datum**: 2026-03-09",
+      "strength": "strong",
+      "relevantItems": [
+        "JF-16",
+        "RDR-21",
+        "RSK-10",
+        "BL-39",
+        "Q-04"
+      ]
+    },
+    {
+      "topic": "Existing decision rule if 46elks refuses an Art. 28 DPA",
+      "finding": "Egenvård's DPIA already sets the rule: request a written addendum and, if refused, document 46elks's position and treat it as accepted residual risk. RDR-21 pt 2 instead makes an Art. 28(3) contract mandatory, with an alternative only through an RDR-approved controller analysis. Proposal: huvudman-decision only if 46elks refuses or has no Art. 28(3) terms. Default: accept 46elks's standard DPA if it contains the Art. 28(3) clauses.",
+      "source": "egenvard/docs/regulatory/dpia.md R10",
+      "quote": "if refused, document their position here and treat as accepted residual risk",
+      "strength": "moderate",
+      "relevantItems": [
+        "RDR-21",
+        "JF-16",
+        "BL-39",
+        "RSK-10"
+      ]
+    },
+    {
+      "topic": "46elks dashboard control set",
+      "finding": "Egenvård's DPIA R13 sets mandatory deployment controls: a neutral sender name, minimised or disabled optional traffic history, credentials limited to one named individual, a manual access log, and quarterly checks of each. This covers most of RDR-21 pt 8 and REQ-PRV-001. Proposal: keep, reusing it as is but dropping the '60-day LEK' figure flagged in plan §10.3.",
+      "source": "egenvard/docs/regulatory/dpia.md R13 and §9.2 monitoring rows",
+      "quote": "(2) Use a neutral SMS sender name (e.g., \"Info\") that does not reveal a therapy relationship; (3) Treat 46elks API credentials with the same sensitivity as `FIELD_ENCRYPTION_KEY`",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-21",
+        "REQ-PRV-001",
+        "RSK-17"
+      ]
+    },
+    {
+      "topic": "Webhook secret in URL query",
+      "finding": "There is an existing control for 46elks's lack of custom webhook headers: redact query strings in proxy and server logs, and rotate the secret at least yearly. The plan's §7.6 logging rules already include this. Proposal: keep.",
+      "source": "egenvard/docs/regulatory/dpia.md R14 and §5.1",
+      "quote": "Server access logs must be configured to redact query strings.",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-PRV-003",
+        "REQ-SCH-013"
+      ]
+    },
+    {
+      "topic": "Delivery-receipt webhook pattern",
+      "finding": "journalsystem's production webhook for 46elks delivery callbacks is IP-allowlisted with `whendelivered` wired. Plan §10.2 ports this as a concept. Proposal: keep.",
+      "source": "journalsystem/CLAUDE.md (Integrations, 46elks)",
+      "quote": "Delivery callbacks land at `POST /api/webhooks/46elks/delivery` (IP-allowlisted, no signature).",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-SCH-013",
+        "WP03"
+      ]
+    },
+    {
+      "topic": "Dedicated 46elks number per system",
+      "finding": "Existing practice already requires a separate 46elks number for each system. The Q-24 default (a dedicated study account and number) is therefore standing practice. Reusing journalsystem's account is against that practice. Proposal: assume-default a dedicated study number, ordered by the controller or Klara.",
+      "source": "journalsystem/docs/deployment.md §2 (46elks SMS)",
+      "quote": "Använd ett ANNAT 46elks-nummer än Terapistod/Materialsystemet om båda systemen driftsätts.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-24",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "No third-country transfer for SMS",
+      "finding": "The owner's documents already treat 46elks as a Stockholm-based provider with no Schrems II or third-country issue. Proposal: keep. No transfer analysis is needed for SMS.",
+      "source": "egenvard/docs/regulatory/dpia.md §5.1; egenvard/docs/regulatory/data-processing-agreement.md §13.2",
+      "quote": "Sub-processor 46elks AB is based in Stockholm.",
+      "strength": "moderate",
+      "relevantItems": [
+        "RC-25",
+        "Q-04"
+      ]
+    },
+    {
+      "topic": "Art. 28 DPA template",
+      "finding": "A complete Art. 28(3)(a)–(h) DPA template exists, with breach notice within 24 h, 30-day sub-processor notice, Swedish law and Stockholms tingsrätt. It has never been executed, and its controller row names a psychotherapist. Proposal: simplify. First confirm-fact with the Region whether it requires its own standard personuppgiftsbiträdesavtal; if so, write only the study annex (WP19-T05). If not, adapt this template.",
+      "source": "egenvard/docs/regulatory/data-processing-agreement.md v1.2 (header, §7.5, §9.1)",
+      "quote": "**Status**: TEMPLATE — Must be executed between each Customer (Controller / vårdgivare) and the Operator of Egenvård (Processor) before processing begins.",
+      "strength": "strong",
+      "relevantItems": [
+        "WP19",
+        "RDR-21",
+        "Q-27",
+        "Q-03"
+      ]
+    },
+    {
+      "topic": "Breach-notice deadline",
+      "finding": "The owner's template gives 24 h from processor to controller. The plan's Q-27 default is at most 8 h, derived from NIS2 timing. Proposal: confirm-fact by taking the deadline from the controller's standard PUB-avtal or NIS2 incident procedure, not from analysis.",
+      "source": "egenvard/docs/regulatory/data-processing-agreement.md §9.1; implementation-plan.md Q-27",
+      "quote": "The Processor shall notify the Controller without undue delay, and in any event **within 24 hours**",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-27",
+        "JF-09",
+        "REQ-OPS-008",
+        "WP05"
+      ]
+    },
+    {
+      "topic": "Art. 30 record for a research controller",
+      "finding": "Egenvård's Art. 30 records already have a research-institution segment, with Art. 9(2)(j), Art. 89(1) safeguards and prior ethics approval as a precondition. journalsystem has a per-activity field layout. Proposal: adapt both as the Art. 30 input (WP19-T07). The controller keeps its own register, so confirm-fact on the Region's format.",
+      "source": "egenvard/docs/regulatory/article-30-records.md Segment 2; journalsystem/docs/registerforteckning.md",
+      "quote": "**Art. 9(2)(j)** — scientific research processing with appropriate Art. 89(1) safeguards, contingent on prior Etikprövning approval",
+      "strength": "strong",
+      "relevantItems": [
+        "WP19",
+        "Q-02",
+        "JF-06"
+      ]
+    },
+    {
+      "topic": "DPIA practice and IMY prior consultation",
+      "finding": "journalsystem's DPIA covers more sensitive processing than the study: psychiatric journals with personnummer, 50–500 patients per practice. Its residual risk is accepted with keys in a 0600 env file on the host plus a vault, and it concludes that no IMY prior consultation is needed. Proposal: adapt the DPIA skeleton for the controller input (WP19-T06). For Q-26, assume-default that keys on the host do not by themselves force Art. 36, and drop the KMS/HSM sub-question.",
+      "source": "journalsystem/docs/dpia.md §1.1, §5.2, §7.1",
+      "quote": "Förhandssamråd med IMY bedöms **inte** nödvändigt, då kvarstående risker kan hanteras genom befintliga tekniska och organisatoriska åtgärder.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-26",
+        "RDR-21",
+        "RSK-15",
+        "WP19"
+      ]
+    },
+    {
+      "topic": "Key custody and rotation practice",
+      "finding": "In practice the keys sit in .env.prod (0600) on the server and in an encrypted platform-admin vault, and at least two persons hold the vault password. Egenvård has a key-rotation runbook (v1.1). This matches RDR-21 pt 7 and the plan's 'ported key-management runbook'. Proposal: keep. Adapt the rotation runbook by dropping JOURNAL_SIGN_KEY.",
+      "source": "journalsystem/docs/katastrofaterhamtning.md (key table); egenvard/docs/regulatory/key-rotation-procedure.md",
+      "quote": "**Minst två personer i organisationen ska ha tillgång till vault-lösenordet.**",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-21",
+        "Q-26",
+        "WP05",
+        "WP02"
+      ]
+    },
+    {
+      "topic": "Platform-vs-sponsor MDR split already written",
+      "finding": "Egenvård's IUD v2.2 and ToS §3.3 already state that the sponsor owns the study's MDR qualification, ethics approval and consent, and that the platform takes no position. RDR-01 and RDR-02 rest on the same split. Proposal: keep, reusing the wording in the intended-purpose statement. No new analysis is needed.",
+      "source": "egenvard/docs/regulatory/intended-use-declaration.md §Research Instrument Framing; terms-of-service.md §3.3",
+      "quote": "| A study's MDR qualification (if the study sponsor's intended use makes therapeutic claims) | The study sponsor — Egenvård takes no position |",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-01",
+        "RDR-02",
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "topic": "Läkemedelsverket guidance already obtained",
+      "finding": "The owner already holds a written Läkemedelsverket reply. It gives no förhandsbesked, says that collecting and showing raw answers 'utan att på något sätt behandla denna data' can be decisive, recommends walking MDCG 2019-11 rev.1 Figure 1 for each Art. 2(1) indent, notes that context can qualify a tool (#3), and recommends QMS and risk standards even for non-devices (#6). Proposal: keep (WP19-T11 copies it). A new LMV inquiry would add nothing, because LMV does not give rulings outside supervision.",
+      "source": "journalsystem/docs/läkemedelsverket-correspondance.md (REPLY)",
+      "quote": "Läkemedelsverket kan tyvärr inte lämna utlåtanden (förhandsbesked) i sakfrågor om det inte sker inom ramen för ett tillsynsärende",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-01",
+        "RDR-02",
+        "SRC-GUIDE-02",
+        "WP19",
+        "REQ-GOV-007"
+      ]
+    },
+    {
+      "topic": "Lifecycle and risk-file formats",
+      "finding": "journalsystem keeps an IEC 62304-aligned lifecycle document (Klass B) and an ISO 14971 risk file, following LMV reply #6. Proposal: simplify by reusing these formats at the same depth for the study risk file (WP19-T09), instead of writing a new QMS.",
+      "source": "journalsystem/docs/software-lifecycle.md v1.1; journalsystem/docs/risk-form-scoring.md",
+      "quote": "**Klassificering: Klass B**",
+      "strength": "moderate",
+      "relevantItems": [
+        "WP19",
+        "RDR-01",
+        "REQ-DOC-006"
+      ]
+    },
+    {
+      "topic": "Journal duty: robust design under every answer",
+      "finding": "The study system has no journal module (RDR-11). An individual assessment or referral is documented by the clinician's vårdgivare in its own existing journal: Klara has journalsystem, a PDL journal, and a Region unit has its own. MFA is already mandatory for all staff (REQ-SEC-004; journalsystem ISMS A.6.7). The system design is therefore the same whichever way JF-01 is answered, and the RDR-05 MFA fallback is already met. Proposal: robust-design, plus confirm-fact on which vårdgivare employs the clinicians. A paid legal opinion would affect only clinical routine, not the build.",
+      "source": "study-core RDR-11; journalsystem/docs/isms-scope.md A.6.7",
+      "quote": "MFA krävs vid åtkomst över öppna nät (HSLF-FS 2025:57)",
+      "strength": "moderate",
+      "relevantItems": [
+        "JF-01",
+        "Q-08",
+        "RDR-11",
+        "RDR-05",
+        "REQ-SEC-004",
+        "RSK-09"
+      ]
+    },
+    {
+      "topic": "Click-to-send and factual non-response list patterns",
+      "finding": "Egenvård's Veckoöversikt (a clinician composes and clicks send for each message) and its factual unanswered-material list (no scoring, prioritisation or automated follow-up) are existing patterns behind RDR-05 and RDR-09. Proposal: keep the concepts. They need no further MDR analysis beyond the IPS rows.",
+      "source": "egenvard/docs/regulatory/intended-use-declaration.md §Veckoöversikt; §Unanswered Material Reporting",
+      "quote": "The list displays only factual delivery status and does not perform clinical inference, scoring, prioritisation, or automated follow-up.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-05",
+        "RDR-09",
+        "REQ-ASM-006",
+        "REQ-FBK-001"
+      ]
+    },
+    {
+      "topic": "Content MDR boundary review pattern",
+      "finding": "Egenvård has a worked per-item MDR boundary test for a content programme (adhd-parent-material-design.md) and a three-test checklist (materialguide-ai §9). Proposal: adapt for the review of the checklist, goal catalogue and SMS templates (WP10). No new method is needed.",
+      "source": "study-core/docs/evidence/2026-12-09-codebase-mapping/eg-regulatory-docs.md (REUSE); egenvard/docs/regulatory/adhd-parent-material-design.md",
+      "quote": "Per-program material design doc with per-material MDR boundary tests (diagnosis/treatment/decision-support)",
+      "strength": "moderate",
+      "relevantItems": [
+        "WP10",
+        "REQ-INT-011",
+        "RDR-16",
+        "RDR-17",
+        "RDR-06"
+      ]
+    },
+    {
+      "topic": "Privacy notices",
+      "finding": "Egenvård's adult notice has a research-controller paragraph that can be adapted. The youth notice is written for therapy and promises 10-year PDL retention, so it cannot be reused. Proposal: adapt the adult paragraph. The youth notice is new work (WP19-T07), with retention wording from the BG-plan default.",
+      "source": "egenvard/docs/regulatory/privacy-policy-sv.md §1; privacy-policy-child-sv.md",
+      "quote": "Denna integritetspolicy är skriven så att du som är ung och går i terapi ska förstå",
+      "strength": "strong",
+      "relevantItems": [
+        "WP19",
+        "RDR-13",
+        "Q-40",
+        "Q-17"
+      ]
+    },
+    {
+      "topic": "Staff MFA method in practice",
+      "finding": "journalsystem's only enrollable second factor is email-OTP; the TOTP enrolment UI was retired by ADR 2026-08-06, and BankID via Idura is optional for clinicians. The plan's base is TOTP plus BankID via Idura. Proposal: simplify by making TOTP the single staff MFA method for the pilot, keeping MFA mandatory (REQ-SEC-004).",
+      "source": "journalsystem/docs/adr/2026-08-06-2fa-method-strategy.md; journalsystem/CLAUDE.md (Auth)",
+      "quote": "**(b) — retire the TOTP advertisement, for now.**",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-SEC-004",
+        "REQ-SEC-011",
+        "WP02"
+      ]
+    },
+    {
+      "topic": "Idura flagged for replacement",
+      "finding": "The owner's own notes say Idura has billing conflicts and must be replaced. The plan nevertheless ports the Idura BankID flow for staff login and registers Idura as a sub-processor. Proposal: defer BankID and Idura to after G3. The trigger is the controller requiring eID for staff, or JF-01 finding care and the controller wanting eID. This removes one sub-processor and the 'reuse the Idura tenant' part of Q-24.",
+      "source": "journalsystem/docs/research-signicat-bankid.md",
+      "quote": "Idura has billing conflicts and needs to be replaced.",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-SEC-011",
+        "Q-24",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "Pen testing in practice and a plan inconsistency",
+      "finding": "journalsystem runs in production with no formal pen test and no external audit (ISMS A.8.29 'Delvis'; §5). In the plan, REQ-SEC-009 requires one external pen test before G5 and REQ-SEC-010 a threat model plus ZAP baseline before G3, but WP18-T03 and Q-22 assume two external pen tests (G3 and G5). Proposal: simplify to threat model and ZAP before G3 and one external pen test before G5, as the REQ rows say, and align WP18-T03 and Q-22.",
+      "source": "journalsystem/docs/isms-scope.md A.8.29 and §5; study-core traceability-matrix REQ-SEC-009/010; implementation-plan.md WP18-T03, Q-22",
+      "quote": "| A.8.29 | Säkerhetstestning | **Delvis** | Vitest-tester för säkerhetsfunktioner. Ingen formell penetrationstest |",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-SEC-009",
+        "REQ-SEC-010",
+        "Q-22",
+        "WP18"
+      ]
+    },
+    {
+      "topic": "Incident routine and breach templates",
+      "finding": "journalsystem has an incident routine (severity classes, six steps, IMY within 72 h). Egenvård has Swedish IMY and data-subject notice templates. Proposal: adapt both for WP05-T09 and WP19-T10, adding only the processor-to-controller step and the NIS2 upplysning.",
+      "source": "journalsystem/docs/incidenthantering.md v1.0; egenvard/docs/regulatory/breach-notification-procedure.md",
+      "quote": "Uppfylla GDPR:s krav på anmälan till IMY inom 72 timmar",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-OPS-008",
+        "WP05",
+        "WP19",
+        "Q-27"
+      ]
+    },
+    {
+      "topic": "ISO 27001 SoA as supply-chain evidence",
+      "finding": "journalsystem has an ISO 27001:2022 Statement of Applicability with each Annex A control mapped and given a status. For the controller's NIS2 supply-chain assessment of the processor (Q-27a, JF-09), this is ready evidence. Proposal: adapt it (study scope, no AI) and hand it to the controller instead of commissioning an analysis.",
+      "source": "journalsystem/docs/isms-scope.md v1.5 §4",
+      "quote": "Tabellen nedan mappar ISO 27001:2022 Annex A-kontroller till implementering i systemet.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-27",
+        "JF-09",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "Change control classes",
+      "finding": "journalsystem's Standard/Normal/Kritisk change classes and their approvers are the base of the plan's §13. The plan adds Kritisk-Studie. Proposal: keep. It is already adopted and cheap.",
+      "source": "journalsystem/docs/andringsstyrning.md v1.0 §3",
+      "quote": "| **Kritisk** | Hög risk, påverkar kryptering/behörighet/datamodell | Verksamhetsansvarig + riskbedömning |",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-GOV-006"
+      ]
+    },
+    {
+      "topic": "Operations calendar and logguppföljning",
+      "finding": "Existing quarterly routines cover audit-log review, confirmation of restore drills and an SMS delivery check; the logguppföljning routine is at v1.4. These fit REQ-OPS-009, REQ-OPS-012 and WP20-T01. Proposal: adapt the cadence and checklists as they are.",
+      "source": "journalsystem/docs/operations-calendar.md (Quarterly); journalsystem/docs/logguppfoljning.md v1.4",
+      "quote": "| Jan, Apr, Jul, Oct | **Kontrollera SMS-leverans** | Verifiera att 46elks-konto är aktivt och att leveransloggar inte visar hög felfrekvens.",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-OPS-009",
+        "REQ-OPS-012",
+        "WP20"
+      ]
+    },
+    {
+      "topic": "Leaver accounts",
+      "finding": "Existing practice deactivates staff accounts and never deletes them, so the audit trail is preserved. This matches REQ-STU-002 (membership ends at deactivation). Proposal: keep.",
+      "source": "journalsystem/docs/operations-calendar.md (As Needed)",
+      "quote": "Employee leaves | **Deactivate user** | Användare → deactivate account. Do NOT delete — audit trail must be preserved",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-STU-002",
+        "REQ-AUD-003"
+      ]
+    },
+    {
+      "topic": "CI and process guards already ported",
+      "finding": "The CI, pre-commit hook, doc-consistency and traceability guards are done in study-core (WP00 T02a–T10). This is existing infrastructure, not open work. Proposal: keep (done).",
+      "source": "study-core/docs/progress.md (WP00 table)",
+      "quote": "| T03 | `tests/docs/study-traceability.test.ts` — matrix rules 1–5, plan ↔ matrix, ID existence, EXT list | ✅ done |",
+      "strength": "strong",
+      "relevantItems": [
+        "REQ-DOC-001",
+        "WP00"
+      ]
+    },
+    {
+      "topic": "Accessibility statement: no owner practice",
+      "finding": "Neither of the owner's systems has a tillgänglighetsredogörelse practice; journalsystem has only UX audits. Proposal: robust-design (build to WCAG 2.2 AA with axe in CI, REQ-ACC-001, which works whoever publishes), plus confirm-fact with the Region's web team on its standard statement template and publisher (Q-15). JF-12 is not a legal-opinion item.",
+      "source": "journalsystem/docs (grep for tillgänglighetsredogörelse, WCAG, 2018:1937: hits only in UX audit/style documents)",
+      "quote": "(no accessibility-statement document in journalsystem/docs or egenvard/docs)",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-15",
+        "JF-12",
+        "REQ-ACC-001",
+        "REQ-ACC-002"
+      ]
+    },
+    {
+      "topic": "Huvudman's BG-plan already sets retention",
+      "finding": "If a Region Stockholm authority is huvudman, BG-plan Forskningsverksamhet 3.0 already decides retention for most record types: Samtycken 10 år efter projektavslut, primary data and databases 10 år, approvals and protocols bevaras, the empty questionnaire template bevaras. Proposal: assume-default these BG rows for Q-17(a) and Q-40, and use the same wording in notices. JF-07 and JF-20 then need no legal opinion.",
+      "source": "study-core/docs/evidence/2026-12-10-region-archive-mapping/retention-format-map.md (rows 2, 3, 7, 8)",
+      "quote": "Samtycken, Medgivanden → **10 år efter projektavslut** (s. 12)",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-17",
+        "Q-40",
+        "JF-07",
+        "JF-20",
+        "RDR-18",
+        "REQ-DAT-015"
+      ]
+    },
+    {
+      "topic": "Only twelve types need a gallringsframställan",
+      "finding": "The archive mapping finds 12 information types that BG-plan 3.0 does not cover. Only these need the gallringsframställan, which is already drafted. Proposal: keep the samråd and framställan, since the archive rules are a non-negotiable. Do not extend legal work beyond these rows.",
+      "source": "study-core/docs/evidence/2026-12-10-region-archive-mapping/gap-analysis.md (ARC-07)",
+      "quote": "Twelve information types not covered by BG-plan 3.0, so bevaras by default",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-17",
+        "JF-07",
+        "JF-19",
+        "WP19"
+      ]
+    },
+    {
+      "topic": "Archive responsibility follows the huvudman",
+      "finding": "BG-plan 3.0 §5 says the huvudman named in the ethics application normally holds archive responsibility, settled by agreement before project start. Proposal: assume-default, so archive responsibility follows Q-02 and needs no separate analysis.",
+      "source": "study-core/docs/evidence/2026-12-10-region-archive-mapping/gap-analysis.md (Condition)",
+      "quote": "the huvudman named in the ethics application \"i regel\" holds it",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-37",
+        "Q-02",
+        "RDR-18"
+      ]
+    },
+    {
+      "topic": "Archive formats are prescribed",
+      "finding": "ARK 2026/92 fixes the allowed archive formats: pipe-separated CSV or XML with Regionarkivet's schema, PDF/A, and WARC/WACZ. Proposal: assume-default pipe-CSV plus PDF/A for REQ-DAT-016, and confirm-fact on the leveransspecifikation with Regionarkivet. The format part of JF-21 then needs no legal opinion.",
+      "source": "study-core/docs/evidence/2026-12-10-region-archive-mapping/retention-format-map.md (Archive format)",
+      "quote": "RFC 4180 CSV in UTF-8, with \"|\" as separator, one file per table",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-17",
+        "REQ-DAT-016",
+        "JF-21",
+        "RDR-18"
+      ]
+    },
+    {
+      "topic": "Archive questions answered in the mandatory samråd",
+      "finding": "Utlån (JF-17), registration of the ledgers (JF-18), deletion at the processor at decommissioning (JF-19) and handover to another authority (JF-22) are questions that Regionarkivet and the controller's registrator answer as part of the samråd the archive rules already require (Q-37, Q-38). Proposal: confirm-fact through the samråd and the registrator, not legal-opinion. Keep the RSK-24 fallback (hosting by the authority itself) as the robust-design.",
+      "source": "study-core implementation-plan.md Q-37, Q-38, RSK-24; CLAUDE.md non-negotiable 'Archive rules'",
+      "quote": "One samråd on introducing the system, requested at G0 before the operator agreement is signed and tillstyrkt by G3",
+      "strength": "moderate",
+      "relevantItems": [
+        "JF-17",
+        "JF-18",
+        "JF-19",
+        "JF-22",
+        "Q-37",
+        "Q-38",
+        "RSK-24"
+      ]
+    },
+    {
+      "topic": "OSL outsourcing: robust by the plan's own default",
+      "finding": "RDR-21 pt 3 reasons that an assignment of purely technical processing or storage is covered, and that the real risk is Klara staff who also hold study or care roles. The Q-03 default already keeps Klara staff out of study roles and limits plaintext access. Proposal: robust-design (keep the role separation) plus confirm-fact with the Region's DPO or information-security function on its standard outsourcing assessment, before any paid opinion. That the Region has such a standard assessment is an inference; it is not evidenced in the repository.",
+      "source": "study-core regulatory-decision-records.md RDR-21 pt 3; implementation-plan.md Q-03",
+      "quote": "The real risk is Klara Psykiatri staff who also hold study or care roles.",
+      "strength": "weak",
+      "relevantItems": [
+        "JF-02",
+        "RDR-21",
+        "Q-03",
+        "RSK-09"
+      ]
+    },
+    {
+      "topic": "LOU: no payment to Klara in the approved budget",
+      "finding": "The approved budget contains no payment to Klara or any IT supplier, and the application describes post-project operation at cost. Whether a contract with economic terms arises is a fact for the Region's procurement function, not a legal research task. Proposal: confirm-fact with Region procurement (JF-08).",
+      "source": "afa-ansokan p.8 and p.10–11",
+      "quote": "Driftskostnaderna avses hållas på en nivå som endast täcker faktiska kostnader för underhåll",
+      "strength": "moderate",
+      "relevantItems": [
+        "JF-08",
+        "Q-03",
+        "Q-22",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "Insurance and Afa grant terms not on file",
+      "finding": "The application is silent on participant insurance, and the Afa grant terms are not on file (Q-20, Q-25 'UNVERIFIED'). Both are facts held by others. Proposal: confirm-fact on insurance with the Region research office or the PI's earlier trials (JF-11, Q-19), and on the grant terms with the Afa grant officer or the PI (JF-13, Q-25, Q-20). Neither needs a legal opinion.",
+      "source": "afa-ansokan (term search, 0 hits for participant insurance); implementation-plan.md Q-19, Q-20, Q-25",
+      "quote": "Funder reporting format and the deadline for the slutrapport (application p.1; Afa's terms UNVERIFIED)",
+      "strength": "moderate",
+      "relevantItems": [
+        "JF-11",
+        "JF-13",
+        "Q-19",
+        "Q-20",
+        "Q-25"
+      ]
+    },
+    {
+      "topic": "Birth-year identity check only matters for the RCT",
+      "finding": "The application commits to no login, and the pilot is assumed to carry T0 and T1 only (Q-12 default). The typed birth-year check on T2–T4 (REQ-ASM-009, RSK-18) therefore has no pilot use. Proposal: defer to G4 (rct-1.0). The trigger is the PI adopting it under Q-10. Coordinator confirmation of the phone number (REQ-ASM-006) remains the pilot control.",
+      "source": "afa-ansokan p.1; implementation-plan.md Q-10, Q-12, RSK-18",
+      "quote": "T2–T4 on R; … pilot T0 and T1 only",
+      "strength": "moderate",
+      "relevantItems": [
+        "REQ-ASM-009",
+        "Q-10",
+        "Q-12",
+        "RSK-18"
+      ]
+    },
+    {
+      "topic": "Orosanmälan routine for 16–17-year-olds",
+      "finding": "Neither the application nor the owner's systems hold an orosanmälan routine for research participants. The duty falls on the clinicians' employer, which as a care provider or Region unit will already have a routine (inference). Proposal: confirm-fact by identifying the clinicians' employer (Q-08) and adopting its existing orosanmälan routine in the safety SOP (REQ-SAF-009). JF-04 is then reduced to that adoption.",
+      "source": "study-core implementation-plan.md Q-09, REQ-SAF-009; afa-ansokan (no mention)",
+      "quote": "orosanmälan for under-18s (SoL 2025:400 19 kap. 1 §, SRC-LAW-16, EXT; disclosure ground OSL 10 kap. 28 §, SRC-LAW-17, EXT), naming who reports and in which capacity per controller",
+      "strength": "weak",
+      "relevantItems": [
+        "JF-04",
+        "Q-09",
+        "REQ-SAF-009",
+        "RDR-10",
+        "RDR-13"
+      ]
+    }
+  ],
+  "notes": "I wrote the full dossier as /tmp/claude-0/s/347011750638/scratchpad/design-analysis/practice-internal.md (twelve-lever summary, A01–A34 application commitments, B01–B46 owner-system practice, C01–C05 huvudman rules on file, D01 the PI group's earlier trial, X01–X07 places where the plan is stricter than the application or practice, and a list of what practice cannot answer). I read every source and edited no repository files.\n\nTwo corrections to the task's assumptions:\n1. Only journalsystem is in production, at Klara Psykiatri: cron-watchdog output from the klarapsykiatri host on 2026-04-18 and the klarapsykologi-platform migration on 2026-04-22. Egenvård is dormant. Its regulatory documents are templates or unsigned self-assessments (the DPA says 'Status: TEMPLATE'), so its text and control sets can be reused but it has no executed contracts.\n2. Neither repository shows an executed contract with any sub-processor, 46elks included. journalsystem's infosec policy lists 46elks DPA status as '[Status per organisation]'. The 2026-03-09 DPA request to 46elks has no recorded reply.\n\nBiggest levers:\n- **Controller.** The application names Region Stockholm, Centrum för psykiatriforskning, as medelsförvaltare (p.3).\n- **Budget.** The approved budget has no line for system build, hosting, pen tests, the accessibility audit, legal opinions, archive charges, insurance or paid ads. Ads are named in the narrative (p.9) with no amount (p.10). Only SMS (25 000 kr) is funded.\n- **Klara Psykiatri.** Klara is committed to the SMS infrastructure and post-project maintenance (p.8), and its written attestation (Intyg Klara Psykiatri) is an attachment that is not yet on file (SRC-APP-27).\n- **Klara's existing stack.** Klara already runs a TypeScript + PostgreSQL + Docker Compose stack with backup, WAL, PITR and a watchdog, which largely rebuts RSK-16 and the Django fallback.\n- **Retention.** The huvudman's own BG-plan Forskningsverksamhet 3.0 already decides retention for most record types (archive mapping on file).\n- **Existing DPIA practice.** journalsystem's DPIA accepts keys on the host plus a vault and finds no IMY prior consultation needed.\n- **Existing 46elks controls.** Egenvård's DPIA R10 and R13 give a ready 46elks control set and a rule for a refused DPA.\n\nPlan items stricter than the application or practice:\n- Ads limited to 18–25, while the application says 16–25.\n- 'No US-HQ provider' and 'Swedish-owned' hosting, while the application says only EU and practice uses Backblaze EU for client-side-encrypted backups.\n- Two external pen tests (WP18-T03, Q-22), while REQ-SEC-009 says one before G5 and journalsystem has none. This is also an internal inconsistency in the plan.\n- BankID via Idura for staff, while practice uses email-OTP and the owner's own notes say Idura 'needs to be replaced'.\n- The birth-year identity check in the pilot, which only matters for the RCT T2–T4.\n\nGenuine decisions that practice cannot settle: the primary outcome in both arms (RDR-20 departs from p.6), the follow-up anchor (the application contradicts itself between p.4 and p.6), and eligibility cut-offs.\n\nLimits:\n- The web search found that the PI group's 2025 trial is registered as NCT05826002, and the search summary attributes it to Karolinska Institutet. I could not open the record or the article: clinicaltrials.gov and www.ncbi.nlm.nih.gov are outside this session's allowed network and would have to be allowed in its network settings.\n- Two entries rest on inference rather than evidence and are marked weak: that the Region has a standard outsourcing assessment, and that the clinicians' employer already has an orosanmälan routine.\n- Nothing here is a legal conclusion or VER."
+}

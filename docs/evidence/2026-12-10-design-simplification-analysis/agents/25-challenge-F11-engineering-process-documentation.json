@@ -1,0 +1,334 @@
+{
+  "riskObjections": [
+    {
+      "id": "R-01",
+      "objection": "REQ-DOC-001 'binary status, edit rows only when text/source/test changes' silently switches off rules 2, 4 and 7. Rule 7 is the CI part of REQ-GOV-007 and the only automated check behind G1's 'No study feature merged before G1'. Part of the T19 / RDR-01 stop-condition enforcement would therefore stop working without anyone noticing.",
+      "evidence": "tests/lib/trace.ts runs rules 4, 7, 2 and 8 only inside `const done = r.status === \"implemented\" || r.status === \"verified\"`. REQ-GOV-007 says CI 'refuses implemented on REQs in the areas RDR-01 lists unless…'. A grep for 'before G1' finds the G1 rule only in plan §6, with no test. rdr01-gate.test.ts covers only 'none after G1' and 'MDSW', not study code written before G1.",
+      "recommended": "robust-design: work out 'implemented' from the evidence instead of a hand-set column. A REQ counts as implemented when a non-fixture test file carries its ID in a test title. Rule 7 then fails CI whenever such a test exists for an ENR/CON/ELG/RND/SCH/INT/FBK/SAF/ASM/WDR/DAT/PRV/DEV REQ while rdr-01-status is none or MDSW. That removes the per-PR status edits and also enforces the G1 rule. Keep the status column only for withdrawn and n/a. Owner decision needed: touches the RDR-01 stop condition (T19) non-negotiable, though in the tightening direction."
+    },
+    {
+      "id": "R-02",
+      "objection": "Two simplifications together leave no machine check that an RDR is approved before a tripwire-touching function is enabled: rule 4 becomes a gate-time report (item REQ-DOC-001), and REQ-GOV-011's startup check is reduced to 'verify flags against the signed record'.",
+      "evidence": "RSK-06 (feature creep across the MDR boundary) lists 'RDR-before-REQ rule' as a mitigation. CLAUDE.md Conventions: 'An unapproved RDR blocks only `implemented` and enabling a function outside dev/CI (playbook §2.8)'. Playbook §2.8(3) ties implemented status to RDR approval. In the analyst's version the signed record is itself a file the owner commits (gap 1).",
+      "recommended": "simplify, keeping one machine check. Rule 4 as a gate report is acceptable (it fits playbook §2.8: approval gates activation, not code). The release-activation record lists each enabled flag with its RDR ID and the reference plus SHA-256 of the controller-held signed approval page (see PROC-human-records). The startup check refuses any flag whose RDR has no such reference. The owner edits the CLAUDE.md convention line and playbook §2.8(3) explicitly; these are conventions, not non-negotiables."
+    },
+    {
+      "id": "R-03",
+      "objection": "REQ-DOC-005 step (b), 'in practice about 6 sources', undercounts what the signed documents rely on, and it ignores RDR Rule 4. The result is either signed documents that rest on unverified citations or the return of most of the 20–25 days the change is meant to save.",
+      "evidence": "system-description/v1.0-utkast.md cites 22 distinct SRC-LAW/GUIDE IDs and has a 15-row legal source table (EPL, GDPR, DSL, OSL, TF, Arkivlagen, ARK 2026/112 and 2026/92, RS 2019-0549, DOS-lagen, PDL, SoL, LEK, CJEU cases, MDR, lag 2021:600). The IPS cites SRC-LAW-08, SRC-GUIDE-01, -02, -16 and -23. G2: 'System description v1.0 … with every cited source verified'. RDR Rule 4: '(EXT) … must be verified against the primary text before the RDR is approved'; 22 RDRs are signed, four of them by the controller. Practice shows the risk is real: journalsystem's AI-assisted regulatory review (2026-08-06) found sakfel (AI Act bilaga III 5(c), the EHDS timeline), and BL-29 lists Egenvård miscitations (EPL '§3' for 4 §; HSLF-FS 2021:52 for 2021:32).",
+      "recommended": "simplify by cutting citations rather than verification. (1) Remove the legal-source table and statute pinpoints from system descriptions v1.0 and v2.0: they describe data handling, and the legal reasoning stays in the RDRs and opinions. (2) Before G2, verify only MDR Art. 2(1) (SRC-LAW-08) and MDCG 2019-11 Figure 1 (SRC-GUIDE-01), which carry the IPS walk and the T19-linked sponsor memo, plus the EPL 17–19 §§ and GDPR provisions the information texts actually state. (3) Amend RDR Rule 4: an RDR is approved on its decision, and its citations stay PRIM ('planning reading'). The exceptions are RDR-11, -15, -18 and -21, whose controller signature rests on the provisions verified in the answering legal opinion. WP19-T01 already limits verification to the system description; make that the rule in REQ-DOC-005, §6, FH-09 and §14 Phase A."
+    },
+    {
+      "id": "R-04",
+      "objection": "Deleting shared-wording.test.ts and 'stating each rule once' affects the two non-negotiable rules. Either the CLAUDE.md non-negotiables get edited, or the auto-loaded session rule can drift from the signed IPS with nothing to catch it.",
+      "evidence": "tests/docs/shared-wording.test.ts: TIER_RULE must appear verbatim in intended-purpose-statement.md, implementation-plan.md, CLAUDE.md and the playbook; T19_RULE in the playbook and CLAUDE.md. CLAUDE.md non-negotiables contain both rules ('Nothing is sent by the system's own decision…'; 'RDR-01 stop condition (T19)'). The IPS is signed by the issuer and the PI at G2.",
+      "recommended": "simplify, do not delete. Keep the test only for TIER_RULE (CLAUDE.md ↔ IPS §2) and T19_RULE (CLAUDE.md ↔ playbook §3, or delete the playbook copy and point to CLAUDE.md). Replace the verbatim copies of AGE_RANGE_DIRECTION, TRANSITIONAL_RULE and SAMRAD_POINTS with references and drop those test cases. Removing either rule from CLAUDE.md is an owner decision: it touches the 'Nothing is sent by the system's own decision' and 'RDR-01 stop condition' non-negotiables."
+    },
+    {
+      "id": "R-05",
+      "objection": "The REQ-GOV-006 / §13 item proposes 'Use EPM's lists as the Kritisk-Studie trigger list'. That narrows which changes reach the forskningshuvudman's ändringsansökan assessment, because EPM's lists answer whether an amendment is needed, not which changes must be assessed.",
+      "evidence": "EPM-FAQ-behover-jag-ansoka-om-andring.txt (on file) gives examples that require an amendment (new PI, new huvudman, new analyses), examples that may require one (more participants, a longer period, new sensitive questions) and examples that require none (risk-reducing changes, formalia). It does not mention SMS timing or frequency, assessment windows, eligibility rules, identity or consent method, sub-processors or the safety routine, all of which are plan §13 triggers. Research outside the approval or its conditions is criminal under EPL 6 § and 38 § (consolidated text on file). CLAUDE.md: 'Ethics gates live in code'.",
+      "recommended": "keep the §13 trigger list as the trigger for a CHG. Use EPM's three lists inside the CHG as the PI's decision aid for 'ändringsansökan behövs? ja/nej'. The rest of the row stands: no CHG file for Kritisk, and the risk note goes in the PR (already playbook §4)."
+    },
+    {
+      "id": "R-06",
+      "objection": "The risk-ranked list in the WP18-T01 validation plan leaves out the functions whose failure is costliest and cannot be fixed after enrolment.",
+      "evidence": "The analyst lists dispatch, withdrawal, allocation, tokens, export and the audit chain. Missing: (a) the ethics and registry gate (I-01/I-02, REQ-GOV-001/005; CLAUDE.md 'Ethics gates live in code'); (b) consent capture, meaning the per-scope ledger, `ageOn()` and the maturity-assessment record for 16–17-year-olds (EPL 18 §, RDR-13), since a defective consent makes the data unusable; (c) the deployed content-release hash matching the approved texts (REQ-GOV-005, the freeze); (d) review-queue completeness, meaning every inbound SMS and STOPP creates a review item (RDR-04, RDR-10, RSK-05; the safety commitment in SRC-APP-06).",
+      "recommended": "keep the plan at no more than five pages, but add (a)–(d) to the trial-critical list, each with one OQ/UAT step walked by the coordinator or a clinician."
+    },
+    {
+      "id": "R-07",
+      "objection": "The pen-test item claims the RCT adds 'only a static interest page'. In fact the RCT adds the system's only anonymous, public write endpoint, plus a runtime upgrade under the public surface.",
+      "evidence": "WP08-T07 and plan §7: the interest page accepts phone numbers from anyone, with ALTCHA, rate limits and phone-HMAC dedupe, and the prospect data may be Art. 9 data (SRC-GUIDE-17). G4 brings Node 26→27 and possibly Fastify 5→6 (WP01-T07). The cited practice does not support skipping the test: journalsystem isms-scope.md §5 lists 'Penetrationstest (A.8.29) | Ej genomfört | Överväg årligt penetrationstest | Medel' as an open gap, and journalsystem has no login-free public surface.",
+      "recommended": "simplify as proposed (one external test before G3), but build the interest page behind a default-off flag on staging before the test so it is in scope. Before G5: a ZAP re-run and a threat-model delta, with a small paid retest only if the delta names a new high-risk surface. Also align plan §12 ('external pen test and load test before G5') and the G5 criterion 'Pen-test highs closed'."
+    },
+    {
+      "id": "R-08",
+      "objection": "Generating the REQ-DOC-009 schema document only at G3, G5 and G7 does not meet ARK 2026/112 rule 4 if the schema changes between those points. The archive rules are a CLAUDE.md non-negotiable under a Region huvudman.",
+      "evidence": "ARK 2026/112 rule 4 (text on file): 'Dokumentation som beskriver teknisk- och informationsarkitektur ska finnas och hållas uppdaterad … för relationsdatabaser krävs en fullständig beskrivning av tabellstruktur och relationer'. Kritisk schema changes are expected during conduct (plan §13 emergency path; Kritisk-Studie changes).",
+      "recommended": "simplify differently. Once the generator exists, CI emits the schema document as a build artifact on every release tag that contains a migration, at no manual cost. PDF/A rendering is done only for the samråd, the pilot avställning and the G7 package."
+    },
+    {
+      "id": "R-09",
+      "objection": "For REQ-OPS-014, 'one CSV: the GDPR Art. 33(5) incident register extended with outage rows' merges a processor log with the controller's statutory register.",
+      "evidence": "journalsystem incidenthantering.md §6 'Internregister (GDPR Art. 33.5)' is a controller register: Klara is controller there. In the study the operator is processor (Art. 33(2): notify the controller), and Art. 33(5) documentation belongs to the Region or KI. REQ-OPS-014 forbids participant identity and free text in the operator log, whereas a breach register records 'omständigheterna … dess effekter'.",
+      "recommended": "simplify. Keep one operator CSV of incidents and outages with coded kinds and the controller-notification reference (no identity). The controller keeps its own Art. 33(5) register, fed by the breach notices under the DPA."
+    },
+    {
+      "id": "R-10",
+      "objection": "Dropping the WP01-T06 runtime register removes the per-library EOL forecast that the single permitted upgrade window (G4) depends on.",
+      "evidence": "RSK-11 (runtime EOL during follow-up). Plan §13 and playbook §4: no runtime major after G5; the only window is G4. WP01-T07 itself notes that 'v5's security support ends six months after v6 GA'. The system runs a login-free public surface handling minors' data until 2029-12.",
+      "recommended": "simplify. Put a five-row EOL table (Node, Fastify, Kysely, pg, otplib/jose) in the WP01-T07 framework ADR and re-read it at G4. Drop the separate runtime-register file, the Node support-matrix CI check, the transitive-package ceiling and the mandatory lockfile-review rule."
+    },
+    {
+      "id": "R-11",
+      "objection": "Running the boundary audit 'only before G3 and G5' misses G4, when the RCT design is frozen and described to EPM.",
+      "evidence": "G4: RCT application filed, system description v2.0, rct-1.0 candidate with CHG and ändringsansökan assessments. A boundary defect found at G5 requires an ändringsansökan on top of the pending RCT application.",
+      "recommended": "simplify with different timing: audits before G3 (pilot-1.0 freeze) and G4 (rct-1.0 candidate). G5 relies on the Kritisk-Studie CHG review of the delta."
+    },
+    {
+      "id": "R-12",
+      "objection": "For the WP19-T03 sponsor memo, citing the IPS rows for every per-function section hands the two boundary functions to the IPS issuer, who may be the operator (Q-02). rdr-01-status, and with it T19, rests on the sponsor's own qualification.",
+      "evidence": "Template sections 4.4 'Meddelanden som klinikern skriver' and 4.6 'Behörighetsbedömning med en ren summa' (RDR-08 exception) sit where intervention and system meet. The Läkemedelsverket reply (journalsystem/docs/läkemedelsverket-correspondance.md) says context can qualify a tool (#3).",
+      "recommended": "simplify. The sponsor writes short sections of its own for 4.4, 4.6 and the whole-intervention walk (4.8). Sections 4.2, 4.3, 4.5, 4.7 and 4.9 cite the IPS §3 rows."
+    },
+    {
+      "id": "R-13",
+      "objection": "Writing WP19-T05 'as a fill-in to the controller's PUB-avtal template' risks losing the archive clauses, which a standard processor-agreement template does not carry.",
+      "evidence": "WP19-T05 lists the clauses: ARK 2026/112 rules 1, 2 and 5–7; RS 2019-0549 §2.9; complete export in the agreed format at any time; gallring only on the controller's decision; a destruction record; sub-processor copies covered. These are required under the archive non-negotiable when a Region authority is huvudman.",
+      "recommended": "simplify: use the controller's template plus a fixed archive annex carried over verbatim from T05. Confirm-fact in the samråd that the arkivansvarig finds it sufficient."
+    },
+    {
+      "id": "R-14",
+      "objection": "Running the multi-lens adversarial review once per module before G3 and G5, instead of on every Kritisk PR, leaves later changes to trial-critical modules with no independent review. The repository has a solo owner and AI-written code.",
+      "evidence": ".github/CODEOWNERS: 'Informational in a solo-owner repository: a PR author cannot approve their own PR'. Playbook §6 cites journalsystem PR #224: 31 confirmed defects. Hotfixes during conduct will touch dispatch, withdrawal and export.",
+      "recommended": "simplify: run the review once per trial-critical module (dispatch, withdrawal, allocation, audit chain, export) before G3 and G5, and again on any later PR that changes one of those modules or touches DB grants or audit (T12, T18). Skip it for other Kritisk PRs."
+    },
+    {
+      "id": "R-15",
+      "objection": "The proposal cuts W-16 (DPF appeal) on the premise that there is no US-dependent data path. Another field's proposal may introduce one.",
+      "evidence": "W-16 action: 'No US-headquartered provider in any data path (RDR-21 pt 1)'. The internal dossier proposes a huvudman-decision on accepting Backblaze B2 (US HQ) for ciphertext-only backups, which journalsystem uses (registerforteckning.md §2.9).",
+      "recommended": "cut, with a reactivation trigger: reopen W-16 (plus a CLOUD Act note in the DPIA input) if the backup-provider decision accepts a US-headquartered provider."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "S-01",
+      "objection": "The REQ-DOC-005 item says to 'drop … its gates.json CI check'. Dropping the check saves nothing; the effort sits in the plan rule and in the citation-heavy documents.",
+      "evidence": "tests/lib/trace.ts `checkGateSources` iterates only the `reliesOn` arrays of objects in docs/gates.json (currently `\"passed\": []`), so it does nothing until someone lists sources.",
+      "recommended": "keep the code as an inert tool and change only the rule text (FH-09, §6, G0 criterion 8). Spend the effort on removing legal tables from the system description (R-03)."
+    },
+    {
+      "id": "S-02",
+      "objection": "WP01-T09 is a 'keep' (a PDF/A library plus veraPDF in CI), but most of the runtime PDF/A need comes from per-participant consent PDFs that the archive may not require.",
+      "evidence": "REQ-DAT-016 renders one PDF/A consent record per participant at every archive export, yet states that 'the ledger row is the original and the PDF/A its rendering'. ARK 2026/92 accepts pipe-CSV or XML with column descriptions for structured data (REQ-DAT-012).",
+      "recommended": "confirm-fact in the G0 samråd request (Q-17(d)): will Regionarkivet accept the consent ledger as pipe-CSV with column descriptions, plus the approved texts as PDF/A? If yes, drop the per-participant renderer and the in-repo PDF/A library. The handful of PDF/A files (approved texts, schema document, system description) are then produced offline and checked with veraPDF at archive time, outside CI."
+    },
+    {
+      "id": "S-03",
+      "objection": "WP19-T14 / Q-21 is a huvudman-decision and a G0 blocker (G0 criterion 11), yet the licence constrains nothing before production.",
+      "evidence": "The RDR-02 post-project clause matters at handover (G7, WP20-T04). Klara's maintenance commitment is already in the application (SRC-APP-24). The maintainer confirmation is due 2027-01-31 under the ADR anyway.",
+      "recommended": "defer the licence signature to G3. Trigger: signing the production DPA, before any study record exists. COI declarations go into the G2 ethics application on the institution's standard form."
+    },
+    {
+      "id": "S-04",
+      "objection": "REQ-DOC-008 (AI-assisted development disclosure) is routed as a huvudman-decision, but there is nothing to decide.",
+      "evidence": "The Swedish system-description draft header already states that it was produced with Claude Code and reviewed by humans. No statute requires a decision on this.",
+      "recommended": "keep as written. Drop it from the PI's decision list."
+    },
+    {
+      "id": "S-05",
+      "objection": "W-25/W-27 (confirm-fact), JF-13 (confirm-fact) and RDR-22 pt 4 (confirm-fact) duplicate facts that are already tracked elsewhere.",
+      "evidence": "Q-19 (insurance), Q-20 and Q-25 (Afa reporting and terms), and FH-10 / SRC-APP-27 (Intyg Klara) cover the same facts.",
+      "recommended": "cut the watch rows and JF-13. Track each fact once, under its Q or FH item."
+    },
+    {
+      "id": "S-06",
+      "objection": "WP18-T08 (G5 walkthrough, keep) duplicates the RCT staging OQ under the simplified validation plan.",
+      "evidence": "WP18-T01 already qualifies RCT-only paths by 'the staging OQ, time-travel and T08'. The proposed UAT script covers the same journey: interest page → call → consent → allocation → crossover → T1–T4 on a shifted clock → withdrawal.",
+      "recommended": "simplify to one RCT UAT walk on staging with staff test phones, which serves as the staging-OQ evidence and the T08 evidence."
+    },
+    {
+      "id": "S-07",
+      "objection": "The G3 supervisory-evidence check and its G5 repeat (keep) rehearse something that exists by construction.",
+      "evidence": "REQ-GOV-003 (approval record with hashes), the consent and oral-information ledgers and the CHG log are each proven by tests. Under EPL 34–35 §§, ÖNEP asks for them only on request.",
+      "recommended": "simplify to one G3 checklist line that points at those tests and the export command. Drop the G5 repeat."
+    },
+    {
+      "id": "S-08",
+      "objection": "The invariant-guards keep offers to downgrade the doc-structure checks to warnings. Warnings that nobody reads are noise, and some of the checks are one-off history checks.",
+      "evidence": "study-traceability.test.ts includes 'the source register holds the round-3 rows' and its fixture, the WP-structure check, outbox vocabulary in prose and 'every ID cited in the plan set is defined'.",
+      "recommended": "at the plan baseline (G0), delete the round-3 row checks, the WP-structure check and the prose-vocabulary check. Keep the ID-existence check only for IDs cited in code and tests. Keep every invariant guard."
+    },
+    {
+      "id": "S-09",
+      "objection": "PROC-playbook §7–§9 is a keep, but the 21 per-WP starter prompts in §9 restate plan §11 and already conflict with this analysis.",
+      "evidence": "The WP02 prompt mandates 'the Idura port' (the dossier proposes deferring it). The WP01 prompt mandates the T08 CI checks. The WP18 prompt mandates the release-notes and provenance generators. Each plan change must be repeated in the prompts.",
+      "recommended": "replace §9 with one generic prompt ('implement WP-NN per plan §11') plus the standard closing sentence. Keep §7 and §8 unchanged."
+    },
+    {
+      "id": "S-10",
+      "objection": "The effort saved by dropping the RSK-16 Django variant ('≈1–2 person-days') is overstated.",
+      "evidence": "No task in plan §11 prepares Django. The only traces are the ADR's A3 row, the kill-criteria row and the RSK-16 text.",
+      "recommended": "treat it as a one-line text edit with savings ≈0. The confirm-fact with Klara by 2027-01-31 stays."
+    },
+    {
+      "id": "S-11",
+      "objection": "For PROC-plan-baseline, 'PI approves plan v1.0 at G0' adds another signature that will in practice be a rubber stamp.",
+      "evidence": "implementation-plan.md is 1,257 lines of English engineering detail. The analyst's own gap 3 says the sign-off load is unbudgeted.",
+      "recommended": "the PI approves the 3–4-page G0 decision memo and the gate table. The plan baseline is an owner git tag that the memo references."
+    },
+    {
+      "id": "S-12",
+      "objection": "The proposed gap fix (Klara's maintainer as required reviewer on every Kritisk PR) is unbudgeted, and the Kritisk class covers many routine changes.",
+      "evidence": "The application's budget (pp. 10–11) has no IT or maintainer line (Q-22). The Kritisk class includes any schema change and any public endpoint (playbook §4).",
+      "recommended": "require second-human review only for Kritisk-Studie PRs and the five trial-critical modules (aligned with R-14), plus a G3 walkthrough. Confirm-fact with Klara on available hours."
+    },
+    {
+      "id": "S-13",
+      "objection": "The '≈1–2 days' saving on the REQ-GOV-006 CHG item is mostly already the case.",
+      "evidence": "Playbook §4 already puts the Kritisk risk assessment in the PR ('Owner + recorded risk assessment in the PR'). Plan §13 asks for CHG files only for Kritisk-Studie changes and the emergency path.",
+      "recommended": "no change beyond keeping the trigger wording (R-05). Record the saving as ≈0."
+    }
+  ],
+  "missedItems": [
+    "RDR document 'Rules' point 4 (every (EXT) citation must be verified before an RDR is approved) is not addressed. Unless it is amended together with REQ-DOC-005, the 22 RDR approvals bring back most of the verification load (see R-03).",
+    "Two texts encode rule-4 and status semantics and need an explicit owner edit if rule 4 becomes a report or status becomes binary: the CLAUDE.md Conventions line 'An unapproved RDR blocks only `implemented` and enabling a function outside dev/CI (playbook §2.8)', and playbook §2.8(3). Both are conventions, not non-negotiables.",
+    "G1's 'No study feature merged before G1' has no CI enforcement other than rule 7, which reads the hand-set status column (R-01). The REQ-GOV-007 verification text and the RSK-06 mitigation 'RDR-before-REQ rule' also depend on rules 4 and 7.",
+    "The plan is internally inconsistent: WP19-T01 verifies only 'every EXT source cited in the system description', while REQ-DOC-005, plan §6 ('A gate cannot pass…'), FH-09, §14 Phase A ('Every cited source verified') and WP19 Acceptance ('EXT/VER statuses') reach every gate and document. The narrower WP19-T01 scope should become the rule.",
+    "The 'trial master file' / 'studiepärm' is referenced (RDR-14 pt 2, roller-och-dataflöden.md, and the G5 criterion 'Allocation list hash in the TMF') but never defined. Allocation concealment needs the list's SHA-256 commitment to sit with someone independent of the operator before upload. Name it as the controller-held study file, the same place as the signed originals in PROC-human-records.",
+    "Retention-format-map row 28 sends repository documents (plan, RDRs, matrix, gate snapshots, CHG, runbooks, validation and more) to the archive package. ARK 2026/92 forbids Markdown and JSON, so every 'Bevaras' document needs PDF/A conversion at G7. Budget that, and mark working documents (verification checklist, matrix, playbook, progress.md) as project plans (first and last version only) or not Bevaras.",
+    "docs/verification/source-verification-checklist.md (1,205 lines) is in the REQ-DOC-002 versioned set (regulatory-docs.test.ts includes docs/verification). Once REQ-DOC-005 is simplified it should be marked a working aid and dropped from the signed or archived set.",
+    "Aligning the pen test also requires changing plan §12 ('external pen test and load test before G5'), the G5 criterion 'Pen-test highs closed' and the WP18 Human line 'Pen-test contracting'. The analyst aligned only REQ-SEC-009, WP18-T03 and Q-22.",
+    "WP18 Acceptance ('release notes generated from CHG records; provenance table generated; soak, chaos and load scripts green') and WP19-T04 ('generated from the REQ and RDR set') must change together with the T02, T04, T05 and T07 simplifications, or the work packages cannot close.",
+    "The G0 drafts hold 48 action items (FH-01…22, KP-01…07, PU-01…12, ÄG-01…07) plus 40 GB fill-ins, not 22. This strengthens the case for condensing. The condensed G0 memo should lead with the two time-critical archive items: the BG-plan 3.0 §5 archive agreement, due before project start on 2027-01-01 and so before G0, and the samråd request, due before the operator agreement is signed.",
+    "The `monitor` study role (REQ-STU-003, WP06-T02) has no monitoring plan and no named person. For a trial outside GCP (W-26), either name the huvudman's research-support monitor or drop the role and its capability rows.",
+    "The figure of '~1,450 lines of test library' is off: tests/lib holds 1,164 lines (trace.ts 912, lint.ts 191, docs.ts 61). The handover retirement plan still applies, and should list which guards stay (code invariants, dependency deny-list, freeze, RDR-01 gate) and which retire (matrix and plan-format checks)."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "P-01",
+      "claim": "journalsystem keeps a six-row, area-level trace table in software-lifecycle.md §4.2 and has no per-requirement status machine",
+      "holds": true,
+      "note": "§4.2 'Kravspårbarhet' has six rows (Journalinnehåll … Rapportering), verified as 'Unit-tester' or by manual checks."
+    },
+    {
+      "id": "P-02",
+      "claim": "journalsystem andringsstyrning.md is a 147-line, three-class change procedure; changes are documented in Git, with the risk assessment noted for Kritisk changes",
+      "holds": true,
+      "note": "147 lines; §3 Standard/Normal/Kritisk; §6 'Alla ändringar dokumenteras i Git'. Note that its approver is a separate 'Verksamhetsansvarig', a second role the study lacks."
+    },
+    {
+      "id": "P-03",
+      "claim": "journalsystem regulatory-review-2026-08-06.md checks each statement against a named source, carries the 'not legal advice' disclaimer and reserves classification for legal review",
+      "holds": true,
+      "note": "Disclaimer on line 8. The same review found factual errors in the owner's AI-assisted documents (AI Act bilaga III 5(c), the EHDS timeline), which argues for verifying citations in signed documents."
+    },
+    {
+      "id": "P-04",
+      "claim": "The JF document §5 requires legal opinions to cite provisions 'kontrollerade mot primärtext'",
+      "holds": true,
+      "note": "frågor-till-juridisk-bedömning.md §5 'Form'."
+    },
+    {
+      "id": "P-05",
+      "claim": "journalsystem runs in production with no formal pen test (isms-scope A.8.29 'Delvis')",
+      "holds": true,
+      "note": "It holds, but the same document lists it as an open gap ('Ej genomfört | Överväg årligt penetrationstest | Medel'), and standards-compliance.md schedules it for 2026. Practice does not endorse skipping a test, and journalsystem has no login-free public surface."
+    },
+    {
+      "id": "P-06",
+      "claim": "REQ-SEC-009 requires one pen test before G5, while WP18-T03 and Q-22 plan two",
+      "holds": true,
+      "note": "WP18-T03: 'External pen test before G3 (pilot surface) and G5 (full)'. Plan §12: 'external pen test and load test before G5'."
+    },
+    {
+      "id": "P-07",
+      "claim": "The RCT adds only a static interest page",
+      "holds": false,
+      "note": "WP08-T07 and §7.4: a public write endpoint that accepts phone numbers (ALTCHA, rate limit, phone-HMAC dedupe, Art. 13 notice). 'Static' in the plan means no SMS and no trackers, not read-only."
+    },
+    {
+      "id": "P-08",
+      "claim": "Signed or submitted documents rely in practice on about 6 sources (SRC-LAW-01, -02, -03, -04/-17, -05)",
+      "holds": false,
+      "note": "The system description v1.0 draft cites 22 SRC-LAW/GUIDE IDs. The IPS cites SRC-LAW-08, SRC-GUIDE-01, -02, -16 and -23. RDR Rule 4 extends verification to every RDR citation."
+    },
+    {
+      "id": "P-09",
+      "claim": "The checklist has 51 sections; the register has 38 PRIM and 11 EXT rows",
+      "holds": true,
+      "note": "51 '### SRC-' sections. Register: 38 PRIM, 11 EXT, 1 INT (SRC-GUIDE-02), 1 PEND (SRC-LAW-28)."
+    },
+    {
+      "id": "P-10",
+      "claim": "CI blocks any gate that relies on an EXT or PRIM source",
+      "holds": true,
+      "note": "Only in a narrow sense: checkGateSources reads the explicit `reliesOn` arrays in gates.json, so its cost is nil. The burden comes from the plan rule (§6, FH-09, G0 criterion 8) and RDR Rule 4."
+    },
+    {
+      "id": "P-11",
+      "claim": "Seven plan versions in two days",
+      "holds": true,
+      "note": "implementation-plan.md history: v0.1 on 2026-12-09, v0.2–v0.7 on 2026-12-10."
+    },
+    {
+      "id": "P-12",
+      "claim": "About 4,800 lines of Swedish G0 drafts with 22 action items",
+      "holds": false,
+      "note": "4,795 lines holds. The action items number 48 (22 FH, 7 KP, 12 PU, 7 ÄG), plus 40 GB fill-ins."
+    },
+    {
+      "id": "P-13",
+      "claim": "Klara runs TypeScript + PostgreSQL in production, and the Django variant requires preparation work",
+      "holds": false,
+      "note": "journalsystem CLAUDE.md confirms the TS/Next.js/PostgreSQL stack. But no plan task prepares Django: only ADR row A3, a kill-criteria row and RSK-16, so the saving is ≈0."
+    },
+    {
+      "id": "P-14",
+      "claim": "journalsystem's doc test is 70 lines and checks wiki registration and links only; journalsystem has four short ADRs; CHANGELOG is 'the audit trail'",
+      "holds": true,
+      "note": "tests/unit/docs/doc-consistency.test.ts is 70 lines. docs/adr holds four 2026-08 ADRs. CHANGELOG.md line 4 calls itself the audit trail."
+    },
+    {
+      "id": "P-15",
+      "claim": "journalsystem uses one progress tracker per plan",
+      "holds": true,
+      "note": "Holds weakly: docs/plans has 11 plans and 1 progress file (access-control-remediation-progress.md)."
+    },
+    {
+      "id": "P-16",
+      "claim": "journalsystem incidenthantering.md §6 is an Art. 33(5) internal register that can absorb the outage log",
+      "holds": false,
+      "note": "§6 exists, but it is a controller register (Klara is controller in journalsystem). In the study the operator is processor and the controller keeps the Art. 33(5) register."
+    },
+    {
+      "id": "P-17",
+      "claim": "journalsystem operations calendar has a quarterly SMS-delivery check",
+      "holds": true,
+      "note": "operations-calendar.md: 'Jan, Apr, Jul, Oct | Kontrollera SMS-leverans'."
+    },
+    {
+      "id": "P-18",
+      "claim": "EPM: the forskningshuvudman assesses whether an ändringsansökan is needed, with lists of changes that require one, may require one, or need none",
+      "holds": true,
+      "note": "EPM-FAQ-behover-jag-ansoka-om-andring.txt on file. The lists decide whether an amendment is needed; they do not list SMS timing, windows, eligibility rules, consent method or sub-processors as changes to assess."
+    },
+    {
+      "id": "P-19",
+      "claim": "ARK 2026/112 rule 4 requires system documentation in the archive, so generating it at G3, G5 and G7 suffices",
+      "holds": false,
+      "note": "Rule 4: 'ska finnas och hållas uppdaterad', with a full description of table structure and relations. Three snapshots go stale after any schema change between them."
+    },
+    {
+      "id": "P-20",
+      "claim": "CONSORT-EHEALTH 5-iii asks only for the version/date or whether content was frozen; 3b-i asks for bug fixes and downtimes",
+      "holds": true,
+      "note": "Quoted with pages in traceability-matrix SRC-GUIDE-06 (V1.6.1 checklist p. 5 and pp. 3–4)."
+    },
+    {
+      "id": "P-21",
+      "claim": "Läkemedelsverket reply #6 recommends QMS and risk standards even for non-devices",
+      "holds": true,
+      "note": "journalsystem/docs/läkemedelsverket-correspondance.md line 240."
+    },
+    {
+      "id": "P-22",
+      "claim": "ICH E6(R3) / EMA notice: systems 'fit for purpose' with risk-based validation",
+      "holds": false,
+      "note": "Could not be checked: ema.europa.eu was not fetched in this session, so this is unverified, not refuted. The plan's own W-26 says ICH E6(R3) is not legally applicable here. Use it only as a voluntary benchmark."
+    },
+    {
+      "id": "P-23",
+      "claim": "Solo-owner repository with no second human approver",
+      "holds": true,
+      "note": ".github/CODEOWNERS: 'Informational in a solo-owner repository: a PR author cannot approve their own PR'."
+    },
+    {
+      "id": "P-24",
+      "claim": "~1,450 lines of test library parse the markdown plan formats",
+      "holds": false,
+      "note": "tests/lib holds 1,164 lines (trace.ts 912, lint.ts 191, docs.ts 61). The test files come on top."
+    }
+  ]
+}

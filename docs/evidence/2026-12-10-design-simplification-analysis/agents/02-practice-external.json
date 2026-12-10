@@ -1,0 +1,517 @@
+{
+  "entries": [
+    {
+      "topic": "Forskningshuvudman choice (KI vs Region Stockholm)",
+      "finding": "KI and Region Stockholm have a joint guidance (2022, revised 2025) for choosing the applying forskningshuvudman. Per the snippets, KI is generally the applicant. Joint appointments are decided by where the project is conducted, and the joint FoUU group under the ALF agreement settles disputes. Q-02 is therefore an institutional routine, not a legal question. Label: huvudman-decision, settled at G0 via this route.",
+      "source": "https://staff.ki.se/media/157055/download ; https://news.ki.se/new-guidance-for-choosing-an-applicant-entity-for-the-research-where-ki-collaborates-with-region-stockholm (retrieved 2026-12-10; search snippet, page not fetched)",
+      "quote": "KI should generally be the applying research principal since most projects are coordinated by KI",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-02",
+        "JF-15",
+        "Q-37",
+        "Q-38",
+        "Q-39",
+        "JF-17",
+        "JF-22"
+      ]
+    },
+    {
+      "topic": "Medelsförvaltare in the approved application",
+      "finding": "The approved Afa application names Region Stockholm, Centrum för psykiatriforskning, as medelsförvaltare (p. 3). This supports the plan's Q-02 default of Region Stockholm. Label: keep the default.",
+      "source": "docs/evidence/source-documents/afa-ansokan-dnr-20260248.pdf p. 3 of 12",
+      "quote": "Medelsförvaltare … Organisation REGION STOCKHOLM Institution Centrum för psykiatriforskning",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-02",
+        "JF-15",
+        "Q-17",
+        "Q-39"
+      ]
+    },
+    {
+      "topic": "Archive responsibility default (BG-plan 3.0 §5)",
+      "finding": "The Region's own plan settles archive responsibility by agreement before the start, otherwise on the huvudman that administers the funds. This gives a default without legal analysis; the G0 roles memo should record the agreement. Label: assume-default.",
+      "source": "docs/evidence/primary-sources/manual/region-stockholm-bg-plan-forskningsverksamhet-3.0.pdf §5 pp. 5–6",
+      "quote": "Om arkivansvaret inte reglerats genom avtal så faller ansvaret på den forskningshuvudman som förvaltar forskningsmedlen.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-02",
+        "JF-15",
+        "JF-22",
+        "Q-39"
+      ]
+    },
+    {
+      "topic": "CPF joint huvudmannaskap",
+      "finding": "Centrum för psykiatriforskning is a knowledge centre whose huvudmannaskap KI and SLSO share, so either huvudman is institutionally plausible. Label: huvudman-decision.",
+      "source": "https://ki.se/cns/forskning/centrum-for-psykiatriforskning (retrieved 2026-12-10; search snippet, page not fetched)",
+      "quote": "ett kunskapscentrum där KI och Stockholms läns sjukvårdsområde (SLSO) delar huvudmannaskapet",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-02",
+        "JF-15"
+      ]
+    },
+    {
+      "topic": "Comparable CPF/BUP studies: huvudman follows care setting",
+      "finding": "Practice splits by setting. In KI CPF research studies (the BDD youth study; the STAD 15–25 trial), KI is controller or sponsor. In BUP Stockholm internet-treatment research, Region Stockholm is forskningshuvudman, and participants are patients whose journal is written as usual. Our participants are not patients. Label: informs the huvudman-decision.",
+      "source": "https://ki.se/cns/forskning/centrum-for-psykiatriforskning/david-mataix-cols-forskargrupp/forskningspersonsinformation-for-vardnadshavare ; https://www.bup.se/contentassets/a406867a53c343b3ac53265776204902/05a-forskningspersonsinformation-och-samtycke-ungdom_ver2.pdf (retrieved 2026-12-10; search snippets)",
+      "quote": "Karolinska Institutet is responsible for processing personal data",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-02",
+        "JF-15",
+        "Q-08",
+        "JF-01"
+      ]
+    },
+    {
+      "topic": "GDPR legal basis for research",
+      "finding": "EPM states that public research bodies almost always rely on public interest. Karolinska Universitetssjukhuset (Region Stockholm) states that its research studies rely on 'Allmänt intresse'. Labels: assume-default for 6(1)(e)+9(2)(j); confirm-fact with the huvudman's DPO for the exact national task provision; no legal opinion.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-rattslig-grund-personuppgifter-forskning.txt ; https://www.karolinska.se/om-oss/organisation/administrativa-verksamheter/Juridik/behandling-av-personuppgifter/ (search snippet)",
+      "quote": "det nästan utan undantag den rättsliga grunden allmänt intresse som är aktuell vid personuppgiftsbehandling i samband med forskning",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-02",
+        "JF-06",
+        "REQ-CON-006"
+      ]
+    },
+    {
+      "topic": "Minors 15–17: own consent; guardians not informed",
+      "finding": "EPM's FAQ and Vägledning state that a mature 15–17-year-old consents alone, that guardians are not informed, and that there is no support for guardian information or consent. Maturity is the researcher's judgement. Labels: cut the guardian_path branch of REQ-CON-008; assume-default for the maturity assessment as a coded record; drop JF-05's guardian sub-questions from the legal order.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-vem-ska-lamna-samtycke-barn-och-unga.txt ; EPM-Vagledning-om-etikprovning.txt (printed p. 39)",
+      "quote": "I sådana fall finns det inget stöd för att även ge information till eller be om samtycke från vårdnadshavare.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-09",
+        "JF-05",
+        "RDR-13",
+        "REQ-CON-008"
+      ]
+    },
+    {
+      "topic": "EPL 18 § after SFS 2026:1229",
+      "finding": "The 15–17 own-consent rule keeps the same substance in the wording in force from 2027-07-01; only the married-minor paragraph is removed. JF-05 needs no opinion on minors, only the already planned VER check of the transitional provision.",
+      "source": "docs/evidence/primary-sources/manual/sfs-2003-460-konsoliderad-riksdagen-2026-12-10.txt, 18 § (both wordings)",
+      "quote": "Om forskningspersonen har fyllt 15 år men inte 18 år och inser vad forskningen innebär för hans eller hennes del, ska han eller hon själv informeras om och samtycka till forskningen",
+      "strength": "strong",
+      "relevantItems": [
+        "JF-05",
+        "RDR-13",
+        "Q-09"
+      ]
+    },
+    {
+      "topic": "Youth information texts; turning an age threshold mid-study",
+      "finding": "EPM says information for 15–17-year-olds resembles adult information. It also notes that, unlike the drug-trial rule, the EPL has no rule for a child who turns 15 during research; applied by analogy to turning 18, no statutory re-consent arises. Labels: simplify (the youth variant is the adult text with plain-language edits); assume-default (no action at 18; any re-consent deferred to the ethics decision).",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-barn-och-unga-inkluderas-i-forskning.txt",
+      "quote": "Information till denna åldersgrupp liknar forskningspersonsinformation till vuxna.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-09",
+        "REQ-CON-001",
+        "REQ-CON-009",
+        "RDR-13"
+      ]
+    },
+    {
+      "topic": "Published practice: 15–19-year-olds without parental consent",
+      "finding": "Topooco et al. 2019 (JMIR; Linköping) ran a national internet-CBT RCT for 15–19-year-olds without parental consent. Label: assume-default (own consent, no guardian contact).",
+      "source": "https://www.jmir.org/2019/11/e13393 (J Med Internet Res 2019;21(11):e13393; retrieved 2026-12-10; search snippet, WebFetch refused for host)",
+      "quote": "The study was offered at national level without the need for parental consent.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-09",
+        "JF-05",
+        "Q-16"
+      ]
+    },
+    {
+      "topic": "In-house precedent: KI/CPF STAD trial, ages 15–25, fully online",
+      "finding": "KI (STAD, Centre for Psychiatry Research) ran an EPM-approved RCT for 15–25-year-olds. Recruitment, consent, randomisation, intervention and follow-up were all online, and the trial was registered on ISRCTN. The consent wording for under-18s was not visible in the snippet; verify in PMC7228518. Label: assume-default.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7228518/ ; https://www.isrctn.com/ISRCTN91048246 (retrieved 2026-12-10; search snippets)",
+      "quote": "Recruitment, informed consent, randomisation, intervention and follow-up will be implemented online.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-09",
+        "Q-10",
+        "Q-16",
+        "Q-18",
+        "JF-05",
+        "REQ-CON-003"
+      ]
+    },
+    {
+      "topic": "Contrast: guardian consent in clinical youth trials",
+      "finding": "KI's BDD trial (ages 12–17, patients) required both parents' consent. This explains why some protocols show guardian consent. It does not apply to 16–25-year-old workers. No change.",
+      "source": "https://ki.se/cns/forskning/centrum-for-psykiatriforskning/david-mataix-cols-forskargrupp/forskningspersonsinformation-for-ungdomar-12-till-17-ar-dysmorfofobi (retrieved 2026-12-10; search snippet)",
+      "quote": "both you and both of your parents must give consent to the study",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-09"
+      ]
+    },
+    {
+      "topic": "Orosanmälan duty and secrecy",
+      "finding": "Socialstyrelsen's 2026 handbook says that healthcare authorities and their staff must report whether or not their activity targets children, and that the duty overrides secrecy (OSL 10:28). Other authorities assess their own coverage. Labels: assume-default (the SOP treats every study clinician as obliged to report); confirm-fact with the huvudman on KI staff coverage; no legal opinion; no system change beyond the coded safety record.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/socialstyrelsen/Socialstyrelsen-2026-4-10193_Anmala-oro-for-barn-handbok.txt",
+      "quote": "Den som är skyldig att anmäla till socialnämnden enligt 19 kap. 1 § SoL kan göra det utan hinder av sekretess.",
+      "strength": "strong",
+      "relevantItems": [
+        "JF-04",
+        "Q-09",
+        "REQ-SAF-009",
+        "RDR-10"
+      ]
+    },
+    {
+      "topic": "Incidental findings planned in the application",
+      "finding": "EPM expects the application to describe which incidental findings may arise and how they are handled. This is an SOP item, not software. Label: keep.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-barn-och-unga-inkluderas-i-forskning.txt",
+      "quote": "Av ansökan om etikprövning behöver det framgå vilka bifynd som kan komma att hittas och hur dessa ska hanteras.",
+      "strength": "strong",
+      "relevantItems": [
+        "RDR-10",
+        "REQ-SAF-009",
+        "Q-07"
+      ]
+    },
+    {
+      "topic": "Safety practice in Swedish internet-intervention trials",
+      "finding": "Swedish ICBT trials exclude obvious suicidal intent at a structured clinical screening and use telephone follow-up. This matches RDR-12 pt 5 (acute risk as an eligibility criterion after consent). Automated item-score triggers seen in some clinics would be tier-A alerts, which are forbidden here; the human review queue is the equivalent. Label: assume-default.",
+      "source": "https://www.frontiersin.org/articles/10.3389/fpsyt.2024.1341495/full ; https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.676962/full (retrieved 2026-12-10; search snippets)",
+      "quote": "before inclusion all participants completed a structured clinical interview where obvious suicidal intent lead to exclusion",
+      "strength": "moderate",
+      "relevantItems": [
+        "RDR-12",
+        "RDR-10",
+        "Q-07",
+        "REQ-ENR-004",
+        "REQ-SAF-008"
+      ]
+    },
+    {
+      "topic": "Journal practice when research sits inside care",
+      "finding": "In BUP Stockholm internet-treatment research, participants are patients and staff write journal notes as usual in the care provider's own journal; the research platform does not become the journal. No public source was found for research-only feedback (gap). Label: robust-design. Keep RDR-11 (no journal module; any individual assessment or referral is journaled by the clinician's vårdgivare). A legal opinion is needed only for JF-01(h) MFA, and only if feedback is classed as care.",
+      "source": "https://www.bup.se/contentassets/0b60e64f80fa40478887b2081d37268c/forskningspersonsinformation-bupie-fu-ungdomar-20230301.pdf and related BUP documents (retrieved 2026-12-10; search snippets)",
+      "quote": "Staff on that study write journal notes as usual in healthcare and are also bound by confidentiality (snippet paraphrase)",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-08",
+        "JF-01",
+        "RDR-11",
+        "REQ-FBK-002"
+      ]
+    },
+    {
+      "topic": "PI's published framing of internet psychological self-care",
+      "finding": "The PI co-authored a Läkartidningen article on internet psychological self-care, which separates self-care with optional support from therapist-led treatment. It concerns care settings, so it is only weak evidence here. Label: confirm-fact (ask the PI whether study feedback is protocol research feedback, not vård, and record it in the roles memo), to settle the premise of JF-01(a).",
+      "source": "https://lakartidningen.se/vetenskap/internetformedlad-psykologisk-egenvard/ (retrieved 2026-12-10; search snippet)",
+      "quote": "optimerad kognitiv beteendeterapi förmedlad via internet, där fortlöpande behandlarstöd inte är nödvändigt",
+      "strength": "weak",
+      "relevantItems": [
+        "Q-08",
+        "JF-01",
+        "RDR-01",
+        "Q-29"
+      ]
+    },
+    {
+      "topic": "E-consent format",
+      "finding": "EPM sets no format requirement and does not require consent to be written. The method must ensure the right person consents after information, and it must be documented. Label: assume-default.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-kan-vi-anvanda-elektroniskt-samtycke.txt ; EPM-Vagledning-om-etikprovning.txt pp. 37–38",
+      "quote": "Det finns inget krav på visst format eller ens på skriftlighet.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-10",
+        "REQ-CON-002",
+        "REQ-CON-003",
+        "JF-21"
+      ]
+    },
+    {
+      "topic": "SMS-initiated web consent in a Swedish youth trial",
+      "finding": "NEXit Junior (Linköping; high-school students): students texted a number, got a link, and consented by pressing a button. It had ethics approval and was registered prospectively. The plan's oral call + SMS link + tick is stronger. Labels: assume-default (no BankID); simplify REQ-ASM-009 (drop the T2–T4 birth-year check unless the PI or the ethics decision asks for it).",
+      "source": "https://trialsjournal.biomedcentral.com/counter/pdf/10.1186/s13063-018-3028-2.pdf ; https://www.isrctn.com/ISRCTN15396225 (retrieved 2026-12-10; search snippets)",
+      "quote": "An automatic response linked to a webpage with trial information, where students gave informed consent by pressing a button.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-10",
+        "REQ-CON-003",
+        "REQ-ASM-009",
+        "Q-18"
+      ]
+    },
+    {
+      "topic": "KI e-consent without BankID",
+      "finding": "KI's REDCap e-consent framework is approved KI practice and is not BankID-compatible, so e-ID is not an institutional requirement. JF-21 (what counts as the original consent) can go to the archive as a confirm-fact rather than a legal opinion. Labels: assume-default; confirm-fact.",
+      "source": "https://staff.ki.se/media/170138/download ; https://medarbetare.ki.se/media/170285/download (retrieved 2026-12-10; search snippets)",
+      "quote": "E-consent may replace traditional paper consent if certain guidelines are followed and if e-consent falls within your study's ethics approval.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-10",
+        "JF-21",
+        "REQ-DAT-016",
+        "Q-17"
+      ]
+    },
+    {
+      "topic": "Undue influence, employees and decliners",
+      "finding": "EPM: participants are asked, not offered; employees must be assured that participation does not affect their employment; and registering people who declined is not acceptable. Labels: simplify (store no identity for decliners, only a non-identifying CONSORT count; this shrinks the prospect gallring row and the phone-block side table); keep the neutral tone.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-FAQ-vad-ar-otillborlig-paverkan.txt",
+      "quote": "Det är inte heller godtagbart ur ett forskningsetiskt perspektiv att på annat sätt registrera de personer som har avböjt deltagande.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-16",
+        "Q-17",
+        "REQ-ENR-006",
+        "Q-36",
+        "RDR-12",
+        "WP08"
+      ]
+    },
+    {
+      "topic": "Insurance: EPM position",
+      "finding": "EPM: research that only processes personal data seldom needs insurance. Kammarkollegiet serves state authorities, and Löf covers research on patients. EPM's template says all participants must have comprehensive cover. Label: confirm-fact (Löf or KI insurance office); no legal opinion.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-Vagledning-om-etikprovning.txt ('Försäkringar', p. 50); EPM-Stodmall-forskningspersonsinformation_2026-07.txt",
+      "quote": "För forskning som endast behandlar personuppgifter behövs sällan ett försäkringsskydd.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-19",
+        "JF-11",
+        "REQ-CON-001"
+      ]
+    },
+    {
+      "topic": "Patientskadelagen covers research volunteers",
+      "finding": "Patientskadelagen 2 § treats a volunteer in medical research as a patient, limited to injuries in connection with health care in Sweden. Whether this study qualifies is for Löf to say. Label: confirm-fact; the statute needs a VER check.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1996-799.text ; https://lagen.nu/1996:799 (retrieved 2026-12-10; search snippet)",
+      "quote": "Med patient jämställs i denna lag den som frivilligt deltar som försöksperson i medicinsk forskning",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-19",
+        "JF-11"
+      ]
+    },
+    {
+      "topic": "University SPS practice varies",
+      "finding": "Uppsala has a dedicated SPS policy for research subjects. Lund says SPS does not apply to test subjects. KI's 2022 guide says research subjects are included in SPS (it predates the SPS 2025 terms). Region Skåne says patients and healthy volunteers in clinical studies within Swedish healthcare are covered by patient insurance. Each institution has a settled answer. Label: confirm-fact.",
+      "source": "https://www.uu.se/medarbetare/anstallning/anstallningsvillkor/forsakringar/forsakringar-for-icke-anstallda ; https://www.staff.lu.se/employment/insurance/insurance-research-subjects-and-test-subjects ; https://medarbetare.ki.se/media/742/download (retrieved 2026-12-10; search snippets)",
+      "quote": "Försökspersoner: Måste tillhöra svensk socialförsäkring och ingår i Särskilt Personskadeskydd",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-19",
+        "JF-11"
+      ]
+    },
+    {
+      "topic": "Registration of single-arm pilots",
+      "finding": "KI groups in this field registered non-randomised and single-group feasibility pilots on ClinicalTrials.gov: NCT04616157 (ICBT-I for adolescents, all receive treatment) and NCT04771234 (a non-randomised digital self-care sleep pilot). A KI ad for a 4-week digital sleep tool names the PI; its link to NCT04771234 is unconfirmed. Label: assume-default (register the pilot before first consent).",
+      "source": "https://clinicaltrials.gov/study/NCT04616157 ; https://clinicaltrials.gov/study/NCT04771234 ; https://news.ki.se/research-subjects-wanted/do-you-suffer-from-sleep-problems-and-want-help-in-english (retrieved 2026-12-10; search snippets)",
+      "quote": "a non-randomized treatment feasibility pilot testing a simplified, non-therapist-guided digital version of CBT-i",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-18",
+        "REQ-GOV-001",
+        "G2"
+      ]
+    },
+    {
+      "topic": "Reporting guideline for non-randomised pilots",
+      "finding": "Lancaster & Thabane 2019 recommend reporting non-randomised pilots with the CONSORT pilot extension, adapted. Label: simplify (choose one guideline for the pilot, TREND as planned or adapted CONSORT-pilot; no system impact).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6778655/ (Pilot Feasibility Stud 2019;5:114; retrieved 2026-12-10; search snippet)",
+      "quote": "items about randomisation can be ignored in a before-after single-arm study",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-18",
+        "WP18"
+      ]
+    },
+    {
+      "topic": "EPM fees, time limits and the amendment threshold",
+      "finding": "Fees: grundansökan 5,000 kr (one huvudman) or 16,000 kr; ändringsansökan 2,000 kr; decisions within 60 and 35 days. Changes that only reduce risk, or formalia, need no amendment; the huvudman assesses; a new design needs a new grundansökan. Labels: keep the separate RCT application; simplify REQ-GOV-006 triggers to EPM's three lists; assume-default (the focus group may be folded into the pilot application if the PI prefers).",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-vanliga-fragor_all-FAQ.txt ; EPM-FAQ-behover-jag-ansoka-om-andring.txt",
+      "quote": "Forskningshuvudmannen ansvarar för att bedöma om en ändringsansökan behöver göras.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-01",
+        "REQ-GOV-006"
+      ]
+    },
+    {
+      "topic": "Ringa-risk exemption from 2027-07-01",
+      "finding": "The new exemption covers low-risk research that processes sensitive data about adults who gave the data after consent. It does not reach an intervention study that includes 16–17-year-olds. Label: cut further analysis; no design impact.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-nyhet-2026-07-23-kommande-andringar-etikprovningslagen-ringa-risk.txt",
+      "quote": "avser en forskningsperson som fyllt 18 år och uppgifterna lämnas av personen efter att hen givit sitt samtycke",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-01",
+        "JF-05"
+      ]
+    },
+    {
+      "topic": "Region retention rows (BG-plan 3.0)",
+      "finding": "Raw data and consents are kept 10 years after projektavslut, and the frist must match the consent wording. Unique data may be kept with a written reason. The research web page is kept (bevaras) if Region Stockholm is huvudman. PUBA is kept if the authority is controller. Original patient journals stay with the vårdgivare. Labels: robust-design for the notice wording ('minst tio år efter projektets slut'); defer Q-40(b) to G4; keep REQ-OPS-013 only under a Region huvudman.",
+      "source": "docs/evidence/primary-sources/manual/region-stockholm-bg-plan-forskningsverksamhet-3.0.pdf pp. 7–12",
+      "quote": "Om samtycken har inhämtats i samband med insamlandet ska tidsfristen överensstämma med formuleringen på samtyckena.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-40",
+        "Q-17",
+        "JF-20",
+        "REQ-OPS-013",
+        "RDR-18"
+      ]
+    },
+    {
+      "topic": "KI research-data retention",
+      "finding": "KI: research data are kept at least 10 years, and disposal comes no earlier than 10 years after results are reported and the final financial report is made. KI has a standard archive-delivery routine (arkivet@ki.se). The same 10-year notice wording works under KI. Label: robust-design.",
+      "source": "https://staff.ki.se/how-do-i-archive-research-data ; https://staff.ki.se/archiving-and-registration-of-research-documents (retrieved 2026-12-10; search snippets)",
+      "quote": "Research data must be saved for at least 10 years of the conclusion of a research project.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-40",
+        "Q-17",
+        "Q-39",
+        "JF-20"
+      ]
+    },
+    {
+      "topic": "ARK 2026/112 relevance is judged in the samråd",
+      "finding": "Regionarkivet judges in the samråd which of rules 1–7 are relevant, and says some are less relevant when all information is gallringsbar with a short frist. Labels: confirm-fact (ask in the G0 samråd request); defer the tooling for rules 5–7 (type-level gallring marking, periodic avställning) until it answers.",
+      "source": "docs/evidence/primary-sources/manual/region-stockholm-ark-2026-112-regler-it-system-arkivering.pdf p. 3 and footnote 1",
+      "quote": "Vissa regler kan vara mindre relevanta om all information är gallringsbar och har en kortare gallringsfrist.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-37",
+        "Q-17",
+        "WP16",
+        "WP19"
+      ]
+    },
+    {
+      "topic": "Utlån to a private actor",
+      "finding": "RS 2019-0549 §2.8 requires a regionfullmäktige decision for utlån to a private actor. Whether processor operation 'överlåter hanteringen' is Regionarkivet's own guideline to interpret, and no regional guidance was found. Label: confirm-fact with Regionarkivet in the samråd request; legal-opinion only if it says utlån.",
+      "source": "docs/evidence/primary-sources/manual/region-stockholm-rs-2019-0549-riktlinje-informationshantering-arkiv.pdf §2.8",
+      "quote": "Vid utlån till en privat aktör krävs ett beslut av regionfullmäktige.",
+      "strength": "strong",
+      "relevantItems": [
+        "JF-17",
+        "Q-03",
+        "Q-23"
+      ]
+    },
+    {
+      "topic": "Research secrecy disclosure templates",
+      "finding": "Swedish universities use template-based OSL 24:8 assessments (Umeå templates; SND checklist) for disclosing research data. Label: assume-default (use the huvudman's template on request; no system function beyond the export).",
+      "source": "https://www.umu.se/ubnoy/globalassets/forskarwebb/planera-och-genomfora/hantera-forskningsdata/mall-forenklad-sekretessprovning-vid-utlamnande-av-forskningsdata-till-annan-svensk-myndighet-250612.pdf ; https://snd.gu.se/sites/default/files/2023-11/2023-11-07_Checklista_för_utlämnande_av_data_med_personuppgifter%C2%A0.pdf (retrieved 2026-12-10; search snippets)",
+      "quote": "if it is clear that individuals or their relatives will not suffer harm, the research and statistics confidentiality does not prevent release",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-18",
+        "RDR-18",
+        "Q-38"
+      ]
+    },
+    {
+      "topic": "Data management plan",
+      "finding": "KI recommends a DMP for every project and provides DMPonline with a template. Label: assume-default (one DMP in the huvudman's template, no bespoke document).",
+      "source": "https://staff.ki.se/guidelines-for-research-documentation-and-data-management ; https://staff.ki.se/data-management-plans (retrieved 2026-12-10; search snippets)",
+      "quote": "KI recommends that all research projects use data management plans to facilitate good data management.",
+      "strength": "moderate",
+      "relevantItems": [
+        "WP19",
+        "WP16"
+      ]
+    },
+    {
+      "topic": "Outsourcing sensitive research data storage",
+      "finding": "KI already stores sensitive personal data with external providers (OneDrive and Teams are marked approved) and treats external parties as processors under a DPA. With OSL 10 kap. 2 a § in force since 2023-07-01, outsourced storage is routine. Labels: simplify JF-02 (i)–(ii) to a confirm-fact with the huvudman's DPO and legal function (does the standard PUB-avtal plus 10:2a cover a Swedish IaaS host and backup?); keep legal-opinion only for (iii) 46elks inbound bodies and (iv) the owner's decrypting CLI access.",
+      "source": "https://staff.ki.se/store-and-share-files ; https://staff.ki.se/faq-on-the-gdpr (retrieved 2026-12-10; search snippets)",
+      "quote": "A person or organization outside of KI that processes personal data that KI is controller for is to be considered as a processor to KI.",
+      "strength": "moderate",
+      "relevantItems": [
+        "JF-02",
+        "Q-03",
+        "Q-04",
+        "Q-26",
+        "RDR-21"
+      ]
+    },
+    {
+      "topic": "46elks role: operator-controller, no separate DPA",
+      "finding": "46elks' GDPR page says no separate agreement is needed, that its terms plus LEK and PTS rules replace one, and that customers should list 46elks as a data controller. One Swedish health-IT vendor nonetheless lists 46Elks AB as an SMS sub-processor. RDR-21 pt 2 makes an Art. 28(3) contract mandatory by G3, which may not be obtainable. Labels: confirm-fact (one e-mail to 46elks: Art. 28 terms? inbound deletion by API?); robust-design (content minimisation); huvudman-decision if refused (the operator-controller RDR alternative, or another provider).",
+      "source": "https://46elks.com/gdpr (retrieved 2026-12-10; search snippet, page not fetched)",
+      "quote": "it is not necessary for you to have a separate agreement with us to comply with GDPR, the general Terms and the LEK and PTS rules replace a separate agreement",
+      "strength": "moderate",
+      "relevantItems": [
+        "RDR-21",
+        "Q-04",
+        "JF-16",
+        "REQ-PRV-001",
+        "G3"
+      ]
+    },
+    {
+      "topic": "DPIA required; SLSO routine",
+      "finding": "IMY's Art. 35(4) list requires a DPIA when two criteria are met; here criterion 4 (sensitive data) and criterion 7 (children, employees) apply. SLSO requires a DPIA for every study where it is forskningshuvudman. Labels: keep; simplify the plan's DPIA input to the huvudman's own template.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/imy/IMY-forteckning-art-35-4-konsekvensbedomning.txt ; https://www.battreberoendevard.regionstockholm.se/497adf/globalassets/verksamheter/battre-beroendevard/dokument/ansokan-om-utlamning-av-personuppgifter---journalinformation-for-forskning-slso.pdf (search snippet)",
+      "quote": "7. behandlar personuppgifter om personer som av något skäl befinner sig i ett underläge eller i beroendeställning och därför är sårbara, till exempel barn, anställda",
+      "strength": "strong",
+      "relevantItems": [
+        "M-DPIA",
+        "Q-26"
+      ]
+    },
+    {
+      "topic": "Social-media recruitment practice",
+      "finding": "Mechler et al. 2022 (Lancet Digital Health) recruited 15–19-year-olds nationwide through social-media ads plus schools and other channels; this predates the DSA's minors rules. The plan's 18–25-only paid targeting is stricter than that practice. Meta's EU Ad Library shows targeting parameters, which gives a free archive of each ad. Labels: assume-default (keep Q-16); simplify JF-10 (no legal opinion).",
+      "source": "https://discovery.ucl.ac.uk/10152064/1/1-s2.0-S2589750022000954-main.pdf ; https://about.fb.com/news/2023/08/new-features-and-additional-transparency-measures-as-the-digital-services-act-comes-into-effect/ (retrieved 2026-12-10; search snippets)",
+      "quote": "recruited nationwide in Sweden through advertisements on social media, as well as contacts with junior and senior high schools, youth associations, social workers, and health-care providers",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-16",
+        "JF-10"
+      ]
+    },
+    {
+      "topic": "MDR route and practice",
+      "finding": "EPM describes the MDR clinical-investigation route (via Läkemedelsverket and EUDAMED). Searches found no Swedish digital behavioural or SMS trial run as an MDR investigation; comparable trials (STAD, NEXit Junior, Topooco, Mechler) appear to have run under EPL approval alone. This is absence of evidence. Label: keep the RDR-01 memo (non-negotiable T19; any change is an owner decision); it can stay short and internal.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-medicintekniska-produkter.txt",
+      "quote": "Enligt båda förordningarna ska sponsor anmäla eller ansöka om prövning av en medicinteknisk produkt … via EU-portalen EUDAMED",
+      "strength": "weak",
+      "relevantItems": [
+        "RDR-01",
+        "RC-27"
+      ]
+    },
+    {
+      "topic": "Afa reporting",
+      "finding": "Afa grant holders submit an annual report and a final report, and Afa publishes an FoU information sheet. Label: confirm-fact (one e-mail to Afa FoU on the slutrapport deadline and whether a platform change must be reported); drop JF-13 from the legal order.",
+      "source": "https://lakartidningen.se/nyheter/afa-forsakring-satsar-pa-forskning-om-arbetsformaga-och-sjukfranvaro/ ; https://afaforsakring.se/dokument/y3hijq1uwp18a9v3gpv4/F6460_FoU-informationsblad_2024.pdf (retrieved 2026-12-10; search snippets)",
+      "quote": "Forskarna måste varje år skicka in en rapport och när de är klara en slutrapport.",
+      "strength": "moderate",
+      "relevantItems": [
+        "Q-20",
+        "Q-25",
+        "JF-13",
+        "RDR-22"
+      ]
+    },
+    {
+      "topic": "Erasure wording in standard participant information",
+      "finding": "EPM's standard information template, and KI's BDD participant information, state that the rights to erasure and restriction do not apply when the data are necessary for the research; EPL 19 § lets data collected before withdrawal be used. Label: simplify Q-36(a). Per-participant crypto-erasure of coded answers is not required by practice; keep erasure for identity and contact data. This is an owner choice; it touches no non-negotiable.",
+      "source": "docs/evidence/primary-sources/auto-2026-12-10/guidance/etikprovningsmyndigheten/EPM-Stodmall-forskningspersonsinformation_2026-07.txt ; docs/evidence/primary-sources/manual/sfs-2003-460-konsoliderad-riksdagen-2026-12-10.txt 19 §",
+      "quote": "Rätten till radering och till begränsning av behandling av personuppgifter gäller dock inte när uppgifterna är nödvändiga för den aktuella forskningen.",
+      "strength": "strong",
+      "relevantItems": [
+        "Q-36",
+        "JF-06",
+        "RDR-15"
+      ]
+    }
+  ],
+  "notes": "The full dossier is at /tmp/claude-0/s/347011750638/scratchpad/design-analysis/practice-external.md. It has evidence entries E-01 to E-40, a gaps section and a mapping table from plan items to proposal labels. No file in study-core, egenvard or journalsystem was edited, and no git operation was run.\n\nMethod and limits:\n- On-file primary texts were used first and are quoted verbatim: EPM FAQ, Vägledning and stödmallar; IMY; the Socialstyrelsen orosanmälan handbook; BG-plan 3.0; ARK 2026/112; RS 2019-0549; the consolidated EPL; the Afa application.\n- WebSearch worked. WebFetch was refused for www.jmir.org and medarbetare.ki.se, so I stopped fetching other sites as the tool instructed.\n- Every web entry is therefore a search snippet, not a fetched page, and is marked as such. A named person must open the page before any web quote goes into a plan document.\n- To allow full-text verification, these hosts would need allowing in the session's network settings: jmir.org, medarbetare.ki.se, staff.ki.se, pmc.ncbi.nlm.nih.gov, isrctn.com, clinicaltrials.gov, 46elks.com, bup.se, lakartidningen.se.\n\nHighest-impact findings:\n1. Q-02 decides about a third of the open apparatus. A joint KI–Region Stockholm guidance (2022, revised 2025) says KI is generally the applying forskningshuvudman, but the approved application names Region Stockholm/CPF as medelsförvaltare. BG-plan 3.0 §5 puts archive responsibility on the fund administrator unless an agreement says otherwise. Whether the Region archive apparatus applies (Q-17(b–e), Q-37–Q-39, JF-17–JF-22) depends on this choice. Recommendation: huvudman-decision at G0 through the joint-guidance route, default Region Stockholm, robust archive features meanwhile.\n2. Minors: EPM says there is \"inget stöd\" for guardian information or consent for a mature 15–17-year-old, and EPL 18 § is substantively unchanged after 2027-07-01. Topooco 2019 (15–19) and KI's own STAD trial (15–25, fully online) did the same. Cut the guardian_path branch of REQ-CON-008, simplify the youth texts, and drop JF-05's minors sub-questions from the legal order.\n3. Orosanmälan (JF-04) is answered by Socialstyrelsen's 2026 handbook: healthcare-authority staff must report regardless of whether the activity targets children, and the duty overrides secrecy. Assume-default in the SOP, plus a confirm-fact on whether KI staff are covered.\n4. E-consent without BankID is approved practice (NEXit Junior consent by button after an SMS link; KI's REDCap e-consent). The plan's flow is already stronger. REQ-ASM-009 (the T2–T4 birth-year check) has no counterpart in the practice found, so: simplify.\n5. 46elks publicly positions itself as a telecom operator and controller with no separate DPA. This conflicts with RDR-21 pt 2's mandatory Art. 28(3) contract and is a G3 risk. Confirm-fact now, design robustly, and make it a huvudman-decision if 46elks refuses.\n6. Insurance (Q-19/JF-11) and Afa terms (Q-20/Q-25/JF-13) are one-e-mail confirm-facts.\n7. Retention: BG-plan 3.0 and KI both set at least 10 years. Notice wording \"minst tio år efter projektets slut\" is valid under both regimes, so Q-40(a) no longer blocks G2.\n8. KI groups register single-arm and non-randomised pilots on ClinicalTrials.gov, so Q-18 becomes assume-default.\n9. EPM's published amendment lists can serve as the REQ-GOV-006 trigger table.\n10. EPM says registering decliners is not ethically acceptable. Simplify prospect retention: store no identity for decliners.\n\nGaps where no practice was found:\n- No public source shows research-only clinician feedback kept out of a journal. Robust-design via the RDR-11 default covers the build; the remaining question is JF-01(h), only if feedback is classed as care.\n- No public-sector DPA with 46elks was found.\n- No regional guidance was found on whether processor operation is utlån (JF-17). This is a confirm-fact with Regionarkivet.\n- The STAD under-18 consent wording was not visible in the snippets.\n\nNothing proposed breaks a CLAUDE.md non-negotiable. RDR-01/T19 stays (keep), and the Region archive rules apply only if a Region authority is forskningshuvudman."
+}

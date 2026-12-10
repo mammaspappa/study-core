@@ -1,0 +1,266 @@
+{
+  "riskObjections": [
+    {
+      "id": "R-01",
+      "objection": "JF-16 (a)(b)(c)(f): the sign-or-switch rule is a controller decision, not a confirm-fact. As written it is also missing two things. (1) It names no feature checklist for the fallback gateway. Every simplification elsewhere in this table assumes 46elks's API: a reply-capable numeric virtual number, an inbound webhook carrying a unique id, a per-message delivery-report URL, a no-log flag and a published callback IP list. (2) It is timed for before the controller exists. The 'controller's DPO' can only adopt the rule once Q-02 is settled, which happens at G0 itself.",
+      "evidence": "RDR-21 pt 1 bars US-headquartered providers in any data path. REQ-SCH-013, REQ-SCH-016 and REQ-SAF-006 all assume 46elks features (path secret, `dontlog=message`, `provider_message_id`). Q-02 (huvudman KI vs Region) is open until G0, and the G0 criteria already require a signed roles memo that names the sub-processors. Letter A.3 says it is unverified whether the 2026-03-09 request was ever sent (K-04), so the refusal inference rests on 46elks's GDPR page and Egenvård DPIA R10, not on nine months of silence. 46elks's GDPR page tells customers to list 46elks as a data controller and says no separate agreement is needed (search snippet 2026-12-10, https://46elks.com/gdpr; WebFetch failed because 46elks.com is outside this session's allowed network).",
+      "recommended": "confirm-fact (send letter A now) plus huvudman-decision. Write the sign-or-switch rule into the G0 roles memo, which is signed anyway and lists sub-processors; it needs no separate DPO instrument. The fallback provider must meet RDR-21 pt 1 (EU/Swedish HQ, EU processing) and offer: a numeric reply-capable number, inbound webhooks with a unique id, per-message delivery callbacks, a no-log option and stable callback IPs. Procurement confirms one provider that meets this before the samråd request."
+    },
+    {
+      "id": "R-02",
+      "objection": "JF-16 (e) / JF-02 (iii) / G0 criterion 3, assume-default by analogy with Region SMS reminders: the analogy covers the wrong data. Region VIS reminders are outbound appointment texts for care (25 kap.), sold inside a VIS supplier contract. What sets the study apart is the inbound reply bodies stored at the SMS provider, which may hold health statements and fall under research secrecy (24 kap. 8 §). If the assumption is wrong, it breaches secrecy and would be expensive to put right after G3.",
+      "evidence": "A search snippet (2026-12-10) confirms the VIS add-on at 0,45 kr per message, sent 48 h before a booked visit (https://vardinformationssystem.regionstockholm.se/4932ba/contentassets/f11822d62fa8472cb930a96ad357ec9f/bilaga-6---priser.pdf). That is outbound and care-only. RDR-21 pt 2 rests the Art. 28 requirement precisely on stored inbound bodies. JF-02 already lists (iii) next to (i), (ii) and (iv) in one G0 opinion that is commissioned regardless.",
+      "recommended": "robust-design. Under the sign-or-switch rule the SMS provider will be an Art. 28 processor for content and storage, so (iii) reduces to 'the same answer as (i) for an Art. 28 SMS processor that stores inbound bodies'. Keep that as one confirmatory sentence in the already-commissioned G0 OSL opinion (marginal cost ≈0.25 lawyer-day) instead of resting it on a DPO analogy. Saving: ≈1 lawyer-day, not 1–2."
+    },
+    {
+      "id": "R-03",
+      "objection": "Q-23 / WP05-T04 / REQ-OPS-012: 'e-mail checked the next working morning' leaves weekends and holidays uncovered. A worker or VM failure on a Friday evening, or over Easter, Midsummer or Christmas, would lose 2–4 days of daily SMS for every active participant, and with no catch-up that loss is permanent. The cited practice does not support e-mail-only alerting either.",
+      "evidence": "The application makes the daily SMS-platform registrations a primary outcome (SRC-APP-21), and the >70 % feasibility metric depends on them (SRC-APP-13). In journalsystem, ALERT_* are optional and empty by default. Its .env.example says that until they are set 'monitoring is pull-only … nothing reaches a human', and journalsystem/CLAUDE.md records ALERT_* as 'driftsatt men inaktivt på test i tre veckor'. Its watchdog guards backups, not time-critical sends, and its SMS are synchronous staff actions.",
+      "recommended": "simplify, with a floor. Keep no evening on-call and keep the weekly sign-off of the automated metric as evidence. But (a) route the external dead-man switch (REQ-SCH-012) as a push or SMS to two phones through a monitor that does not depend on 46elks, and (b) have the operator or deputy rota do a short morning check every day, including weekends and holidays. Cost: minutes per day, not on-call."
+    },
+    {
+      "id": "R-04",
+      "objection": "The analyst rejects the undelivered-rate threshold alarm while also listing 'the daily metric should alarm on any failed count' as a gap. These are the same mechanism. Dropping it leaves silent operator blocking (RSK-17) or an exhausted 46elks balance undetected until the weekly sign-off.",
+      "evidence": "WP05-T04 and §9 `dispatch_alarm` make the alarm count-only, ops tier and F-30, so it carries no participant data and has no MDR effect. LEK 4 kap. 12 § blocking has applied since 2026-08-01 (RDR-21 pt 8). The analyst's own gap list covers prepaid credit exhaustion.",
+      "recommended": "keep one count-only alarm in the existing daily-metric job: any `failed` row, or an undelivered share above a pre-set threshold, sends an alert. Effort ≈0.25 pd."
+    },
+    {
+      "id": "R-05",
+      "objection": "RSK-18 / REQ-ASM-006, 'confirm the number on signal': the undelivered signal never fires for a recycled number, because the invite is delivered to the new holder. Combined with the dossier deferring or dropping REQ-ASM-009, RSK-18 would be left with no control except a participant reporting the change. A stranger could then open a T2–T4 page, which reveals study participation, and submit outcome data that would contaminate the 3-, 6- and 12-month outcomes.",
+      "evidence": "The RSK-18 mitigations are the birth-year check (REQ-ASM-009, if adopted) and re-confirmation before each window. The internal dossier proposes deferring REQ-ASM-009 to G4; the external dossier proposes dropping it unless the PI asks. T4 opens at R+365. Recycling is most likely in the 16–25 age group, where prepaid numbers are common (inference). The `resp.invalidation` route only works if a mismatch is noticed.",
+      "recommended": "huvudman-decision (PI) at G4, with the rule 'at least one control in rct-1.0': (a) build REQ-ASM-009 once (≈1–2 pd) with a neutral first page, or (b) re-confirm the number before T3 and T4 only (≈320 contacts instead of ≈480). For the pilot (T0/T1 within about 5 weeks), on-signal is enough."
+    },
+    {
+      "id": "R-06",
+      "objection": "REQ-SCH-013, dropping the per-dispatch HMAC: 'a forged callback would need a 46elks source IP' understates the risk. 46elks callback IPs are shared by every 46elks customer, and any customer can point `whendelivered`, or their own number's inbound URL, at any address. The static path secret then becomes the only authenticator. Because 46elks keeps 'other parameters' of each send in its history, the delivery-report path secret will sit in the 46elks dashboard.",
+      "evidence": "journalsystem route.ts authenticates by IP only and matches on the body `id` stored at send time. It never needed to resolve uncertain sends by a dispatch id in the URL. Its header notes that 'signature-based auth becomes the safer alternative' if the proxy topology changes. Egenvård DPIA R14 treats the URL secret as exposed in logs. dontlog keeps other parameters (unverified; plan REQ-SCH-016, letter A q.3).",
+      "recommended": "simplify, as the analyst proposes, but bind each delivery report without a key. Put a random, unguessable outbox reference (UUID) in the path. Accept a report only if the body `id` matches the stored `provider_message_id` when one exists, or record it if the row is `uncertain`. Reject inbound callbacks whose `to` is not the study number. No HMAC key is needed, and the saving stays ≈1 pd."
+    },
+    {
+      "id": "R-07",
+      "objection": "REQ-SCH-004/005 dispatch simplification: removing the claim step also removes the claim-time gate re-check of sub-study status, scope and consent (WP03-T02). The analyst's step-B keep-list names only 'withdrawal, pause, phase and status'. A suspended sub-study (for example an ÖNEP förbud under EPL 35 §, or a lapsed approval under I-01) would keep sending.",
+      "evidence": "WP03-T02 re-checks 'phase, withdrawal, scope, sub-study, consent' at claim. §8.4 step B re-checks only 'withdrawal, pause, phase and status'. REQ-SCH-007 requires phase, withdrawal, scope and sub-study status before every send.",
+      "recommended": "simplify (conditional-UPDATE claim plus advisory lock), on condition that the step-B FOR UPDATE re-check covers the full REQ-SCH-007 set, plus consent, with a test that suspending the sub-study stops the next due row."
+    },
+    {
+      "id": "R-08",
+      "objection": "REQ-SCH-017, manual reconciliation in the 46elks dashboard, and the gap 'inbound re-ingest from 46elks history' both depend on 46elks keeping history. The control the analyst keeps (Egenvård R13) says to minimise or disable that history. The two cannot both be applied.",
+      "evidence": "Egenvård DPIA R13 mitigation (1): 'Configure 46elks traffic history retention to minimum or disable entirely via dashboard/API'. §9.2 mandatory deployment control 1 says the same. The analyst's PROC-46elks-account-controls item says to reuse R13 'as it stands'.",
+      "recommended": "robust-design: set 46elks history retention to a defined short period that covers reconciliation and outage re-ingest (for example 14–30 days; the PI or DPO picks the figure), not 'disabled'. Record it in the DPIA input next to RDR-21 pt 8, and reference it in the SMS-outage and reconciliation runbooks (WP05-T09)."
+    },
+    {
+      "id": "R-09",
+      "objection": "REQ-SCH-018 / F-29, deferred 'until the first approved CHG': that trigger can be safety-urgent. The versioned crisis block and the receipt's crisis numbers belong to the frozen release, and pages render only the release bound to each token. In the RCT, invites materialised at allocation run to R+395, so any rct-1.x text change (an ethics komplettering, a changed helpline number) cannot reach allocated participants without migration or hand-written SQL.",
+      "evidence": "REQ-INT-002 ('Participant pages shall render only the frozen release'). I-09. WP04-T04 (versioned crisis block). RDR-04 (receipt text with 112/1177/90101, 'verified before freeze'). Q-12 default T4 at R+365 ±30.",
+      "recommended": "defer to G4, with the trigger 'rct-1.0 freeze'. Either build F-29 before G5 (≈2 pd) or record at G4 an explicit decision that the RCT accepts no mid-conduct text change for allocated participants. Not open-ended."
+    },
+    {
+      "id": "R-10",
+      "objection": "Q-24 / RDR-21 pt 10, releasing the 46elks number at G7 plus one year: participants were asked to save the number as a trusted contact (REQ-PRV-007 vCard). Once the number is reassigned, its next holder's SMS appear under the study's contact name, which makes it an impersonation channel. Former participants' replies would also go to a stranger.",
+      "evidence": "RDR-21 pt 10 keeps the domain and number for at least five years 'so old links cannot be hijacked'. WP04-T04 and §9.7 offer the vCard on every page. The analyst gives the rental price as UNVERIFIED, so the saving is unquantified.",
+      "recommended": "keep RDR-21 pt 10 for the number as well (≥5 years after close, no inbound URL configured after decommissioning). Confirm-fact on the rental price in letter A."
+    },
+    {
+      "id": "R-11",
+      "objection": "REQ-SCH-015 moved to CI: the simulation is sound, but if it runs on a generic CI runtime it will not exercise the deployed artefact's time-zone data, PostgreSQL `timezone` setting or worker container. Those are the DST failure modes behind BL-12.",
+      "evidence": "BL-12 (UTC cron, no quiet hours). RDR-03 invariants list the six DST dates 2027–2029. G5 requires the 'time-travel/DST suite … passed'.",
+      "recommended": "simplify as the analyst proposes, but run the 160 × 400-day simulation inside the built worker image against postgres:18 pinned by digest, on every release tag, and keep the backdated-seed staging smoke across one DST date. Removing the WP05-T08 fake-clock path from the production image is correct."
+    },
+    {
+      "id": "R-12",
+      "objection": "REQ-SAF-006 dedupe: dropping the SHA-256 fallback relies on a search snippet for the inbound `id` field, which WP03 Human still lists as UNVERIFIED. If `id` turned out to be missing or not stable across retries, the UNIQUE dedupe would fail open and replays would create duplicate review items and duplicate STOPP effects or confirmations.",
+      "evidence": "WP03 Human: 'Verify the 46elks inbound message `id` field (UNVERIFIED; otherwise SHA-256 of from, to, created and message)'. The journalsystem header documents `id` only for delivery reports. 46elks.com could not be fetched on 2026-12-10.",
+      "recommended": "robust-design: dedupe on `id` and fail closed if `id` is absent (keep the 3-line fallback, or reject the callback so 46elks retries). Close the Human task with the first staging inbound message."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "S-01",
+      "objection": "RDR-04 static receipt / F-09, kept on the grounds that it 'covers the night-time-reply gap': it does not. RDR-04 sends the receipt 'inside the send window', and RDR-03 pt 4 (which the analyst tightens) applies the quiet window to every purpose. A reply at 23:30 gets its receipt the next morning. What remains is a tier-A exception, an RDR approval, an IPS row, ethics-approved wording, a flag and tests, for a daytime cue that the crisis block on every page and the information texts already give.",
+      "evidence": "RDR-04: 'One fixed receipt text goes out at most once per participant per 24 hours, inside the send window'. RDR-04 fallback: crisis information in texts, the welcome page and every page footer, which needs no code. CLAUDE.md tier-A rule: every exception needs its own RDR.",
+      "recommended": "huvudman-decision (PI). Default: the no-code fallback, which saves ≈1 pd, one tier-A exception and one ethics wording item. If the PI wants the receipt for night replies, it must be exempt from the quiet window (an RDR-03 pt 4 amendment), because otherwise it does not serve its stated purpose."
+    },
+    {
+      "id": "S-02",
+      "objection": "REQ-SCH-010 / F-04 / WP09-T04, participant self-service send-time page: the application leaves timing to co-design, and the oral-information call (RDR-12) already reaches every participant before activation. A staff-entered send time at the call, with changes on request by staff (tier B), needs no participant page. It also removes the send-time link that ties the pilot to the missing enrolment notice.",
+      "evidence": "§9.2 and §9.4: the delegated researcher's call precedes consent. `identity.participant.send_time_local` already exists. Q-14 defers timing to co-design. §9.7: the send time is chosen through the allocation-notice link, which does not exist in the pilot.",
+      "recommended": "simplify: send time is a staff field set at the call or eligibility confirmation, and changed by staff on the participant's request with an audit row (same rewrite function). Build the participant page only if co-design asks for it. Saves ≈0.5 pd plus one participant-facing page to make accessible (WP17)."
+    },
+    {
+      "id": "S-03",
+      "objection": "§9 / §8.1, the new `enrolment_notice` purpose: adding a purpose means a new IPS function mention and a new dedupe key. F-17 already covers 'in the pilot, enrolment and plan activation with no allocation'.",
+      "evidence": "intended-purpose-statement.md tier-B list (F-17 covers pilot enrolment). CLAUDE.md: anything on neither list needs an RDR and a new §3 row.",
+      "recommended": "simplify: widen `allocation_notice` to 'allocation or enrolment notice' (frozen text per sub-study and arm, `alloc:<participant>` key reused). This is a wording change to F-17 and the §9 row, with no new function."
+    },
+    {
+      "id": "S-04",
+      "objection": "RDR-03 pt 3 / REQ-SCH-008, kept in full: the crossover 'postpone' branch brings `max_crossover_postponement_days`, re-validation of overlapping windows and T1b anchoring after a shift. A hold alone (pause with a coded reason, resumed by staff) meets the safety purpose. Postponement is an RCT-only protocol choice that nothing requires before G4.",
+      "evidence": "WP09-T01 validation 'including after the maximum crossover postponement'. RDR-15 `pause_program_sms` already exists as a scope. Q-12(3) lists the maximum postponement as an open PI parameter.",
+      "recommended": "defer the postpone branch to G4. Trigger: the PI's RCT protocol requires shifting the crossover programme rather than holding it. Hold-as-coded-pause stays in WP09-T06."
+    },
+    {
+      "id": "S-05",
+      "objection": "PROC-46elks-account-controls: the manual access log and quarterly review are carried over from Egenvård R13, which assumed a single shared credential. If 46elks offers per-user dashboard logins with its own login log (letter A q.9), the manual log duplicates it.",
+      "evidence": "Egenvård DPIA R13 mitigations (3)–(4) and §9.2 quarterly rows. Letter A q.9 asks about MFA, separate users and a login log.",
+      "recommended": "confirm-fact via letter A q.9. If 46elks keeps per-user login logs, replace the manual log with a quarterly export of 46elks's login log, folded into the existing 'Kontrollera SMS-leverans' calendar row."
+    },
+    {
+      "id": "S-06",
+      "objection": "Letter A: under the analyst's own design several questions no longer change anything. 4a (query parameters preserved) is moot with path segments, and 10/11 are no longer gate items. A shorter letter is more likely to be answered by a provider that has not replied before.",
+      "evidence": "Letter A §4a, §10, §11. The analyst moves the callback secrets into path segments and drops 'LEK status confirmed' as a G3 criterion. WP18-T09 handset checks cover blocking.",
+      "recommended": "simplify: send 1–3, 4b–d, 5a (an idempotency key would remove most `uncertain` handling), 6–9, plus the analyst's four additions (port-out, price and rental, billing and low-balance alerts, inline replies). Move 10–11 to a later 'nice to have' line."
+    },
+    {
+      "id": "S-07",
+      "objection": "W-12, W-23 and W-22 get three separate cadences (G3+G5, G5 only, cut). The plan already has an annual review where W-22 lives. With nothing scheduled after G5, a föreskrift adopted in 2028–2029 would go unnoticed.",
+      "evidence": "traceability-matrix W-12 (quarterly from 2027-01-15), W-22 ('then every annual review'), W-23 (G5).",
+      "recommended": "simplify: one combined LEK/DNA/data-retention line in the existing annual review, plus the G3 and G5 snapshots. No quarterly checks."
+    }
+  ],
+  "missedItems": [
+    "Inbound webhook does not check that `to` is the study's own number. Because 46elks callback IPs are shared by all customers, any 46elks customer who learns the path secret can point their own number at the study URL. Add a `to` check to REQ-SCH-013 / WP03-T06 (≈10 lines).",
+    "WP03-T02 / §8.4 / REQ-SCH-007: if the claim step is removed, the gate re-check (sub-study status, scope, consent) must move into the step-B FOR UPDATE re-check, or a suspended sub-study (I-01) keeps sending.",
+    "Conflict between Egenvård R13 ('disable or minimise 46elks traffic history') and the analyst's dashboard-based reconciliation and inbound re-ingest. A defined short history retention must be chosen and recorded in the DPIA input (RDR-21 pt 8).",
+    "RDR-04 vs RDR-03 pt 4: the receipt is sent only inside the send window, so the night-time gap that justifies it is not covered. Either exempt it from the quiet window or use the no-code fallback.",
+    "Phone-number normalisation parity: `phone_hmac` for inbound `from` (46elks E.164) must equal the HMAC of the staff-typed enrolment number (07x, +467x, 00467x, spaces). STOPP matching (REQ-WDR-002, RSK-04) depends on it. Add an explicit cross-format test when porting journalsystem `normalizePhoneNumber`.",
+    "RSK-18: the 'undelivered' signal cannot detect a recycled number, because the message is delivered to the new holder. If REQ-ASM-009 is also deferred or dropped (internal/external dossiers), RSK-18 is left with no control.",
+    "Analyst's internal inconsistency: it rejects the undelivered-rate alarm (WP05-T04) but asks for an alarm on any `failed` count. There should be one count-only F-30 alarm.",
+    "No feature checklist for the fallback SMS provider in the sign-or-switch rule (numeric reply-capable number, inbound id, per-message DLR URL, no-log option, IP list, RDR-21 pt 1 HQ rule). Without one, the adapter assumptions in REQ-SCH-013/016 and REQ-SAF-006 may not carry over.",
+    "RDR-21 pt 10 vs Q-24 handling: releasing the number at G7+1 y conflicts with the vCard trusted-contact design (REQ-PRV-007). Keep the number ≥5 years like the domains.",
+    "Weekend and holiday coverage of the dead-man switch (REQ-SCH-012 / WP05-T03) is not addressed when evening cover is dropped.",
+    "IPS F-30 says 'operator paging' and §9 `dispatch_alarm` lists the 21:45 send audit. Changing the alert regime means editing both rows, and the IPS re-confirmation at G3 must cover them.",
+    "REQ-OPS-012 'STOPP and pause rates by phase and arm' (RSK-21 mitigation, the SAP sensitivity analysis at G4) is not handled. If the PAUS keyword and per-SMS footer are dropped, these rates are still needed and should be produced by the automated weekly metric.",
+    "REQ-INT-002 / I-09 bind pages and crisis blocks to the token's release, so a release error (for example a crisis number) cannot reach active participants without F-29. This makes the REQ-SCH-018 deferral a safety question for the RCT (T4 invites live to R+395).",
+    "Letter A.3 states that sending of the 2026-03-09 request is unverified (K-04, K-05). BL-39 'no reply' may mean 'never sent'. The owner should confirm before letter A is framed as a follow-up.",
+    "WP03 Human 'verify inbound `id`' cannot be closed from a search snippet. Close it on the first staging inbound message, or keep the fail-closed dedupe fallback.",
+    "Q-27(b) / WP05-T09: the incident-notice obligation from the SMS provider to the processor or controller (NIS2 chain) is not part of the JF-16 sign-or-switch rule. The Art. 28 terms accepted under the rule should carry a notice deadline compatible with the Q-27 default (≤ 8 h)."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "PC-01",
+      "claim": "46elks's GDPR page tells customers to list 46elks as a data controller and says its terms plus LEK/PTS rules replace a separate agreement.",
+      "holds": true,
+      "note": "Confirmed only at search-snippet level on 2026-12-10 (https://46elks.com/gdpr, https://46elks.com/ncr?uri=/gdpr). The snippet also cites PTS föreskrift 2014:1 and GDPR Art. 95. WebFetch failed with getaddrinfo ENOTFOUND: 46elks.com has to be allowed in the session's network settings before the page can be read."
+    },
+    {
+      "id": "PC-02",
+      "claim": "Egenvård DPIA R10 records 46elks's claimed exemption from Art. 28 and a rule: request an addendum, and if refused, accept residual risk.",
+      "holds": true,
+      "note": "egenvard/docs/regulatory/dpia.md R10 says this. R10 assumed 'neutral SMS text, no health data' and did not consider stored inbound bodies, so its accept-residual-risk rule does not transfer. The analyst rightly does not adopt it."
+    },
+    {
+      "id": "PC-03",
+      "claim": "Egenvård DPIA R13 sets neutral sender, minimised history, credentials limited to one named individual, a manual access log and quarterly checks.",
+      "holds": true,
+      "note": "dpia.md R13 and the §5.1 mandatory controls; the quarterly rows in §9.2 (lines 341–343). R13 control 1 says to minimise or disable traffic history entirely, which conflicts with the analyst's dashboard reconciliation and inbound re-ingest. It also carries the wrong '60-day LEK' figure that plan §10.3 already flags."
+    },
+    {
+      "id": "PC-04",
+      "claim": "Egenvård R14: webhook secret in the URL; redact query strings from logs; rotate at least yearly.",
+      "holds": true,
+      "note": "dpia.md §5.1 R14 checklist line. R14 also says 46elks does not support custom request headers on webhooks."
+    },
+    {
+      "id": "PC-05",
+      "claim": "journalsystem's production 46elks delivery route authenticates by IP allowlist on the last trusted hop (four IPs), uses conditional terminal updates, acks unknown ids with 200, treats only delivered/failed as terminal, and 46elks retries ≥5 times over 6 h.",
+      "holds": true,
+      "note": "Confirmed in journalsystem/src/app/api/webhooks/46elks/delivery/route.ts. Caveats: it matches on the body `id` stored synchronously at send time (sends are synchronous staff actions, with no outbox or uncertain state), and its header says signature-based auth becomes the safer alternative if the proxy topology changes. It is not evidence for resolving timed-out sends through a dispatch id in the path."
+    },
+    {
+      "id": "PC-06",
+      "claim": "journalsystem practice requires a separate 46elks number per system.",
+      "holds": true,
+      "note": "journalsystem/docs/deployment.md lines 88 and 1237 ('Använd ett ANNAT 46elks-nummer …'; 'Varje system behöver sitt eget virtuella nummer')."
+    },
+    {
+      "id": "PC-07",
+      "claim": "The 46elks DPA status at Klara is unrecorded ('[Status per organisation]').",
+      "holds": true,
+      "note": "journalsystem/docs/informationssakerhetspolicy.md sub-processor table. personuppgiftsbitraden.md labels a link to 46elks.se/privacy as '46elks DPA', but that is a privacy page, not an executed agreement."
+    },
+    {
+      "id": "PC-08",
+      "claim": "journalsystem in production runs a cron-watchdog with ALERT_* e-mail and a heartbeat and no on-call, which supports next-morning e-mail alerting for dispatch.",
+      "holds": false,
+      "note": "The watchdog exists, but ALERT_* are optional and empty by default. journalsystem/.env.example: 'Until these are set, monitoring is pull-only … nothing reaches a human'. journalsystem/CLAUDE.md records ALERT_* as 'driftsatt men inaktivt på test i tre veckor'. It guards backups, not time-critical scheduled sends, so it is weak evidence for the proposed alert regime."
+    },
+    {
+      "id": "PC-09",
+      "claim": "journalsystem's operations calendar has a quarterly 'Kontrollera SMS-leverans' row.",
+      "holds": true,
+      "note": "journalsystem/docs/operations-calendar.md: 'Jan, Apr, Jul, Oct | Kontrollera SMS-leverans | … Kontrollera 46elks-dashboard'."
+    },
+    {
+      "id": "PC-10",
+      "claim": "The owner's 2026-03-09 Art. 28 request to 46elks is unanswered (BL-39), and letter A is a ready follow-up.",
+      "holds": false,
+      "note": "Overstated. Letter A.3 (study-core/docs/correspondence/utkast-2026-12-10.md) says it is unverified whether the request was actually sent, by whom and from which address (K-04), and whether a reply came by another route (K-05). Letter A is drafted, with K-01…K-07 placeholders."
+    },
+    {
+      "id": "PC-11",
+      "claim": "The plan's own LEK 9 kap. 27 § reading rules out the independent-controller alternative for stored inbound bodies.",
+      "holds": true,
+      "note": "RDR-21 pt 2: 'an operator role under LEK cannot replace the Art. 28(3) contract for them; the alternative controller analysis is limited to data categories that LEK itself governs' (analyst's reading, SRC-LAW-12, EXT)."
+    },
+    {
+      "id": "PC-12",
+      "claim": "A provider change after G3 needs a new samråd (plan §6) and a Kritisk-Studie CHG.",
+      "holds": true,
+      "note": "Plan §6 'Samråd with Regionarkivet' lists a change of SMS provider. This applies only if a Region Stockholm authority is forskningshuvudman; under KI, KI's own rules apply. The CHG class follows RDR-21 pt 2."
+    },
+    {
+      "id": "PC-13",
+      "claim": "REQ-PRV-008 puts the exact sender number verbatim in the information texts.",
+      "holds": true,
+      "note": "traceability-matrix REQ-PRV-008 and RDR-21 pt 6: 'The information texts and the call script shall state the exact domain and sender number verbatim.'"
+    },
+    {
+      "id": "PC-14",
+      "claim": "REQ-CON-003 already limits each number to one non-withdrawn participant, so a partial UNIQUE index makes multi-match impossible.",
+      "holds": true,
+      "note": "REQ-CON-003 refuses the consent link for a phone hash 'already held by a non-withdrawn participant'. The index must use the same phase set (it then also blocks `completed`, which is consistent). Erased participants have no `phone_hmac` (RDR-15 footprint, Q-36(b))."
+    },
+    {
+      "id": "PC-15",
+      "claim": "The pilot enrolment notice is missing from the §9 message-purpose table and the §8.1 dedupe keys.",
+      "holds": true,
+      "note": "§9: `allocation_notice` is triggered by the 'Eligibility-confirmation transaction (RCT)'. IPS tier-B list: 'in the pilot, enrolment and plan activation with no allocation (F-17)'. WP09-T01 and §9.7 nonetheless start the pilot programme 'after the enrolment confirmation' and carry the send-time link in a notice."
+    },
+    {
+      "id": "PC-16",
+      "claim": "The RDR-04 static receipt covers the night-time-reply gap that a numeric sender creates.",
+      "holds": false,
+      "note": "RDR-04 sends the receipt 'inside the send window', and RDR-03 pt 4 applies the quiet window to every purpose, so a night reply gets its receipt the next morning."
+    },
+    {
+      "id": "PC-17",
+      "claim": "Region Stockholm's VIS has an SMS-reminder add-on at 45 öre per SMS (public healthcare buys SMS through suppliers).",
+      "holds": true,
+      "note": "Search snippet on 2026-12-10: vardinformationssystem.regionstockholm.se bilaga 6 priser and bilaga 2 (0,45 kr per meddelande, sent 48 h before a booked visit; requires the base service). It is a care appointment reminder inside the VIS contract (outbound, 25 kap.). It is not evidence about stored inbound reply bodies under 24 kap. 8 §."
+    },
+    {
+      "id": "PC-18",
+      "claim": "46elks dontlog=message 'avoids storing the message text in your history; the other parameters will still be stored'.",
+      "holds": false,
+      "note": "Unverified. My search on 2026-12-10 did not surface the 46elks doc, and 46elks.com cannot be reached from this session. The plan treats it as the basis of REQ-SCH-016, and letter A q.3 asks. If 'other parameters' include the `whendelivered` URL, the callback path secret sits in 46elks history."
+    },
+    {
+      "id": "PC-19",
+      "claim": "46elks's receive-SMS webhook posts a unique `id` (enough to drop the SHA-256 dedupe fallback).",
+      "holds": false,
+      "note": "Not verifiable here. Only the analyst's search snippet supports it, and WP03 Human still lists it as UNVERIFIED. The journalsystem route documents `id` for delivery reports only."
+    },
+    {
+      "id": "PC-20",
+      "claim": "The architecture ADR makes the worker a single leader.",
+      "holds": true,
+      "note": "docs/adr/2026-12-10-study-system-architecture.md: 'worker: single leader; no inbound port; sole holder of the 46elks credentials.'"
+    },
+    {
+      "id": "PC-21",
+      "claim": "The plan's claim step re-checks only what step B also re-checks, so removing the claim step loses nothing.",
+      "holds": false,
+      "note": "Implied by the analyst's keep-list. WP03-T02 re-checks 'phase, withdrawal, scope, sub-study, consent' at claim. §8.4 step B re-checks only 'withdrawal, pause, phase and status'. REQ-SCH-007 needs sub-study status before every send."
+    }
+  ]
+}

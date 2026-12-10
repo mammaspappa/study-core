@@ -1,0 +1,252 @@
+{
+  "riskObjections": [
+    {
+      "id": "R1 — JF-23(a)(e)(f); Q-41; RDR-05 pt 9",
+      "objection": "The analyst labels JF-23/Q-41 assume-default and drops it from the G0 order. A wrong answer here does more than reword a notice. It could make the protocol feedback itself unlawful (RDR-05), which is the core intervention, partway through the trial. The default is also not independent of JF-01. Declaring 'genomförande av insatsen' as a purpose separate from research takes the processing out of 4 kap. 3 §, but that purpose then needs its own Art. 9 basis. The candidates in dataskyddslagen are 3 kap. 5 § (9(2)(h)), which is tied to hälso- och sjukvård and so points to 'care' and contradicts the JF-01 research default, or 3 kap. 3 § p.3 (9(2)(g), authority, viktigt allmänt intresse). The plan's own JF-23(a) already asks '(till exempel 9.2 h med hälso- och sjukvårdslagen; jfr JF-01 och Q-08)'. The analyst's 'every Swedish therapist-supported trial acts on answers' is not evidence for research-only settings, because those trials sit inside care under 9(2)(h)/PDL. Art. 9(2)(c) covers emergencies only when the person cannot consent.",
+      "evidence": "dataskyddslagen 4 kap. 3 § and 3 kap. 3 §, 5 § (consolidated text on file, auto-2026-12-10/se-statutes/SFS-2018-218, lines 206–247, 341–344). Prop. 2017/18:298 p.194–195 (auto-2026-12-10b): vital interests means interests 'av avgörande betydelse för den registrerades liv'. The consent exception was removed because consent equals a new collection under Art. 6.1 a. frågor-till-juridisk-bedömning.md JF-23 a) and 'Planens standardantagande … Detta är ett arbetsantagande'.",
+      "recommended": "legal-opinion, merged. Put JF-23(a)(e)(f) into the single narrowed JF-01 question to the huvudman's in-house jurist, with the same preliminary answer at G0. Both turn on the same fact: is protocol feedback care or research, and which Art. 9 basis carries it? Keep assume-default only for JF-23(b) (vital interest/declared safety purpose for emergency contacts), (c) (SoL duty via 1 kap. 6 §) and (d) (advice is not a measure)."
+    },
+    {
+      "id": "R2 — JF-04; REQ-SAF-009; RDR-13 pt 5 (orosanmälan default)",
+      "objection": "The analyst's riskNote says 'Over-reporting is the safe side'. That is wrong under secrecy law. Socialstyrelsen's handbook says the duty breaks secrecy through OSL 10 kap. 28 § only for those who are obliged, and that the 'uppmaning' in 19 kap. 4 § does not break it. For a non-obliged reporter, the secrecy rules of that activity decide. OSL 10 kap. 27 § does not apply to 24 kap. 8 § data. If KI is huvudman and does not assess its research activity as one that 'berör barn och unga' (19 kap. 1 § p.21), a researcher's report from research data could be an unlawful disclosure. The youth text sentence 'personalen är skyldig' could then also be untrue.",
+      "evidence": "Socialstyrelsen-2026-4-10193 handbook (on file), p.28: 'Den som är skyldig att anmäla … kan göra det utan hinder av sekretess … Till skillnad från skyldigheten att anmäla bryter uppmaningen att anmäla i 19 kap. 4 § SoL inte sekretessen … beror därför på vilka bestämmelser om sekretess … som gäller för just den verksamheten.' p.24: 'Varje myndighet behöver själv bedöma'. OSL 10 kap. 27 § second paragraph excludes 24 kap. 8 § (OSL consolidated text, line 1422ff).",
+      "recommended": "assume-default only when the huvudman is a Region healthcare authority: 19 kap. 1 § p.1 then covers its staff whatever the activity targets. If KI is huvudman, this is a confirm-fact before G2: KI's own written p.21 assessment, needed before the youth text is drafted. robust-design for the youth text and the SOP: 'kan vara skyldig' wording, and where no duty is confirmed the SOP reports only with the participant's consent (OSL 12 kap. 2 §)."
+    },
+    {
+      "id": "R3 — JF-01(b)(f)(h) scope; REQ-FBK-002; RDR-05 pt 8",
+      "objection": "The analyst marks (b) and (f) affectsDesign:false and narrows (h) to the feedback read page. First, (b): the application frames routine review as 'En kliniker övervakar löpande deltagarnas data'. Continuous clinical monitoring for 'allvarlig psykisk försämring' is closer to 'medicinskt utreda' than feedback is, so a jurist could find feedback to be research while monitoring is care. Second, (f): if the review processing is care, HSLF-FS 2016:40 applies to the study system's processing. Third, 3 kap. 15 § 2 requires MFA for any 'elektronisk åtkomst … eller annat elektroniskt utlämnande', and the 16 § exemption covers only 15 § 1. That reaches every login-free page showing participant data: the daily checklist page with the personal-goal echo (RDR-17), the assessment pages and the consent receipt page, not only the read link. If Q-08 makes clinicians Klara staff, the care controller would be Klara (PDL 2 kap. 6 §), and the huvudman's jurist cannot answer for Klara.",
+      "evidence": "Application p.1 lines 39–41 (pdftotext): 'En kliniker övervakar löpande deltagarnas data'. HSLF-FS-2016-40 consolidated (on file) 3 kap. 15–17 §§ and 4 kap. 11 §, lines 423–436 and 578. RDR-17 static goal echo. JF-01 f) asks whether research documentation becomes journalhandling 'som omfattas av patientdatalagen och HSLF-FS 2016:40 (åtkomstkontroll, loggning, spärr)'.",
+      "recommended": "legal-opinion (narrowed, keep as the analyst proposes) covering (a)(b)(e)(f)(h) plus JF-23(a)(e)(f) (R1). State the MFA question for all login-free participant pages, not only the read page. If Q-08 names Klara staff, add a confirm-fact: Klara's written position as potential care controller. Only (c)(d)(g) move to robust-design."
+    },
+    {
+      "id": "R4 — JF-01(c); RDR-11 rewording; REQ-SAF-005",
+      "objection": "The analyst rewrites RDR-11 so that 'the receiving care unit journals its own assessment' and labels (c) 'nobody'. That leaves the study clinician's own safety-call assessment (for example a suicide-risk phone assessment that ends in 'go to akutpsykiatrin') documented nowhere. The study system holds no clinical free text, and the receiving unit documents only what it does itself. After a serious event this gap exposes both the licensed clinician and the huvudman. Under the research-staff default (Q-08/D1) and a KI huvudman, no vårdgivare exists to journal it.",
+      "evidence": "RDR-10 pt 5: 'They hold no clinical free text. Narrative belongs in the care provider's journal (RDR-11).' Roles memo §8.3: '[ATT FYLLA I: P-20, vilken vårdgivare och vilket journalsystem]'. CLAUDE.md non-negotiable 'No journal, no clinical free text'.",
+      "recommended": "huvudman-decision before G3 on where the study clinician's own safety-contact narrative is kept outside the system. Default: the employer's journal if the employer is a vårdgivare; otherwise a huvudman-designated safety file kept outside the study system and handed to the archive. It must not become a free-text field in the system, which would touch 'No journal, no clinical free text' and need an owner decision. Record it in RDR-11 instead of 'nobody'."
+    },
+    {
+      "id": "R5 — RDR-05 pt 6; REQ-FBK-007 (restricted content export deferred to G4)",
+      "objection": "The restricted content export is the only planned way for anyone other than the sending clinician to read sent feedback bodies. The plan has no PI view of `fb.feedback_body`, and I-05 keeps queue objects away from it. Deferring the export to G4 removes any pilot audit of whether feedback stays inside Q-29 option 1 (no individual sleep-restriction advice, no individual clinical assessment). Yet the analyst's own narrowed JF-01 question rests on that limit, and so do RDR-01 (not-MDSW) and the RDR-16 education-only position. If JF-01 finds 'care', the analyst's fallback, journaling 'by hand from the restricted content export', also needs this export immediately.",
+      "evidence": "implementation-plan.md §8 `fb.feedback_body (feedback_message, body_enc)`; I-05 excludes `fb.feedback_body`. Roles memo §9 lists no PI feedback-history view. Q-29 default: 'The feedback SOP and the frozen phrase bank forbid it'.",
+      "recommended": "simplify instead of defer. For pilot-1.0, add a PI-only, audited read view of sent feedback bodies, or a monthly PI sampling audit run through `studyctl` under the existing export approval. Recorded in the clinician handbook as the Q-29 compliance check. Defer only the separate rater role and its export format to G4."
+    },
+    {
+      "id": "R6 — RDR-10 pt 1; REQ-SAF-001 (drop checklist-week review items)",
+      "objection": "The simplification is clinically reasonable: Ja/Nej ticks with no free text (WP10-T01). But the MDR and safety narrative rests on 'every incoming item' reaching a named human. That claim is made in IPS §2 line 37 ('It guarantees that a named human sees every incoming item'), IPS §3 Monitoring and RDR-10's MDR reasoning ('The platform guarantees that humans see all raw data'). After the change, checklist weeks are seen only if a feedback slot is actually used. A missed or late slot, or a slot skipped while a deputy covers, leaves them unseen. The analyst's extra step of closing the T0 review item through the eligibility decision lets an eligibility reviewer, who may rely on the RDR-08 bare sum, clear a safety-review item without a content read.",
+      "evidence": "intended-purpose-statement.md line 37 and the Monitoring paragraph (line 133). RDR-10 'MDR reasoning'. Plan §8 deviation kinds include `missed_feedback_slot` with `detected_by (system/staff)`, but nothing says it is system-detected. Application p.1 'övervakar löpande deltagarnas data'.",
+      "recommended": "simplify, with conditions. (a) Change the IPS and RDR-10 wording before the G2 IPS signature: checklist entries are reviewed in the composer at each protocol slot. (b) The system detects `missed_feedback_slot` from the calendar against sends, which is response-independent. (c) T0 closure through eligibility is allowed only for a reviewer who holds the safety-review capability and explicitly marks the item 'reviewed' (an audit row). (d) The PI confirms in writing that this meets SRC-APP-06."
+    },
+    {
+      "id": "R7 — RDR-10 pt 6; REQ-SAF-009 (SOP adopts the employer's routines by reference)",
+      "objection": "Adopting the clinicians' employer's suicide-risk and emergency routines by reference depends on Q-08. If the employer is a vårdgivare (Klara, SLSO), the study clinician then acts under a care routine with journaling. That is evidence for 'care' in the very JF-01 question the analyst wants answered 'research'. If the employer is KI (research staff, D1 default), no clinical routine exists to reference. The analyst's 'no loss' riskNote misses this framing effect.",
+      "evidence": "Roles memo §8.2: default (a) research staff of the forskningshuvudman; design panel D1. The analyst's JF-01 narrowed question conditions include 'No individual clinical assessment in feedback. Acute matters handed to ordinary care or 112.'",
+      "recommended": "simplify differently. The handbook carries a short, research-specific emergency route: direct the participant to 1177, akutpsykiatri or 112, with no assessment beyond that, consistent with the JF-01 conditions. Reference the employer's routines only for the mechanics of an orosanmälan. Decide this after the Q-08 answer at G0."
+    },
+    {
+      "id": "R8 — JF-03(b); RDR-10 pt 5 `necessity_other`",
+      "objection": "The analyst's emergency default ('nödrätt … one line at SOP signature') treats the ground as the same for every huvudman. It is not. Prop. 2007/08:126 p.202 says that in research with a healthcare authority as huvudman, hälso- och sjukvårdssekretessen is transferred to the research activity. OSL 25 kap. 12 § p.1 (under-18s, to another healthcare authority or socialtjänst) and 25 kap. 13 § (the individual cannot consent) then give statutory breakers. Under KI, with 24 kap. 8 § and 10 kap. 27 § excluded, only consent or the general nödrätt remains. Art. 9(2)(c) applies only where the person is incapable of consenting.",
+      "evidence": "prop-2007-08-126 (on file) lines 9953–9961: 'Vid annan forskning som bedrivs med en hälso- och sjukvårdsmyndighet som huvudman överförs hälso- och sjukvårdssekretessen till forskningsverksamheten'. OSL consolidated, 25 kap. 12–13 §§. OSL 10 kap. 27 § second paragraph.",
+      "recommended": "assume-default stays. The jurist's one line must also state which secrecy rule applies to the study records under the chosen huvudman (24 kap. 8 § or transferred 25 kap. 1 §). The `necessity_other` legal-ground code list then holds the matching statutory breaker or 'nödrätt', fixed per huvudman at G3."
+    },
+    {
+      "id": "R9 — RDR-10 pt 3; REQ-SAF-004 (SLA via the ops alert channel)",
+      "objection": "The claimed saving is already in the plan: §7 routes both `dispatch_alarm` and `safety_queue_sla` through the same SMTP relay to named addresses. 'Use the ops channel' must not be read as sending the SLA counts to the operator. `dispatch_alarm` 'pages the operator' (WP04-T04), and the operator is Klara ops staff with no study role, who must stay out of study work (Q-03; RDR-21 pt 3). If the recipients are merged, an unread distress item can sit while only ops staff are alerted (RSK-05).",
+      "evidence": "implementation-plan.md §7 sub-processor row 'Operator and clinician-team notifications (`dispatch_alarm`, `safety_queue_sla`) … to named staff addresses'. WP04-T04 'pages the operator'. RDR-10 pt 3 'notifies the clinician team'.",
+      "recommended": "keep as planned: same relay, separate recipient lists, SLA to the clinician team and its deputy only. Count no effort saved."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "S1 — JF-01 core (legal-opinion)",
+      "objection": "Before any jurist time, existing practice may already answer this. The PI's own group runs research-only digital interventions: Hentati et al. 2025, cited in the application (NCT05826002), and the non-randomised digital sleep self-care pilot NCT04771234 in the external dossier. Linköping's research-only guided ICBT trials (Iterapi, participants recruited from the public via study.nu, psychology-student therapists supervised by licensed psychologists) are standard practice. How those trials handled journaling of therapist messages and participant login, under the same kind of huvudman, is a fact one PI meeting can supply. The analyst's 'no practice found' reflects what public web pages show, not what the PI knows.",
+      "evidence": "Internal dossier entry 'PI group's earlier SMS practice' (confirm-fact proposed). WebSearch 2026-12-10 (standard): Iterapi/Linköping results, e.g. https://www.iterapi.se/sites/trabee/media/file/TRAbee-samtycke.pdf and https://liu.se/forskning/forskningsgruppen-for-internet-halsa-och-klinisk-psykologi; WebFetch of www.iterapi.se failed because the host is outside this session's allowed network (it would need allowing in the network settings). KI BDD pages, e.g. https://ki.se/cns/forskning/centrum-for-psykiatriforskning/david-mataix-cols-forskargrupp/forskningspersonsinformation-for-vardnadshavare, show journal routines only where the study runs inside BUP care.",
+      "recommended": "confirm-fact first, in the same G0 meeting as Q-08. Ask the PI how the group's prior research-only trials documented therapist feedback and gave participants access to it, and whether the huvudman accepted that. If a matching precedent under the same huvudman exists, assume-default and record it. The narrowed legal-opinion (including R1/R3 scope) is commissioned only if no precedent matches."
+    },
+    {
+      "id": "S2 — PROC-reauth-before-feedback (plan §7.6; roles memo §9)",
+      "objection": "The analyst keeps a new per-session step-up flow, re-authenticating if the last MFA is older than 30 minutes. That is still a flow to build and test. No law or REQ row requires it: §7.6 is plan text only, and REQ-SEC-011 does not list it. Staff sessions already have MFA at login, a 60-minute idle and 8-hour absolute timeout, SameSite=Strict and Origin checks. The remaining purpose, attributing each send to the named clinician on a shared workstation, is met just as well by a shorter idle timeout for accounts holding `feedback.send`, which is one config value.",
+      "evidence": "implementation-plan.md WP02-T06 ('DB-backed sessions (8 h absolute, 60 min idle)'); REQ-SEC-011 text; REQ-DAT-001 already covers export re-authentication.",
+      "recommended": "cut the feedback step-up flow. Set a shorter idle timeout (for example 15 min) on sessions with `feedback.send`. Keep re-authentication for exports (REQ-DAT-001). This is an owner decision on §7.6; no non-negotiable is touched."
+    },
+    {
+      "id": "S3 — RDR-10 pt 5 'one safety.event table'",
+      "objection": "The claimed saving does not exist. Append-only plumbing is generic: WP02-T03 adds the triggers and one generic test over the ledger list, which already includes `safety.*`. Merging three narrow tables into one table with a kind discriminator, nullable kind-specific columns and CHECK constraints makes the 'no free-text columns' schema test and the CONSORT harms export (ascertainment_source applies only to harm) harder, not easier.",
+      "evidence": "implementation-plan.md WP02-T03: 'with a generic test over the ledger list. The ledger list includes … `safety.*`'; §8 `safety` schema row.",
+      "recommended": "cut the proposal. Leave the table layout to the implementer and spend no plan edit or RDR text on it."
+    },
+    {
+      "id": "S4 — REQ-SCH-008; WP09-T06; F-19 (crossover hold and 7-day pre-start worklist)",
+      "objection": "The analyst keeps a dedicated clinician-initiated hold, a SafetyContact link, a deviation, a 7-day worklist view inside the I-05 opacity test and an IPS tier-B row. An existing service covers the same safety need: after a safety contact, the participant can ask to pause (`pause_program_sms`, a tier-B action at the participant's request, RDR-15), recorded by staff with a deviation. The function is RCT-only, so nothing is lost by deciding later from pilot experience.",
+      "evidence": "RDR-15 pt 2 scopes (`pause_program_sms` 'Offered on the self-service page, by staff …'); IPS F-19 row; REQ-SCH-008 text.",
+      "recommended": "defer to G4 (rct-1.0 freeze). Trigger: the PI states in the RCT safety SOP that clinicians must be able to postpone a crossover without the participant's request. Otherwise cut it and use staff-recorded pause plus a deviation."
+    },
+    {
+      "id": "S5 — REQ-DEV-003 (in-system PI classification rows)",
+      "objection": "The analyst keeps `ops.deviation_assessment` with its own capability, UI action and append-only rows. The PI's major/minor classification is already made in an offline weekly review (WP20-T05). It can be recorded in the TMF deviation log keyed by deviation ID from the export. CONSORT items 10 and 22b need the deviations and their classification reported, not stored in the platform.",
+      "evidence": "WP20-T05 'Weekly deviation review with PI classification rows'; REQ-DEV-003; SRC-GUIDE-05 items cited.",
+      "recommended": "simplify. Keep `ops.deviation` (REQ-DEV-001/002). Move the PI classification to the offline TMF log, keyed by deviation ID, and drop `ops.deviation_assessment` and its capability. Saves about 0.5–1 dev day."
+    },
+    {
+      "id": "S6 — gapsInPlan 'contact.reveal capability'",
+      "objection": "The gap is real: no study role other than the coordinator is shown to see a phone number. But a new capability with its own reveal audit is more than the gap needs. The participant-detail route is already a patient-data access that writes an audit row (REQ-AUD rows). It can show the phone number to `study_clinician` behind the existing role × route matrix, or the SOP can have the clinician get the number from the coordinator.",
+      "evidence": "Roles memo §9 (study_clinician sees raw data in queue and composer only; coordinator calls); REQ-STU-003 capability matrix.",
+      "recommended": "simplify. Add phone display to the study_clinician participant-detail view under the existing audited route, with no separate `contact.reveal` capability. Make sure it also works for withdrawn participants (see missed items)."
+    },
+    {
+      "id": "S7 — Q-32 (huvudman-decision)",
+      "objection": "Nothing in the system depends on it: the instrument framework captures any added instrument raw. The default (none) is already written in Q-32, and SPIRIT/CONSORT need only a protocol statement. Labelling it a huvudman-decision puts a decision item on the G2 list for a protocol choice the PI makes when writing the protocol anyway.",
+      "evidence": "Q-32 row 'None added …'; RDR-10 pt 5 (15.1 handled in the protocol).",
+      "recommended": "assume-default 'none', recorded in the protocol. Before any added instrument goes into the release, the PI checks it against REQ-SAF-008."
+    }
+  ],
+  "missedItems": [
+    "RDR-12 pt 5 / REQ-ELG-001 / Q-07, acute-risk eligibility method: the platform may hold no suicide or self-harm items (REQ-SAF-008), so the post-consent acute-risk criterion must be assessed through a clinician contact with every consented participant (about 200+ including screen failures, matching the structured-interview practice in external entry E-15). This is the largest clinician workload after feedback. It is missing from the analyst's clinician-hours gap, and it is JF-01(d) itself, so its method needs a PI decision (protocol) before G2.",
+    "RDR-12 pt 3 / plan §9.2, pre-consent call: the call is made by a 'PI-delegated researcher' (a coordinator), not a clinician. If acute risk comes up, nothing describes how a non-clinician hands over: direct to 112/1177, and/or a warm handover to a clinician outside the system with nothing stored. Safety-SOP item; no build.",
+    "F-21 / plan §9 `stopp_confirmation`: the confirmation text content is unspecified. After `leave_study` no other SMS is dispatched (RDR-15 invariant), so the RDR-04 receipt with crisis numbers does not go out. A 'Stopp. Jag orkar inte mer' therefore gets a bare confirmation. Add a fixed crisis line to the STOPP confirmation text. This is fixed text sent only on recognised STOPP, so it stays tier A and is the same for everyone.",
+    "RDR-15 pt 2 `leave_study` means 'no further contact or collection'. A clinician safety call after a distress STOPP therefore needs wording in the EPM-approved adult and youth information texts (G2), not only an SOP note as the analyst's gap says. The participant-detail phone view (S6) must stay reachable for withdrawn participants.",
+    "RDR-13 pt 6 `isMinor` is recomputed daily but is not shown where clinicians act: the queue metadata is study code, first name, phase/day and item age (RDR-10 pt 2), and the composer shows raw blocks. A clinician reading a distress message cannot see whether the orosanmälan duty (under 18) applies. Show an under-18 flag (non-content metadata, outside I-05) on the review-item detail and the composer header.",
+    "RDR-04 receipt / IPS §2 line 43 / REQ-INT-012: crisis numbers are marked 'to be verified' (112, 1177, Självmordslinjen 90101). Verifying them before the pilot-1.0 freeze is a confirm-fact. The PI also decides whether the youth texts and crisis block add a youth line such as Bris (116 111) for 16–17-year-olds; that is a text change only, behind EPM approval.",
+    "REQ-FBK-001 / REQ-STU-002 require a recorded legitimation for `feedback.send`. The application says 'en kliniker', with a doctoral student whose remaining time is financed 'externt/kliniskt' (p.9). Confirm-fact with the PI, together with Q-08, on who will send feedback and whether every sender holds a legitimation. Otherwise the gate blocks the planned staffing, or an unlicensed sender needs a changed delegation rule.",
+    "The analyst's gap 'T2–T4 monitoring scope is unstated' is mis-stated. RDR-10 pt 1 / REQ-SAF-001 already create a review item for every assessment submission, including T2–T4 in both arms, under the 2-working-day SLA, and arm symmetry matters for harms ascertainment. What is actually missing is the clinician staffing for 2028–2029 review: the G5 rota covers only summer 2028 and summer-2029 inbound and follow-up cover."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "PC-01",
+      "claim": "Socialstyrelsen 2026 handbook: healthcare authority staff must report 'oberoende av om deras verksamhet riktar sig till barn eller inte'.",
+      "holds": true,
+      "note": "Verified in Socialstyrelsen-2026-4-10193_Anmala-oro-for-barn-handbok.txt (on file), 'Hälso- och sjukvården och tandvården' section, p.18–19."
+    },
+    {
+      "id": "PC-02",
+      "claim": "Socialstyrelsen handbook: 'Varje myndighet behöver själv bedöma om den verksamhet man bedriver berör barn och unga'.",
+      "holds": true,
+      "note": "Verified, p.24 ('Andra myndigheter vars verksamhet berör barn och unga'). For KI this leaves coverage to KI's own assessment."
+    },
+    {
+      "id": "PC-03",
+      "claim": "JF-04 riskNote: 'Over-reporting is the safe side.'",
+      "holds": false,
+      "note": "Handbook p.28: only those obliged under 19 kap. 1 § report 'utan hinder av sekretess' (OSL 10 kap. 28 §). The 19 kap. 4 § uppmaning does not break secrecy, and OSL 10 kap. 27 § excludes 24 kap. 8 §. A non-obliged researcher's report can breach secrecy."
+    },
+    {
+      "id": "PC-04",
+      "claim": "Dataskyddslagen 4 kap. 3 § covers data 'som behandlas enbart för forskningsändamål'.",
+      "holds": true,
+      "note": "Verified in SFS-2018-218 consolidated text (lines 341–344), Lag (2018:2002)."
+    },
+    {
+      "id": "PC-05",
+      "claim": "Prop. 2017/18:298 pp. 194–195: drafted so that 'det tydligare framgår att användningsbegränsningen gäller personuppgifter som enbart behandlas för forskningsändamål'.",
+      "holds": true,
+      "note": "Verified (prop-2017-18-298 on file, auto-2026-12-10b, författningskommentar). The same passage defines vital interests as 'av avgörande betydelse för den registrerades liv' and removes the consent exception."
+    },
+    {
+      "id": "PC-06",
+      "claim": "Declaring intervention delivery and safety as separate purposes settles JF-23 without a legal opinion.",
+      "holds": false,
+      "note": "The separate purpose needs its own Art. 9 basis. Dataskyddslagen 3 kap. 5 § (9(2)(h)) ties to hälso- och sjukvård, which conflicts with the JF-01 research default; 3 kap. 3 § (9(2)(g)) is the alternative. JF-23 a) itself flags '9.2 h … jfr JF-01'."
+    },
+    {
+      "id": "PC-07",
+      "claim": "Prop. 2007/08:126 pp. 202–203: whether research and care are separate branches 'beror dock på hur verksamheten hos myndigheten i fråga har organiserats', so the JF-01 answer turns largely on how the huvudman organises the activity.",
+      "holds": false,
+      "note": "The quote is accurate (lines 9953–9967), but it concerns whether research and care are separate verksamhetsgrenar for secrecy, not whether feedback is care. The same page says research with a healthcare authority as huvudman inherits hälso- och sjukvårdssekretess."
+    },
+    {
+      "id": "PC-08",
+      "claim": "HSLF-FS 2016:40 1 kap. 1 §: applies 'då vårdgivare behandlar patienters personuppgifter i verksamhet som omfattas av 1 kap. 1 § patientdatalagen'.",
+      "holds": true,
+      "note": "Verified (consolidated text on file, line 224). Also 3 kap. 15 § 2 requires MFA for any electronic access or utlämnande, and the 16 § exemption covers only 15 § 1. This is wider than the read page."
+    },
+    {
+      "id": "PC-09",
+      "claim": "OSL 12 kap. 2 § lets an individual lift secrecy with no form requirement; 12 kap. 3 § ties a minor's disposal to age and maturity, with the guardian's role limited to FB 6 kap. 11 §.",
+      "holds": true,
+      "note": "Verified in the OSL consolidated text on file."
+    },
+    {
+      "id": "PC-10",
+      "claim": "journalsystem risk file H5: 'Inga automatiska varningar … Behandlaren ansvarar för tidsenlig granskning'.",
+      "holds": true,
+      "note": "Verified in journalsystem/docs/risk-form-scoring.md §5.3."
+    },
+    {
+      "id": "PC-11",
+      "claim": "journalsystem ISMS A.6.7: 'MFA krävs vid åtkomst över öppna nät (HSLF-FS 2025:57)'.",
+      "holds": true,
+      "note": "Verified in journalsystem/docs/isms-scope.md line 115."
+    },
+    {
+      "id": "PC-12",
+      "claim": "Egenvård's youth notice has a reusable orosanmälan sentence (citation to update).",
+      "holds": true,
+      "note": "The sentence exists (privacy-policy-child-sv.md line 64) but is framed 'Om din terapeut befarar …' and cites the old 'Socialtjänstlagen 14 kap. §1'. Reuse needs a rewrite without the therapy (care) framing."
+    },
+    {
+      "id": "PC-13",
+      "claim": "Application p.5: feedback twice a week 'för att öka följsamhet och säkerhet till mycket låg tidsåtgång'; p.1: 'En kliniker övervakar löpande deltagarnas data'.",
+      "holds": true,
+      "note": "Verified with pdftotext of afa-ansokan-dnr-20260248.pdf. 'Löpande … deltagarnas data' bears on the checklist-week simplification (R6)."
+    },
+    {
+      "id": "PC-14",
+      "claim": "RDR-10 pt 3 excludes checklist weeks from the SLA to avoid burying inbound messages; WP10-T01 checklists are Ja/Nej with no free text.",
+      "holds": true,
+      "note": "Verified in regulatory-decision-records.md RDR-10 pt 3 and implementation-plan.md WP10-T01."
+    },
+    {
+      "id": "PC-15",
+      "claim": "BankID fallback costs about 4–6 weeks (RDR-12 pt 6).",
+      "holds": true,
+      "note": "Verified: 'BankID via Idura is the documented fallback … at about 4–6 weeks of work'."
+    },
+    {
+      "id": "PC-16",
+      "claim": "The plan has no clinician-hours estimate (RSK-13).",
+      "holds": false,
+      "note": "Partly. §6 'Recruitment arithmetic' estimates 300–400 coordinator calls and names clinician time as the binding constraint, but gives no feedback or review hours."
+    },
+    {
+      "id": "PC-17",
+      "claim": "Routing the SLA notification through the ops alert channel saves about 0.5 dev day.",
+      "holds": false,
+      "note": "Plan §7 already routes `dispatch_alarm` and `safety_queue_sla` through the same SMTP relay to named addresses, so there is no saving. Recipient lists must stay separate (R9)."
+    },
+    {
+      "id": "PC-18",
+      "claim": "Three safety tables each carry their own append-only plumbing.",
+      "holds": false,
+      "note": "WP02-T03 applies generic append-only triggers and one generic test over the ledger list, which includes `safety.*`."
+    },
+    {
+      "id": "PC-19",
+      "claim": "External E-16: in BUP/KI research inside care, staff journal as usual in the care provider's journal.",
+      "holds": true,
+      "note": "WebSearch 2026-12-10 (standard) found KI BDD study pages run with BUP stating that clinical journal and confidentiality routines are followed (e.g. https://ki.se/cns/forskning/centrum-for-psykiatriforskning/david-mataix-cols-forskargrupp/forskningspersonsinformation-for-vardnadshavare). Snippet level only."
+    },
+    {
+      "id": "PC-20",
+      "claim": "External gap G-1: no public source covers feedback in research-only studies.",
+      "holds": true,
+      "note": "No public source on journaling was found. Research-only guided interventions are common (Linköping Iterapi trials recruited via study.nu, WebSearch 2026-12-10). www.iterapi.se was outside this session's allowed network and needs allowing to read its participant information, so the practice is best obtained from the PI (S1)."
+    },
+    {
+      "id": "PC-21",
+      "claim": "JF-23 existing practice: 'Every Swedish therapist-supported internet-intervention trial uses participant answers to act towards the participant.'",
+      "holds": false,
+      "note": "Unsourced generalisation. The documented examples (BUP, KI BDD) sit inside care under 9(2)(h)/PDL, so they do not show the research-only position the default needs."
+    },
+    {
+      "id": "PC-22",
+      "claim": "Gap: no audited way for a clinician to see a participant's phone number; safety contact after withdrawal is not addressed.",
+      "holds": true,
+      "note": "Roles memo §9 gives study_clinician raw data in queue and composer only. RDR-15: `leave_study` means 'no further contact or collection', and the invariant 'after withdrawal no SMS is dispatched' holds."
+    },
+    {
+      "id": "PC-23",
+      "claim": "Plan §7.6 requires re-authentication before feedback sends.",
+      "holds": true,
+      "note": "Verified ('Re-authentication is required before feedback sends and exports'). No REQ row or legal source backs the feedback part (S2)."
+    }
+  ]
+}

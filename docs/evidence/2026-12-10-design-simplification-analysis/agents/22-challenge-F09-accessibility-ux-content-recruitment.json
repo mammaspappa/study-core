@@ -1,0 +1,269 @@
+{
+  "riskObjections": [
+    {
+      "id": "R1",
+      "objection": "REQ-OPS-013 / WP20-T06: the proposed `wget --warc-file` capture does not produce an approved archive format. The proposal itself is still correctly marked as an owner decision under the archive-rules non-negotiable.",
+      "evidence": "ARK 2026/92 §7.3–7.4 (manual/region-stockholm-ark-2026-92-…pdf, pdftotext): it approves 'WACZ 1.1.0, 1.1.1' and 'WARC 1.1 (.warc, .warc.gz) … ISO 28500:2017'. I tested GNU Wget 1.21.4 on 2026-12-10 against a local page in the scratchpad. Every record header in the output reads 'WARC/1.0' (6 of 6). wget therefore writes a version ARK 2026/92 does not list, so the claim 'no new tool is needed' does not hold.",
+      "recommended": "robust-design. Use a capture tool whose WARC/1.1 or WACZ 1.1.x output is validated, for example warcio set to WARC version 1.1, or a WACZ-producing crawler. Add a CI check on the 'WARC/1.1' header. Alternatively, confirm-fact in the samråd that Regionarkivet accepts WARC/1.0. Keep the token-page part flagged as 'owner decision needed: touches archive rules' (CLAUDE.md), with the archive check in its CHG."
+    },
+    {
+      "id": "R2",
+      "objection": "JF-10 (c, d) robust-design rests on the premise that 'no study page, no insights, no audience tools' means no Art. 26 arrangement arises. That premise is doubtful. A paid targeted ad by itself probably makes the controller a joint controller with the platform for the targeting step.",
+      "evidence": "EDPB Guidelines 8/2020 on the targeting of social media users (v2.0, adopted 2021-04-13; https://www.edpb.europa.eu/documents/guideline/guidelines-82020-on-the-targeting-of-social-media-users_en). Secondary summaries retrieved by WebSearch on 2026-12-10 (https://www.wsgr.com/en/insights/edpb-issues-guidelines-on-social-media-targeting-under-gdpr.html; https://www.mishcon.com/news/new-edpb-guidelines-on-targeted-advertising-to-social-media-users?publication=6701) say that an advertiser choosing age or location criteria is a joint controller with the platform. These are not on file and not in the source register (SRC-GUIDE-11 covers only C-210/16, C-40/17 and C-287/26). The cost of a wrong default is notice and DPIA text only, with no system change.",
+      "recommended": "Keep the system rules: no page, no insights, no audiences, no pixel. Change the handling of (c) to a confirm-fact with the controller's DPO: how does its standard practice treat targeting by an advertiser as a joint controller, and what notice sentence does it use? Do not cut W-17 on the 'no new arrangement' premise. Hand it to the controller's DPO with the same e-mail. A legal opinion is still not needed."
+    },
+    {
+      "id": "R3",
+      "objection": "The JF-10 fallback 'if 16–17 recruitment falls short, the PI may widen paid targeting to 16–25' treats a widening during recruitment as cheap. It is not.",
+      "evidence": "Changed targeting or ad material after approval needs an ändringsansökan (EPM-FAQ-behover-jag-ansoka-om-andring.txt: 'nytt eller förändrat annonsmaterial'; decision within 35 days per the dossier) and is a Kritisk-Studie change of the RDR-12 pt 9 rule set. Plan §6 recruitment arithmetic: 'the target path has no slack', with the latest G5 ≈2028-02-22. Commission C/2025/5519 para 69(b)(g) (RDR-12 pt 9) lets platforms restrict mental-health-related ads shown to minors, so reach is not assured even after widening.",
+      "recommended": "huvudman-decision by the PI at G4 entry, based on the RSK-22 arithmetic and the statistician's 16–17 answer (Q-16): either 18–25 or 16–25 by age and location only. Write the choice into the RCT application and the departures row from the start. Do not keep a widening during recruitment as the fallback."
+    },
+    {
+      "id": "R4",
+      "objection": "Interest form (REQ-ENR-002 / WP08-T07): the proposed G4 decision 'from pilot self-referral volume and conversion' has no evidence base. Adding a form after RCT approval also costs an amendment and touches the intended-purpose statement.",
+      "evidence": "The pilot runs no paid ads (RDR-12 pt 1: 'industry and social-partner channels only distribute study information'), so pilot volume says nothing about how ad clicks convert. A form is new material that reaches research subjects and carries its own Art. 13 notice, so it would need an ändringsansökan. Intended-purpose statement row F-14 names 'the RCT interest page'. The statement is signed at G2 and re-confirmed at G3 (§6), and adding or re-scoping a function later hits the T19 'Revisit if' rule.",
+      "recommended": "robust-design. Put the form text and its notice in the RCT ethics application at G4 as an approved option, and word F-14 as 'static study page; optional interest form' before the statement is signed. Build the form only if Q-16 confirms paid ads, so it can go live at G5 without an amendment. If no paid ads run: cut the form."
+    },
+    {
+      "id": "R5",
+      "objection": "The proposed static study page from the pilot onward is scheduled 'by G3', but its text reaches prospective subjects. It must therefore be in the G2 pilot ethics pack, otherwise it needs an ändringsansökan.",
+      "evidence": "EPM-medicintekniska-produkter.txt l.16: 'Information som når försökspersoner, exempelvis försökspersonsinformation, annons eller enkät, ska bifogas ansökan.' EPM-vanliga-fragor_all-FAQ.txt l.822 lists 'Forskningspersonsinformation, annons och samtycke' as typical attachments. G2 is 2027-03-31.",
+      "recommended": "Keep the simplification, and add the page text (information summary, contact routes, notice, statement link) to the G2 pack (WP19-T07) and to the frozen pilot-1.0 release."
+    },
+    {
+      "id": "R6",
+      "objection": "Replacing the external WCAG audit with an own review (egen granskning) is lawful, but as written it has three holes. The controller's own policy is unchecked. The independent reviewer is unnamed in a team where the owner builds everything. The review sample is undefined, although the hardest patterns are licensed instrument grids and consent ticks.",
+      "evidence": "Digg-skapa-en-tillganglighetsredogorelse.txt l.37 confirms 'Utvärderingsmetod (till exempel egen granskning eller granskning av extern part)'. A WebSearch on 2026-12-10 confirms that KI's statement rests on internal testing (https://ki.se/om-ki/tillganglighet-for-kise-utbildningkise-nyheterkise-och-medarbetarekise). Neither the Region nor KI e-service accessibility policy is on file. System description v1.0 l.79 promises 'extern granskning' and field SB-44 'Extern tillgänglighetsgranskare'.",
+      "recommended": "simplify as proposed, plus a confirm-fact in the same e-mail to the controller's accessibility function: does its policy accept egen granskning for an e-service it is responsible for? Define a WCAG-EM-style sample listing every participant route and state: consent with ticks, the youth insert, each instrument layout, checklist, goal choice, send-time choice, feedback read page, withdrawal and receipt. Name the reviewer by G2. Rewrite system description l.79 and SB-44 before submission."
+    },
+    {
+      "id": "R7",
+      "objection": "The default 'the controller publishes the statement on its own site' sends participants from every token page to an external site that runs analytics. It also makes every release re-date depend on the controller's web team.",
+      "evidence": "§7.6 sets Referrer-Policy no-referrer on token pages, so the token does not leak, but REQ-PRV-002 keeps participant hosts free of trackers and the controller's site is not. Digg (l.127): an e-tjänst statement may need updating 'vid varje produktionssättning'. Digg (l.85): the link must be on the start page or on every page, for example in a footer.",
+      "recommended": "robust-design. Host the statement as a first-party static page (/tillganglighet) on the participant or link host, re-dated in the same release. Only its feedback-function link points to the controller's existing form, so the confirm-fact reduces to that one URL."
+    },
+    {
+      "id": "R8",
+      "objection": "The two-segment SMS arithmetic uses the total budget. The SMS budget is set per year, and most traffic falls in 2028.",
+      "evidence": "Plan §5 and the application p.10: SMS traffic 5 000 / 15 000 / 5 000 kr per year. In 2028 the RCT sends about 160×28 daily messages, 160×8 feedback messages and about 800 assessment links, roughly 6.5k messages. At two segments that is about 13k segments, so the price ceiling is ≈1.15 kr per segment, not ≈1.4. Q-30 and WP10-T03 still say 'both footers fit one GSM-7 segment'.",
+      "recommended": "simplify, made robust: keep one segment for the 28 daily programme SMS (the bulk), and allow at most two segments only for low-volume templates (consent, allocation notice, assessment, admin). Keep the GSM-7 charset test. Confirm the 46elks price against the 2028 line, and align Q-30, RDR-06 and WP10-T03."
+    },
+    {
+      "id": "R9",
+      "objection": "Putting the full Art. 13 notice inside the EPM-approved information text ties every routine GDPR update to the approved text and its amendment assessment.",
+      "evidence": "The EPM support template does carry a GDPR section (EPM-Stodmall-forskningspersonsinformation_2026-07.txt l.115–130: rights, erasure limitation, DPO, complaint to IMY). But items that are still open or may change are notice content: the retention criterion before a gallringsbeslut (Q-17(b)), the recipients of the pseudonymised datasets, and the contact point. EPM FAQ: the huvudman assesses whether a change needs an ändringsansökan, and §13 makes participant-text changes Kritisk-Studie.",
+      "recommended": "simplify as proposed: one base text plus a youth insert, with the template's GDPR core inside. Keep the items that may change (recipients, retention criterion, sub-processor categories) on a controller-maintained notice page that the text links to. The consent record hashes the base, the insert and the notice version. Rewrite the G3 criterion 'Adult and youth notices published'."
+    },
+    {
+      "id": "R10",
+      "objection": "Swedish-only (JF-12 d): the default is fine, but one of its practice citations does not support it, and EPM's own wording is stricter than the analyst conveys.",
+      "evidence": "Digg-skapa-en-tillganglighetsredogorelse.txt l.121 ('inget lagkrav att ha redogörelsen på något annat språk än svenska') concerns the language of the statement, not of the service. EPM-vanliga-fragor_all-FAQ.txt l.1428: communication 'på ett språk som personen verkligen behärskar, i normalfallet personens modersmål'. l.1729: communication with research subjects 'alltid måste ske på det språk som dessa har som modersmål'.",
+      "recommended": "assume-default stands. Word the criterion 'behärskar svenska i tal och skrift', justify it in the application (validated Swedish instruments, Swedish-speaking clinicians, frozen content), and drop the Digg citation. For CONSORT, allow one coded, non-health pre-consent ineligibility reason (age, not in retail, language), never a reason for declining (REQ-ENR-003 intent)."
+    },
+    {
+      "id": "R11",
+      "objection": "JF-12 (c): deleting the BankID note from WP17-T02 loses the check for a path the plan still keeps as a fallback.",
+      "evidence": "RDR-12 pt 6: 'BankID via Idura is the documented fallback if the ethics decision demands stronger identity, at about 4–6 weeks of work.' DOS-lagen 11 § (Digg kap. 6 l.79): service under third-party control is accessible 'så långt det är möjligt'.",
+      "recommended": "robust-design. Replace the note with one conditional line: if the RDR-12 pt 6 fallback is activated, the third-party step is assessed under 11 § and named in the statement. No other work."
+    },
+    {
+      "id": "R12",
+      "objection": "Staff web outside DOS-lagen: correct as far as Digg goes, but the analyst omits the duties that still apply. The 'internal system' label also fits less cleanly when staff come from several organisations.",
+      "evidence": "Digg kap. 6 l.45: internal systems are not covered, 'Men … Det finns regler om detta i diskrimineringslagen och arbetsmiljölagen.' Staff-web users span the processor's operator, the clinicians' employer and the researchers of the controller (Q-08, Q-23).",
+      "recommended": "keep 'no audit, no statement' for staff web. Record the diskrimineringslagen and arbetsmiljölagen baseline, and add a keyboard and zoom smoke check to the existing route tests. If supervision or a staff member asks, an own review takes about one day."
+    },
+    {
+      "id": "R13",
+      "objection": "Q-16 confirm-fact 'if no paid ads, drop the ad workstream': dropping a committed phase-2 channel is a recruitment and power risk, not only a documentation choice.",
+      "evidence": "SRC-APP-20: phase 2 'kompletteras … med riktad annonsering i sociala medier'. Plan §6: the target path 'has no slack'. RSK-22. The funder-notification question (JF-13, Q-25) is open.",
+      "recommended": "Keep the confirm-fact, but record the PI's no-ads decision together with the RSK-22 arithmetic and the fallback channels in the RCT application, and raise it in the Afa contact (Q-25), not only in the departures row."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "S1",
+      "objection": "The pilot needs no separate recruitment host. Building a static study page on a second participant domain by G3 duplicates existing institutional practice.",
+      "evidence": "Research principals already publish recruitment pages on their own sites (dossier: KI 'research subjects wanted' pages, news.ki.se). The pilot runs no ads (RDR-12 pt 1). The statement can sit first-party on the link host (R7). The plan itself is inconsistent: §7.6 'Two neutral hostnames: participant/link and staff' versus RDR-21 pt 6 'One recruitment/information host and one short SMS-link host'.",
+      "recommended": "defer. For the pilot, the study information page is the controller's standard research-recruitment page, and its text goes in the G2 pack (R5). Defer building the recruitment host (vhost, DNSSEC/CAA, web capture, its own accessibility sample) to G4, triggered by Q-16 confirming paid ads or the form being adopted. Registering the domain at G0 is still cheap (Q-24) and keeps its history. Align RDR-21 pt 6 with §7.6."
+    },
+    {
+      "id": "S2",
+      "objection": "JF-12 (b) / Q-15 confirm-fact on who publishes the statement and where can become a robust-design. Only one URL needs the controller.",
+      "evidence": "Digg l.85 and l.49: the statement must be reachable from every page, and its feedback function must be, for example, a form. Phone or e-mail alone is not enough. Karolinska Universitetssjukhuset already has an 'Anmälan om bristande tillgänglighet' form, and KI has its own (dossier and analyst).",
+      "recommended": "robust-design. Use a first-party /tillganglighet page on the link host (see R7). Add one line to the e-mail the analyst already plans: 'which feedback-form URL should the statement link to?'"
+    },
+    {
+      "id": "S3",
+      "objection": "The shared PDF/A pipeline should not switch PDF/A on only for a Region huvudman. The switch adds a configuration branch and saves nothing.",
+      "evidence": "The pipeline is built either way (WP10-T04, F-23 consent record, WP18-T10). PDF/A is also a searchable PDF, which is what EPM asks for ('separata sökbara PDF-filer', EPM-medicintekniska-produkter.txt l.16). A KI huvudman would also archive under Riksarkivet rules, which favour long-term formats (plan §6, SRC-LAW-25).",
+      "recommended": "robust-design: always render PDF/A, with no huvudman switch."
+    },
+    {
+      "id": "S4",
+      "objection": "Re-dating the statement at every release activation and re-running the manual checklist as a new G5 criterion adds process beyond what Digg asks.",
+      "evidence": "Digg l.127 says an update 'kan innebära … vid varje produktionssättning', and for a mostly static site 'åtminstone en gång per år'. Content is frozen per sub-study: pilot-1.0 and rct-1.0, plus rare CHGs.",
+      "recommended": "simplify. Re-date the statement only when a release changes participant templates or routes, plus once a year in WP20. Fold the RCT-page accessibility re-check into the rct-1.0 OQ checklist (WP18), not a new G5 entry criterion."
+    },
+    {
+      "id": "S5",
+      "objection": "The HTML validator for 4.1.1 Parsing can be a non-blocking CI job, not a gate.",
+      "evidence": "EN 301 549 V4.1.1 (on file), 9.4.1.1: 'Void … In WCAG 2.2 [4], this criterion has been removed, because the accessibility problems it was intended to prevent \"either no longer exist or are addressed by other criteria\".' Server-rendered, auto-escaped templates (§7.4) make parse errors rare. V3.2.1 still lists 9.4.1.1 Parsing, so keep the check, but cheaply.",
+      "recommended": "simplify. Run the validator as a non-blocking CI report, and treat it as blocking only in the G3 review run."
+    },
+    {
+      "id": "S6",
+      "objection": "The JF-10 (a, b, e, f) ad rule set and the 'ads accessibility' gap can stay with the controller's communications function. They do not need new plan text.",
+      "evidence": "DOS-lagen 11 § (Digg kap. 6 l.79–89): social media is service under third-party control, accessible 'så långt det är möjligt'. That is standing practice for any authority's communications team.",
+      "recommended": "assume-default. Add one line to the ad checklist: 'alt text and captions per the controller's standard social-media practice'. Nothing more."
+    }
+  ],
+  "missedItems": [
+    "The plan disagrees with itself on the number of participant hosts: §7.6 says 'Two neutral hostnames: participant/link and staff', while RDR-21 pt 6 says one recruitment/information host plus one short SMS-link host, plus staff. The analyst's 'keep two participant hosts' item does not notice this.",
+    "Intended-purpose statement F-14 names 'the RCT interest page'. Any form or no-form decision must be reflected in F-14 before the statement v1.0 is signed at G2, or a later change hits the T19 'Revisit if' rule.",
+    "REQ-WDR-003, the self-service withdrawal page, needs WCAG 3.3.4 confirm-or-undo (Digg kap. 7 'Begriplig': legally significant acts must be possible to undo, checked in advance or confirmed). The fix is one confirm step with no code and no reason (EPL 19 §), or reliance on `wdr.reinstatement`. The analyst's checklist names only consent.",
+    "REQ-ASM-003 'no resubmission' makes checklist and questionnaire submissions final for the participant. Under 3.3.4 (modifying stored data), either add a review step before submit or document that correction runs only through staff invalidation (REQ-ASM-004).",
+    "If the interest form is built: a minimum fill time can silently reject legitimate users who fill the form by autofill, which the 1.3.5 autocomplete tokens the analyst recommends make fast. The honeypot field must also be hidden from assistive technology (aria-hidden, tabindex=-1, autocomplete=off). Set and test both.",
+    "WCAG 2.4.11 Focus Not Obscured: the crisis block and footer must not be sticky, or they can cover the focused control on phones. Add this to the WP17-T02 checklist.",
+    "Call script (WP08 Human): when staff call a number entered by a form, or by a third party pretending to self-refer, the first sentence must not reveal the stress and sleep study topic until the person confirms they asked to be contacted. 'Sends no SMS' does not close this harassment vector.",
+    "Stale 'EN 301 549 not on file' wording also appears in JF-12 Bakgrund ('standarden finns inte i underlaget') and in the G0 pack (g0-beslutsunderlag.md l.746), not only in SRC-LAW-06.",
+    "System description field SB-44 ('Extern tillgänglighetsgranskare') must be renamed together with the l.79 'extern granskning' wording if egen granskning is adopted.",
+    "Relaxing the segment rule needs aligned wording in Q-30 ('both footers fit one GSM-7 segment'), WP10-T03 and the WP10 Acceptance ('one-segment template tests'), and RDR-06.",
+    "REQ-OPS-013 requires 'WARC 1.1 or WACZ 1.1.x', but no tool or validation step for that version is named anywhere (see R1).",
+    "The Q-29 frozen feedback phrase bank and the neutral feedback SMS wording (REQ-FBK-002) are participant-facing content the analyst does not place. The terminology lint scope (RDR-06 pt 5: content, SMS templates, i18n) does not say whether the phrase bank is linted, and they are not in the content-review or co-design path.",
+    "Q-24: even if a recruitment-host build is deferred, its domain should still be registered at G0, so that it builds history (RSK-17) and can be named in the information texts."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "P1",
+      "claim": "Digg kap. 6: internal web-based systems are not covered by DOS-lagen, an extranet offered to external parties is covered, and social media are third-party-controlled solutions under 11 §.",
+      "holds": true,
+      "note": "Digg-rattslig-vagledning-kap-6…txt l.45, l.49 and l.79–89 say this. l.45 adds that diskrimineringslagen and arbetsmiljölagen still require accessible internal systems, which the analyst omits (R12)."
+    },
+    {
+      "id": "P2",
+      "claim": "Digg kap. 8: traditional outsourcing does not escape the act.",
+      "holds": true,
+      "note": "kap-8 l.123: 'således omfattas inte traditionell utkontraktering av undantaget'."
+    },
+    {
+      "id": "P3",
+      "claim": "Digg 'Skapa en tillgänglighetsredogörelse': egen granskning is an accepted evaluation method; the statement is linked from the start page or every page (footer); phone and e-mail are not enough as the feedback function; an e-tjänst statement is updated at each production deployment.",
+      "holds": true,
+      "note": "l.37, l.85, l.49 and l.127. The update rule is softer than stated: it 'kan innebära' an update at each produktionssättning (S4)."
+    },
+    {
+      "id": "P4",
+      "claim": "Digg's FAQ supports Swedish-only: there is no legal requirement for other languages.",
+      "holds": false,
+      "note": "l.121 concerns the language of the accessibility statement, not of the service or the eligibility criterion. EPM all-FAQ l.1428 and l.1729 are the relevant sources and are stricter (R10)."
+    },
+    {
+      "id": "P5",
+      "claim": "EPM FAQ: information should be in a language the person understands, primarily their mother tongue, and a Swedish version is submitted.",
+      "holds": true,
+      "note": "EPM-FAQ-vad-ska-informationen-innehalla.txt l.26, verbatim."
+    },
+    {
+      "id": "P6",
+      "claim": "EPM FAQ: information for 15–17-year-olds resembles information for adults.",
+      "holds": true,
+      "note": "EPM-FAQ-barn-och-unga-inkluderas-i-forskning.txt l.52: 'Information till denna åldersgrupp liknar forskningspersonsinformation till vuxna.'"
+    },
+    {
+      "id": "P7",
+      "claim": "The EPM support template already contains the GDPR section.",
+      "holds": true,
+      "note": "EPM-Stodmall-forskningspersonsinformation_2026-07.txt l.115–130 covers rights, the erasure limitation, the DPO and complaints. l.338–340 also requires an insurance section: 'Alla forskningspersoner ska ha ett heltäckande försäkringsskydd'."
+    },
+    {
+      "id": "P8",
+      "claim": "EPM: ads and other information that reaches subjects are attached to the application as searchable PDFs, and changed ad material goes through an ändringsansökan.",
+      "holds": true,
+      "note": "The 'annons … ska bifogas' and 'sökbara PDF-filer' quote is in EPM-medicintekniska-produkter.txt l.16 (an MDR-route page), not the general FAQ the analyst cites. The general FAQ l.822 lists 'Forskningspersonsinformation, annons och samtycke' as attachments, and l.310 covers 'nytt eller förändrat annonsmaterial' in an ändringsansökan. The substance holds."
+    },
+    {
+      "id": "P9",
+      "claim": "EN 301 549 V3.2.1 requires 9.4.1.1 Parsing; V4.1.1 voids it; Digg says the EN standard is not a legal requirement.",
+      "holds": true,
+      "note": "pdftotext of both on-file PDFs: V3.2.1 '9.4.1.1 Parsing'; V4.1.1 '9.4.1.1 … Void … this criterion has been removed'. Digg kap-7 l.51: 'EN-standarden inte är ett lagkrav'."
+    },
+    {
+      "id": "P10",
+      "claim": "Digg kap. 7 names consent actions under 'Begriplig' (confirm or undo).",
+      "holds": true,
+      "note": "kap-7 l.95 also covers 'inhämtande av samtycken'. By the same logic it reaches withdrawal (missed item)."
+    },
+    {
+      "id": "P11",
+      "claim": "journalsystem docs/style-guide.md §11 applies WCAG 2.2 SC 2.5.8 and the contrast rules.",
+      "holds": true,
+      "note": "§11 l.672 (24×24 px, 44×44 on mobile) and §11.1 (contrast). The guide is written for a Tailwind/React UI, so the rules transfer but the code does not."
+    },
+    {
+      "id": "P12",
+      "claim": "Egenvård has Playwright as a dev dependency.",
+      "holds": true,
+      "note": "egenvard/package.json: \"@playwright/test\": \"^1.59.1\"."
+    },
+    {
+      "id": "P13",
+      "claim": "materialguide-sv v1.2 does not exist; Egenvård has v1.1 dated 2026-03-26.",
+      "holds": true,
+      "note": "The materialguide-sv.md header reads 'Version: 1.1, Datum: 2026-03-26'. RDR-06 pt 4 cites v1.2."
+    },
+    {
+      "id": "P14",
+      "claim": "Plan §5: about 8–9k segments against a 25 000 kr SMS budget, so two segments stay inside budget unless the price exceeds about 1.4 kr.",
+      "holds": false,
+      "note": "The segment estimate is in §5. The budget is per year (5 000 / 15 000 / 5 000), and the 2028 RCT year alone gives a ceiling of ≈1.15 kr per segment at two segments (R8)."
+    },
+    {
+      "id": "P15",
+      "claim": "`wget --warc-file` gives an ARK 2026/92-approved web capture with no new tool.",
+      "holds": false,
+      "note": "ARK 2026/92 §7.4 approves WARC 1.1 (ISO 28500:2017) and WACZ 1.1.0/1.1.1. A local test on 2026-12-10 showed that GNU Wget 1.21.4 writes 'WARC/1.0' records (R1)."
+    },
+    {
+      "id": "P16",
+      "claim": "KI's accessibility statement rests on a self-assessment.",
+      "holds": true,
+      "note": "WebSearch 2026-12-10 (https://ki.se/om-ki/tillganglighet-for-kise-utbildningkise-nyheterkise-och-medarbetarekise): internal testing, latest assessment December 2023. Search summary only; the page was not fetched."
+    },
+    {
+      "id": "P17",
+      "claim": "System description v1.0 promises 'extern granskning'.",
+      "holds": true,
+      "note": "system-description/v1.0-utkast.md l.79, plus field SB-44 'Extern tillgänglighetsgranskare'."
+    },
+    {
+      "id": "P18",
+      "claim": "REQ-INT-006 says 'stored encrypted' while WP10-T02 recommends a plain code.",
+      "holds": true,
+      "note": "matrix REQ-INT-006 versus plan WP10-T02 '(recommended: plain code)'. Encrypting, as the analyst recommends, matches the CLAUDE.md invariant that the worker cannot read answer values."
+    },
+    {
+      "id": "P19",
+      "claim": "RDR-12 pt 1: the RCT page sends no SMS, which closes the SMS-pumping vector; ALTCHA needs its own CSP.",
+      "holds": true,
+      "note": "RDR-12 pt 1 and §7.6 ('separate policy for the ALTCHA page'). The no-SMS rule closes pumping, but not the staff-call harassment vector (missed item)."
+    },
+    {
+      "id": "P20",
+      "claim": "The application budget motivation mentions annonsering, but the cost tables have no ad line.",
+      "holds": true,
+      "note": "app.txt l.500 (motivation lists 'annonsering') against the cost rows at l.582–600: only SMS, focus group and ethics applications."
+    },
+    {
+      "id": "P21",
+      "claim": "Meta limits ads to teens to age and location (2023), and Mechler 2022 used 'read, write and speak Swedish'.",
+      "holds": true,
+      "note": "Not checked against the primary pages; these are external search snippets carried over from the dossier. The conclusions do not depend on them: DSA duties sit with the platform, and the language criterion is standard practice."
+    },
+    {
+      "id": "P22",
+      "claim": "Advertiser-only targeting (no page, no insights) avoids joint controllership with the platform.",
+      "holds": false,
+      "note": "EDPB Guidelines 8/2020 v2.0, per WebSearch summaries 2026-12-10 (wsgr.com, mishcon.com), treats age and location targeting as joint controllership. Not on file (R2)."
+    }
+  ]
+}

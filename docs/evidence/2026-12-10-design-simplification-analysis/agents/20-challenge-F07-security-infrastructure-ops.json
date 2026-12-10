@@ -1,0 +1,299 @@
+{
+  "riskObjections": [
+    {
+      "id": "RISK-01",
+      "objection": "RDR-19 pt 5 / I-05 / REQ-MDR-001: the proposed privilege-closure test has a gap for views, so it does not prove value opacity. A view runs with its owner's privileges (security_invoker is false by default), and a migration creates every object as owner_migrate unless it is reassigned. Example: a view sched.v_due, created by owner_migrate over resp.answer and granted SELECT to app_worker, passes all three proposed checks. app_worker has no privilege on resp.answer, and no function is involved. The view still returns answer values. The read succeeds, so the riskNote claim that a missed path 'fails closed as permission denied' is wrong for this case. A trigger on resp.answer that copies a value into a table the worker can read is also missed. This test backs the tier-A response-independence and MDR boundary (REQ-MDR-001), so a gap here is an MDR-scope risk, not just a test gap.",
+      "evidence": "Plan §7.5: queue_owner 'value opacity is proven by the transitive pg_depend test'. RDR-19 pt 5: the closure walks 'views via pg_rewrite' precisely to catch views. REQ-SEC-013 and the WP02-T02 catalogue tests check SECURITY DEFINER functions owned by owner_migrate, not views. REQ-MDR-001 row in the traceability matrix. The analyst's text: 'no code on those paths can read the values, however it is written'.",
+      "recommended": "Owner decision needed: touches I-05 (the worker and the review queue cannot read answer values). Adopt the privilege-closure test only with two added checks. (4) Every view or materialised view that app_worker or queue_owner can SELECT, directly or by inheritance, is owned by queue_owner or has security_invoker=true; no relation they can read is owned by owner_migrate, pub_owner or alloc_owner. (5) The only triggers on resp.answer, inbound.inbound_body and fb.feedback_body are the append-only guards. Change the REQ-DAT-001 export-grants test the same way. Otherwise keep the pg_depend closure."
+    },
+    {
+      "id": "RISK-02",
+      "objection": "REQ-SEC-004/011 (TOTP only, Idura deferred). The claim that TOTP 'makes JF-01 (h) moot for design' is wrong. JF-01(h) does not ask about staff MFA. It asks whether, if feedback or safety contacts count as care, HSLF-FS 2016:40 as amended by HSLF-FS 2025:57 (3 kap. 15 § 2 and 4 kap. 11 §) requires multi-factor authentication for the participant's no-login feedback read link. RDR-05 pt 8 pre-drafts the fallback for that case: an eID/BankID-gated read page, which is the Idura port the analyst defers. Staff TOTP does nothing for it, and the answer is due at G2, before pilot go-live. The dossier entry 'RDR-05 MFA fallback is already met' makes the same mistake.",
+      "evidence": "frågor-till-juridisk-bedömning.md JF-01 h ('kräver HSLF-FS 2016:40 ... flerfaktorsautentisering för läslänken?') and its 'Varför det spelar roll' paragraph. RDR-05 pt 8. HSLF-FS 2016:40 consolidated text on file, 4 kap. 11 §: the individual's own access 'endast tillåts efter att den enskildes identitet har säkerställts genom flerfaktorsautentisering'. RSK-09.",
+      "recommended": "Keep TOTP as the only staff method (simplify). Change the Idura/BankID defer trigger to: 'JF-01(h) answered at G2; if care plus MFA is required, the RDR-05 pt 8 fallback (BankID read page, or feedback through the vårdgivare's channel) becomes a G3 item'. Keep JF-01(h) on the legal order. Also correct the effort estimate: journalsystem's TOTP enrolment UI is dead code, and its ADR 2026-08-06 calls restoring it 'net-new scope'. TOTP enrolment (QR, secret, code entry, recovery) is new UI work, not a port."
+    },
+    {
+      "id": "RISK-03",
+      "objection": "RDR-21 pt 1 (backups at the same provider as the VM). The provider-wide loss case is real and documented. In August 2023 the Danish host CloudNordic lost most customers' data when ransomware encrypted production disks and the primary and secondary backups together, during a data-centre migration. Object Lock is a policy enforced by the provider. It does not protect against compromise, insolvency or contract termination at the provider itself. Losing pilot and RCT data through 12-month follow-up cannot be undone and would invalidate the trial. MCFFS 2026:11 4 kap. 28 § allmänt råd is a minimum ('hårdvara separerad') and says nothing either way about separating providers. A second Swedish provider costs one DPA, one sub-processor row and the same OSL sub-question that already exists for hosting.",
+      "evidence": "RDR-21 pt 1. MCFFS 2026:11 4 kap. 28 § allmänt råd (read in the f07 scratch text). WebSearch 2026-12-10: https://www.bleepingcomputer.com/news/security/hosting-firm-says-it-lost-all-customer-data-after-ransomware-attack/amp/ ; https://www.theregister.com/2023/08/23/ransomware_wipes_cloudnordic ; https://www.techtarget.com/cybersecurity/news/366549773/CloudNordic-loses-most-customer-data-after-ransomware-attack",
+      "recommended": "keep: Object Lock backups at a second Swedish provider (for example the VM at one of GleSYS, Binero, City Network or Bahnhof, the backups at another or at Safespring). This still keeps 'no US-HQ provider' at no extra cost. If the owner still wants one provider: owner decision with Region infosec at G0, plus a copy of each lock dump encrypted to the controller's key and held in the controller's own storage as the last-resort copy."
+    },
+    {
+      "id": "RISK-04",
+      "objection": "REQ-SEC-012 / RDR-15 pt 5 (single KEK). Single KEK with overwrite is defensible, but the proposed feedback-read scheme breaks the key-custody table. Only the worker derives tokens (token-derivation key). web-staff holds neither the token nor that key. app_worker has no SELECT on fb.feedback_body. To encrypt the body under a key derived from the read token, either web-staff must hold the token-derivation key, so a web-staff compromise could mint any participant's link, or the worker must read feedback bodies, which breaks the app_worker grant model. Overwrite-on-erasure must also reach identity.phone_block (Q-36 b), every per-participant inbound copy and any _enc column added later. The gallringsframställan rows A and C and the RDR-15 footprint text refer to the wrapped data key and would need editing.",
+      "evidence": "Plan §7.2 key-custody table (token-derivation key: worker only; web-staff: no) and WP02-T10. §7.5 app_worker row (no SELECT on fb.feedback_body). RDR-15 erasure-footprint table. gallringsframställan rows A and C and §4.",
+      "recommended": "Owner decision (changes RDR-15 pt 5; not a CLAUDE.md non-negotiable). Accept single KEK plus overwrite only together with a catalogue test that fails on any bytea, _enc or hmac column in identity, resp, inbound or fb that the retention/erasure map does not cover. Leave the feedback read path to the WP02-T10 ADR (2027-02-19) and do not adopt the token-derived key. Edit RDR-15, gallringsframställan rows A and C, Q-36 and W-05 in the same CHG."
+    },
+    {
+      "id": "RISK-05",
+      "objection": "REQ-SEC-009/010 (one external pen test, before G5). Real participants, including 16–17-year-olds, start at G3. The pilot surface is most of the final surface: token pages, consent, feedback read, two 46elks webhooks, staff login with MFA, the review queue and the decrypting studyctl. The RCT adds mainly the public interest page and allocation. The pre-G3 substitute relies on ZAP and /security-review, but much of the code is written by Claude Code sessions (Q-25), so an AI review of AI-written code is not independent evidence. Putting the only external test at G5 leaves the untested window on live minors' data.",
+      "evidence": "WP18-T03 (external test before G3 and G5). REQ-SEC-009 (before G5). Q-22. Q-25 (Claude Code development disclosed). MCFFS 2026:11 4 kap. 6 § p.2 requires security tests before first deployment. journalsystem isms-scope A.8.29 'Delvis' is a care-clinic precedent, not a research one with minors.",
+      "recommended": "simplify differently, at the same cost: one external test, but before G3 and on the pilot surface. Before G5, an internal delta review (authenticated ZAP plus one human review) of the RCT additions: the interest page with ALTCHA, and the allocation and crossover routes. Change REQ-SEC-009 to 'before G3, with a G5 delta review', and align WP18-T03 and Q-22."
+    },
+    {
+      "id": "RISK-06",
+      "objection": "Gap item 'set journald, Caddy and auditd retention to gallringsframställan row G (12 months)'. Row G is still open ([ATT FYLLA I: G-08]) and not tillstyrkt. The owner's practice also rotates container logs by size: journalsystem's docker-hygiene block sets json-file max-size 10m and max-file 3, which deletes Caddy and app logs within days. If a Region authority is huvudman and these logs are allmänna handlingar, as the framställan treats them, size-based deletion is gallring without a decision. That breaks the archive non-negotiable. Short retention also defeats MCFFS 2026:11 4 kap. 21–22 §§ log analysis and incident investigation.",
+      "evidence": "gallringsframställan row G and G-08. journalsystem/docs/journalsystem-recommendations.md §1 ('max-size: 10m', 'max-file: 3'). CLAUDE.md 'Archive rules'. MCFFS 2026:11 4 kap. 22 §.",
+      "recommended": "robust-design: send Caddy and app logs to journald or to files with time-based retention set from the tillstyrkt row G, and keep them until it is set. Do not port the hygiene block's size limits to services whose logs are records. Confirm G-08 in the samråd. Keep the REQ-PRV-003/006 redaction in force."
+    },
+    {
+      "id": "RISK-07",
+      "objection": "Key escrow (PROC-key-ceremony gap item). Two escrow holders, both at the operator, fix VM loss but leave the controller dependent on one organisation. If Klara exits or becomes insolvent, or if in practice the owner is the only operator (see practice note PC-21), the controller cannot read its own backups or produce its archive package. RDR-21 pt 13 (ARK 2026/112) says the controller owns all data and can export at any time. Every escrow holder can also decrypt, which matters for the OSL assessment (RDR-21 pt 3).",
+      "evidence": "RDR-21 pts 3 and 13. Plan §7.2 (the export recipient key is already held by the controller). journalsystem katastrofaterhamtning.md (vault, at least two holders, all inside one organisation).",
+      "recommended": "robust-design: escrow the KEK, HMAC, token-derivation and backup keys in the operator vault (two named holders), plus a sealed copy encrypted to the controller's existing age/X25519 recipient key and held by the controller. List both holder sets in the roles memo, the DPIA input and the RSK-07 residual."
+    },
+    {
+      "id": "RISK-08",
+      "objection": "Gap item 'port full-dr-drill.sh and s3-download-drill.sh and prove the escrow in a fresh-host drill'. Run on production backups after G3, the drill puts a full copy of real participant data on a host outside the prod inventory. REQ-OPS-006 allows only synthetic data outside prod, and the copy would also have to be covered by the erasure-register re-apply and the destruction record.",
+      "evidence": "REQ-OPS-006 and §7.7 (synthetic data only outside prod). REQ-OPS-011. gallringsframställan rows H and K.",
+      "recommended": "Run both drills on staging with synthetic data and staging keys. Prove the production escrow with key-check values: an HMAC of a fixed constant under each escrowed key, compared with the live keys, so no prod data is restored. If a prod-data DR drill is wanted, declare the drill host a prod host for its lifetime, at the same provider under the DPA, with erasure-register re-apply and a destruction record."
+    },
+    {
+      "id": "RISK-09",
+      "objection": "JF-09(d) / Q-27(b). The reasoning leans on the 500-person threshold in MCFFS 2026:8 3 kap. 6 §, but that is not the only route to a significant incident. Under 3 kap. 1 § p.2, an incident is significant, with no person threshold, if information in need of extended protection in a sektorskritiskt system becomes available to unauthorised persons, is falsified or is destroyed. 4 kap. 1 § (offentlig förvaltning) uses 4 hours of limited activity. Cybersäkerhetslagen 2 kap. 5 § counts the 24 hours from kännedom. A runbook that filters on the number of persons would miss notifiable events.",
+      "evidence": "MCFFS 2026:8 3 kap. 1 § p.2 and 4 kap. 1 § (f07 scratch text). Cybersäkerhetslagen 2 kap. 5 § (auto-2026-12-10/se-statutes).",
+      "recommended": "Keep the assume-default of at most 8 hours, but word the runbook so that every suspected confidentiality or integrity incident, and any outage over 2 hours, is notified to the controller within the deadline whatever its size. The controller decides significance. This also removes the need for SIMP-01's classification e-mail."
+    },
+    {
+      "id": "RISK-10",
+      "objection": "RSK-16 simplification. The cited practice shows that journalsystem runs on Klara's host. The cron-watchdog run was observed through the owner's platform-admin TUI, which does not show that Klara staff other than the owner maintain a TypeScript and PostgreSQL stack. The real RSK-16 risk is that maintenance depends on one person, and it does not go away by dropping the Django variant.",
+      "evidence": "journalsystem/docs/journalsystem-recommendations.md §1b ('Observed output during a run on klarapsykiatri'; the platform-admin context). journalsystem CLAUDE.md (multi-org managed through the owner's platform-admin).",
+      "recommended": "Drop the Django variant and the DBaaS option as proposed. Require the 2027-01-31 written confirmation to name a maintainer and a deputy other than the owner, and link it to Q-23."
+    },
+    {
+      "id": "RISK-11",
+      "objection": "Q-04 / RSK-10 (second SMS provider deferred). The '2–3 days of onboarding' switch estimate leaves out several steps: the controller's prior written authorisation (Art. 28(2)); a Kritisk-Studie CHG with the archive check; and, if the number cannot be ported (UNVERIFIED), new ethics-approved texts, because REQ-PRV-008 puts the exact sender number verbatim in the information texts and call script, plus re-saved vCards. A 46elks refusal of Art. 28(3) terms also blocks G3 (RDR-21 pt 2).",
+      "evidence": "RDR-21 pt 2 (portability UNVERIFIED). REQ-PRV-008. REQ-PRV-007 (vCard). G3 criteria.",
+      "recommended": "defer the contract as proposed. Add number portability and Art. 28(3) terms to letter A now, and at G0 do a half-day desk shortlist of one Swedish alternative (no contract), so that a refusal cannot stall G3."
+    },
+    {
+      "id": "RISK-12",
+      "objection": "JF-14 taken out of the legal order. That also drops sub-question (a) on lock dumps, exports and key files delivered before an erasure. Lock dumps keep an erased person's data readable until the archive receipt, which is years rather than 30 days, so they are the larger Art. 17 exposure. The proposal also says notices need not mention backups 'which are not records'. That mixes TF status (TF 2 kap. 13 § st. 2) with GDPR: backups still hold personal data.",
+      "evidence": "JF-14 a. gallringsframställan row I. RDR-15 ('erasure register is therefore checked against lock dumps'). TF 2 kap. 13 § (on file).",
+      "recommended": "Move the lock-dump and export part of JF-14(a) into JF-06 (erasure of allmänna handlingar, already on the G0 list), so no new opinion is needed. State the at-most-30-day backup expiry in the DPIA, the DPA annex and the reply to an erasure request. Notice wording follows Q-17(a)."
+    },
+    {
+      "id": "RISK-13",
+      "objection": "Gap item: a 'short verification page naming the domain and sender number'. This is participant-facing text. The ethics gate (no SMS or participant text without an approval covering the active texts) means it must be in the approved content release. Adding it after G2 needs a komplettering or an amendment assessment.",
+      "evidence": "CLAUDE.md 'Ethics gates live in code'. REQ-PRV-008. G3 criterion 'Every CHG since G2 that touched participant texts is covered'.",
+      "recommended": "Put the verification statement into the REQ-PRV-008 information texts already going into the G2 submission, as a [PLATSHÅLLARE] draft. Keep security.txt, which is not participant text."
+    }
+  ],
+  "simplifyObjections": [
+    {
+      "id": "SIMP-01",
+      "objection": "JF-09(a), the confirm-fact on whether the Region classes the study system as sektorskritiskt. If the runbook notifies every suspected confidentiality or integrity incident regardless of size (RISK-09), the classification changes nothing for the processor or the system. The controller applies it when it assesses significance.",
+      "evidence": "MCFFS 2026:8 3 kap. 1 § and 2 kap. 3 §. The analyst's own riskNote: 'only the incident runbook threshold and the annex text change'.",
+      "recommended": "robust-design: no e-mail on the classification. The DPA annex says the controller decides significance."
+    },
+    {
+      "id": "SIMP-02",
+      "objection": "JF-09(b) and G0 item KP-07 (is Klara Psykiatri AB itself in NIS2 scope?). Klara's own status governs its own sector activity, that is, its care operations. The study system belongs to the controller's activity, and its requirements reach Klara through the DPA annex whatever Klara's status (RDR-21 pt 9). The answer has no design or contract consequence for the study.",
+      "evidence": "Cybersäkerhetslagen 1 kap. 4 § (on file). RDR-21 pt 9. journalsystem standards-compliance.md row 'Ej tillämplig' and regulatory-review-2026-08-06 ('indirekt påverkan via avtal').",
+      "recommended": "cut it from JF-09 and the G0 pack. At most, one line in the supplier questionnaire."
+    },
+    {
+      "id": "SIMP-03",
+      "objection": "Gap item: account lockout with a two-person unlock. MCFFS 2026:11 4 kap. 15 § requires locking a digital identity after a set number of failed attempts. It does not require a two-person unlock. With about 10 staff and feedback on fixed days, a two-person unlock is an availability cost with little extra protection, because MFA reset is already a two-person action (§7.6).",
+      "evidence": "MCFFS 2026:11 4 kap. 15 § (f07 scratch text). Plan §7.6 (MFA reset is two-person). RDR-05 feedback calendar.",
+      "recommended": "simplify: lock for a set, escalating period after N failures, with audit rows. The two-person primitive stays only for MFA reset."
+    },
+    {
+      "id": "SIMP-04",
+      "objection": "G3 'PITR drills on staging and prod' and G5 'second restore drill'. Prod holds no study record before G3 (archive rule; G3 tillstyrkan), so a prod PITR drill before G3 restores an empty database. The staging drill on the same image and compose already proves the chain. A separate G5 drill duplicates the quarterly restore-drill confirmation in the ported operations calendar, unless the backup chain or PostgreSQL has changed.",
+      "evidence": "CLAUDE.md archive rule and the G3 criterion ('the production instance holds no study record before that date'). REQ-OPS-002. journalsystem operations-calendar.md (quarterly restore-drill confirmation). G4 upgrades Node, not PostgreSQL (§7.9).",
+      "recommended": "simplify. Before G3: the staging PITR drill, plus a prod configuration check (lock headers on uploaded objects, and a restore of the empty prod database to a scratch host). The first quarterly drill after G3 is the real-data prod drill. G5 is met by the latest quarterly drill unless the backup scripts or the PostgreSQL major version changed."
+    },
+    {
+      "id": "SIMP-05",
+      "objection": "REQ-AUD-002, the token-open audit row (left as 'optional, owner's choice'). sched.token_open is already an append-only ledger written on every GET, with time, UA class and kind, rate-limited per token (§7.6, REQ-PRV-003/004). A second audit row per token per day duplicates it and adds a write to every participant page open. The audit duty covers staff access, and that holds whichever way JF-01 is answered.",
+      "evidence": "Plan §7.6 'Tokens'. REQ-PRV-004. REQ-AUD-002.",
+      "recommended": "cut the token-open audit row. Keep per-participant audit rows for staff list views and exports."
+    },
+    {
+      "id": "SIMP-06",
+      "objection": "WP02 Human 'Key ceremony for staging (synthetic)'. Staging keys protect synthetic data only. A ceremony adds coordination without adding protection.",
+      "evidence": "WP02 Human list. REQ-OPS-006 (synthetic data only outside prod). REQ-SEC-012's 32-byte validation applies to generated keys anyway.",
+      "recommended": "simplify: the provisioning script generates staging keys with the same validation. Hold a ceremony only for prod."
+    },
+    {
+      "id": "SIMP-07",
+      "objection": "RDR-21 pt 8, reusing Egenvård DPIA R13 'as is'. R13 limits the 46elks credentials to 'a single named individual' and requires a separate manual access log. That conflicts with the deputy rota (Q-23), and a dedicated sub-account with MFA, named dashboard users and the quarterly access review already gives the same assurance.",
+      "evidence": "egenvard/docs/regulatory/dpia.md R13 mitigations (3) and (4). Plan §7.8 (dedicated sub-account, MFA, named users). Q-23 (operator and deputy).",
+      "recommended": "simplify: keep the sub-account, MFA, named users (operator and deputy) and the quarterly review in the operations calendar. Drop the single-holder rule and the manual access log."
+    }
+  ],
+  "missedItems": [
+    "MCFFS 2026:11 4 kap. 18 §: the verksamhetsutövare must 'identifiera och hantera behovet' of e-legitimation for recipients of external services. The no-login token pages need one written need assessment (from RDR-12, Q-10 and the application's committed 'no login') that the controller can reuse. It is cheap and it pre-empts a flow-down finding.",
+    "MCFFS 2026:11 4 kap. 24 §: malware protection for IT segments 'om sådan mjukvara ... finns tillgänglig'. Record a position for the controller's flow-down: Trivy image scan in CI, read-only containers, no file uploads, no ClamAV.",
+    "JF-09(c) asks for the controller's part in supervisory security audits and security scanning (Cybersäkerhetslagen 3 kap. 3–8 §§; MCFFS 2026:12). The analyst's annex checklist (MCFFS 2026:11 4 kap. 4 § allmänna råd) has no clause letting the supervisor audit and scan the processor-hosted study system. Add one, together with the GDPR Art. 28(3)(h) audit right.",
+    "MCFFS 2026:11 4 kap. 10 § and 4 kap. 6 § p.1: the operating documentation (sektorskritisk or not, acceptable downtime, dependencies, software versions, contacts). Fold it into the system description and runbooks, so that the controller's 4:6 evidence is one document.",
+    "journalsystem docker-hygiene log limits (json-file max-size 10m, max-file 3) conflict with gallringsframställan row G and with log analysis (see RISK-06). This is not in the WP05-T07 port list or in the analyst's table.",
+    "REQ-PRV-003 and REQ-PRV-006 (token paths, webhook secrets, the whendelivered HMAC and query strings kept out of Caddy and Fastify logs, with a logger-capture test). These are ops configuration items that the log-retention change must keep, and they are not in the table.",
+    "Plan §7.8 'Alert e-mail relay (SMTP)': staff e-mail addresses are personal data, so the relay is a sub-processor for staff data. Which relay, and under which DPA, is not analysed. The cheapest choice is the hosting provider's relay under the same DPA. With TOTP-only MFA, SMTP carries alerts only.",
+    "Plan §7.6 'Abuse': ALTCHA on the RCT interest page is a dependency plus an accessibility item that the table does not cover. It is RCT-only, so decide at G4 whether rate limiting plus a honeypot is enough.",
+    "WP05-T05 cron watchdog ('re-runs missed jobs'): the pruned port must never re-run anything that can cause a send (RDR-03 no catch-up; RSK-03). Add a test that the watchdog job list contains no dispatch job.",
+    "REQ-DAT-001 export-grants catalogue test (tests/db/export-grants.test.ts) is the sibling of the I-05 proof. Any change to the proof method under RDR-19 pt 5 must be mirrored there.",
+    "RSK-07 residual: anyone with DB-owner or root access can read the allocation list. Key escrow and the operator's decrypting CLI add holders with that capability. Record the escrow holders in the RSK-07 residual, with the randomisation statistician's reconciliation as the detective control.",
+    "REQ-OPS-006 / §7.7: state explicitly that prod backups are never restored to staging. The G3 'PITR drills on staging and prod' must each use their own environment's backups.",
+    "§7.7 'Claude Code sessions never touch staging secrets or prod': this development-process control is not reviewed. It bears on whether /security-review can count as security-test evidence (RISK-05) and on the Q-25 disclosure."
+  ],
+  "practiceClaimsChecked": [
+    {
+      "id": "PC-01",
+      "claim": "Cybersäkerhetslagen 1 kap. 3 § 2 puts every region in scope; 9 § första stycket 2 a makes a region larger than a medium-sized enterprise väsentlig.",
+      "holds": true,
+      "note": "Verified in auto-2026-12-10/se-statutes SFS-2025-1506. 9 § has a new wording from 2027-01-01 (adds 8 a §, critical entities), with no change for regions."
+    },
+    {
+      "id": "PC-02",
+      "claim": "Cybersäkerhetsförordningen 4 § designates state authorities by reference to bilaga 1 of förordning 2022:524 (relevant if KI is huvudman).",
+      "holds": true,
+      "note": "Verified in SFS-2025-1507 4 §. Bilaga 1 of 2022:524 is not on file, so KI's status remains a confirm-fact."
+    },
+    {
+      "id": "PC-03",
+      "claim": "MCFFS 2026:8 2 kap. 3 §: upplysning within 24 h of the incident being identified as betydande, with content items 1–8.",
+      "holds": true,
+      "note": "Verified. The statute (Cybersäkerhetslagen 2 kap. 5 §) counts 24 h from 'kännedom om incidenten', so the runbook should not depend on a delayed significance call."
+    },
+    {
+      "id": "PC-04",
+      "claim": "MCFFS 2026:8 3 kap. 6 § sets a 500-person threshold, and the study has fewer than 500 persons, so significance is unlikely.",
+      "holds": false,
+      "note": "The threshold text is correct, but the inference is incomplete. 3 kap. 1 § p.2 makes a confidentiality or integrity breach of information in need of extended protection in a sektorskritiskt system significant with no person threshold, and 4 kap. 1 § (offentlig förvaltning) uses 4 hours. See RISK-09."
+    },
+    {
+      "id": "PC-05",
+      "claim": "MCFFS 2026:8 '8 §' counts recurrent incidents, which needs an incident log.",
+      "holds": false,
+      "note": "The rule is 3 kap. 8 §, and it applies only if the recurrent incidents together caused economic damage under 3 § (over 5 % of turnover or appropriation). It gives weak support for REQ-OPS-014, which is justified anyway by the RSK-10 trigger."
+    },
+    {
+      "id": "PC-06",
+      "claim": "MCFFS 2026:11 4 kap. 4 § allmänna råd list the outsourcing-contract contents; nothing requires supplier certification or location.",
+      "holds": true,
+      "note": "Verified. The same allmänt råd also asks for an informationsklassning before outsourcing, which the analyst listed as a gap."
+    },
+    {
+      "id": "PC-07",
+      "claim": "MCFFS 2026:11 4 kap. 6 §, 15 §, 16 §, 17 §, 22 §, 23 §, 26 §, 27 §, 28 §, 29 §, 30 § and 31 § say what the analyst cites (security tests before first deployment; lockout; no prod credentials in dev/test; MFA for sysadmin and external access; log analysis; robust time with SDTS in the allmänt råd; DNSSEC; tests defined as patch level, published vulnerabilities and configuration; a backup on separate hardware; intrusion detection; change management; 72 h in the allmänt råd).",
+      "holds": true,
+      "note": "All verified in the f07 scratch text. 4:23's allmänt råd names Swedish Distributed Time Service, not Netnod. 4:31's 72 h and 4:28's separate hardware are allmänna råd, not binding. 4:15 does not require a two-person unlock (SIMP-03). 4:28 says nothing about separating providers (RISK-03)."
+    },
+    {
+      "id": "PC-08",
+      "claim": "TF 2 kap. 13 § andra stycket: a backup kept only to restore lost information is not an allmän handling.",
+      "holds": true,
+      "note": "Verified in SFS-1949-105 consolidated (Lag 2018:1801). It does not settle GDPR transparency or erasure for backups (RISK-12)."
+    },
+    {
+      "id": "PC-09",
+      "claim": "journalsystem backup.sh uses Object Lock COMPLIANCE for a configurable number of days ('e.g., \"90\"'), with a local default of 30 days.",
+      "holds": true,
+      "note": "Verified at scripts/backup.sh lines 26, 71 and 176–181. Practice uses 90 days, so the proposed 30 days is a new choice, not existing practice."
+    },
+    {
+      "id": "PC-10",
+      "claim": "journalsystem provision-org.sh sets up ufw 22/80/443, PermitRootLogin no, PasswordAuthentication no, fail2ban, auditd and unattended-upgrades with Automatic-Reboot false.",
+      "holds": true,
+      "note": "Verified at lines 206–387. No chrony or SDTS configuration is present."
+    },
+    {
+      "id": "PC-11",
+      "claim": "journalsystem isms-scope: A.8.2 key-based SSH only (no MFA); A.8.17 NTP via the VPS provider; A.8.29 'Delvis', no formal pen test.",
+      "holds": true,
+      "note": "Verified at lines 137, 152, 164 and 178."
+    },
+    {
+      "id": "PC-12",
+      "claim": "scripts/full-dr-drill.sh and s3-download-drill.sh exist in journalsystem but are missing from plan §10.1.",
+      "holds": true,
+      "note": "Both exist in journalsystem/scripts, and §10.1 lists neither. Running them on prod data raises RISK-08."
+    },
+    {
+      "id": "PC-13",
+      "claim": "journalsystem has docs/vulnerability-disclosure.md (security.txt practice).",
+      "holds": true,
+      "note": "Verified: v1.0, 2026-04-07, cites RFC 9116."
+    },
+    {
+      "id": "PC-14",
+      "claim": "journalsystem DPIA §7.1 concludes that no IMY prior consultation is needed, with keys on the host.",
+      "holds": true,
+      "note": "Verified at line 191. This is the owner's self-assessment for a small care clinic, not a Region DPO's view for research with minors. Moderate weight only."
+    },
+    {
+      "id": "PC-15",
+      "claim": "journalsystem keys are in .env.prod plus the platform-admin vault, at least two persons hold the vault password, and RPO is under 5 min and RTO under 1 h or 4 h.",
+      "holds": true,
+      "note": "Verified in katastrofaterhamtning.md lines 14–15 and 179–185. All holders are within one organisation (RISK-07)."
+    },
+    {
+      "id": "PC-16",
+      "claim": "journalsystem ADR 2026-08-06: e-mail OTP is the only enrollable second factor, and TOTP enrolment is retired.",
+      "holds": true,
+      "note": "Verified. The ADR also says the TOTP enrolment UI is dead code and that restoring it is 'net-new scope'. Staff TOTP in the study is new UI work, not a port (RISK-02)."
+    },
+    {
+      "id": "PC-17",
+      "claim": "journalsystem research-signicat-bankid.md: Idura 'has billing conflicts and needs to be replaced'.",
+      "holds": true,
+      "note": "Verified at line 5."
+    },
+    {
+      "id": "PC-18",
+      "claim": "journalsystem standards-compliance.md: NIS2 'Ej tillämplig, under tröskelvärde'; regulatory-review-2026-08-06 keeps 'indirekt påverkan via avtal'.",
+      "holds": true,
+      "note": "Verified at standards-compliance line 164 and regulatory-review line 202."
+    },
+    {
+      "id": "PC-19",
+      "claim": "Egenvård DPIA R13 sets the 46elks dashboard controls, and R10 sets the rule for an Art. 28 refusal (document it and accept the residual risk).",
+      "holds": true,
+      "note": "Verified at lines 168, 171 and 216–218. R13 also restricts credentials to a single named individual, which is in tension with the deputy rota (SIMP-07), and carries the wrong '60-day LEK' figure that plan §10.3 already excludes."
+    },
+    {
+      "id": "PC-20",
+      "claim": "gallringsframställan §4: destroying a person's key is enough for erasure on request but not for type-level gallring, which must overwrite.",
+      "holds": true,
+      "note": "Verified. Rows A and C name the wrapped data key, so they change if the DEK is dropped (RISK-04)."
+    },
+    {
+      "id": "PC-21",
+      "claim": "Klara already operates the backup, WAL, PITR and watchdog chain (cron-watchdog run on klarapsykiatri 2026-04-18).",
+      "holds": false,
+      "note": "Only partly. journalsystem-recommendations.md §1b records 'Observed output during a run on klarapsykiatri' in the context of the owner's platform-admin TUI. That shows the chain runs on Klara's host, not that Klara staff operate or maintain it (RISK-10)."
+    },
+    {
+      "id": "PC-22",
+      "claim": "Value opacity under the privilege-closure checks: 'views and SECURITY DEFINER code run as queue_owner', so no code on those paths can read values, and a missed path fails closed.",
+      "holds": false,
+      "note": "Views run as their owner, and migration-created objects default to owner_migrate. A view owned by owner_migrate and granted to app_worker passes the three checks and returns answer values without error (RISK-01)."
+    },
+    {
+      "id": "PC-23",
+      "claim": "Staff TOTP makes JF-01(h) moot for design; the RDR-05 MFA fallback is already met.",
+      "holds": false,
+      "note": "JF-01(h) concerns MFA for the participant read link under HSLF-FS 2016:40 3 kap. 15 § 2 and 4 kap. 11 § (consolidated text on file). The RDR-05 pt 8 fallback is a BankID-gated read page (RISK-02)."
+    },
+    {
+      "id": "PC-24",
+      "claim": "journalsystem operations: container logs are kept under a docker-hygiene policy compatible with 12-month log retention (implied by 'port provision-org.sh steps' together with row G).",
+      "holds": false,
+      "note": "journalsystem-recommendations.md §1 sets json-file max-size 10m and max-file 3, which is size-based rotation of a few days. That is incompatible with a 12-month row G (RISK-06)."
+    },
+    {
+      "id": "PC-25",
+      "claim": "Provider-wide loss of both primary data and backups is a realistic failure mode (external, for RISK-03).",
+      "holds": true,
+      "note": "CloudNordic, August 2023: primary and backup disks were encrypted together and most customers lost their data. Search results retrieved 2026-12-10: https://www.bleepingcomputer.com/news/security/hosting-firm-says-it-lost-all-customer-data-after-ransomware-attack/amp/ ; https://www.theregister.com/2023/08/23/ransomware_wipes_cloudnordic"
+    },
+    {
+      "id": "PC-26",
+      "claim": "Region Stockholm publishes a standard personuppgiftsbiträdesavtal (bilaga 11, Vårdinformationssystem procurement).",
+      "holds": false,
+      "note": "Not verifiable from this session: the analyst could not read it, and it may be specific to one procurement. Treat it as confirm-fact with the Region, not as practice."
+    }
+  ]
+}

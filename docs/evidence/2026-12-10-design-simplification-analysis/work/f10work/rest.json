@@ -1,0 +1,261 @@
+{
+ "field": "F10-governance-contracts-budget — Governance, roles, contracts, procurement, insurance, grant conditions, gates G0–G7 and their criteria, change control (Standard/Normal/Kritisk/Kritisk-Studie), CHG records, approvals, staffing and budget fit",
+ "fieldSummary": "This field changes the running system in only a few places. The first is who the forskningshuvudmän and the controller(s) are (Q-02), and through a signed archive clause which authority's archive rules apply. Together these set one or two production instances (RDR-21 pt 11) and decide whether the Regionarkivet samråd gate applies before G3. The second is a handful of code gates that are already non-negotiable: ethics, registry ID, amendment and the MDR status. The third is how RDR-scoped functions are enabled (REQ-GOV-011). Everything else is paper process, and much of it is heavier than a 160-participant academic trial needs.\n\nChecking the challenger's evidence against the files changed three of the analyst's anchors:\n- **The budget's 3 × 5 000 kr in ethics fees does not signal a single huvudman.** EPM also charges 5 000 kr when several huvudmän take part but only one recruits.\n- **The KI–Region joint guidance points to KI.** It names KI as the usual applicant for minimal-risk research outside healthcare, and requires KI to be listed whenever a KI doctoral student is involved. The budget has a doctoral student at 60 %. Two named huvudmän are therefore likely, with the controller decided separately.\n- **BG-plan 3.0 §5 requires an archive agreement before the project starts.** The medelsförvaltare fallback applies only when there is none.\n\nEPM's insurance sentence about personal-data-only research does not fit an intervention study. EPM's template requires comprehensive cover for every participant.\n\nThe genuine decisions are:\n- **Q-02**, split into three recorded answers: the huvudmän, the controller(s), and the archive-responsible authority.\n- **Q-22**, who pays. The approved budget of 4 106 626 kr has no line for development, hosting, the pen test, the WCAG audit, legal work, archive charges, advertising or post-2030 custody.\n- **An owner decision** on how the archive non-negotiable's trigger reads if the Region is only a participating huvudman.\n\nKeep:\n- the ethics, registry and amendment gates in code;\n- the change classes and the archive check;\n- the departures table, the DPIA date, the G4–G7 gates and the kill criteria.\n\nSimplify:\n- split G0 into a core of about ten items plus five bundled fact e-mails, with a silence-means-default rule that never covers law-based items;\n- require VER only for sources cited in signed instruments, participant texts or code gates;\n- have the controller sign its own instruments, with a clause-level map from each operative RDR point;\n- use EPM's three amendment lists in one CHG per release, plus a coverage record for formalia text edits;\n- compile the enabled function set into each release instead of keeping runtime flags;\n- use a template licence instead of a negotiated one; an open licence is the owner's choice, not the default;\n- re-check the watch list at G2, G3, G4 and annually;\n- use three sentences in system descriptions instead of a module table.\n\nCut: W-21, W-26, the REDCap letters B and C, regelverk-forskning.md and the `focus_group` sub-study type with its G2b gate record.\n\nInsurance, procurement (LOU 19 a kap.), Afa terms, operator staffing and the second statistician become one-e-mail facts. JF-08, JF-11, JF-13 and JF-15 leave the paid legal order. In-house positions on JF-01 and JF-23 are still needed before G2.\n\nNet estimate: about 35–60 person-days and about 60–120 kSEK of external legal fees avoided, plus 2–4 weeks of G0 calendar risk. A possible unbudgeted cost of up to 22 000 kr in EPM fees applies if two huvudmän recruit.",
+ "overEngineering": [
+  {
+   "what": "G0 with 19 entry criteria by 2027-01-31 (seven weeks over the holidays), including licence, domains, NIS2 supply-chain assessment, hosting named in the DPA/Art. 30 and legal opinions commissioned",
+   "why": "Before G2, G0 only needs to unlock four things: a named sponsor for the MDR memo, a staging host (synthetic data only, so no DPA), Klara's maintainer letter, and the huvudman and archive answers that decide which archive work starts. Every other criterion feeds G2 or G3 documents.",
+   "proposal": "A G0-core of about ten items plus five bundled fact e-mails with reply-by dates; the other criteria re-attached to the gate that uses them; non-law criteria may be carried in gates.json.",
+   "effortSaved": "3–5 person-days and 2–4 weeks of calendar risk"
+  },
+  {
+   "what": "Named-human VER of every cited source (≈51 sources, ≈1 200 lines of quotes) before any gate can pass (REQ-DOC-005)",
+   "why": "Citations are already located and quoted (PRIM). Only sources that a signed instrument, a participant-facing text or a code gate relies on carry decisions at a given gate.",
+   "proposal": "A rule: VER only for sources cited at that gate in a signed instrument, a participant text or a code gate, listed in the gate snapshot; the rest stay PRIM.",
+   "effortSaved": "4–8 reviewer days"
+  },
+  {
+   "what": "Controller-signatory signatures on engineering RDRs (RDR-11, -15, -18, -21), plus an operator column, enforced by a guard",
+   "why": "Authorities sign their own standard instruments (PUB-avtal, DPIA, gallringsbeslut). Signing design records adds review rounds without adding binding content, provided each operative point is traceable to a signed clause.",
+   "proposal": "A clause-level map from each operative RDR point to the signed DPA annex, DPIA, gallringsbeslut or safety SOP; the guard checks the map; the PI approves RDRs in two batches.",
+   "effortSaved": "1–3 person-days"
+  },
+  {
+   "what": "External legal opinions commissioned as a G0 criterion for questions that statute on file or a fact-holder answers (JF-08, JF-11, JF-13, JF-15 in this field)",
+   "why": "LOU 1 kap. 15 § and 19 a kap. 2, 11 and 15 §§ settle JF-08 once Klara states its charge. The huvudman's insurance function answers insurance, Afa answers its own terms, and the huvudmän settle their delegation and roles through the joint routine. The budget has no legal line.",
+   "proposal": "Lodge the questions with the huvudman's DPO or legal function and the fact-holders. Pay for an opinion only with a written justification. Keep in-house JF-01 and JF-23 positions before G2.",
+   "effortSaved": "6–12 lawyer-days (≈60–120 kSEK) in this field"
+  },
+  {
+   "what": "Watch list W-01…W-30 re-checked before every gate (G0–G7)",
+   "why": "Most rows track proposals or matters outside the plan's scope; each row already names the gates it matters for.",
+   "proposal": "Re-check at G2, G3, G4 and annually, only the rows naming that gate; cut W-21 and W-26; close W-13.",
+   "effortSaved": "2–4 person-days over three years"
+  },
+  {
+   "what": "regelverk-forskning.md statute compendium (WP19-T08)",
+   "why": "No requirement, gate or reviewer consumes it; the source register and the checklist hold the citations.",
+   "proposal": "Cut; move the two conclusions others planned to record there into the system description and the DPIA.",
+   "effortSaved": "3–5 person-days"
+  },
+  {
+   "what": "A separate coi-and-ip-memo.md and a negotiated bespoke perpetual licence as a G0 item (WP19-T14, Q-21)",
+   "why": "COI declarations use the huvudman's form; a standard non-exclusive licence with source access needs no negotiation and can carry the RDR-02 clause.",
+   "proposal": "COI by G2; a one-page template licence by G3; memo merged into the roles instrument. An open licence only as the owner's own decision after the pen test and a CRA check.",
+   "effortSaved": "1–3 person-days"
+  },
+  {
+   "what": "Inter-controller one-bit query between two instances (RDR-21 pt 11 option (b), JF-15 (d))",
+   "why": "It needs an arrangement, an OSL ground, an endpoint and consent text to catch at most a few of ≈20 pilot participants. Self-declaration works under every controller outcome.",
+   "proposal": "Single-instance lookup only; a second instance plus self-declaration if the controllers differ.",
+   "effortSaved": "2–4 person-days"
+  },
+  {
+   "what": "Runtime feature-flag store with a startup check against RDR approval status (REQ-GOV-011)",
+   "why": "The release-activation record is a production record, so the check must live at runtime or the function set must be fixed at build time. Building it in removes the runtime configuration path altogether.",
+   "proposal": "Compile the enabled function set into each release; CI fails the build if a compiled-in function cites an unapproved RDR.",
+   "effortSaved": "1–2 days"
+  },
+  {
+   "what": "REDCap option-value letters B and C (Q-28)",
+   "why": "They concern an architecture the ADR rejected, and their answers block nothing.",
+   "proposal": "Cut; ask only if the huvudman assigns REDCap at G0.",
+   "effortSaved": "1–2 days"
+  },
+  {
+   "what": "A CHG with a bespoke Kritisk-Studie trigger list and an amendment memo per change or PR",
+   "why": "EPM publishes three lists of changes that require, may require or do not require an amendment; most text edits are formalia.",
+   "proposal": "EPM's lists as the CHG checkbox, one CHG per release, plus a PI-verified coverage record linking each formalia text hash to the existing approval.",
+   "effortSaved": "2–5 PI and owner days over the study"
+  },
+  {
+   "what": "Derived law_version and laga-kraft fields on the ethics-approval record, with a VER prerequisite (REQ-GOV-003)",
+   "why": "No logic branches on them; they are documentary.",
+   "proposal": "A free-text note; keep the structured fields the gates use.",
+   "effortSaved": "0.5–1 day"
+  },
+  {
+   "what": "Two external pen tests (WP18-T03 and Q-22: before G3 and before G5)",
+   "why": "REQ-SEC-009 asks for one; the RCT adds a small delta to the pilot surface; there is no budget line. Real participants, including 16–17-year-olds, start at G3.",
+   "proposal": "One external test before G3 on the pilot surface and an internal delta review before G5 (F07 decides).",
+   "effortSaved": "≈3–5 vendor days"
+  },
+  {
+   "what": "CONSORT-EHEALTH release-note generator (REQ-DOC-007)",
+   "why": "It automates a change table that the trial report needs once; nothing of it is built yet.",
+   "proposal": "Compile the table by hand from the CHG list at G6 and G7.",
+   "effortSaved": "1–2 days"
+  },
+  {
+   "what": "The `focus_group` sub-study type and the G2b platform gate (REQ-STU-001)",
+   "why": "The focus group puts no participant data on the platform.",
+   "proposal": "Cut the type and the gates.json record; file the approval in the TMF and the paper snapshot.",
+   "effortSaved": "0.5–1 day"
+  },
+  {
+   "what": "A per-module provenance table in every system description submitted to EPM (REQ-GOV-010)",
+   "why": "EPL 16 § truthfulness needs a few factual sentences; the table is validation evidence and is already generated for the validation plan.",
+   "proposal": "Three sentences in each description; the table in a validation-plan annex.",
+   "effortSaved": "0.5 day per description"
+  },
+  {
+   "what": "About 15 separate fact enquiries chased one by one",
+   "why": "Five recipients cover all of them.",
+   "proposal": "Five bundled e-mails with defaults and reply-by dates; silence means the default only for non-law items.",
+   "effortSaved": "1–2 person-days"
+  }
+ ],
+ "gapsInPlan": [
+  "No costed budget for the plan's own requirements. The approved budget (4 106 626 kr) has no line for development, hosting, the pen test, the WCAG audit, legal work, insurance, archive charges, post-2030 custody or advertising, although the budget text names 'annonsering'. EPM fees may rise by up to 22 000 kr if two huvudmän recruit, and ändringsansökningar (2 000 kr each) are unbudgeted. A one-page cost table (item, kSEK, payer, gate) is the first thing the owner needs, because cuts cannot be ranked by money without it.",
+  "Q-02 treats forskningshuvudman and controller as one decision, and the plan does not use the KI–Region joint guidance. That guidance makes KI the usual applicant for minimal-risk research outside healthcare and requires KI whenever a KI doctoral student is involved; the budget has one. It also says the applicant choice does not decide data responsibility. The plan needs three separately recorded answers: huvudmän, controller(s) and the archive-responsible authority.",
+  "The archive non-negotiable's trigger ('a Region Stockholm authority is forskningshuvudman') is undefined for a Region that only participates or administers funds while KI holds archive responsibility. Owner decision needed before letter F is sent.",
+  "No mechanism to pass a gate with an open non-law criterion. gates.json holds only 'passed', so every paper item blocks a whole gate.",
+  "No 'silence means default' rule for fact-holders (Klara, Afa, procurement, the insurance function, 46elks, the DPO), and no list of items silence can never settle.",
+  "Staffing is not checked against the application. There is no salary line for 'en kliniker', the ≈300–400 coordinator calls or a data manager. The plan's separation roles (data manager, list generator, blinded analyst) each need a named person by G4. The clinicians' employer (Q-08) is also the condition for the Q-03 processor default.",
+  "No funder or owner is named for costs after the grant ends on 2030-01-01: archive custody 2030–2040 (Q-39), domain and number retention for ≥5 years (Q-24) and the destruction record.",
+  "No development-engagement terms: who commissions and pays for the owner's development, warranties and liability toward the controller and Klara. Whether an in-kind contribution from Klara is acceptable under the huvudman's sponsorship, gift and bisyssla rules is also open. Both matter for COI and for the LOU value.",
+  "No mapping from the plan's documents to the huvudman's own templates (PUB-avtal, DPIA template, Art. 30 register, DMP, COI form, TMF routine). Without it, controller staff must translate bespoke drafts or reject them.",
+  "No TMF holder is named, although the allocation-list hash (G5), the deviation log (F04) and the focus-group approval are filed there.",
+  "No response level is set for send-window outages; the plan has no on-call wording.",
+  "The Cyber Resilience Act (Reg. (EU) 2024/2847) is absent from the plan and the watch list. It matters only if the code is published commercially or offered after the project (Q-21).",
+  "Decision rights when a kill criterion fires, or when the PI and the owner or Klara disagree, are only proposed (GB-29), not recorded."
+ ],
+ "challengeLog": [
+  [
+   "R-01 Q-02 default rests on a misread fee signal; KI guidance points elsewhere",
+   "accepted",
+   "The EPM fee table on file shows 5 000 kr for several huvudmän when only one recruits; the WebSearch snippets of 2026-12-10 confirm the doctoral-student rule. Kept as huvudman-decision, not confirm-fact, because the huvudmän decide under the joint routine; one controller remains the aim."
+  ],
+  [
+   "R-02 archive responsibility must be agreed, not defaulted",
+   "accepted",
+   "BG-plan 3.0 §5 on file says 'ska regleras i avtal'; the fallback applies only without an agreement."
+  ],
+  [
+   "R-03 insurance criterion must not be weakened",
+   "accepted",
+   "EPM Stödmall 2026-07: 'Alla forskningspersoner ska ha ett heltäckande försäkringsskydd'; the 'sällan' sentence covers only personal-data-only research."
+  ],
+  [
+   "R-04 open licence is not a neutral simplification",
+   "accepted",
+   "The security exposure and the missing contract with later deployers stand on their own; the CRA point is analyst knowledge, not a source on file. Template licence becomes the default; open licence is the owner's choice."
+  ],
+  [
+   "R-05 CI cannot read the release-activation record",
+   "accepted",
+   "WP07-T05 makes it a runtime record; a compiled-in function set keeps the saving without a production configuration path."
+  ],
+  [
+   "R-06 formalia edits still change text hashes under the code gate",
+   "accepted",
+   "REQ-GOV-001 requires approval covering the texts in use; a PI-verified coverage record fixes it cheaply."
+  ],
+  [
+   "R-07 a bare reference does not show the instrument carries each RDR point",
+   "accepted",
+   "regulatory-decision-records.md gives the reason for the column; a clause-level map keeps most of the saving."
+  ],
+  [
+   "R-08 JF-01 premise and JF-23 must have a written position before G2",
+   "accepted",
+   "dataskyddslagen 4 kap. 3 § is on file; consistent with F02 and F04. In-house position by default; paid opinion only on escalation."
+  ],
+  [
+   "R-09 hand-picked VER list missed participant-facing sources",
+   "accepted",
+   "A rule (signed instrument, participant text or code gate) replaces the list at similar effort."
+  ],
+  [
+   "R-10 watch list must also be re-checked at G3",
+   "accepted",
+   "Matrix §2.4 shows W-03, W-04, W-05, W-10, W-11, W-12 and W-22 name G3."
+  ],
+  [
+   "R-11 one external pen test should come before G3",
+   "accepted",
+   "Aligned with F07; journalsystem's missing pen test is a recorded gap (isms-scope.md), not practice to copy."
+  ],
+  [
+   "R-12 Q-03 default depends on who the clinicians are",
+   "accepted",
+   "The RDR-21 pt 3 separation fails if clinicians are Klara staff; tied to the Q-08 answer and F03's two-contract design."
+  ],
+  [
+   "R-13 folding the focus group into the pilot application is risky",
+   "accepted",
+   "The application has co-design before the pilot; folding forces an ändringsansökan before G3."
+  ],
+  [
+   "R-14 no response level for send-window outages",
+   "accepted",
+   "Plan has no on-call wording; best-effort response level written into the operator agreement and SOP; alerting per F08."
+  ],
+  [
+   "R-15 in-kind contribution may meet sponsorship or COI rules",
+   "accepted",
+   "Inference only (rules not on file), so handled as a confirm-fact inside the Q-22 answer, not as analysis."
+  ],
+  [
+   "S-01 hold Region-only archive items until Q-02 is answered",
+   "accepted",
+   "A three-week hold costs little before an August G3; framed as defer with a trigger."
+  ],
+  [
+   "S-02 bundle the confirm-facts and add silence-means-default",
+   "accepted with a limit",
+   "Silence never settles the huvudman choice, insurance cover, Art. 28 terms, the DPA, the DPIA, ethics approval or tillstyrkan."
+  ],
+  [
+   "S-03 Afa's answer changes nothing built",
+   "accepted",
+   "The optional shortened-T4 field is already in WP07-T01 and REQ-STU-001; the analyst's 1–2-day saving removed."
+  ],
+  [
+   "S-04 JF-08 answered by statute",
+   "accepted with correction",
+   "Direktupphandling is still an LOU route; the authority's own 19 a kap. 15 § guidelines apply and value counts over the whole term. Recorded as assume-default."
+  ],
+  [
+   "S-05 release-note generator is not built",
+   "accepted",
+   "progress.md and REQ-DOC-007 (WP18, planned) confirm it; dropped in favour of a hand-compiled table."
+  ],
+  [
+   "S-06 cut the focus_group type and G2b",
+   "accepted",
+   "No focus-group data on the platform (plan §7.7); consistent with F01."
+  ],
+  [
+   "S-07 module table not needed in EPM system descriptions",
+   "accepted",
+   "EPL 16 § needs truthful statements; the table is already generated for the validation plan."
+  ],
+  [
+   "S-08 REQ-GOV-004 should not require a data manager",
+   "accepted",
+   "No data-manager line in the budget; the two-person control is what matters."
+  ],
+  [
+   "S-09 nothing to drop from the Django variant",
+   "accepted",
+   "The ADR lists A3 as a formal alternative only; zero saving, mitigation text corrected."
+  ],
+  [
+   "Missed items (KI doctoral rule, huvudman vs controller, Q-27(a)/W-13, DMC, CRA, TMF, sponsorship rules, data-manager staffing, archive trigger)",
+   "accepted",
+   "Added as items or folded into existing ones; Q-27(a), W-13, the DMC and the statisticians follow F07, F04 and F06."
+  ],
+  [
+   "Practice claims P-01, P-04, P-07, P-09, P-14, P-16",
+   "dropped",
+   "Each did not hold against the files; strength lowered for Q-02, JF-11, RSK-16, Q-23 and REQ-GOV-011. P-03 narrowed: LOU 1 kap. 5 § is not relevant to CPV 72 work."
+  ],
+  [
+   "Analyst 'single huvudman' default for Q-02",
+   "rejected",
+   "Neither the fee table nor the joint guidance supports it; replaced by the three-answer handling."
+  ]
+ ],
+ "summaryParagraph": "Governance changes the running system in only a few places: who the forskningshuvudmän and controller(s) are (Q-02) and, through a signed archive clause, whose archive rules apply, which together set one or two production instances and decide whether the Regionarkivet samråd gate applies before G3; the code gates that are already non-negotiable (ethics, registry ID, amendment, MDR status); and how RDR-scoped functions are switched on (REQ-GOV-011). Checked against the files, three of the analyst's anchors fail: the budget's 3 × 5 000 kr ethics fees do not show a single huvudman (EPM charges 5 000 kr when only one of several huvudmän recruits); the KI–Region joint guidance points to KI as applicant for minimal-risk non-healthcare research and requires KI whenever a KI doctoral student is involved, which the budget has; and BG-plan 3.0 §5 requires an archive agreement before the project starts, with the medelsförvaltare fallback only if none exists. EPM's template also requires comprehensive insurance for every participant. The genuine decisions are Q-02 (recorded as three answers: huvudmän, controller(s), archive-responsible authority), Q-22 (who pays: the approved 4 106 626 kr has no line for development, hosting, the pen test, the WCAG audit, legal work, archive charges, advertising or post-2030 custody) and an owner decision on how the archive non-negotiable reads if the Region only participates. The code gates, change classes, archive check, departures table, DPIA date, G4–G7 and kill criteria stay. G0 shrinks to a core of about ten items plus five bundled fact e-mails; VER, controller signatures, CHG records, flags, licensing, the watch list and system descriptions are simplified; W-21, W-26, REDCap letters B/C, regelverk-forskning.md and the `focus_group` type are cut. JF-08, JF-11, JF-13 and JF-15 leave the paid legal order, while in-house JF-01/JF-23 positions are still needed before G2. Net estimate: about 35–60 person-days and 60–120 kSEK of external legal fees avoided, plus 2–4 weeks of G0 calendar risk, against a possible extra 22 000 kr in EPM fees if two huvudmän recruit."
+}
