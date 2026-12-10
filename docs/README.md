@@ -12,14 +12,18 @@
 
 | Document | Purpose | State |
 |---|---|---|
-| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.4 |
-| `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner (v1.1) |
-| `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.2 |
-| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (183 REQs); donor-code defect register as a do-not-repeat specification | draft v0.3 |
-| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.4 (all `proposed`) |
-| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T19, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.3 |
+| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.5 |
+| `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner (v1.2) |
+| `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.3 |
+| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (188 REQs); donor-code defect register as a do-not-repeat specification | draft v0.4 |
+| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.5 (all `proposed`) |
+| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T19, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.4 |
 | `../CLAUDE.md` | Briefing loaded by every Claude Code session in this repository | draft |
 | `progress.md` | Living status; a new session reads this first | living |
+| `governance/` | G0 and G2 drafts in Swedish: roles and data flows, legal-opinion questions, G0 decision pack, samrådsunderlag for Regionarkivet, gallringsframställan, informationsredovisning input | drafts |
+| `regulatory/` | Sponsor MDR memo template; `rdr-01-status.json` (machine-readable RDR-01 status, set by a named human only) | draft template; status file |
+| `system-description/` | System description v1.0 draft (`v1.0-utkast.md`) | draft |
+| `correspondence/` | Draft letters | drafts |
 | `evidence/` | Source PDFs (with hashes), codebase and regulatory mapping, design panel, architecture review | snapshots |
 
 **Boundary in one sentence.** The study system delivers, stores and audits study data and never interprets it. The intervention's intended purpose, its MDR qualification, the ethics approvals and the research consent belong to the sponsor. Every place the study design touches that boundary has a regulatory decision record.

@@ -22,6 +22,7 @@
 - [ ] From G2: changes participant-facing content, timing, measures, eligibility or data flow → Kritisk-Studie, CHG with the PI's ändringsansökan assessment attached
 - [ ] Touches participant-data paths → per-participant audit verified
 - [ ] Touches retention, deletion or export → RDR cited
+- [ ] Changes storage, records routines, retention, archive format, the huvudman or the operating arrangement → archive check: the CHG records the arkivansvarig's samråd needed: yes/no (plan §13)
 
 ## Docs updated
 <!-- Regulatory docs (version + history row), traceability matrix statuses, docs/progress.md -->

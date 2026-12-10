@@ -1,14 +1,14 @@
 # G0-beslutsunderlag — roller och regulatorisk start (mål 2027-01-31)
 
 **Titel:** G0-beslutsunderlag — roller och regulatorisk start (mål 2027-01-31)
-**Version:** 0.1 (UTKAST)
+**Version:** 0.2 (UTKAST)
 **Datum:** 2026-12-10
 **Status:** utkast — ej godkänt
 **Ägare/undertecknare:** Underlaget hålls aktuellt av ägaren, dvs. studiesystemets utvecklare, med Claude Code som skrivhjälp. Det undertecknas inte i sig. Besluten fattas vid G0-mötet [ATT FYLLA I: GB-01] av forskningshuvudmannen genom behörig företrädare [ATT FYLLA I: GB-03, GB-05], PI Martin Kraepelien och Klara Psykiatri AB (antaget, Q-03) [ATT FYLLA I: GB-08]. Dataskyddsombudet konsulteras [ATT FYLLA I: GB-06]. Varje beslut förs in i det dokument som anges vid punkten.
 **Hör till:** Afa Dnr 20260248
-**Spårbarhet:** RDR-01, RDR-02, RDR-08, RDR-10, RDR-11, RDR-12, RDR-13, RDR-14, RDR-15, RDR-16, RDR-17, RDR-18, RDR-19, RDR-20, RDR-21, RDR-22 · REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-007, REQ-GOV-009, REQ-GOV-010, REQ-GOV-012, REQ-DOC-004, REQ-DOC-005, REQ-OPS-010, REQ-SEC-005, REQ-SEC-008, REQ-SAF-009, REQ-ACC-002, REQ-ELG-002, REQ-RND-008, REQ-STU-002, REQ-DAT-010 · Q-01 … Q-28 (samtliga), Q-07a (definierad i RDR-16) och Q-29 (nämnd i planen §6 G2 men inte definierad i §15) · SRC-APP-01, SRC-APP-07, SRC-APP-08, SRC-APP-11, SRC-APP-16, SRC-APP-17, SRC-APP-21, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-APP-27, SRC-LAW-01, SRC-LAW-02, SRC-LAW-05, SRC-LAW-06, SRC-LAW-07, SRC-LAW-08, SRC-LAW-09, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-GUIDE-02, SRC-GUIDE-03, SRC-GUIDE-08 · RC-13, RC-14, RC-18, RC-19, RC-23, RC-25, RC-26, RC-27 · RSK-01, RSK-02, RSK-08, RSK-09, RSK-10, RSK-15, RSK-16, RSK-20 · BL-10, BL-39, BL-40 · genomförandeplanen §3, §6 (inkl. M-DPIA), §9, §11, §14 fas A, §15 · `claude-code-playbook.md` §8 · `adr/2026-12-10-study-system-architecture.md` (kill-kriterier)
+**Spårbarhet:** RDR-01, RDR-02, RDR-08, RDR-10, RDR-11, RDR-12, RDR-13, RDR-14, RDR-15, RDR-16, RDR-17, RDR-18, RDR-19, RDR-20, RDR-21, RDR-22 · REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-007, REQ-GOV-009, REQ-GOV-010, REQ-GOV-012, REQ-DOC-004, REQ-DOC-005, REQ-OPS-010, REQ-SEC-005, REQ-SEC-008, REQ-SAF-009, REQ-ACC-002, REQ-ELG-002, REQ-RND-008, REQ-STU-002, REQ-DAT-010, REQ-DAT-014, REQ-DAT-015, REQ-DAT-016, REQ-DOC-009, REQ-OPS-013 · Q-01 … Q-41 (samtliga) · JF-01 … JF-23 · SRC-APP-01, SRC-APP-07, SRC-APP-08, SRC-APP-11, SRC-APP-16, SRC-APP-17, SRC-APP-21, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-APP-27, SRC-LAW-01, SRC-LAW-02, SRC-LAW-05, SRC-LAW-06, SRC-LAW-07, SRC-LAW-08, SRC-LAW-09, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-03, SRC-LAW-11, SRC-LAW-12, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-LAW-26, SRC-LAW-28, SRC-GUIDE-02, SRC-GUIDE-03, SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-08, SRC-GUIDE-14, SRC-GUIDE-17, SRC-GUIDE-20, SRC-GUIDE-21, SRC-GUIDE-22 · RC-13, RC-14, RC-18, RC-19, RC-23, RC-25, RC-26, RC-27 · RSK-01, RSK-02, RSK-08, RSK-09, RSK-10, RSK-15, RSK-16, RSK-17, RSK-20, RSK-24, RSK-25 · W-01, W-07, W-08, W-09, W-13, W-14 · BL-10, BL-39, BL-40 · genomförandeplanen §3, §6 (inkl. M-DPIA), §9, §11, §14 fas A, §15 · `claude-code-playbook.md` §8 · `adr/2026-12-10-study-system-architecture.md` (kill-kriterier)
 
-> **Läsanvisning.** Ett samlat underlag för de personer som måste agera före G0. Punkterna är grupperade efter vem som svarar. Varje punkt anger *vad*, *vem*, planens *standardantagande*, *vad som händer om det dröjer* och *varför det kräver en människa*. Rutorna bockas av vid G0-mötet; checklistan i §8 är den korta versionen. Fält `[ATT FYLLA I: GB-nn]` listas i sista avsnittet. Påståenden om lag markerade "(EXT — verifieras mot primärkälla)" bygger på sekundärkällor från planeringen 2026-12-09.
+> **Läsanvisning.** Ett samlat underlag för de personer som måste agera före G0. Punkterna är grupperade efter vem som svarar. Varje punkt anger *vad*, *vem*, planens *standardantagande*, *vad som händer om det dröjer* och *varför det kräver en människa*. Rutorna bockas av vid G0-mötet; checklistan i §8 är den korta versionen. Fält `[ATT FYLLA I: GB-nn]` listas i sista avsnittet. Påståenden om lag markerade "(EXT — verifieras mot primärkälla)" bygger på sekundärkällor från planeringen 2026-12-09. Påståenden markerade "primärtext finns i evidence; EXT tills en namngiven person verifierat" bygger på primärtexter som sparades 2026-12-10 men som ingen namngiven person ännu har kontrollerat.
 
 ---
 
@@ -17,21 +17,25 @@
 - **Grindar.** Ingen grind är passerad (`docs/gates.json`: `"passed": []`). G0:s mål är 2027-01-31.
 - **MDR-status.** `docs/regulatory/rdr-01-status.json` har värdet `none`. Sponsorn har inte tagit ställning.
 - **RDR.** RDR-01 … RDR-22 har alla status `proposed`. Ingen är godkänd, och godkännandetabellen är tom.
-- **Källor.** Ingen rättslig källa är verifierad mot primärtext (traceability-matrix §2). Enligt REQ-DOC-005 kan ingen grind passeras medan den vilar på en EXT-källa som ingen namngiven person har kontrollerat.
+- **Källor.** Ingen rättslig källa är verifierad av en namngiven person (traceability-matrix §2). Primärtexter och konsoliderade texter sparades 2026-12-10 i `evidence/primary-sources/`, bland annat SFS 2026:1229 och Region Stockholms arkivregler (BG-plan Forskningsverksamhet 3.0, ARK 2026/112, ARK 2026/92 och RS 2019-0549). Enligt REQ-DOC-005 kan ingen grind passeras medan den vilar på en EXT-källa som ingen namngiven person har kontrollerat.
 - **G0-utkast som finns:**
-  - `governance/roller-och-dataflöden.md` v0.1 (roll- och dataflödes-PM; fält P-nn);
-  - `governance/frågor-till-juridisk-bedömning.md` v0.1 (frågor JF-01 … JF-16; fält J-nn);
-  - `regulatory/sponsor-mdr-kvalificering-mall.md` v0.1 (mall; fält F-nn, beslut D-nn);
-  - `system-description/v1.0-utkast.md` v0.1 (utkast till systembeskrivning för pilotansökan; fält SB-nn);
-  - `intended-purpose-statement.md` v0.1 (studiesystemets avsiktsförklaring).
+  - `governance/roller-och-dataflöden.md` v0.2 (roll- och dataflödes-PM; fält P-nn);
+  - `governance/frågor-till-juridisk-bedömning.md` v0.2 (frågor JF-01 … JF-23; fält J-nn);
+  - `regulatory/sponsor-mdr-kvalificering-mall.md` v0.2 (mall; fält MK-nn, beslut D-nn);
+  - `system-description/v1.0-utkast.md` v0.2 (utkast till systembeskrivning för pilotansökan; fält SB-nn);
+  - `correspondence/utkast-2026-12-10.md` v0.2 (brevutkast A–F; fält K-nn);
+  - `governance/samrådsunderlag-regionarkivet.md`, `governance/gallringsframställan.md` och `governance/informationsredovisning-underlag.md` v0.3 (arkivutkast; gäller bara om en myndighet inom Region Stockholm är forskningshuvudman);
+  - `intended-purpose-statement.md` v0.3 (studiesystemets avsiktsförklaring).
 - **Arkitektur.** Ägaren beslutade 2026-12-10 att studien körs i ett nytt, separat studiesystem som återanvänder komponenter från journalsystem. Journalsystem och Egenvård ingår inte i studiens dataflöden. PI:s kvittens väntar (ADR, status; RDR-22).
+- **Åldersspann.** Åldersspann (ägarens inriktning 2026-12-10): planen utgår från det godkända spannet 16–25 år, med 16–17-åringar (alternativ C). Detta är ägarens inriktning och ska bekräftas av PI för forskningshuvudmannens räkning vid G0; det är inte ett godkännande från PI eller sponsorn. Alternativ som övervägdes: A, 18–25 år i både piloten och RCT:n; B, 18–25 år i piloten och beslut vid G4; C, 16–25 år enligt den godkända ansökan. Alternativ A hade tagit bort mognadsbedömningen, ungdomstexterna, en eventuell väg via vårdnadshavare, skyldigheten att göra orosanmälan för deltagare under 18 år och punkterna i CONSORT-C och SPIRIT-C, men hade avvikit från den godkända ansökan (SRC-APP-10) och smalnat av målgruppen.
+- **Omvärldsbevakning.** Omvärldsbevakningen 2026-12-10 ledde till rättelser i planen och i G0-utkasten, bland annat om OSL 10 kap. 2 a §, dataskyddslagen 4 kap. 3 §, cybersäkerhetslagen och HSLF-FS 2016:40 i lydelse enligt HSLF-FS 2025:57. Bevakningslistan med datum för omprövning per grind finns i `traceability-matrix.md` §2.4 (W-01 … W-30).
 - **Byggläge.** WP00 (styrning och spårbarhet) är i stort sett klar. Ingen studiefunktion är byggd, och inga deltagardata finns.
 
 ## 2. Kritisk väg
 
 **Roller → MDR-PM → systembeskrivning → pilotansökan senast 2027-03-31.**
 
-Rollerna kommer först. Forskningshuvudmannen ansöker hos Etikprövningsmyndigheten, undertecknar MDR-PM:et som sponsor och beställer rättsutlåtandena. Som personuppgiftsansvarig (PUA) väljer den också biträde och driftleverantör (FH-01, FH-02, PU-01, KP-01). Därefter kommer MDR-PM:et. Metoden godtas och utkastet fylls i vid G0. Sponsorns preliminära ståndpunkt ska vara undertecknad senast G1, 2027-02-15 (planen §4 p. 2 och §6; RDR-01; REQ-GOV-007; GB-18). Det slutliga PM:et med påståendegranskning ska vara undertecknat före G2. Slutsatsen MDSW är ett stoppvillkor (RC-27). Systembeskrivning v1.0 kan godkännas och taggas först när tre saker finns: PM:ets slutsats, PI:s G2-beslut (Q-05, Q-06, Q-07, Q-09, Q-10, Q-12, Q-15, Q-19, Q-25) och verifierade källor. Den bifogas pilotens etikansökan, som lämnas in senast 2027-03-31 (G2).
+Rollerna kommer först. Forskningshuvudmannen ansöker hos Etikprövningsmyndigheten, undertecknar MDR-PM:et som sponsor och beställer rättsutlåtandena. Som personuppgiftsansvarig (PUA) väljer den också biträde och driftleverantör (FH-01, FH-02, PU-01, KP-01). Därefter kommer MDR-PM:et. Metoden godtas och utkastet fylls i vid G0. Sponsorns preliminära ståndpunkt ska vara undertecknad senast G1, 2027-02-15 (planen §4 p. 2 och §6; RDR-01; REQ-GOV-007; GB-18). Det slutliga PM:et med påståendegranskning ska vara undertecknat före G2. Slutsatsen MDSW är ett stoppvillkor (RC-27). Systembeskrivning v1.0 kan godkännas och taggas först när tre saker finns: PM:ets slutsats, PI:s G2-beslut (Q-05, Q-06, Q-07, Q-09, Q-10, Q-12, Q-15, Q-18, Q-19, Q-25, Q-29, Q-40) och verifierade källor. Den bifogas pilotens etikansökan, som lämnas in senast 2027-03-31 (G2).
 
 En teknisk kedja löper parallellt och når samma datum. Driftleverantören ska vara vald vid G0, så att staging kan vara uppe 2027-03-15 (WP05). Klaras besked 2027-01-31 avgör programspråket innan WP03 startar. Spiken ska vara grön 2027-02-19, och den gyllene vägen (M1) ska vara grön i staging 2027-03-31. Mellan G0 och G2 ligger två månader. En försening i rollerna förskjuter därför MDR-PM:et, systembeskrivningen och pilotansökan i samma takt. Etikprövningsmyndighetens handläggningstid är inte verifierad (planen §6). Pilotstarten i fönstret 2027-08-16 – 2027-09-01 (G3, inte juli) förutsätter alltså att G2 hålls.
 
@@ -39,12 +43,13 @@ En teknisk kedja löper parallellt och når samma datum. Driftleverantören ska 
 |---|---|---|---|
 | 2027-01-01 | Projektstart | Ansökan s. 1 | — |
 | 2027-01-15 | WP00 klart (styrning, spårbarhet) | Planen §11 | ÄG-04 |
-| 2027-01-31 | **G0.** Klaras besked om förvaltare och TypeScript (kill-kriterium). WP01 klart. | Planen §6, §11; ADR | §3, KP-02 |
+| 2027-01-31 | **G0.** Klaras besked om förvaltare och TypeScript (kill-kriterium). WP01 klart. Samråd med Regionarkivet begärt innan driftavtalet undertecknas. PI bekräftar åldersspannet. | Planen §6, §11; ADR | §3, KP-02, PU-08, FH-14 |
 | 2027-02-15 | **G1** teknisk grund. Sponsorns preliminära MDR-ståndpunkt undertecknad och statusfilen satt av en människa (G1-kriterium). | Planen §6; RDR-01; REQ-GOV-007 | ÄG-04, FH-06 |
 | 2027-02-19 | Spiken för databas och utskick (kill-kriterium) | ADR; WP02, WP03 | ÄG-05 |
 | 2027-03-15 | Staging i drift | Planen WP05 | PU-03, KP-03, KP-04 |
-| 2027-03-31 | **G2** pilotens etikansökan. **M1** gyllene vägen grön i staging (kill-kriterium). | Planen §6, §11; ADR | FH-11 … FH-20, PU-07, ÄG-06 |
+| 2027-03-31 | **G2** pilotens etikansökan. **M1** gyllene vägen grön i staging (kill-kriterium). | Planen §6, §11; ADR | FH-11 … FH-22, PU-07, PU-12, ÄG-06 |
 | 2027-05-10 | **M-DPIA.** PUA:s DPIA har en slutsats om huruvida hög kvarstående risk finns, 14 veckor före tidigaste G3 | Planen §6 | PU-06 |
+| 2027-08-16 … 09-01 | **G3** pilotstart. Regionarkivets tillstyrkan av samrådet krävs innan produktionsinstansen får innehålla studiehandlingar (RSK-25); utlåtandet om utlån har kommit in (RSK-24); registreringen är beslutad | Planen §6 | PU-08, PU-10 |
 
 **Vad G2 kräver** (planen §6):
 
@@ -52,13 +57,19 @@ En teknisk kedja löper parallellt och når samma datum. Driftleverantören ska 
 - avsiktsförklaringen v1.0 godkänd och undertecknad av utfärdaren och PI (REQ-GOV-009; FH-01, FH-20);
 - systembeskrivning v1.0 godkänd av PI och taggad, med alla citerade källor verifierade;
 - primärt utfallsmått fastställt (RDR-20);
-- utkast till informationstexter för vuxna och unga;
+- utkast till informationstexter för vuxna och unga, med reglerna för uppgiftslämnande i RDR-10 p. 5 och lagringstiden enligt Q-40 (WP19-T07);
 - bekräftade licenser för formulären;
-- övergångsbestämmelserna till SFS 2026:1229 verifierade (VER), och etikgodkännandets lagversion knuten till den verifierade utlösande händelsen (RDR-13 p. 7);
+- övergångsbestämmelserna till SFS 2026:1229 verifierade (VER) av en namngiven person. Primärtexten finns nu i evidence (EXT tills den verifierats): det avgörande är när etikansökan lämnas in och, för godkänd forskning, när den godkänns. Pilotens ansökan prövas därför enligt äldre bestämmelser, med nya 18 § om godkännandet kommer 2027-07-01 eller senare, och RCT:ns ansökan helt enligt den nya lagen. Etikgodkännandets lagversion härleds ur datumen för ansökan och godkännande, bara som dokumentation (RDR-13 p. 7). Vid G3 behövs bara en kort kontroll att pilotens texter inte bygger på stycket om gifta underåriga, och vid G4 kontrolleras SFSR och lydelsen i 19 § (W-08);
 - Q-17 a beslutad: låsperiod för Object Lock, och kriterierna för lagringstid angivna i informationstexterna och biträdesavtalet (PU-07);
-- Q-29 beslutad. Q-29 är inte definierad i planens §15 v0.4 [ATT FYLLA I: GB-34];
-- tabellen över avvikelser från ansökan undertecknad av PI (REQ-GOV-012; planen hänvisar till "RDR-22 p. 5", men RDR-22 i RDR-dokumentet v0.3 har bara p. 1–4) (FH-19);
-- alla RDR vars indexrad anger G2 godkända (FH-20).
+- Q-29 beslutad: individuell sömnrestriktion i återkopplingen (RDR-16; FH-13);
+- tabellen över avvikelser från ansökan undertecknad av PI (REQ-GOV-012; RDR-22 p. 5) (FH-19);
+- alla RDR vars indexrad anger G2 godkända (FH-20);
+- JF-01 besvarad, inklusive frågan om stark autentisering för läslänken (Q-08; FH-04, FH-05);
+- principen för dataskyddslagen 4 kap. 3 § fastställd (Q-41; PU-12);
+- Q-40 beslutad, och utkasten till informationstexter anger lagringstiden därefter (FH-21);
+- Q-18 beslutad för piloten: register, eller ett dokumenterat beslut att pilotens resultat inte rapporteras som prövningsresultat; uttalande om datadelning; spridning av resultat till deltagarna (FH-22);
+- försäkring bekräftad skriftligt för deltagare som inte är patienter, även 16–17-åringar (Q-19; FH-18);
+- Regionarkivets leveransspecifikationer hämtade (Q-17 c; PU-08).
 
 Rekommenderat vid G2, krav vid G3: en operationell definition av följsamhet och genomförbarhet i pilotprotokollet.
 
@@ -66,14 +77,14 @@ Från G2 gäller ändringsstyrning i klassen Kritisk-Studie (planen §13).
 
 ## 3. G0:s ingångskriterier
 
-Kriterierna 1–6 och 11–13 står i planen §6. Kriterierna 7–8 gäller varje grind (planen §6; REQ-DOC-005). Kriterierna 9–10 har samma datum och kommer från RDR-21 respektive ADR:en. Numreringen är underlagets egen.
+Kriterierna 1–6 och 11–19 står i planen §6. Kriterierna 7–8 gäller varje grind (planen §6; REQ-DOC-005). Kriterierna 9–10 har samma datum och kommer från RDR-21 respektive ADR:en. Numreringen är underlagets egen.
 
 | # | Kriterium | Uppfyllt när | Punkter | Läge 2026-12-10 |
 |---|---|---|---|---|
-| 1 | Roll-PM undertecknat: forskningshuvudman, PUA, ett enda biträde, underbiträden, driftleverantör vald. Roll-PM:et anger också PUA:s delegationsreferens (som täcker underskrift av biträdesavtalet och frågor om bevarande och gallring) och vem som utfärdar avsiktsförklaringen (Q-02). | `governance/roller-och-dataflöden.md` undertecknat enligt dess §14 | FH-01, FH-02, FH-08, KP-01, PU-01, PU-03, PU-04, ÄG-01 | Utkast v0.1; ingen roll beslutad; utfärdaren av avsiktsförklaringen saknas i utkastet |
+| 1 | Roll-PM undertecknat: forskningshuvudman, PUA, ett enda biträde, underbiträden, driftleverantör vald. Roll-PM:et anger också PUA:s delegationsreferens (som täcker underskrift av biträdesavtalet och frågor om bevarande och gallring) och vem som utfärdar avsiktsförklaringen (Q-02). | `governance/roller-och-dataflöden.md` undertecknat enligt dess §14 | FH-01, FH-02, FH-08, KP-01, PU-01, PU-03, PU-04, ÄG-01 | Utkast v0.2; ingen roll beslutad; fält för utfärdaren av avsiktsförklaringen finns (P-39) |
 | 2 | Etikansökningarnas uppdelning och datum överenskomna (Q-01) | Beslut med datum per ansökan | FH-03 | Öppen |
-| 3 | Rättsutlåtanden beställda: journalföringsplikt, inklusive en klinikers bedömning av akut risk hos en person som anmält intresse; sekretess vid utkontraktering, frågat separat för (i) driftleverantören, (ii) backupleverantören, (iii) 46elks (meddelandeinnehåll och lagrade inkommande SMS) och (iv) biträdets personal och ägaren med produktionsåtkomst och dekrypterande kommandon; uppgiftslämnande vid hänvisning; orosanmälan; radering av allmänna handlingar i studiesystemet (även RDR-15 p. 5) | Beställning med datum i svarsregistret (`frågor-till-juridisk-bedömning.md` §5) | FH-04 | Frågelista v0.1; inget beställt |
-| 4 | Sponsorns MDR-PM utkastat | Mallen ifylld av sponsorn, metoden godtagen (D-01) | FH-06 | Mall v0.1; inte ifylld; status `none` |
+| 3 | Rättsutlåtanden beställda: journalföringsplikt, inklusive en klinikers bedömning av akut risk hos en person som anmält intresse; sekretess vid utkontraktering, frågat separat för (i) driftleverantören, (ii) backupleverantören, (iii) 46elks (meddelandeinnehåll och lagrade inkommande SMS), inklusive LEK 9 kap. 31 § (SRC-LAW-12, EXT), och (iv) om driftuppdraget, inklusive biträdets personal och ägaren med produktionsåtkomst och dekrypterande kommandon, endast är teknisk bearbetning eller lagring för myndighetens räkning (prop. 2022/23:97; SRC-LAW-17, EXT), och vad som ändras om personal hos Klara Psykiatri har roller i studien eller i vården; uppgiftslämnande vid hänvisning; orosanmälan; radering av allmänna handlingar i studiesystemet (även RDR-15 p. 5) | Beställning med datum i svarsregistret (`frågor-till-juridisk-bedömning.md` §5) | FH-04 | Frågelista v0.2; inget beställt |
+| 4 | Sponsorns MDR-PM utkastat | Mallen ifylld av sponsorn, metoden godtagen (D-01) | FH-06 | Mall v0.2; inte ifylld; status `none` |
 | 5 | Arkitektur-ADR godkänd | PI:s kvittens daterad | FH-07 | Godtagen av ägaren 2026-12-10; PI:s kvittens väntar |
 | 6 | Dev-värden borta från internet | `egenvarddev.terapistod.se` (mock-BankID aktiv) nås inte publikt | ÄG-03 | Planen §10.4 rekommenderar åtgärden; inget i planen visar att den är gjord |
 | 7 | Daterad granskningsögonblicksbild och checklista för mänsklig granskning | `reviews/gate-G0-ÅÅÅÅ-MM-DD.md` finns; detta underlag är checklistan | §8 | Ögonblicksbilden saknas |
@@ -83,6 +94,12 @@ Kriterierna 1–6 och 11–13 står i planen §6. Kriterierna 7–8 gäller varj
 | 11 | Q-21 besvarad skriftligt: äganderätt och licens till koden undertecknade gentemot Klara Psykiatri och forskningshuvudmannen, med klausulen om användning efter projektet (RDR-02); avtalskedjan registrerad (vem som undertecknar biträdesavtalet; om ägarens bolag är underbiträde); jävsdeklarationer från ägaren och Klara Psykiatri, och från varje sökande med koppling till Klara, arkiverade | Undertecknad licens, registrerad avtalskedja och arkiverade deklarationer | ÄG-01 | Öppen |
 | 12 | Upphandlingsvägen enligt Q-03 registrerad | Beslut av PUA | PU-04 | Öppen |
 | 13 | Neutrala domäner registrerade och 46elks-numret beställt av PUA eller biträdet (Q-24) | Registrering och beställning bekräftade, med innehavare | KP-05 | Öppen |
+| 14 | Arkivansvaret reglerat i ett undertecknat avtal innan projektet startar (BG-plan Forskningsverksamhet 3.0 avsnitt 5; SRC-LAW-05, EXT). Om avtalet undertecknas efter 2027-01-01 anger roll-PM:et att ingen studiehandling fanns före undertecknandet. Roll-PM:et namnger arkivansvarig och arkivredogörare. | Undertecknat avtal; namn i roll-PM:et §3.1 (P-36, P-37) | PU-09 | Öppen |
+| 15 | Om en myndighet inom Region Stockholm är forskningshuvudman: samråd med Regionarkivet begärt innan avtalet med driftleverantören undertecknas, och Regionarkivets diarienummer infört i roll-PM:et (Q-37) | Begäran skickad med samrådsunderlaget och gallringsframställan (brev F i `correspondence/utkast-2026-12-10.md`); diarienummer i roll-PM:et (P-41) | PU-08 | Samrådsunderlag v0.3 finns som utkast; inget begärt |
+| 16 | Rättsutlåtanden också beställda om utlån till privat aktör (JF-17; RS 2019-0549 §2.8, SRC-LAW-24, EXT), registrering enligt OSL 5 kap. (JF-18; Q-38; SRC-LAW-17, EXT) och dataskyddslagen 4 kap. 3 § för återkoppling, säkerhetskontakter, hänvisningar och råd (JF-23; Q-41; SRC-LAW-03, EXT) | Beställning med datum i svarsregistret | FH-04, PU-10, PU-12 | Frågorna finns i frågelistan v0.2; inget beställt |
+| 17 | Delen om leverantörskedjan i Q-27 (cybersäkerhetslagen 2 kap. 3 § p. 4; SRC-LAW-13, EXT) bedömd innan biträde, drift, backup och 46elks väljs, och Klara Psykiatri har angett om bolaget är en verksamhetsutövare som omfattas av lagen | Dokumenterad bedömning; Klaras skriftliga besked | PU-03, KP-07 | Öppen |
+| 18 | Delegationsreferensen omfattar också samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet | Delegationsreferensen i roll-PM:et §3.3 p. 12 | PU-01 | Öppen |
+| 19 | PI bekräftar för forskningshuvudmannens räkning ägarens inriktning att behålla det godkända spannet 16–25 år med 16–17-åringar (Q-09) | PI:s daterade bekräftelse (GB-35) | FH-14 | Ägarens inriktning 2026-12-10; PI:s bekräftelse saknas |
 
 När kriterierna är uppfyllda registrerar en namngiven person G0 i `docs/gates.json` med datum och hänvisning till ögonblicksbilden [ATT FYLLA I: GB-02]. Claude Code registrerar aldrig en passerad grind.
 
@@ -103,7 +120,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - **Standardantagande:** Region Stockholm/SLSO. Utfärdare av avsiktsförklaringen: forskningshuvudmannen (planen §3).
   - **Om det dröjer:** G0 kan inte passeras. Ingen kan underteckna MDR-PM:et, beställa rättsutlåtandena, välja biträde och drift eller stå som forskningshuvudman i pilotansökan.
   - *Varför människa: rollfördelningen är en rättslig ställning som bara organisationerna själva kan ta. Claude Code fyller aldrig i roll- eller godkännandefält.*
-  - Underlag: P-01–P-03, JF-15, SB-01, F-01.
+  - Underlag: P-01–P-03, JF-15, SB-01, MK-01.
 
 - [ ] **FH-02 · PI:s delegation från forskningshuvudmannen** · *senast G0*
   - **Vad:** Ange PI:s anställning och huvudman, och ge PI en registrerad delegation att underteckna RDR, MDR-PM och ändringsbedömningar för forskningshuvudmannens räkning.
@@ -117,23 +134,23 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - **Vad:** Bestäm vilka delstudier var och en av de tre budgeterade etikansökningarna omfattar (ansökan s. 10; SRC-APP-25) och när de lämnas in.
   - **Vem:** PI för forskningshuvudmannen [ATT FYLLA I: GB-07].
   - **Standardantagande:** (1) fokusgrupp, (2) pilot, (3) RCT plus intervjuer efter RCT:n.
-  - **Om det dröjer:** Omfattningen av systembeskrivningen och MDR-PM:et kan inte låsas (SB-03, F-02). Fokusgruppens godkännande (G2b) och pilotansökan (G2) kan inte planeras. Vilken lydelse av etikprövningslagen 16–19 §§ som gäller för respektive ansökan beror enligt uppgift på övergångsbestämmelserna till SFS 2026:1229, som träder i kraft 2027-07-01. Övergångsregeln ska verifieras senast G2 (RDR-13 p. 7; EXT — verifieras mot primärkälla).
+  - **Om det dröjer:** Omfattningen av systembeskrivningen och MDR-PM:et kan inte låsas (SB-03, MK-02). Fokusgruppens godkännande (G2b) och pilotansökan (G2) kan inte planeras. Vilka regler i etikprövningslagen som gäller för en ansökan avgörs av när den lämnas in och, för godkänd forskning, när den godkänns (övergångsregeln i SFS 2026:1229; primärtext finns i evidence; EXT tills en namngiven person verifierat). Pilotens ansökan före 2027-07-01 prövas enligt äldre bestämmelser, och RCT:ns ansökan helt enligt den nya lagen. Övergångsregeln verifieras senast G2 (RDR-13 p. 7).
   - *Varför människa: ansökningarna är forskningshuvudmannens, och indelningen följer forskningsplanen.*
-  - Underlag: SB-03, F-02, F-22.
+  - Underlag: SB-03, MK-02, MK-22.
 
 - [ ] **FH-04 · Beställ rättsutlåtandena** · *senast G0 (G0-kriterium 3)*
-  - **Vad:** Beställ utlåtanden om JF-01 (journalföringsplikt, inklusive en klinikers bedömning av akut risk före samtycke och vid behörighetsbedömningen; RDR-11), JF-02 (sekretess vid utkontraktering, uppdelat på de fyra mottagarna i–iv i G0-kriterium 3), JF-03 (uppgiftslämnande vid hänvisning), JF-04 (orosanmälan) och JF-06 e (radering av allmänna handlingar). JF-08 (upphandling) och JF-15 (PUA och delegation) behöver svar redan vid G0, och JF-02 ett preliminärt svar innan driftleverantören väljs.
+  - **Vad:** Beställ utlåtanden om JF-01 (journalföringsplikt, inklusive en klinikers bedömning av akut risk före samtycke och vid behörighetsbedömningen och frågan om stark autentisering; RDR-11), JF-02 (sekretess vid utkontraktering, uppdelat på de fyra mottagarna i–iv i G0-kriterium 3, och h om personal hos Klara Psykiatri med roller i studien eller vården), JF-03 (uppgiftslämnande vid hänvisning), JF-04 (orosanmälan), JF-06 e (radering av allmänna handlingar), JF-17 (utlån), JF-18 (registrering) och JF-23 (dataskyddslagen 4 kap. 3 §) (G0-kriterium 16). JF-08 (upphandling) och JF-15 (PUA och delegation) behöver svar redan vid G0, JF-02 och JF-17 ett preliminärt svar innan driftleverantören väljs respektive biträdesavtalet undertecknas, och JF-09 a–c (leverantörskedjan) en bedömning före valet av leverantörer.
   - **Vem:** Beställare är forskningshuvudmannen genom behörig företrädare. PI är frågeställare. Jurist och dataskyddsombud tar emot [ATT FYLLA I: GB-17].
   - **Standardantagande:** Planen bygger på standardbesluten i RDR-10, RDR-11, RDR-15 och RDR-21 tills svaren finns.
-  - **Om det dröjer:** G0-kriterium 3 uppfylls inte. Svaren om journalföringsplikt och sekretess vid utkontraktering krävs vid G3, så sena svar förskjuter pilotstarten (RSK-09). JF-01 rekommenderas före G2, eftersom systembeskrivningen anger var bedömningar dokumenteras.
+  - **Om det dröjer:** G0-kriterium 3 uppfylls inte. Svaren om journalföringsplikt och sekretess vid utkontraktering krävs vid G3, så sena svar förskjuter pilotstarten (RSK-09). JF-01, inklusive frågan om stark autentisering, krävs före G2 (planen §6), eftersom systembeskrivningen anger var bedömningar dokumenteras.
   - *Varför människa: att beställa juridisk rådgivning och ta ställning till svaren är forskningshuvudmannens ansvar. Claude Code formulerar frågor men tolkar inte lag med verkan för studien.*
   - Underlag: `frågor-till-juridisk-bedömning.md` §3, §6; J-01–J-03.
 
-- [ ] **FH-05 · Klinikernas egenskap och var bedömningar journalförs (Q-08)** · *underlag vid G0; fastställt senast G3*
+- [ ] **FH-05 · Klinikernas egenskap och var bedömningar journalförs (Q-08)** · *underlag vid G0; utlåtandet senast G2; fastställt senast G3*
   - **Vad:** Ange studieklinikernas arbetsgivare och i vilken egenskap de arbetar: forskningspersonal hos forskningshuvudmannen eller vårdpersonal hos en vårdgivare. Ange också vilken vårdgivare och vilket journalsystem som dokumenterar kliniska bedömningar och remisser. Uppgifterna behövs som underlag för JF-01.
   - **Vem:** Forskningshuvudmannen och PI [ATT FYLLA I: GB-28].
   - **Standardantagande:** Rutinmässig protokollverksamhet är forskningsdokumentation. Remisser journalförs av klinikerns vårdgivare (Q-08; RDR-11). Journalplikten gäller enligt uppgift "vid vård av patienter" (PDL 3 kap. 1 §; EXT — verifieras mot primärkälla).
-  - **Om det dröjer:** JF-01 kan inte besvaras konkret, och RDR-11 förblir blockerad. G3 kräver att RDR-11 är godkänd. Om klinikerna anställs av Klara Psykiatri får biträdet en andra roll (KP-01).
+  - **Om det dröjer:** JF-01 kan inte besvaras konkret före G2, och RDR-11 förblir blockerad. G3 kräver att RDR-11 är godkänd. Om återkopplingen eller säkerhetskontakterna är vård kräver läslänken troligen stark autentisering (HSLF-FS 2016:40 i lydelse enligt HSLF-FS 2025:57; SRC-LAW-11, EXT). Om klinikerna anställs av Klara Psykiatri får biträdet en andra roll (KP-01).
   - *Varför människa: anställning och professionellt ansvar avgörs av arbetsgivare och huvudman.*
   - Underlag: P-19, P-20, J-04, J-05, SB-27.
 
@@ -141,13 +158,13 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - **Vad:**
     - (a) Godta eller ändra mallens metod (D-01).
     - (b) Fyll i utkastet. Det är G0-kriterium 4.
-    - (c) Planera den preliminära ståndpunkten (F-25). Planen (§4 p. 2 och §6 G1), RDR-01 och REQ-GOV-007 kräver att PI för forskningshuvudmannens räkning undertecknar en preliminär, provisorisk ståndpunkt senast G1 (2027-02-15), och att en människa då sätter statusen i `regulatory/rdr-01-status.json`. G1-kriteriet är formulerat som "inte MDSW, provisoriskt". Kommer sponsorn i stället fram till MDSW gäller stoppvillkoret. Bestäm vem som undertecknar, när, och vad som görs om sponsorn inte kan ta ställning till G1 [ATT FYLLA I: GB-18].
+    - (c) Planera den preliminära ståndpunkten (MK-25). Planen (§4 p. 2 och §6 G1), RDR-01 och REQ-GOV-007 kräver att PI för forskningshuvudmannens räkning undertecknar en preliminär, provisorisk ståndpunkt senast G1 (2027-02-15), och att en människa då sätter statusen i `regulatory/rdr-01-status.json`. G1-kriteriet är formulerat som "inte MDSW, provisoriskt". Kommer sponsorn i stället fram till MDSW gäller stoppvillkoret. Bestäm vem som undertecknar, när, och vad som görs om sponsorn inte kan ta ställning till G1 [ATT FYLLA I: GB-18].
     - (d) Bestäm om en informell fråga skickas till Läkemedelsverket (D-04).
   - **Vem:** Sponsorn, dvs. forskningshuvudmannen och PI. Operatören har bara tagit fram mallen och tar inte ställning.
   - **Standardantagande:** Ingen slutsats är förvald i mallen. Planen förutsätter en undertecknad preliminär ståndpunkt vid G1 och ett undertecknat PM med påståendegranskning före pilotansökan.
-  - **Om det dröjer:** Utan preliminär ståndpunkt passeras inte G1, och CI fallerar när statusen är `none` efter G1. Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT eller PRV får då status `implemented` (RDR-01). Utan undertecknat PM passeras inte G2 (REQ-GOV-007). Slutsatsen MDSW stoppar planen och kräver omplanering till klinisk prövning enligt MDR art. 82 med tillstånd enligt lag (2021:600) (RC-27; EXT — verifieras mot primärkälla). Tidsförlusten uppskattas i RDR-01 till 3–6 månader (overifierat). De flesta studiefunktionerna byggs mellan G1 och G2, så ju senare ställningstagandet kommer, desto mer byggs på ett obekräftat antagande (RSK-01).
+  - **Om det dröjer:** Utan preliminär ståndpunkt passeras inte G1, och CI fallerar när statusen är `none` efter G1. Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT eller PRV får då status `implemented` (RDR-01). Utan undertecknat PM passeras inte G2 (REQ-GOV-007). Slutsatsen MDSW stoppar planen och kräver omplanering enligt MDR:s regler om kliniska prövningar i kapitel VI: i dag art. 82 med tillstånd enligt lag (2021:600) 2 kap. 6 § (undantagen från den vanliga etikprövningen genom etikprövningslagen 4 a § p. 2, med etisk granskning enligt lag (2021:603)); enligt förslaget till ändrad MDR, COM(2025) 1023, om det antas, art. 62 och 70 i ändrad lydelse (4 a § p. 1), med svenska följdändringar som ännu inte finns (lagstiftningsläget overifierat; W-01) (RC-27; EXT — verifieras mot primärkälla). Tidsförlusten uppskattas i RDR-01 till 3–6 månader (overifierat). De flesta studiefunktionerna byggs mellan G1 och G2, så ju senare ställningstagandet kommer, desto mer byggs på ett obekräftat antagande (RSK-01).
   - *Varför människa: avsett ändamål bestäms av den som definierar och presenterar insatsen, alltså sponsorn (RDR-01). Operatören och Claude Code får inte kvalificera insatsen, och bara en människa ändrar `rdr-01-status.json`.*
-  - Underlag: `regulatory/sponsor-mdr-kvalificering-mall.md` (D-01, D-04, D-05, F-01–F-26).
+  - Underlag: `regulatory/sponsor-mdr-kvalificering-mall.md` (D-01, D-04, D-05, MK-01–MK-26).
 
 - [ ] **FH-07 · Kvittera arkitekturbeslutet** · *senast G0 (G0-kriterium 5)*
   - **Vad:** PI kvitterar ADR 2026-12-10. Beslutet innebär ett nytt, separat studiesystem som återanvänder komponenter från journalsystem. Journalsystem och Egenvård är enbart kod- och dokumentgivare.
@@ -167,7 +184,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 - [ ] **FH-09 · Namngiven granskare för EXT-källor (REQ-DOC-005; WP19-T01)** · *senast G0 för G0-dokumentens källor; senast G2 för systembeskrivningens*
   - **Vad:** Utse en person som kontrollerar källorna mot primärtext och sätter status VER, med namn och datum, i `traceability-matrix.md` §2. Först granskas de källor som roll-PM:et (§13) och detta underlag (§9) vilar på, sedan systembeskrivningens och MDR-PM:ets. Övergångsbestämmelserna till SFS 2026:1229 ska ha status VER senast G2 (planen §6; RDR-13 p. 7; J-27).
   - **Vem:** Forskningshuvudmannen utser, förslagsvis jurist eller dataskyddsombud [ATT FYLLA I: GB-19].
-  - **Standardantagande:** Ingen källa är VER. Planeringssessionen kunde inte nå primärkällorna (planen §4 p. 7).
+  - **Standardantagande:** Ingen källa är VER. Planeringssessionen kunde först inte nå primärkällorna (planen §4 p. 7); primärtexter sparades 2026-12-10 i `evidence/primary-sources/` och kan nu kontrolleras.
   - **Om det dröjer:** Ingen grind kan passeras medan den vilar på en overifierad EXT-källa (planen §6; REQ-DOC-005). Det gäller redan G0.
   - *Varför människa: verifiering mot primärtext är en uppgift för en namngiven person. Claude Code sätter aldrig VER.*
   - Underlag: J-21, J-27, SB-43, V-01–V-16 (verifieringslistan i MDR-mallen).
@@ -190,7 +207,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - **Standardantagande:** Ett frågeformulär ges i båda armarna. Dagliga registreringar är process- och följsamhetsmått.
   - **Om det dröjer:** G2-kriteriet "primärt utfallsmått fastställt" uppfylls inte (RSK-08). Det valda formuläret måste finnas i formulärbiblioteket före frysningen av pilot-1.0 (2027-06-15).
   - *Varför människa: forskningsdesign.*
-  - Underlag: F-07, SB-12.
+  - Underlag: MK-07, SB-12.
 
 - [ ] **FH-12 · Formulär, svenska versioner och licenser (Q-06)** · *senast G2*
   - **Vad:** Ange exakta svenska versioner av ISI, PSS-10 samt formulären för avsikt att lämna yrket, sjukfrånvaro och återhämtning. Ange också licenser, som ska täcka elektronisk administration och förvaltning efter projektet (WP13-T02), återkallelseperioder och om registerlänkning med personnummer planeras.
@@ -198,27 +215,30 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - **Standardantagande:** Licensierade versioner med ordagrann lydelse; inget personnummer.
   - **Om det dröjer:** G2-kriteriet "bekräftade licenser" uppfylls inte. WP13 bygger med platshållartext.
   - *Varför människa: licensavtal och val av mätinstrument.*
-  - Underlag: SB-12, SB-32, F-06.
+  - Underlag: SB-12, SB-32, MK-06.
 
-- [ ] **FH-13 · Inklusions- och exklusionskriterier, gränsvärden och sömnrestriktion (Q-07, Q-07a)** · *senast G2*
+- [ ] **FH-13 · Inklusions- och exklusionskriterier, gränsvärden och sömnrestriktion (Q-07, Q-29)** · *senast G2*
   - **Vad:**
     - Bestäm kriterierna och eventuella gränsvärden på instrument.
     - Bestäm om behörighetsgranskaren behöver se en ren summa (RDR-08; D-02, D-03, SB-04). Om inte, dras REQ-ELG-002 tillbaka.
-    - Bekräfta var akut risk bedöms. Planens §15 anger som standard "i samtalet". Planens §9.2 och §9.5, RDR-12 p. 3 och p. 5 och RDR-10 p. 4 (v0.3) anger i stället att akut risk inte bedöms eller lagras före samtycke, utan bedöms efter samtycket som ett behörighetskriterium av en delegerad kliniker eller PI [ATT FYLLA I: GB-30].
-    - Q-07a (RDR-16): får klinikernas återkoppling innehålla individuell sömnrestriktion? RDR-16 rekommenderar alternativ 1, ett förbud.
+    - Akut risk är ett behörighetskriterium som bedöms efter samtycket av en delegerad kliniker eller PI, och bedöms eller lagras inte före samtycke (Q-07; planen §9.2 och §9.5; RDR-12 p. 3 och 5; RDR-10 p. 4). Planen och RDR:erna är nu samstämmiga (GB-30).
+    - Q-29 (RDR-16): får klinikernas återkoppling innehålla individuell sömnrestriktion? RDR-16 rekommenderar alternativ 1, ett förbud.
   - **Vem:** PI.
-  - **Standardantagande:** Gränsvärden enligt protokollet. För akut risk är planens §15 och RDR:erna oförenliga; underlaget utgår från RDR-10, RDR-12 och planens §9 (bedömning efter samtycke) tills PI har beslutat. RDR-16 alternativ 1 för sömnrestriktion.
+  - **Standardantagande:** Gränsvärden enligt protokollet. Akut risk bedöms efter samtycket. RDR-16 alternativ 1 för sömnrestriktion (Q-29).
   - **Om det dröjer:** Systembeskrivningen, MDR-PM:ets funktionslista och informationstexterna kan inte färdigställas. Ett ja till sömnrestriktion påverkar MDR-bedömningen och kräver en ny RDR om insamling av sovtider.
   - *Varför människa: kliniska inklusionsbeslut och insatsens innehåll ägs av sponsorn.*
-  - Underlag: F-04, SB-13, SB-28.
+  - Underlag: MK-04, SB-13, SB-28.
 
-- [ ] **FH-14 · Samtycke för 16–17-åringar och orosanmälan (Q-09)** · *senast G2*
-  - **Vad:** Bestäm vägen för samtycke för 16–17-åringar: eget samtycke efter mognadsbedömning, och om det ska finnas en väg via vårdnadshavare. Utse ägare av rutinen för orosanmälan.
-  - **Vem:** PI; etikbeslutet styr.
-  - **Standardantagande:** Eget samtycke. Den som inte bedöms mogen utesluts. Säkerhets-SOP:n täcker orosanmälan.
-  - **Om det dröjer:** Informationstexten för unga (ett G2-kriterium) kan inte skrivas, och RDR-13 kan inte godkännas. JF-04 och JF-05 behövs som underlag. Lagrummen är etikprövningslagen 18 § och socialtjänstlagens anmälningsskyldighet (EXT — verifieras mot primärkälla).
-  - *Varför människa: etisk bedömning och ansvar för minderåriga.*
-  - Underlag: J-18, SB-09.
+- [ ] **FH-14 · Åldersspann, samtycke för 16–17-åringar och orosanmälan (Q-09)** · *åldersspannet senast G0 (G0-kriterium 19); övrigt senast G2*
+  - **Vad:**
+    - Bekräfta åldersspannet för forskningshuvudmannens räkning. Tre alternativ övervägdes: A, 18–25 år i både piloten och RCT:n; B, 18–25 år i piloten och beslut vid G4; C, 16–25 år enligt den godkända ansökan. Ägaren valde 2026-12-10 alternativ C som inriktning (se §1). PI bekräftar eller ändrar inriktningen vid G0 [ATT FYLLA I: GB-35].
+    - Bestäm vägen för samtycke för 16–17-åringar: eget samtycke efter mognadsbedömning, och om det ska finnas en väg via vårdnadshavare. Utse ägare av rutinen för orosanmälan.
+    - Deltagare som fyller 18 under uppföljningen: om en deltagare som inkluderats vid 16–17 år behöver lämna nytt samtycke vid 18 år, och vad som ändras för information till eller samtycke från vårdnadshavare, avgörs av etikbeslutet. Standard: ingen automatisk åtgärd. Systemet räknar redan om minderårigstatus varje dag (RDR-13 p. 6); personalen får händelsen i personalens arbetslista bara om etikbeslutet kräver en åtgärd.
+  - **Vem:** PI för forskningshuvudmannen; etikbeslutet styr.
+  - **Standardantagande:** Alternativ C, 16–25 år med 16–17-åringar (ägarens inriktning; inte ett godkännande från PI eller sponsorn). Eget samtycke. Den som inte bedöms mogen utesluts. Säkerhets-SOP:n täcker orosanmälan. Betalda annonser riktas bara till 18–25 år (Q-16).
+  - **Om det dröjer:** Utan PI:s bekräftelse uppfylls inte G0-kriterium 19. Informationstexten för unga (ett G2-kriterium) kan inte skrivas, och RDR-13 kan inte godkännas. JF-04 och JF-05 behövs som underlag. Lagrummen är etikprövningslagen 14 § andra stycket och 18 § och socialtjänstlagen 19 kap. 1 § (primärtext finns i evidence; EXT tills en namngiven person verifierat). Protokoll och rapportering följer SPIRIT-C och CONSORT-C (SRC-GUIDE-14, EXT).
+  - *Varför människa: åldersspannet, den etiska bedömningen och ansvaret för minderåriga ligger hos forskningshuvudmannen och PI. Ägarens inriktning är inte ett godkännande.*
+  - Underlag: J-18, SB-09, JF-05 i–k.
 
 - [ ] **FH-15 · Identifiering vid samtycke (Q-10)** · *senast G2*
   - **Vad:** Avgör om samtal plus SMS-länk till samma nummer räcker, eller om BankID krävs.
@@ -254,12 +274,12 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 
 - [ ] **FH-19 · Afa och korrekt beskrivning av systemet (Q-25, RDR-22)** · *senast G2*
   - **Vad:** Avgör om anslagsvillkoren kräver att Afa Försäkring informeras om att studien körs i ett nytt system som återanvänder komponenter från journalsystem. Anslagsvillkoren är inte verifierade. Säkerställ att etikansökan, registerpost och eventuellt meddelande till Afa använder korrekta formuleringar:
-    - Ansökan skriver "unika, krypterade länkar (tokens)" och "anonymiteten" (s. 1). Korrekt är att länkarna är slumpmässiga 256-bitarsvärden som lagras endast som hashvärden och skickas över TLS. Deltagarna är pseudonyma för analytiker men identifierbara för forskargruppen.
+    - Ansökan skriver "unika, krypterade länkar (tokens)" och "anonymiteten" (s. 1). Korrekt är att varje länk bär ett 256-bitars värde som härleds med HMAC från ett slumpmässigt värde per rad; systemet lagrar bara dess hashvärde, och att länken skickas över TLS. Deltagarna är pseudonyma för analytiker men identifierbara för forskargruppen.
     - De "interna tester" som ansökan hänvisar till (s. 6) gäller journalsystem och överförs inte till studiesystemet. Studiesystemets valideringsunderlag är dess egen operationella kvalificering och pilot (WP18; RDR-22).
-    - Underteckna tabellen över avvikelser från ansökan före G2: citerad ansökningstext med sida, planens beslut, RDR eller Q, konsekvens för vetenskap eller budget, och PI:s beslut om att informera Afa (REQ-GOV-012). Planen hänvisar till "RDR-22 p. 5", som ännu inte finns i RDR-dokumentet v0.3.
+    - Underteckna tabellen över avvikelser från ansökan före G2: citerad ansökningstext med sida, planens beslut, RDR eller Q, konsekvens för vetenskap eller budget, och PI:s beslut om att informera Afa (REQ-GOV-012; RDR-22 p. 5). Tabellen tar bland annat upp att betalda annonser bara riktas till 18–25 år.
   - **Vem:** PI.
   - **Standardantagande:** PI informerar Afa. Systembeskrivningarna redovisar ursprunget öppet.
-  - **Om det dröjer:** Systembeskrivning v1.0 (REQ-GOV-010) och påståendegranskningen i MDR-PM:et (F-15) kan inte slutföras. Eventuell information till Afa ska vara saklig och utan påståenden om effekt.
+  - **Om det dröjer:** Systembeskrivning v1.0 (REQ-GOV-010) och påståendegranskningen i MDR-PM:et (MK-15) kan inte slutföras. Eventuell information till Afa ska vara saklig och utan påståenden om effekt.
   - *Varför människa: relationen till finansiären och tolkningen av anslagsvillkoren.*
   - Underlag: P-32, SB-06, JF-13.
 
@@ -269,12 +289,27 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
     - Godkänn och underteckna avsiktsförklaringen v1.0. Den undertecknas av utfärdaren (FH-01) och PI (REQ-GOV-009; planen §6).
     - Godkänn och tagga systembeskrivning v1.0 med verifierade källor (REQ-DOC-004).
     - Ta fram utkast till informationstexterna för vuxna och unga.
-    - Besluta Q-29, när frågan har definierats [ATT FYLLA I: GB-34].
+    - Besluta Q-29 (se FH-13).
   - **Vem:** PI och operatören för RDR:erna; utfärdaren och PI för avsiktsförklaringen. Dataskyddsombudet konsulteras där personuppgiftsbehandlingen ändras. RDR-21 och RDR-11, -15 och -18 kräver dessutom PUA:s behöriga företrädare (PU-05).
   - **Standardantagande:** Alla RDR är `proposed`.
   - **Om det dröjer:** G2 kan inte passeras. Krav som vilar på en RDR får inte status `implemented` (traceability-regel 4); för WP02 gäller det RDR-19 och RDR-21 (playbook §9). Från G2 kräver varje ändring av deltagarinnehåll, tider, mått eller dataflöden PI:s skriftliga bedömning av om en ändringsansökan behövs (planen §13).
   - *Varför människa: Claude Code får föreslå RDR men aldrig fylla i godkännandetabellen (RDR, regel 3).*
-  - Underlag: `system-description/v1.0-utkast.md` (SB-01–SB-44), `intended-purpose-statement.md`.
+  - Underlag: `system-description/v1.0-utkast.md` (SB-01–SB-45), `intended-purpose-statement.md`.
+
+- [ ] **FH-21 · Lagringstid i informationstexterna och projektavslut (Q-40; JF-20)** · *senast G2*
+  - **Vad:** Bestäm (a) vad projektavslut betyder när gallringsfristerna räknas: 2030-01-01, den slutliga datalåsningen eller Afas godkännande av slutrapporten; (b) om RCT:ns data är unika eller har värde för framtida forskning, så att rådata bevaras med en skriftlig motivering (BG-plan Forskningsverksamhet 3.0 s. 9; SRC-LAW-05, EXT); (c) om anslagsvillkoren eller etikbeslutet ställer krav på lagringen (W-25). Formuleringen i informationstexterna följer beslutet (WP19-T07).
+  - **Vem:** PI och PUA; Regionarkivet tillfrågas i samrådet (samrådsunderlaget SQ-17 och SQ-18).
+  - **Standardantagande:** (a) 2030-01-01; (b) inte beslutat, så informationstexterna håller möjligheten att bevara öppen; (c) inga kända krav, eftersom Afas villkor inte finns i underlaget (Q-40).
+  - **Om det dröjer:** G2 passeras inte (planen §6). Efter godkännandet styr formuleringen fristen för både samtycken och databas.
+  - *Varför människa: bevarande är PUA:s beslut, och vetenskapligt värde bedöms av PI.*
+  - Underlag: JF-20, J-30, `governance/gallringsframställan.md` (rad M).
+
+- [ ] **FH-22 · Registrering av piloten, datadelning och spridning (Q-18)** · *pilotdelen senast G2; RCT senast G4*
+  - **Vad:** Bestäm register, och om piloten registreras före första samtycket (ICMJE:s definition omfattar enarmade beteendestudier) eller om det dokumenteras att pilotens resultat inte rapporteras som prövningsresultat. Bestäm också uttalandet om datadelning och tillgång till individdata, underlaget för patient- och allmänhetsmedverkan och hur resultaten sprids till deltagarna (CONSORT 2025 punkt 4 och 8; SPIRIT 2025 punkt 6, 8, 11 och 32b; SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-08, SRC-GUIDE-14, EXT).
+  - **Vem:** PI och PUA.
+  - **Standardantagande:** Båda delstudierna registreras, piloten före första samtycket. Inga öppna individdata: tillgång bara på begäran efter sekretessprövning enligt OSL 24 kap. 8 §, nytt etikgodkännande och avtal om dataöverföring. Kodbok, protokoll och analysplan kan delas. Underlaget för patient- och allmänhetsmedverkan hämtas från referensgruppens och samskapandets dokumentation, skilt från fokusgruppens forskningsdata. Registertexten innehåller uttalandet om datadelning.
+  - **Om det dröjer:** G2 passeras inte (planen §6), och protokollet kan inte ange registret.
+  - *Varför människa: registrering och publicering görs av PI, och datadelning är PUA:s beslut.*
 
 #### Senare grindar — standardantagandet gäller tills vidare
 
@@ -282,8 +317,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 |---|---|---|---|---|---|
 | Q-13 | Återkopplingskalender, bemanning och ersättare, tidsgräns för granskning, paus- och stoppregler, behov av DMC | Dag 4, 7, 11, 14, 18, 21, 25, 28; tidsgräns 1 arbetsdag för inkommande SMS och 2 för formulär (RDR-10 p. 3); ingen DMC, skadehändelser granskas av PI | G3 | Säkerhets-SOP:n (REQ-SAF-009) kan inte undertecknas, och G3 passeras inte | Kliniskt ansvar och bemanning |
 | Q-14 | Vilken dag checklistan avser ("idag"/"igår"), sändfönster, länkarnas giltighet, sen registrering | Bestäms i samskapandet och fryses i pilot-1.0 | G3 (frysning 2027-06-15) | pilot-1.0 kan inte frysas | Samskapande med målgruppen (SRC-APP-16) |
-| Q-16 | Rekryteringskanaler, regler för annonser i sociala medier, kanalkoder, ersättning (utanför systemet). DSA art. 26.3 och 28.2 riktar sig enligt uppgift till plattformarna och begränsar vilken målgruppsstyrning studien kan använda (SRC-LAW-14; EXT — verifieras mot primärkälla) | Grova kanalkoder; ingen profilering mot minderåriga; ingen hälsobaserad målgruppsstyrning | G4 | RCT-ansökan saknar annonsmaterial och styrparametrar (RDR-12 p. 9) | Etisk prövning av annonsmaterial |
-| Q-18 | Vilket register; ska även piloten registreras? | Båda registreras | G3 (pilot), G5 (RCT) | Utan registreringsnummer spärrar koden RCT-samtycken (REQ-GOV-002). Registrering vid eller före första samtycket (SRC-GUIDE-08; EXT — verifieras mot primärkälla) | Registreringen görs av PI |
+| Q-16 | Rekryteringskanaler, regler för annonser i sociala medier, kanalkoder, ersättning (utanför systemet), TTPA och reservkanaler. DSA art. 26.3 och 28.2 riktar sig enligt uppgift till plattformarna och begränsar vilken målgruppsstyrning studien kan använda (SRC-LAW-14, SRC-LAW-26; EXT — verifieras mot primärkälla) | Betalda annonser i sociala medier riktas bara till 18–25-åringar, efter ålder och ort; de använder inga intresse- eller beteendesegment som kan avslöja hälsa och inga egna eller liknande målgrupper byggda på listor över prospekt, deltagare eller andra listor som kan avslöja hälsa. 16–17-åringar nås bara genom kanaler på arbetsplatser och via fackliga organisationer, genom att de själva hör av sig (RDR-12 p. 1). PUA:s eget konto är annonsör; granskning utan budget före G4 (W-07) | G4 | RCT-ansökan saknar annonsmaterial och styrparametrar (RDR-12 p. 9) | Etisk prövning av annonsmaterial |
 | Q-20 | Format för rapportering till finansiären | Endast aggregat; celler med n < 5 undertrycks | G4 | — | Relationen till finansiären |
 | Roller | Personer i rollerna datahanterare, forskningskoordinator, kvalitativ forskare och studiekliniker; behövs en studiemonitor (granskning av studiens genomförande)? | Utses av PI (planen §3) | G3 | Behörighetsmatrisen och delegationerna kan inte registreras | Utnämning (P-22, SB-24) |
 | Innehåll | Godkänna allt deltagarinnehåll och alla SMS-mallar; verifiera krisnumren | PI och kliniker efter samskapandet | Frysning pilot-1.0, 2027-06-15 | G3 passeras inte | Playbook §8 |
@@ -362,7 +396,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 - [ ] **KP-01 · Biträdesrollen (Q-03)** · *senast G0*
   - **Vad:**
     - Bekräfta att Klara Psykiatri AB blir enda personuppgiftsbiträde och operatör från första dagen, och ange juridiskt namn, organisationsnummer och firmatecknare.
-    - Bekräfta att Klaras personal inte har någon studieroll.
+    - Bekräfta att Klaras personal inte har någon studieroll, och att rollen som operatör hålls avtalsmässigt och organisatoriskt skild från roller i studien och vården, med åtkomst till klartext bara i nödvändig utsträckning (OSL 10 kap. 2 a §; JF-02 h; KP-07).
     - Om studieklinikerna anställs av Klara, eller om remisser journalförs hos Klara som vårdgivare, behövs ett beslut om hur rollerna hålls isär [ATT FYLLA I: GB-26].
     - Upphandlingsvägen beslutas av PUA (PU-04).
   - **Vem:** Klara Psykiatri AB och PUA [ATT FYLLA I: GB-08].
@@ -416,10 +450,20 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - *Varför människa: kommersiella villkor.*
   - Underlag: J-14, J-15.
 
+- [ ] **KP-07 · Cybersäkerhetslagen och åtskilda roller (Q-27 a; Q-03)** · *senast G0 (G0-kriterium 17)*
+  - **Vad:**
+    - Ange skriftligt om Klara Psykiatri AB är en verksamhetsutövare som omfattas av cybersäkerhetslagen (2025:1506), till exempel som vårdgivare (SRC-LAW-13, EXT).
+    - Beskriv hur rollen som operatör hålls avtalsmässigt och organisatoriskt skild från varje roll i studien eller i vården: vilka personer som har produktionsåtkomst, och att ingen av dem ger återkoppling, granskar, håller informationssamtal eller beslutar om export. Prövningen enligt OSL 10 kap. 2 a § och lag (2020:914) gäller om driftuppdraget endast avser teknisk bearbetning eller teknisk lagring för myndighetens räkning. Att biträdets personal tar del av uppgifter i läsbar form som en del av det arbetet gör inte att uppdraget faller utanför bestämmelsen (prop. 2022/23:97); ett uppdrag som innehåller något utöver tekniska moment gör det (prop. 2019/20:201), och åtkomst till klartext bör bara ges i den utsträckning som är absolut nödvändig. Den verkliga risken är personal hos Klara Psykiatri som också har en roll i studien eller i vården.
+  - **Vem:** Klara Psykiatri AB; PUA dokumenterar sin olämplighetsprövning [ATT FYLLA I: GB-36].
+  - **Standardantagande:** Klaras personal har ingen studieroll (Q-03). Leverantörskedjan bedöms innan leverantörerna väljs (Q-27 a).
+  - **Om det dröjer:** G0-kriterium 17 uppfylls inte. Om Klaras personal också har roller i studien eller vården kan driftuppdraget falla utanför OSL 10 kap. 2 a § (JF-02 h).
+  - *Varför människa: bolagets egen ställning och bemanning.*
+  - Underlag: J-06, JF-02, JF-09.
+
 ### 4.4 Personuppgiftsansvarig och dataskyddsombud
 
 - [ ] **PU-01 · Behörig företrädare och dataskyddsombud** · *senast G0*
-  - **Vad:** Utse PUA:s behöriga företrädare enligt delegationsordningen, med referens till delegationen. Företrädaren fyller i kolumnen "Controller signatory" för RDR-11, -15, -18 och -21 och beställer rättsutlåtandena. Namnge dataskyddsombudet och datum för konsultation.
+  - **Vad:** Utse PUA:s behöriga företrädare enligt delegationsordningen, med referens till delegationen. Företrädaren fyller i kolumnen "Controller signatory" för RDR-11, -15, -18 och -21 och beställer rättsutlåtandena. Namnge dataskyddsombudet och datum för konsultation. Delegationen ska också omfatta samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet (G0-kriterium 18).
   - **Vem:** PUA [ATT FYLLA I: GB-05, GB-06].
   - **Standardantagande:** PI:s delegation som forskningsledare täcker normalt inte dessa beslut (RDR, godkännandetabellen). Dataskyddsombudet ger råd men beslutar inte (GDPR art. 38.6 och 39; EXT — verifieras mot primärkälla).
   - **Om det dröjer:** RDR-11, -15, -18 och -21 kan inte godkännas, och FH-04 saknar beställare.
@@ -437,15 +481,16 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 - [ ] **PU-03 · Driftleverantör och underbiträden (Q-04; RDR-21 p. 1)** · *drift G0; backup och 46elks G3*
   - **Vad:**
     - Välj driftleverantör: ett svenskägt bolag med svenskt datacenter, ISO 27001 och avtal enligt GDPR art. 28 (EXT — verifieras mot primärkälla). Kandidater är GleSYS, Binero, City Network, Bahnhof och Safespring. Leverantören namnges i underbiträdeslistan och registerförteckningen innan G0 stängs (BL-40) [ATT FYLLA I: GB-11].
+    - Bedöm leverantörskedjan enligt cybersäkerhetslagen 2 kap. 3 § p. 4 innan biträde, drift, backup och 46elks väljs (Q-27 a; SRC-LAW-13, EXT; G0-kriterium 17). Region Stockholm omfattas som väsentlig verksamhetsutövare; KI bekräftar sin egen ställning.
     - Senast G3 behövs backupleverantör med Object Lock, ett avtal med 46elks som uppfyller art. 28.3 och ett beslut om en andra SMS-leverantör [ATT FYLLA I: GB-32]. Avtalet tecknas antingen direkt av PUA, eller av biträdet med vidareförda villkor enligt art. 28.4 och PUA:s skriftliga förhandsgodkännande. Ett alternativ är bara en RDR-godkänd analys av PUA att 46elks är självständigt personuppgiftsansvarig för namngivna uppgiftskategorier, och den måste uttryckligen omfatta lagrade inkommande SMS (RDR-21 p. 2; EXT — verifieras mot primärkälla). Begäran till 46elks är daterad 2026-03-09 och obesvarad (BL-39).
   - **Vem:** PUA och biträdet.
-  - **Standardantagande:** Svensk IaaS plus Object Lock hos en andra svensk eller EU-baserad leverantör. Q-04 anger att avtal med 46elks "eftersträvas"; RDR-21 p. 2 (v0.3) gör avtalet obligatoriskt. Ingen leverantör med huvudkontor i USA i något dataflöde.
+  - **Standardantagande:** Svensk IaaS plus Object Lock hos en andra svensk eller EU-baserad leverantör. Avtalet med 46elks enligt art. 28.3 är obligatoriskt senast G3 (Q-04; RDR-21 p. 2), med ett eget studiekonto (Q-24). Ingen leverantör med huvudkontor i USA i något dataflöde.
   - **Om det dröjer:** G0-kriterium 1 och 9 uppfylls inte, staging 2027-03-15 och M1 hamnar i fara, och utan 46elks-avtal passeras inte G3 (RSK-10).
   - *Varför människa: val av underbiträde är PUA:s beslut.*
   - Underlag: P-13, P-14, P-15, J-07, J-09, SB-29, SB-30, SB-34.
 
 - [ ] **PU-04 · Upphandlingsväg för biträde och drift (Q-03, del; JF-08)** · *senast G0*
-  - **Vad:** Bestäm upphandlingsvägen enligt LOU för biträdet och driften. Om ett undantag för forskning och utveckling kan tillämpas är inte bedömt (SRC-LAW-15; EXT — verifieras mot primärkälla).
+  - **Vad:** Bestäm upphandlingsvägen enligt LOU för biträdet och driften. Undantaget för forsknings- och utvecklingstjänster i LOU 1 kap. 5 § gäller bara FoU-tjänster, inte drift, hosting eller biträdesavtal (SRC-LAW-15; EXT — verifieras mot primärkälla).
   - **Vem:** PUA, med juristens svar på JF-08 [ATT FYLLA I: GB-12].
   - **Standardantagande:** Planen anger ingen väg. Frågan är PUA:s (RDR-21 p. 5).
   - **Om det dröjer:** G0-kriterium 12 uppfylls inte. Inget avtal kan tecknas, och roll-PM:et kan inte undertecknas.
@@ -474,13 +519,54 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - *Varför människa: bevarande och gallring beslutas av PUA.*
   - Underlag: P-14, J-08, JF-14, SB-30.
 
+- [ ] **PU-08 · Begär samråd med Regionarkivet (Q-37)** · *begäran senast G0 (G0-kriterium 15); tillstyrkan senast G3*
+  - **Vad:** Om en myndighet inom Region Stockholm är forskningshuvudman: begär samråd med Regionarkivet innan avtalet med driftleverantören undertecknas. Bifoga samrådsunderlaget (`governance/samrådsunderlag-regionarkivet.md`) och gallringsframställan (`governance/gallringsframställan.md`) (WP19-T15). Begär samtidigt leveransspecifikationerna (Q-17 c). Brevet finns som utkast F i `correspondence/utkast-2026-12-10.md`. För in Regionarkivets diarienummer i roll-PM:et [ATT FYLLA I: GB-37].
+  - **Vem:** PUA:s arkivansvarig, med delegation (PU-01, PU-09).
+  - **Standardantagande:** Ett samråd om införandet, tillstyrkt senast G3, och ett om avvecklingen, med arkivplanen vid G4 (Q-37). Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25).
+  - **Om det dröjer:** G0-kriterium 15 uppfylls inte. Utan tillstyrkan vid G3 får produktionsinstansen inte innehålla några studiehandlingar, och pilotstarten flyttas (RSK-25).
+  - *Varför människa: samrådet är myndighetens, och bara den kan begära det.*
+  - Underlag: P-38, P-41, K-27.
+
+- [ ] **PU-09 · Arkivansvar i avtal; arkivansvarig och arkivredogörare** · *senast G0 (G0-kriterium 14)*
+  - **Vad:** Reglera arkivansvaret i ett avtal innan projektet startar (BG-plan Forskningsverksamhet 3.0 avsnitt 5; SRC-LAW-05, EXT). Namnge arkivansvarig och arkivredogörare (RS 2019-0549 §1.4; SRC-LAW-24, EXT). Om avtalet undertecknas efter 2027-01-01 anger roll-PM:et att ingen studiehandling fanns före undertecknandet.
+  - **Vem:** Forskningshuvudmannen [ATT FYLLA I: GB-38].
+  - **Standardantagande:** Den huvudman som anges i etikansökan har arkivansvaret (BG-plan 3.0 avsnitt 5). Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25).
+  - **Om det dröjer:** G0-kriterium 14 uppfylls inte. Ingen kan begära samråd eller underteckna arkivbesluten.
+  - *Varför människa: arkivansvaret är myndighetens.*
+  - Underlag: P-36, P-37, P-38.
+
+- [ ] **PU-10 · Registrering av studiesystemets handlingar (Q-38; JF-18)** · *utlåtande beställt G0; beslut senast G3*
+  - **Vad:** Låt registratorn bedöma om forskningsprojektet är ett ärende i diariet, och om systemets liggare kan vara register för de handlingstyper som finns i kartan över bevarande: inkomna (formulärsvar, inkommande SMS, samtycken, avbrott, intresseanmälningar) och upprättade (programmets SMS, klinikernas meddelanden). Bestäm när ett SMS anses ha kommit in (JF-18 b).
+  - **Vem:** PUA:s registrator [ATT FYLLA I: GB-39].
+  - **Standardantagande:** Ja, om registratorn godtar det, med ett utdrag ur registret utan innehåll och identitet (REQ-DAT-014; IPS-rad F-31). Godtar registratorn inte liggarna dras REQ-DAT-014 tillbaka.
+  - **Om det dröjer:** G3 passeras inte (planen §6).
+  - *Varför människa: registrering är myndighetens skyldighet.*
+
+- [ ] **PU-11 · Förvaring av arkivpaketet 2030 till omkring 2040 (Q-39)** · *senast G4*
+  - **Vad:** Bestäm system och plats, åtkomst och skydd (RS 2019-0549 §2.3–2.4), hur sökningar enligt OSL och art. 15 görs utan `studyctl`, vem som gallrar och dokumenterar vid varje frist, när handlingar som ska bevaras lämnas till Regionarkivet, och vad det kostar (RS §1.4; Q-22).
+  - **Vem:** PUA:s arkivansvarig [ATT FYLLA I: GB-40].
+  - **Standardantagande:** Två steg (RDR-18 p. 8): vid G7 går hela paketet till myndighetens eget arkiv; handlingar som ska bevaras lämnas till Regionarkivet enligt en leveransöverenskommelse när de inte längre behövs; handlingar med frist stannar hos myndigheten tills de gallras.
+  - **Om det dröjer:** Arkivplanen kan inte lämnas med samrådet om avvecklingen vid G4.
+  - *Varför människa: förvaring och kostnad är myndighetens beslut.*
+
+- [ ] **PU-12 · Ändamål för åtgärder som rör deltagaren (Q-41; JF-23)** · *utlåtande beställt G0; princip senast G2; säkerhetsrutinen senast G3*
+  - **Vad:** Ange vilket ändamål och vilken grund enligt art. 6 och 9 som bär varje åtgärd som studien vidtar i fråga om en deltagare: protokollstyrd återkoppling (RDR-05), säkerhetskontakter och hänvisningar (RDR-10), rådet att själv kontakta företagshälsovård och orosanmälan enligt socialtjänstlagen 19 kap. 1 §. Uppgifter som behandlas enbart för forskning får bara användas för sådana åtgärder om det finns synnerliga skäl med hänsyn till vitala intressen (dataskyddslagen 4 kap. 3 §; SRC-LAW-03, EXT).
+  - **Vem:** PUA; dataskyddsombudet ger råd.
+  - **Standardantagande:** Tills utlåtandet kommer anges genomförande av insatsen och säkerhet som egna ändamål vid sidan av forskningen i registerförteckningen, DPIA-underlaget och informationstexterna (Q-41).
+  - **Om det dröjer:** G2 passeras inte (planen §6). Om återkopplingen bara kan grundas på forskningsändamålet kan den inte ges som planerat (RDR-05).
+  - *Varför människa: ändamål och rättslig grund är PUA:s beslut.*
+  - Underlag: JF-03 g, JF-04 h, JF-23.
+
 **Senare grindar — standardantagandet gäller tills vidare**
 
 | Punkt | Vad | Standardantagande | Senast | Om det dröjer | Varför människa |
 |---|---|---|---|---|---|
-| Q-17 b | Gallringsbeslut för personer som aldrig deltar | Hanteras genom ett beslut (RDR-12 p. 8; JF-07) | G3, eller att informationstexterna anger att uppgifterna sparas tills gallring har beslutats (planen §6) | Uppgifterna samlas från pilotstarten utan beslut om gallring | Arkivrättsligt beslut (SRC-LAW-05; EXT — verifieras mot primärkälla) |
-| Q-17 c | Arkivmyndighet och format för e-arkiv; övriga gallringsbeslut | Regionens arkiv; format överenskommet senast G4 | G4 | Arkivpaketet saknar format (RDR-18 p. 8) | Arkivansvar enligt arkivlagen (SRC-LAW-05; EXT — verifieras mot primärkälla) |
-| Q-27 | Krav enligt cybersäkerhetslagen (2025:1506) som förs vidare till biträdet | Godtas i bilagan till biträdesavtalet | G3 | Bilagan kan inte undertecknas (SRC-LAW-13; EXT — verifieras mot primärkälla) | PUA:s egna förpliktelser |
+| Q-17 b | Gallringsbeslut för personer som aldrig deltar, och för övriga typer som saknas i BG-plan Forskningsverksamhet 3.0 | Gallringsframställan, rad A för prospekt (`governance/gallringsframställan.md`; RDR-12 p. 8; JF-07) | G3 för prospekt: ett tillstyrkt beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe i informationstexterna; bara i sista hand att uppgifterna sparas tills gallring har beslutats (planen §6). Övrigt G4 | Uppgifterna samlas från pilotstarten utan beslut om gallring | Arkivrättsligt beslut (SRC-LAW-05; EXT — verifieras mot primärkälla) |
+| Q-17 c | Arkivmyndighet och format för e-arkiv | Format enligt ARK 2026/92: XML med godkänt schema eller CSV med lodstreck som avgränsare, PDF/A, UTF-8-text och WARC eller WACZ för webbsidor; inte JSON eller Markdown. Frågan ställs i samrådsbegäran vid G0, leveransspecifikationerna hämtas vid G2, vägen bestäms vid G3 | G4 | Arkivpaketet saknar format (RDR-18 p. 8) | Arkivansvar enligt arkivlagen (SRC-LAW-05, SRC-LAW-23; EXT — verifieras mot primärkälla) |
+| Q-17 d | Arkivform för elektroniska samtycken | En PDF/A-återgivning per deltagare vid varje arkivexport, ur den oföränderliga liggaren (REQ-DAT-016; JF-21) | G4 | Samtyckeshandlingen saknar arkivform | Arkivrättslig bedömning (SRC-LAW-23; EXT) |
+| Q-17 e | Vem som verkställer gallring av en informationstyp, och vilka kodade fält som finns kvar | Operatören inom en tid som anges i bilagan till biträdesavtalet; resultatet visas för PUA; avvikelsen från ARK 2026/112 regel 6 redovisas i samrådet | G4 | Gallringsbeslut kan inte verkställas | PUA:s beslut (SRC-LAW-22; EXT) |
+| Informationsredovisning | Studiesystemet förs in i PUA:s informationsredovisning (RS 2019-0549 §2.2; SRC-LAW-24, EXT; WP19-T16) | Underlaget (`governance/informationsredovisning-underlag.md`) uppdateras vid varje Kritisk-Studie-ändring som rör informationstyper, system, lagring eller gallring | G3 | G3 passeras inte (planen §6) | Myndighetens arkivredovisning |
+| Q-27 b | Incidentfrist enligt cybersäkerhetslagen (2025:1506) för biträdets underrättelse; delen om leverantörskedjan (a) är en G0-punkt (PU-03) | Godtas i bilagan till biträdesavtalet; utan onödigt dröjsmål och högst 8 timmar tills PUA:s rutin finns, så att PUA hinner lämna sin upplysning till FRA:s CSIRT inom 24 timmar | G3 | Bilagan kan inte undertecknas (SRC-LAW-13; EXT — verifieras mot primärkälla) | PUA:s egna förpliktelser |
 | Q-15 (del) | Vem som publicerar tillgänglighetsredogörelsen | PUA publicerar | G3 | Redogörelsen är ett G3-kriterium (REQ-ACC-002) | Publicering i PUA:s namn |
 | Export | Lagringsplats och mottagarnyckel för exporter; säker kanal för arkivpaketet | Hos PUA, aldrig via e-post (RDR-18) | G3 | Ingen export kan levereras | Lagring och nyckelinnehav hos PUA beslutas av PUA (P-25, SB-40) |
 
@@ -658,11 +744,11 @@ Kolumnen "Samma som" visar motsvarande fält i de andra G0-dokumenten. Fyll i p�
 |---|---|---|---|---|---|
 | GB-01 | Datum, deltagare och protokollförare för G0-mötet | Huvud, §8 | — | PI och ägaren | Före 2027-01-31 |
 | GB-02 | Vem som beslutar att G0 är passerad och vem som registrerar det i `docs/gates.json` (namn, roll, datum) | §3, §8 | — | Forskningshuvudman, PI, operatören | G0 |
-| GB-03 | Forskningshuvudman och PUA per delstudie | FH-01 | P-01, P-02, SB-01, F-01, J-01 | Region Stockholm/SLSO, KI | G0 |
+| GB-03 | Forskningshuvudman och PUA per delstudie | FH-01 | P-01, P-02, SB-01, MK-01, J-01 | Region Stockholm/SLSO, KI | G0 |
 | GB-04 | PI:s anställning och delegation från forskningshuvudmannen | FH-02 | P-04 | Forskningshuvudmannen | G0 |
 | GB-05 | PUA:s behöriga företrädare enligt delegationsordningen, med referens | PU-01 | J-26 | PUA | G0 |
 | GB-06 | Dataskyddsombudets namn och datum för konsultation | PU-01 | P-27, SB-02 | PUA | G0 |
-| GB-07 | Etikansökningarnas omfattning och planerade inlämningsdatum | FH-03 | SB-03, F-02 | PI | G0 |
+| GB-07 | Etikansökningarnas omfattning och planerade inlämningsdatum | FH-03 | SB-03, MK-02 | PI | G0 |
 | GB-08 | Biträdets juridiska namn, organisationsnummer och firmatecknare | KP-01 | P-05, J-06, SB-33 | Klara Psykiatri | G0 |
 | GB-09 | Klaras namngivna förvaltare och datum för det skriftliga beskedet | KP-02 | P-07 | Klara Psykiatri | 2027-01-31 |
 | GB-10 | Vad som gäller om Klaras besked inte har kommit 2027-01-31 | KP-02, §5 | — | Ägaren och PI | 2027-01-31 |
@@ -673,7 +759,7 @@ Kolumnen "Samma som" visar motsvarande fält i de andra G0-dokumenten. Fyll i p�
 | GB-15 | Ägarens eventuella bolag, förhållande till Klara Psykiatri AB, avtalskedja, licens och jävsdeklarationer | ÄG-01 | P-09, P-10, P-11, J-19 | Ägaren, Klara, forskningshuvudmannen | G0 |
 | GB-16 | Ägarens kapacitet och finansiering januari–juli 2027; finansiering av penetrationstester, tillgänglighetsgranskning och drift | ÄG-02 | P-12 | Ägaren och PI | G0 |
 | GB-17 | Datum då rättsutlåtandena beställs, mottagare och önskat svarsdatum per fråga | FH-04 | J-02, J-03 | Forskningshuvudmannen | G0 |
-| GB-18 | Vem som undertecknar den preliminära MDR-ståndpunkten och när (senast G1 enligt planen §6, RDR-01 och REQ-GOV-007), vem som sätter `rdr-01-status.json`, och vad som görs om sponsorn inte kan ta ställning till G1 | FH-06 | F-25 | Forskningshuvudman och PI | G0 (plan); G1 (underskrift) |
+| GB-18 | Vem som undertecknar den preliminära MDR-ståndpunkten och när (senast G1 enligt planen §6, RDR-01 och REQ-GOV-007), vem som sätter `rdr-01-status.json`, och vad som görs om sponsorn inte kan ta ställning till G1 | FH-06 | MK-25 | Forskningshuvudman och PI | G0 (plan); G1 (underskrift) |
 | GB-19 | Namngiven granskare för EXT-källor | FH-09 | J-21, SB-43 | Forskningshuvudmannen | G0 |
 | GB-20 | Datum då `egenvarddev.terapistod.se` togs bort från internet, och vem som bekräftar det | ÄG-03 | — | Ägaren | G0 |
 | GB-21 | Vem som skickar frågorna i Q-28, och till vem | ÄG-07 | — | Ägaren och PI | Snarast; senast G4 |

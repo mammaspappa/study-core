@@ -1,9 +1,9 @@
 # ADR 2026-12-10 — The study runs on a separate, purpose-built study system
 
-**Version:** 1.1
+**Version:** 1.2
 **Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
 **Decision date:** 2026-12-10
-**Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.2; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
+**Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.3; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
 
 ## Context
 
@@ -34,7 +34,7 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | Institutional randomisation (Karolinska Trial Alliance / ALEA) | **Deferred.** In-system concealed allocation from an independent list (RDR-14) meets CONSORT. Using KTA instead would add a second system on the allocation path. Ask KTA as option value (Q-28). |
 | SMS-reply checklist ("J N J") | It would remove the web path but drop item codes, versioned content, accessibility and the crisis block, and inbound bodies would be stored at the provider. Rejected. |
 | Concierge pilot (semi-manual pilot, build only for the RCT) | Rejected. The application states the pilot is run "för att verifiera den tekniska stabiliteten" (SRC-APP-17), so the pilot must run on the system the RCT will use. |
-| Managed BankID consent signing (Scrive / Idura Signatures) | **Deferred.** It is the fallback if the ethics decision demands BankID-level consent evidence (RDR-12). It adds a sub-processor, and not every 16–17-year-old has BankID. |
+| Managed BankID consent signing (Scrive / Idura Signatures) | **Deferred.** It is the fallback if the ethics decision demands BankID-level consent evidence (RDR-12). It adds a sub-processor, and not every 16–17-year-old has BankID. If it is ever introduced, the signed document is a final PDF/A-2 before signing, signed under PAdES, validated before handover and never converted afterwards (ARK 2026/92 §3.2, §5.7; SRC-LAW-23, EXT). |
 | Region- or KI-hosted infrastructure | **Kept open.** It becomes the preferred hosting if the controller requires it, which would also remove the LOU question for the processor (Q-03, Q-26). |
 | C#/.NET (Razor Pages) | Comparable to Django, but .NET 10 LTS ends 2028-11 (UNVERIFIED), which forces an upgrade during follow-up. There is also no reuse. |
 
@@ -87,6 +87,7 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 - About 25 owner-supervised weeks are needed to pilot readiness, plus 6–8 weeks for the RCT increment, at roughly 0.8 FTE of owner time from January to June 2027 (Q-22). UAT readiness is planned around 2027-06-30 (P50) and production readiness for G3 by early August 2027 (P85). Randomisation, the public interest page and the long follow-up windows are deferred past the pilot. The pilot's performance qualification therefore covers pilot paths only. RCT-only paths are qualified by the staging OQ, the time-travel run and a G5 staging walkthrough (plan WP18). Any timepoint the pilot protocol includes ships in pilot-1.0 (Q-12).
 - Klara Psykiatri must name a maintainer and accept the TypeScript + PostgreSQL stack in writing by 2027-01-31 (Q-03).
 - The ethics system descriptions and any information to the funder must describe the system as it actually is: a new system reusing journalsystem components. That is RDR-22.
+- If a Region Stockholm authority is forskningshuvudman, the system is taken into use and decommissioned only after samråd with Regionarkivet (requested at G0, tillstyrkt by G3), it must export everything in approved archive formats throughout its life, and storage changes pass an archive check (plan §6, §13; RDR-18; SRC-LAW-22, SRC-LAW-24, EXT).
 
 ## Kill criteria and revisit triggers
 
@@ -96,8 +97,8 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | 2027-02-19 | Dispatcher and database-privilege spike not green: two-worker race, crash-after-accept, DST properties for 2027-03-28 and 2027-10-31, catalogue privilege tests | Cut the database layer to constraints, ledgers and privileges only; re-plan dispatch |
 | 2027-03-31 | Golden path (staff-entered prospect → call → consent link → screening/T0 → human eligibility → 28 sends to the fake provider across a DST date → checklist submit → review queue → feedback → STOPP cancelling all sends) not green on staging (dated M1 slices in plan §11 keep this path reachable) | Cut to pilot-minimum scope (e.g. BankID, export polish) |
 | 2027-07-30 | System not production-ready | Pilot-minimum scope; long follow-up windows and randomisation move to the RCT stream; a timepoint the pilot protocol includes is never deferred (Q-12) |
-| any time | Sponsor memo concludes MDSW (RC-27) | STOP; re-plan under MDR Art. 82 / lag 2021:600 |
-| G0 | The controller requires region/KI hosting or a mandated platform | Re-plan hosting; REDCap (staff-side only) if mandated |
+| any time | Sponsor memo concludes MDSW (RC-27) | STOP; re-plan under the MDR Chapter VI clinical-investigation route that RC-27 states (today Art. 82 with lag 2021:600; the proposed COM(2025) 1023 if adopted) |
+| G0 | The controller requires region/KI hosting or a mandated platform, or the G0 utlån opinion (JF-17) makes processor hosting depend on a regionfullmäktige decision that cannot be had before G3 (RSK-24) | Re-plan hosting; REDCap (staff-side only) if mandated |
 | any time | npm supply-chain incident in the thin layer's dependencies | Consider a Go thin layer over the same database contract (A2-style) |
 
 ## Sources
@@ -110,3 +111,4 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 |---|---|---|
 | 2026-12-10 | 1.0 | Decision recorded after the broad architecture review and the owner's answers |
 | 2026-12-10 | 1.1 | Corrections after review: journalsystem risk-file wording (A5); runtime fallback and the Fastify ADR; Django switch before WP02; M1 slices; pilot PQ scope; append-only list; BL register range; Decision 3 queue-path bullet aligned with RDR-19 pt 5 (SECURITY DEFINER, `queue_owner`, database objects only); decision unchanged |
+| 2026-12-10 | 1.2 | Round 3: neutral MDR route in the MDSW kill trigger; utlån and the samråd with Regionarkivet as hosting triggers; archive note on BankID signing; consequences of the Region Stockholm archive rules |
