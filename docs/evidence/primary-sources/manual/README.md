@@ -11,11 +11,11 @@ Having a copy here does **not** make a source VER. A named human still checks ea
 | `region-stockholm-bg-plan-forskningsverksamhet-3.0.pdf` | Region Stockholm, Regionarkivet. Bevarande- och gallringsplan för information inom forskningsverksamhet, version 3.0 (Anvisning). ARK 2026/179, KN 2026/854 | SRC-LAW-05 | Beslutad 2026-09-30 av Kulturnämnden; gäller från 2026-09-30 och får tillämpas retroaktivt; ersätter version 2.0 (ARK 2025-151); 13 pages | `2789c37f7c1d6454376c800360a8e23b2c57c869b3fb195538a9b2b7f9497741` |
 | `sfs-2026-1229-andring-etikprovningslagen.pdf` | Lag (2026:1229) om ändring i lagen (2003:460) om etikprövning av forskning som avser människor. Prop. 2025/26:260, bet. 2025/26:UbU31, rskr. 2025/26:429 | SRC-LAW-01 | Utfärdad 2026-06-18; publicerad 2026-06-24; i kraft 2027-07-01; övergångsbestämmelser p. 2–3; 5 pages (owner-supplied) | `edf05510588772612d705e3d1e80829cb803c7b199b76708aafcbbb1cd640e3d` |
 | `sfs-2003-460-konsoliderad-riksdagen-2026-12-10.txt` | Lag (2003:460) om etikprövning av forskning som avser människor, consolidated text from Riksdagen open data (`https://data.riksdagen.se/dokument/sfs-2003-460.text`), retrieved 2026-12-10. Shows both the wording that ends on 2027-07-01 and the wording that starts then | SRC-LAW-01 | "Ändrad: t.o.m. SFS 2026:1229" (retrieved by Claude Code through the session proxy) | `d0ee7592b432816f5ae4ee6b87b25615309d85c7232c11e02e9fbb96c1d38949` |
+| `region-stockholm-ark-2026-112-regler-it-system-arkivering.pdf` | Region Stockholm, Regionarkivet. Regler för informationshantering och arkivering i IT-system/applikationer (Anvisning). ARK 2026/112. Cited by BG-plan 3.0 §3 | SRC-LAW-05 (Region Stockholm archive rules) | Cover: version 1.0, beslutad 2017-07-19 av Landstingsarkivet; page header: version 0.3; history: changes 2026-05-11 and 2026-07-16; 4 pages. Seven rules for systems that handle allmänna handlingar; samråd with the archive authority before the system is taken into use | `fd293091aadc3cdcde07eaa413beb2874a64ba96c5b0283184d0c9aa3b195d93` |
 
 The plan set still cites BG-plan v2.0 under SRC-LAW-05; version 3.0 replaces it and is the one to apply (owner, 2026-12-10).
 
 Still outstanding:
 
-- Regionarkivet, *Regler för informationshantering och arkivering i IT-system/applikationer* (ARK 2026/112), cited by BG-plan 3.0 §3.
 - *Godkända format för leverans av digitala filer till Landstingsarkivet* (LA 2018-0122), cited by BG-plan 3.0 §3.
 - Region Stockholm, *Riktlinje för informationshantering och arkiv* (RS 2019-0549), cited by BG-plan 3.0 §1.
