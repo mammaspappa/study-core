@@ -82,9 +82,9 @@ The application and the study-design figure are in `evidence/source-documents/`,
 
 | ID | Source | Provisions relied on | Status |
 |---|---|---|---|
-| SRC-LAW-01 | Lag (2003:460) om etikprövning av forskning som avser människor; amended by SFS 2026:1229 (in force 2027-07-01) | 3–4 §§ (scope; 4 § p.2 psychological intervention), 6 § (approval), 16 § (information), 17 § (consent, documented), 18 § (15–17-year-olds), 19 § (withdrawal; earlier data may be used); new 6 a § | EXT |
-| SRC-LAW-02 | Regulation (EU) 2016/679 (GDPR) | Art. 5, 6(1)(e), 9(2)(j), 12–14, 17(3)(d), 21, 25, 28, 30, 32–35, 89 | EXT |
-| SRC-LAW-03 | Dataskyddslagen (2018:218) | 3 kap. 6 § (archiving); no separate research paragraph | EXT |
+| SRC-LAW-01 | Lag (2003:460) om etikprövning av forskning som avser människor; amended by SFS 2026:1229 (in force 2027-07-01) | 3–4 §§ (scope; 4 § p.2 psychological intervention), 6 § (approval), 16 § (information), 17 § (consent, documented), 18 § (15–17-year-olds), 19 § (withdrawal; earlier data may be used); new 6 a §; transitional provisions of SFS 2026:1229 (which wording applies to which consents; to be verified by G2) | EXT |
+| SRC-LAW-02 | Regulation (EU) 2016/679 (GDPR) | Art. 5, 6(1)(e), 6(3), 9(2)(j), 12–14, 15, 17(3)(b), 17(3)(d), 20, 21, 25, 26, 28, 30, 32–36, 38–39, 89 | EXT |
+| SRC-LAW-03 | Dataskyddslagen (2018:218) | 1 kap. 7 § (TF and OSL take precedence); 3 kap. 6 § (archiving); no separate research paragraph | EXT |
 | SRC-LAW-04 | Offentlighets- och sekretesslagen (2009:400) | 24 kap. 8 § (research secrecy) | EXT |
 | SRC-LAW-05 | Arkivlagen (1990:782); Region Stockholm BG-plan Forskningsverksamhet v2.0 | No gallring without decision; forskningshuvudman responsible for archiving | EXT |
 | SRC-LAW-06 | Lag (2018:1937) om tillgänglighet till digital offentlig service | Scope, WCAG 2.1 AA via EN 301 549, accessibility statement | EXT |
@@ -94,6 +94,13 @@ The application and the study-design figure are in `evidence/source-documents/`,
 | SRC-LAW-10 | Regulation (EU) 2024/1689 (AI Act) and the Digital Omnibus on AI | Art. 2(6), 4, 50 | EXT |
 | SRC-LAW-11 | HSLF-FS 2016:40 | Access control, logging, logguppföljning (applies where journal data are processed) | INT (`docs/regulatory/regelverk.md`) |
 | SRC-LAW-12 | Lag (2022:482) om elektronisk kommunikation | Traffic-data retention at 46elks | INT (`docs/regulatory/dpia.md` R13) |
+| SRC-LAW-13 | Cybersäkerhetslagen (2025:1506), implementing NIS2 (EU) 2022/2555 | Scope (in-scope entities), supply-chain security, incident notification; in force 2026-01-15 | EXT |
+| SRC-LAW-14 | Regulation (EU) 2022/2065 (Digital Services Act) | Art. 26(3) (no ads based on profiling with special-category data), Art. 28(2) (no profiling ads to known minors); platform obligations that limit available targeting | EXT |
+| SRC-LAW-15 | Lag (2016:1145) om offentlig upphandling (LOU) | Procurement route for processor and hosting; R&D service exemption | EXT |
+| SRC-LAW-16 | Socialtjänstlagen (2025:400) | 19 kap. 1 § (orosanmälan, duty to report concern about a child) | EXT |
+| SRC-LAW-17 | Offentlighets- och sekretesslagen (2009:400) | 10 kap. 2 a § (disclosure to a party that technically processes or stores data for the authority); 12 kap. 2 § (disclosure with the individual's consent) | EXT |
+| SRC-LAW-18 | Lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter | Confidentiality duty of the outsourcing provider | EXT |
+| SRC-LAW-19 | Tryckfrihetsförordningen (1949:105) | 2 kap. (allmänna handlingar, right of access) | EXT |
 | SRC-GUIDE-01 | MDCG 2019-11 rev.1 (June 2025) | Qualification decision steps ("action on data different from storage, archival, communication or simple search") | EXT |
 | SRC-GUIDE-02 | Läkemedelsverket reply to the platform's guidance request (Rikard Owenius) | "enbart samlar in och visar individuella svar … utan att på något sätt behandla denna data … avgörande omständighet"; #3 context can qualify a data-collection tool; #6 follow lifecycle/risk standards anyway | INT (`journalsystem/docs/läkemedelsverket-correspondance.md`; copy to egenvard in WP19) |
 | SRC-GUIDE-03 | Etikprövningsmyndigheten FAQ and guidance | Electronic consent accepted if right person is confirmed; minors 15–17; ändringsansökan is the forskningshuvudman's assessment (no förhandsbesked) | EXT |
@@ -103,6 +110,8 @@ The application and the study-design figure are in `evidence/source-documents/`,
 | SRC-GUIDE-07 | SPIRIT 2025 | Items 2, 22, 26, 31 | EXT |
 | SRC-GUIDE-08 | ICMJE trial registration policy; WHO TRDS v1.3.1 | Registration at or before first consent | EXT |
 | SRC-GUIDE-09 | EDPB Guidelines 1/2026 on scientific research (consultation draft) | Controller allocation, research purpose | EXT |
+| SRC-GUIDE-10 | MDCG 2023-1 (health institution exemption, Art. 5(5) MDR) | Conditions for in-house manufacture; transfer to another legal entity ends the exemption | EXT |
+| SRC-GUIDE-11 | CJEU C-210/16 *Wirtschaftsakademie*, C-40/17 *Fashion ID* (joint controllership for page insights and pixels); C-184/20 and C-427/24 as cited in the review | Joint-controllership assessment before any ad-platform audience tool or pixel is used | EXT |
 
 ### 2.3 Internal regulatory baseline
 
@@ -230,12 +239,13 @@ Test paths assume the architecture in `docs/adr/2026-12-09-afa-study-architectur
 | ID | Requirement | Sources / RC | RDR | WP | Verification | Status |
 |---|---|---|---|---|---|---|
 | REQ-RND-001 | An independently generated allocation list shall be imported with hash verification and a balance report. The hash shall be recorded. | SRC-GUIDE-05 17a/17b / RC-24 | RDR-14 | WP14 | T:tests/study/allocation-import.test.ts | planned |
-| REQ-RND-002 | Arm codes shall be encrypted with `RANDOMISATION_KEY`, which is available only to the reveal path. | SRC-GUIDE-05 18 / RC-24 | RDR-14 | WP14 | T:tests/study/allocation-key.test.ts | planned |
+| REQ-RND-002 | Arm codes shall be stored in `alloc.slot`, owned by the NOLOGIN `alloc_owner`. No app role shall hold SELECT on it; the only path to an arm shall be `alloc.assign()`. There shall be no separate randomisation key. | SRC-GUIDE-05 18 / RC-24 | RDR-14 | WP14 | T:tests/db/allocation-grants.test.ts | planned |
 | REQ-RND-003 | Allocation shall execute inside the eligibility-confirmation transaction. It takes the lowest unused slot in the stratum and writes an append-only allocation row (slot, arm, stratum, list hash, protocol version, app SHA). It shall fail closed if the stratum is exhausted. | SRC-GUIDE-05 18, 19 / RC-24 | RDR-14 | WP14 | T:tests/integration/allocation.test.ts | planned |
 | REQ-RND-004 | No API or UI shall return unused slots or their arms. Used slots shall be immutable. There shall be no re-randomisation. | SRC-GUIDE-05 19 / RC-24 | RDR-14 | WP14 | T:tests/integration/allocation.test.ts | planned |
 | REQ-RND-005 | Activating the list shall require two people, after a staging OQ with at least 10,000 simulated allocations, a concurrency test and a leakage test. | RC-24 | RDR-14 | WP14 | D:validation/oq-randomisation.md | planned |
 | REQ-RND-006 | The system shall produce a slot-vs-allocation reconciliation report for the statistician, monthly and at each lock. | RC-24 | RDR-14 | WP14 | T:tests/study/allocation-reconcile.test.ts | planned |
 | REQ-RND-007 | The pilot sub-study shall have one arm and no allocation. | SRC-APP-11 | RDR-14 | WP07 | T:tests/study/protocol-config.test.ts | planned |
+| REQ-RND-008 | Strata shall come only from non-health variables (self-reported gender; optionally an age band from the date of birth). `alloc.assign()` shall depend on no answer column except the demographics form's gender item. | SRC-GUIDE-05 17a / RC-01, RC-24 | RDR-14 | WP14 | T:tests/db/allocation-depend.test.ts | planned |
 
 ### 4.7 SCH — scheduling and dispatch
 

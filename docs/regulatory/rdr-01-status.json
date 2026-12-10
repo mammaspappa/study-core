@@ -1,0 +1,8 @@
+{
+  "status": "none",
+  "allowed": ["none", "preliminary-not-MDSW", "final-not-MDSW", "MDSW"],
+  "memoReference": null,
+  "setBy": null,
+  "setOn": null,
+  "note": "Set only by a human with the signed memo reference (RDR-01). CI: tests/docs/rdr01-gate.test.ts."
+}

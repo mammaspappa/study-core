@@ -123,7 +123,7 @@ Assumptions in *italics* are open questions (§15) until confirmed in writing at
 | Informed consent after written + oral information; withdraw any time (SRC-APP-02) | Oral-information record, versioned texts, per-scope consent ledger, three withdrawal channels | RDR-12, RDR-15 | WP08, WP15 |
 | 16–25-year-olds incl. minors (SRC-APP-10) | Age from date of birth, maturity assessment, exclusion or guardian path per approval | RDR-13 | WP08 |
 | Recruitment via industry channels; social media for the RCT (SRC-APP-20) | Staff-entered prospects (pilot); static interest page with no SMS and no trackers (RCT) | RDR-12 | WP08 |
-| Randomisation 1:1 to programme or wait-list (SRC-APP-18, SRC-FLOW-01) | Imported independent list, dedicated key, reveal within eligibility confirmation | RDR-14 | WP14 |
+| Randomisation 1:1 to programme or wait-list (SRC-APP-18, SRC-FLOW-01) | Imported independent list, grant-based concealment in `alloc.slot`, reveal within eligibility confirmation | RDR-14 | WP14 |
 | Daily SMS with unique links for registration (SRC-APP-15) | Plans materialised in advance, at-most-once dispatch, per-row tokens, quiet hours | RDR-03 | WP03, WP09 |
 | Three focus areas incl. CBT-I principles and personal goal (SRC-APP-14) | Daily checklist with stable item codes; no sleep parameters; catalogue goal echo | RDR-16, RDR-17 | WP10 |
 | Content, tone and timing co-created (SRC-APP-16) | Content as code, co-design log, releases frozen per phase | RDR-06 | WP10 |
@@ -813,20 +813,21 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** concealed allocation from an independent list.
 - **Depends on:** WP07, WP08 (after G3).
-- **Traces:** REQ-RND-001…006; I-07. RDR-14 must be approved.
+- **Traces:** REQ-RND-001…006, REQ-RND-008; I-07. RDR-14 must be approved.
 
 **Tasks**
 
 - [ ] **T01.** `studyctl alloc import`: decrypt the list (age/X25519 recipient), verify the SHA-256 commitment, produce a balance report, require second-person verification.
-- [ ] **T02.** `alloc` schema owned by `alloc_owner`, with no SELECT for app roles, and `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). It runs inside the eligibility-confirmation transaction, fails closed when a stratum is exhausted, and writes an append-only allocation row.
+- [ ] **T02.** `alloc` schema owned by `alloc_owner`, with no SELECT for app roles, and `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). Arm codes sit in `alloc.slot` without a separate randomisation key; concealment rests on grants (RDR-14 custody decision). It runs inside the eligibility-confirmation transaction, fails closed when a stratum is exhausted, and writes an append-only allocation row.
+- [ ] **T02a.** `pg_depend` test: `alloc.assign()` depends on no answer column except the demographics form's gender item; strata are non-health only (REQ-RND-008).
 - [ ] **T03.** Allocation notice from frozen arm texts, queued inside the send window. Both plans materialised.
-- [ ] **T04.** OQ suite: a test list under a different key, 10,000 or more simulated allocations, a concurrency test and a leakage test (no API or role reveals unused slots).
+- [ ] **T04.** OQ suite: a separate test list, 10,000 or more simulated allocations, a concurrency test and a leakage test (no API or role reveals unused slots).
 - [ ] **T05.** Reconciliation report (monthly and at each lock).
 
 **Human**
 
 - Generating the sequence (independent statistician).
-- Custody.
+- Custody: the list file arrives encrypted to the custodian; the residual risk that a database-owner operator could read `alloc.slot` goes into the risk file and the DPIA input.
 - Two-person activation.
 
 ### WP15 — Withdrawal, STOPP, DSR and erasure

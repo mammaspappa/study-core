@@ -1,8 +1,8 @@
 # Regulatory decision records (RDR) — Afa Dnr 20260248 study system
 
-**Version:** 0.2 (DRAFT — every RDR below is `proposed`; none is approved)
-**Date:** 2026-12-09
-**Binds to:** `traceability-matrix.md` v0.1 (SRC, RC, BL registers); `docs/regulatory/intended-use-declaration.md` v2.2; `CLAUDE.md`
+**Version:** 0.3 (DRAFT — every RDR below is `proposed`; none is approved)
+**Date:** 2026-12-10
+**Binds to:** `traceability-matrix.md` v0.3 (SRC, RC, BL registers); `docs/regulatory/intended-use-declaration.md` v2.2; `CLAUDE.md`
 **Evidence:** `evidence/2026-12-09-codebase-mapping/`, `evidence/2026-12-09-design-panel/`, `evidence/2026-12-09-architecture-options/`; architecture decision `adr/2026-12-10-study-system-architecture.md`
 
 ---
@@ -75,37 +75,81 @@ An RDR records a judgement call. It is needed wherever the study design touches 
 
 ## RDR-01 — Sponsor MDR qualification of the intervention, and the stop condition
 
-**Status:** proposed · **Owner:** forskningshuvudman (PI signs) · **Sources:** SRC-LAW-08 (EXT), SRC-LAW-09 (EXT), SRC-GUIDE-01 (EXT), SRC-GUIDE-02 (INT), SRC-EGV-02 §Research Instrument Framing, SRC-APP-10, SRC-APP-14 · **Constraints:** RC-01, RC-13, RC-27
+**Status:** proposed · **Owner:** forskningshuvudman (PI signs) · **Sources:** SRC-LAW-08 (EXT), SRC-LAW-09 (EXT), SRC-GUIDE-01 (EXT), SRC-GUIDE-02 (INT), SRC-GUIDE-10 (EXT), SRC-GUIDE-11 (EXT), SRC-EGV-02 §Research Instrument Framing, SRC-APP-06, SRC-APP-10, SRC-APP-14, SRC-APP-21, SRC-FLOW-01 · **Constraints:** RC-01, RC-13, RC-27
 
-**Context.** MDR Art. 2(1) lists "prevention" and "alleviation" of disease as medical purposes (EXT). The grant's title is "Prevention av sjukfrånvaro". The intervention uses "kärnprinciper från KBT-I". The target group has elevated stress and sleep problems, and ISI is a primary outcome (SRC-APP-10, -14, -21). Under Art. 2(12), the intended purpose is set by the manufacturer's label, instructions and promotional statements. Ads, the registry entry and the information texts therefore count. Reportedly, CJEU C-427/24 (2 July 2026, secondary sources only) also looks at the objective function. IUD v2.2 puts the study's qualification on the sponsor and keeps the platform's own qualification separate.
+**Context.** MDR Art. 2(1) lists "prevention", "monitoring", "treatment" and "alleviation" of disease as medical purposes (EXT). Under Art. 2(12), the intended purpose follows from the manufacturer's label, instructions, promotional material and statements (EXT). CJEU C-427/24 (2 July 2026; secondary sources only, SRC-GUIDE-11) reportedly also looks at what the product objectively does. The sponsor's existing statements point in more than one direction, and the memo must deal with each of them:
+
+- the grant title "Prevention av sjukfrånvaro";
+- the application's classification as Ämnesområde "Behandlingsformer och metoder" and Nyckelord "Psykiska sjukdomar och syndrom samt beteendestörningar" (p.2);
+- the aims "förebygga att stress utvecklas till sjukfrånvaro", "förebygga stressrelaterad utmattning" and "metodens effekt på sömn" (pp.3–4);
+- "kärnprinciper från kognitiv beteendeterapi för insomni" (p.5);
+- a target group with "elevated levels of stress and sleep problems" (SRC-FLOW-01);
+- ISI as a primary outcome (SRC-APP-21);
+- a clinician who "övervakar löpande deltagarnas data" with a routine for "allvarlig psykisk försämring" (SRC-APP-06).
 
 **Options.**
 
-- (a) The sponsor documents no position. Rejected: the authority route of every ethics application depends on the answer. If the intervention is MDSW, the RCT is an MDR Art. 82 investigation needing tillstånd under lag (2021:600) via Läkemedelsverket, and etikprövningslagen 4 a § excludes it from the ordinary route (EXT).
-- (b) The system operator qualifies the intervention. Rejected: the intended purpose is set by whoever defines and presents the intervention, which is the sponsor (MDR Art. 2(12), EXT). The operator doing it would also contradict the platform-vs-sponsor split the study system adopts from Egenvård IUD v2.2.
-- (c) **The sponsor writes and signs a qualification memo before the first ethics application that describes the system in use.** Claude Code drafts a template.
+- (a) The sponsor documents no position. Rejected. The authority route of every ethics application depends on the answer: if the intervention is MDSW, the RCT is an MDR Art. 82 investigation needing tillstånd under lag (2021:600) via Läkemedelsverket, and etikprövningslagen 4 a § excludes it from the ordinary route (EXT).
+- (b) The system operator qualifies the intervention. Rejected. The intended purpose is set by whoever defines and presents the intervention, which is the sponsor (MDR Art. 2(12), EXT).
+- (c) **The sponsor writes and signs a qualification memo.** A preliminary position is signed by G1, and the final memo before the first ethics application that describes the system in use (G2). The operator supplies only a neutral template (`regulatory/sponsor-mdr-kvalificering-mall.md`). The template must not presuppose the conclusion.
 
-**Decision.** (c). WP19 delivers the memo template `sponsor-mdr-qualification-memo.md`. It contains:
+**Decision.** (c). The memo must contain:
 
-1. The intended-purpose answers Läkemedelsverket asks for (SRC-GUIDE-02 #3): for what, on whom, by whom, how, in which situations, and with which limitations.
-2. An MDCG 2019-11 rev.1 decision walk, function by function. The functions are: fixed-schedule SMS; login-free checklist storage; clinician-authored messages; questionnaire storage; human-confirmed eligibility with a bare sum; administrative randomisation. Each step is argued against each Art. 2(1) indent.
-3. A truthful framing that matches the grant, protocol and registry: support for recovery and sleep habits in working young adults (Recital 19 lifestyle/well-being, EXT). The memo must not rename the purpose in participant copy while the protocol says otherwise (judge J1, D6).
-4. A claims audit of ads, registry text and information texts.
-5. The conclusion, signed and dated.
+1. The intended-purpose answers Läkemedelsverket asks for (SRC-GUIDE-02 #3): for what, on whom, by whom, how, in which situations, with which limitations.
+2. An MDCG 2019-11 rev.1 walk covering the **whole intervention as delivered**:
+   - the system functions (fixed-schedule SMS; login-free checklist storage; clinician-authored messages; questionnaire storage; human-confirmed eligibility with a bare sum; administrative randomisation);
+   - the intervention content (CBT-I principles, checklist items, goal catalogue);
+   - the clinicians' individual feedback, including the RDR-16 decision on sleep restriction.
+3. An argument for **each** Art. 2(1) indent (prevention, monitoring, treatment, alleviation), naming the candidate conditions (insomnia, stress-related exhaustion/utmattning). For each sponsor statement listed under Context, quoted with its page, the memo states why it is or is not a medical intended purpose. Recital 19 (lifestyle and well-being) is one possible conclusion, not the template's premise. If the sponsor decides a statement should be corrected, the correction is recorded.
+4. A claims audit covering:
+   - the grant application;
+   - the protocol / forskningsplan and the ethics applications;
+   - the system descriptions;
+   - the registry text;
+   - ads;
+   - dissemination and media material (the application plans media and podcasts, p.7);
+   - funder and reference-group reports;
+   - post-project material.
+5. The conclusion, signed and dated. If the conclusion is MDSW: which legal entity would act as manufacturer and which as sponsor of the investigational device.
 
-An optional informal letter to Läkemedelsverket may follow, adapting `docs/correspondence/lakemedelsverket-mdr-guidance-request.md` and fixing its HSLF-FS 2021:52 → 2021:32 citation (BL-29).
+An optional informal letter to Läkemedelsverket may follow.
 
-**Stop condition (RC-27).** If the memo concludes the intervention is MDSW, no study feature may merge until the plan is re-baselined. The re-baselined plan would add: the Art. 82 / lag 2021:600 tillstånd route; a clinical investigation plan; ISO 14155 practice; MDR Annex XV documentation; device identification (release + tag); AE/SAE classification; and no in-house exemption, because Klara Psykiatri will maintain the system after the project (MDCG 2023-1, EXT). The timeline impact is estimated at 3–6 months (unverified).
+**Stop condition (RC-27).** The state is recorded in `regulatory/rdr-01-status.json`, with values `none` | `preliminary-not-MDSW` | `final-not-MDSW` | `MDSW`. Only a human sets it, with the memo reference. CI enforces it (REQ-GOV-007, `tests/docs/rdr01-gate.test.ts`):
 
-**Reasoning.** The platform's non-device position (RDR-02) only holds if the platform performs no medical-purpose function of its own. What the intervention is remains the sponsor's question. A signed memo turns an implicit assumption into a recorded decision with an owner.
+- the build fails when the value is `MDSW`;
+- the build fails when the value is `none` after G1 (`gates.json`).
 
-**Invariants.** The traceability guard refuses `implemented` on any REQ in areas ENR, CON, SCH, INT, FBK, SAF or ASM while RDR-01 is not `approved` with a "not MDSW" conclusion. The memo's hash is recorded on each `EthicsApproval` row (REQ-GOV-003).
+The traceability guard refuses `implemented` on any REQ in areas ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT or PRV unless the status is `preliminary-not-MDSW` or `final-not-MDSW`. Playbook tripwire T19 makes every session stop on the same conditions.
 
-**Not built.** No device-grade QMS track (unless the stop condition fires).
+If the conclusion is MDSW, the plan is re-baselined. The new baseline would add:
 
-**Docs.** New: `sponsor-mdr-qualification-memo.md` (template, then a signed copy under `evidence/source-documents/`). The study system's `intended-purpose-statement.md` cites it.
+- the Art. 82 / lag 2021:600 tillstånd route;
+- a clinical investigation plan;
+- ISO 14155 practice;
+- MDR Annex XV documentation;
+- device identification (release + tag);
+- AE/SAE classification;
+- no in-house exemption, because the system is maintained by another legal entity after the project (MDCG 2023-1, SRC-GUIDE-10, EXT).
 
-**Revisit if:** the intended purpose, claims, target group or functions change; Läkemedelsverket replies to a qualification question; MDCG guidance changes.
+The timeline impact is estimated at 3–6 months (unverified).
+
+**Reasoning.** The study system's non-device position (RDR-02) holds only together with a not-MDSW qualification of the intervention. A signed memo turns an implicit assumption into a recorded decision with an owner. Signing a preliminary position at G1 keeps the stop condition meaningful, because most study features are built between G1 and G2.
+
+**Lifecycle records.** Läkemedelsverket recommends lifecycle and risk discipline even for non-devices (SRC-GUIDE-02 #6). The plan therefore keeps IEC 62304-aligned records from WP00, so that a re-baseline starts from existing evidence:
+
+| IEC 62304 record | Held in |
+|---|---|
+| Software requirements | REQ rows |
+| Architecture | ADRs |
+| SOUP list | SBOM |
+| Verification | ID-tagged tests |
+| Risk file | RSK-nn |
+
+**Not built.** No ISO 13485 certification and no CE track, unless the stop condition fires.
+
+**Docs.** `regulatory/sponsor-mdr-kvalificering-mall.md` (template; the signed copy goes under `evidence/source-documents/`); `regulatory/rdr-01-status.json`. The intended-purpose statement cites the memo.
+
+**Revisit if:** the intended purpose, claims, target group, intervention content or functions change; Läkemedelsverket replies to a qualification question; MDCG guidance changes.
 
 ---
 
@@ -161,6 +205,8 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 **Revisit if:** any function is added; the controller asks to host other studies on the instance; the sponsor's memo concludes MDSW.
 
+**Post-project use is a different intended purpose.** Any use of the code or an instance outside an approved sub-study is a new intended purpose. That includes the application's planned deployment as "en fristående preventiv insats som arbetsgivare kan erbjuda" in företagshälsovård (Afa application pp.4, 7–9). Such use needs its own MDR qualification by the entity that puts it into service. Neither this RDR, the intended-purpose statement nor the sponsor memo covers it. The same clause goes into the code licence and handover terms (Q-21) and the WP20 handover README.
+
 ---
 
 ## RDR-03 — Protocol-scheduled delivery is fixed in advance and independent of responses
@@ -188,7 +234,7 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
    - Token-bearing and feedback SMS are sent with `dontlog=message`.
    - A row not sent by `valid_until` becomes `missed` plus a deviation.
 
-**MDR reasoning.** Under MDCG step 3, sending a message prepared in advance on a calendar is communication. The plan exists in full before any response, which is the evidence of response-independence. The plan is the sponsor's protocol executed mechanically. This follows the reasoning Egenvård's IUD v2.2 applies to rules fixed in advance.
+**MDR reasoning.** Under MDCG step 3, sending a message prepared in advance on a calendar is communication. The plan exists in full before any response, which is the evidence of response-independence. The plan is the sponsor's protocol executed mechanically.
 
 **Invariants.**
 
@@ -220,20 +266,26 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 **Decision.** (c).
 
-- Every non-STOPP inbound SMS is stored encrypted. It is matched to **all** participants with that phone hash, audited, and turned into a review item (RDR-10).
+- **Every** inbound SMS, including STOPP messages, is stored encrypted. It is matched to **all** participants with that phone hash, audited, and turned into a review item that shows the full text (RDR-10). A STOPP message also triggers the withdrawal (RDR-15), but a named human still reads it: "Stopp. Jag orkar inte mer" must reach the review queue.
 - One fixed receipt text goes out at most once per participant per 24 hours, inside the send window: "Ditt meddelande läses av studiepersonal vardagar. Vid akut läge ring 112, sjukvårdsrådgivning 1177, Självmordslinjen 90101." The numbers must be verified before freeze.
 - The receipt text is part of the frozen, ethics-approved release.
 - **Fallback** if the PI or the ethics decision rejects the receipt: crisis information appears only in the information texts, the welcome page and every page footer.
 
-**MDR reasoning.** The receipt does not depend on the message's content. It is a transactional acknowledgement, like the STOPP confirmation that the donor platform's IUD v2.2 already accepts. It does not interpret, prioritise or recommend.
+**MDR reasoning (study-specific).** Both automated replies are tier-A exceptions (intended-purpose statement §2):
+
+- The receipt's text is fixed, and whether it is sent depends only on a message having arrived (capped per 24 h), never on the content.
+- The STOPP confirmation's text is fixed, and it is sent only because the withdrawal command was recognised.
+
+Keyword normalisation of STOPP (case, punctuation, first word) is the only content parsing in the system. It is limited to recognising a withdrawal instruction, a communication-control function. The message still goes to human review. Neither reply interprets, prioritises or recommends.
 
 **Invariants.**
 
 - The receipt's text is a constant from the release.
 - A test proves that the receipt's content and sending are identical for any inbound body.
 - The 24-hour cap is enforced per participant.
+- Table-driven test (REQ-SAF-001): "STOPP" followed by trailing text gives one withdrawal, one confirmation and exactly one review item showing the full text.
 
-**Not built.** Keyword scanning, sentiment, priority or flags on inbound text.
+**Not built.** Keyword scanning (beyond the STOPP command), sentiment, priority or flags on inbound text.
 
 **Docs.** Intended-purpose statement, alongside the STOPP confirmation. DPIA input: inbound bodies are retained by 46elks (RDR-21 point 8).
 
@@ -251,13 +303,19 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 1. Every message is a deliberate click-to-send by a named study clinician who holds `feedback.send` and whose legitimation is recorded.
 2. The participant receives a fixed neutral SMS: "Du har ett nytt meddelande från studien: <länk>". The link is a message-only token, valid 14–30 days, with no material access. The read page shows the message and the crisis block, and records when it was first opened. This replaces the Veckoöversikt constraint 6 of the donor pattern ("No material access token is attached"). The intended-purpose statement records the message-only read token.
-3. **Composer.** Rebuilt in the study system's staff web from the Egenvård Veckoöversikt pattern (`src/components/admin/weekly-review-panel.tsx`, concept only). It shows the participant's raw ticks, questionnaires and inbound messages since the last sent feedback, with no totals, percentages or trends. An optional phrase bank, approved by the PI and frozen in the release, can be inserted by hand. Nothing is filled in from responses.
+3. **Composer.** Built new in the study system's staff web. It is **stricter than the Egenvård Veckoöversikt donor pattern**, which allows clinician-side aggregation (its constraint 1, `submissionsSummary`, `totalAnswers`). The composer shows one block per submission or inbound message since the last sent feedback, in the order received, with item code, label and raw value only. It shows:
+   - no counts of submissions, answers, Ja-ticks or items;
+   - no per-item tallies;
+   - no day-by-item grids;
+   - no percentages or trends.
+
+   An optional phrase bank, approved by the PI and frozen in the release, can be inserted by hand. Nothing is filled in from responses. A view-context test (REQ-FBK-004) proves that no number derived from more than one answer reaches the composer template.
 4. **Arm guard.** Message kind `study_feedback` is refused (409, audited) unless the participant is in an active programme phase. Kind `study_admin` is allowed in all arms. It needs a category (scheduling / technical / safety), never carries intervention content, and is exported with its category.
 5. **Worklist.** Built only from the protocol's feedback calendar (two slots per week, e.g. days 4, 7, 11, 14, 18, 21, 25, 28; Q-13) and the clinicians' own sends. Nothing on it depends on what participants answered.
 6. **Fidelity record.** Sent, delivered and first-read timestamps, length and SHA-256 are kept, with no text in analysis exports. A restricted content export is available to PI-designated fidelity raters.
 7. **Pilot criterion.** If fewer than 50% of feedback messages are opened in the pilot, plain-text SMS may be considered. That needs a new RDR plus ToS/DPA/DPIA amendments and a written content rule.
 
-**MDR reasoning.** This is human-authored communication with no algorithmic drafting (RDR-07). The worklist is a calendar, which is administrative. This is the existing Veckoöversikt pattern, with the SMS body replaced by a link.
+**MDR reasoning.** Showing individual raw entries to the clinician who writes is communication and simple search. No derived number is shown. The message is human-authored with no algorithmic drafting (RDR-07). The worklist is a calendar, which is administrative. Each send is a tier-B action by a named clinician (intended-purpose statement §2).
 
 **Invariants.**
 
@@ -341,7 +399,19 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
    - stable item codes and option codes;
    - explicit option scores (PSS-10 items 4, 5, 7 and 8 reverse-keyed), frozen into the material version and the response snapshot so that the offline analysis can reproduce scoring.
 2. **No total, subscale, label, range, threshold or colour is shown anywhere**, including clinician views, for these instruments. Scoring happens offline, from the codebook.
-3. **One exception.** If the approved protocol has an instrument cut-off as an inclusion criterion (Q-07), the eligibility reviewer alone sees a bare mechanical sum. It comes from the single tested scoring module (port of journalsystem `scoreValue`/`scoreResponses`; never `matchRange`/`getScoreLabel`) and is shown with no label and no comparison to the cut-off. The reviewer records the decision per criterion (RDR-12).
+3. **One exception, minimised.** If the approved protocol has an instrument cut-off as an inclusion criterion (Q-07), the eligibility reviewer alone sees a bare mechanical sum. This is the only computation over health-instrument data in the system, and it is a step-3 "yes" in the MDCG walk. The intended-purpose statement argues steps 4 and 5 explicitly:
+   - it is a protocol-defined research-inclusion criterion;
+   - no care decision is taken in the system.
+
+   Controls:
+   - **One new pure function**, `sumOptionScores(answers, instrument)` in `packages/core`. It looks up each `option_score` by `option_code` and **throws** on an unknown code or a missing or non-finite score. It has no `parseFloat` or option-index fallback and no subscale (`filterItems`) path. A subscale path needs a protocol cut-off that is subscale-based plus its own RDR. journalsystem's `scoreValue`/`scoreResponses` are concept only, never ported.
+   - **Fail closed.** If any item is missing or lacks an explicit score, no number is shown.
+   - **Display rules.** No label, no comparison with the cut-off, and never displayed next to the cut-off value.
+   - **Not persisted, not exported.** A catalogue/schema test proves that no table or column stores a computed instrument sum, and an export test proves that no export carries one.
+   - **Import allowlist.** Only the staff eligibility-view module may import `sumOptionScores` (boundary-invariants test).
+   - **The PI decides (Q-07) whether a displayed sum is needed at all.** The alternative is that the reviewer sums the displayed raw items from the codebook. If the sum is not needed, REQ-ELG-002 is withdrawn.
+
+   The reviewer records the decision per criterion (RDR-12).
 4. The study system's content rules (adapted from Egenvård materialguide-sv) and its intended-purpose statement allow research outcome instruments as raw items with no platform scoring. This removes the contradiction that exists in Egenvård's documents (BL-29).
 
 **Invariants.**
@@ -380,7 +450,7 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 ## RDR-10 — Safety review queue: complete, content-blind, time-ordered; coded safety records
 
-**Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-06, SRC-EGV-02 §Boundaries ("NOT a patient or participant monitoring system"), SRC-GUIDE-02 · **Constraints:** RC-01, RC-03, RC-04, RC-22 · **Baseline:** BL-23
+**Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-06, SRC-EGV-02 §Boundaries ("NOT a patient or participant monitoring system"), SRC-GUIDE-02, SRC-LAW-16 (EXT), SRC-LAW-17 (EXT) · **Constraints:** RC-01, RC-03, RC-04, RC-22 · **Baseline:** BL-23
 
 **Context.** The application commits to a clinician monitoring participants' data continuously, with a routine to catch and refer serious deterioration. The platform must not become a monitoring device. The current unread queue silently drops items beyond 50 (BL-23).
 
@@ -396,15 +466,26 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
    - No values, totals, labels, colours, keywords, sentiment, or sort or filter by content. Identical in all arms.
    - An item leaves the queue only when a named reviewer marks it reviewed, which writes an audit row.
 3. **SLA monitor.** A content-blind `safety_queue_sla` monitor counts items older than the SOP limit per type: proposed one working day for inbound messages, two for assessments. Daily-checklist weeks are not SLA items, to avoid burying inbound messages under routine ticks. It notifies the clinician team with **counts only**.
-4. **Platform data.** The platform collects no suicide or self-harm items. Acute-risk exclusion is assessed by a clinician in the oral information call (RDR-12). Crisis information is a versioned text in every page footer, the information sheet, the consent page and the inbound receipt (RDR-04).
+4. **Platform data.** The platform collects no suicide or self-harm items. Acute risk is an eligibility criterion that a delegated clinician assesses **after consent** and records only as a coded eligibility decision (RDR-12 point 5). If acute risk comes up during the pre-consent call, the clinician acts outside the platform per the SOP, and the prospect is recorded only as `not_proceeding`, with no reason. Crisis information is a versioned text in every page footer, the information sheet, the consent page and the inbound receipt (RDR-04).
 5. **Coded records.** Clinicians enter coded `SafetyContact`, `ReferralRecord` and `HarmRecord` rows. They hold:
    - kind, date, destination category;
-   - participant informed; disclosure consent (given / declined / emergency / n.a.);
+   - participant informed; disclosure ground, coded as one of:
+     - `consent` (the participant's recorded consent to disclose, OSL 12 kap. 2 §, SRC-LAW-17, EXT);
+     - `statutory_report_sol` (orosanmälan, SoL 2025:400 19 kap. 1 §, SRC-LAW-16, EXT);
+     - `necessity_other` (the ground named in the G0 legal opinion);
+     - `none_disclosed`.
+
+     Any non-consent ground needs a legal-ground reference;
    - journaled by care provider, plus external reference;
    - seriousness, relatedness by clinician judgement, action, outcome.
 
    They hold **no clinical free text**. Narrative belongs in the care provider's journal (RDR-11). A referral never implies withdrawal, so the participant stays in the ITT population.
-6. **Safety SOP.** Signed by the PI; a G3 gate item. It covers the definition of "allvarlig psykisk försämring", the SLA, a deputy rota, escalation, the emergency route, the duty to report concern about a child under 18 to social services (orosanmälan; SoL provision EXT), study-level pause and stop rules, and the recorded decision on whether a DMC or safety committee is needed.
+
+   **Disclosure rules.** These are restored from the design panel and stated in the adult and youth information texts:
+   - Study information goes to a care provider only with the participant's recorded consent, unless a statutory duty applies.
+   - For **företagshälsovård**, the study only advises the participant to make contact themselves. It sends no referral and no data, because företagshälsovård is procured by the employer (SRC-APP-03).
+   - Nothing ever goes to an employer, union, reference group or the funder.
+6. **Safety SOP.** Signed by the PI; a G3 gate item. It covers the definition of "allvarlig psykisk försämring", the SLA, a deputy rota, escalation, the emergency route, the duty to report concern about a child under 18 to social services (orosanmälan; SoL 2025:400 19 kap. 1 §, SRC-LAW-16, EXT), what to do if acute risk comes up during a pre-consent call, study-level pause and stop rules, and the recorded decision on whether a DMC or safety committee is needed.
 
 **MDR reasoning.** The platform guarantees that humans see all raw data. It judges nothing, ranks nothing and alerts on nothing that depends on content. The SLA concerns workload, not health. The intended-purpose statement says this explicitly: "the system supports a human review routine; it does not monitor participants."
 
@@ -421,7 +502,7 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 ## RDR-11 — Research record vs patient journal; journal module off
 
-**Status:** proposed — **blocked on a legal opinion (Q-08), required before G3** · **Owner:** forskningshuvudman · **Sources:** SRC-LAW-07 (EXT), SRC-LAW-04 (EXT), SRC-EGV-02 §Meeting Documentation · **Constraints:** RC-11, RC-17, RC-19
+**Status:** proposed — **blocked on a legal opinion (Q-08), required before G3** · **Owner:** forskningshuvudman · **Sources:** SRC-LAW-07 (EXT), SRC-LAW-04 (EXT), SRC-LAW-17 (EXT), SRC-EGV-02 §Meeting Documentation · **Constraints:** RC-11, RC-17, RC-19
 
 **Context.** PDL 3 kap. 1 § requires a journal "vid vård av patienter" (EXT). Prop. 2007/08:126 says PDL governs research integrated with care (EXT). No authoritative source settles whether a licensed clinician's twice-weekly feedback or a referral in a research study is hälso- och sjukvård.
 
@@ -431,6 +512,7 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 - Any individual clinical assessment or referral is documented by the clinician's vårdgivare in **its own** ordinary journal system. The study keeps only a coded reference (RDR-10).
 - The study system has no journal module (RDR-02), so research and care records never mix on the instance.
 - The clinicians' employer and the capacity they act in (research staff for the forskningshuvudman, or care staff of a vårdgivare) are fixed in writing (Q-08).
+- The legal opinion also covers a clinician's acute-risk assessment of a prospect in the pre-consent call, and of a participant at eligibility.
 
 **Reasoning.** Keeping the research record and the care journal apart respects the secrecy boundary between care and research activities (SOU 2023:76, EXT). It also avoids 10-year PDL retention attaching to research data that the archive rules govern instead (RC-19).
 
@@ -440,36 +522,48 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 ## RDR-12 — Recruitment, information, identity assurance and consent
 
-**Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-02, SRC-APP-20, SRC-LAW-01 16–17 §§ (EXT), SRC-GUIDE-03 (EXT), SRC-LAW-02 Art. 5(1)(c), 13 · **Constraints:** RC-14, RC-15, RC-17, RC-23 · **Baseline:** BL-21, BL-30
+**Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-02, SRC-APP-20, SRC-LAW-01 16–17 §§ (EXT), SRC-GUIDE-03 (EXT), SRC-LAW-02 Art. 5(1)(c), 13, 14 (EXT), SRC-LAW-14 (EXT), SRC-GUIDE-11 (EXT) · **Constraints:** RC-14, RC-15, RC-17, RC-20, RC-23 · **Baseline:** BL-21, BL-30
 
 **Decision.** A human-mediated funnel with a minimal public surface.
 
 1. **Entry.**
-   - Pilot: staff enter prospects from industry and social-partner channels. There is no public form.
+   - Pilot: industry and social-partner channels **only distribute study information**. Prospects contact the study themselves (SMS, phone, e-mail, or a sign-up handed directly to researchers), and staff then enter them. Employers, unions and the reference group **never pass on names or numbers**. `prospect.source` is recorded with a staff attestation, and the default and only allowed value is `self_referral`. A third-party referral route would need an Art. 14 notice (including the source) and a declaration in the ethics application. There is no public form.
+   - At first recording, the prospect gets a short Art. 13 notice: a scripted reply, or an oral notice in the first contact, logged. The written notice follows with the consent link.
    - RCT: adds one static interest page on a neutral host. It has no third-party scripts, pixels or non-essential cookies; a coarse channel code (never an employer name); and an Art. 13 notice stating Art. 6(1)(e) + 9(2)(j) + 89(1) as the legal basis, not consent.
    - The page **sends no SMS**, which closes the SMS-pumping and harassment vector.
    - Abuse controls: honeypot, minimum fill time, Postgres-backed rate limit on the trusted source IP, +46 7x numbers only, phone-hash dedupe, generic responses.
-2. **Pre-consent data.** First name, mobile number, encrypted date of birth (needed to resolve the 16, 18 and 25 boundaries), "works in retail" yes/no, channel code. **No health questions before consent.**
-3. **Oral information.** A PI-delegated researcher phones that number and gives oral information from the approved script (`OralInformationRecord` with text versions). The call also covers non-health eligibility (age, retail work) and the clinician-assessed acute-risk exclusion, recorded only as include/exclude. For 16–17-year-olds the call includes the maturity assessment (RDR-13).
+2. **Pre-consent data.** First name, mobile number, encrypted date of birth (needed to resolve the 16, 18 and 25 boundaries), "works in retail" yes/no, channel code, source. **No health data before consent.** A prospect who does not go further is recorded only as `not_proceeding`, with no reason. Prospect data may indirectly reveal health status (cf. CJEU C-184/20, EXT), so the DPIA input covers them.
+3. **Oral information.** A PI-delegated researcher phones that number and gives oral information from the approved script (`OralInformationRecord` with text versions). The call covers only non-health eligibility (age, retail work). For 16–17-year-olds it includes the maturity assessment (RDR-13). Acute risk is **not** assessed or stored before consent. It is an eligibility criterion after consent (point 5). If it comes up in the call, the clinician acts outside the platform per the safety SOP (RDR-10).
 4. **Consent.**
    - A single-use consent link, valid 7 days, goes by SMS to the called number.
    - The page shows the exact EPM-approved information text: layered summary plus full text, with a youth version for 16–17, and their hashes.
-   - Each scope has its own explicit tick: participation; SMS contact up to 12 months; questionnaires; optional interview. Then an affirmative "Jag samtycker".
+   - Each scope is classified in the approved text configuration as `required` or `optional`.
+     - Required: participation in the research as described, including the programme SMS, the checklist, the questionnaires and follow-up to 12 months.
+     - Optional: the qualitative interview, and any further use the protocol defines.
+     - Each scope has its own tick, then an affirmative "Jag samtycker". Ticks express agreement to research elements, never "consent to processing".
+     - The consent transaction **refuses** to create a participant or data key unless every required scope is granted (gate test). Refusing a required scope ends as "declined consent" with a CONSORT code.
    - Grants and refusals are written to an append-only `ResearchConsent`. It stores: ethics approval id, protocol version id, text ids and hashes, registry id (RCT), `identityMethod = oral_call_plus_sms_token`, age at consent, maturity assessment reference, trusted IP and user agent.
-   - `Patient` and `StudyParticipant` are created in the consent transaction. Nobody who has not consented has a participant record.
-5. **Screening and baseline** happen after consent. Eligibility is decided by a delegated clinician or the PI, per criterion, with reason codes. The only computation shown is the RDR-08 exception. Screen failures become "excluded after consent", with minimal CONSORT fields.
+   - The participant record and its data key are created in the consent transaction. Nobody who has not consented has a participant record.
+   - A consent invite is refused to a phone hash already held by a non-withdrawn participant (one number per participant).
+5. **Screening and baseline** happen after consent. Eligibility, including the acute-risk criterion, is decided by a delegated clinician or the PI, per criterion, with reason codes. The only computation shown is the RDR-08 exception. Screen failures become "excluded after consent", with minimal CONSORT fields.
 6. **Identity assurance.** The call plus an SMS link to the same number confirms that the right person consented (SRC-GUIDE-03, EXT). BankID via Idura is the documented fallback if the ethics decision demands stronger identity, at about 4–6 weeks of work. Idura would first need registering as a sub-processor. No personnummer is collected unless register linkage is added (Q-06).
 7. **Gates in code.** No prospect, consent invitation, consent or participant can be created unless the sub-study is open for enrolment with a PI-verified ethics approval that covers the shown texts. For the RCT, a registry id is also required. Opening enrolment needs two people.
 8. **Data from people who do not join.** Coded CONSORT counts are kept. Identifying data are removed only under a recorded gallringsbeslut (RDR-18).
-9. **Social-media recruitment** (DPIA item). No health-interest targeting. Under DSA Art. 28(2), profiling-based ads to minors are not allowed (EXT), so ads aimed at 16–17-year-olds must not use profiling. Any use of ad-platform audience tools gets a joint-controllership assessment.
+9. **Social-media recruitment** (DPIA item).
+   - DSA Art. 26(3) (no ads based on profiling with special-category data) and Art. 28(2) (no profiling ads to known minors) are **platform** obligations. They limit the targeting available to the study (SRC-LAW-14, EXT).
+   - The controller's own obligations are:
+     - no pixels or SDKs on study hosts (REQ-PRV-002);
+     - a GDPR joint-controllership assessment before any audience tool, custom or lookalike audience, or page insights is used (CJEU C-210/16, C-40/17, EXT);
+     - ethics review of the ad material: the RCT ad texts and targeting parameters go into the RCT application (G4).
 
-**MDR.** The intended-purpose statement says the system "hosts sponsor-configured recruitment, information and consent forms; recruitment and consent remain the sponsor's acts".
+**MDR.** The intended-purpose statement (§3, row F-14) records that the system "hosts sponsor-configured recruitment, information and consent forms; recruitment and consent remain the sponsor's acts".
 
 **Invariants.**
 
 - Gate tests for every creation path.
 - An append-only trigger on `research_consents`.
-- A test that no health item can be stored before a consent row exists.
+- A test that no health item, including an acute-risk field, can be stored before a consent row exists.
+- A gate test that a participant cannot be created unless every required scope is granted.
 
 **Not built.** OTP from a public form. Automated eligibility verdicts. Pre-consent screening questionnaires (allowed only if the ethics decision explicitly approves a pre-consent screening step with its own information).
 
@@ -485,11 +579,11 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
    - Under 16: excluded.
    - 26 or older: excluded.
 2. A 16–17-year-old consents alone when a **PI-delegated researcher** has assessed and documented that they understand what the research means for them. The `MaturityAssessment` row records assessor, date, method, outcome, basis and ethics approval id. Only someone with a recorded delegation may make it.
-3. 16–17-year-olds judged not mature enough are **excluded** by default. A guardian path ("vårdnadshavarna" inform and consent) is built only if the ethics decision requires it. It would port journalsystem `require-dual-guardian.ts` behind `EthicsApproval.minorConsentRule`. The care-law under-16 rule and the FB 6:13 logic are not used.
+3. 16–17-year-olds judged not mature enough are **excluded** by default. A guardian path ("vårdnadshavarna" inform and consent) is built only if the ethics decision requires it. If so, it is **built new** from `EthicsApproval.minorConsentRule`, which states which guardians are informed or must consent under EPL 18 § as in force. The path fails closed when guardian data is missing or incomplete. No journalsystem consent code is reused: `src/lib/consent/require-dual-guardian.ts` is FB 6:13 care-law logic, is on the never-port list, and fails open when no guardian is registered. The care-law under-16 rule is not used either.
 4. Guardians are not contacted by default. Some studies should not inform guardians, to protect the young person's autonomy (SRC-GUIDE-03, EXT). The ethics decision governs.
 5. The youth information text is EPM-approved. It explains withdrawal, what STOPP does, and the staff's duty to report concern for a child (RDR-10).
-6. `isMinor` is recomputed daily as participants turn 18 (port of journalsystem `scripts/recompute-isminor.ts`, decrypting date of birth).
-7. The text of 18 § in force on each sub-study's application date is recorded on `EthicsApproval.lawVersion`. Before the RCT application, the text is re-verified against SFS 2026:1229.
+6. `isMinor` is recomputed daily as participants turn 18. This follows the concept of journalsystem `scripts/recompute-isminor.ts`; the code is not ported. The worker decrypts the date of birth and computes age with `ageOn(dob, today)`, where `today` comes from the injected clock in Europe/Stockholm, never the process time zone.
+7. Every pilot consent will be taken after SFS 2026:1229 enters into force on 2027-07-01, because G3 is at the earliest 2027-08-16. Which wording of 16–19 §§ applies depends on the act's transitional provisions (prop. 2025/26:260; SRC-LAW-01, EXT). The trigger might be the application date, the decision date or the start of the research, so no particular one is assumed. The transitional rule must be verified by G2. `EthicsApproval.lawVersion` records the wording selected by the verified trigger. G3 adds an entry criterion: if consents from 2027-07-01 fall under the new wording, the pilot information, consent and youth texts are reviewed against the new 16–19 §§ (especially 18 §) before pilot-1.0 is frozen. 19 § is added to the G4 re-verification list.
 
 **Revisit when:** each ethics decision arrives.
 
@@ -501,9 +595,13 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 **Decision.**
 
-1. Allocation is 1:1 by stratified permuted blocks with randomly varying sizes (2/4/6 or 4/6). The statistician sets the strata (default self-reported gender, small categories merged; optional age band 16–19 / 20–25; at most 4 strata) and supplies at least twice the expected slots per stratum (Q-11).
+1. Allocation is 1:1 by stratified permuted blocks with randomly varying sizes (2/4/6 or 4/6). The statistician sets the strata, supplies at least twice the expected slots per stratum, and keeps at most 4 strata (Q-11). **Strata come only from non-health variables:** self-reported gender (small categories merged), and optionally an age band (16–19 / 20–25) from the date of birth. `alloc.assign()` depends on no answer column except the demographics form's gender item, proven by a `pg_depend` test extending I-05 (REQ-RND-008). Baseline severity belongs in the SAP as an offline covariate. A health-based stratum would need a new RDR, a new IPS row and a Kritisk-Studie change.
 2. An **independent statistician** with no enrolment, feedback or follow-up role generates the list offline with a documented script and seed. Before upload, its SHA-256 is placed in the trial master file.
-3. The custodian imports the list with `scripts/study/import-allocation-list.ts`, which verifies balance and the hash. Arm codes are encrypted with a dedicated `RANDOMISATION_KEY`, available only to the worker's reveal transaction and never the shared `FIELD_ENCRYPTION_KEY`. Activation needs two people after a staging operational qualification. That qualification uses a test list under a different key, at least 10,000 simulated allocations, a concurrency test and a leakage test.
+3. **Import and custody.**
+   - The custodian imports the list with `studyctl alloc import` (WP14-T01). The list file arrives encrypted to the custodian (age/X25519). The command verifies the SHA-256 commitment and the block balance, and needs a second person to verify.
+   - **Custody decision:** arm codes are stored in `alloc.slot`, owned by the NOLOGIN `alloc_owner`. Concealment rests on grants: **no app role has SELECT on `alloc.slot`**, and the only path to an arm is `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). No separate randomisation key exists. No key or arm reaches the worker, which plays no part in allocation.
+   - **Residual risk:** an operator with database-owner access could read the list. The operator holds no study role. The statistician's reconciliation against the commitment detects tampering. The risk is recorded in the risk file and the DPIA input.
+   - Activation needs two people after a staging operational qualification. That OQ uses a test list, at least 10,000 simulated allocations, a concurrency test, and a leakage test proving that no role or API reveals an unused slot.
 4. **Reveal.** Allocation runs inside the transaction of the **human eligibility-confirmation action**. It is available only when consent is granted, T0 is complete and the sub-study is open. There is no separate "randomise" button for staff to time. The transaction:
    - takes the lowest unused slot in the stratum;
    - writes an append-only `Allocation` with slot, arm, stratum, list hash, protocol version and app git SHA;
@@ -512,17 +610,17 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
    - writes a fail-closed audit row.
 5. No API lists or decrypts unused slots. A trigger makes used slots immutable. Allocations are never deleted and there is no re-randomisation; errors become deviations under ITT. An exhausted stratum fails closed.
 6. The statistician reconciles slots against allocations monthly and at each lock.
-7. The pilot is single-arm and unrandomised. Pilot participants are excluded from the RCT by phone hash.
+7. The pilot is single-arm and unrandomised. Pilot participants are excluded from the RCT as RDR-21 pt 11 decides: a phone-hash lookup if both sub-studies share a controller and an instance, otherwise self-declaration or a one-bit query.
 
 **MDR reasoning.** The platform executes a sponsor-generated list on demographic strata, with no health data involved. This is administration, like a sealed envelope. The intended-purpose statement records it.
 
-**Residual risk.** An operator with root access and the environment could decrypt the list. This goes in the risk file and the DPIA; the statistician's reconciliation is the detective control.
+**Residual risk.** An operator with root or database-owner access could read the list. This goes in the risk file and the DPIA; the statistician's reconciliation is the detective control.
 
 ---
 
 ## RDR-15 — Withdrawal, STOPP and data-subject requests
 
-**Status:** proposed · **Owner:** PI + DPO · **Sources:** SRC-APP-02, SRC-LAW-01 19 § (EXT), SRC-LAW-02 Art. 15, 17(3)(d), 20, 21(6) (EXT), SRC-LAW-05 (EXT) · **Constraints:** RC-15, RC-17, RC-19 · **Baseline:** BL-14, BL-15
+**Status:** proposed · **Owner:** controller (authorised representative); DPO consulted · **Sources:** SRC-APP-02, SRC-LAW-01 19 § (EXT), SRC-LAW-02 Art. 15, 17(3)(b), 17(3)(d), 20, 21(6) (EXT), SRC-LAW-05 (EXT), SRC-LAW-03 1 kap. 7 § (EXT), SRC-LAW-04 (EXT) · **Constraints:** RC-15, RC-17, RC-19 · **Baseline:** BL-14, BL-15
 
 **Decision.**
 
@@ -536,30 +634,41 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 2. **Scopes.**
    - `leave_study`: the EPL 19 § withdrawal; no further contact or collection.
    - `pause_program_sms`: stops the remaining daily SMS and feedback but keeps the questionnaires. Offered on the self-service page and by staff only.
+   - `withdraw_optional:<scope>`: withdraws one optional consent scope (RDR-12 pt 4, for example the qualitative interview) and leaves participation otherwise unchanged. Recorded through the same service.
 3. **Channels.**
-   - SMS STOPP. Matching is tolerant: trim, case-fold, strip punctuation, first word "stopp"/"stop". It applies to **every** participant with that phone hash and means `leave_study`, as the information text states. One confirmation SMS follows. Multi-match cases are reviewed by staff.
+   - SMS STOPP. Matching is tolerant: trim, case-fold, strip punctuation, first word "stopp"/"stop". It means `leave_study`, as the information text states. Because one number belongs to one participant (RDR-12), a STOPP normally matches exactly one participant; that participant is withdrawn and one confirmation SMS follows. **Every** STOPP message also creates a review item with its full encrypted text (RDR-04).
+   - **Multi-match** (an error case, for example a recycled number, RSK-18): all sends to every matched participant are paused at once, and the case goes to a staff list showing phone-hash metadata only. `leave_study` is recorded only for participants a staff call confirms. The confirmation SMS is sent once the first withdrawal is recorded.
    - An "Avsluta deltagande" link on every page. No one-time code; no reason asked, at most an optional field marked "frivilligt".
    - Staff-recorded withdrawal, effective from when the participant expressed it.
 4. **Data already collected** are kept and used as the information text says (19 §, EXT). The basis remains Art. 6(1)(e), not consent. Prop. 2025/26:260 notes that continued use still needs a GDPR assessment (EXT). Withdrawal day, scope and channel are exported. Lost to follow-up is never a system state.
-5. **Data-subject requests** go to a register and are forwarded to the controller within two working days. The Art. 20 export is disabled, because Art. 20 does not cover 6(1)(e) processing. Objection is limited by Art. 21(6) for public-interest research (EXT). Erasure happens only on a recorded controller decision consistent with Art. 17(3)(d) and archive law. It runs through `studyctl erase` (dry-run/apply, needs the decision reference). Erasure destroys the participant's data key (crypto-shredding), so ledger rows and the audit hash chain stay intact but become unreadable. It leaves a tombstone and an audit row. Backups expire under the documented Object Lock period (RDR-21).
+5. **Data-subject requests** go to a register and are forwarded to the controller within two working days. The Art. 20 export is disabled, because Art. 20 does not cover 6(1)(e) processing. Objection is limited by Art. 21(6) for public-interest research (EXT).
+   - **Erasure** happens only on a recorded controller decision. The records are allmänna handlingar at a public-authority controller, so erasure must also be consistent with archive law: Art. 17(3)(b) (legal obligation) together with 17(3)(d) (research), and Dataskyddslagen 1 kap. 7 §, which gives TF and OSL precedence (EXT).
+   - It runs through `studyctl erase` (dry-run/apply). The command requires **both** the DSR decision reference **and** a gallring basis reference (a gallringsbeslut or archive-authority föreskrift covering the records), and records both in the DSR register and the tombstone.
+   - Erasure destroys the participant's data key (crypto-shredding), so ledger rows and the audit hash chain stay intact but become unreadable. It leaves a tombstone and an audit row. It is the only path besides the RDR-18 retention job that can destroy a key, and both need a non-null gallring reference (catalogue test). Backups expire under the documented Object Lock period (RDR-21).
+   - "Erasure of allmänna handlingar in the study system" is on the G0 legal-opinion list.
 6. Re-joining after withdrawal needs new consent and is not allowed by default.
+7. **Erroneous withdrawal.** A withdrawal that was never the participant's own act (for example a STOPP from a recycled number, or a staff recording error) is undone by the audited action `reinstate_erroneous_withdrawal`. It is separate from re-joining, needs a staff reason and a deviation record, and restores only the schedules that had not yet passed. Cancelled sends are not replayed.
 
 **Invariants.**
 
 - Integration tests prove that after withdrawal no SMS is dispatched, no token validates and no feedback can be sent.
-- STOPP variants are covered by a table-driven test.
+- STOPP variants are covered by a table-driven test, including the multi-match pause, staff-confirmed withdrawal and `reinstate_erroneous_withdrawal` cases.
+- `studyctl erase` refuses to run without both references (test).
 
 ---
 
 ## RDR-16 — Sleep content: education only, no sleep-parameter computation
 
-**Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-14, SRC-GUIDE-01 (EXT) · **Constraints:** RC-01, RC-04
+**Status:** proposed — **PI decision on sleep restriction in feedback required before G2** · **Owner:** PI · **Sources:** SRC-APP-14, SRC-GUIDE-01 (EXT) · **Constraints:** RC-01, RC-04
 
 **Decision.**
 
 - CBT-I appears only as static educational principles and as optional binary checklist items, for example "Jag gick upp på min bestämda tid".
 - The platform collects **no bed or wake clock times, no sleep diary and no sleep-quality ratings** in the daily checklist. It therefore computes no sleep efficiency, sleep window or time-in-bed prescription.
-- Sleep restriction is excluded from all platform content and computation. A clinician may discuss it only in their own feedback, under their professional responsibility.
+- Sleep restriction is excluded from all platform content and computation.
+- **Sleep restriction in clinician feedback: PI decision required before G2 (Q-07a).** Individually titrated sleep windows are the core active component of CBT-I for insomnia. Delivered through the study's feedback channel, they would make the intervention-as-delivered include individualised insomnia treatment, which bears on the RDR-01 qualification. Titrating also needs bed and wake times, which the system deliberately does not collect, so clinicians would be pushed to elicit them by inbound SMS (free-text health data stored at 46elks, RDR-21 pt 8) or off-system.
+  - **Option 1 (recommended):** the feedback SOP and phrase bank forbid individual sleep-window prescriptions. Feedback may refer back to the static educational principles only. The RDR-01 memo, the IPS and the information texts state this.
+  - **Option 2:** individual sleep-restriction advice is allowed in feedback. It must then be listed in the RDR-01 function list, the IPS and the information texts, and how sleep times are collected is assessed in a new RDR, since this RDR forbids clock-time fields.
 - ISI at the timepoints is a questionnaire (RDR-08), not a diary.
 
 **Reasoning.** Personalised sleep-parameter calculation is the typical function of CE-marked digital CBT-I products, and would be an MDCG step-3 "action on data" with a medical purpose. This is our analysis; no quoted MDCG example covers it. Excluding it keeps the platform a courier. It is a sponsor trade-off, recorded with its intervention-content cost.
@@ -587,7 +696,7 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 ## RDR-18 — Research export, blinding, data locks, retention and archive handover
 
-**Status:** proposed · **Owner:** forskningshuvudman + DPO · **Sources:** SRC-APP-03, SRC-APP-21, SRC-LAW-02 Art. 5(1)(e), 89 (EXT), SRC-LAW-04 (EXT), SRC-LAW-05 (EXT), SRC-GUIDE-06 (EXT) · **Constraints:** RC-19, RC-20, RC-22, RC-24 · **Baseline:** BL-16, BL-17, BL-25
+**Status:** proposed · **Owner:** controller (authorised representative, forskningshuvudman); DPO consulted · **Sources:** SRC-APP-03, SRC-APP-21, SRC-LAW-02 Art. 5(1)(e), 89 (EXT), SRC-LAW-04 (EXT), SRC-LAW-05 (EXT), SRC-LAW-19 (EXT), SRC-GUIDE-06 (EXT) · **Constraints:** RC-19, RC-20, RC-22, RC-24 · **Baseline:** BL-16, BL-17, BL-25
 
 **Decision.**
 
@@ -602,10 +711,10 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 3. **Key file.** Study code ↔ name, phone and date of birth. Exported separately, approved by two people, delivered to the controller and never to the statistician.
 4. **Blinded export.** Masks the arm **and** leaves out arm-revealing datasets and variables (daily checklist, feedback events, crossover dates, allocation notices) until the recorded SAP lock.
 5. **Adherence.** Adherence and the >70% feasibility measure are computed offline. The platform shows no per-participant percentages.
-6. **Locks.** A primary T1 lock and a final lock, each with a lock export and an encrypted, hashed dump. After a lock, corrections are invalidation rows; originals are never edited. A decryption failure aborts the export.
+6. **Locks.** A primary T1 lock and a final lock, each with a lock export and an encrypted, hashed dump. The lock dumps are processor-side integrity evidence only; they are not archived and are gallrade under the archive decision. After a lock, corrections are invalidation rows; originals are never edited. A decryption failure aborts the export.
 7. **Retention.** The study system has no purge or cleanup job (Egenvård's `enforce-retention` and `cleanup-expired-tokens` are never ported); no app role holds DELETE. Tokens are kept as the adherence denominator. The audit log is kept until handover. Deletion happens only through `RetentionDecision` rows citing a gallringsbeslut, run as a dry-run/apply job.
-8. **Archive package** for the forskningshuvudman's archive, in the format agreed by G4 (Q-17). It is delivered **decrypted, in open formats** (CSV/JSON, PDF/A) over a secure channel, so that reading the archive never depends on keys the processor holds. Contents: data, codebook, encrypted dump, audit export, consents with texts, approvals, protocol versions, release manifests, content JSON, source tag, deviation and harm records, validation reports and the regulatory documents at the tag, with a checksum manifest. Then: the controller's written receipt; deletion on written instruction; backups expiring under the documented Object Lock period (RDR-21); a destruction record.
-9. **Disclosure requests.** OSL 24:8, TF and Art. 15 requests are handled by the controller's registrator. The processor supplies a per-participant extract only on instruction.
+8. **Archive package** for the forskningshuvudman's archive, in the format agreed by G4 (Q-17). It is delivered **decrypted, in open formats** (CSV/JSON, PDF/A) over a secure channel, so that reading the archive never depends on keys the processor holds. Contents: a decrypted, open-format full extract of the database with its SHA-256, codebook, audit export, consents with texts, approvals, protocol versions, release manifests, content JSON, source tag, deviation and harm records, validation reports and the regulatory documents at the tag, with a checksum manifest. No field-encrypted dump is included, because its `_enc` columns would stay readable only with the processor-held KEK. If the controller wants a dump preserved as well, the DPA must specify escrow of the KEK and data keys to the controller's archive. A readability test opens **every** file in the manifest without any processor-held key (REQ-DAT-012). Then: the controller's written receipt; deletion on written instruction; backups expiring under the documented Object Lock period (RDR-21); a destruction record.
+9. **Disclosure requests.** OSL 24:8 (SRC-LAW-04, EXT), TF (SRC-LAW-19, EXT) and Art. 15 requests are handled by the controller's registrator. The processor supplies a per-participant extract only on instruction.
 10. **No individual data outside the research team.** No employer, union, reference-group or **funder** role, view or export. Afa Försäkring is owned by the labour-market parties, so the funder sits on the same side of the line as employers and unions. Any group-level output is produced offline with small-cell suppression (n < 5), as defined in the DMP.
 
 ---
@@ -660,21 +769,29 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 ## RDR-21 — Hosting, sub-processors, secrecy in outsourcing, backups vs erasure
 
-**Status:** proposed · **Owner:** controller + operator · **Sources:** SRC-APP-07, SRC-LAW-02 Art. 28, 32, 44 (EXT), SRC-LAW-04 (EXT), SRC-EGV-05 §5.1, SRC-EGV-07 §7.1 · **Constraints:** RC-19, RC-25 · **Baseline:** BL-39, BL-40
+**Status:** proposed · **Owner:** controller (authorised representative); operator consulted · **Sources:** SRC-APP-07, SRC-LAW-02 Art. 28, 32, 44 (EXT), SRC-LAW-04 (EXT), SRC-LAW-13 (EXT), SRC-LAW-15 (EXT), SRC-LAW-17 (EXT), SRC-LAW-18 (EXT), SRC-EGV-05 §5.1, SRC-EGV-07 §7.1 · **Constraints:** RC-19, RC-25 · **Baseline:** BL-39, BL-40
 
 **Decision.**
 
 1. **Hosting.** A Swedish-owned IaaS provider in a Swedish data centre, with ISO 27001 and an Art. 28 DPA, named in DPA §7.1 and Art. 30 before G0 closes. Candidates: GleSYS, Binero, City Network, Bahnhof, Safespring. Encrypted base backups and WAL go to a second Swedish/EU provider with S3 Object Lock. No US-headquartered provider in any data path; the Backblaze B2 and Anthropic entries are removed from the ported documents (BL-29).
-2. **SMS.** 46elks with an Art. 28 DPA, or the controller's written acceptance of its position (BL-39). An SMS adapter interface allows a vetted second Swedish provider to be switched in as a Kritisk-Studie change.
-3. **Secrecy in outsourcing.** The controller documents whether letting a private operator and a hosting company handle OSL 24 kap. 8 § records counts as röjande, and on what ground it does not. eSam guidance applies (EXT). The assessment is backed by contractual confidentiality and technical measures.
+2. **SMS.** 46elks processes message content and stores inbound bodies for the study, so it is a processor or sub-processor and a contract meeting Art. 28(3) is **mandatory** (BL-39). Its standard terms are acceptable only if they contain those clauses. If Klara Psykiatri contracts 46elks, an Art. 28(4) flow-down plus the controller's prior written authorisation (Art. 28(2)) is required; if the controller contracts, a direct Art. 28 DPA. An alternative is allowed only as an RDR-approved controller analysis that 46elks is an independent controller (for example as an operator under LEK 2022:482) for named data categories, and that analysis must cover stored inbound message bodies explicitly. Plan §7.8 and RSK-10 follow this point. An SMS adapter interface allows a vetted second Swedish provider to be switched in as a Kritisk-Studie change.
+3. **Secrecy in outsourcing.** OSL 10 kap. 2 a § (SRC-LAW-17, EXT) and lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter (SRC-LAW-18, EXT) govern disclosure of OSL 24 kap. 8 § records to a party that technically processes or stores them for the authority. eSam guidance is secondary (EXT). Their scope is "technical processing or storage", which plausibly covers the IaaS host and the backup provider. It probably does not cover operator staff or the owner holding the field KEK and running decrypting `studyctl` commands, nor 46elks's storage of inbound bodies.
+   - The G0 OSL opinion asks separately about (i) the IaaS host, (ii) the backup provider, (iii) 46elks (message content and stored inbound bodies), and (iv) processor staff and the owner with production access and decrypting CLI rights.
+   - "OSL outsourcing opinion received and this point documented" is a G3 entry criterion (RSK-09).
+   - Only if the opinion finds that (iv) falls outside 10 kap. 2 a §: the decrypting `studyctl` commands (export, key file, erase, per-participant extract) move to controller staff, recorded in plan §7.2 and the DPA annex.
+   - The assessment is backed by contractual confidentiality and technical measures.
 4. **Backups vs erasure.** Compliance-mode Object Lock cannot carry out a deletion decision before the lock expires. The lock period, and the statement that erasure takes effect when the backup expires, go into the DPA and the DPIA.
-5. **Procurement.** The route under LOU (2016:1145) for the processor and for hosting is the controller's question (Q-03). An R&D exemption is EXT.
+5. **Procurement.** The route under LOU (2016:1145; SRC-LAW-15, EXT) for the processor and for hosting is the controller's question (Q-03). An R&D exemption is EXT.
 6. **Domains.** Participant-facing domains are neutral: no "terapistod", "egenvård", "psykiatri" or "klara" in the hostname. One recruitment/information host and one short SMS-link host.
 7. **Keys next to data.** The field-encryption key encryption key (KEK), the HMAC keys and the token key sit in a 0600 environment file on the same VM as the database. Field encryption therefore mainly protects dumps and backups; it does not protect against a compromised VM. The DPIA says so plainly. The backup key is kept off-host.
 8. **Inbound SMS at 46elks.** `dontlog=message` keeps outbound text out of 46elks history. Inbound replies, which may contain distress or health information, are probably still stored in the 46elks account history (UNVERIFIED). The DPIA records this, and the information text tells participants not to send sensitive details by SMS.
-9. **NIS2.** The controller is likely an in-scope entity under Cybersäkerhetslagen (2025:1506), in force since 2026-01-15 (EXT). Its supply-chain and incident-notification requirements flow down through the DPA annex (Q-27).
+9. **NIS2.** The controller is likely an in-scope entity under Cybersäkerhetslagen (2025:1506; SRC-LAW-13), in force since 2026-01-15 (EXT). Its supply-chain and incident-notification requirements flow down through the DPA annex (Q-27).
 10. **Continuity.** The neutral domain and the 46elks number are registered by the controller or the processor, never by a private person. They are kept for at least five years after close, then redirected to a static notice, so old links cannot be hijacked (Q-24).
-11. **One instance per controller.** If the pilot and the RCT have different controllers, they run on separate instances that share the phone-HMAC key, so that REQ-ENR-006 still works (Q-02).
+11. **One instance per controller.** If the pilot and the RCT have the same controller, they run on one instance and REQ-ENR-006 (pilot participants excluded from the RCT) is an ordinary lookup. If the controllers differ, they run on separate instances that share **no** keys or data, and one of these is chosen by G2 (Q-02):
+    - (a) self-declaration of pilot participation in the RCT screening call, with no data transfer; or
+    - (b) the pilot information and consent text states that the hashed number will be checked to exclude the participant from the later RCT, and a written arrangement between the controllers (Art. 26 or a disclosure agreement recording the OSL ground) governs a one-bit query that the pilot instance answers. No hash list is shared.
+
+    The choice goes into the Art. 30 and DPIA input; plan §7.7 follows it.
 
 ---
 
@@ -682,11 +799,11 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 **Status:** proposed · **Owner:** PI · **Sources:** SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-LAW-01 16 § (EXT) · **Constraints:** RC-14, RC-26
 
-**Context.** The application describes "färdig och säker it-infrastruktur" developed with Klara Psykiatri, whose stability "interna tester har verifierat" (SRC-APP-22/23). The owner confirmed on 2026-12-10 that this is journalsystem's SMS and form-sending function. The study will instead run on a new, purpose-built system that ports journalsystem's hardened SMS, BankID, backup and operations components as code.
+**Context.** The application describes "färdig och säker it-infrastruktur" developed with Klara Psykiatri, whose stability "interna tester har verifierat" (SRC-APP-22/23). The owner confirmed on 2026-12-10 that this is journalsystem's SMS and form-sending function. The study will instead run on a new, purpose-built system. journalsystem contributes selected utility code and operations scripts. The form-sending path that ran at Klara Psykiatri is not ported, and most of the ported SMS modules have no tests in journalsystem. The production stability evidence the application cites ("interna tester", SRC-APP-22/23) belongs to journalsystem and **does not transfer**. The study system's validation evidence is its own WP18 OQ/PQ.
 
 **Decision.**
 
-1. Every system description submitted with an ethics application (`system-description/v1.0`, `v2.0`) describes the system as it actually is: a new study system, which components come from journalsystem, how it was validated, and its data flows and sub-processors.
+1. Every system description submitted with an ethics application (`system-description/v1.0`, `v2.0`) describes the system as it actually is: a new study system, which components come from journalsystem, how it was validated, and its data flows and sub-processors. It includes a provenance table listing each ported module, whether it came with donor tests, and the study-system test that now covers it. A WP18 task generates the table from plan §10.1.
 2. Wording is accurate. Links are random 256-bit values stored only as hashes and carried over TLS; they are not "encrypted links". Participants are pseudonymous to analysts but identifiable to the research team; they are not "anonymous".
 3. The PI decides whether the grant terms require Afa Försäkring to be informed of the platform change, and does so before G2 if required (Q-25; grant terms UNVERIFIED). Any such message stays factual and makes no efficacy claim.
 4. Klara Psykiatri's post-project role (SRC-APP-24) covers maintaining the **code**. The study data is archived and then deleted (RDR-18).
@@ -701,9 +818,11 @@ On 2026-12-10, after the broad architecture review, the owner chose a separate, 
 
 Filled in by the named humans only. One row per RDR approval event.
 
-| RDR | Decision | PI (date) | Operator (date) | DPO consulted (date) | Notes |
-|---|---|---|---|---|---|
-| — | — | — | — | — | — |
+The "Controller signatory" column is filled in by an authorised representative of the controller under its delegationsordning. It is **mandatory** for RDR-11, RDR-15, RDR-18 and RDR-21, which decide matters a public-authority controller takes under its own delegation (record keeping, data-subject requests, gallring, sub-processors and DPA content). A PI's delegation as research lead does not normally cover these. The DPO advises and is consulted; the DPO never decides (Art. 38(6), 39). The delegation reference goes in the G0 roles memo. The WP00-T03 guard checks that an approved row for these RDRs has the column filled in.
+
+| RDR | Decision | PI (date) | Controller signatory (per delegationsordning) (date) | Operator (date) | DPO consulted (date) | Notes |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
 
 ## History
 
@@ -711,3 +830,4 @@ Filled in by the named humans only. One row per RDR approval event.
 |---|---|---|
 | 2026-12-09 | 0.1 | RDR-01…RDR-21 drafted, system-agnostic, from the design panel's verdicts |
 | 2026-12-10 | 0.2 | Re-based on the separate study system (RDR-02, RDR-19 rewritten; RDR-03, -05, -06, -07, -15, -18, -21 amended); RDR-22 added |
+| 2026-12-10 | 0.3 | Adversarial review batch 1 (MDR boundary, codebase accuracy, law/ethics/GDPR) applied: RDR-01 rewritten as a neutral memo with a preliminary position by G1, a status file and tripwire T19; RDR-04 every inbound incl. STOPP gets a review item; RDR-05 composer without counts or grids; RDR-08 `sumOptionScores` fail-closed and not persisted; RDR-10 acute risk and disclosure-ground codes; RDR-12 self-referral, Art. 13 at first recording, required vs optional scopes, one number per participant; RDR-13 guardian path built new; RDR-14 custody option (b); RDR-15 controller-owned, multi-match pause, reinstatement, erase needs a gallring reference; RDR-16 PI decision on sleep restriction in feedback; RDR-18 decrypted archive extract; RDR-21 OSL 10:2 a §, mandatory 46elks Art. 28 contract, no shared keys between controllers; RDR-22 validation evidence does not transfer; approval table gains a controller-signatory column |
