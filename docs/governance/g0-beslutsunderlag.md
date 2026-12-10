@@ -488,7 +488,7 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
 
 - [ ] **ST-01 · Utse de två statistikerna och bekräfta oberoendet (Q-11)** · *rekommenderas före G2; senast G4*
   - **Vad:** Planen §3 har två skilda statistikerroller:
-    - **Randomiseringsstatistikern** (oblindad) tar fram tilldelningslistan utanför systemet, skriver randomiseringsplanen och tar emot avstämningsrapporten. Hen har ingen roll i rekrytering, återkoppling, uppföljning eller analys (RDR-14).
+    - **Randomiseringsstatistikern** (oblindad) tar fram tilldelningslistan utanför systemet, skriver randomiseringsplanen och tar emot avstämningsrapporten. Hen har ingen roll i rekrytering, återkoppling, uppföljning eller analys (planen §3; RDR-14).
     - **Studiens statistiker** (blindad) analyserar det blindade utfallspaketet och får aldrig tilldelningslistan, avstämningsrapporten eller nyckelfilen.
 
     Ansökan anger att en medsökande bidrar med statistisk kompetens (s. 6). Om den personen får en av rollerna gäller rollens krav; samma person kan inte ha båda.
@@ -677,7 +677,7 @@ Kolumnen "Samma som" visar motsvarande fält i de andra G0-dokumenten. Fyll i p�
 | GB-19 | Namngiven granskare för EXT-källor | FH-09 | J-21, SB-43 | Forskningshuvudmannen | G0 |
 | GB-20 | Datum då `egenvarddev.terapistod.se` togs bort från internet, och vem som bekräftar det | ÄG-03 | — | Ägaren | G0 |
 | GB-21 | Vem som skickar frågorna i Q-28, och till vem | ÄG-07 | — | Ägaren och PI | Snarast; senast G4 |
-| GB-22 | Den oberoende statistikerns namn och bekräftelse av oberoende | ST-01 | P-22 | PI | Rekommenderat före G2; senast G4 |
+| GB-22 | Namn på randomiseringsstatistikern och studiens (blindade) statistiker, och deras bekräftelser av oberoende | ST-01 | P-22 | PI | Rekommenderat före G2; senast G4 |
 | GB-23 | Afas beviljandebeslut och anslagsvillkor samt "Intyg Klara Psykiatri", med SHA-256 | FH-10 | J-12, J-13 | PI | G0 |
 | GB-24 | Om PUA kräver drift i den egna infrastrukturen eller en anvisad plattform | PU-02 | J-24 | PUA | G0 |
 | GB-25 | Ersättningsmodell och uppskattat kontraktsvärde för Klara Psykiatri | KP-06 | J-14, J-15 | Klara och PUA | G0 |
