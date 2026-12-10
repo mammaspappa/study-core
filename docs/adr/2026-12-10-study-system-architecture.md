@@ -1,0 +1,104 @@
+# ADR 2026-12-10 — The study runs on a separate, purpose-built study system
+
+**Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
+**Decision date:** 2026-12-10
+**Related:** `implementation-plan.md` §7–§11; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
+
+## Context
+
+The approved application (Dnr 20260248) needs a login-free SMS system. That system must run a 28-day daily checklist, clinician feedback, questionnaires up to 12 months, randomisation, and a research export. It must do so without crossing the MDR boundary, under Swedish research-ethics, GDPR, archive and accessibility law. The application refers to infrastructure "utvecklad tillsammans med vårdgivaren Klara Psykiatri" whose stability "interna tester har verifierat". The owner confirmed on 2026-12-10 that this means **journalsystem**, which sends SMS and forms at Klara Psykiatri.
+
+The first plan assumed the study would run on Egenvård, the owner's research-oriented delivery platform. The read-only mapping found Egenvård dormant since 2026-04 with red CI and 40 baseline defects (`traceability-matrix.md` §5). The owner then asked for the architecture review to be scoped broadly, including other programming languages.
+
+## Options considered
+
+Six options were each argued as strongly as possible by an advocate and scored by four judges: regulatory, trial integrity, engineering/operations, delivery. A critic then reviewed the outcome.
+
+| Option | Stack | Outcome |
+|---|---|---|
+| A1 Extend Egenvård in place | TypeScript, Next.js 16, Prisma | **Rejected.** Ranked last or near last by every judge. Reasons: 40 inherited defects on the study path; Next.js React Server Components on the login-free public surface for about 30 months (critical unauthenticated RCEs Dec 2025 and Oct 2026; RSC/Server Actions cannot be switched off by configuration); about 49k lines of unrelated multi-customer code in a trial-critical system; the study would have to amend Egenvård's own non-MDR declaration. |
+| A2 Egenvård shell + Go study-core service | Go + TypeScript | **Rejected as specified.** Three toolchains for post-project maintenance; tokens readable only with JavaScript. Its boundary ideas are grafted in (derived tokens, per-process roles). |
+| A3 Greenfield minimal system | Python 3.14 / Django 6.2 LTS (compared with Phoenix, Go+htmx, Rails, .NET, slim TS) | **Formal alternative.** Same architecture as the decision, in Python. Use it only if Klara Psykiatri's named maintainer requires Python in writing by 2027-01-31. |
+| A4 REDCap hybrid | REDCap + small SMS service | **Rejected.** Participant-facing REDCap surveys do not meet WCAG 2.1 AA. It would mean two systems of record, and it depends on institutional API and firewall permissions. Written questions to the KI and Karolinska REDCap teams are kept as cheap option value (Q-28). |
+| A5 Fork of journalsystem | TypeScript, Next.js | **Rejected.** It would need deletion of 35–50% of a 107k-line patient-record system whose own risk file says it is "sannolikt regel 11, klass IIa". It also inherits the Next.js public surface and fire-and-forget audit. |
+| A6 Database-centric | PostgreSQL 18 + thin layer | **Adopted in "lite" form.** The database enforces invariants, ledgers and privileges. The full PL/pgSQL state machine is rejected because the maintainer skill is scarce. |
+
+The critic listed options no advocate examined. Each is recorded here as rejected or deferred, with the reason:
+
+| Option | Why not (now) |
+|---|---|
+| 1177 Stöd och behandling (Inera) | Programme content is owned by the regions; the platform is "delvis förenlig" with WCAG 2.1 AA; it does not support the trial's randomisation, export and protocol schedule; onboarding is a regional decision. |
+| formr / m-Path / other research frameworks | Not designed for Swedish SMS providers or BankID; their R/OpenCPU or app-based delivery adds dependencies and sub-processors; no Swedish archive/OSL fit. |
+| Managed EU PaaS / DBaaS (Scalingo, Aiven, UpCloud, Elastx) | **Deferred to G0 (Q-26).** Adopt only if the database service supports the role, grant and SECURITY DEFINER model of RDR-19. |
+| Institutional randomisation (Karolinska Trial Alliance / ALEA) | **Deferred.** In-system concealed allocation from an independent list (RDR-14) meets CONSORT. Using KTA instead would add a second system on the allocation path. Ask KTA as option value (Q-28). |
+| SMS-reply checklist ("J N J") | It would remove the web path but drop item codes, versioned content, accessibility and the crisis block, and inbound bodies would be stored at the provider. Rejected. |
+| Concierge pilot (semi-manual pilot, build only for the RCT) | Rejected. The application states the pilot is run "för att verifiera den tekniska stabiliteten" (SRC-APP-17), so the pilot must run on the system the RCT will use. |
+| Managed BankID consent signing (Scrive / Idura Signatures) | **Deferred.** It is the fallback if the ethics decision demands BankID-level consent evidence (RDR-12). It adds a sub-processor, and not every 16–17-year-old has BankID. |
+| Region- or KI-hosted infrastructure | **Kept open.** It becomes the preferred hosting if the controller requires it, which would also remove the LOU question for the processor (Q-03, Q-26). |
+| C#/.NET (Razor Pages) | Comparable to Django, but .NET 10 LTS ends 2028-11 (UNVERIFIED), which forces an upgrade during follow-up. There is also no reuse. |
+
+## Decision
+
+1. **The study runs on a separate, purpose-built study system (working name "Study Core").** This one system is the record for both the pilot and the RCT. Egenvård and journalsystem are **code and document donors only**. Neither runs in the study path. Egenvård's intended-use declaration v2.2 is **not** amended. The study system gets its own intended-purpose statement (`intended-purpose-statement.md`).
+2. **Language: TypeScript** (owner's choice, 2026-12-10).
+   - Runtime: Node 26 LTS for the pilot; Node 27 LTS from the pilot→RCT boundary (G4). There are no major runtime upgrades after G5. Node 27's EOL of April 2030 comes from the Node.js schedule, which is marked "not final" (UNVERIFIED).
+   - Libraries: Fastify 5 with auto-escaping server-side templates; Kysely; plain numbered SQL migrations run with `ON_ERROR_STOP`; zod; jose; otplib.
+   - At most about 25 direct runtime dependencies. pnpm 11 with `minimumReleaseAge` and an `allowBuilds` allowlist.
+   - **No Next.js, React Server Components, Server Actions or Prisma** on any path.
+   - SQL is the second language, used only for schema, roles, constraints, triggers, views and a few narrow functions.
+3. **Database: PostgreSQL 18, "A6-lite".**
+   - One LOGIN role per process. The participant role may only EXECUTE a small set of functions. No app role has DELETE.
+   - Append-only triggers, including statement-level TRUNCATE, on: audit, consent, state transitions, answers, delivery events, content releases and allocations.
+   - A hash-chained audit, written in the same transaction as the action, so it fails closed.
+   - Ethics- and registration-gate triggers.
+   - Allocation through a SECURITY DEFINER function owned by a NOLOGIN role.
+   - Worker and review-queue paths built as views or `BEGIN ATOMIC` SQL functions, owned by NOLOGIN roles with no SELECT on answer tables, so the "never decides on answer values" property can be proven from the catalogue.
+   - Participant state transitions live in **one TypeScript module**, one transaction per transition.
+4. **Processes**, one OCI image per release tag:
+   - `web-participant`: neutral host; pages work without JavaScript.
+   - `web-staff`: separate host; MFA mandatory.
+   - `worker`: single leader; no inbound port; sole holder of the 46elks credentials.
+   - `studyctl`: CLI for content import, allocation import, export, key file, audit-chain verification and controller-decided erasure.
+
+   These run under Docker Compose with Caddy on a named Swedish IaaS VM, plus a staging twin with synthetic data only.
+5. **Repository: a new private repository** (owner's choice, 2026-12-10; working name `study-core`). The plan documents move there. Egenvård keeps a pointer.
+   - The integration could not create the repository (HTTP 403, "Resource not accessible by integration"), so the owner creates it (WP00-T01).
+
+## Legal and regulatory reasoning
+
+- A small, separately versioned system keeps the regulatory surface equal to the study's functions. Every function can be walked through MDCG 2019-11 rev.1 individually (RDR-02). That surface can also be brought under IEC 62304 / ISO 14971 practice if the sponsor's memo ever concludes MDSW (RDR-01). A large multi-purpose platform could not.
+- **Honest limit.** A system built for one intervention cannot claim to be a neutral, general-purpose courier. Läkemedelsverket notes that context can qualify a data-collection tool (SRC-GUIDE-02 #3). The study system's own non-device position therefore rests on two things:
+  - its functions being storage, communication and simple search of raw individual data (step 3);
+  - the sponsor's qualification of the intervention (RDR-01).
+
+  If the intervention is MDSW, the study system is very likely part of the investigational device, and the stop condition applies.
+- Keeping Egenvård out of the study path means its commercial non-MDR declaration is not re-litigated by a research protocol, and vice versa.
+
+## What did NOT change
+
+- The regulatory decisions RDR-01 and RDR-03 … RDR-18, RDR-20 and RDR-21. They were written system-agnostically.
+- The requirement areas, gates G0–G7, the change classes and the open questions.
+
+## Consequences
+
+- Egenvård does not become the research-segment reference case for this study. That is the commercial cost the owner accepted on 2026-12-10.
+- The baseline-defect register (BL-01…BL-40) changes role. It is now a **do-not-repeat specification**: each defect maps to a requirement that prevents it in the study system (`traceability-matrix.md` §5).
+- About 25 owner-supervised weeks are needed to pilot readiness, plus 6–8 weeks for the RCT increment, at roughly 0.8 FTE of owner time from January to June 2027 (Q-22). UAT readiness is planned around 2027-06-30 (P50) and production readiness for G3 by early August 2027 (P85). Randomisation, the public interest page and the long follow-up windows are deferred past the pilot.
+- Klara Psykiatri must name a maintainer and accept the TypeScript + PostgreSQL stack in writing by 2027-01-31 (Q-03).
+- The ethics system descriptions and any information to the funder must describe the system as it actually is: a new system reusing journalsystem components. That is RDR-22.
+
+## Kill criteria and revisit triggers
+
+| When | Trigger | Action |
+|---|---|---|
+| 2027-01-31 | Klara Psykiatri's maintainer refuses TypeScript in writing | Switch to the A3 variant (Django) before WP03 starts |
+| 2027-02-19 | Dispatcher and database-privilege spike not green: two-worker race, crash-after-accept, DST properties for 2027-03-28 and 2027-10-31, catalogue privilege tests | Cut the database layer to constraints, ledgers and privileges only; re-plan dispatch |
+| 2027-03-31 | Golden path (staff-entered prospect → call → consent link → screening/T0 → human eligibility → 28 sends to the fake provider across a DST date → checklist submit → review queue → feedback → STOPP cancelling all sends) not green on staging | Cut to pilot-minimum scope (e.g. BankID, export polish) |
+| 2027-07-30 | System not production-ready | Pilot-minimum scope; long follow-up windows and randomisation move to the RCT stream |
+| any time | Sponsor memo concludes MDSW (RC-27) | STOP; re-plan under MDR Art. 82 / lag 2021:600 |
+| G0 | The controller requires region/KI hosting or a mandated platform | Re-plan hosting; REDCap (staff-side only) if mandated |
+| any time | npm supply-chain incident in the thin layer's dependencies | Consider a Go thin layer over the same database contract (A2-style) |
+
+## Sources
+
+`evidence/2026-12-09-architecture-options/` (all six cases, `judges-and-critic.md`), `evidence/2026-12-09-design-panel/`, `evidence/2026-12-09-codebase-mapping/`, `evidence/source-documents/`.

@@ -1,0 +1,25 @@
+# Study system for Afa Försäkring Dnr 20260248
+
+**"Tidig digital insats för unga i detaljhandeln: Prevention av sjukfrånvaro genom SMS-stöd för återhämtningsbeteenden"**
+
+- PI: Martin Kraepelien
+- Grant administrator: Region Stockholm, Centrum för psykiatriforskning
+- Project period: 2027-01-01 → 2030-01-01
+
+**Status:** PLANNING (draft documents, not yet approved by the PI or the platform operator).
+
+**Architecture decision (owner, 2026-12-10).** The study runs on a **separate, purpose-built study system** (TypeScript/Fastify over PostgreSQL 18, repository `mammaspappa/study-core`). Egenvård and journalsystem are code donors only. This folder was moved here from Egenvård on 2026-12-10; Egenvård keeps a pointer. History before the move is on the Egenvård branch `claude/kind-newton-x64czl`.
+
+| Document | Purpose | State |
+|---|---|---|
+| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.3 |
+| `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner |
+| `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.1 |
+| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (157 REQs); donor-code defect register as a do-not-repeat specification | draft v0.2 |
+| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.2 (all `proposed`) |
+| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T18, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.2 |
+| `../CLAUDE.md` | Briefing loaded by every Claude Code session in this repository | draft |
+| `progress.md` | Living status; a new session reads this first | living |
+| `evidence/` | Source PDFs (with hashes), codebase and regulatory mapping, design panel, architecture review | snapshots |
+
+**Boundary in one sentence.** The study system delivers, stores and audits study data and never interprets it. The intervention's intended purpose, its MDR qualification, the ethics approvals and the research consent belong to the sponsor. Every place the study design touches that boundary has a regulatory decision record.
