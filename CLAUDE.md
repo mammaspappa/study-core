@@ -56,7 +56,7 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
 - **Regulatory questions are proposed, recorded, and never decided for the controller** (owner directions 2026-12-10; playbook §2.9).
   - Follow `docs/regulatory/design-basis-method.md`: the first step of its §3 order that applies (settled; practice no less strict; the stricter reading only if all five criteria of its §4 hold; robust design; a lenient practice put to the controller; ask).
   - Tripwires, change classes and the archive check still apply.
-  - Record every such choice as a `proposed` entry in `docs/regulatory/design-basis-register.md` in the same PR.
+  - Record every use of steps 2–5 as a `proposed` entry in `docs/regulatory/design-basis-register.md` in the same PR. Do not merge it into main before the owner's adoption ("Adopts: DBR-nnn" in `progress.md`, after the owner adopted the method).
   - The owner adopts an entry for development and CI only. The controller-side role for each framework confirms it before production, never the DPO.
   - Until confirmation, no REQ row citing the entry is `implemented`, and its function stays off outside dev and CI.
 - Check `git branch --show-current` before every commit or push, and chain commands with `&&`.

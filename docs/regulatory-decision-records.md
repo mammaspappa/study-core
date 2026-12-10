@@ -1,8 +1,8 @@
 # Regulatory decision records (RDR) — Afa Dnr 20260248 study system
 
-**Version:** 0.8 (DRAFT — every RDR below is `proposed`; none is approved)
+**Version:** 0.9 (DRAFT — every RDR below is `proposed`; none is approved)
 **Date:** 2026-12-10
-**Binds to:** `traceability-matrix.md` v0.7 (SRC, RC, BL registers); `regulatory/design-basis-method.md` v0.1 and `regulatory/design-basis-register.md` v0.1; `intended-purpose-statement.md` v0.4; root `CLAUDE.md`. Egenvård documents are donor references only (SRC-EGV-01, SRC-EGV-02).
+**Binds to:** `traceability-matrix.md` v0.8 (SRC, RC, BL registers); `regulatory/design-basis-method.md` v0.2 and `regulatory/design-basis-register.md` v0.2; `intended-purpose-statement.md` v0.4; root `CLAUDE.md`. Egenvård documents are donor references only (SRC-EGV-01, SRC-EGV-02).
 **Evidence:** `evidence/2026-12-09-codebase-mapping/`, `evidence/2026-12-09-design-panel/`, `evidence/2026-12-09-architecture-options/`, `evidence/primary-sources/`; architecture decision `adr/2026-12-10-study-system-architecture.md`
 
 ---
@@ -36,7 +36,7 @@ An RDR records a judgement call. It is needed wherever the study design touches 
 5. **Design basis.** An RDR is for a judgement call that the named roles approve. An RDR, or one of its points, may rest on existing practice, a robust design, the stricter reading adopted by design (owner directions, 2026-12-10) or a lenient practice. Then:
    - it cites the register entry that records the basis (DBR-nnn in `regulatory/design-basis-register.md`, under `regulatory/design-basis-method.md`), and the entry names the RDR in its Design field;
    - approving the RDR confirms the entry only for the frameworks whose confirming roles (method §6) sign the RDR's approval table, and the entry records that;
-   - for any other framework, the RDR is not approved before the entry is confirmed.
+   - for any other framework, the entry must be confirmed before a REQ row citing it reaches `implemented` (method §7). Rule 5 does not change who approves an RDR.
 
    An entry never replaces an RDR approval.
 
@@ -977,3 +977,4 @@ The "Controller signatory" column is filled in by an authorised representative o
 | 2026-12-10 | 0.7 | CONSORT-EHEALTH check against the owner-supplied article and V1.6.1 checklist (`verification/source-verification-checklist.md` v0.2): RDR-09 pt 5 cites CONSORT-EHEALTH 3b-i instead of 5-iii (arm-identical reminders change study methods, not the intervention version); RDR-18 pt 2 lists withdrawals, pauses and reinstatements (RDR-15 pt 4), pt 4 names the age in whole years at the first research consent, and pt 8 and pt 11 (new row 31) add the incident and outage log (REQ-OPS-014). Every RDR stays `proposed` |
 | 2026-12-10 | 0.8 | Rule 5: an RDR that rests on existing practice, a robust design or the stricter reading cites its design-basis entry (owner directions of 2026-12-10; `regulatory/design-basis-method.md`); binds to matrix v0.7 |
 | 2026-12-10 | 0.8 | Rule 5 revised after review: RDR approval confirms a design-basis entry only for the frameworks whose confirming roles sign it. Otherwise the RDR waits for the entry's confirmation, and an entry never replaces an RDR approval. |
+| 2026-12-10 | 0.9 | Rule 5, third bullet: an unconfirmed entry holds back the REQ rows that cite it, not the RDR approval; who approves an RDR is unchanged. Binds to matrix v0.8 and the design basis method and register v0.2. |

@@ -1,7 +1,7 @@
 # G0-beslutsunderlag — roller och regulatorisk start (mål 2027-01-31)
 
 **Titel:** G0-beslutsunderlag — roller och regulatorisk start (mål 2027-01-31)
-**Version:** 0.4 (UTKAST)
+**Version:** 0.5 (UTKAST)
 **Datum:** 2026-12-10
 **Status:** utkast — ej godkänt
 **Ägare/undertecknare:** Underlaget hålls aktuellt av ägaren, dvs. studiesystemets utvecklare, med Claude Code som skrivhjälp. Det undertecknas inte i sig. Besluten fattas vid G0-mötet [ATT FYLLA I: GB-01] av forskningshuvudmannen genom behörig företrädare [ATT FYLLA I: GB-03, GB-05], PI Martin Kraepelien och Klara Psykiatri AB (antaget, Q-03) [ATT FYLLA I: GB-08]. Dataskyddsombudet konsulteras [ATT FYLLA I: GB-06]. Varje beslut förs in i det dokument som anges vid punkten.
@@ -26,7 +26,7 @@
   - `correspondence/utkast-2026-12-10.md` v0.2 (brevutkast A–F; fält K-nn);
   - `governance/samrådsunderlag-regionarkivet.md`, `governance/gallringsframställan.md` och `governance/informationsredovisning-underlag.md` v0.3 (arkivutkast; gäller bara om en myndighet inom Region Stockholm är forskningshuvudman);
   - `intended-purpose-statement.md` v0.3 (studiesystemets avsiktsförklaring);
-  - `regulatory/design-basis-method.md` och `regulatory/design-basis-register.md` v0.1 (metoden och registret för designunderlag; registret har ännu inga poster; PU-13).
+  - `regulatory/design-basis-method.md` och `regulatory/design-basis-register.md` v0.2 (metoden och registret för designunderlag; registret har ännu inga poster; PU-13).
 - **Arkitektur.** Ägaren beslutade 2026-12-10 att studien körs i ett nytt, separat studiesystem som återanvänder komponenter från journalsystem. Journalsystem och Egenvård ingår inte i studiens dataflöden. PI:s kvittens väntar (ADR, status; RDR-22).
 - **Åldersspann.** Åldersspann (ägarens inriktning 2026-12-10): planen utgår från det godkända spannet 16–25 år, med 16–17-åringar (alternativ C). Detta är ägarens inriktning och ska bekräftas av PI för forskningshuvudmannens räkning vid G0; det är inte ett godkännande från PI eller sponsorn. Alternativ som övervägdes: A, 18–25 år i både piloten och RCT:n; B, 18–25 år i piloten och beslut vid G4; C, 16–25 år enligt den godkända ansökan. Alternativ A hade tagit bort mognadsbedömningen, ungdomstexterna, en eventuell väg via vårdnadshavare och skyldigheten att göra orosanmälan för deltagare under 18 år; CONSORT-C och SPIRIT-C (tillämpningsområde 0–19 år) hade fortfarande kunnat gälla för 18–19-åringar, vilket PI avgör utifrån artiklarna (SRC-GUIDE-14, EXT); men det hade avvikit från den godkända ansökan (SRC-APP-10) och smalnat av målgruppen.
 - **Omvärldsbevakning.** Omvärldsbevakningen 2026-12-10 ledde till rättelser i planen och i G0-utkasten, bland annat om OSL 10 kap. 2 a §, dataskyddslagen 4 kap. 3 §, cybersäkerhetslagen och HSLF-FS 2016:40 i lydelse enligt HSLF-FS 2025:57. Bevakningslistan med datum för omprövning per grind finns i `traceability-matrix.md` §2.4 (W-01 … W-30).
@@ -84,7 +84,7 @@ Kriterierna 1–6 och 11–19 står i planen §6. Kriterierna 7–8 gäller varj
 |---|---|---|---|---|
 | 1 | Roll-PM undertecknat: forskningshuvudman, PUA, ett enda biträde, underbiträden, driftleverantör vald. Roll-PM:et anger också PUA:s delegationsreferens (som täcker underskrift av biträdesavtalet och frågor om bevarande och gallring) och vem som utfärdar avsiktsförklaringen (Q-02). | `governance/roller-och-dataflöden.md` undertecknat enligt dess §14 | FH-01, FH-02, FH-08, KP-01, PU-01, PU-03, PU-04, ÄG-01 | Utkast v0.2; ingen roll beslutad; fält för utfärdaren av avsiktsförklaringen finns (P-39) |
 | 2 | Etikansökningarnas uppdelning och datum överenskomna (Q-01) | Beslut med datum per ansökan | FH-03 | Öppen |
-| 3 | Rättsutlåtanden beställda: journalföringsplikt, inklusive en klinikers bedömning av akut risk hos en person som anmält intresse; sekretess vid utkontraktering, frågat separat för (i) driftleverantören, (ii) backupleverantören, (iii) 46elks (meddelandeinnehåll och lagrade inkommande SMS), inklusive LEK 9 kap. 31 § (SRC-LAW-12, EXT), och (iv) om driftuppdraget, inklusive biträdets personal och ägaren med produktionsåtkomst och dekrypterande kommandon, endast är teknisk bearbetning eller lagring för myndighetens räkning (prop. 2022/23:97; SRC-LAW-17, EXT), och vad som ändras om personal hos Klara Psykiatri har roller i studien eller i vården; uppgiftslämnande vid hänvisning; orosanmälan; radering av allmänna handlingar i studiesystemet (även RDR-15 p. 5) | Beställning med datum i svarsregistret (`frågor-till-juridisk-bedömning.md` §5) | FH-04 | Frågelista v0.2; inget beställt |
+| 3 | Rättsutlåtanden beställda: journalföringsplikt, inklusive en klinikers bedömning av akut risk hos en person som anmält intresse; sekretess vid utkontraktering, frågat separat för (i) driftleverantören, (ii) backupleverantören, (iii) 46elks (meddelandeinnehåll och lagrade inkommande SMS), inklusive LEK 9 kap. 31 § (SRC-LAW-12, EXT), och (iv) om driftuppdraget, inklusive biträdets personal och ägaren med produktionsåtkomst och dekrypterande kommandon, endast är teknisk bearbetning eller lagring för myndighetens räkning (prop. 2022/23:97; SRC-LAW-17, EXT), och vad som ändras om personal hos Klara Psykiatri har roller i studien eller i vården; uppgiftslämnande vid hänvisning; orosanmälan; radering av allmänna handlingar i studiesystemet (även RDR-15 p. 5) | Beställning med datum i svarsregistret (`frågor-till-juridisk-bedömning.md` §5), utom JF-delfrågor som en bekräftad post i registret för designunderlag stänger; för var och en anger svarsregistret "stängd genom DBR-nnn, bekräftad <datum>" (`../regulatory/design-basis-method.md` §3) | FH-04 | Frågelista v0.2; inget beställt |
 | 4 | Sponsorns MDR-PM utkastat | Mallen ifylld av sponsorn, metoden godtagen (D-01) | FH-06 | Mall v0.2; inte ifylld; status `none` |
 | 5 | Arkitektur-ADR godkänd | PI:s kvittens daterad | FH-07 | Godtagen av ägaren 2026-12-10; PI:s kvittens väntar |
 | 6 | Dev-värden borta från internet | `egenvarddev.terapistod.se` (mock-BankID aktiv) nås inte publikt | ÄG-03 | Planen §10.4 rekommenderar åtgärden; inget i planen visar att den är gjord |
@@ -97,9 +97,9 @@ Kriterierna 1–6 och 11–19 står i planen §6. Kriterierna 7–8 gäller varj
 | 13 | Neutrala domäner registrerade och 46elks-numret beställt av PUA eller biträdet (Q-24) | Registrering och beställning bekräftade, med innehavare | KP-05 | Öppen |
 | 14 | Arkivansvaret reglerat i ett undertecknat avtal innan projektet startar (BG-plan Forskningsverksamhet 3.0 avsnitt 5; SRC-LAW-05, EXT). Om avtalet undertecknas efter 2027-01-01 anger roll-PM:et att ingen studiehandling fanns före undertecknandet. Roll-PM:et namnger arkivansvarig och arkivredogörare. | Undertecknat avtal; namn i roll-PM:et §3.1 (P-36, P-37) | PU-09 | Öppen |
 | 15 | Om en myndighet inom Region Stockholm är forskningshuvudman: samråd med Regionarkivet begärt innan avtalet med driftleverantören undertecknas, och Regionarkivets diarienummer infört i roll-PM:et (Q-37) | Begäran skickad med samrådsunderlaget och gallringsframställan (brev F i `correspondence/utkast-2026-12-10.md`); diarienummer i roll-PM:et (P-41) | PU-08 | Samrådsunderlag v0.3 finns som utkast; inget begärt |
-| 16 | Rättsutlåtanden också beställda om utlån till privat aktör (JF-17; RS 2019-0549 §2.8, SRC-LAW-24, EXT), registrering enligt OSL 5 kap. (JF-18; Q-38; SRC-LAW-17, EXT) och dataskyddslagen 4 kap. 3 § för återkoppling, säkerhetskontakter, hänvisningar och råd (JF-23; Q-41; SRC-LAW-03, EXT) | Beställning med datum i svarsregistret | FH-04, PU-10, PU-12 | Frågorna finns i frågelistan v0.2; inget beställt |
+| 16 | Rättsutlåtanden också beställda om utlån till privat aktör (JF-17; RS 2019-0549 §2.8, SRC-LAW-24, EXT), registrering enligt OSL 5 kap. (JF-18; Q-38; SRC-LAW-17, EXT) och dataskyddslagen 4 kap. 3 § för återkoppling, säkerhetskontakter, hänvisningar och råd (JF-23; Q-41; SRC-LAW-03, EXT) | Beställning med datum i svarsregistret, med samma undantag som kriterium 3 för delfrågor som en bekräftad post i registret för designunderlag stänger | FH-04, PU-10, PU-12 | Frågorna finns i frågelistan v0.2; inget beställt |
 | 17 | Delen om leverantörskedjan i Q-27 (cybersäkerhetslagen 2 kap. 3 § p. 4; SRC-LAW-13, EXT) bedömd innan biträde, drift, backup och 46elks väljs, och Klara Psykiatri har angett om bolaget är en verksamhetsutövare som omfattas av lagen | Dokumenterad bedömning; Klaras skriftliga besked | PU-03, KP-07 | Öppen |
-| 18 | Delegationsreferensen omfattar också samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet | Delegationsreferensen i roll-PM:et §3.3 p. 12 | PU-01 | Öppen |
+| 18 | Delegationsreferensen omfattar också samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet samt bekräftelse av poster i registret för designunderlag (PU-13; GB-41) | Delegationsreferensen i roll-PM:et §3.3 p. 12 | PU-01 | Öppen |
 | 19 | PI bekräftar för forskningshuvudmannens räkning ägarens inriktning att behålla det godkända spannet 16–25 år med 16–17-åringar (Q-09) | PI:s daterade bekräftelse (GB-35) | FH-14 | Ägarens inriktning 2026-12-10; PI:s bekräftelse saknas |
 
 När kriterierna är uppfyllda registrerar en namngiven person G0 i `docs/gates.json` med datum och hänvisning till ögonblicksbilden [ATT FYLLA I: GB-02]. Claude Code registrerar aldrig en passerad grind.
@@ -558,25 +558,27 @@ Punkter som behövs vid G0 eller före G2 har full form. Punkter för senare gri
   - *Varför människa: ändamål och rättslig grund är PUA:s beslut.*
   - Underlag: JF-03 g, JF-04 h, JF-23.
 
-- [ ] **PU-13 · Metoden och registret för designunderlag (`../regulatory/design-basis-method.md`, `../regulatory/design-basis-register.md`)** · *genomgång och leverans G0; bekräftelse av poster före produktion (G3, G5)*
-  - **Vad:** Gå igenom metoden och registret och ta emot dem som PDF/A för registrering. Metoden beskriver hur utvecklaren föreslår att en regelfråga avgörs i utformningen utan rättsutlåtande. Det sker på något av fyra sätt:
+- [ ] **PU-13 · Metoden och registret för designunderlag (`../regulatory/design-basis-method.md`, `../regulatory/design-basis-register.md`)** · *genomgång och leverans G0; bekräftelse av poster innan de används utanför utveckling och CI (senast G3 och G5, eller före en punkt där ändringen inte längre kan tas bort)*
+  - **Vad:** Gå igenom metoden och registret och ta emot dem, tillsammans med ägarens inriktningar ur `../progress.md`, som PDF/A för registrering. Metoden beskriver hur utvecklaren föreslår att en regelfråga avgörs i utformningen utan rättsutlåtande. Det sker på något av fyra sätt:
     - genom praxis som är minst lika sträng som de andra rimliga tolkningarna;
     - genom den strängare tolkningen när ändringen är liten;
     - genom en robust utformning;
-    - genom att en mildare praxis läggs fram för PUA som ett beslut.
+    - genom att en mildare praxis läggs fram för PUA:s beslut.
 
-    Varje förslag förs in i registret med fråga, tolkningar, underlag, kostnad, omprövningsvillkor och vem som ska bekräfta. Ange vem som bekräftar poster för PUA:s räkning:
-    - den behöriga företrädaren för dataskydd;
+    Varje förslag förs in i registret med fråga, tolkningar, underlag, kostnad, omprövningsvillkor och vem som ska bekräfta. Ange vem som bekräftar poster för PUA:s eller forskningshuvudmannens räkning, med delegationsreferens:
+    - den behöriga företrädaren för dataskydd, sekretess och utlämnande, och för poster som vilar på mildare praxis;
     - arkivansvarig för arkiv;
-    - registrator eller den behöriga företrädaren för registrering och sekretess;
-    - PI enligt delegation för etikgodkännandets omfattning och planens frågor (Q).
+    - registrator för registrering enligt OSL 5 kap.;
+    - PI enligt delegation för etikgodkännandets omfattning;
+    - för en fråga i planens §15: den som svarar enligt §7 nedan;
+    - för avsett ändamål enligt MDR: utfärdaren av avsiktsförklaringen tillsammans med PI.
 
-    Bekräftelsen kan ges för en registerversion i taget, i ett daterat dokument.
-  - **Vem:** PUA:s behöriga företrädare, arkivansvarig och registrator; PI för etikfrågorna. Dataskyddsombudet ger råd men bekräftar inte.
-  - **Standardantagande:** Ägaren beslutar bara att ett förslag byggs i utveckling och test. Ingen funktion som en obekräftad post styr tas i bruk i produktion. Tystnad räknas inte som bekräftelse.
+    Bekräftelsen kan ges för en registerversion i taget, i ett daterat dokument som anger version, commit och PDF/A-filens SHA-256.
+  - **Vem:** PUA:s behöriga företrädare, arkivansvarig och registrator; PI för etikfrågorna. Dataskyddsombudet ger råd men bekräftar inte. Vem som bekräftar för vilket regelverk, med delegationsreferens: [ATT FYLLA I: GB-41].
+  - **Standardantagande:** Ägaren beslutar bara att ett förslag byggs i utveckling och CI. Ingen funktion som en obekräftad post styr tas i bruk utanför utveckling och CI (inte i staging eller produktion). Tystnad räknas inte som bekräftelse.
   - **Om det dröjer:** Poster kan inte bekräftas, och funktioner som vilar på dem kan inte slås på vid G3 och G5 (planen §6).
   - *Varför människa: hur personuppgifter och allmänna handlingar hanteras beslutas av PUA, inte av utvecklaren.*
-  - Underlag: REQ-DOC-010; ägarens inriktningar 2026-12-10 (`../progress.md`).
+  - Underlag: REQ-DOC-010; ägarens inriktningar 2026-12-10 (`../progress.md`); roll-PM:et §3.3 p. 12 (P-42).
 
 **Senare grindar — standardantagandet gäller tills vidare**
 
@@ -656,8 +658,8 @@ Claude Code förbereder; en namngiven person utför.
 | Ta fram randomiseringslistan och lämna den förseglad | Oberoende statistiker (randomiseringsstatistikern) | G5 | §4.5 |
 | Godkänna allt deltagarinnehåll och alla SMS-mallar (frysning) | PI + kliniker | pilot-1.0 2027-06-15 | §4.1, "Innehåll" |
 | Godkänna RDR | PI + operatören, och PUA:s behöriga företrädare för RDR-11, -15, -18, -21 | Per RDR | FH-20, PU-05 |
-| Anta en post i registret för designunderlag för utveckling och test | Ägaren (inriktning i `progress.md` med datum och postnummer) | Per post | PU-13 |
-| Bekräfta en post före produktion | PUA:s roll för regelverket: behörig företrädare, arkivansvarig, registrator, eller PI för etikfrågor. Inte dataskyddsombudet. | Före G3 och G5, eller när posten behövs | PU-13 |
+| Anta en post i registret för designunderlag för utveckling och CI | Ägaren, genom en daterad inriktning i `progress.md` med satsen "Adopts: DBR-nnn", efter att ägaren har antagit metoden | Per post | PU-13 |
+| Bekräfta en post innan den används utanför utveckling och CI | Den roll hos PUA eller forskningshuvudmannen som svarar för regelverket: behörig företrädare, arkivansvarig, registrator, PI (etikfrågor) eller utfärdaren av avsiktsförklaringen (MDR). Inte dataskyddsombudet. | Före G3 och G5, och före en punkt där ändringen inte längre kan tas bort | PU-13, GB-41 |
 | Slå på grenskydd, sätta hemligheter, provisionera servrar | Plattformsoperatören | Grenskydd G1; staging 2027-03-15; produktion 2027-07-31 | ÄG-04, KP-03, KP-04 |
 | Driftsättningar i produktion, återläsningsövningar, logguppföljning | Plattformsoperatören | Från G3 | KP-04 |
 | Säkerhetsgranskning, återkoppling, hänvisningar | Studiekliniker | Från G3 | FH-05, §4.1 (Q-13) |
@@ -746,7 +748,7 @@ Datum, deltagare och protokollförare: [ATT FYLLA I: GB-01]
 - [ ] Granskare för EXT-källor utsedd; G0-dokumentens källor har status VER (FH-09).
 - [ ] Beviljandebeslut, anslagsvillkor och Klaras intyg inlagda; beslut om ansökan i kodförrådet (FH-10).
 - [ ] Ansvarig och tidplan för DPIA, registerförteckning och integritetsinformation (PU-06).
-- [ ] Metoden och registret för designunderlag har gåtts igenom och tagits emot som PDF/A för registrering. Det är bestämt vem som bekräftar poster för PUA:s räkning: den behöriga företrädaren, arkivansvarig, registrator och PI för etikfrågor, men inte dataskyddsombudet. Det är också noterat att ingen funktion som en obekräftad post styr tas i bruk i produktion, och att poster som vilar på mildare praxis kräver PUA:s beslut (PU-13).
+- [ ] Metoden och registret för designunderlag har gåtts igenom och tagits emot som PDF/A för registrering. Det är bestämt vem som bekräftar poster för PUA:s eller forskningshuvudmannens räkning: den behöriga företrädaren, arkivansvarig, registrator, PI för etikfrågor och utfärdaren av avsiktsförklaringen för MDR, men inte dataskyddsombudet (GB-41). Det är också noterat att ingen funktion som en obekräftad post styr tas i bruk utanför utveckling och CI, och att poster som vilar på mildare praxis kräver PUA:s beslut (PU-13).
 
 **Teknik och grindbeslut**
 - [ ] `egenvarddev.terapistod.se` borta från internet (ÄG-03).
@@ -836,6 +838,7 @@ Kolumnen "Samma som" visar motsvarande fält i de andra G0-dokumenten. Fyll i p�
 | GB-38 | Avtal om arkivansvar; namn på arkivansvarig och arkivredogörare | PU-09 | P-36, P-37 | Forskningshuvudmannen | G0 |
 | GB-39 | Registratorns namn och besked om registreringen (Q-38) | PU-10 | J-29 | PUA | G3 |
 | GB-40 | System, plats och ansvarig för förvaringen av arkivpaketet 2030 till omkring 2040 (Q-39) | PU-11 | — | PUA | G4 |
+| GB-41 | Vem som bekräftar poster i registret för designunderlag, per regelverk, med delegationsreferens | PU-13 | P-42 | PUA | G0 |
 
 ### B. Beslut som krävs, per grind
 
@@ -857,3 +860,4 @@ Kolumnen "Samma som" visar motsvarande fält i de andra G0-dokumenten. Fyll i p�
 | 2026-12-10 | 0.3 | Källkontroll mot primärtexterna (omgång 4; `../verification/source-verification-checklist.md`): statusen PRIM (räknas som overifierad, som EXT) i kriterium 8 och FH-09; "flerfaktorsautentisering" i stället för "stark autentisering" (HSLF-FS 2025:57); vägen vid MDSW med undantagen i HSLF-FS 2021:32 6 kap. och förslagets lydelse (art. 70 ändras inte); alternativ A och CONSORT-C/SPIRIT-C (0–19 år); EPM:s krav vid elektroniskt samtycke; ändringsansökan bedöms av forskningshuvudmannen genom PI enligt delegering; DPIA före första prospektposten; Q-02 etikgodkännandet vid sidan av uppgiften; Q-11 blockstorlekar i randomiseringsplanen; källtabellen (arkivförordningen 14 §, RA-FS 2026:2/2026:3, MDFFS 2021:2, annonser, Läkemedelsverkets svar). Inget fält för underskrift eller verifiering ifyllt |
 | 2026-12-10 | 0.4 | Ägarens inriktningar 2026-12-10 (strängare tolkning genom utformningen när ändringen är liten; dokumentera designunderlaget): punkt i §8 om att gå igenom metoden och registret för designunderlag med PUA och dataskyddsombudet. |
 | 2026-12-10 | 0.4 | Granskning före första användning, fortfarande utkast. Ny punkt PU-13 om metoden och registret för designunderlag. Den säger vem som bekräftar för PUA:s räkning (inte dataskyddsombudet), att poster som vilar på mildare praxis kräver PUA:s beslut, att obekräftade poster inte tas i bruk i produktion och att registret levereras som PDF/A. Punkten i §8 och raderna i §6 är anpassade, och §1 nämner metoden och registret. |
+| 2026-12-10 | 0.5 | Metoden för designunderlag v0.2. Kriterium 3 och 16: inget rättsutlåtande beställs för JF-delfrågor som en bekräftad post stänger. Kriterium 18 omfattar bekräftelse av poster. PU-13 omarbetad: roller per regelverk, delegationsreferens (GB-41), leverans tillsammans med ägarens inriktningar, och "utanför utveckling och CI" i stället för "i produktion". §6 och §8 anpassade, och "postnummer" ersatt. |

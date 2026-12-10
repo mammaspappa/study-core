@@ -1,8 +1,8 @@
 # Claude Code playbook — Afa Dnr 20260248 study system
 
-**Version:** 0.6 (DRAFT)
+**Version:** 0.7 (DRAFT)
 **Date:** 2026-12-10
-**Binds to:** `implementation-plan.md` v0.8, `traceability-matrix.md` v0.7, `regulatory-decision-records.md` v0.8, `regulatory/design-basis-method.md` v0.1, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.2, and the root `CLAUDE.md`
+**Binds to:** `implementation-plan.md` v0.9, `traceability-matrix.md` v0.8, `regulatory-decision-records.md` v0.9, `regulatory/design-basis-method.md` v0.2, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.3, and the root `CLAUDE.md`
 
 ## 1. Purpose
 
@@ -27,12 +27,13 @@ This playbook says how Claude Code sessions implement the plan so that every cha
 8. **RDR approval semantics.** RDR approval gates status and activation, not code. (1) "RDR-nn must be approved" in a WP's Traces gates only (a) setting a REQ to `implemented` and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ stays `in-progress` meanwhile. (2) A task that hits a playbook §3 tripwire may be built only if an RDR (proposed or approved) scopes exactly that function. The function sits behind a default-off flag, and the release-activation record and a startup check refuse to enable the flag while that RDR is not `approved` (REQ-GOV-011). With no RDR at all, the session stops. (3) WP target dates are code-complete dates. A REQ reaches `implemented` only once its RDRs are approved and, for the areas RDR-01 lists, once the sponsor's preliminary position is recorded (G1).
 9. **Regulatory questions: propose, record, and never decide for the controller.** A task may meet a question about what a rule requires that no source row, RDR, approval or register entry answers. In that case:
    - Follow `docs/regulatory/design-basis-method.md`. Take the first step of its §3 decision order that applies. For a stricter reading, all five criteria of the method's §4 must hold. A tripwire, change class or archive check still applies, and the method never replaces it.
-   - Record every use of steps 2–5 as a `proposed` entry in `docs/regulatory/design-basis-register.md`, in the same PR as the design change it explains. Cite the entry (DBR-nnn) in the REQ rows, RDRs and Q rows that rest on it. The guard checks the back-citation.
+   - Record every use of steps 2–5 as a `proposed` entry in `docs/regulatory/design-basis-register.md`, in the same PR as the design change it explains. Its first History line reads "YYYY-MM-DD proposed under method vX.Y". Cite the entry (DBR-nnn) in the REQ rows, RDRs and plan §15 Q rows that rest on it. The guard checks the back-citation.
+   - Do not merge that PR into main until the owner's adoption is recorded in `progress.md`. The adoption may be added in the same PR.
    - An entry gates status and activation like an RDR (§2.8). Until the entry is `confirmed`, no REQ row that cites it is set to `implemented`, and the function it shapes stays off outside dev and CI.
-   - Never set an entry to `adopted` without an owner direction in `progress.md` that is dated and names the DBR IDs. Adoption covers development and CI only.
+   - Never set an entry to `adopted` without an owner direction in `progress.md` that is dated and has the clause "Adopts: DBR-nnn", given after the owner adopted the method. Withdrawal needs "Withdraws: DBR-nnn (reason)". Adoption covers development and CI only.
    - Never fill in "Confirmed by". Only the controller-side role for each framework confirms (method §6). The DPO never confirms.
    - Never use the method for a decision that its §5 reserves. Those stay stop conditions (§2.6).
-   - If an entry's basis no longer holds, stop and write it under "Issues / decisions" in `progress.md`, then draft a superseding entry. Examples: the practice source has changed, the rule has been amended, or a confirmation has been withdrawn.
+   - If an entry's basis no longer holds, write it under "Issues / decisions" in `progress.md`, draft a superseding `proposed` entry, then stop (§2.6). Examples: the practice source has changed, the rule has been amended, or a confirmation has been withdrawn.
 
 ## 3. MDR and ethics tripwires (stop conditions)
 
@@ -144,10 +145,10 @@ WP00 adds this to `.github/pull_request_template.md`, mirroring the journalsyste
 | Request samråd with Regionarkivet, file the gallringsframställan and record the tillstyrkan | Controller's arkivansvarig (authorised representative) | WP19-T15 drafts |
 | Enter the study system in the controller's informationsredovisning | Controller's arkivredogörare | WP19-T16 |
 | Confirm the owner's age-range direction (16–25 with minors) for the forskningshuvudman at G0 | PI | progress.md decision log; plan Q-09 |
-| Adopt a design-basis entry (DBR) for development and CI | Owner, by a dated owner direction in `progress.md` that names the DBR IDs | Claude Code drafts the entry as `proposed` (design-basis-method §6) |
-| Confirm a design-basis entry before production, or ask for less or more | The controller-side role for each framework (design-basis-method §6): the authorised representative (GDPR, dataskyddslagen), the arkivansvarig (archives), the registrator or the authorised representative (OSL, TF), the PI under the recorded delegation (scope of the ethics approval, plan §15 Q rows). The DPO is consulted and never confirms. | Claude Code delivers the register as PDF/A with each gate snapshot and presents it in the G0 pack (PU-13, §8) and the PI question sheet |
-| Withdraw an adopted design-basis entry, or supersede a confirmed one | Owner (withdraw an adopted entry, by a direction naming it); the confirming roles (a superseding entry for a confirmed one) | Claude Code drafts the superseding entry |
-| Re-check the regulatory watch list rows due before each gate | Named human | WP19-T17 |
+| Adopt a design-basis entry (DBR) for development and CI | Owner, by a dated owner direction in `progress.md` with the clause "Adopts: DBR-nnn", after the owner has adopted the method | Claude Code drafts the entry as `proposed` (design-basis-method §6) |
+| Confirm a design-basis entry before it is used outside dev and CI, or ask for less or more | The role for each framework (design-basis-method §6): the authorised representative (GDPR, dataskyddslagen, secrecy and disclosure, a lenient practice, any other framework), the arkivansvarig (archives), the registrator (OSL 5 kap. registration), the PI under the recorded delegation (scope of the ethics approval), the role in the G0 pack §7 "Svarar" column (a plan §15 Q row), the issuer with the PI (MDR intended purpose). The DPO is consulted and never confirms. | Claude Code delivers the method, the register and the owner directions as PDF/A with each gate snapshot and presents them in the G0 pack (PU-13, §8) and the PI question sheet |
+| Withdraw an adopted design-basis entry, or supersede a confirmed one | Owner (withdraw an adopted entry: "Withdraws: DBR-nnn (reason)"); a confirmed entry is superseded only once its replacement is confirmed by the same roles | Claude Code drafts the superseding entry |
+| Re-check the regulatory watch list rows due before each gate, and every design-basis entry's revisit triggers and points of no return | Named human | WP19-T17 |
 
 ## 9. Per-work-package starter prompts
 
@@ -193,3 +194,4 @@ Names the prompts use:
 | 2026-12-10 | 0.5 | Citation check round 4: binds to the updated plan set and the source-verification checklist; the WP19 prompt names the PRIM status (unverified, like EXT) |
 | 2026-12-10 | 0.6 | Owner directions of 2026-12-10: §2.9 (settle regulatory questions by `regulatory/design-basis-method.md` and record each in `regulatory/design-basis-register.md`); §8 adds adopting a DBR entry (owner) and confirming one (forskningshuvudman or controller); binds to plan v0.8, matrix v0.7, RDRs v0.8 and the method v0.1 |
 | 2026-12-10 | 0.6 | Review of the design basis method before first use, still a draft. §2.9 now covers who decides: the owner adopts for the build only, the controller-side role confirms, never the DPO, and an entry gates status and activation like an RDR. It also says that tripwires and change control still apply, and that a session stops when an entry's basis no longer holds. §6: the gate snapshot checks the DBR revisit triggers and open confirmations, and the register goes to the controller as PDF/A. §8: rows for adopting, confirming and withdrawing or superseding entries. |
+| 2026-12-10 | 0.7 | Design basis method v0.2: §2.9 adds the method version in History, no merge into main before the owner's adoption, "Adopts:" and "Withdraws:" clauses, and stop after drafting a superseding entry. §8: confirming roles by framework as in method §6, supersession of a confirmed entry only once the replacement is confirmed, and gate re-checks of revisit triggers and points of no return. Binds to plan v0.9, matrix v0.8, RDRs v0.9, the method v0.2 and the checklist v0.3. |

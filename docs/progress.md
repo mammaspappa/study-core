@@ -2,7 +2,7 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.8 (draft)
+- **Plan:** `implementation-plan.md` v0.9 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
@@ -109,6 +109,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - the RDRs v0.8 (rule 5);
   - the playbook v0.6 (§2.9, §8);
   - the G0 pack v0.4 (§8);
+  - `docs/README.md` (regulatory row);
+  - the intended-purpose statement's Binds-to line (plan and matrix versions; no change to its content);
   - `CLAUDE.md`.
 
   The design simplification analysis (workflow run wf_49e893ec-6e7) was stopped before its completeness check so that the owner's direction of the same day (stricter reading by design) could be applied. A follow-up run applies the direction; every agent result of both runs is kept in `evidence/2026-12-10-design-simplification-analysis/`. No VER, approval or sign-off field was filled in, and `docs/gates.json` and `docs/regulatory/rdr-01-status.json` are unchanged.
@@ -119,9 +121,16 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - **Worked example corrected.** It now covers T13, the archive check, the minimisation conflict and the point of no return.
   - **Delivery.** The register goes to the controller as PDF/A at each gate and into the archive package (RDR-18 pt 8). Revisit triggers are checked at each gate (WP19-T17; playbook §6).
   - **Guard rewritten.** The guard now ties adoption to a dated owner direction naming the entry, and confirmation to controller-side roles. It requires "yes" to all five criteria and a cost within 3 PD, and requires evidence that exists, is dated, is quoted and names its checker. It also checks back-citations from REQ rows and RDRs, the lifecycle and cycles, and REQ rows that must wait for confirmation.
-  - **Records.** Your direction on practice and budget is recorded verbatim above, and the Swedish summary is now faithful to the English.
+  - **Records.** The owner's practice-and-budget direction is recorded verbatim below (Issues / decisions), and the Swedish summary is now faithful to the English.
 
   Parts of three proposed fixes were rejected: an IPS history row for a Binds-to change (not the practice here), a sub-question regex (it would have broken valid JF-02 (i) citations), and a "within scope: yes/no" field (that is the PI's assessment, not the drafter's). See the decision entry "Owner decision needed (design basis)".
+- **2026-12-10** — Fix verification of the design basis method (workflow run wf_23078995-a92). A closure check found the 48 review findings 18 closed and 30 partly closed. A fresh adversarial pass found 22 more (3 high, 12 medium, 7 low). All of them were applied in method and register v0.2, with new version numbers so that a confirmed register version names one text:
+  - **Who confirms.** Roles by framework, with Q rows answered per the G0 pack §7, secrecy by the authorised representative, MDR by the issuer with the PI, and a lenient practice always including the authorised representative. The roles are anchored in roles memo §3.3 pt 12 (P-42) and the G0 pack (GB-41, criterion 18).
+  - **Lifecycle.** A confirmed entry is superseded only once its replacement is confirmed. Adoption and withdrawal use "Adopts:" and "Withdraws:" clauses, and only after the method itself is adopted. No merge into main happens before adoption.
+  - **Gates and delivery.** Points of no return are confirmed in time (G5 criterion). The register has a delivery table filled from the registrator's receipt, and the owner's directions are delivered with it. A JF sub-question closed by a confirmed entry leaves the G0 legal-opinion order (plan §6 G0, G0 criteria 3 and 16, JF §5). REQ-GOV-011 holds DBR-shaped functions behind flags, and REQ-DOC-005 adds the DBR checks to gate snapshots.
+  - **Content.** Step 1 needs an approved RDR or a VER row. Step 4 is weighed against the cost of asking. Practice needs a filed level 1–3 source rated strong or moderate. §5 reserves the controller's own decisions. The worked example now cites GDPR Art. 5(1)(e), 17(3)(b) and (d), and 89(1), each added to the verification checklist. The owner's possible sub-processor role under Q-23 is stated.
+  - **Guard.** It was extended to cover per-role confirmation, clause-based adoption, the cost format and threshold, the evidence hash and dates, change control, revisit triggers, Q-row back-citation, gap-free numbering, the delivery table and version order. It has 24 tests in this file.
+  - **Version bumps.** The plan is now v0.9, the RDRs v0.9, the matrix v0.8, the playbook v0.7, the G0 pack v0.5, the roles memo v0.5, the JF list v0.4 and the checklist v0.3. The PR and CHG templates carry DBR lines.
 ## Issues / decisions
 
 - 2026-12-10 — **Owner decision needed (design basis).** Two things in `regulatory/design-basis-method.md` were drafted by Claude Code and still need the owner's adoption before any register entry can rest on them:
@@ -132,15 +141,15 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
      - the controller-side role for each framework confirms an entry before production: the authorised representative for GDPR, the arkivansvarig for archives, the registrator or the authorised representative for OSL and TF, and the PI for the scope of the ethics approval and plan §15 Q rows. The DPO is consulted and never confirms;
      - no REQ row citing an entry is set to `implemented`, and no function shaped by it is enabled outside dev and CI, before confirmation.
 
-  Recommended: adopt both as written. Until then, an entry may be proposed but not adopted.
+  Recommended: adopt both as written (method v0.2). The adoption is recorded here as an owner direction with the clause "Adopts: design-basis-method §2, §4, §6 and §7 (v0.2)"; the guard refuses any adopted entry before it. Until then, an entry may be proposed but not adopted.
 
 - 2026-12-10 — **Owner direction (practice and budget).** The owner's words: "Not to question the results of your work, but it seems a bit excessive. As an example The list of JF:s is very long and contains a lot of subquestions. Without starting any major work, would it be feasible to assume some answers? Remember this is a small project with a limited budget, some corners might have to be cut, needless debate of regulations need to be avoided. Perhaps answers can be found by looking at what is being done already." The owner then asked for a thorough analysis before anything is cut, covering all fields that affect the design (the design simplification analysis). This direction is the basis for the practice steps of `regulatory/design-basis-method.md` §3.
 
 - 2026-12-10 — **Owner direction (document the design basis).** The owner's words: "All these considerations: leaning on practice and defaulting to stricter if implication small, should be documented, so that any inquiry post design can be adequately answered."
 
   This is applied through:
-  - **The method,** `regulatory/design-basis-method.md` v0.1. It sets out the decision order (settled, practice, stricter reading, robust design, lenient practice, ask) and the five criteria. It names what the method never decides. It also covers the recording duty, how the controller sees each entry, and how to answer an inquiry.
-  - **The register,** `regulatory/design-basis-register.md` v0.1. Each question settled by practice, robust design or the stricter reading gets an entry `DBR-nnn` with:
+  - **The method,** `regulatory/design-basis-method.md` (now v0.2). It sets out the decision order (settled, practice, stricter reading, robust design, lenient practice, ask) and the five criteria. It names what the method never decides. It also covers the recording duty, how the controller sees each entry, and how to answer an inquiry.
+  - **The register,** `regulatory/design-basis-register.md` (now v0.2). Each question settled by practice, robust design or the stricter reading gets an entry `DBR-nnn` with:
     - the question;
     - the frameworks;
     - the readings;

@@ -7,7 +7,7 @@ Copy this file to `docs/changes/CHG-nnnn.md` (next free number) for every Kritis
 | Date | YYYY-MM-DD |
 | Class | Standard / Normal / Kritisk / Kritisk-Studie |
 | Description | What changes, in one or two sentences |
-| IDs | REQ-…, RDR-…, BL-…, WP… |
+| IDs | REQ-…, RDR-…, DBR-…, BL-…, WP… |
 | Files | Every changed path under a frozen path, listed in full |
 | Risk assessment | What could go wrong for participants, data or the MDR boundary; mitigations |
 | Ändringsansökan behövs? | ja / nej — skäl (the forskningshuvudman's assessment, written by the PI under a recorded delegation from the forskningshuvudman's behörig företrädare; REQ-GOV-006; required for Kritisk-Studie) |
