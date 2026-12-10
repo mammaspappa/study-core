@@ -2,7 +2,7 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.7 (draft)
+- **Plan:** `implementation-plan.md` v0.8 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
@@ -103,8 +103,39 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 - **2026-12-10** — Round 3 applied: owner direction (Q-09); SFS 2026:1229 transitional rule; Region Stockholm archive rules (samråd, retention map, formats, registration, utlån, custody; three Swedish drafts in `docs/governance/`); horizon scan (W-01…W-30 watch list); fetch notes; G0 drafts aligned. Plan v0.5, matrix v0.4 (188 REQs), RDRs v0.5, IPS v0.3, playbook v0.4, ADR v1.2.
 - **2026-12-10** — Citation check round 4 applied: 37 source rows set to PRIM (primary text on file, every citation located and quoted in `verification/source-verification-checklist.md`; still unverified for every gate), 12 rows stay EXT with the missing item named in the Status cell; the corrections confirmed against the primary texts applied to the matrix v0.5, RDR v0.6, plan v0.6, IPS v0.4, ADR v1.3, playbook v0.5 and the Swedish G0 drafts; `extSources` now returns EXT and PRIM rows, and new guards check the status codes, that VER names a human and a date, and that no gate recorded in `docs/gates.json` relies on an unverified source (REQ-DOC-005). No VER, approval or sign-off field was filled in.
 - **2026-12-10** — CONSORT-EHEALTH check (SRC-GUIDE-06): the owner supplied the JMIR 2011 article (PMC print) and the V1.6.1 checklist, filed in `evidence/primary-sources/manual/` (commit bb23376; SHA-256 rechecked). Every SRC-GUIDE-06 citation in the plan set was located in the PDFs and quoted with its PDF page in `verification/source-verification-checklist.md` v0.2, and SRC-GUIDE-06 moved from EXT to PRIM (38 PRIM and 11 EXT rows). PRIM counts as unverified for every gate, exactly like EXT: a named human still has to check the section and sign it off (WP19-T01). The confirmed corrections were applied to the matrix v0.6 (register row, SRC-GUIDE-05 crosswalk, W-24, subitem pinpoints on 12 requirements, new REQ-OPS-014 for a dated incident and outage log kept by the operator outside the system; 189 REQs), the RDRs v0.7 (RDR-09 pt 5 now cites 3b-i; RDR-18 pts 2, 4, 8 and 11), the plan v0.7 (§7.9, WP05, WP16-T02, WP20-T08) and the Swedish drafts samrådsunderlag and informationsredovisning v0.4. No VER, approval or sign-off field was filled in; `docs/gates.json`, `docs/regulatory/rdr-01-status.json` and `docs/evidence/` are unchanged.
+- **2026-12-10** — The design basis is now documented, on the owner's direction. The method is in `regulatory/design-basis-method.md` v0.1 and the register in `regulatory/design-basis-register.md` v0.1, which has no entry yet. A guard, REQ-DOC-010 (`tests/docs/design-basis.test.ts`; plan WP00-T11), checks the register. Pointers were added to:
+  - the plan v0.8 (§4 pt 8, §13, WP00);
+  - the matrix v0.7 (REQ-DOC-010; 190 REQs);
+  - the RDRs v0.8 (rule 5);
+  - the playbook v0.6 (§2 pt 9, §8);
+  - the G0 pack v0.4 (§8);
+  - `CLAUDE.md`.
+
+  The design simplification analysis (workflow run wf_49e893ec-6e7) was stopped before its completeness check so that the owner's direction of the same day (stricter reading by design) could be applied. A follow-up run applies the direction; every agent result of both runs is kept in `evidence/2026-12-10-design-simplification-analysis/`. No VER, approval or sign-off field was filled in, and `docs/gates.json` and `docs/regulatory/rdr-01-status.json` are unchanged.
 
 ## Issues / decisions
+
+- 2026-12-10 — **Owner direction (document the design basis).** The owner's words: "All these considerations: leaning on practice and defaulting to stricter if implication small, should be documented, so that any inquiry post design can be adequately answered."
+
+  This is applied through:
+  - **The method,** `regulatory/design-basis-method.md` v0.1. It sets out the decision order (settled, practice, stricter reading, robust design, lenient practice, ask) and the five criteria. It names what the method never decides. It also covers the recording duty, how the controller sees each entry, and how to answer an inquiry.
+  - **The register,** `regulatory/design-basis-register.md` v0.1. Each question settled by practice, robust design or the stricter reading gets an entry `DBR-nnn` with:
+    - the question;
+    - the frameworks;
+    - the readings;
+    - the answer;
+    - the evidence;
+    - the criteria;
+    - the cost;
+    - the risk;
+    - the revisit triggers;
+    - who adopted it;
+    - who confirmed it.
+  - **The guard,** REQ-DOC-010 (`tests/docs/design-basis.test.ts`).
+
+  Status rules: Claude Code drafts entries as `proposed`. Only the owner adopts an entry, by a direction recorded here that names the DBR IDs. Only a named human of the forskningshuvudman or the controller confirms one.
+
+  The register has no entries yet. The first entries will come from the design simplification analysis, once the owner has decided which proposals to adopt.
 
 - 2026-12-10 — **Owner direction (stricter reading by design).** The owner's words: "If there is a question that is difficult to answer but design implications are minor in scope (such as archiving an extra field from material that is already being archived), then perhaps we should solve that question via design and not legal advice or similar. Meaning we should always, in these instances, default to the stricter interpretation of the relevant regulatory framework."
 

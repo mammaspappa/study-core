@@ -779,7 +779,7 @@ export function parseSourceRows(matrix: string): SourceRow[] {
 }
 
 /** Placeholder or non-human verifier names that never make a VER count. */
-const NOT_A_HUMAN = /^[\s_.\-…]*$|[<>[\]]|\b(?:TBD|TODO|ATT FYLLA|name|namn|role|roll|n\/a|Claude Code|script|automated|automatiskt)\b/i;
+export const NOT_A_HUMAN = /^[\s_.\-…]*$|[<>[\]]|\b(?:TBD|TODO|ATT FYLLA|name|namn|role|roll|n\/a|Claude Code|script|automated|automatiskt)\b/i;
 
 /**
  * A VER Status cell counts only if it names the human verifier, a role and a

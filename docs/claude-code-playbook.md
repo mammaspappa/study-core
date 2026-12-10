@@ -1,8 +1,8 @@
 # Claude Code playbook — Afa Dnr 20260248 study system
 
-**Version:** 0.5 (DRAFT)
+**Version:** 0.6 (DRAFT)
 **Date:** 2026-12-10
-**Binds to:** `implementation-plan.md` v0.7, `traceability-matrix.md` v0.6, `regulatory-decision-records.md` v0.7, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.2, and the root `CLAUDE.md`
+**Binds to:** `implementation-plan.md` v0.8, `traceability-matrix.md` v0.7, `regulatory-decision-records.md` v0.8, `regulatory/design-basis-method.md` v0.1, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.2, and the root `CLAUDE.md`
 
 ## 1. Purpose
 
@@ -25,6 +25,12 @@ This playbook says how Claude Code sessions implement the plan so that every cha
 6. **Stop conditions.** Stop and hand back to the human — do not work around them — when the task would require an item in §3 that no RDR scopes exactly (§2.8), when T19 applies, or when a test, an RDR and the code disagree in a way the plan does not resolve. Write the problem under "Issues / decisions" in `progress.md` with the options you see and your recommendation, then end the session.
 7. **Finish the session.** Push the branch and open a PR only when the owner has said so for this WP (rule taken from one journalsystem plan, `docs/plans/access-control-remediation-progress.md`; whether sessions should instead push the WP branch after each commit is an open owner decision, recorded in `progress.md` Issues). Update `progress.md` (Log section, dated) before ending.
 8. **RDR approval semantics.** RDR approval gates status and activation, not code. (1) "RDR-nn must be approved" in a WP's Traces gates only (a) setting a REQ to `implemented` and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ stays `in-progress` meanwhile. (2) A task that hits a playbook §3 tripwire may be built only if an RDR (proposed or approved) scopes exactly that function. The function sits behind a default-off flag, and the release-activation record and a startup check refuse to enable the flag while that RDR is not `approved` (REQ-GOV-011). With no RDR at all, the session stops. (3) WP target dates are code-complete dates. A REQ reaches `implemented` only once its RDRs are approved and, for the areas RDR-01 lists, once the sponsor's preliminary position is recorded (G1).
+9. **Regulatory questions: settle them and record them.** A task may meet a question about what a rule requires that no source row, RDR or register entry answers. In that case:
+   - Follow `docs/regulatory/design-basis-method.md` §3: settled, then practice no less strict, then the stricter reading under the five criteria of §4, then robust design, then lenient practice shown openly, then ask.
+   - Record every use of steps 2–5 as a `proposed` entry in `docs/regulatory/design-basis-register.md`, in the same PR as the design change it explains. Cite the entry (DBR-nnn) in the REQ rows, RDRs and Q rows that rest on it.
+   - Never set an entry to `adopted` without an owner direction recorded in `progress.md` that names the DBR IDs.
+   - Never fill in "Confirmed by". Only a named human of the forskningshuvudman or the controller confirms an entry.
+   - Never use the method for a decision it reserves (method §5): approvals, roles, gates, RDR-01, non-negotiables or anything under T19. Those stay stop conditions (§2.6).
 
 ## 3. MDR and ethics tripwires (stop conditions)
 
@@ -136,6 +142,8 @@ WP00 adds this to `.github/pull_request_template.md`, mirroring the journalsyste
 | Request samråd with Regionarkivet, file the gallringsframställan and record the tillstyrkan | Controller's arkivansvarig (authorised representative) | WP19-T15 drafts |
 | Enter the study system in the controller's informationsredovisning | Controller's arkivredogörare | WP19-T16 |
 | Confirm the owner's age-range direction (16–25 with minors) for the forskningshuvudman at G0 | PI | progress.md decision log; plan Q-09 |
+| Adopt a design-basis entry (DBR) | Owner, by a direction recorded in `progress.md` that names the DBR IDs | Claude Code drafts the entry as `proposed` (design-basis-method §6) |
+| Confirm a design-basis entry, or ask for less or more | Forskningshuvudman or controller (a named human, for example the PI, the DPO or the arkivansvarig), with a document reference | Claude Code presents the register in the G0 pack §8 and the PI question sheet |
 | Re-check the regulatory watch list rows due before each gate | Named human | WP19-T17 |
 
 ## 9. Per-work-package starter prompts
@@ -180,3 +188,4 @@ Names the prompts use:
 | 2026-12-10 | 0.3 | Review batches 1–2: two-tier T3; T17/T18 extended; T19 (RDR-01 stop condition); RDR approval semantics (§2.8); task list in plan §11; branch rule; change-control layers, emergency security path and runtime rule (§4); placeholder and seeds rules; role and ADR names for the prompts (§9); §8 roles (controller signatory, issuer, randomisation statistician); starter prompts updated |
 | 2026-12-10 | 0.4 | Round 3: archive check in §4 and the PR template; T13 covers storage and archive formats; human-only actions for samråd, informationsredovisning, the age-range confirmation and watch-list re-checks; `registrator` role; WP prompts updated (archive formats, WCAG 2.2, blocked deliveries) |
 | 2026-12-10 | 0.5 | Citation check round 4: binds to the updated plan set and the source-verification checklist; the WP19 prompt names the PRIM status (unverified, like EXT) |
+| 2026-12-10 | 0.6 | Owner directions of 2026-12-10: §2 pt 9 (settle regulatory questions by `regulatory/design-basis-method.md` and record each in `regulatory/design-basis-register.md`); §8 adds adopting a DBR entry (owner) and confirming one (forskningshuvudman or controller); binds to plan v0.8, matrix v0.7, RDRs v0.8 and the method v0.1 |

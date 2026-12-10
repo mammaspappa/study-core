@@ -12,16 +12,16 @@
 
 | Document | Purpose | State |
 |---|---|---|
-| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.7 |
+| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.8 |
 | `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner (v1.3) |
 | `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.4 |
-| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (189 REQs); donor-code defect register as a do-not-repeat specification; source register with status codes VER, PRIM, EXT, INT, PEND | draft v0.6 |
-| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.7 (all `proposed`) |
-| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T19, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.5 |
+| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (190 REQs); donor-code defect register as a do-not-repeat specification; source register with status codes VER, PRIM, EXT, INT, PEND | draft v0.7 |
+| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.8 (all `proposed`) |
+| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T19, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.6 |
 | `../CLAUDE.md` | Briefing loaded by every Claude Code session in this repository | draft |
 | `progress.md` | Living status; a new session reads this first | living |
 | `governance/` | G0 and G2 drafts in Swedish: roles and data flows, legal-opinion questions, G0 decision pack, samrådsunderlag for Regionarkivet, gallringsframställan, informationsredovisning input | drafts |
-| `regulatory/` | Sponsor MDR memo template; `rdr-01-status.json` (machine-readable RDR-01 status, set by a named human only) | draft template; status file |
+| `regulatory/` | Sponsor MDR memo template; `rdr-01-status.json` (machine-readable RDR-01 status, set by a named human only); `design-basis-method.md` (how a regulatory question is settled by practice, robust design or the stricter reading, and how each such choice is recorded so that a later inquiry can be answered); `design-basis-register.md` (one entry per choice, DBR-nnn; only the owner adopts an entry) | draft template; status file; method draft v0.1; register v0.1 (no entry yet) |
 | `system-description/` | System description v1.0 draft (`v1.0-utkast.md`) | draft |
 | `correspondence/` | Draft letters | drafts |
 | `verification/source-verification-checklist.md` | Every SRC-LAW/SRC-GUIDE citation located and quoted against the primary texts, with blank sign-off fields for the named human who sets VER | draft v0.2 (prepared by Claude Code; nothing verified) |
