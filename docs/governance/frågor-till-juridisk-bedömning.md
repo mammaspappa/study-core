@@ -6,7 +6,7 @@
 **Status:** utkast — ej godkänt
 **Ägare/undertecknare:** beställare: forskningshuvudmannen genom behörig företrädare [ATT FYLLA I: J-01]; frågeställare: PI Martin Kraepelien; mottagare: forskningshuvudmannens jurist och dataskyddsombud [ATT FYLLA I: J-02]
 **Hör till:** Afa Dnr 20260248
-**Spårbarhet:** RDR-01, RDR-02, RDR-04, RDR-05, RDR-08, RDR-10, RDR-11, RDR-12, RDR-13, RDR-15, RDR-16, RDR-18, RDR-21, RDR-22 · REQ-SAF-005, REQ-SAF-008, REQ-SAF-009, REQ-CON-006, REQ-CON-007, REQ-CON-008, REQ-CON-009, REQ-ENR-002, REQ-ENR-003, REQ-ENR-004, REQ-ENR-005, REQ-ENR-006, REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-DAT-008, REQ-DAT-010, REQ-DAT-012, REQ-PRV-002, REQ-PRV-005, REQ-PRV-006, REQ-ACC-001, REQ-ACC-002, REQ-GOV-003, REQ-GOV-010, REQ-OPS-008, REQ-DOC-005 · Q-02, Q-03, Q-04, Q-07, Q-08, Q-09, Q-15, Q-16, Q-17, Q-19, Q-21, Q-22, Q-23, Q-25, Q-26, Q-27 · SRC-APP-03, SRC-APP-06, SRC-APP-07, SRC-APP-15, SRC-APP-20, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-LAW-01, SRC-LAW-02, SRC-LAW-03, SRC-LAW-04, SRC-LAW-05, SRC-LAW-06, SRC-LAW-07, SRC-LAW-09, SRC-LAW-11, SRC-LAW-12, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-GUIDE-03, SRC-GUIDE-04, SRC-GUIDE-09, SRC-GUIDE-11, SRC-EGV-05 · RC-15, RC-16, RC-17, RC-18, RC-19, RC-20, RC-21, RC-25, RC-27 · RSK-02, RSK-09, RSK-10, RSK-15, RSK-18, RSK-19 · BL-28, BL-39 · genomförandeplanen §6 (G0, G2, G3) och §14 fas A ("Legal-opinion questions")
+**Spårbarhet:** RDR-01, RDR-02, RDR-04, RDR-05, RDR-08, RDR-10, RDR-11, RDR-12, RDR-13, RDR-15, RDR-16, RDR-18, RDR-21, RDR-22 · REQ-SAF-005, REQ-SAF-008, REQ-SAF-009, REQ-CON-006, REQ-CON-007, REQ-CON-008, REQ-CON-009, REQ-ENR-002, REQ-ENR-003, REQ-ENR-004, REQ-ENR-005, REQ-ENR-006, REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-DAT-008, REQ-DAT-010, REQ-DAT-012, REQ-PRV-002, REQ-PRV-005, REQ-PRV-006, REQ-ACC-001, REQ-ACC-002, REQ-GOV-003, REQ-GOV-010, REQ-OPS-008, REQ-DOC-005 · Q-02, Q-03, Q-04, Q-07, Q-08, Q-09, Q-15, Q-16, Q-17, Q-19, Q-21, Q-22, Q-23, Q-25, Q-26, Q-27 · SRC-APP-03, SRC-APP-06, SRC-APP-07, SRC-APP-15, SRC-APP-20, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-LAW-01, SRC-LAW-02, SRC-LAW-03, SRC-LAW-04, SRC-LAW-05, SRC-LAW-06, SRC-LAW-07, SRC-LAW-09, SRC-LAW-11, SRC-LAW-12, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20, SRC-LAW-21, SRC-GUIDE-03, SRC-GUIDE-04, SRC-GUIDE-09, SRC-GUIDE-11, SRC-GUIDE-12, SRC-GUIDE-13, SRC-EGV-05 · RC-15, RC-16, RC-17, RC-18, RC-19, RC-20, RC-21, RC-25, RC-27 · RSK-02, RSK-09, RSK-10, RSK-15, RSK-18, RSK-19 · BL-28, BL-39 · genomförandeplanen §6 (G0, G2, G3) och §14 fas A ("Legal-opinion questions")
 
 ---
 
@@ -14,8 +14,8 @@
 
 Detta dokument är frågelistan för juridisk bedömning i genomförandeplanens dokumentationsprogram (§14, fas A). Det är underlag för dessa grindkriterier:
 
-- **G0** kräver att rättsutlåtanden om journalföringsplikt, sekretess vid utkontraktering, uppgiftslämnande vid remiss och orosanmälan är beställda (planen §6). Enligt RDR-15 p. 5 står även radering av allmänna handlingar i studiesystemet på den listan.
-- **G3** kräver att utlåtandet om journalföringsplikt har kommit in och att RDR-11 är godkänd (planen §6), och att utlåtandet om sekretess vid utkontraktering har kommit in och bedömningen är dokumenterad (RDR-21 p. 3).
+- **G0** kräver att rättsutlåtanden är beställda om journalföringsplikt (inklusive klinikerns bedömning av akut risk), sekretess vid utkontraktering (med de fyra mottagarna var för sig), uppgiftslämnande vid remiss, orosanmälan och radering av allmänna handlingar i studiesystemet (planen §6; RDR-15 p. 5; RDR-21 p. 3).
+- **G3** kräver att utlåtandet om journalföringsplikt har kommit in och att RDR-11 är godkänd, och att utlåtandet om sekretess vid utkontraktering har kommit in och bedömningen enligt RDR-21 p. 3 är dokumenterad (planen §6).
 
 Den rättsliga osäkerhet som frågorna gäller är risken RSK-09 i planens riskregister: utlåtandena beställs vid G0 och behövs vid G3.
 
@@ -59,10 +59,10 @@ Där ett paragrafnummer saknas är det inte fastställt. Där ett nummer anges �
 - **Deltagare.** Anställda i detaljhandeln, 16–25 år. Fokusgrupp, pilot med cirka 20 deltagare, sedan en RCT med 160 deltagare som lottas till ett fyraveckors SMS-program eller till en väntelista som får programmet efter huvudmätningen (ansökan s. 3, 5). Lottningen sker 1:1 enligt planen (§2; RDR-14).
 - **Insatsen.** Dagliga SMS med länk till en checklista om återhämtning, sömnvanor och ett självvalt mål. En studiekliniker ger personlig återkoppling två gånger i veckan. Formulär vid start, efter 4 veckor och efter 3, 6 och 12 månader (ansökan s. 5–6). Ansökan anger också: "En kliniker övervakar löpande deltagarnas data och det finns en fastställd rutin för att fånga upp och hänvisa deltagare som uppvisar tecken på allvarlig psykisk försämring till ordinarie vård eller företagshälsovård" (s. 1). I planen är detta en mänsklig rutin. Systemet övervakar inte deltagare; det säkerställer att en namngiven person ser varje inkommande post, ordnad enbart efter tid (RDR-10).
 - **Systemet är nytt (RDR-22).** Ansökan beskriver en "färdig och säker it-infrastruktur" som utvecklats tillsammans med vårdgivaren Klara Psykiatri (s. 8). Ägaren bekräftade 2026-12-10 att detta avser journalsystem. Studien körs i stället i ett nytt, separat studiesystem som återanvänder utvalda komponenter från journalsystem som portad kod: SMS-klienten och leveranswebhooken för 46elks, BankID via Idura, kedjan för säkerhetskopiering och återläsning med mera. Formulärutskicket som användes hos Klara Psykiatri portas inte. De "interna tester" som ansökan hänvisar till gäller journalsystem och överförs inte; studiesystemet valideras för sig. Varken journalsystem eller Egenvård ingår i studiens dataflöden (ADR 2026-12-10; RDR-02, RDR-22).
-- **Vad systemet gör och inte gör.** Det levererar, lagrar och loggar studiedata. Det tolkar inga svar och visar inga poäng, etiketter eller trender. Det enda undantaget är en ren summa utan etikett, som bara visas för den som bedömer behörighet och bara om protokollet har en gränsdragning (RDR-08). Det skickar inget som beror på vad eller om en deltagare svarat, utöver en fast bekräftelse på STOPP och, om RDR-04 godkänns, en fast mottagningskvittens på inkommande SMS. Det använder ingen AI och har ingen journalmodul (`intended-purpose-statement.md` §2; RDR-02, RDR-04, RDR-07).
+- **Vad systemet gör och inte gör.** Det levererar, lagrar och loggar studiedata. Det tolkar inga svar och visar inga poäng, etiketter eller trender. Det enda undantaget är en ren summa utan etikett, som bara visas för den som bedömer behörighet och bara om protokollet har ett gränsvärde för behörighet (RDR-08). Det skickar inget som beror på vad eller om en deltagare svarat, utöver en fast bekräftelse på STOPP och, om RDR-04 godkänns, en fast mottagningskvittens på inkommande SMS. Det använder ingen AI och har ingen journalmodul (`intended-purpose-statement.md` §2; RDR-02, RDR-04, RDR-07).
 - **Länkar och identifierbarhet.** Länkarna i SMS:en är slumpmässiga 256-bitarsvärden som lagras endast som hashvärden och skickas över TLS. Deltagarna är pseudonyma för analytiker men identifierbara för forskargruppen (RDR-22 p. 2).
 - **Uppgifter.** Före samtycke: förnamn, mobilnummer, krypterat födelsedatum, om personen arbetar i detaljhandeln, kanalkod och källa (RDR-12 p. 2). Efter samtycke dessutom: krypterade svar på checklistor och formulär, krypterade inkommande SMS, klinikernas meddelanden, kodade säkerhetsposter utan fritext och en revisionslogg som bara kan läggas till i. Inget personnummer, om inte registerlänkning läggs till (Q-06). Inga uppgifter om arbetsgivare (REQ-PRV-005).
-- **Roller (antaganden).** Forskningshuvudman och PUA: Region Stockholm (SLSO) (Q-02). Operatör och personuppgiftsbiträde: Klara Psykiatri AB (Q-03). Underbiträden: svensk driftleverantör, backuplagring hos en andra leverantör i Sverige eller EU med Object Lock, 46elks, eventuellt Idura, extern driftsövervakare (som enligt planen bara får räknare och tidsstämplar, inga personuppgifter; §7.8) (Q-04). Studiekliniker utses av PI; i vilken egenskap de arbetar är öppet (Q-08).
+- **Roller (antaganden).** Forskningshuvudman och PUA: Region Stockholm (SLSO) (Q-02). Operatör och personuppgiftsbiträde: Klara Psykiatri AB (Q-03). Underbiträden: svensk driftleverantör, backuplagring hos en andra leverantör i Sverige eller EU med Object Lock, 46elks, eventuellt Idura, extern driftsövervakare (Q-04; enligt planen §7.8 får övervakaren bara räknare och tidsstämplar, inga personuppgifter). Studiekliniker utses av PI; i vilken egenskap de arbetar är öppet (Q-08).
 - **Nycklar.** Huvudnyckeln för fältkrypteringen (KEK), HMAC-nycklarna och tokennyckeln ligger i en skyddad miljöfil på samma virtuella maskin som databasen. Backupnyckeln förvaras utanför maskinen (RDR-21 p. 7). Kommandoradsverktyget `studyctl` har dekrypterande kommandon för export, nyckelfil, radering och utdrag per deltagare (RDR-21 p. 3; planen §7.2).
 - **Inga individuella data utanför forskargruppen.** Ingen roll, vy eller export finns för arbetsgivare, fackliga företrädare, referensgrupp eller finansiär (RDR-18 p. 10; REQ-DAT-010; ansökan s. 1).
 
@@ -100,7 +100,7 @@ JF-01 till JF-14 är de frågor som genomförandeplanen och RDR:erna redan pekar
 - a) Den protokollstyrda återkopplingen två gånger i veckan, som en legitimerad studiekliniker skriver utifrån deltagarens råa checklistesvar och som rör återhämtning och sömnvanor. Ändras svaret om återkopplingen får innehålla individuella råd om sömnfönster? PI ska besluta om det före G2 (RDR-16).
 - b) Klinikerns läsning av formulärsvar och inkommande SMS i granskningskön, och klinikerns bedömning av om en deltagare visar tecken på "allvarlig psykisk försämring".
 - c) En säkerhetskontakt, till exempel ett telefonsamtal med deltagaren, och en hänvisning eller remiss till ordinarie vård.
-- d) Bedömningen av akut risk som behörighetskriterium efter samtycket (RDR-12 p. 5), och klinikerns agerande om frågan kommer upp i informationssamtalet före samtycket (RDR-10 p. 4). Planens §9.2, Q-07 och REQ-ENR-004 beskriver fortfarande en akutriskbedömning i samtalet, medan RDR-12 p. 3 flyttar den till efter samtycket. Svara för båda situationerna (RDR-11).
+- d) Bedömningen av akut risk som behörighetskriterium efter samtycket (RDR-12 p. 5), och klinikerns agerande om frågan kommer upp i informationssamtalet före samtycket (RDR-10 p. 4). RDR-12 p. 3, planens §9.2 och REQ-ENR-004 placerar bedömningen efter samtycket, medan standardantagandet för Q-07 fortfarande anger att akut risk bedöms i samtalet. Svara för båda situationerna (RDR-11).
 - e) Beror svaret på om klinikern agerar som forskningspersonal hos forskningshuvudmannen eller som vårdpersonal hos en vårdgivare, till exempel Klara Psykiatri AB eller SLSO? Blir deltagaren "patient" i någon av situationerna a–d?
 - f) Om journalplikt finns för c (och eventuellt b och d): räcker det att klinikerns vårdgivare dokumenterar i sitt eget journalsystem, medan studiesystemet bara sparar en kodad post om att journalföring skett och en extern referens? Blir någon del av studiesystemets forskningsdokumentation därmed journalhandling som omfattas av patientdatalagen och HSLF-FS 2016:40 (åtkomstkontroll, loggning, spärr)?
 - g) Om journalplikt finns för a: vilka krav följer för återkopplingens innehåll och för lagringen, till exempel bevarandetiden? (Egenvårds dokumentation anger 10 år enligt patientdatalagen 3 kap. 17 §; INT. Paragrafen finns inte i SRC-LAW-07:s lista och är inte verifierad mot primärkälla.) Kan kravet uppfyllas genom dokumentation i vårdgivarens journal i stället för i studiesystemet?
@@ -119,17 +119,17 @@ JF-01 till JF-14 är de frågor som genomförandeplanen och RDR:erna redan pekar
 **Källor att kontrollera.**
 
 - Patientdatalagen (2008:355) 3 kap. 1 och 3 §§ (SRC-LAW-07) — EXT — verifieras mot primärkälla.
-- Prop. 2007/08:126 om forskning som är integrerad med vård — EXT — verifieras mot primärkälla; ej i källregistret.
-- Hälso- och sjukvårdslagen (2017:30), definitionen av hälso- och sjukvård — ej i källregistret.
+- Prop. 2007/08:126 om forskning som är integrerad med vård (SRC-LAW-07) — EXT — verifieras mot primärkälla.
+- Hälso- och sjukvårdslagen (2017:30), definitionen av hälso- och sjukvård — ej i källregistret (SRC-LAW-21 omfattar bara 18 kap. 2 §).
 - Patientsäkerhetslagen (2010:659), definitionen av hälso- och sjukvårdspersonal — ej i källregistret.
 - Region Skånes vägledning om behandling av personuppgifter i forskning — EXT — verifieras mot primärkälla; ej i källregistret.
-- SOU 2023:76 om sekretessgränsen mellan vård och forskning — EXT — verifieras mot primärkälla; citeras i RDR-11 men finns inte i källregistret.
+- SOU 2023:76 om sekretessgränsen mellan vård och forskning (SRC-GUIDE-12) — EXT — verifieras mot primärkälla.
 - HSLF-FS 2016:40 (SRC-LAW-11) — INT (Egenvårds `regelverk.md`); gäller där journaluppgifter behandlas.
 - Ansökan s. 1 och 5 (SRC-APP-06, SRC-APP-15) — INT.
 
 ### JF-02 — Forskningssekretess och utkontraktering: fyra mottagare och OSL 10 kap. 2 a § (RDR-21 p. 3)
 
-**Bakgrund.** Om forskningshuvudmannen är en myndighet, vilket planen förutsätter för både Region Stockholm och KI, antar planen att studiens handlingar är allmänna handlingar och att uppgifterna omfattas av forskningssekretessen i OSL 24 kap. 8 § (RC-19; SRC-LAW-04, EXT — verifieras mot primärkälla). Systemet ska drivas av ett privat aktiebolag (antaget Klara Psykiatri AB, Q-03) på en virtuell maskin hos en svensk driftleverantör, med krypterade säkerhetskopior hos en andra leverantör i Sverige eller EU och SMS via 46elks. Huvudnyckeln ligger på samma maskin som databasen. Därför kan biträdets driftpersonal och ägaren, med produktionsåtkomst och dekrypterande `studyctl`-kommandon, läsa klartext (RDR-21 p. 1–3, 7; planen §7.2) [ATT FYLLA I: J-06, J-07]. Enligt RDR-21 p. 3 reglerar OSL 10 kap. 2 a § och lagen (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter utlämnande till den som tekniskt bearbetar eller lagrar uppgifter åt myndigheten (SRC-LAW-17, SRC-LAW-18; EXT), medan eSam:s vägledning är en sekundärkälla (EXT). RDR-21 bedömer att bestämmelserna rimligen täcker driftleverantören och backupleverantören, men troligen inte biträdets personal och ägaren med dekrypterande åtkomst, och inte heller 46elks lagring av inkommande SMS. RDR-21 p. 3 kräver att utlåtandet behandlar de fyra mottagarna var för sig, och att det har kommit in och att bedömningen är dokumenterad före G3.
+**Bakgrund.** Om forskningshuvudmannen är en myndighet, vilket planen förutsätter för både Region Stockholm och KI, antar planen att studiens handlingar är allmänna handlingar och att uppgifterna omfattas av forskningssekretessen i OSL 24 kap. 8 § (RC-19; SRC-LAW-04, EXT — verifieras mot primärkälla). Systemet ska drivas av ett privat aktiebolag (antaget Klara Psykiatri AB, Q-03) på en virtuell maskin hos en svensk driftleverantör, med krypterade säkerhetskopior hos en andra leverantör i Sverige eller EU och SMS via 46elks. Huvudnyckeln ligger på samma maskin som databasen. Därför kan biträdets driftpersonal och ägaren, med produktionsåtkomst och dekrypterande `studyctl`-kommandon, läsa klartext (RDR-21 p. 1–3, 7; planen §7.2) [ATT FYLLA I: J-06, J-07]. Enligt RDR-21 p. 3 reglerar OSL 10 kap. 2 a § och lagen (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter utlämnande till den som tekniskt bearbetar eller lagrar uppgifter åt myndigheten (SRC-LAW-17, SRC-LAW-18; EXT), medan eSam:s vägledning är en sekundärkälla (SRC-GUIDE-13; EXT). RDR-21 bedömer att bestämmelserna rimligen täcker driftleverantören och backupleverantören, men troligen inte biträdets personal och ägaren med dekrypterande åtkomst, och inte heller 46elks lagring av inkommande SMS. RDR-21 p. 3 kräver att utlåtandet behandlar de fyra mottagarna var för sig, och att det har kommit in och att bedömningen är dokumenterad före G3.
 
 **Fråga.** Är det ett röjande i OSL:s mening att låta följande mottagare behandla uppgifter som omfattas av OSL 24 kap. 8 §, och om inte, på vilken grund? Omfattas var och en av OSL 10 kap. 2 a § och lagen (2020:914)?
 
@@ -166,7 +166,7 @@ Delfrågor:
 - Lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter (SRC-LAW-18) — EXT — verifieras mot primärkälla.
 - Tryckfrihetsförordningen 2 kap. (SRC-LAW-19) — EXT — verifieras mot primärkälla.
 - OSL 2 kap. 1 § om uppdrag hos myndigheten — ej i källregistret.
-- eSam:s vägledning om röjande vid utkontraktering — EXT; dokumentet är inte identifierat och finns inte i källregistret.
+- eSam:s vägledning om utkontraktering och sekretess (SRC-GUIDE-13) — EXT; titel och version ska enligt källregistret verifieras.
 - Uppgiften om 70 år (prop. 2024/25:19 enligt planeringsunderlaget) — EXT — verifieras mot primärkälla.
 - GDPR art. 28 och 32 (SRC-LAW-02) — EXT — verifieras mot primärkälla.
 
@@ -178,7 +178,7 @@ Delfrågor:
 
 - a) Kan deltagaren med stöd av OSL 12 kap. 2 § häva sekretessen enligt 24 kap. 8 § i förhållande till en namngiven vårdgivare? Vilka krav gäller på samtyckets form och dokumentation, till exempel muntligt i telefon och registrerat som kod av klinikern? Kan en 16–17-åring häva sekretessen själv, eller har vårdnadshavare en roll (OSL 12 kap.; ej i källregistret)?
 - b) Om deltagaren inte nås eller inte samtycker, och det finns akut fara för liv eller hälsa: vilken bestämmelse tillåter att uppgifter lämnas till vården eller till 112? Är det en sekretessbrytande bestämmelse i OSL 10 kap. (vilken?) eller den allmänna nödrätten (ej i källregistret)? Vilka uppgifter får lämnas, och vad ska dokumenteras?
-- c) Passerar en hänvisning en yttre sekretessgräns mellan forskning och vård (SOU 2023:76; EXT), även när studieklinikern också arbetar hos den vårdgivare som tar emot deltagaren? (Hänger ihop med JF-01 e.)
+- c) Passerar en hänvisning en yttre sekretessgräns mellan forskning och vård (SOU 2023:76; SRC-GUIDE-12; EXT), även när studieklinikern också arbetar hos den vårdgivare som tar emot deltagaren? (Hänger ihop med JF-01 e.)
 - d) Vilken rättslig grund enligt GDPR har själva utlämnandet, som sker för ett annat ändamål än forskningen? Är det till exempel art. 6.1 e, eller art. 6.1 d och 9.2 c (grundläggande intressen)? Måste informationstexten beskriva utlämnandet?
 - e) Företagshälsovård: är planens lösning — ingen hänvisning och inga uppgifter från studien, bara ett råd till deltagaren att själv ta kontakt — förenlig med ansökans formulering "hänvisa … till … företagshälsovård" och med löftet att inga individuella data når arbetsgivaren (SRC-APP-03)? Finns det rättsligt utrymme att med deltagarens samtycke lämna uppgifter direkt till en företagshälsovård? Vilka risker finns i så fall att uppgifterna når arbetsgivaren?
 - f) Finns krav på anteckning om utlämnandet? Räcker det att studiesystemet registrerar en kodad grund, en hänvisning till rättslig grund och en mottagarkategori, utan fritext?
@@ -198,7 +198,7 @@ Delfrågor:
 - OSL 12 kap. 2 § (SRC-LAW-17) — EXT — verifieras mot primärkälla.
 - OSL 24 kap. 8 § (SRC-LAW-04) — EXT — verifieras mot primärkälla.
 - OSL 10 kap., sekretessbrytande bestämmelser vid nöd — EXT; vilken bestämmelse som gäller är inte fastställd.
-- SOU 2023:76 — EXT — verifieras mot primärkälla; ej i källregistret.
+- SOU 2023:76 (SRC-GUIDE-12) — EXT — verifieras mot primärkälla.
 - GDPR art. 6 och 9 (SRC-LAW-02) — EXT; art. 6.1 d och 9.2 c finns inte i SRC-LAW-02:s lista.
 - Ansökan s. 1 (SRC-APP-03, SRC-APP-06) — INT.
 
@@ -269,7 +269,7 @@ Delfrågor:
 
 ### JF-06 — Rättslig grund enligt GDPR, invändning, radering av allmänna handlingar och uppgifter efter avslutat deltagande (RDR-15)
 
-**Bakgrund.** Planen bygger på att grunden för en myndighet som PUA är art. 6.1 e, 9.2 j och 89.1, och att forskningssamtycket enligt etikprövningslagen är ett etiskt krav och inte den rättsliga grunden (RC-17; IMY enligt uppgift, EXT); regionens forskningsuppgift anges i underlaget finnas i hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (EXT; ordalydelsen är inte verifierad), medan KI:s grund inte är utredd [ATT FYLLA I: J-23]. När en deltagare avslutar sitt deltagande upphör all vidare kontakt och insamling, medan redan insamlade uppgifter behålls och används som informationstexten anger (etikprövningslagen 19 §, EXT); prop. 2025/26:260 påpekar enligt uppgift att fortsatt användning ändå kräver en bedömning enligt GDPR (RDR-15 p. 4). Begäranden från registrerade vidarebefordras till PUA inom två arbetsdagar, dataportabiliteten är avstängd och invändningsrätten anses begränsad av art. 21.6 (RDR-15 p. 5). Radering sker bara efter ett registrerat beslut av PUA, genom att deltagarens datanyckel förstörs så att raderna och revisionsloggens hashkedja finns kvar men inte kan läsas; kommandot kräver både en hänvisning till beslutet och en hänvisning till ett gallringsbeslut eller en föreskrift från arkivmyndigheten, eftersom uppgifterna är allmänna handlingar (art. 17.3 b och d; dataskyddslagen 1 kap. 7 §; RDR-15 p. 5; REQ-WDR-007; EXT). Enligt RDR-15 p. 5 står radering av allmänna handlingar i studiesystemet på listan över utlåtanden som beställs vid G0.
+**Bakgrund.** Planen bygger på att grunden för en myndighet som PUA är art. 6.1 e, 9.2 j och 89.1, och att forskningssamtycket enligt etikprövningslagen är ett etiskt krav och inte den rättsliga grunden (RC-17; IMY enligt uppgift, EXT). Som tänkbar grund enligt art. 6.3 anger källregistret för regionen hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (SRC-LAW-21) och för KI högskolelagen (1992:1434) 1 kap. 2 § (SRC-LAW-20); båda är EXT och ingen av dem är bedömd [ATT FYLLA I: J-23]. När en deltagare avslutar sitt deltagande upphör all vidare kontakt och insamling, medan redan insamlade uppgifter behålls och används som informationstexten anger (etikprövningslagen 19 §, EXT); prop. 2025/26:260 påpekar enligt uppgift att fortsatt användning ändå kräver en bedömning enligt GDPR (RDR-15 p. 4). Begäranden från registrerade vidarebefordras till PUA inom två arbetsdagar, dataportabiliteten är avstängd och invändningsrätten anses begränsad av art. 21.6 (RDR-15 p. 5). Radering sker bara efter ett registrerat beslut av PUA, genom att deltagarens datanyckel förstörs så att raderna och revisionsloggens hashkedja finns kvar men inte kan läsas; kommandot kräver både en hänvisning till beslutet och en hänvisning till ett gallringsbeslut eller en föreskrift från arkivmyndigheten, eftersom uppgifterna är allmänna handlingar (art. 17.3 b och d; dataskyddslagen 1 kap. 7 §; RDR-15 p. 5; REQ-WDR-007; EXT). Enligt RDR-15 p. 5 står radering av allmänna handlingar i studiesystemet på listan över utlåtanden som beställs vid G0.
 
 **Fråga.** Bär art. 6.1 e, 9.2 j och 89.1 hela behandlingen i studien hos Region Stockholm respektive KI, och hur ska invändning, radering och uppgifter efter avslutat deltagande hanteras?
 
@@ -301,7 +301,8 @@ Delfrågor:
 - Dataskyddslagen (2018:218) 1 kap. 7 § (SRC-LAW-03) — EXT — verifieras mot primärkälla.
 - Etikprövningslagen 19 § (SRC-LAW-01); prop. 2025/26:260 — EXT — verifieras mot primärkälla.
 - Arkivlagen och BG-planen (SRC-LAW-05); OSL 24 kap. 8 § (SRC-LAW-04); tryckfrihetsförordningen 2 kap. (SRC-LAW-19) — EXT — verifieras mot primärkälla.
-- Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § — EXT; ordalydelsen är inte verifierad; ej i källregistret.
+- Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (SRC-LAW-21) — EXT — verifieras mot primärkälla; ordalydelsen är inte verifierad.
+- Högskolelagen (1992:1434) 1 kap. 2 § (SRC-LAW-20) — EXT — verifieras mot primärkälla.
 - IMY:s förteckning enligt art. 35.4 (SRC-GUIDE-04) — EXT — verifieras mot primärkälla.
 - IMY:s vägledning om forskning och samtycke — EXT; ej i källregistret (RC-17 hänvisar till SRC-GUIDE-04, som bara omfattar förteckningen).
 - EDPB Guidelines 1/2026 om vetenskaplig forskning (SRC-GUIDE-09) — EXT; remissutkast.
@@ -332,10 +333,11 @@ Delfrågor:
 - RDR-18 ska godkännas vid G3 och G7. Arkivformat och gallringsbeslut ska vara överenskomna vid G4 (Q-17).
 - Gallringskommandot, arkivpaketet och läsbarhetstestet (REQ-DAT-007, REQ-DAT-008, REQ-DAT-012; WP16-T06, T07) bygger på svaret.
 - Utan gallringsbeslut samlas identifierande uppgifter om personer som aldrig deltog från pilotens start. DPIA:n behöver väga detta mot lagringsminimeringen.
+- G3 kräver att gallringsbeslutet för personer som aldrig deltar är fattat, eller att informationstexterna anger att deras uppgifter sparas tills gallring har beslutats (planen §6).
 
 **Planens standardantagande.** Regionens arkiv tar emot paketet. Formatet bestäms senast vid G4. Ingen radering sker utan gallringsbeslut, och personer som inte deltar finns kvar identifierbara tills ett beslut finns.
 
-**Behövs senast.** Delen om personer som inte deltar rekommenderas före G3; arkivformat och övriga gallringsbeslut vid G4.
+**Behövs senast.** Delen om personer som inte deltar före G3, eller så måste informationstexterna ange att uppgifterna sparas tills gallring har beslutats; arkivformat och övriga gallringsbeslut vid G4.
 
 **Källor att kontrollera.**
 
@@ -343,8 +345,8 @@ Delfrågor:
 - Tryckfrihetsförordningen 2 kap. (SRC-LAW-19) — EXT — verifieras mot primärkälla.
 - Dataskyddslagen 3 kap. 6 § om arkivändamål (SRC-LAW-03) — EXT — verifieras mot primärkälla.
 - GDPR art. 5.1 e och 89 (SRC-LAW-02) — EXT — verifieras mot primärkälla.
-- Regionarkivets vägledning om informationshantering i forskningsprojekt — EXT; ej i källregistret.
-- KI:s dokumenthanteringsplan (äldre version) — EXT; verifieras mot gällande version; ej i källregistret.
+- Regionarkivets vägledning om informationshantering i forskningsprojekt (SRC-LAW-05) — EXT — verifieras mot primärkälla.
+- KI:s dokumenthanteringsplan (SRC-LAW-05; uppgiften om samtycken gäller en äldre version) — EXT; verifieras mot gällande version.
 - SUHF REK 2022:1 om gallring och bevarande av forskningsinformation — EXT; ej i källregistret.
 
 ### JF-08 — Upphandling enligt LOU av biträde och drift (Q-03)
@@ -380,7 +382,7 @@ Delfrågor:
 
 ### JF-09 — Cybersäkerhetslagen (2025:1506) och krav som förs vidare till biträdet (Q-27)
 
-**Bakgrund.** Enligt RDR-21 p. 9 är PUA sannolikt en verksamhetsutövare som omfattas av cybersäkerhetslagen (2025:1506), som genomför NIS2-direktivet och enligt uppgift gäller sedan 2026-01-15 (SRC-LAW-13, EXT — verifieras mot primärkälla). Lagens krav på säkerhet i leverantörskedjan och på incidentrapportering ska föras vidare till biträdet genom bilagan till biträdesavtalet (Q-27). Planen kräver att biträdet underrättar PUA inom 24 timmar vid en incident (REQ-OPS-008). Granskaren av arkitekturalternativen påpekade att 24 timmar kan vara för långsamt för verksamhetsutövarens egen tidiga varning, och att detaljerna för sektorn och leverantörskedjan inte är verifierade (`evidence/2026-12-09-architecture-options/judges-and-critic.md`).
+**Bakgrund.** Enligt RDR-21 p. 9 är PUA sannolikt en verksamhetsutövare som omfattas av cybersäkerhetslagen (2025:1506), som genomför NIS2-direktivet och enligt uppgift gäller sedan 2026-01-15 (SRC-LAW-13, EXT — verifieras mot primärkälla). Lagens krav på säkerhet i leverantörskedjan och på incidentrapportering ska föras vidare till biträdet genom bilagan till biträdesavtalet (Q-27). Planen kräver att biträdet underrättar PUA vid en incident inom den tidsfrist som bilagan till biträdesavtalet sätter utifrån PUA:s incidentrutin enligt lagen; till dess gäller utan onödigt dröjsmål och högst 24 timmar (REQ-OPS-008). Granskaren av arkitekturalternativen påpekade att 24 timmar kan vara för långsamt för verksamhetsutövarens egen tidiga varning, och att detaljerna för sektorn och leverantörskedjan inte är verifierade (`evidence/2026-12-09-architecture-options/judges-and-critic.md`).
 
 **Fråga.** Omfattas forskningshuvudmannen, och studiesystemet som en del av dess verksamhet, av cybersäkerhetslagen? Om ja: vilka krav ska föras vidare till biträdet och underbiträdena?
 
@@ -393,10 +395,10 @@ Delfrågor:
 **Varför det spelar roll för systemet.**
 
 - Q-27 ska vara besvarad vid G3, och RDR-21 p. 9 förutsätter att kraven förs vidare.
-- Incidentrutinen med 24 timmar (REQ-OPS-008) och driftens runbooks kan behöva kortare tidsfrister.
+- Tidsfristen i incidentrutinen (REQ-OPS-008; i dag högst 24 timmar) och driftens runbooks ska utgå från svaret.
 - Biträdesavtalet (WP19-T05) och DPIA-underlaget ska ta upp NIS2-kraven (planen §14 fas B).
 
-**Planens standardantagande.** Kraven accepteras i bilagan till biträdesavtalet. Biträdet underrättar PUA inom 24 timmar.
+**Planens standardantagande.** Kraven accepteras i bilagan till biträdesavtalet. Biträdet underrättar PUA inom den tidsfrist bilagan anger, och till dess utan onödigt dröjsmål och högst inom 24 timmar.
 
 **Behövs senast.** G3.
 
@@ -568,8 +570,8 @@ Delfrågor:
 
 **Källor att kontrollera.**
 
-- Etikprövningslagen 2 § — EXT — verifieras mot primärkälla; finns inte i SRC-LAW-01:s lista.
-- GDPR art. 26, 38.6 och 39 (SRC-LAW-02) — EXT — verifieras mot primärkälla. Art. 4.7 finns inte i SRC-LAW-02:s lista.
+- Etikprövningslagen 2 § (SRC-LAW-01) — EXT — verifieras mot primärkälla.
+- GDPR art. 4.7, 26, 38.6 och 39 (SRC-LAW-02) — EXT — verifieras mot primärkälla.
 - EDPB Guidelines 1/2026 (SRC-GUIDE-09) — EXT; remissutkast.
 - OSL 24 kap. 8 § (SRC-LAW-04) — EXT — verifieras mot primärkälla.
 - Uppgiften om delat huvudmannaskap för Centrum för psykiatriforskning — EXT; ej i källregistret.
@@ -598,7 +600,7 @@ Delfrågor:
 
 **Källor att kontrollera.**
 
-- GDPR art. 28 (SRC-LAW-02) — EXT — verifieras mot primärkälla. Art. 4.7 finns inte i SRC-LAW-02:s lista.
+- GDPR art. 4.7 och 28 (SRC-LAW-02) — EXT — verifieras mot primärkälla.
 - Lagen (2022:482) om elektronisk kommunikation (SRC-LAW-12) — INT (Egenvårds DPIA R13); primärtexten är inte kontrollerad.
 - OSL 10 kap. 2 a § (SRC-LAW-17); lag (2020:914) (SRC-LAW-18) — EXT — verifieras mot primärkälla.
 - Egenvårds DPIA v2.4, R13 (SRC-EGV-05) — INT.
@@ -663,7 +665,7 @@ Delfrågor:
 5. **JF-16 — 46elks**, före undertecknat avtal.
 6. **JF-14 — Object Lock**, före undertecknat backupavtal.
 7. **JF-09 — cybersäkerhetslagen**, före undertecknad bilaga till biträdesavtalet.
-8. **JF-07 — delen om personer som inte deltar** (rekommendation, eftersom sådana uppgifter samlas från pilotens start).
+8. **JF-07 — delen om personer som inte deltar**: gallringsbeslut, eller informationstexter som anger att uppgifterna sparas tills gallring har beslutats (planen §6).
 
 **Senare (G4–G7):** JF-07 (arkivformat och övriga gallringsbeslut, G4); JF-10 (annonsering i RCT:n, G4); omverifiering enligt JF-05 av 16–19 §§ för RCT:n (G4).
 
@@ -673,13 +675,13 @@ Ingen källa nedan är verifierad mot primärtext. Verifieringen görs i WP19-T0
 
 | Källa | Frågor | Status |
 |---|---|---|
-| Etikprövningslagen (2003:460) 4, 6 a, 16–19 §§; SFS 2026:1229 med övergångsbestämmelser (SRC-LAW-01); prop. 2025/26:260 | JF-05, JF-06, JF-13 | EXT — verifieras mot primärkälla |
-| GDPR art. 5.1 e, 6.1 e, 6.3, 8, 9.2 j, 12–15, 17.3 b, 17.3 d, 20, 21.6, 26, 28, 32, 33, 38.6, 39, 89 (SRC-LAW-02) | JF-02, JF-03, JF-05, JF-06, JF-07, JF-08, JF-09, JF-10, JF-14, JF-15, JF-16 | EXT — verifieras mot primärkälla; art. 8 finns inte i SRC-LAW-02:s lista |
+| Etikprövningslagen (2003:460) 2, 4, 6 a, 16–19 §§; SFS 2026:1229 med övergångsbestämmelser (SRC-LAW-01); prop. 2025/26:260 | JF-05, JF-06, JF-13, JF-15 | EXT — verifieras mot primärkälla |
+| GDPR art. 4.7, 5.1 e, 6.1 e, 6.3, 8, 9.2 j, 12–15, 17.3 b, 17.3 d, 20, 21.6, 26, 28, 32, 33, 38.6, 39, 89 (SRC-LAW-02) | JF-02, JF-03, JF-05, JF-06, JF-07, JF-08, JF-09, JF-10, JF-14, JF-15, JF-16 | EXT — verifieras mot primärkälla; art. 8 finns inte i SRC-LAW-02:s lista |
 | Dataskyddslagen (2018:218) 1 kap. 7 §, 3 kap. 6 § (SRC-LAW-03) | JF-06, JF-07 | EXT — verifieras mot primärkälla |
 | OSL (2009:400) 24 kap. 8 § (SRC-LAW-04) | JF-02, JF-03, JF-04, JF-06, JF-15 | EXT — verifieras mot primärkälla |
-| Arkivlagen (1990:782); BG-plan Forskningsverksamhet v2.0 (SRC-LAW-05) | JF-06, JF-07, JF-14 | EXT — verifieras mot primärkälla |
+| Arkivlagen (1990:782); BG-plan Forskningsverksamhet v2.0; Regionarkivets vägledning; KI:s dokumenthanteringsplan (SRC-LAW-05) | JF-06, JF-07, JF-14 | EXT — verifieras mot primärkälla; KI:s plan verifieras mot gällande version |
 | DOS-lagen (2018:1937) (SRC-LAW-06) | JF-12 | EXT — verifieras mot primärkälla |
-| Patientdatalagen (2008:355) 3 kap. 1 och 3 §§ (SRC-LAW-07); 3 kap. 17 § | JF-01 | EXT — verifieras mot primärkälla; 3 kap. 17 § finns inte i SRC-LAW-07:s lista |
+| Patientdatalagen (2008:355) 3 kap. 1 och 3 §§ och prop. 2007/08:126 (SRC-LAW-07); 3 kap. 17 § | JF-01 | EXT — verifieras mot primärkälla; 3 kap. 17 § finns inte i SRC-LAW-07:s lista |
 | HSLF-FS 2016:40 (SRC-LAW-11) | JF-01 | INT |
 | Lagen (2022:482) om elektronisk kommunikation (SRC-LAW-12) | JF-16 | INT; primärtexten inte kontrollerad |
 | Cybersäkerhetslagen (2025:1506); NIS2-direktivet (EU) 2022/2555 (SRC-LAW-13) | JF-09 | EXT — verifieras mot primärkälla |
@@ -689,16 +691,19 @@ Ingen källa nedan är verifierad mot primärtext. Verifieringen görs i WP19-T0
 | OSL 10 kap. 2 a § och 12 kap. 2 § (SRC-LAW-17) | JF-02, JF-03, JF-16 | EXT — verifieras mot primärkälla |
 | Lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter (SRC-LAW-18) | JF-02, JF-16 | EXT — verifieras mot primärkälla |
 | Tryckfrihetsförordningen 2 kap. (SRC-LAW-19) | JF-02, JF-06, JF-07, JF-14 | EXT — verifieras mot primärkälla |
+| Högskolelagen (1992:1434) 1 kap. 2 § (SRC-LAW-20) | JF-06 | EXT — verifieras mot primärkälla |
+| Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (SRC-LAW-21) | JF-06 | EXT — verifieras mot primärkälla; ordalydelsen ej verifierad |
 | EPM:s vägledning (SRC-GUIDE-03) | JF-04, JF-05, JF-11 | EXT — verifieras mot primärkälla |
 | IMY:s förteckning enligt art. 35.4 (SRC-GUIDE-04) | JF-06 | EXT — verifieras mot primärkälla |
 | EDPB Guidelines 1/2026 (SRC-GUIDE-09) | JF-06, JF-15 | EXT; remissutkast |
 | EU-domstolens mål C-210/16, C-40/17 och C-184/20 (SRC-GUIDE-11) | JF-06, JF-10 | EXT — verifieras mot primärkälla |
+| SOU 2023:76 (SRC-GUIDE-12) | JF-01, JF-03 | EXT — verifieras mot primärkälla |
+| eSam:s vägledning om utkontraktering och sekretess (SRC-GUIDE-13) | JF-02 | EXT; titel och version ska verifieras |
 | OSL 10 kap., övriga sekretessbrytande bestämmelser (nöd, anmälningsskyldighet) | JF-03, JF-04 | EXT; vilka bestämmelser som är tillämpliga är inte fastställt |
-| Etikprövningslagen 2 § och 4 a §; GDPR art. 4.7, 6.1 d och 9.2 c | §1, JF-03, JF-15, JF-16 | EXT; finns inte i SRC-LAW-01:s respektive SRC-LAW-02:s lista (4 a § citeras i RDR-01) |
+| Etikprövningslagen 4 a §; GDPR art. 6.1 d och 9.2 c | §1, JF-03 | EXT; finns inte i SRC-LAW-01:s respektive SRC-LAW-02:s lista (4 a § citeras i RDR-01) |
 | Lag (2021:600) med kompletterande bestämmelser till EU:s förordning om medicintekniska produkter (SRC-LAW-09) | §1 | EXT — verifieras mot primärkälla |
-| SOU 2023:76; prop. 2007/08:126; prop. 2024/25:19 (uppgiften om 70 år) | JF-01, JF-02, JF-03 | EXT — verifieras mot primärkälla; ej i källregistret |
-| Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § | JF-06 | EXT; ordalydelsen ej verifierad; ej i källregistret |
-| eSam:s vägledning om röjande; Region Skånes vägledning; Regionarkivets vägledning; KI:s dokumenthanteringsplan; SUHF REK 2022:1; Diggs vägledning; EN 301 549; IMY:s vägledning om forskning och samtycke; uppgiften om delat huvudmannaskap för Centrum för psykiatriforskning | JF-01, JF-02, JF-06, JF-07, JF-12, JF-15 | EXT; ej i källregistret |
+| Prop. 2024/25:19 (uppgiften om 70 år) | JF-02 | EXT — verifieras mot primärkälla; ej i källregistret |
+| Region Skånes vägledning; SUHF REK 2022:1; Diggs vägledning; EN 301 549; IMY:s vägledning om forskning och samtycke; uppgiften om delat huvudmannaskap för Centrum för psykiatriforskning | JF-01, JF-06, JF-07, JF-12, JF-15 | EXT; ej i källregistret |
 | OSL 2 kap. 1 § och 12 kap. om vårdnadshavare; definitionerna i hälso- och sjukvårdslagen och patientsäkerhetslagen (2010:659); föräldrabalken; patientskadelagen (1996:799); diskrimineringslagen (2008:567); den allmänna nödrätten | JF-01, JF-02, JF-03, JF-05, JF-11, JF-12 | ej i källregistret — ledtrådar för juristen; verifieras före användning |
 | Egenvårds DPIA v2.4, R13 (SRC-EGV-05) | JF-16 | INT |
 | Ansökan Dnr 20260248 (SRC-APP-03, -06, -07, -15, -20, -22, -23, -24, -25) | flera | INT |
@@ -740,7 +745,7 @@ Fälten fylls i endast av de namngivna personerna. Utvecklingsverktyget fyller a
 | J-20 | Svarsregistret i §5: vem som besvarat varje fråga, datum och slutsats | §5 | Juristen och dataskyddsombudet | Per fråga, enligt §6 |
 | J-21 | Verifiering av EXT-källor mot primärtext, med namn och datum | REQ-DOC-005; WP19-T01 | Namngiven person hos forskningshuvudmannen | Före respektive grind |
 | J-22 | Tillägg i källregistret (traceability-matrix §2.2) av hänvisningarna märkta "ej i källregistret" (§7), eller strykning här | §5, §7 | Implementeraren (utkast), PI (godkänner) | Före utskick |
-| J-23 | KI:s rättsliga grund för behandlingen, om KI blir PUA | JF-06 | KI | G2 |
+| J-23 | Bedömd grund enligt art. 6.3 för regionen respektive KI (källregistrets kandidater: SRC-LAW-21 och SRC-LAW-20) | JF-06 | Region Stockholm; KI om KI blir PUA | G2 |
 | J-24 | Om forskningshuvudmannens egen it-organisation kan driva systemet | Q-26; JF-02, JF-08 | PUA | G0 |
 | J-25 | PI:s beslut om språkkriteriet (endast svenska) och dess motivering | Q-15; JF-12 | PI | G2 |
 | J-26 | Behörig företrädare för PUA enligt delegationsordningen (namn, befattning, referens till delegationen) för RDR-11, -15, -18 och -21 och för beställningen | JF-15 c; §5, §8 | PUA | G0 |
@@ -751,4 +756,4 @@ Fälten fylls i endast av de namngivna personerna. Utvecklingsverktyget fyller a
 | Datum | Version | Ändring |
 |---|---|---|
 | 2026-12-10 | 0.1 | Första utkast: 16 frågor för juridisk bedömning (JF-01–JF-14 enligt genomförandeplanen och RDR:erna, JF-15 och JF-16 tillagda), med svarsregister och prioritering per grind. Bygger på RDR v0.3 och källregistret med SRC-LAW-13–19 och SRC-GUIDE-10–11. |
-| 2026-12-10 | 0.1 | Granskning: påståenden utan stöd i planen ströks eller mildrades (journalmodulens tidplan, arbetsinsats för vårdnadshavarvägen, "upphandlande myndighet", testbarhet av BankID-steget); undantagen i systemets avgränsning (RDR-08, STOPP-bekräftelse, kvittens) lades till; huvudnyckeln på maskinen lades in i JF-02 c; finansiären lades till i JF-02 b; övergångsregeln enligt sökutdrag och 6 a § preciserades i JF-05; källstatus kompletterades (4 a §, lag 2021:600, PDL 3 kap. 17 §, IMY:s vägledning); förkortningar och EXT-kortform förklarades; J-27 tillkom. |
+| 2026-12-10 | 0.1 | Granskning: påståenden utan stöd i planen ströks eller mildrades (journalmodulens tidplan, arbetsinsats för vårdnadshavarvägen, "upphandlande myndighet", testbarhet av BankID-steget); undantagen i systemets avgränsning (RDR-08, STOPP-bekräftelse, kvittens) lades till; huvudnyckeln på maskinen lades in i JF-02 c; finansiären lades till i JF-02 b; övergångsregeln enligt sökutdrag och 6 a § preciserades i JF-05; källstatus kompletterades (4 a §, lag 2021:600, PDL 3 kap. 17 §, IMY:s vägledning); förkortningar och EXT-kortform förklarades; J-27 tillkom. Därefter anpassat till samtidigt uppdaterade styrdokument: G0- och G3-kriterierna enligt planen §6, REQ-OPS-008:s tidsfrist, planen §9.2 och REQ-ENR-004 om akut risk, G3-kravet om personer som inte deltar, och källregistrets nya poster SRC-LAW-20, SRC-LAW-21, SRC-GUIDE-12 och SRC-GUIDE-13 samt utvidgade SRC-LAW-01, -02, -05 och -07. |
