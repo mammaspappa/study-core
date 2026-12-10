@@ -3,7 +3,7 @@
 **Version:** 0.2 (DRAFT — prepared by Claude Code; not verified by any human)
 **Date:** 2026-12-10
 **Owner:** the named human verifier(s) that the forskningshuvudman appoints (WP19-T01; G0 FH-09). None is appointed yet.
-**Binds to:** `traceability-matrix.md` v0.6 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
+**Binds to:** `traceability-matrix.md` v0.7 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
 
 ## 1. What this checklist is
 

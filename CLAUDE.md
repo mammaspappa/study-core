@@ -53,5 +53,10 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
 - Swedish participant text uses correct diacritics (å, ä, ö). A lint enforces this.
 - Participant-facing text you write is a placeholder prefixed `[PLATSHÅLLARE]`.
 - An unapproved RDR blocks only `implemented` and enabling a function outside dev/CI (playbook §2.8).
-- **Regulatory questions are settled by `docs/regulatory/design-basis-method.md`** (owner directions 2026-12-10). The order is: practice that is no less strict; then the stricter reading, if the change is minor; then robust design; then lenient practice, shown openly; then ask. Record every such choice as a `proposed` entry in `docs/regulatory/design-basis-register.md` in the same PR (playbook §2.9). Only the owner adopts an entry, and only a named human of the forskningshuvudman or the controller confirms one.
+- **Regulatory questions are proposed, recorded, and never decided for the controller** (owner directions 2026-12-10; playbook §2.9).
+  - Follow `docs/regulatory/design-basis-method.md`: the first step of its §3 order that applies (settled; practice no less strict; the stricter reading only if all five criteria of its §4 hold; robust design; a lenient practice put to the controller; ask).
+  - Tripwires, change classes and the archive check still apply.
+  - Record every such choice as a `proposed` entry in `docs/regulatory/design-basis-register.md` in the same PR.
+  - The owner adopts an entry for development and CI only. The controller-side role for each framework confirms it before production, never the DPO.
+  - Until confirmation, no REQ row citing the entry is `implemented`, and its function stays off outside dev and CI.
 - Check `git branch --show-current` before every commit or push, and chain commands with `&&`.

@@ -107,13 +107,34 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - the plan v0.8 (§4 pt 8, §13, WP00);
   - the matrix v0.7 (REQ-DOC-010; 190 REQs);
   - the RDRs v0.8 (rule 5);
-  - the playbook v0.6 (§2 pt 9, §8);
+  - the playbook v0.6 (§2.9, §8);
   - the G0 pack v0.4 (§8);
   - `CLAUDE.md`.
 
   The design simplification analysis (workflow run wf_49e893ec-6e7) was stopped before its completeness check so that the owner's direction of the same day (stricter reading by design) could be applied. A follow-up run applies the direction; every agent result of both runs is kept in `evidence/2026-12-10-design-simplification-analysis/`. No VER, approval or sign-off field was filled in, and `docs/gates.json` and `docs/regulatory/rdr-01-status.json` are unchanged.
 
+- **2026-12-10** — The design basis method, register and guard were reviewed adversarially through three lenses (inquiry readiness; legal accuracy and roles; guard strength and consistency), each with a refuting verifier (workflow run wf_6cbe854f-091). The verifiers upheld all 48 findings: 37 in full and 11 in part. Fixes, keeping the version numbers with review history rows:
+  - **Who decides.** The developer proposes and the owner adopts for the build only. The controller confirms by framework role (never the DPO), with a production gate that mirrors the RDR rule. Q rows and JF legal opinions stay with the forskningshuvudman.
+  - **Change control.** Tripwires, change classes and the archive check apply under every step.
+  - **Worked example corrected.** It now covers T13, the archive check, the minimisation conflict and the point of no return.
+  - **Delivery.** The register goes to the controller as PDF/A at each gate and into the archive package (RDR-18 pt 8). Revisit triggers are checked at each gate (WP19-T17; playbook §6).
+  - **Guard rewritten.** The guard now ties adoption to a dated owner direction naming the entry, and confirmation to controller-side roles. It requires "yes" to all five criteria and a cost within 3 PD, and requires evidence that exists, is dated, is quoted and names its checker. It also checks back-citations from REQ rows and RDRs, the lifecycle and cycles, and REQ rows that must wait for confirmation.
+  - **Records.** Your direction on practice and budget is recorded verbatim above, and the Swedish summary is now faithful to the English.
+
+  Parts of three proposed fixes were rejected: an IPS history row for a Binds-to change (not the practice here), a sub-question regex (it would have broken valid JF-02 (i) citations), and a "within scope: yes/no" field (that is the PI's assessment, not the drafter's). See the decision entry "Owner decision needed (design basis)".
 ## Issues / decisions
+
+- 2026-12-10 — **Owner decision needed (design basis).** Two things in `regulatory/design-basis-method.md` were drafted by Claude Code and still need the owner's adoption before any register entry can rest on them:
+  1. **The five working criteria and the threshold of about 3 person-days** for the stricter reading (method §4).
+  2. **Who decides** (method §2, §6, §7):
+     - the developer proposes;
+     - the owner adopts an entry for development and CI only;
+     - the controller-side role for each framework confirms an entry before production: the authorised representative for GDPR, the arkivansvarig for archives, the registrator or the authorised representative for OSL and TF, and the PI for the scope of the ethics approval and plan §15 Q rows. The DPO is consulted and never confirms;
+     - no REQ row citing an entry is set to `implemented`, and no function shaped by it is enabled outside dev and CI, before confirmation.
+
+  Recommended: adopt both as written. Until then, an entry may be proposed but not adopted.
+
+- 2026-12-10 — **Owner direction (practice and budget).** The owner's words: "Not to question the results of your work, but it seems a bit excessive. As an example The list of JF:s is very long and contains a lot of subquestions. Without starting any major work, would it be feasible to assume some answers? Remember this is a small project with a limited budget, some corners might have to be cut, needless debate of regulations need to be avoided. Perhaps answers can be found by looking at what is being done already." The owner then asked for a thorough analysis before anything is cut, covering all fields that affect the design (the design simplification analysis). This direction is the basis for the practice steps of `regulatory/design-basis-method.md` §3.
 
 - 2026-12-10 — **Owner direction (document the design basis).** The owner's words: "All these considerations: leaning on practice and defaulting to stricter if implication small, should be documented, so that any inquiry post design can be adequately answered."
 
@@ -133,7 +154,12 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
     - who confirmed it.
   - **The guard,** REQ-DOC-010 (`tests/docs/design-basis.test.ts`).
 
-  Status rules: Claude Code drafts entries as `proposed`. Only the owner adopts an entry, by a direction recorded here that names the DBR IDs. Only a named human of the forskningshuvudman or the controller confirms one.
+  Status rules (revised after review, 2026-12-10):
+  - Claude Code drafts entries as `proposed`.
+  - The owner adopts an entry for development and CI only, by an owner direction recorded here, dated and naming the DBR IDs.
+  - The controller-side role for each framework confirms an entry. The DPO never confirms.
+  - No REQ row citing an entry is `implemented`, and no function shaped by it runs outside dev and CI, before confirmation.
+  - The register goes to the controller as PDF/A at each gate.
 
   The register has no entries yet. The first entries will come from the design simplification analysis, once the owner has decided which proposals to adopt.
 
@@ -153,6 +179,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   5. **The adopted reading is recorded** as an assumption ("stricter reading adopted by design"), so it can be relaxed later.
 
   The rule cuts both ways. Where an item was closed by assuming the lenient reading, and the stricter reading meets the criteria above, the stricter reading is adopted instead. The design simplification analysis applies the rule in a follow-up pass before its final report.
+
+  **Canonical wording.** After the review of 2026-12-10, `regulatory/design-basis-method.md` §4 is the canonical wording of these criteria. It elaborates them: a definition of "stricter", more conflict pairs, no new data item about any data subject, tripwires, and the point of no return. The wording above is kept as first recorded. The criteria await the owner's adoption (see "Owner decision needed (design basis)" above).
 
 - 2026-12-10 — **Open from the CONSORT-EHEALTH check.** WP16-T02 and RDR-18 pt 2 now export withdrawal, pause and reinstatement events (RDR-15 pt 4), but no REQ row or test carries them yet; the proposed REQ-DAT-017 was not applied. Decide after the design simplification analysis (2026-12-10) whether REQ-DAT-013 absorbs them or a new row is needed. REQ-OPS-014 (an operator-kept incident and outage log, outside the system) was added by the same check and is also up for that analysis.
 
