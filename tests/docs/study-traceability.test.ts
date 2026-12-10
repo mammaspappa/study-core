@@ -6,6 +6,7 @@ import {
   checkOutboxVocabulary,
   checkRdrSources,
   checkSrcCoverage,
+  checkWatchList,
   checkWpStructure,
   expandReqRefs,
   extSources,
@@ -25,6 +26,12 @@ const plan = readRepoFile("docs/implementation-plan.md");
 const progress = readRepoFile("docs/progress.md");
 const adr = readRepoFile("docs/adr/2026-12-10-study-system-architecture.md");
 const rdr01Status = (JSON.parse(readRepoFile("docs/regulatory/rdr-01-status.json")) as { status: string }).status;
+
+/** Source rows added in round 3 (2026-12-10): SRC-LAW-22…28 and SRC-GUIDE-14…23. */
+const ROUND3_SRC = [
+  ...[22, 23, 24, 25, 26, 27, 28].map((n) => `SRC-LAW-${n}`),
+  ...[14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((n) => `SRC-GUIDE-${n}`),
+];
 
 describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () => {
   it("REQ-DOC-001: the real plan set satisfies rules 1–5, 7, 8 and plan ↔ matrix consistency", () => {
@@ -77,10 +84,21 @@ describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () 
   });
 
   it("REQ-DOC-001: the matrix has the expected registers", () => {
-    expect(parseReqRows(matrix).length).toBeGreaterThanOrEqual(183);
+    expect(parseReqRows(matrix).length).toBeGreaterThanOrEqual(188);
     expect(tableIds(matrix, /RC-\d\d/).length).toBe(28);
     expect(tableIds(matrix, /BL-\d\d/).length).toBe(41);
     expect(parseWpTraces(plan).size).toBe(21);
+  });
+
+  it("REQ-DOC-001: the source register holds the round-3 rows", () => {
+    expect(tableIds(matrix, /SRC-[A-Z]+-\d\d/)).toEqual(expect.arrayContaining(ROUND3_SRC));
+  });
+
+  it("REQ-DOC-001: the round-3 source check flags a missing row (fixture)", () => {
+    const rows = ROUND3_SRC.filter((id) => id !== "SRC-LAW-25").map((id) => `| ${id} | x | y | EXT |`);
+    const ids = tableIds(rows.join("\n"), /SRC-[A-Z]+-\d\d/);
+    expect(ROUND3_SRC.filter((id) => !ids.includes(id))).toEqual(["SRC-LAW-25"]);
+    expect(() => expect(ids).toEqual(expect.arrayContaining(ROUND3_SRC))).toThrow();
   });
 
   it("REQ-DOC-001 REQ-DOC-005: EXT sources are listed so a gate review can see what is unverified", () => {
@@ -147,6 +165,64 @@ describe("REQ-DOC-001 REQ-DOC-005: RDR sources and approval table (traceability-
     expect(v[1]).toContain("RDR-12, -21 has entries but no controller signatory");
     const noColumn = table(["| — | — | — | — | — | — |"], "| RDR | Decision | PI (date) | Operator (date) | DPO consulted (date) | Notes |");
     expect(checkApprovalTable(noColumn)).toEqual(['Approval table: no header with a "Controller signatory" column']);
+  });
+});
+
+describe("REQ-DOC-005: regulatory watch list (traceability-matrix §2.4)", () => {
+  it("REQ-DOC-005: every watch-list row has a re-check date and a gate (traceability-matrix §2.4)", () => {
+    expect(checkWatchList(matrix)).toEqual([]);
+  });
+
+  const watch = (rows: string[]) =>
+    [
+      "### 2.4 Regulatory watch list",
+      "",
+      "| ID | Item | Status (2026-12-10) | Re-check on | Before gate | Action | SRC |",
+      "|---|---|---|---|---|---|---|",
+      ...rows,
+      "",
+      "## 3. Regulatory constraint register (RC)",
+      "",
+      "| W-09 | Outside §2.4 | x |  | none | y | z |",
+    ].join("\n");
+  const w = (id: string, date: string, gate: string) => `| ${id} | Item | Pending | ${date} | ${gate} | Re-check | SRC-LAW-01 |`;
+
+  it("REQ-DOC-005: accepts a consistent watch-list fixture", () => {
+    const rows = [
+      w("W-01", "2027-01-15", "G2, G4"),
+      w("W-02", "Monthly", "M-DPIA, G3"),
+      w("W-03", "2027-06-01", "G2b"),
+      w("W-04", "Every annual review", "Annual review"),
+    ];
+    expect(checkWatchList(watch(rows))).toEqual([]);
+  });
+
+  it("REQ-DOC-005: flags a watch row with no date, no gate, a duplicate ID or a gap (fixture)", () => {
+    const rows = [
+      w("W-01", "2027-01-15", "G2"),
+      w("W-02", "", "G3"),
+      w("W-03", "—", "G4"),
+      w("W-03", "2027-03-01", "G5"),
+      w("W-05", "2027-03-01", "before the RCT"),
+      w("W-06", "2027-03-01", "G8"),
+    ];
+    expect(checkWatchList(watch(rows))).toEqual([
+      'traceability-matrix §2.4 W-02: empty "Re-check on" cell',
+      'traceability-matrix §2.4 W-03: empty "Re-check on" cell',
+      "traceability-matrix §2.4 W-03: duplicate watch-list row ID",
+      'traceability-matrix §2.4 W-05: "Before gate" cell "before the RCT" names no gate (G0…G7, G2b, M-DPIA) or annual review',
+      'traceability-matrix §2.4 W-06: "Before gate" cell "G8" names no gate (G0…G7, G2b, M-DPIA) or annual review',
+      "traceability-matrix §2.4: watch-list row W-04 is missing",
+    ]);
+  });
+
+  it("REQ-DOC-005: flags a missing §2.4 section or a table without the Re-check on and Before gate columns (fixture)", () => {
+    const msg = "traceability-matrix §2.4: no watch-list table with Re-check on and Before gate columns";
+    expect(checkWatchList("### 2.3 Baseline\n\n| ID | x |\n|---|---|\n| W-01 | y |\n")).toEqual([msg]);
+    const noGate = "### 2.4 Regulatory watch list\n\n| ID | Item | Re-check on | Action |\n|---|---|---|---|\n| W-01 | x | 2027-01-15 | y |\n";
+    expect(checkWatchList(noGate)).toEqual([msg]);
+    const tableAfter = `### 2.4 Regulatory watch list\n\nNo table here.\n\n### 2.5 Next\n\n${watch([w("W-01", "2027-01-15", "G2")]).split("\n").slice(2).join("\n")}`;
+    expect(checkWatchList(tableAfter)).toEqual([msg]);
   });
 });
 

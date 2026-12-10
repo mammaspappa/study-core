@@ -28,8 +28,8 @@ const matrix = readRepoFile("docs/traceability-matrix.md");
 const rdrIds = new Set(parseRdrStatuses(rdrDoc).keys());
 
 describe("REQ-MDR-004: intended-purpose-statement §3 function rows", () => {
-  it("REQ-MDR-004: (a) IPS §3 has unique rows F-01…F-30, every cell filled, valid tiers and existing RDRs", () => {
-    expect(checkIpsFunctions(ips, rdrIds)).toEqual([]);
+  it("REQ-MDR-004: (a) IPS §3 has unique rows F-01…F-31, every cell filled, valid tiers and existing RDRs", () => {
+    expect(checkIpsFunctions(ips, rdrIds, 31)).toEqual([]);
   });
 
   it("REQ-MDR-004: (b) IPS §2 lists every tier-A and tier-B row and states the tier rule", () => {

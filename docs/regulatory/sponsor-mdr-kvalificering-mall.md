@@ -2,14 +2,14 @@
 
 - Titel: Sponsorns kvalificeringsbedömning enligt MDR (EU) 2017/745 — SMS-stöd för återhämtnings- och sömnvanor (Afa Dnr 20260248)
 - Dokumenttyp: MALL. Dokumentet är sponsorns (forskningshuvudmannens). Plattformsoperatören har bara tagit fram mallen.
-- Version: 0.1 (UTKAST)
+- Version: 0.2 (UTKAST)
 - Datum: 2026-12-10
 - Status: utkast — ej godkänt
-- Ägare/undertecknare: Ägare är forskningshuvudmannen [ATT FYLLA I: F-01]. Undertecknas av forskningshuvudmannens företrädare och av ansvarig forskare (PI) Martin Kraepelien. Mallen är framtagen av plattformsoperatören (Q-03) med Claude Code som skrivhjälp. Operatören undertecknar inte och tar inte ställning i sakfrågan.
+- Ägare/undertecknare: Ägare är forskningshuvudmannen [ATT FYLLA I: MK-01]. Undertecknas av forskningshuvudmannens företrädare och av ansvarig forskare (PI) Martin Kraepelien. Mallen är framtagen av plattformsoperatören (Q-03) med Claude Code som skrivhjälp. Operatören undertecknar inte och tar inte ställning i sakfrågan.
 - Hör till: Afa Dnr 20260248
-- Spårbarhet: RDR-01 (detta dokument genomför RDR-01; arbetsuppgift WP19-T03), RDR-02, RDR-03, RDR-04, RDR-05, RDR-06, RDR-07, RDR-08, RDR-09, RDR-10, RDR-11, RDR-12, RDR-13, RDR-14, RDR-15, RDR-16, RDR-17, RDR-18, RDR-20, RDR-22 · REQ-GOV-003, REQ-GOV-007, REQ-GOV-009, REQ-GOV-010, REQ-MDR-004, REQ-MDR-005, REQ-DOC-004, REQ-DOC-005, REQ-ELG-001, REQ-ELG-002, REQ-SCH-001, REQ-SCH-002, REQ-SCH-006, REQ-SCH-009, REQ-INT-004, REQ-INT-006, REQ-INT-007, REQ-FBK-001 … REQ-FBK-007, REQ-ASM-001 … REQ-ASM-008, REQ-SAF-001, REQ-SAF-002, REQ-RND-001 … REQ-RND-008 · RC-01, RC-03, RC-08, RC-09, RC-12, RC-13, RC-26, RC-27 · Q-01, Q-02, Q-03, Q-05, Q-06, Q-07, Q-07a, Q-08, Q-11, Q-13, Q-16, Q-18, Q-21, Q-25 · SRC-APP-04, SRC-APP-05, SRC-APP-06, SRC-APP-07, SRC-APP-10, SRC-APP-11, SRC-APP-12, SRC-APP-13, SRC-APP-14, SRC-APP-15, SRC-APP-16, SRC-APP-17, SRC-APP-18, SRC-APP-20, SRC-APP-21, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-APP-26, SRC-FLOW-01, SRC-LAW-01, SRC-LAW-08, SRC-LAW-09, SRC-LAW-14, SRC-GUIDE-01, SRC-GUIDE-02, SRC-GUIDE-08, SRC-GUIDE-10, SRC-GUIDE-11, SRC-SC-01, SRC-SC-02, SRC-PROT-01, SRC-FPI-01, SRC-REG-01 · BL-29 · RSK-01 · grindar G0, G1, G2, G4
+- Spårbarhet: RDR-01 (detta dokument genomför RDR-01; arbetsuppgift WP19-T03), RDR-02, RDR-03, RDR-04, RDR-05, RDR-06, RDR-07, RDR-08, RDR-09, RDR-10, RDR-11, RDR-12, RDR-13, RDR-14, RDR-15, RDR-16, RDR-17, RDR-18, RDR-20, RDR-22 · REQ-GOV-003, REQ-GOV-007, REQ-GOV-009, REQ-GOV-010, REQ-MDR-004, REQ-MDR-005, REQ-DOC-004, REQ-DOC-005, REQ-ELG-001, REQ-ELG-002, REQ-SCH-001, REQ-SCH-002, REQ-SCH-006, REQ-SCH-009, REQ-INT-004, REQ-INT-006, REQ-INT-007, REQ-FBK-001 … REQ-FBK-007, REQ-ASM-001 … REQ-ASM-008, REQ-SAF-001, REQ-SAF-002, REQ-RND-001 … REQ-RND-008 · RC-01, RC-03, RC-08, RC-09, RC-12, RC-13, RC-26, RC-27 · Q-01, Q-02, Q-03, Q-05, Q-06, Q-07, Q-08, Q-09, Q-11, Q-13, Q-16, Q-18, Q-21, Q-25, Q-29 · SRC-APP-04, SRC-APP-05, SRC-APP-06, SRC-APP-07, SRC-APP-10, SRC-APP-11, SRC-APP-12, SRC-APP-13, SRC-APP-14, SRC-APP-15, SRC-APP-16, SRC-APP-17, SRC-APP-18, SRC-APP-20, SRC-APP-21, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-25, SRC-APP-26, SRC-FLOW-01, SRC-LAW-01, SRC-LAW-08, SRC-LAW-09, SRC-LAW-14, SRC-GUIDE-01, SRC-GUIDE-02, SRC-GUIDE-08, SRC-GUIDE-10, SRC-GUIDE-14, SRC-GUIDE-16, SRC-GUIDE-23, SRC-SC-01, SRC-SC-02, SRC-PROT-01, SRC-FPI-01, SRC-REG-01 · BL-29 · RSK-01 · W-01, W-24, W-27 · grindar G0, G1, G2, G4, G5
 
-> **Läsanvisning.** Text markerad **Förslag** är operatörens förslag. Sponsorn prövar, ändrar eller stryker det. Fält markerade `[ATT FYLLA I: …]` fylls i av sponsorn och listas i sista avsnittet. Slutsatsen i §7 har inget förval.
+> **Läsanvisning.** Mallens fält heter MK-nn (före version 0.2 F-nn), så att de inte förväxlas med raderna F-nn i avsiktsförklaringens §3 (IPS-rad F-nn). Text markerad **Förslag** är operatörens förslag. Sponsorn prövar, ändrar eller stryker det. Fält markerade `[ATT FYLLA I: …]` fylls i av sponsorn och listas i sista avsnittet. Slutsatsen i §7 har inget förval.
 
 ---
 
@@ -22,20 +22,20 @@ Promemorian dokumenterar sponsorns bedömning av en fråga: är insatsen "SMS-st
 Svaret avgör vilken prövningsväg delstudierna tar (RDR-01, RC-27):
 
 - **Inte MDSW:** ordinarie etikprövning enligt lag (2003:460) om etikprövning av forskning som avser människor (SRC-LAW-01, EXT).
-- **MDSW:** klinisk prövning enligt MDR art. 82, med tillstånd enligt lag (2021:600) och ansökan via Läkemedelsverket (SRC-LAW-08, SRC-LAW-09, EXT). Se §7.
+- **MDSW:** MDR:s regler om kliniska prövningar i kapitel VI: i dag art. 82 med tillstånd enligt lag (2021:600) 2 kap. 6 § (undantagen från den vanliga etikprövningen genom etikprövningslagen 4 a § p. 2, med etisk granskning enligt lag (2021:603)); enligt förslaget till ändrad MDR, COM(2025) 1023, om det antas, art. 62 och 70 i ändrad lydelse (4 a § p. 1), med svenska följdändringar som ännu inte finns (lagstiftningsläget overifierat; W-01) (SRC-LAW-08, SRC-LAW-09, EXT). Se §7.
 
 ### 1.2 Vem som bestämmer
 
 - **Sponsorn bestämmer.** Det avsedda ändamålet bestäms av den som definierar och presenterar insatsen, alltså sponsorn (RDR-01; MDR art. 2.12, EXT). Läkemedelsverket skriver: "Det är tillverkarens ansvar att kvalificera och därefter klassificera sin programvara utifrån den medicintekniska lagstiftningen (MDR) och de vägledningar som finns" (SRC-GUIDE-02, INT). Citaten ur SRC-GUIDE-02 i denna promemoria kommer från ett svar på en informell vägledningsfråga om en annan, tidigare plattform (Terapistöd/Materialsystem). Svaret är allmän vägledning och ingen bedömning av denna insats.
 - **Operatören har bara tagit fram mallen.** RDR-01 (status `proposed`) förkastar uttryckligen att operatören kvalificerar insatsen (alternativ b). Operatören fyller inte i bedömningar, kryssar inte i någon slutsats och undertecknar inte.
-- **Operatörens eget intresse redovisas.** Studiesystemets egen ställning som icke medicinteknisk produkt förutsätter slutsats A (RDR-02 punkt 4; avsiktsförklaringen §4). Operatören har alltså ett intresse av utfallet. Mallen redovisar därför argument åt båda hållen, och sponsorn bör låta en person utan koppling till operatören granska den ifyllda promemorian [ATT FYLLA I: F-20] (jfr jävsfrågan i Q-21).
-- **Sakkunnig rådgivning.** Mallen ersätter inte sakkunnig regulatorisk eller juridisk rådgivning. Sponsorn avgör om sådan ska anlitas [ATT FYLLA I: F-24].
+- **Operatörens eget intresse redovisas.** Studiesystemets egen ställning som icke medicinteknisk produkt förutsätter slutsats A (RDR-02 punkt 4; avsiktsförklaringen §4). Operatören har alltså ett intresse av utfallet. Mallen redovisar därför argument åt båda hållen, och sponsorn bör låta en person utan koppling till operatören granska den ifyllda promemorian [ATT FYLLA I: MK-20] (jfr jävsfrågan i Q-21).
+- **Sakkunnig rådgivning.** Mallen ersätter inte sakkunnig regulatorisk eller juridisk rådgivning. Sponsorn avgör om sådan ska anlitas [ATT FYLLA I: MK-24].
 
 ### 1.3 Vad promemorian omfattar
 
-- **Omfattas:** insatsen i pilotstudien (cirka 20 deltagare) och i den randomiserade studien (160 deltagare), båda inom projektet 2027-01-01 → 2030-01-01 (SRC-APP-11, SRC-APP-17, SRC-APP-18). Vilka etikansökningar promemorian bifogas eller hänvisas till: [ATT FYLLA I: F-02] (Q-01).
+- **Omfattas:** insatsen i pilotstudien (cirka 20 deltagare) och i den randomiserade studien (160 deltagare), båda inom projektet 2027-01-01 → 2030-01-01 (SRC-APP-11, SRC-APP-17, SRC-APP-18). Vilka etikansökningar promemorian bifogas eller hänvisas till: [ATT FYLLA I: MK-02] (Q-01).
 - **Omfattas inte:**
-  - Fokusgruppen. Förutsättningen är att ingen del av insatsen används på deltagarna där; enligt planen visas bara statiska prototyper och inga deltagaruppgifter finns i systemet (plan §6, G2b). [ATT FYLLA I: F-22 bekräftelse.]
+  - Fokusgruppen. Förutsättningen är att ingen del av insatsen används på deltagarna där; enligt planen visas bara statiska prototyper och inga deltagaruppgifter finns i systemet (plan §6, G2b). [ATT FYLLA I: MK-22 bekräftelse.]
   - Användning efter projektet. Ansökan beskriver sådan användning på s. 4, 7, 8 och 9. Om metoden senare tillhandahålls arbetsgivare eller företagshälsovård krävs en ny kvalificering av den som då tillhandahåller den.
 - **Förhållandet till studiesystemets avsiktsförklaring.** Studiesystemets egna funktioner kvalificeras i `intended-purpose-statement.md` (SRC-SC-01). Den här promemorian bedömer *insatsen*, alltså det som levereras genom funktionerna. Båda bedömningarna måste hålla samtidigt (RDR-02 punkt 4).
 
@@ -44,7 +44,7 @@ Svaret avgör vilken prövningsväg delstudierna tar (RDR-01, RC-27):
 | När | Vad | Källa |
 |---|---|---|
 | G0 (mål 2027-01-31) | Utkast ifyllt av sponsorn | Plan §6 |
-| G1 (mål 2027-02-15) | Preliminär ståndpunkt, undertecknad. Planens §6 nämner inte detta steg; hur det samordnas med RDR-01 avgör sponsorn [ATT FYLLA I: F-25] | RDR-01 alternativ (c) |
+| G1 (mål 2027-02-15) | Preliminär ståndpunkt (inte MDSW, provisorisk), undertecknad av PI för forskningshuvudmannens räkning; en människa sätter `rdr-01-status.json` till `preliminary-not-MDSW` (planen §6 G1; RDR-01) [ATT FYLLA I: MK-25] | RDR-01 alternativ (c) |
 | Före pilotens etikansökan, senast G2 (mål 2027-03-31) | Slutlig, undertecknad version. Slutsats B betyder STOPP | REQ-GOV-007, RC-27, plan §6 |
 | Före RCT-ansökan (G4) | Omprövning, se §7.3 | Förslag; jfr RDR-01 "Revisit if" |
 | Vid varje ändring av avsett ändamål, påståenden, målgrupp, innehåll eller funktioner | Omprövning; ändringen är Kritisk-Studie (plan §13) | RDR-01 "Revisit if", RC-26 |
@@ -56,23 +56,23 @@ Efter undertecknandet gäller följande:
 - Den undertecknade versionen sparas som PDF i `docs/evidence/source-documents/` med SHA-256, på samma sätt som ansökan.
 - Hashvärdet registreras på varje etikgodkännandepost (REQ-GOV-003).
 - Läkemedelsverket anger att tillverkarens motiverade resonemang "ska dokumenteras och sparas som en del i den regulatoriska produktdokumentationen" (SRC-GUIDE-02, INT). Operatörens förslag är att sponsorns studiedokumentation motsvarar detta i studien.
-- En människa, aldrig Claude Code, uppdaterar `docs/regulatory/rdr-01-status.json` med referens till den undertecknade promemorian. Filen tillåter värdena `none`, `preliminary-not-MDSW`, `final-not-MDSW` och `MDSW`. Enligt RDR-01 (status `proposed`) får värdet inte vara `none` efter G1. Om sponsorn godtar det, och vad en preliminär ståndpunkt måste innehålla, är inte beslutat [ATT FYLLA I: F-25].
+- En människa, aldrig Claude Code, uppdaterar `docs/regulatory/rdr-01-status.json` med referens till den undertecknade promemorian. Filen tillåter värdena `none`, `preliminary-not-MDSW`, `final-not-MDSW` och `MDSW`. Enligt RDR-01 (status `proposed`) får värdet inte vara `none` efter G1. Om sponsorn godtar det, och vad en preliminär ståndpunkt måste innehålla, är inte beslutat [ATT FYLLA I: MK-25].
 
 ### 1.5 Underlag
 
-Sponsorn fyller i vilka versioner bedömningen gäller [ATT FYLLA I: F-03].
+Sponsorn fyller i vilka versioner bedömningen gäller [ATT FYLLA I: MK-03].
 
 | Underlag | Version / SHA-256 | Status |
 |---|---|---|
 | Afa-ansökan Dnr 20260248 (12 s.) | `7bba1fdde9f7bf04621f858bbe00086977e481811ed7f5c4578c053ca9014f27` | Beviljad (INT) |
 | Bilaga "Studiedesign RCT" (SRC-FLOW-01) | `d70ed334c1691fd9056754c733d9ac9ae1e4dd75bf4c5e8d824abe0b76b532a8` | INT |
-| Forskningsplan / protokoll (SRC-PROT-01) | [ATT FYLLA I: F-03] | PEND |
-| Forskningspersonsinformation, vuxen och ung (SRC-FPI-01) | [ATT FYLLA I: F-03] | PEND |
-| Annonser och rekryteringsmaterial (Q-16) | [ATT FYLLA I: F-03] | PEND |
-| Utkast till registerpost (SRC-REG-01, Q-18) | [ATT FYLLA I: F-03] | PEND |
-| Studiesystemets avsiktsförklaring (SRC-SC-01) | v0.1 (utkast 2026-12-10) eller senare | Utkast |
-| Systembeskrivning v1.0 (REQ-DOC-004) | [ATT FYLLA I: F-03] | PEND |
-| Innehållsrelease (checklista, SMS-mallar, målkatalog) | [ATT FYLLA I: F-03] | PEND |
+| Forskningsplan / protokoll (SRC-PROT-01) | [ATT FYLLA I: MK-03] | PEND |
+| Forskningspersonsinformation, vuxen och ung (SRC-FPI-01) | [ATT FYLLA I: MK-03] | PEND |
+| Annonser och rekryteringsmaterial (Q-16) | [ATT FYLLA I: MK-03] | PEND |
+| Utkast till registerpost (SRC-REG-01, Q-18) | [ATT FYLLA I: MK-03] | PEND |
+| Studiesystemets avsiktsförklaring (SRC-SC-01) | v0.3 (utkast 2026-12-10) eller senare | Utkast |
+| Systembeskrivning v1.0 (REQ-DOC-004) | [ATT FYLLA I: MK-03] | PEND |
+| Innehållsrelease (checklista, SMS-mallar, målkatalog) | [ATT FYLLA I: MK-03] | PEND |
 
 ### 1.6 Om källorna i promemorian
 
@@ -81,7 +81,7 @@ Sponsorn fyller i vilka versioner bedömningen gäller [ATT FYLLA I: F-03].
   - **EXT**: hämtad ur sekundärkälla eller sökextrakt.
   - **INT**: internt dokument.
   - **PEND**: dokumentet finns inte ännu.
-- **Ingen källa är VER.** Ingen källa har ännu kontrollerats mot primärtexten. En grind får inte passeras medan den vilar på en EXT-källa som ingen namngiven person har kontrollerat (REQ-DOC-005).
+- **Ingen källa är VER.** Ingen namngiven person har ännu kontrollerat någon källa mot primärtexten. Den 2026-12-10 sparades primärtexter och konsoliderade texter i `evidence/primary-sources/`, bland annat lag (2021:600), lag (2021:603), HSLF-FS 2021:32, domen i mål C-427/24 (SRC-GUIDE-16), kommissionens manual om gränsdragning och klassificering, version 5 (SRC-GUIDE-23), och checklistorna för CONSORT-C och SPIRIT-C (SRC-GUIDE-14). De är EXT tills en namngiven person har verifierat dem. En grind får inte passeras medan den vilar på en EXT-källa som ingen namngiven person har kontrollerat (REQ-DOC-005).
 - **Markeringen (EXT)** betyder här alltid "(EXT — verifieras mot primärkälla)". All text ur MDR och MDCG-vägledningar är EXT.
 - **Citatens form.** Engelska citat ur MDR och MDCG kommer från sökextrakt (`evidence/2026-12-09-codebase-mapping/reg-mdr-trial.md`). Svenska återgivningar är arbetsöversättningar, inte den officiella svenska lydelsen.
 - **Citat ur ansökan** återges ordagrant för att kunna analyseras. De är ansökans formuleringar, inte påståenden som denna promemoria gör. Sidnummer avser ansökans sidfot ("N av 12").
@@ -111,6 +111,7 @@ Avsnittet återger ansökans egna ord. Sammanfattningar står bara där ansökan
 - Bilagan "Studiedesign RCT" (SRC-FLOW-01): "Young people in retail with elevated levels of stress and sleep problems".
 - s. 6 (SRC-APP-20): rekrytering "via branschspecifika kanaler och samarbeten med arbetsmarknadens parter". Inför huvudstudien kompletteras detta med "riktad annonsering i sociala medier som frekventeras av målgruppen 16-25 år".
 - s. 2, Klassificeringar, fältet Målgrupper: "Arbetare i privat sektor" (inget eget SRC-id).
+- **Planens inriktning (inte ansökans ord).** Åldersspann (ägarens inriktning 2026-12-10): planen utgår från det godkända spannet 16–25 år, med 16–17-åringar (alternativ C). Detta är ägarens inriktning och ska bekräftas av PI för forskningshuvudmannens räkning vid G0; det är inte ett godkännande från PI eller sponsorn. Alternativ som övervägdes: A, 18–25 år i både piloten och RCT:n; B, 18–25 år i piloten och beslut vid G4; C, 16–25 år enligt den godkända ansökan. Alternativ A hade tagit bort mognadsbedömningen, ungdomstexterna, en eventuell väg via vårdnadshavare, skyldigheten att göra orosanmälan för deltagare under 18 år och punkterna i CONSORT-C och SPIRIT-C, men hade avvikit från den godkända ansökan (SRC-APP-10) och smalnat av målgruppen. Eftersom 16–17-åringar deltar gäller SPIRIT-C och CONSORT-C för protokoll och rapportering (SRC-GUIDE-14, EXT).
 
 ### 2.3 Insatsens innehåll
 
@@ -190,7 +191,7 @@ Detta är den planerade designen, inte ansökans ord. Den beskrivs i RDR-01 … 
   - Tre delar med frivilliga Ja/Nej-punkter och positionstext ("Dag 5 av 28"), plus ett statiskt eko av deltagarens valda mål.
   - Inga klockslag, ingen sömndagbok, ingen sömnrestriktion och ingen beräkning av sömnparametrar.
   - Inga antal, procent, serier eller framsteg visas.
-- **Återkoppling (RDR-05, RDR-07, RDR-16).** En namngiven studiekliniker skriver återkopplingen själv och skickar den med ett medvetet klick. Deltagaren får ett neutralt SMS med en läslänk. Ingen AI används. Om återkopplingen får innehålla individuella råd om sömnrestriktion är inte beslutat (RDR-16, Q-07a; se §4.4 och D-07).
+- **Återkoppling (RDR-05, RDR-07, RDR-16).** En namngiven studiekliniker skriver återkopplingen själv och skickar den med ett medvetet klick. Deltagaren får ett neutralt SMS med en läslänk. Ingen AI används. Om återkopplingen får innehålla individuella råd om sömnrestriktion är inte beslutat (RDR-16, Q-29; se §4.4 och D-07).
 - **Frågeformulär (RDR-08, RDR-09).** Svaren lagras som de avgavs, med koder för frågor och svarsalternativ. Ingen poäng, etikett eller gräns visas, med ett undantag (§4.6). Omutskick görs bara enligt protokollets fasta regel, efter bekräftelse av en människa.
 - **Säkerhetsrutinen (RDR-10, RDR-11).** Systemet visar alla inkomna underlag för studiepersonal i tidsordning, utan flaggor, rangordning eller larm som beror på innehållet. Den enda aviseringen är ett antal ärenden som väntat längre än rutinens tidsgräns, utan innehåll (RDR-10 punkt 3). Systemet övervakar inte deltagarna; det gör människor enligt en rutin. Kliniska bedömningar dokumenteras hos vårdgivaren, inte i studiesystemet (standardbeslut i väntan på rättsligt utlåtande, Q-08).
 - **Randomisering (RDR-14).** Systemet verkställer en lista som en oberoende statistiker har tagit fram.
@@ -207,12 +208,12 @@ Förslagen nedan beskriver insatsen som stöd för återhämtnings- och sömnvan
 
 | Fråga | Förslag (att pröva) | Spänning, se §3.3 | Sponsorns beslut |
 |---|---|---|---|
-| **För vad?** | Ett dagligt stöd via SMS under fyra veckor för att planera och genomföra återhämtningsaktiviteter, sömnvanor och ett självvalt vardagsmål. Stödet gäller vanor och välbefinnande i arbetslivet. Forskningsprojektet undersöker genomförbarhet och självskattade utfall: återhämtningsbeteenden, sömn, stress, avsikt att lämna yrket och sjukfrånvaro. Dessa är forskningsfrågor, inte stödets avsedda ändamål. | T-01 … T-07, T-12 | [ ] antas [ ] ändras [ ] kan inte antas (→ §7 B) — [ATT FYLLA I: F-05a] |
-| **På vem?** | Anställda i detaljhandeln, 16–25 år, som uppfyller protokollets inklusionskriterier [ATT FYLLA I: F-04] och inte uppfyller exklusionskriterierna. Bland exklusionskriterierna finns akut risk, som en delegerad kliniker eller PI bedömer efter samtycke, vid behörighetsbedömningen (RDR-12 punkt 5; RDR-10 punkt 4). Deltagarna är forskningspersoner i arbete, inte patienter som söker vård. 16–17-åringar ingår enligt RDR-13. | T-08 | [ ] antas [ ] ändras — [ATT FYLLA I: F-05b] |
-| **Av vem?** | Av deltagaren själv, med egen mobiltelefon och utan inloggning. Studiekliniker som PI har utsett, med registrerad legitimation, skriver personlig återkoppling två gånger i veckan enligt protokollets kalender (Q-13). Forskningspersonal sköter rekrytering, information, samtycke och uppföljning. | T-09 | [ ] antas [ ] ändras — [ATT FYLLA I: F-05c] |
-| **Hur?** | Ett SMS per dag i 28 dagar med en personlig länk till en checklista i tre delar (återhämtning, sömn, personligt mål) med frivilliga Ja/Nej-punkter. Länkarna är slumpmässiga 256-bitarsvärden som bara lagras som hashvärden och skickas över TLS. Klinikerns återkoppling kommer som ett neutralt SMS med länk. Frågeformulär vid start, efter 4 veckor och efter 3, 6 och 12 månader. Allt innehåll som skickas eller visas automatiskt är skrivet och godkänt av forskargruppen i förväg och är lika för alla. Klinikerns återkoppling är personlig och skrivs av klinikern (§4.4). Programvaran räknar inte fram, tolkar eller anpassar något utifrån svaren, med undantaget i §4.6 (§4). | T-05, T-06 | [ ] antas [ ] ändras — [ATT FYLLA I: F-05d] |
-| **I vilka situationer?** | Bara inom etikgodkända delstudier (pilot och RCT) under projekttiden 2027-01-01 → 2030-01-01. Deltagaren använder stödet i vardagen, utanför hälso- och sjukvården. Stödet är inte avsett för akuta lägen; varje deltagarsida har krisinformation (RDR-04, RDR-10). | T-11 | [ ] antas [ ] ändras — [ATT FYLLA I: F-05e] |
-| **Vilka avgränsningar?** | Stödet är inte avsett att diagnostisera, förebygga, övervaka, förutsäga, behandla eller lindra någon sjukdom, till exempel insomni, utmattningssyndrom, depression eller ångest. Det ersätter inte vård; den som behöver vård hänvisas till ordinarie vård eller företagshälsovård enligt säkerhetsrutinen (s. 1; RDR-10). Plattformens innehåll har ingen sömnrestriktion och inga individuella sömnparametrar (RDR-16). Om klinikerns återkoppling får innehålla individuella råd om sömnrestriktion avgörs i D-07 (RDR-16, Q-07a); är svaret ja, gäller inte denna avgränsning återkopplingen. Svaren tolkas inte, och ingen poäng visas för deltagare eller personal, med undantaget i §4.6 (RDR-08). Ingen AI används (RDR-07). Bedömningen gäller studien, inte användning efter projektet. Ytterligare avgränsningar: [ATT FYLLA I: F-04, t.ex. pågående behandling för sömnbesvär eller stress]. | T-03, T-05, T-07 | [ ] antas [ ] ändras [ ] kan inte antas (→ §7 B) — [ATT FYLLA I: F-05f] |
+| **För vad?** | Ett dagligt stöd via SMS under fyra veckor för att planera och genomföra återhämtningsaktiviteter, sömnvanor och ett självvalt vardagsmål. Stödet gäller vanor och välbefinnande i arbetslivet. Forskningsprojektet undersöker genomförbarhet och självskattade utfall: återhämtningsbeteenden, sömn, stress, avsikt att lämna yrket och sjukfrånvaro. Dessa är forskningsfrågor, inte stödets avsedda ändamål. | T-01 … T-07, T-12 | [ ] antas [ ] ändras [ ] kan inte antas (→ §7 B) — [ATT FYLLA I: MK-05a] |
+| **På vem?** | Anställda i detaljhandeln, 16–25 år, som uppfyller protokollets inklusionskriterier [ATT FYLLA I: MK-04] och inte uppfyller exklusionskriterierna. Bland exklusionskriterierna finns akut risk, som en delegerad kliniker eller PI bedömer efter samtycke, vid behörighetsbedömningen (RDR-12 punkt 5; RDR-10 punkt 4). Deltagarna är forskningspersoner i arbete, inte patienter som söker vård. 16–17-åringar ingår enligt RDR-13. | T-08 | [ ] antas [ ] ändras — [ATT FYLLA I: MK-05b] |
+| **Av vem?** | Av deltagaren själv, med egen mobiltelefon och utan inloggning. Studiekliniker som PI har utsett, med registrerad legitimation, skriver personlig återkoppling två gånger i veckan enligt protokollets kalender (Q-13). Forskningspersonal sköter rekrytering, information, samtycke och uppföljning. | T-09 | [ ] antas [ ] ändras — [ATT FYLLA I: MK-05c] |
+| **Hur?** | Ett SMS per dag i 28 dagar med en personlig länk till en checklista i tre delar (återhämtning, sömn, personligt mål) med frivilliga Ja/Nej-punkter. Länkarna är slumpmässiga 256-bitarsvärden som bara lagras som hashvärden och skickas över TLS. Klinikerns återkoppling kommer som ett neutralt SMS med länk. Frågeformulär vid start, efter 4 veckor och efter 3, 6 och 12 månader. Allt innehåll som skickas eller visas automatiskt är skrivet och godkänt av forskargruppen i förväg och är lika för alla. Klinikerns återkoppling är personlig och skrivs av klinikern (§4.4). Programvaran räknar inte fram, tolkar eller anpassar något utifrån svaren, med undantaget i §4.6 (§4). | T-05, T-06 | [ ] antas [ ] ändras — [ATT FYLLA I: MK-05d] |
+| **I vilka situationer?** | Bara inom etikgodkända delstudier (pilot och RCT) under projekttiden 2027-01-01 → 2030-01-01. Deltagaren använder stödet i vardagen, utanför hälso- och sjukvården. Stödet är inte avsett för akuta lägen; varje deltagarsida har krisinformation (RDR-04, RDR-10). | T-11 | [ ] antas [ ] ändras — [ATT FYLLA I: MK-05e] |
+| **Vilka avgränsningar?** | Stödet är inte avsett att diagnostisera, förebygga, övervaka, förutsäga, behandla eller lindra någon sjukdom, till exempel insomni, utmattningssyndrom, depression eller ångest. Det ersätter inte vård; den som behöver vård hänvisas till ordinarie vård eller företagshälsovård enligt säkerhetsrutinen (s. 1; RDR-10). Plattformens innehåll har ingen sömnrestriktion och inga individuella sömnparametrar (RDR-16). Om klinikerns återkoppling får innehålla individuella råd om sömnrestriktion avgörs i D-07 (RDR-16, Q-29); är svaret ja, gäller inte denna avgränsning återkopplingen. Svaren tolkas inte, och ingen poäng visas för deltagare eller personal, med undantaget i §4.6 (RDR-08). Ingen AI används (RDR-07). Bedömningen gäller studien, inte användning efter projektet. Ytterligare avgränsningar: [ATT FYLLA I: MK-04, t.ex. pågående behandling för sömnbesvär eller stress]. | T-03, T-05, T-07 | [ ] antas [ ] ändras [ ] kan inte antas (→ §7 B) — [ATT FYLLA I: MK-05f] |
 
 ### 3.2 Inga förskönade ändamål
 
@@ -226,27 +227,28 @@ Det avsedda ändamålet får inte formuleras om i deltagarriktade texter medan f
    - registerposten, forskningsplanen och systembeskrivningen (uttalanden).
 
    Om de formellt omfattas är en rättslig fråga [ATT VERIFIERA: V-02].
-4. **Objektiv funktion räknas också.** EU-domstolens dom i mål C-427/24 (Diagramm Halbach, 2 juli 2026) kräver enligt sekundärkällor både ett medicinskt avsett ändamål och att produkten objektivt kan fylla en medicinsk funktion. Tillverkarens presentation är alltså inte ensam avgörande (SRC-GUIDE-11; EXT — verifieras mot domen, V-06). Domen gällde enligt samma källor patientarmband, inte programvara. Följande är operatörens slutsatser för mallen, inte domens innehåll:
+4. **Objektiv funktion räknas också.** I EU-domstolens dom i mål C-427/24 (Diagramm Halbach, 2 juli 2026) är tillverkarens avsedda ändamål viktigt men inte det enda som avgör (punkt 22). Domstolen tar också hänsyn till om produkten objektivt fyller en funktion som anges i art. 2.1 (punkt 28). Att produkten används i ett medicinskt sammanhang räcker inte (punkt 44), och programvara vars enda syfte är att arkivera, samla in och överföra uppgifter är ingen medicinteknisk produkt (punkt 45, som upprepar mål C-329/16 Snitem) (SRC-GUIDE-16; primärtext finns i evidence; EXT tills en namngiven person verifierat, V-06). Målet gällde hårdvara, inte programvara. Följande är operatörens slutsatser för mallen, inte domens innehåll:
+   - Studiesystemets funktioner, KBT-I-innehållet och klinikerns återkoppling bedöms var för sig mot båda leden: tillverkarens avsedda ändamål och den objektiva funktionen.
    - Det som systemet och insatsen objektivt gör måste kunna redovisas. Därför är designbegränsningarna i RDR-03 … RDR-17 villkor för slutsats A, och ramen i §3.1 får inte motsägas av funktionerna.
-   - Domen gör inte ett medicinskt uttalat syfte ofarligt. Läkemedelsverket påpekar att sammanhanget kan göra ett annars generellt verktyg till en medicinteknisk produkt (SRC-GUIDE-02 #3, INT). Om leverans av innehåll som bygger på principer från KBT-I, med ett förebyggande syfte, objektivt fyller en medicinsk funktion är inte utrett. Försiktighetsregeln i §4.8 gäller därför tills domen är läst i sin helhet.
+   - Domen gör inte ett medicinskt uttalat syfte ofarligt. Läkemedelsverket påpekar att sammanhanget kan göra ett annars generellt verktyg till en medicinteknisk produkt (SRC-GUIDE-02 #3, INT). Om leverans av innehåll som bygger på principer från KBT-I, med ett förebyggande syfte, objektivt fyller en medicinsk funktion är inte utrett. Försiktighetsregeln i §4.8 gäller därför tills en namngiven person har verifierat punkterna i domen (V-06).
 5. **Om ramen inte går att stå för.** Om sponsorn inte med gott samvete kan använda ramen i alla dokument är slutsatsen B, eller så hämtar sponsorn extern rådgivning före G2.
 
 ### 3.3 Spänningsanalys mot ansökan
 
-Varje rad kräver ett beslut av sponsorn [ATT FYLLA I: F-06 … F-11 enligt raden].
+Varje rad kräver ett beslut av sponsorn [ATT FYLLA I: MK-06 … MK-11 enligt raden].
 
 | # | Ansökans formulering (sida) | Talar för medicinskt ändamål | Talar emot | Sponsorns beslut / åtgärd |
 |---|---|---|---|---|
-| T-01 | Titeln: "Prevention av sjukfrånvaro genom SMS-stöd för återhämtningsbeteenden" (s. 1) | "Prevention" är ett av ändamålen i art. 2.1 första strecksatsen (EXT). | Sjukfrånvaro är frånvaro från arbetet, inte en sjukdom. Medlet som anges är "återhämtningsbeteenden". | Titeln är beviljad och ändras inte. Forskningsplanen förklarar om sjukfrånvaro är ett långsiktigt forskningsutfall och inte stödets avsedda ändamål. [F-08] |
-| T-02 | Syftet: "förebygga att stress utvecklas till sjukfrånvaro. Projektet undersöker metodens effekt på sömn och återhämtning" (s. 3) | Förebyggande syfte, och effekt på sömn. | Stress är inte i sig en sjukdom. Syftet riktas mot beteenden. | Forskningsfrågan hålls isär från stödets avsedda ändamål i alla dokument. [F-08] |
-| T-03 | "förväntas insatsen förebygga stressrelaterad utmattning och sjukfrånvaro" (s. 4); "förebygga att tidiga tecken på stress utvecklas till långvarig ohälsa och sjukskrivning" (s. 4); "preventiv metod för att stärka unga anställdas hälsa" (s. 5); "vilket i förlängningen minskar risken för stressrelaterad utmattning" (s. 5) | "Stressrelaterad utmattning" kan läsas som en sjukdom (utmattningssyndrom). **Detta är ansökans tydligaste formulering om att förebygga sjukdom.** | Formuleringarna beskriver ett förväntat, långsiktigt forskningsresultat, inte ett löfte till deltagaren. | Sponsorn anger uttryckligen om insatsen är avsedd att förebygga en sjukdom. **Om ja: §7 B.** Om nej: forskningsplan och registerpost beskriver hälsoutfall som hypoteser, inte som ändamål, likadant i alla dokument. [F-08] |
-| T-04 | Rubriken "Intervention: Prevention via SMS-stöd"; beteenden "som tillsammans är tänkta att minska stress och risken för sjukskrivning" (s. 5) | Som T-01 och T-03. | Som T-01. | Som T-03. [F-08] |
-| T-05 | "Sömn: Tillämpning av kärnprinciper från kognitiv beteendeterapi för insomni (KBT-I)" (s. 5) | KBT-I är en behandlingsmetod vid insomni. Digitala KBT-I-program finns som CE-märkta produkter (operatörens bedömning, RDR-16; inget citerat MDCG-exempel). | Plattformens innehåll består bara av allmänna principer i statisk form och binära checklistpunkter. Plattformen har ingen sömnrestriktion, inget personligt sömnfönster och ingen beräkning av sömnparametrar (RDR-16). Argumentet gäller bara om individuella råd om sömnrestriktion också hålls utanför klinikerns återkoppling (D-07). | Beslut om hur ursprunget beskrivs, till exempel "råd om sömnvanor som bygger på principer från KBT-I; stödet är inte en behandling av insomni". Ursprunget får inte döljas. Beslut om sömnrestriktion i återkopplingen (D-07). [F-09] |
-| T-06 | "Återhämtning: Korta aktiviteter för att sänka fysiologisk och psykologisk aktivering" (s. 5) | Kan läsas mot art. 2.1 tredje strecksatsen: modifiering av en fysiologisk process eller ett fysiologiskt tillstånd (EXT; lydelsen finns inte i planeringsunderlaget, V-01). | Aktiviteterna är vardagliga beteenden som deltagaren själv utför. Programvaran verkar inte på kroppen. Skäl 19 (livsstil och välbefinnande) kan vara tillämpligt, se §5. | Beslut om formuleringen i forskningsplan och information. Om avsikten verkligen är en fysiologisk effekt ska det sägas och bedömas, inte formuleras bort. [F-10] |
-| T-07 | "sömnkvalitet mätt med Insomnia Severity Index (ISI)" som primärt utfallsmått (s. 6); "förbättrad sömnkvalitet jämfört med en väntelista" (s. 4) | ISI skattar svårighetsgraden av sömnbesvär (insomni). Ett symtommått som primärt utfall visar att forskningen söker en förändring av ett sjukdomsnära tillstånd. | Ett utfallsmått är inte detsamma som avsett ändamål. Systemet räknar inte ut någon ISI-poäng (RDR-08). | Se §3.4. [F-06, F-07] |
-| T-08 | "unga med begynnande stress" (s. 1); "Young people in retail with elevated levels of stress and sleep problems" (SRC-FLOW-01); "stöd redan vid tidiga tecken på stress" (s. 7) | Om deltagarna väljs ut på symtom liknar insatsen prevention eller lindring hos personer i riskzon. | Deltagarna är anställda utan diagnos, inte patienter. Ansökan betonar att insatsen ska vara "icke-stigmatiserande" (s. 1). | Se §3.5. [F-04] |
-| T-09 | "En kliniker övervakar löpande deltagarnas data" (s. 1); feedback "för att öka följsamhet och säkerhet" (s. 5) | "Övervakning" är ett av ändamålen i art. 2.1 (EXT). Klinikerns medverkan antyder vård. | Det är människor som granskar, inte programvaran. Systemet flaggar, rangordnar och larmar inte (RDR-10). En säkerhetsrutin är ett forskningsetiskt krav. | Beslut om hur rollen beskrivs, till exempel "studiepersonal läser alla inkomna svar enligt en fastställd rutin". Systemet får inte beskrivas som att det övervakar. Frågan om klinikerns roll räknas som hälso- och sjukvård är öppen (Q-08, RDR-11). [F-11] |
-| T-10 | Klassificeringar: "Behandlingsformer och metoder", "Psykiska sjukdomar och syndrom samt beteendestörningar", "Tillämpad psykologi, klinisk psykologi och psykoterapi" (s. 2) | Anger ett behandlings- och sjukdomssammanhang. | Det är en administrativ kategorisering i bidragsgivarens formulär, inte en uppgift till deltagare. [ATT FYLLA I: F-26 om kategorierna valdes ur fasta listor.] | Ska inte upprepas i etikansökan, registerpost eller information om det inte stämmer med §3.6. |
+| T-01 | Titeln: "Prevention av sjukfrånvaro genom SMS-stöd för återhämtningsbeteenden" (s. 1) | "Prevention" är ett av ändamålen i art. 2.1 första strecksatsen (EXT). | Sjukfrånvaro är frånvaro från arbetet, inte en sjukdom. Medlet som anges är "återhämtningsbeteenden". | Titeln är beviljad och ändras inte. Forskningsplanen förklarar om sjukfrånvaro är ett långsiktigt forskningsutfall och inte stödets avsedda ändamål. [MK-08] |
+| T-02 | Syftet: "förebygga att stress utvecklas till sjukfrånvaro. Projektet undersöker metodens effekt på sömn och återhämtning" (s. 3) | Förebyggande syfte, och effekt på sömn. | Stress är inte i sig en sjukdom. Syftet riktas mot beteenden. | Forskningsfrågan hålls isär från stödets avsedda ändamål i alla dokument. [MK-08] |
+| T-03 | "förväntas insatsen förebygga stressrelaterad utmattning och sjukfrånvaro" (s. 4); "förebygga att tidiga tecken på stress utvecklas till långvarig ohälsa och sjukskrivning" (s. 4); "preventiv metod för att stärka unga anställdas hälsa" (s. 5); "vilket i förlängningen minskar risken för stressrelaterad utmattning" (s. 5) | "Stressrelaterad utmattning" kan läsas som en sjukdom (utmattningssyndrom). **Detta är ansökans tydligaste formulering om att förebygga sjukdom.** | Formuleringarna beskriver ett förväntat, långsiktigt forskningsresultat, inte ett löfte till deltagaren. | Sponsorn anger uttryckligen om insatsen är avsedd att förebygga en sjukdom. **Om ja: §7 B.** Om nej: forskningsplan och registerpost beskriver hälsoutfall som hypoteser, inte som ändamål, likadant i alla dokument. [MK-08] |
+| T-04 | Rubriken "Intervention: Prevention via SMS-stöd"; beteenden "som tillsammans är tänkta att minska stress och risken för sjukskrivning" (s. 5) | Som T-01 och T-03. | Som T-01. | Som T-03. [MK-08] |
+| T-05 | "Sömn: Tillämpning av kärnprinciper från kognitiv beteendeterapi för insomni (KBT-I)" (s. 5) | KBT-I är en behandlingsmetod vid insomni. Digitala KBT-I-program finns som CE-märkta produkter (operatörens bedömning, RDR-16; inget citerat MDCG-exempel). | Plattformens innehåll består bara av allmänna principer i statisk form och binära checklistpunkter. Plattformen har ingen sömnrestriktion, inget personligt sömnfönster och ingen beräkning av sömnparametrar (RDR-16). Argumentet gäller bara om individuella råd om sömnrestriktion också hålls utanför klinikerns återkoppling (D-07). | Beslut om hur ursprunget beskrivs, till exempel "råd om sömnvanor som bygger på principer från KBT-I; stödet är inte en behandling av insomni". Ursprunget får inte döljas. Beslut om sömnrestriktion i återkopplingen (D-07). [MK-09] |
+| T-06 | "Återhämtning: Korta aktiviteter för att sänka fysiologisk och psykologisk aktivering" (s. 5) | Kan läsas mot art. 2.1 tredje strecksatsen: modifiering av en fysiologisk process eller ett fysiologiskt tillstånd (EXT; lydelsen finns inte i planeringsunderlaget, V-01). | Aktiviteterna är vardagliga beteenden som deltagaren själv utför. Programvaran verkar inte på kroppen. Skäl 19 (livsstil och välbefinnande) kan vara tillämpligt, se §5. | Beslut om formuleringen i forskningsplan och information. Om avsikten verkligen är en fysiologisk effekt ska det sägas och bedömas, inte formuleras bort. [MK-10] |
+| T-07 | "sömnkvalitet mätt med Insomnia Severity Index (ISI)" som primärt utfallsmått (s. 6); "förbättrad sömnkvalitet jämfört med en väntelista" (s. 4) | ISI skattar svårighetsgraden av sömnbesvär (insomni). Ett symtommått som primärt utfall visar att forskningen söker en förändring av ett sjukdomsnära tillstånd. | Ett utfallsmått är inte detsamma som avsett ändamål. Systemet räknar inte ut någon ISI-poäng (RDR-08). | Se §3.4. [MK-06, MK-07] |
+| T-08 | "unga med begynnande stress" (s. 1); "Young people in retail with elevated levels of stress and sleep problems" (SRC-FLOW-01); "stöd redan vid tidiga tecken på stress" (s. 7) | Om deltagarna väljs ut på symtom liknar insatsen prevention eller lindring hos personer i riskzon. | Deltagarna är anställda utan diagnos, inte patienter. Ansökan betonar att insatsen ska vara "icke-stigmatiserande" (s. 1). | Se §3.5. [MK-04] |
+| T-09 | "En kliniker övervakar löpande deltagarnas data" (s. 1); feedback "för att öka följsamhet och säkerhet" (s. 5) | "Övervakning" är ett av ändamålen i art. 2.1 (EXT). Klinikerns medverkan antyder vård. | Det är människor som granskar, inte programvaran. Systemet flaggar, rangordnar och larmar inte (RDR-10). En säkerhetsrutin är ett forskningsetiskt krav. | Beslut om hur rollen beskrivs, till exempel "studiepersonal läser alla inkomna svar enligt en fastställd rutin". Systemet får inte beskrivas som att det övervakar. Frågan om klinikerns roll räknas som hälso- och sjukvård är öppen (Q-08, RDR-11). [MK-11] |
+| T-10 | Klassificeringar: "Behandlingsformer och metoder", "Psykiska sjukdomar och syndrom samt beteendestörningar", "Tillämpad psykologi, klinisk psykologi och psykoterapi" (s. 2) | Anger ett behandlings- och sjukdomssammanhang. | Det är en administrativ kategorisering i bidragsgivarens formulär, inte en uppgift till deltagare. [ATT FYLLA I: MK-26 om kategorierna valdes ur fasta listor.] | Ska inte upprepas i etikansökan, registerpost eller information om det inte stämmer med §3.6. |
 | T-11 | Användning efter projektet: "redo att användas inom branschens arbetsmiljöarbete och företagshälsovård" (s. 4); "preventiv insats" (s. 4); "arbetsmiljöarbete eller företagshälsovård" (s. 7); "olika typer av företagshälsovård, oberoende av vilken vårdgivare som sköter driften" (s. 8); "klinisk kvalitet" (s. 9) | Framtida användning inom hälso- och sjukvård (företagshälsovård), med "klinisk kvalitet". | Gäller tiden efter projektet och omfattas inte här (§1.3). | Används inte i deltagarriktat material. Användning efter projektet kräver en ny kvalificering. |
 | T-12 | Frågeställningar och hypoteser om "statistiskt säkerställd ökning", "förbättrad sömnkvalitet" och "minskad självskattad stress" (s. 4) | Effekt på hälsoutfall prövas. | Effekter av livsstilsinsatser utvärderas ofta i randomiserade studier, och en forskningsfråga är inte ett påstående. | Formuleras som forskningsfrågor i alla texter. Inga effektpåståenden (RC-09). |
 | T-13 | Övrigt: "klinisk relevans" (s. 6); "stressrelaterade besvär" (s. 7); referens om digital självhjälp vid insomni (Hentati m.fl. 2025, s. 8) | Visar forskningsgruppens kliniska bakgrund. | Låg vikt. Det rör vetenskaplig bakgrund, inte uppgifter om insatsens ändamål. | Ingen åtgärd utöver §6. |
@@ -256,22 +258,22 @@ Varje rad kräver ett beslut av sponsorn [ATT FYLLA I: F-06 … F-11 enligt rade
 ISI (Insomnia Severity Index) kan användas på tre sätt. De påverkar bedömningen olika mycket:
 
 1. **Som utfallsmått.** Det är förenligt med slutsats A om tre villkor är uppfyllda: ISI beskrivs sanningsenligt, insatsen presenteras inte som behandling av det som mäts, och systemet räknar ut eller visar ingen poäng (RDR-08, REQ-ASM-002).
-2. **Som inklusionskriterium med gränsvärde (Q-07).** Om gränsen motsvarar kliniskt betydande insomni består målgruppen i praktiken av personer med sannolik insomnisjukdom. Då försvagas svaret på "På vem?" och argumentet utifrån skäl 19 betydligt. Sponsorn ska bedöma detta uttryckligen [ATT FYLLA I: F-06]. Se även §4.6 om den rena summan.
+2. **Som inklusionskriterium med gränsvärde (Q-07).** Om gränsen motsvarar kliniskt betydande insomni består målgruppen i praktiken av personer med sannolik insomnisjukdom. Då försvagas svaret på "På vem?" och argumentet utifrån skäl 19 betydligt. Sponsorn ska bedöma detta uttryckligen [ATT FYLLA I: MK-06]. Se även §4.6 om den rena summan.
 3. **Som grund för individuell återkoppling eller säkerhetsåtgärd.** Det är inte planerat. Systemet visar ingen poäng (RDR-08). Klinikern ser bara de enskilda svaren.
 
-Dessutom föreslår RDR-20 att det primära utfallet ska kunna mätas i båda armarna. De dagliga registreringarna blir då processmått, och ett återhämtningsformulär ges till båda armarna. PI beslutar före G2 (Q-05). Det påverkar hur utfallen beskrivs i registerposten [ATT FYLLA I: F-07].
+Dessutom föreslår RDR-20 att det primära utfallet ska kunna mätas i båda armarna. De dagliga registreringarna blir då processmått, och ett återhämtningsformulär ges till båda armarna. PI beslutar före G2 (Q-05). Det påverkar hur utfallen beskrivs i registerposten [ATT FYLLA I: MK-07].
 
 ### 3.5 Särskilt om målgruppen
 
-- **Ålder.** 16–25 år, alltså även underåriga 16–17 år (RDR-13). Det påverkar inte kvalificeringen i sig, men det påverkar kraven om slutsatsen blir B (§7.2).
+- **Ålder.** 16–25 år, alltså även underåriga 16–17 år (RDR-13). Planen utgår från det godkända spannet med 16–17-åringar; det är ägarens inriktning 2026-12-10, som PI bekräftar för forskningshuvudmannens räkning vid G0 (§2.2; Q-09). Det påverkar inte kvalificeringen i sig, men det påverkar kraven om slutsatsen blir B: då behövs samtycke både från den underårige och från vårdnadshavarna (lag (2021:600) 2 kap. 2 §; §7.2). Protokoll och rapportering följer SPIRIT-C och CONSORT-C (SRC-GUIDE-14, EXT).
 - **Urval på symtom.** Flödesfiguren anger "elevated levels of stress and sleep problems" (SRC-FLOW-01). Ju mer inklusionen bygger på symtomgränser, desto mer liknar ändamålet prevention eller lindring av sjukdom i en symtomatisk grupp.
-- **Exklusion.** Akut risk exkluderas efter en klinisk bedömning efter samtycke, vid behörighetsbedömningen (RDR-12 punkt 3 och 5). Före samtycke bedöms eller registreras ingen akut risk; kommer den upp i informationssamtalet agerar klinikern utanför systemet enligt säkerhetsrutinen (RDR-10 punkt 4). Om personer med pågående behandling eller diagnostiserad sömnsjukdom också exkluderas stöder det ramen i §3.1. Det beslutet fattar dock sponsorn på vetenskapliga och etiska grunder; promemorian styr inte behörighetskriterierna [ATT FYLLA I: F-04].
+- **Exklusion.** Akut risk exkluderas efter en klinisk bedömning efter samtycke, vid behörighetsbedömningen (RDR-12 punkt 3 och 5). Före samtycke bedöms eller registreras ingen akut risk; kommer den upp i informationssamtalet agerar klinikern utanför systemet enligt säkerhetsrutinen (RDR-10 punkt 4). Om personer med pågående behandling eller diagnostiserad sömnsjukdom också exkluderas stöder det ramen i §3.1. Det beslutet fattar dock sponsorn på vetenskapliga och etiska grunder; promemorian styr inte behörighetskriterierna [ATT FYLLA I: MK-04].
 
 ### 3.6 Sponsorns beslutade formulering
 
-> Avsett ändamål (beslutad lydelse): [ATT FYLLA I: F-05]
+> Avsett ändamål (beslutad lydelse): [ATT FYLLA I: MK-05]
 >
-> Lydelsen används i: forskningsplan v[ ], etikansökan (delstudie [ ]), forskningspersonsinformation v[ ] (vuxen) och v[ ] (ung), registerpost [ ], annonser v[ ], systembeskrivning v[ ]. [ATT FYLLA I: F-05]
+> Lydelsen används i: forskningsplan v[ ], etikansökan (delstudie [ ]), forskningspersonsinformation v[ ] (vuxen) och v[ ] (ung), registerpost [ ], annonser v[ ], systembeskrivning v[ ]. [ATT FYLLA I: MK-05]
 
 ---
 
@@ -346,7 +348,7 @@ Artikelns andra stycke (produkter för befruktningskontroll samt för rengöring
 | 3 — fysiologisk process | Funktionen skickar text och verkar inte på någon kroppslig process. Innehållet behandlas i 4.3. | — |
 | 4 | Nej, se 4.1. | — |
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12a motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12a motivering]
 
 ### 4.3 Checklistan utan inloggning och lagring av registreringar
 
@@ -371,7 +373,7 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12a
 | 3 — modifiering av en fysiologisk process eller ett fysiologiskt tillstånd | Ansökan beskriver återhämtningsdelen som "Korta aktiviteter för att sänka fysiologisk och psykologisk aktivering" (s. 5). Det kan läsas som en avsikt att modifiera en fysiologisk process (aktivering, sömn). **Motargument:** aktiviteterna är vardagliga beteenden som deltagaren själv utför, programvaran verkar inte på kroppen, och skäl 19 kan vara tillämpligt (§5). Sponsorn tar ställning till formuleringen i T-06. | Påståenden om fysiologisk effekt, till exempel sänkt puls eller förändrad sömnarkitektur. Mätning av fysiologiska parametrar. |
 | 4 | Nej, se 4.1. | — |
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12b motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12b motivering]
 
 ### 4.4 Meddelanden som klinikern skriver
 
@@ -398,14 +400,14 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12b
 | 3 — fysiologisk process | Programvaran verkar inte på någon kroppslig process. | — |
 | 4 | Nej, se 4.1. | — |
 
-**Sömnrestriktion i återkopplingen (RDR-16; Q-07a; PI beslutar före G2) [ATT FYLLA I: D-07]:**
+**Sömnrestriktion i återkopplingen (RDR-16; Q-29; PI beslutar före G2) [ATT FYLLA I: D-07]:**
 
 Individuellt anpassade sömnfönster är enligt RDR-16 den centrala aktiva komponenten i KBT-I vid insomni. Systemet samlar inte in sängdags- eller uppstigningstider (RDR-16), så klinikern skulle behöva fråga efter dem via SMS eller utanför systemet.
 
 - [ ] Alternativ 1 (RDR-16 rekommenderar detta): återkopplingsrutinen och frasbanken förbjuder individuella sömnfönster. Återkopplingen får bara hänvisa till de statiska principerna. Detsamma står i forskningspersonsinformationen och i studiesystemets avsiktsförklaring.
 - [ ] Alternativ 2: individuella råd om sömnrestriktion tillåts i återkopplingen. Då ingår individanpassad behandling av insomni i insatsen så som den levereras. Funktionen ska då föras in i §4.4, avsiktsförklaringen och informationstexterna, insamlingen av sömntider bedömas i en ny RDR, och §3.1, T-05 och §4.8 omprövas. Operatörens bedömning är att alternativ 2 talar för slutsats B.
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12c motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12c motivering]
 
 ### 4.5 Frågeformulär
 
@@ -431,13 +433,13 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12c
 | 3 | Nej. | — |
 | 4 | Nej, se 4.1. | — |
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12d motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12d motivering]
 
 ### 4.6 Behörighetsbedömning med en ren summa
 
 **Funktion (RDR-08 punkt 3, RDR-12 punkt 5; REQ-ELG-001, REQ-ELG-002).**
 
-- Funktionen finns bara om det godkända protokollet har ett gränsvärde på ett instrument som inklusionskriterium (Q-07) [ATT FYLLA I: F-04].
+- Funktionen finns bara om det godkända protokollet har ett gränsvärde på ett instrument som inklusionskriterium (Q-07) [ATT FYLLA I: MK-04].
 - I så fall ser bara den som bedömer behörigheten en ren mekanisk summa. Summan kommer från den enda testade summeringsmodulen och visas utan etikett och utan jämförelse med gränsen. Saknas ett svar eller en poäng visas ingen summa.
 - Summan sparas inte och exporteras inte (RDR-08 punkt 3).
 - Bedömaren beslutar per kriterium och anger en skälkod. Systemet fattar inget beslut.
@@ -450,7 +452,7 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12d
 
 | Strecksats (EXT) | Förslag till argument | Detta skulle ändra bedömningen |
 |---|---|---|
-| 1 — diagnos, prediktion, prognos | Ligger närmast till hands: en summa som en människa jämför med en gräns liknar screening. **Förslag:** beslutet gäller deltagande i forskning, inte diagnos, och inget utfall meddelas som hälsobesked. Argumentet är svagare om gränsen motsvarar en klinisk diagnosgräns (§3.4 punkt 2). | Etikett, automatisk jämförelse eller automatiskt beslut. Att den som inte inkluderas får besked om sitt "resultat" [ATT FYLLA I: F-21]. |
+| 1 — diagnos, prediktion, prognos | Ligger närmast till hands: en summa som en människa jämför med en gräns liknar screening. **Förslag:** beslutet gäller deltagande i forskning, inte diagnos, och inget utfall meddelas som hälsobesked. Argumentet är svagare om gränsen motsvarar en klinisk diagnosgräns (§3.4 punkt 2). | Etikett, automatisk jämförelse eller automatiskt beslut. Att den som inte inkluderas får besked om sitt "resultat" [ATT FYLLA I: MK-21]. |
 | 1 — prevention | Nej. | — |
 | 1 — övervakning | Nej. Summan tas fram en gång, vid inklusion. | Upprepad summering över tid. |
 | 1 — behandling, lindring | Nej. | — |
@@ -458,12 +460,14 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12d
 | 3 | Nej. | — |
 | 4 | Nej, se 4.1. | — |
 
+**Motfall att pröva (SRC-GUIDE-23; EXT — verifieras mot primärkälla, W-27).** Kommissionens manual om gränsdragning och klassificering, version 5 (april 2026, §1.1.9), tar upp en räknare som tar fram en poäng med en specifik formel. Manualen bedömer den som en åtgärd på data utöver enkel sökning (MDCG 2019-11 steg 3) och därmed som medicinteknisk programvara, regel 11 klass IIa eller högre. En app som bara förmedlar information mellan användare är däremot kommunikation. Sponsorn prövar om den rena summan liknar räknaren. **Förslag** till skillnader: summan har ingen etikett, jämförs inte med gränsen, sparas inte och avgör inte behörigheten; det gör en människa per kriterium (RDR-08 punkt 3). Om sponsorn inte finner skillnaderna tillräckliga talar det för val (b).
+
 **Sponsorns val [ATT FYLLA I: D-03]:**
 
 - [ ] (a) Funktionen behålls med argumenten ovan.
 - [ ] (b) Funktionen tas bort. Antingen saknar protokollet gränsvärde på instrument, eller så summerar bedömaren själv, utifrån de råa svaren och kodboken. Vid (b) dras REQ-ELG-002 tillbaka (RDR-08 punkt 3, Q-07).
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12e motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12e motivering]
 
 ### 4.7 Randomisering
 
@@ -485,17 +489,17 @@ Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12e
 | 3 | Nej. | — |
 | 4 | Nej, se 4.1. | — |
 
-Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: F-12f motivering]
+Sponsorns bedömning: [ ] instämmer [ ] instämmer inte — [ATT FYLLA I: MK-12f motivering]
 
 ### 4.8 Insatsen som helhet
 
 - **Funktionerna var för sig.** Varje funktion kan argumenteras som lagring, kommunikation eller administration (4.2–4.7). Den svagaste punkten är 4.6.
-- **Det räcker inte.** Läkemedelsverket svarar ja på frågan om sammanhanget kan påverka: "den omgivande kontexten kan medföra att ett annars generellt datainsamlingsverktyg bedöms som medicinteknisk produkt. Det är tillverkarens avsedda ändamål med produkten som ska ligga till grund för programvarans kvalificering och klassificering." (SRC-GUIDE-02 #3, INT). Mål C-427/24 prövar enligt sekundärkällor både avsikt och objektiv funktion (SRC-GUIDE-11, EXT; se §3.2 punkt 4).
+- **Det räcker inte.** Läkemedelsverket svarar ja på frågan om sammanhanget kan påverka: "den omgivande kontexten kan medföra att ett annars generellt datainsamlingsverktyg bedöms som medicinteknisk produkt. Det är tillverkarens avsedda ändamål med produkten som ska ligga till grund för programvarans kvalificering och klassificering." (SRC-GUIDE-02 #3, INT). I mål C-427/24 tar domstolen hänsyn både till tillverkarens avsedda ändamål och till om produkten objektivt fyller en funktion enligt art. 2.1 (punkt 22 och 28; SRC-GUIDE-16, EXT; se §3.2 punkt 4).
 - **Underlaget avgör inte frågan.** Planeringsunderlaget innehåller inget MDCG-exempel som avgör hur S3 tillämpas på programvara som levererar fast innehåll med ett uttalat medicinskt syfte, utan att bearbeta data (`reg-mdr-trial.md`: "NOT FOUND / UNVERIFIED").
 - **Försiktighetsregel.** Mallen utgår därför från följande: om sponsorn anger ett medicinskt ändamål för insatsen, alltså att förebygga, behandla eller lindra sjukdom, bör slutsatsen bli B, även om funktionerna var för sig är kommunikation. Studiesystemet är då med stor sannolikhet en del av prövningsprodukten (plan §4 punkt 2; avsiktsförklaringen §4).
 - **Omvänt.** Ingen formulering räcker om funktionerna eller innehållet objektivt gör något medicinskt. Därför är designbegränsningarna i RDR-03, RDR-05, RDR-06, RDR-07, RDR-08, RDR-09, RDR-10, RDR-14, RDR-16 och RDR-17 villkor för slutsats A, liksom sponsorns beslut om sömnrestriktion i återkopplingen (D-07).
 
-Sponsorns sammanvägning: [ATT FYLLA I: F-13]
+Sponsorns sammanvägning: [ATT FYLLA I: MK-13]
 
 ### 4.9 Övriga funktioner i studiesystemet
 
@@ -514,7 +518,7 @@ Varje ny funktion, och varje ändring av en befintlig, kräver en ny genomgång 
 
 **Vad skälet säger (EXT — verifieras mot primärkälla).** Enligt sekundärkällan är programvara för allmänna ändamål inte en medicinteknisk produkt, inte heller när den används inom hälso- och sjukvård. Detsamma gäller programvara "intended for life-style and well-being applications". Skälet anger enligt uppgift också att programvara som tillverkaren särskilt avser för ett medicinskt ändamål enligt art. 2.1 är en medicinteknisk produkt [ATT VERIFIERA: V-04; den delen finns inte i planeringsunderlagets extrakt].
 
-**Rättslig status.** Skäl i ingressen används för att tolka artiklarna men är inte självständiga bestämmelser [ATT VERIFIERA: V-04]. Skäl 19 avgör alltså inte frågan ensamt. Det stöder tolkningen av art. 2.1. Det talar dessutom om programvara som är *avsedd* för livsstil och välbefinnande, vilket leder tillbaka till avsett ändamål i §3. Mål C-427/24 tillför enligt sekundärkällor att presentationen inte är ensam avgörande (EXT).
+**Rättslig status.** Skäl i ingressen används för att tolka artiklarna men är inte självständiga bestämmelser [ATT VERIFIERA: V-04]. Skäl 19 avgör alltså inte frågan ensamt. Det stöder tolkningen av art. 2.1. Det talar dessutom om programvara som är *avsedd* för livsstil och välbefinnande, vilket leder tillbaka till avsett ändamål i §3. Mål C-427/24 tillför att tillverkarens avsedda ändamål är viktigt men inte ensamt avgörande, och att programvara vars enda syfte är att arkivera, samla in och överföra uppgifter inte är en medicinteknisk produkt (punkt 22 och 45; SRC-GUIDE-16, EXT). Målet gällde hårdvara.
 
 | Talar för livsstil och välbefinnande | Talar emot |
 |---|---|
@@ -525,7 +529,7 @@ Varje ny funktion, och varje ändring av en befintlig, kräver en ny genomgång 
 | Ansökan betonar att insatsen ska vara "icke-stigmatiserande" (s. 1) | Klassificeringarna "Behandlingsformer och metoder" och "Psykiska sjukdomar och syndrom samt beteendestörningar" (s. 2; T-10) |
 | Enligt standardbeslutet i RDR-11 är studiens rutinarbete forskning, inte hälso- och sjukvård, och kliniska bedömningar dokumenteras hos en vårdgivare utanför systemet. Frågan är öppen i väntan på rättsligt utlåtande (Q-08) | En kliniker granskar, och rutinen hänvisar till vård (s. 1; T-09). Användning i företagshälsovård planeras efter projektet, med "klinisk kvalitet" (s. 8–9; T-11) |
 
-Sponsorns bedömning: skäl 19 är [ ] tillämpligt [ ] inte tillämpligt [ ] osäkert — [ATT FYLLA I: F-14 motivering, med hänvisning till T-raderna]
+Sponsorns bedömning: skäl 19 är [ ] tillämpligt [ ] inte tillämpligt [ ] osäkert — [ATT FYLLA I: MK-14 motivering, med hänvisning till T-raderna]
 
 ---
 
@@ -551,9 +555,9 @@ Fyll i "[x]" när kontrollen är uppfylld och "e.t." när den inte är tillämpl
 | K-01 | Det avsedda ändamålet återges med den beslutade lydelsen (§3.6), eller med en förkortning som inte ändrar innebörden. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | K-02 | Inget påstående om att insatsen diagnostiserar, förebygger, övervakar, förutsäger, behandlar, lindrar eller botar en sjukdom, till exempel insomni, utmattningssyndrom, depression eller ångest. Undantag: slutsats B. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | K-03 | Inga effektlöften, som "hjälper dig att sova bättre", "minskar stress", "bevisad" eller "effektiv". Forskningsfrågor formuleras som frågor: "Studien undersöker om …" (RC-09). | [ ] | [ ] | [ ] | [ ] | [ ] |
-| K-04 | KBT-I-ursprunget beskrivs enligt sponsorns beslut (T-05, F-09). Ursprunget varken döljs eller presenteras som behandling. | [ ] | [ ] | [ ] | [ ] | [ ] |
-| K-05 | ISI och övriga formulär beskrivs sanningsenligt, alltså vad som mäts. Insatsen presenteras inte som behandling av det som mäts (F-06). | [ ] | [ ] | [ ] | [ ] | [ ] |
-| K-06 | Målgruppen beskrivs som i forskningsplanens inklusionskriterier (F-04). Ingen diagnos anges som målgrupp, utom vid slutsats B. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| K-04 | KBT-I-ursprunget beskrivs enligt sponsorns beslut (T-05, MK-09). Ursprunget varken döljs eller presenteras som behandling. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| K-05 | ISI och övriga formulär beskrivs sanningsenligt, alltså vad som mäts. Insatsen presenteras inte som behandling av det som mäts (MK-06). | [ ] | [ ] | [ ] | [ ] | [ ] |
+| K-06 | Målgruppen beskrivs som i forskningsplanens inklusionskriterier (MK-04). Ingen diagnos anges som målgrupp, utom vid slutsats B. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | K-07 | Klinikerns roll beskrivs som granskning enligt en rutin och personlig återkoppling. Systemet beskrivs inte som att det "övervakar", "bevakar", "larmar" eller "upptäcker försämring" (RDR-10; T-09). | [ ] | [ ] | [ ] | [ ] | [ ] |
 | K-08 | Systemet beskrivs som nytt och som att det återanvänder komponenter från journalsystem (RDR-22; REQ-GOV-010). | [ ] | [ ] | [ ] | [ ] | [ ] |
 | K-09 | Länkarna beskrivs som slumpmässiga 256-bitarsvärden som bara lagras som hashvärden och skickas över TLS, inte som "krypterade länkar" (jfr ansökan s. 1). | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -563,23 +567,23 @@ Fyll i "[x]" när kontrollen är uppfylld och "e.t." när den inte är tillämpl
 | K-13 | Användning efter projektet beskrivs inte i deltagarriktat material med ett medicinskt syfte, till exempel "företagshälsovård" eller "klinisk kvalitet" (T-11). | [ ] | [ ] | [ ] | [ ] | e.t. |
 | K-14 | Registerpostens fält för hälsotillstånd eller problem (WHO TRDS, EXT) fylls i sanningsenligt och i linje med §3.6. Diagnoskoder används bara vid slutsats B [ATT VERIFIERA: V-13]. | e.t. | [ ] | e.t. | e.t. | e.t. |
 | K-15 | Annonserna lovar inte hjälp mot sömnproblem eller stress. Ingen målgruppsstyrning sker på hälsointresse, och ingen profileringsbaserad annonsering riktas till 16–17-åringar (Q-16). DSA art. 26.3 och 28.2 är enligt uppgift plattformarnas skyldigheter, men de begränsar vilken målgruppsstyrning studien kan använda (SRC-LAW-14, EXT; RDR-12 punkt 9). Annonstexter och målgruppsparametrar för RCT ingår i RCT-ansökan. | [ ] | e.t. | e.t. | e.t. | e.t. |
-| K-16 | Beskedet till personer som inte inkluderas är neutralt och innehåller inget hälsobesked (F-21). | e.t. | e.t. | [ ] | [ ] | [ ] |
+| K-16 | Beskedet till personer som inte inkluderas är neutralt och innehåller inget hälsobesked (MK-21). | e.t. | e.t. | [ ] | [ ] | [ ] |
 | K-17 | Dokumentet stämmer med forskningsplanen (SRC-PROT-01) och etikansökan. | [ ] | [ ] | [ ] | [ ] | e.t. |
 
 ### 6.2 Övrig extern kommunikation
 
-Ansökan planerar spridning genom "mediaframträdanden, podcaster och populärvetenskapliga artiklar", insatser mot fackliga organisationer och arbetsgivarparten (s. 7) och en referensgrupp med parterna (s. 7, SRC-APP-26). K-01, K-02 och K-03 gäller även sådant material under projekttiden, liksom rapporter till Afa och referensgruppen och material om användning efter projektet, till exempel metodstöd och riktlinjer (s. 8–9; T-11). Sponsorn anger vem som ansvarar för det [ATT FYLLA I: F-15b].
+Ansökan planerar spridning genom "mediaframträdanden, podcaster och populärvetenskapliga artiklar", insatser mot fackliga organisationer och arbetsgivarparten (s. 7) och en referensgrupp med parterna (s. 7, SRC-APP-26). K-01, K-02 och K-03 gäller även sådant material under projekttiden, liksom rapporter till Afa och referensgruppen och material om användning efter projektet, till exempel metodstöd och riktlinjer (s. 8–9; T-11). Sponsorn anger vem som ansvarar för det [ATT FYLLA I: MK-15b].
 
 ### 6.3 Resultat
 
 | Dokument | Version / SHA-256 | Granskat av (två personer) | Datum | Avvikelser | Åtgärd | Ny granskning (datum) |
 |---|---|---|---|---|---|---|
-| Annonser | [ATT FYLLA I: F-15] | | | | | |
-| Registerpost | [ATT FYLLA I: F-15] | | | | | |
-| Forskningspersonsinformation, vuxen | [ATT FYLLA I: F-15] | | | | | |
-| Forskningspersonsinformation, ung | [ATT FYLLA I: F-15] | | | | | |
-| Systembeskrivning | [ATT FYLLA I: F-15] | | | | | |
-| Forskningsplan och etikansökan | [ATT FYLLA I: F-15] | | | | | |
+| Annonser | [ATT FYLLA I: MK-15] | | | | | |
+| Registerpost | [ATT FYLLA I: MK-15] | | | | | |
+| Forskningspersonsinformation, vuxen | [ATT FYLLA I: MK-15] | | | | | |
+| Forskningspersonsinformation, ung | [ATT FYLLA I: MK-15] | | | | | |
+| Systembeskrivning | [ATT FYLLA I: MK-15] | | | | | |
+| Forskningsplan och etikansökan | [ATT FYLLA I: MK-15] | | | | | |
 
 ---
 
@@ -587,7 +591,7 @@ Ansökan planerar spridning genom "mediaframträdanden, podcaster och populärve
 
 Kryssa i **exakt ett** alternativ. Mallen har inget förval. Om sponsorn inte kan välja A på goda grunder är B det försiktiga valet. Ett informellt frågeärende (§8) kan ge information men inget förhandsbesked.
 
-Motivering för valt alternativ, med hänvisning till §3–§6: [ATT FYLLA I: F-16]
+Motivering för valt alternativ, med hänvisning till §3–§6: [ATT FYLLA I: MK-16]
 
 ### 7.1 Alternativ A
 
@@ -603,7 +607,7 @@ Förutsättningar. Alla måste vara uppfyllda:
 
 Konsekvenser:
 
-- Delstudierna prövas enligt lag (2003:460) (EXT). Lagen ändras genom SFS 2026:1229 från 2027-07-01 (EXT), så RCT-ansökan prövas troligen enligt den ändrade lydelsen.
+- Delstudierna prövas enligt lag (2003:460). Lagen ändras genom SFS 2026:1229 från 2027-07-01. Enligt övergångsregeln prövas pilotens ansökan enligt äldre bestämmelser och RCT-ansökan helt enligt den nya lagen (primärtext finns i evidence; EXT tills en namngiven person verifierat). Inget undantag enligt etikprövningslagen 6 a § åberopas (forskning enligt 4 §; minderåriga deltar).
 - En människa sätter `rdr-01-status.json` till `final-not-MDSW` med referens till promemorian. Spårbarhetsvakten slutar då att spärra krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT och PRV på grund av RDR-01 (RDR-01, stoppvillkoret). Matrisens övriga regler (`traceability-matrix.md` §1) gäller fortfarande, bland annat att varje RDR som ett krav bygger på måste vara godkänd.
 - SHA-256 för den undertecknade versionen registreras på varje etikgodkännande (REQ-GOV-003).
 - Läkemedelsverket rekommenderar standarder för livscykel- och riskhantering även för produkter som inte är medicintekniska (SRC-GUIDE-02 #6, INT). Planen tillgodoser det med riskfil (RSK), ändringsstyrning och validering.
@@ -616,14 +620,14 @@ Konsekvenser:
 Konsekvenser:
 
 - **Stoppvillkoret** (RC-27, REQ-GOV-007, RSK-01). En människa sätter `rdr-01-status.json` till `MDSW`. CI stoppar då bygget, och inga ändringar med studiefunktioner får föras in i studiesystemets huvudgren förrän planen har lagts om (RDR-01).
-- **Klinisk prövning.** RCT, och möjligen även piloten, blir en klinisk prövning ("any systematic investigation involving one or more human subjects, undertaken to assess the safety or performance of a device", art. 2.45; EXT — verifieras mot primärkälla). Produkten är inte CE-märkt och prövningen görs inte för bedömning av överensstämmelse enligt art. 62.1, så den faller under art. 82 (EXT).
+- **Klinisk prövning.** RCT, och möjligen även piloten, blir en klinisk prövning ("any systematic investigation involving one or more human subjects, undertaken to assess the safety or performance of a device", art. 2.45; EXT — verifieras mot primärkälla). Produkten är inte CE-märkt och prövningen görs inte för bedömning av överensstämmelse enligt art. 62.1, så den faller i dag under art. 82 (EXT). Sponsorn anger i motiveringen (MK-16) om en slutsats om MDSW redan i sig skulle göra RCT:n till en prövning enligt art. 62.1. Förslaget COM(2025) 1023 skulle ta bort art. 82 och vidga art. 62; lagstiftningsläget kontrolleras vid G2, G4 och G5 (W-01).
   - Art. 82.1 hänvisar till kraven i art. 62.2, 62.3, 62.4 b, c, d, f, h och l samt 62.6 (EXT).
   - Medlemsstaterna får ställa ytterligare krav (art. 82.2, EXT).
-- **Svensk prövningsväg (EXT; paragrafnummer ej verifierade).**
-  - Sedan 2024-05-26 (prop. 2023/24:66; SFS 2024:232) krävs tillstånd enligt 2 kap. lag (2021:600).
-  - Ansökan görs till Läkemedelsverket, som skickar den till Etikprövningsmyndigheten för yttrande eller beslut (förordning 2021:631).
-  - Läkemedelsverkets föreskrifter HSLF-FS 2021:32 gäller.
-  - Etikprövningslagen 4 a § undantar sådan forskning från den ordinarie etikprövningen. Om SFS 2026:1229 påverkar 4 a § är inte utrett [ATT VERIFIERA: V-08].
+- **Svensk prövningsväg (SRC-LAW-09; konsoliderad text finns i evidence; EXT tills en namngiven person verifierat).** Vägen beskrivs neutralt: MDR:s regler om kliniska prövningar i kapitel VI: i dag art. 82 med tillstånd enligt lag (2021:600) 2 kap. 6 § (undantagen från den vanliga etikprövningen genom etikprövningslagen 4 a § p. 2, med etisk granskning enligt lag (2021:603)); enligt förslaget till ändrad MDR, COM(2025) 1023, om det antas, art. 62 och 70 i ändrad lydelse (4 a § p. 1), med svenska följdändringar som ännu inte finns (lagstiftningsläget overifierat; W-01).
+  - Lag (2021:600) 2 kap. 6 § har sin ursprungliga lydelse och gäller sedan 2021-07-15. Paketet från 2024 ändrade etikprövningsvägen (SFS 2024:232, etikprövningslagen 4 a §), inte 2 kap. 6 §. En kontroll i SFSR återstår.
+  - För vissa produktklasser finns vägen enligt MDR art. 70.7 a, där Etikprövningsmyndigheten beslutar (HSLF-FS 2021:32 6 kap. 1 §). Annars krävs tillstånd från Läkemedelsverket enligt art. 70.7 b. Ansökan görs till Läkemedelsverket, som skickar den till Etikprövningsmyndigheten för yttrande eller beslut (förordning 2021:631).
+  - Vid slutsatsen MDSW sker den etiska granskningen enligt lag (2021:603), och 16–17-åringar behöver samtycke både från sina vårdnadshavare och själva (lag (2021:600) 2 kap. 2 §). Det ersätter vägen enligt etikprövningslagen 18 § i RDR-13.
+  - Etikprövningslagen 4 a § undantar sådan forskning från den ordinarie etikprövningen. SFS 2026:1229 ändrar inte 4 a § (V-08).
 - **Dokumentation och praxis.**
   - En klinisk prövningsplan och dokumentation enligt bilaga XV (EXT).
   - God klinisk praxis enligt ISO 14155 [ATT VERIFIERA: V-11 version].
@@ -631,13 +635,13 @@ Konsekvenser:
   - Klassificering och rapportering av negativa händelser och allvarliga negativa händelser.
   - Kvalitets- och livscykelarbete, till exempel enligt IEC 62304 och ISO 14971. Dessa standarder finns inte i källregistret.
 - **Inget undantag för egentillverkning** (art. 5.5, EXT). Enligt ansökan ska den tekniska plattformen förvaltas i fortsatt samarbete med Klara Psykiatri efter projektet (s. 8, SRC-APP-24); enligt RDR-22 gäller det koden, inte studiedata. Undantaget förutsätter enligt sekundärkälla att produkten inte överlåts till en annan juridisk person (MDCG 2023-1, SRC-GUIDE-10, EXT).
-- **Roller.** Det måste fastställas vem som är tillverkare och sponsor i MDR:s mening: forskningshuvudmannen, operatören eller någon annan [ATT FYLLA I: F-17] (jfr Q-21).
-- **Underåriga.** Deltagarna är 16–25 år. Operatören utgår från att MDR har särskilda krav på kliniska prövningar med underåriga, troligen i art. 65. Uppgiften finns inte i källregistret eller planeringsunderlaget och får inte användas förrän den är kontrollerad [ATT VERIFIERA: V-12].
+- **Roller.** Det måste fastställas vem som är tillverkare och sponsor i MDR:s mening: forskningshuvudmannen, operatören eller någon annan [ATT FYLLA I: MK-17] (jfr Q-21).
+- **Underåriga.** Deltagarna är 16–25 år. MDR art. 65 om kliniska prövningar med underåriga gäller redan i dag genom lag (2021:600) 2 kap. 6 §, och 2 kap. 2 § kräver samtycke från både vårdnadshavarna och den underårige (EXT; [ATT VERIFIERA: V-12]).
 - **Studiesystemet** är med stor sannolikhet en del av prövningsprodukten (plan §4 punkt 2; avsiktsförklaringen §4).
 - **Tidsplan och budget.**
   - Den uppskattade förlängningen är 3–6 månader (overifierat, RDR-01). G2–G5 flyttas.
   - Budgeten upptar "Etikansökningar, tre stycken" (s. 10, SRC-APP-25). Kostnaden för en tillståndsansökan är inte utredd.
-  - Om Afa behöver informeras om ändrad tidsplan avgör sponsorn [ATT FYLLA I: F-17].
+  - Om Afa behöver informeras om ändrad tidsplan avgör sponsorn [ATT FYLLA I: MK-17].
 
 ### 7.3 Omprövning
 
@@ -649,8 +653,8 @@ Promemorian prövas på nytt, och ändringen behandlas som Kritisk-Studie (plan 
 - RCT-ansökan förbereds (G4), med nya annonser och en ny registerpost;
 - Läkemedelsverket svarar på en fråga (§8);
 - MDCG-vägledningen ändras;
-- domen i mål C-427/24 har lästs i sin helhet;
-- den riktade revisionen av MDR och IVDR (interinstitutionellt ärende 2025/0404(COD)) får verkan. Dess status är overifierad (EXT).
+- en namngiven person har verifierat punkt 22, 28, 44 och 45 i domen i mål C-427/24 (V-06);
+- den riktade revisionen av MDR och IVDR (COM(2025) 1023, interinstitutionellt ärende 2025/0404(COD)) får verkan. Art. 2.1 första stycket är oförändrat i förslaget COM(2025) 1023, som däremot skulle ta bort art. 82 och vidga art. 62. Lagstiftningsläget är overifierat och kontrolleras vid G2, G4 och G5 och vid varje årlig genomgång (W-01, EXT).
 
 ---
 
@@ -666,7 +670,7 @@ Promemorian prövas på nytt, och ändringen behandlas som Kritisk-Studie (plan 
 
 - Frågan skickas av sponsorn, alltså forskningshuvudmannens företrädare eller PI, inte av operatören.
 - Den innehåller inga personuppgifter om deltagare.
-- Mottagare och kanal anges av sponsorn [ATT FYLLA I: F-18; kontrollera aktuell adress på Läkemedelsverkets webbplats].
+- Mottagare och kanal anges av sponsorn [ATT FYLLA I: MK-18; kontrollera aktuell adress på Läkemedelsverkets webbplats].
 - Svaret sparas i `docs/evidence/` och leder till en omprövning enligt §7.3.
 - Underlag finns i donatorplattformens utkast `egenvard/docs/correspondence/lakemedelsverket-mdr-guidance-request.md`. Det utkastet hänvisar felaktigt till HSLF-FS 2021:52; rätt hänvisning är HSLF-FS 2021:32 (BL-29). Felet får inte följa med.
 
@@ -674,7 +678,7 @@ Promemorian prövas på nytt, och ändringen behandlas som Kritisk-Studie (plan 
 
 **Rubrik:** Begäran om information och vägledning — kvalificering av ett SMS-baserat stöd för återhämtnings- och sömnvanor i ett forskningsprojekt
 
-1. **Vilka vi är.** Forskningshuvudman [F-01], projektet och Afa Dnr 20260248.
+1. **Vilka vi är.** Forskningshuvudman [MK-01], projektet och Afa Dnr 20260248.
 2. **Insatsen.** En kortfattad och saklig beskrivning enligt §2, inklusive KBT-I-ursprunget, beslutet om sömnrestriktion i återkopplingen (D-07), ISI som utfallsmått och målgruppen. Inga omskrivningar av ansökans syfte (§3.2).
 3. **Avsett ändamål enligt vår bedömning.** §3.6, med svaren på Läkemedelsverkets frågor (§3.1).
 4. **Vad programvaran gör och inte gör.** En sammanfattning av §4.
@@ -695,12 +699,12 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 
 | Roll | Namn | Befattning och organisation | Ort och datum | Underskrift |
 |---|---|---|---|---|
-| Forskningshuvudmannens företrädare | [ATT FYLLA I: F-19] | [ATT FYLLA I: F-19] (forskningshuvudman enligt Q-02) | [ATT FYLLA I: F-19] | |
-| Ansvarig forskare (PI) | Martin Kraepelien | [ATT FYLLA I: F-19] | [ATT FYLLA I: F-19] | |
-| Oberoende granskare (rekommenderas, §1.2) | [ATT FYLLA I: F-20] | [ATT FYLLA I: F-20] | [ATT FYLLA I: F-20] | |
+| Forskningshuvudmannens företrädare | [ATT FYLLA I: MK-19] | [ATT FYLLA I: MK-19] (forskningshuvudman enligt Q-02) | [ATT FYLLA I: MK-19] | |
+| Ansvarig forskare (PI) | Martin Kraepelien | [ATT FYLLA I: MK-19] | [ATT FYLLA I: MK-19] | |
+| Oberoende granskare (rekommenderas, §1.2) | [ATT FYLLA I: MK-20] | [ATT FYLLA I: MK-20] | [ATT FYLLA I: MK-20] | |
 
 - Mallen är framtagen av plattformsoperatören (Q-03), som inte tar ställning och inte undertecknar.
-- SHA-256 för den undertecknade PDF:en: [ATT FYLLA I: F-23]. Hashvärdet förs in i `docs/evidence/source-documents/README.md` och på etikgodkännandeposterna (REQ-GOV-003).
+- SHA-256 för den undertecknade PDF:en: [ATT FYLLA I: MK-23]. Hashvärdet förs in i `docs/evidence/source-documents/README.md` och på etikgodkännandeposterna (REQ-GOV-003).
 
 ---
 
@@ -710,33 +714,33 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 
 | ID | Vad | Var | Kopplat till |
 |---|---|---|---|
-| F-01 | Forskningshuvudman eller forskningshuvudmän och deras företrädare: Region Stockholm/SLSO och/eller KI; vid gemensamt ansvar GDPR art. 26 | Huvud, §1.2, §8.3 | Q-02 |
-| F-02 | Vilka delstudier och etikansökningar promemorian bifogas eller hänvisas till | §1.3 | Q-01 |
-| F-03 | Versioner och SHA-256 för forskningsplan, forskningspersonsinformation, annonser, registerutkast, systembeskrivning och innehållsrelease | §1.5 | SRC-PROT-01, SRC-FPI-01, SRC-REG-01, REQ-DOC-004 |
-| F-04 | Inklusions- och exklusionskriterier, inklusive om gränsvärden på instrument används | §3.1, §3.5, §4.6 | Q-07, RDR-08 |
-| F-05 (a–f) | Beslutad lydelse av avsett ändamål, per fråga och sammantaget, och i vilka dokument den används | §3.1, §3.6 | RDR-01 punkt 1 och 3 |
-| F-06 | Hur ISI används (utfall och/eller inklusion) och beskrivs | §3.3 T-07, §3.4 | Q-06, Q-07 |
-| F-07 | Primärt utfall och beskrivningen i registerposten | §3.3 T-07, §3.4 | Q-05, RDR-20 |
-| F-08 | Om insatsen är avsedd att förebygga en sjukdom, och hur titeln och syftet förklaras i forskningsplanen | §3.3 T-01 … T-04 | RDR-01 |
-| F-09 | Hur KBT-I-ursprunget beskrivs | §3.3 T-05 | RDR-16 |
-| F-10 | Formuleringen om att "sänka fysiologisk och psykologisk aktivering" | §3.3 T-06 | — |
-| F-11 | Hur klinikerns roll beskrivs ("övervakar") | §3.3 T-09 | Q-08, RDR-10, RDR-11 |
-| F-12 (a–f) | Sponsorns bedömning och motivering per funktion | §4.2–§4.7 | RDR-01 punkt 2 |
-| F-13 | Sponsorns sammanvägning för insatsen som helhet | §4.8 | RDR-02 punkt 4 |
-| F-14 | Bedömning av skäl 19 | §5 | — |
-| F-15 | Resultat av påståendegranskningen: dokument, versioner, granskare och datum | §6.3 | REQ-MDR-005 |
-| F-15b | Vem som ansvarar för att granska övrig extern kommunikation och rapporter till Afa | §6.2 | — |
-| F-16 | Motivering för valt alternativ i slutsatsen | §7 | D-05 |
-| F-17 | Vid slutsats B: vem som är tillverkare och sponsor i MDR:s mening, vem som äger omplaneringen, och om Afa ska informeras om ändrad tidsplan | §7.2 | Q-21 |
-| F-18 | Om frågan till Läkemedelsverket skickas: avsändare, mottagare och kanal, datum, och var svaret sparas | §8.2 | — |
-| F-19 | Namn, befattning, organisation, ort och datum för de som undertecknar | §9 | Q-02 |
-| F-20 | Oberoende granskare utan koppling till operatören | §1.2, §9 | Q-21 |
-| F-21 | Vad den som inte inkluderas får veta om skälet. Beskedet ska vara neutralt och utan hälsobesked | §4.6, K-16 | RDR-12 |
-| F-22 | Bekräftelse av att fokusgruppen inte omfattas (ingen användning av insatsen på deltagarna) | §1.3 | Q-01 |
-| F-23 | SHA-256 för den undertecknade versionen och var den sparas | §9 | REQ-GOV-003 |
-| F-24 | Om sakkunnig regulatorisk eller juridisk rådgivning anlitas, och i så fall vem | §1.2 | — |
-| F-25 | Om sponsorn godtar RDR-01:s preliminära ståndpunkt senast G1, vad den ska innehålla, och när statusen `preliminary-not-MDSW` i `rdr-01-status.json` får användas. Planens §6 nämner inte steget vid G1 | §1.4 | RDR-01 |
-| F-26 | Om klassificeringarna på s. 2 valdes ur bidragsgivarens fasta listor | §3.3 T-10 | — |
+| MK-01 | Forskningshuvudman eller forskningshuvudmän och deras företrädare: Region Stockholm/SLSO och/eller KI; vid gemensamt ansvar GDPR art. 26 | Huvud, §1.2, §8.3 | Q-02 |
+| MK-02 | Vilka delstudier och etikansökningar promemorian bifogas eller hänvisas till | §1.3 | Q-01 |
+| MK-03 | Versioner och SHA-256 för forskningsplan, forskningspersonsinformation, annonser, registerutkast, systembeskrivning och innehållsrelease | §1.5 | SRC-PROT-01, SRC-FPI-01, SRC-REG-01, REQ-DOC-004 |
+| MK-04 | Inklusions- och exklusionskriterier, inklusive om gränsvärden på instrument används | §3.1, §3.5, §4.6 | Q-07, RDR-08 |
+| MK-05 (a–f) | Beslutad lydelse av avsett ändamål, per fråga och sammantaget, och i vilka dokument den används | §3.1, §3.6 | RDR-01 punkt 1 och 3 |
+| MK-06 | Hur ISI används (utfall och/eller inklusion) och beskrivs | §3.3 T-07, §3.4 | Q-06, Q-07 |
+| MK-07 | Primärt utfall och beskrivningen i registerposten | §3.3 T-07, §3.4 | Q-05, RDR-20 |
+| MK-08 | Om insatsen är avsedd att förebygga en sjukdom, och hur titeln och syftet förklaras i forskningsplanen | §3.3 T-01 … T-04 | RDR-01 |
+| MK-09 | Hur KBT-I-ursprunget beskrivs | §3.3 T-05 | RDR-16 |
+| MK-10 | Formuleringen om att "sänka fysiologisk och psykologisk aktivering" | §3.3 T-06 | — |
+| MK-11 | Hur klinikerns roll beskrivs ("övervakar") | §3.3 T-09 | Q-08, RDR-10, RDR-11 |
+| MK-12 (a–f) | Sponsorns bedömning och motivering per funktion | §4.2–§4.7 | RDR-01 punkt 2 |
+| MK-13 | Sponsorns sammanvägning för insatsen som helhet | §4.8 | RDR-02 punkt 4 |
+| MK-14 | Bedömning av skäl 19 | §5 | — |
+| MK-15 | Resultat av påståendegranskningen: dokument, versioner, granskare och datum | §6.3 | REQ-MDR-005 |
+| MK-15b | Vem som ansvarar för att granska övrig extern kommunikation och rapporter till Afa | §6.2 | — |
+| MK-16 | Motivering för valt alternativ i slutsatsen | §7 | D-05 |
+| MK-17 | Vid slutsats B: vem som är tillverkare och sponsor i MDR:s mening, vem som äger omplaneringen, och om Afa ska informeras om ändrad tidsplan | §7.2 | Q-21 |
+| MK-18 | Om frågan till Läkemedelsverket skickas: avsändare, mottagare och kanal, datum, och var svaret sparas | §8.2 | — |
+| MK-19 | Namn, befattning, organisation, ort och datum för de som undertecknar | §9 | Q-02 |
+| MK-20 | Oberoende granskare utan koppling till operatören | §1.2, §9 | Q-21 |
+| MK-21 | Vad den som inte inkluderas får veta om skälet. Beskedet ska vara neutralt och utan hälsobesked | §4.6, K-16 | RDR-12 |
+| MK-22 | Bekräftelse av att fokusgruppen inte omfattas (ingen användning av insatsen på deltagarna) | §1.3 | Q-01 |
+| MK-23 | SHA-256 för den undertecknade versionen och var den sparas | §9 | REQ-GOV-003 |
+| MK-24 | Om sakkunnig regulatorisk eller juridisk rådgivning anlitas, och i så fall vem | §1.2 | — |
+| MK-25 | Om sponsorn godtar RDR-01:s preliminära ståndpunkt senast G1, vad den ska innehålla, och när statusen `preliminary-not-MDSW` i `rdr-01-status.json` får användas (planen §6 G1) | §1.4 | RDR-01 |
+| MK-26 | Om klassificeringarna på s. 2 valdes ur bidragsgivarens fasta listor | §3.3 T-10 | — |
 
 ### B. Beslut som krävs
 
@@ -748,7 +752,7 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 | D-04 | Om en informell fråga skickas till Läkemedelsverket | Forskningshuvudman och PI | Så tidigt att ett svar kan påverka G2 |
 | D-05 | Slutsats A eller B, med motivering | Forskningshuvudman och PI | G2 (mål 2027-03-31), före pilotens etikansökan |
 | D-06 | Hur titeln, syftet och "Prevention" hanteras i forskningsplan, registerpost och information (T-01 … T-04) | Forskningshuvudman och PI | G2 |
-| D-07 | Om klinikerns återkoppling får innehålla individuella råd om sömnrestriktion (RDR-16 alternativ 1 eller 2) | PI (Q-07a) | G2 |
+| D-07 | Om klinikerns återkoppling får innehålla individuella råd om sömnrestriktion (RDR-16 alternativ 1 eller 2) | PI (Q-29) | G2 |
 
 ### C. Källor som måste verifieras mot primärtext (WP19-T01; inget får användas vid en grind som EXT)
 
@@ -759,23 +763,24 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 | V-03 | MDR art. 2.45, 62 och 82 | Lydelse och hänvisningar (82.1, 82.2) |
 | V-04 | MDR skäl 19 och skälens rättsliga status | Hela lydelsen, inklusive första ledet om programvara med medicinskt ändamål |
 | V-05 | MDCG 2019-11 rev.1 (juni 2025), figur 1 (SRC-GUIDE-01) | Stegens numrering och lydelse, exempel om prevention under regel 11 a, och eventuella exempel om KBT-appar, påminnelser eller sömnberäkning |
-| V-06 | EU-domstolens dom i mål C-427/24 (2 juli 2026) (SRC-GUIDE-11) | Domslutet och dess räckvidd, särskilt om båda leden (avsett ändamål och objektiv funktion) krävs och hur de tillämpas på programvara. Planeringen bygger bara på sekundärkällor |
-| V-07 | Lag (2021:600) 2 kap., förordning (2021:631) och HSLF-FS 2021:32 (SRC-LAW-09) | Paragrafnummer, tillståndskravet och ärendegången till Etikprövningsmyndigheten |
-| V-08 | Etikprövningslagen 4 a § och SFS 2026:1229 (SRC-LAW-01) | Undantaget för prövningar enligt MDR och lag (2021:600), och om ändringen från 2027-07-01 påverkar det |
+| V-06 | EU-domstolens dom i mål C-427/24 (2 juli 2026) och mål C-329/16 Snitem (SRC-GUIDE-16) | Punkt 22, 28, 44 och 45 i domen i mål C-427/24, som finns i evidence (`evidence/primary-sources/auto-2026-12-10/eu/`), och hur de tillämpas på programvara. Målet gällde hårdvara. C-329/16 är inte sparad |
+| V-07 | Lag (2021:600) i lydelse till och med SFS 2026:499, lag (2021:603), förordning (2021:631) och HSLF-FS 2021:32 (SRC-LAW-09) | 2 kap. 2 § (underåriga), 4 § och 6 § (ursprunglig lydelse sedan 2021-07-15; det tidigare påståendet om ett startdatum 2024 är struket), vägen enligt art. 70.7 a i HSLF-FS 2021:32 6 kap. 1 §, och ärendegången till Etikprövningsmyndigheten. Konsoliderade texter finns i evidence; kontrollera SFSR |
+| V-08 | Etikprövningslagen 4 a § och SFS 2026:1229 (SRC-LAW-01) | Undantaget för prövningar enligt MDR och lag (2021:600). SFS 2026:1229 ändrar inte 4 a § (primärtexten finns i evidence); bekräfta lydelsen |
 | V-09 | Etikprövningslagen 16 § (SRC-LAW-01) | Informationskraven i gammal och ny lydelse |
 | V-10 | MDCG 2023-1 (SRC-GUIDE-10) och MDR art. 5.5 | Villkoren för egentillverkning, särskilt överlåtelse till annan juridisk person |
 | V-11 | ISO 14155 | Gällande version |
-| V-12 | MDR:s regler om kliniska prövningar med underåriga (operatören antar art. 65) | Finns inte i källregistret. Om regeln finns, var, och hur den tillämpas på 16–17-åringar |
-| V-13 | WHO TRDS v1.3.1 (SRC-GUIDE-08) | Fältet för hälsotillstånd eller problem och hur det ska fyllas i |
+| V-12 | MDR art. 65 om kliniska prövningar med underåriga, och lag (2021:600) 2 kap. 2 § (SRC-LAW-08, SRC-LAW-09) | Att art. 65 gäller genom 2 kap. 6 §, och att 16–17-åringar behöver samtycke både själva och från vårdnadshavarna |
+| V-13 | WHO TRDS, version som gäller vid registreringen (v1.3.1 citeras; aktualiteten overifierad, W-24) (SRC-GUIDE-08) | Fältet för hälsotillstånd eller problem och hur det ska fyllas i |
 | V-14 | DSA art. 26.3 och 28.2 (SRC-LAW-14) | Förbuden mot reklam som bygger på profilering med känsliga uppgifter och mot profileringsbaserad reklam till minderåriga, och att de riktar sig till plattformarna (RDR-12 punkt 9) |
-| V-15 | Den riktade revisionen av MDR och IVDR (2025/0404(COD)) | Status och om den påverkar kvalificeringen |
-| V-16 | Kommissionens manual om gränsdragning och klassificering av medicintekniska produkter | Finns inte i källregistret. Om den innehåller relevanta exempel för välbefinnande och sömn |
+| V-15 | Den riktade revisionen av MDR och IVDR, COM(2025) 1023 (2025/0404(COD)) (SRC-LAW-08) | Status vid G2, G4 och G5; att art. 2.1 första stycket är oförändrat; övergångsregler och svenska följdändringar (W-01) |
+| V-16 | Kommissionens manual om gränsdragning och klassificering av medicintekniska produkter, version 5, april 2026 (SRC-GUIDE-23) | Exemplen i §1.1.9 (räknaren och appen för informationsutbyte), och om manualen har exempel om välbefinnande och sömn. Manualen finns i evidence (W-27) |
+| V-17 | CONSORT-C 2026 och SPIRIT-C 2026 (SRC-GUIDE-14) | Vilka punkter som gäller när 16–17-åringar deltar. Checklistorna finns i evidence |
 
 ### D. Uppföljning utanför detta dokument (operatören och den som förvaltar matrisen; ändras inte här)
 
-- **Preliminär ståndpunkt vid G1.** RDR-01 kräver en undertecknad preliminär ståndpunkt senast G1, men planens §6 (G1) nämner den inte. Planen och RDR-01 behöver samordnas när sponsorn har beslutat F-25 (jfr GB-18 i `governance/g0-beslutsunderlag.md`).
-- **Akut risk i planens Q-07.** Planens standardvärde för Q-07 ("acute risk assessed in the call") stämmer inte med RDR-12 punkt 3 och 5, där akut risk bedöms först efter samtycke. Denna mall följer RDR-12.
-- **Nytt beslut D-07.** `governance/g0-beslutsunderlag.md` hänvisar till F-01–F-26 och D-01–D-06. D-07 (sömnrestriktion i återkopplingen, RDR-16, Q-07a) har tillkommit och bör föras in där.
+- **Preliminär ståndpunkt vid G1.** Löst i planen v0.5: planens §6 G1 kräver den undertecknade preliminära ståndpunkten, i linje med RDR-01 (jfr MK-25 och GB-18 i `governance/g0-beslutsunderlag.md`).
+- **Akut risk i planens Q-07.** Löst i planen v0.5: Q-07 anger nu att akut risk bedöms efter samtycke, som RDR-12 punkt 3 och 5.
+- **Beslut D-07.** `governance/g0-beslutsunderlag.md` hänvisar nu till MK-01–MK-26 och till D-07 (sömnrestriktion i återkopplingen, RDR-16, Q-29) under FH-13.
 - **SRC-id.** Ansökans citat på s. 2 (Klassificeringar), s. 3 (Bakgrund), s. 4 (Förväntade resultat, Nyttiggörande), s. 5 (Förväntat resultat, rubriken "Intervention: Prevention via SMS-stöd"), s. 7 och s. 9 saknar eget SRC-id i `traceability-matrix.md` §2.1 och bör få det.
 - **Ordagrann lydelse.** Matrisens SRC-APP-14 återger sömndelen som "kärnprinciper från KBT-I". Ansökans ordagranna lydelse är "Tillämpning av kärnprinciper från kognitiv beteendeterapi för insomni (KBT-I)" (s. 5). Den kortare formen är en förkortning och bör inte citeras som ansökans ord i dokument till etikprövningen.
 - **Hänvisning från avsiktsförklaringen.** Avsiktsförklaringens §4 bör hänvisa till den undertecknade promemorian när den finns (RDR-01, Docs).
@@ -787,4 +792,5 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 | Datum | Version | Ändring |
 |---|---|---|
 | 2026-12-10 | 0.1 | Första utkast av mallen (WP19-T03, RDR-01). Framtagen av plattformsoperatören med Claude Code som skrivhjälp. Inte granskad eller ifylld av sponsorn. |
-| 2026-12-10 | 0.1 | Intern granskning (Claude Code, inte sponsorn): preliminär ståndpunkt vid G1 och full lista över spärrade kravområden enligt RDR-01; sömnrestriktion i återkopplingen som öppet beslut D-07 (RDR-16, Q-07a); akut risk bedöms efter samtycke (RDR-12); C-427/24 återgiven enligt sekundärkällorna; Läkemedelsverkets "räcker ofta" som motargument; komponentlistan och valideringsbevisen enligt RDR-22; DSA som plattformarnas skyldighet; forskningsplan och etikansökan med i påståendegranskningen; D-03 enligt RDR-08; inaktuell filnamnsnot struken. |
+| 2026-12-10 | 0.1 | Intern granskning (Claude Code, inte sponsorn): preliminär ståndpunkt vid G1 och full lista över spärrade kravområden enligt RDR-01; sömnrestriktion i återkopplingen som öppet beslut D-07 (RDR-16; frågan heter nu Q-29); akut risk bedöms efter samtycke (RDR-12); C-427/24 återgiven utan primärtext (rättat i 0.2); Läkemedelsverkets "räcker ofta" som motargument; komponentlistan och valideringsbevisen enligt RDR-22; DSA som plattformarnas skyldighet; forskningsplan och etikansökan med i påståendegranskningen; D-03 enligt RDR-08; inaktuell filnamnsnot struken. |
+| 2026-12-10 | 0.2 | Fälten omdöpta från F-nn till MK-nn så att de inte förväxlas med avsiktsförklaringens rader F-nn; den tidigare frågan om sömnrestriktion heter nu Q-29. Vägen vid slutsatsen MDSW beskriven neutralt med hänsyn till COM(2025) 1023, och det felaktiga påståendet om ett startdatum för tillståndskravet i maj 2024 struket (lag (2021:600) 2 kap. 6 § gäller i ursprunglig lydelse sedan 2021-07-15; art. 70.7 a och b; lag (2021:603); samtycke från vårdnadshavare vid MDSW). C-427/24 återgiven ur primärtexten (punkt 22, 28, 44 och 45; SRC-GUIDE-16), med förbehållet att målet gällde hårdvara. Kommissionens manual om gränsdragning v5 som motfall till den rena summan (SRC-GUIDE-23). Ägarens inriktning om åldersspannet, SPIRIT-C och CONSORT-C (SRC-GUIDE-14). Övergångsregeln i SFS 2026:1229; inget undantag enligt 6 a §. Uppföljningspunkter som planen v0.5 löst markerade. |

@@ -686,6 +686,51 @@ export function checkIdsExist(
   return v;
 }
 
+// ---------------------------------------------------------------------------
+// Regulatory watch list, traceability-matrix §2.4 (REQ-DOC-005; WP19-T17)
+// ---------------------------------------------------------------------------
+
+/** A watch row's gate: a plan gate, the M-DPIA milestone or the annual review. */
+const WATCH_GATE_RE = /\b(?:G[0-7]|G2b|M-DPIA)\b/;
+
+/**
+ * Every `| W-nn |` row of the §2.4 watch-list table has a unique ID, a
+ * "Re-check on" date and a "Before gate" cell naming a gate (G0…G7, G2b,
+ * M-DPIA) or the annual review; the IDs run W-01…W-<highest> without a gap.
+ */
+export function checkWatchList(matrix: string): string[] {
+  const missing = ["traceability-matrix §2.4: no watch-list table with Re-check on and Before gate columns"];
+  const start = /^### 2\.4\b.*$/m.exec(matrix);
+  if (!start) return missing;
+  const rest = matrix.slice(start.index + start[0].length);
+  const end = /^#{2,3} /m.exec(rest);
+  const section = end ? rest.slice(0, end.index) : rest;
+  const table = findTable(section, (h) => h.includes("Re-check on") && h.includes("Before gate"));
+  if (!table) return missing;
+  const dateCol = table.header.indexOf("Re-check on");
+  const gateCol = table.header.indexOf("Before gate");
+  const v: string[] = [];
+  const seen = new Set<string>();
+  let highest = 0;
+  for (const { cells } of table.rows) {
+    const id = cells[0] ?? "";
+    if (!/^W-\d\d$/.test(id)) continue;
+    if (seen.has(id)) v.push(`traceability-matrix §2.4 ${id}: duplicate watch-list row ID`);
+    seen.add(id);
+    highest = Math.max(highest, Number(id.slice(2)));
+    if (isBlank((cells[dateCol] ?? "").trim())) v.push(`traceability-matrix §2.4 ${id}: empty "Re-check on" cell`);
+    const gate = (cells[gateCol] ?? "").trim();
+    if (!WATCH_GATE_RE.test(gate) && !/annual review/i.test(gate)) {
+      v.push(`traceability-matrix §2.4 ${id}: "Before gate" cell "${gate}" names no gate (G0…G7, G2b, M-DPIA) or annual review`);
+    }
+  }
+  for (let n = 1; n <= highest; n++) {
+    const id = `W-${String(n).padStart(2, "0")}`;
+    if (!seen.has(id)) v.push(`traceability-matrix §2.4: watch-list row ${id} is missing`);
+  }
+  return v;
+}
+
 /** Sources whose verification status is EXT (must be verified before a gate relies on them). */
 export function extSources(matrix: string): string[] {
   const out: string[] = [];
