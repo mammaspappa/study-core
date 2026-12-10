@@ -1,0 +1,43 @@
+{
+  "title": "Primary sources filed after citecheck round 4 (2026-12-10c)",
+  "purpose": "Primary texts behind SRC-GUIDE-01 (currency of MDCG 2019-11 rev.1) and SRC-LAW-13 (bilaga 1 to förordning 2022:524) that were missing from auto-2026-12-10, auto-2026-12-10b and manual/.",
+  "verificationStatus": "NOT VER. None of these files counts as verification. A named human checks each citation against the authentic text before it is marked verified.",
+  "retrieved": "2026-12-10",
+  "retrievedVia": "session agent proxy (allowlisted hosts only); curl with a plain User-Agent",
+  "baseDir": "docs/evidence/primary-sources/auto-2026-12-10c",
+  "saved": [
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-01",
+        "W-29"
+      ],
+      "title": "European Commission, Public Health: Guidance – MDCG endorsed documents and other guidance (web page)",
+      "statedVersion": "Page metadata dateModified 2026-12-07T16:43:46+01:00; lists \"MDCG 2019-11 rev.1 Qualification and classification of software - Regulation (EU) 2017/745 and Regulation (EU) 2017/746 June 2025\"",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en",
+      "fileRelative": "guidance/mdcg-ec/Commission_guidance-MDCG-endorsed-documents-and-other-guidance_2026-12-10.html",
+      "retrievedAt": "2026-12-10T07:50:07Z (re-fetched 2026-12-10T11:14:03Z with byte-identical content)",
+      "notes": "Backs the SRC-GUIDE-01 currency statement (rev.1, June 2025, still current on 2026-12-10). Fetched by Claude Code in round 4 but not copied into the evidence set at the time. The .txt has tags, scripts and styles stripped.",
+      "sha256": "1e395d50c81f406503517671a11080bf62873796aee4a016ae2379377489fde6",
+      "bytes": 164427,
+      "textFile": "guidance/mdcg-ec/Commission_guidance-MDCG-endorsed-documents-and-other-guidance_2026-12-10.txt",
+      "textSha256": "721a916dedc4b5f0d7e86ec154af6daa3c412ad7b34b8729080d50beb5f6f877"
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-13"
+      ],
+      "title": "Förordning (2022:524) om statliga myndigheters beredskap, consolidated",
+      "statedVersion": "Ändrad: t.o.m. SFS 2026:2116 (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2022-524.html (text: https://data.riksdagen.se/dokument/sfs-2022-524.text)",
+      "fileRelative": "se-statutes/SFS-2022-524_forordning-statliga-myndigheters-beredskap_konsoliderad.html",
+      "retrievedAt": "2026-12-10",
+      "notes": "18 § andra stycket: \"Av bilaga 1 till denna förordning framgår vilka myndigheter som är beredskapsmyndigheter.\" Bilaga 1 appears twice, marked \"/Upphör att gälla U:2027-01-01/\" and \"/Träder i kraft I:2027-01-01/\". Neither version lists Karolinska institutet or any lärosäte (text search 2026-12-10). The .txt is Riksdagen's own plain-text rendering (the .text endpoint).",
+      "sha256": "f75eb3630d6112ac8cf72f85ab9f9927f4b8995c6e0760d4e884d5c925f80c94",
+      "bytes": 52535,
+      "textFile": "se-statutes/SFS-2022-524_forordning-statliga-myndigheters-beredskap_konsoliderad.txt",
+      "textSha256": "77769a881d76d93a3e1a8619690f67c044e92fdf6b0fdfaed38ec1f0d3374b21"
+    }
+  ]
+}
