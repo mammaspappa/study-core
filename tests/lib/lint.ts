@@ -1,7 +1,8 @@
 /**
  * Content and code guards for the MDR boundary (REQ-INT-008, REQ-MDR-001,
- * REQ-MDR-002, REQ-MDR-005, REQ-FBK-006). Pure functions over text; the
- * tests run them on the repository and on fixtures that must fail.
+ * REQ-MDR-002, REQ-MDR-005, REQ-FBK-006, REQ-ELG-002) and the trigger-bypass
+ * lint (REQ-SEC-014). Pure functions over text; the tests run them on the
+ * repository and on fixtures that must fail.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -121,6 +122,50 @@ export function checkImports(rel: string, text: string): string[] {
     v.push(`${rel}: references answer or free-text columns — the worker must not read them (I-05)`);
   }
   return v;
+}
+
+/**
+ * Eligibility-sum import allowlist (RDR-08, REQ-ELG-002, REQ-MDR-001). The
+ * function lives in one file, is never re-exported, and only the staff
+ * eligibility view may import or name it.
+ */
+export const ELIGIBILITY_SUM_HOME = "packages/core/src/eligibility-sum.ts";
+export const ELIGIBILITY_VIEW_DIR = "apps/web-staff/src/eligibility/";
+
+export function checkEligibilitySum(rel: string, text: string): string[] {
+  if (!/^(?:apps|packages)\//.test(rel)) return [];
+  if (rel === ELIGIBILITY_SUM_HOME || rel.startsWith(ELIGIBILITY_VIEW_DIR)) return [];
+  const why = `only ${ELIGIBILITY_VIEW_DIR} may import or name the eligibility sum (RDR-08, REQ-ELG-002)`;
+  const v: string[] = [];
+  for (const spec of importsOf(text)) if (/eligibility-sum/.test(spec)) v.push(`${rel}: imports "${spec}" — ${why}`);
+  if (/\bsumOptionScores\b/.test(text)) v.push(`${rel}: names sumOptionScores — ${why}`);
+  return v;
+}
+
+/**
+ * Trigger-bypass lint (REQ-SEC-014, REQ-SEC-002; playbook §7 seeds rule).
+ * Seeds, fixtures, ops and app code never switch triggers off. An explicit
+ * `bypass-allow:` marker is honoured only on a comment line (documentation).
+ */
+export const BYPASS_PATTERNS: RegExp[] = [/session_replication_role/i, /\bdisable\s+trigger\b/i];
+export const BYPASS_DIRS = ["db", "ops", "apps", "packages", "scripts", "tests/fixtures", "tests/support"];
+export const BYPASS_EXTS = /\.(?:sql|ts|sh|mts|js|ya?ml)$/;
+const COMMENT_LINE = /^\s*(?:--|\/\/|#|\/\*|\*)/;
+
+export function inBypassScope(rel: string): boolean {
+  if (rel.startsWith("tests/lib/") || rel.endsWith(".test.ts")) return false;
+  return BYPASS_EXTS.test(rel) && BYPASS_DIRS.some((d) => rel.startsWith(`${d}/`));
+}
+
+export function checkTriggerBypass(rel: string, text: string): Hit[] {
+  if (!inBypassScope(rel)) return [];
+  const hits: Hit[] = [];
+  text.split("\n").forEach((line, i) => {
+    if (!BYPASS_PATTERNS.some((re) => re.test(line))) return;
+    if (line.includes("bypass-allow:") && COMMENT_LINE.test(line)) return;
+    hits.push({ file: rel, line: i + 1, rule: "trigger-bypass", text: line.trim().slice(0, 160) });
+  });
+  return hits;
 }
 
 /** Tripwire words in participant, queue and worker code (REQ-MDR-002). */

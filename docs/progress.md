@@ -2,15 +2,16 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` (pending)
-- **Branch for planning work:** `claude/kind-newton-x64czl` (in `mammaspappa/study-core`; earlier history on the same branch in `mammaspappa/egenvard`)
+- **Plan:** `implementation-plan.md` v0.4 (draft)
+- **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
 ## How to resume
 
-1. `git branch --show-current` — planning happens on `claude/kind-newton-x64czl` in this repository.
-2. Read the **Planning status** table. The first row that is not ✅ is where to resume.
-3. Results from background workflows are kept under `evidence/` once they arrive.
+1. `git branch --show-current`.
+2. Planning: the first Planning-status row that is not ✅.
+3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
+4. Results from background workflows are kept under `evidence/` once they arrive.
 
 ## Planning status
 
@@ -26,10 +27,38 @@
 | P6c | Plan §7–§11 (architecture, data model, journeys, porting, WP00–WP20) | ✅ draft v0.3 | 190b030, 9fff9e2 |
 | P6d | RDRs re-based + RDR-22; matrix re-based (157 REQs, BL → do-not-repeat); playbook v0.2 with per-WP prompts; intended-purpose statement v0.1; repo-seed CLAUDE.md | ✅ drafts | 9bdc826, 13d04f5, this commit |
 | P6e | Move the plan to the new private repository | ✅ done 2026-12-10 — owner created `mammaspappa/study-core`; plan set moved to `docs/`, briefing to `CLAUDE.md` | this commit |
-| P7 | Adversarial review of the plan (MDR, ethics/GDPR, trial methodology, codebase accuracy, Claude Code executability, completeness) | ☐ | — |
-| P8 | Apply review fixes; final commit | ☐ | — |
+| P7 | Adversarial review of the plan (MDR, ethics/GDPR, trial methodology, codebase accuracy, Claude Code executability, completeness) | ✅ done 2026-12-10 — findings in batches 1 (mdr-boundary, codebase-accuracy, law-ethics-gdpr) and 2 (trial-methodology, executability-consistency, security-architecture, completeness) | — |
+| P8 | Apply review fixes; final commit | ◐ batch 1 RDRs in 500a697; remaining fixes applied 2026-12-10 | 500a697 |
 
 ## Implementation status
+
+### Work packages
+
+Task checkboxes live in `implementation-plan.md` §11. This table shows which WP is active.
+
+| WP | Branch | PR | Last commit | State | Date |
+|---|---|---|---|---|---|
+| WP00 | `claude/kind-newton-x64czl` | — | 4c2ed3b | ◐ T02b, T09 open | 2026-12-10 |
+| WP01 | — | — | — | not started | — |
+| WP02 | — | — | — | not started | — |
+| WP03 | — | — | — | not started | — |
+| WP04 | — | — | — | not started | — |
+| WP05 | — | — | — | not started | — |
+| WP06 | — | — | — | not started | — |
+| WP07 | — | — | — | not started | — |
+| WP08 | — | — | — | not started | — |
+| WP09 | — | — | — | not started | — |
+| WP10 | — | — | — | not started | — |
+| WP11 | — | — | — | not started | — |
+| WP12 | — | — | — | not started | — |
+| WP13 | — | — | — | not started | — |
+| WP14 | — | — | — | not started | — |
+| WP15 | — | — | — | not started | — |
+| WP16 | — | — | — | not started | — |
+| WP17 | — | — | — | not started | — |
+| WP18 | — | — | — | not started | — |
+| WP19 | — | — | — | not started | — |
+| WP20 | — | — | — | not started | — |
 
 ### WP00 — Repository, governance and traceability scaffolding (branch `claude/kind-newton-x64czl`)
 
@@ -37,6 +66,8 @@
 |---|---|---|---|
 | T01 | Private repository created by the owner (`mammaspappa/study-core`) | ✅ done 2026-12-10 | — |
 | T02 | Plan set moved into `docs/`, root `CLAUDE.md`, pointer left in Egenvård | ✅ done 2026-12-10 | d271306 |
+| T02a | Minimal toolchain so the guards run in CI (pnpm 11 workspace, strict `tsconfig`, Vitest `guards` project, CI job, pre-commit typecheck) | ✅ done 2026-12-10 | 4c2ed3b |
+| T02b | Merge `claude/kind-newton-x64czl` into `main` by PR before any WP branch is cut | ☐ human | — |
 | T03 | `tests/docs/study-traceability.test.ts` — matrix rules 1–5, plan ↔ matrix, ID existence, EXT list | ✅ done | this commit |
 | T04 | `tests/docs/regulatory-docs.test.ts` — version header + history row; internal links | ✅ done | this commit |
 | T05 | `tests/docs/terminology-lint.test.ts` — terms, claims, diacritics, exemptions | ✅ done (REQ-INT-008/REQ-MDR-005 stay in-progress until RDR-06 is approved) | this commit |
@@ -44,14 +75,34 @@
 | T07 | `tests/docs/freeze-guard.test.ts` + `docs/freeze.json` | ✅ done | this commit |
 | T08 | PR template, CHG template, CODEOWNERS (informational) | ✅ done | this commit |
 | T09 | Dev environment: `scripts/setup-dev-env.sh`, `scripts/dev-db.sh` (Node 26.15.0, pnpm 11.29.0, PostgreSQL 18.7) | ◐ scripts verified locally; environment setup script not yet saved | this commit |
+| T10 | Guard extensions from the 2026-12-10 review (RDR-01 status gate, IPS function rows, shared wording, placeholder marker, trigger-bypass lint and others; see plan WP00-T10) | ✅ done 2026-12-10 | this commit |
 
-Every guard is proven by a broken fixture that must fail. 30 tests pass locally on Node 26.15.0.
+Every guard is proven by a broken fixture that must fail. 84 tests pass locally on Node 26.15.0.
+
+## Verification evidence
+
+Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, a date and "verified".
+
+| REQ | Evidence ref | Checked by | Date | Result |
+|---|---|---|---|---|
+| — | — | — | — | — |
 
 ## Log
 
 - **2026-12-09** — The owner provided the approved Afa application (Dnr 20260248, 12 pp.) and `Studiedesign RCT.pdf`, and asked for an implementation plan for the study system. Regulatory considerations must be overt, documented and traceable; reuse of old code and concepts is allowed; implementation will be done with Claude Code. The mapping found that Egenvård is the intended platform but is not ready for an RCT (40 baseline defects, CI red since 2026-04). The owner asked for the architecture review to be scoped broadly, including other programming languages, and for files to be committed continuously.
+- **2026-12-10** — Review batches 1 and 2 applied. The batch 1 RDR fixes (mdr-boundary, codebase-accuracy, law-ethics-gdpr) went in with 500a697. The remaining batch 1 fixes and all of batch 2 (trial-methodology, executability-consistency, security-architecture, completeness) were applied to the plan (v0.4), matrix (v0.3), RDRs (v0.4), intended-purpose statement (v0.2), ADR (v1.1), playbook (v0.3), `CLAUDE.md`, the PR template and this file. P8 stays open until the fixes are committed and the guards are green. Main changes:
+  - a two-tier response-independence rule, with the canonical exception list in intended-purpose-statement §2;
+  - tripwire T19 and the RDR-01 status file;
+  - RDR approval gates status and activation, not code (playbook §2.8);
+  - the task list is plan §11; this file has a Work packages table and a Verification evidence table;
+  - new WP00 tasks T02a, T02b (human) and T10;
+  - randomisation and trial statistician roles split; `qualitative_researcher` role;
+  - placeholder and seeds rules; change-control layers; emergency security path.
 
 ## Issues / decisions
+
+- 2026-12-10 — **Owner decision needed:** should Claude Code sessions push the WP feature branch after each commit (never `main`) so that a lost container loses nothing? Recommended: yes; the PR is opened only when the owner says so. Until decided, playbook §2.7 stands.
+- 2026-12-10 — New sponsor decisions needed, recorded in plan §15: Q-29…Q-36. Consistency notes for the G0 drafts in `docs/governance/` and `docs/regulatory/` (another job): statistician roles split; `qualitative_researcher` role; controller signatory; IPS issuer; mandatory 46elks Art. 28 contract; the sponsor-template fill-in IDs F-nn differ from the IPS row IDs F-nn.
 
 - 2026-12-10 — The owner created `mammaspappa/study-core`. The plan set was moved into `docs/`, and the seed briefing became the root `CLAUDE.md` (WP00-T01/T02). Commit hashes in the table above before this entry refer to the Egenvård branch.
 

@@ -1,11 +1,11 @@
 # Implementation plan — study system for Afa Försäkring Dnr 20260248
 
-**Version:** 0.3 (DRAFT)
-**Date:** 2026-12-09
+**Version:** 0.4 (DRAFT)
+**Date:** 2026-12-10
 **Status:** Proposed. Not yet approved by the PI or the platform operator.
 **Owner:** Platform operator (Q-03). Approved by the PI on behalf of the forskningshuvudman.
 **Implements:** the system part of the approved Afa application Dnr 20260248 (`evidence/source-documents/afa-ansokan-dnr-20260248.pdf`) and its study design (`evidence/source-documents/studiedesign-rct.pdf`).
-**Companion documents:** `traceability-matrix.md` (SRC → RC → REQ → RDR → WP → verification; baseline defects), `regulatory-decision-records.md` (RDR-01 … RDR-21), `claude-code-playbook.md` (how Claude Code executes this plan), `progress.md` (living status).
+**Companion documents:** `traceability-matrix.md` (SRC → RC → REQ → RDR → WP → verification; baseline defects), `regulatory-decision-records.md` (RDR-01 … RDR-22), `intended-purpose-statement.md` (the study system's own intended purpose and MDCG walk), `claude-code-playbook.md` (how Claude Code executes this plan), `progress.md` (living status).
 
 > **For Claude Code sessions.** Read `progress.md` first, then the WP section here, then the RDRs and REQ rows it cites. Follow `claude-code-playbook.md` §2 (session protocol) and §3 (stop conditions). Never fill in approval, verification (VER) or ethics fields. Those are for humans only.
 
@@ -36,17 +36,18 @@ This plan covers the **system** used in the study:
 
 - the research protocol and statistical analysis plan;
 - the ethics applications themselves;
-- focus groups and qualitative interviews (no platform data is involved);
+- focus groups and qualitative interviews, which are held outside the platform; the platform supplies interview-consent status and contact details for sampling (REQ-ENR-008);
 - statistical analysis;
 - publication;
 - recruitment campaigns;
-- the sponsor's clinical routines.
+- the sponsor's clinical routines;
+- any post-project deployment of the code or an instance (for example by Klara Psykiatri for employers or företagshälsovård, application pp.8–9). That is a new intended purpose outside this plan and needs its own MDR qualification by whoever puts it into service (RDR-02).
 
-**Non-goal:** any clinical function in the platform. The platform stays the courier and filing cabinet (CLAUDE.md; IUD v2.2). Each place where the study design touches that boundary has a regulatory decision record (RDR).
+**Non-goal:** any clinical function in the platform. The platform stays the courier and filing cabinet (`intended-purpose-statement.md`; root `CLAUDE.md`). Each place where the study design touches that boundary has a regulatory decision record (RDR).
 
 ## 2. Starting point (2026-12-09)
 
-**The study** (SRC-APP-10 … -21, SRC-FLOW-01):
+**The study** (SRC-APP-10 … SRC-APP-21, SRC-FLOW-01):
 
 - **Population:** retail employees aged 16–25 with elevated stress and sleep problems.
 - **Phase 1:** a focus group, then a pilot with about 20 participants.
@@ -58,8 +59,8 @@ This plan covers the **system** used in the study:
 
 **The systems that exist today.**
 
-- **journalsystem** (`mammaspappa/journalsystem`, active until 2026-09). Its SMS and form-sending functions, used at Klara Psykiatri, are the "färdig och säker it-infrastruktur" and "interna tester" the application refers to (SRC-APP-22/23; confirmed by the owner 2026-12-10). It is a PDL journal system. It carries interpretive features (score labels, trends, AI suggestions), and its own risk file says scoring is "sannolikt regel 11, klass IIa". The architecture review therefore rejected running the study on a fork of it.
-- **Egenvård** (`mammaspappa/egenvard`) is the owner's research-oriented delivery platform. It has the right primitives (hashed SMS tokens, a 46elks client, encrypted responses, an append-only consent record, an immutable audit log, the clinician Veckoöversikt) and the right regulatory framing. However, it has been dormant since 2026-04-16 and its CI has never been green. It carries 40 baseline defects (`traceability-matrix.md` §5), including:
+- **journalsystem** (`mammaspappa/journalsystem`, active until 2026-09). Its SMS and form-sending functions, used at Klara Psykiatri, are the "färdig och säker it-infrastruktur" and "interna tester" the application refers to (SRC-APP-22, SRC-APP-23; confirmed by the owner 2026-12-10). It is a PDL journal system. It carries interpretive features (score labels, trends, AI suggestions), and its own risk file (`docs/risk-form-scoring.md` §9) says scoring with interpretation labels *may* qualify as MDSW and, if so, would probably be rule 11 class IIa; no formal qualification has been made. The architecture review therefore rejected running the study on a fork of it.
+- **Egenvård** (`mammaspappa/egenvard`) is the owner's research-oriented delivery platform. It has the right primitives (hashed SMS tokens, a 46elks client, encrypted responses, an append-only consent record, an immutable audit log, the clinician Veckoöversikt) and the right regulatory framing. However, it has been dormant since 2026-04-16 and its CI has never been green. It carries 41 baseline defects (`traceability-matrix.md` §5), including:
   - RLS inert in production;
   - delivered content that cannot be reconstructed;
   - SMS dispatch that is not concurrency-safe;
@@ -67,7 +68,7 @@ This plan covers the **system** used in the study:
   - a safety-relevant queue capped at 50 items;
   - retention jobs that would destroy adherence evidence.
 
-**Decision (2026-12-10, owner).** The study runs on a **separate, purpose-built study system**: TypeScript/Fastify over PostgreSQL 18 with database-enforced invariants, in a new private repository. Egenvård and journalsystem are code and document donors only. The hardened journalsystem components (46elks webhook and client, BankID via Idura, trusted-IP handling, timeouts, the backup/PITR/watchdog chain, CI and change-control patterns) are ported as code. This means the "interna tester" behind the SMS infrastructure carry over as tested modules, not as the running system. See `adr/2026-12-10-study-system-architecture.md` and RDR-22.
+**Decision (2026-12-10, owner).** The study runs on a **separate, purpose-built study system**: TypeScript/Fastify over PostgreSQL 18 with database-enforced invariants, in a new private repository. Egenvård and journalsystem are code and document donors only. journalsystem contributes selected utility code and operations scripts (§10.1). The production stability evidence the application cites ("interna tester", SRC-APP-22, SRC-APP-23) belongs to journalsystem and does not transfer. The study system's validation evidence is its own WP18 OQ/PQ. See `adr/2026-12-10-study-system-architecture.md` and RDR-22.
 
 **Evidence base:**
 
@@ -81,26 +82,28 @@ Assumptions in *italics* are open questions (§15) until confirmed in writing at
 
 | Role | Holder | Responsibilities in this plan |
 |---|---|---|
-| Forskningshuvudman and GDPR controller | *Region Stockholm (SLSO / Centrum för psykiatriforskning); KI if the research is carried out in KI's activity, and Art. 26 if both (Q-02)* | Ethics applications; sponsor MDR qualification (RDR-01); study DPIA (DPO consulted); privacy notices; gallringsbeslut and archive; OSL/TF/Art. 15 handling; approval of RDRs and change records |
+| Forskningshuvudman and GDPR controller | *Region Stockholm (SLSO / Centrum för psykiatriforskning); KI if the research is carried out in KI's activity, and Art. 26 if both (Q-02)* | Ethics applications; sponsor MDR qualification (RDR-01); study DPIA (DPO consulted); privacy notices; gallringsbeslut and archive; OSL/TF/Art. 15 handling; approval of RDRs and change records; the Art. 6(3) task basis per controller (Q-02) |
+| Controller's authorised representative | *Named in the G0 roles memo under the controller's delegationsordning (Q-02)* | Signs controller decisions: the controller-signatory column of RDR-11, RDR-15, RDR-18 and RDR-21; the DPA and study annex; gallringsbeslut requests; DSR and erasure decisions. The DPO is consulted and never decides (GDPR Art. 38(6), 39; SRC-LAW-02, EXT) |
+| Issuer of the intended-purpose statement | *The legal entity responsible for the study system's intended purpose, decided at G0 together with Q-02, Q-03 and Q-21 (assumed: the forskningshuvudman)* | Issues and signs `intended-purpose-statement.md` with the PI before G2 and re-confirms it at G3. RDR-01 item 5 records which entity would act as manufacturer if the sponsor's memo concludes MDSW |
 | PI | Martin Kraepelien | Protocol; content approval; delegations (maturity, eligibility, feedback); ändringsansökan assessments; safety SOP; signs RDRs for the forskningshuvudman |
 | Platform operator and processor | *Klara Psykiatri AB, named from day 1 (Q-03)* | Runs the instance under an Art. 28 DPA plus a study annex; holds no study role; post-project maintenance of code, not data |
 | Sub-processors | *Hosting, backup storage, 46elks (Q-04)* | Named in the DPA and Art. 30 before G0/G3 |
 | Study clinicians | PI-appointed, legitimation recorded | Feedback, review queue, safety contacts and referrals per SOP. *Capacity (research staff vs care staff of a vårdgivare) to be fixed in writing (Q-08)* |
 | Research coordinator / data manager | PI-appointed | Prospects, calls, consent links, arm-masked follow-up lists, exports (two-person rules) |
-| Independent statistician | PI-appointed, with no enrolment, feedback or follow-up role | Allocation list, randomisation plan, blinded analysis, reconciliation |
+| Qualitative researcher | PI-appointed | Samples interviewees from the audited interview-invitation list (REQ-ENR-008); interviews take place outside the platform |
+| Randomisation statistician (unblinded) | *PI-appointed (Q-11)*; no enrolment, feedback, follow-up or analysis role | Generates the allocation list offline, writes the randomisation plan, receives the monthly and lock reconciliation report (RDR-14) |
+| Trial statistician (blinded) | *PI-appointed (Q-11)* | Analyses the blinded outcomes package; never receives the allocation list, the reconciliation report or the key file; unblinded only as the unblinding plan says (Q-34, RDR-18) |
 | Implementer | Claude Code sessions under the owner's supervision | Code, tests, CI, document drafts and trace upkeep, following the playbook; never production, real data or approvals |
 
 ## 4. Regulatory position in one page
 
-1. **The study system has its own intended purpose:** delivery, storage and audit of study data (`intended-purpose-statement.md`). Egenvård's IUD v2.2 is untouched. Every function is argued as storage, communication or simple search of individual raw data (MDCG 2019-11 rev.1 step 3, EXT). This follows the Läkemedelsverket reply: showing individual answers "utan att på något sätt behandla denna data" can be decisive (SRC-GUIDE-02). Where a function computes something, the computation is administrative and never about health: schedule times, CONSORT counts, or one bare eligibility sum shown to one reviewer. See RDR-02, RDR-08.
-2. **The intervention's intended purpose belongs to the sponsor.** The sponsor signs an MDR qualification memo before the pilot application (G2). If it concludes MDSW, the plan stops and is re-baselined onto the MDR Art. 82 / lag (2021:600) tillstånd route (RDR-01, RC-27). **Honest limit:** a system built for one intervention cannot claim to be a neutral, general-purpose courier. Läkemedelsverket notes that context can qualify a data-collection tool (SRC-GUIDE-02 #3). If the intervention is MDSW, the study system is very likely part of the investigational device.
-3. **Things the platform never does:**
-   - interpret responses;
-   - show participants aggregates of their own data;
-   - send anything whose sending depends on what or whether a participant answered;
-   - draft clinical text.
+1. **The study system has its own intended purpose:** delivery, storage and audit of study data (`intended-purpose-statement.md`). Egenvård's IUD v2.2 is untouched. Every function has a row (F-01 … F-30) in the statement's §3, walked through MDCG 2019-11 rev.1 steps 1–5 (SRC-GUIDE-01, EXT), plus an argument per MDR Art. 2(1) indent (§3a; SRC-LAW-08, EXT). Where step 3 is "yes" (the bare eligibility sum), steps 4 and 5 are argued explicitly. This follows the Läkemedelsverket reply: showing individual answers "utan att på något sätt behandla denna data" can be decisive (SRC-GUIDE-02). Where a function computes something, the computation is administrative and never about health: schedule times, CONSORT counts, or one bare eligibility sum shown to one reviewer. See RDR-02, RDR-08.
+2. **The intervention's intended purpose belongs to the sponsor.** The sponsor signs a preliminary position (not MDSW, provisional) by G1, and the final MDR qualification memo with its claims audit before the pilot application (G2). The state is recorded in `docs/regulatory/rdr-01-status.json`, which CI and playbook tripwire T19 enforce. If it concludes MDSW, the plan stops and is re-baselined onto the MDR Art. 82 / lag (2021:600) tillstånd route (RDR-01, RC-27). **Honest limit:** a system built for one intervention cannot claim to be a neutral, general-purpose courier. Läkemedelsverket notes that context can qualify a data-collection tool (SRC-GUIDE-02 #3). If the intervention is MDSW, the study system is very likely part of the investigational device.
+3. **Things the platform never does:** interpret responses; show participants aggregates of their own data; draft clinical text.
 
-   The exceptions are content-independent acknowledgements (STOPP confirmation, inbound receipt), recorded in the study system's intended-purpose statement. See RDR-03, -04, -06, -07, -09.
+   Response independence has two tiers. Tier A: no send, cancellation, timing change or alert that the system decides on its own depends on the content or the presence of a participant's response or interaction, except the tier-A exceptions listed in intended-purpose-statement §2, each with its RDR. Tier B: an action that may follow a response or interaction is taken only by a named staff member, with an audit row, or at the participant's own explicit request, and only if it is a tier-B action listed in intended-purpose-statement §2. Anything on neither list needs an RDR and a new row in intended-purpose-statement §3 first.
+
+   See RDR-03, -04, -05, -06, -07, -09, -10, -14, -15.
 4. **Clinician monitoring is a human routine** that the platform supports with a complete, content-blind review queue. The platform does not monitor anyone (RDR-10). Clinical assessments and referrals are documented in a vårdgivare's own journal, pending a legal opinion (RDR-11).
 5. **Research ethics are enforced in code, not only on paper:**
    - no enrolment without a PI-verified approval covering the shown texts;
@@ -108,7 +111,7 @@ Assumptions in *italics* are open questions (§15) until confirmed in writing at
    - no activation of a release that needs an ändringsansökan until the amendment is recorded.
 
    See RDR-12, REQ-GOV-001…005.
-6. **GDPR.** The legal basis is Art. 6(1)(e) + 9(2)(j) + 89(1); research consent is an ethical requirement, not the legal basis. Other commitments:
+6. **GDPR.** The legal basis is Art. 6(1)(e) + 9(2)(j) + 89(1), with the public task laid down in national law under Art. 6(3) and recorded per controller in `study.gdpr_task_basis` (SRC-LAW-20 or SRC-LAW-21, EXT; Q-02); research consent is an ethical requirement, not the legal basis. Other commitments:
    - data minimisation before consent;
    - pseudonymised exports with day offsets;
    - no individual data to employers, unions or the funder (Afa is owned by the labour-market parties);
@@ -119,7 +122,7 @@ Assumptions in *italics* are open questions (§15) until confirmed in writing at
 
 | Study element (source) | System capability | RDR | Primary WP |
 |---|---|---|---|
-| Ethics approval before each sub-study (SRC-APP-01) | Ethics-approval records with two-person verification; hard enrolment gates | RDR-12 | WP07 |
+| Ethics approval before each sub-study (SRC-APP-01, SRC-APP-08) | Ethics-approval records with two-person verification; hard enrolment gates | RDR-12 | WP07 |
 | Informed consent after written + oral information; withdraw any time (SRC-APP-02) | Oral-information record, versioned texts, per-scope consent ledger, three withdrawal channels | RDR-12, RDR-15 | WP08, WP15 |
 | 16–25-year-olds incl. minors (SRC-APP-10) | Age from date of birth, maturity assessment, exclusion or guardian path per approval | RDR-13 | WP08 |
 | Recruitment via industry channels; social media for the RCT (SRC-APP-20) | Staff-entered prospects (pilot); static interest page with no SMS and no trackers (RCT) | RDR-12 | WP08 |
@@ -131,11 +134,16 @@ Assumptions in *italics* are open questions (§15) until confirmed in writing at
 | Clinician monitors data; routine to catch and refer deterioration (SRC-APP-06) | Complete content-blind review queue, inbound SMS storage plus receipt, coded safety records, SOP | RDR-04, RDR-10, RDR-11 | WP12 |
 | Questionnaires at start, 4 weeks, 3/6/12 months; ISI etc. (SRC-APP-21) | Capture-only instruments, windows, arm-masked human-confirmed re-sends | RDR-08, RDR-09, RDR-20 | WP13 |
 | Wait-list gets the programme after the main measurement (SRC-APP-18) | Crossover fixed at allocation, clinician hold with deviation | RDR-03 | WP09 |
-| Feasibility >70 % (SRC-APP-13) | Raw delivery/open/submit events exported; computed offline | RDR-18 | WP16 |
-| LMM, ITT, sex-specific analyses (SRC-APP-09, -21) | Long-format pseudonymised export, codebook, blinded set, locks | RDR-18 | WP16 |
+| Feasibility >70 % (SRC-APP-13) | Raw delivery, open and submit events exported per planned day (REQ-DAT-013); the definition is fixed in the protocol or SAP by G3; computed offline | RDR-18 | WP16 |
+| LMM, ITT, sex-specific analyses (SRC-APP-09, SRC-APP-21) | Long-format pseudonymised export, codebook, blinded set, locks | RDR-18 | WP16 |
 | No individual data to employers or unions (SRC-APP-03) | No such role or export; no workplace identifiers; offline aggregates with suppression | RDR-18 | WP06, WP16 |
 | Tokens, GDPR, EU servers (SRC-APP-07) | Neutral domains, Swedish hosting, EU Object Lock backups, named sub-processors | RDR-21 | WP02, WP05 |
-| Klara Psykiatri maintains the system after the project (SRC-APP-23, -24) | Processor role, code handover, data archived and deleted | RDR-21 | WP20 |
+| Klara Psykiatri maintains the system after the project (SRC-APP-23, SRC-APP-24, SRC-APP-27) | Processor role; code handover under the Q-21 licence with the post-project clause; data archived and deleted | RDR-02, RDR-22 | WP20 |
+| Research questions: desirability/usability; persistence "3, 6 och 12 månader efter avslutad insats" (SRC-APP-12) | Explicit timepoint anchors in ProtocolConfig (Q-12); usability through interviews and, if chosen, a T1 acceptability item (Q-31) | RDR-03, RDR-20 | WP09, WP13 |
+| Pilot for technical stability and user experience; ongoing interviews (SRC-APP-17) | Pilot PQ on pilot paths (WP18); audited interview-invitation list (REQ-ENR-008) | RDR-12 | WP18, WP08 |
+| Gender perspective: both sexes, sex-specific analyses (SRC-APP-09) | PI-approved self-reported kön item at T0 (REQ-ASM-007); non-health stratum derived from it (REQ-RND-009); analyses offline | RDR-14, RDR-18 | WP13, WP14 |
+| Reference group reviews intervention content (SRC-APP-26) | Content-only reviewer export of each release (WP10-T04); no data access (REQ-DAT-010) | RDR-18 | WP10 |
+| Budget: SMS traffic 5 000 / 15 000 / 5 000 kr (SRC-APP-25) | Informational: ≈8–9k SMS segments across pilot and RCT (estimate; per-segment price UNVERIFIED). IT costs have no budget line (Q-22; departures table, RDR-22 point 5) | RDR-22 | WP19 |
 
 ## 6. Gates and timeline
 
@@ -143,18 +151,30 @@ All dates are targets, and ethics processing times are unverified. At each gate,
 
 | Gate | Target | Entry criteria (summary) |
 |---|---|---|
-| **G0** Roles and regulatory go | 2027-01-31 | Roles memo signed (forskningshuvudman, controller, single processor, sub-processors, hosting chosen). Ethics-application split and dates agreed (Q-01). Legal opinions commissioned (journal duty, OSL outsourcing, referral disclosure, orosanmälan). Sponsor MDR memo drafted. Architecture ADR approved. Dev host taken off the internet. |
-| **G1** Engineering foundation | 2027-02-15 | CI green on a single lockfile with a blocking audit (no critical/high). Branch protection with enforce_admins. Trace, boundary and freeze guards live. No study feature merged before G1. |
-| **G2** Pilot ethics application | 2027-03-31 | Sponsor MDR memo signed; an MDSW conclusion means STOP. Intended-purpose statement drafted and reviewed. System description v1.0 PI-approved and tagged, with every cited source verified. Primary-outcome definition settled (RDR-20). Draft adult and youth information texts. Instrument licences confirmed. **Kritisk-Studie change control starts.** |
+| **G0** Roles and regulatory go | 2027-01-31 | Roles memo signed (forskningshuvudman, controller, single processor, sub-processors, hosting chosen). Ethics-application split and dates agreed (Q-01). Legal opinions commissioned: journal duty, including a clinician's acute-risk assessment of a prospect; OSL outsourcing, asked separately for (i) the IaaS host, (ii) the backup provider, (iii) 46elks (message content and stored inbound bodies) and (iv) processor staff and the owner with production access and decrypting CLI rights; referral disclosure; orosanmälan; erasure of allmänna handlingar in the study system. Sponsor MDR memo drafted. Architecture ADR approved. Dev host taken off the internet. The roles memo records the controller's delegation reference (covering DPA signature and retention/gallring matters) and the issuer of the intended-purpose statement (Q-02). Q-21 answered in writing: code ownership and licence to Klara Psykiatri and the forskningshuvudman signed, including the post-project clause (RDR-02); contracting chain recorded (who signs the DPA; sub-processor status of the owner's company); COI declarations from the owner and Klara Psykiatri (and any applicant with a Klara relationship) on file; Q-03 procurement route recorded. Neutral domain(s) registered and the 46elks number ordered by the controller or the processor (Q-24). |
+| **G1** Engineering foundation | 2027-02-15 | CI green on a single lockfile with a blocking audit (no critical/high). Branch protection with enforce_admins. Trace, boundary and freeze guards live. No study feature merged before G1. Sponsor's preliminary MDR qualification position (not MDSW, provisional) signed by the PI for the forskningshuvudman; `docs/regulatory/rdr-01-status.json` set to `preliminary-not-MDSW` by a human. |
+| **G2** Pilot ethics application | 2027-03-31 | Sponsor MDR memo signed, with its claims audit (RDR-01); an MDSW conclusion means STOP. Intended-purpose statement v1.0 approved and signed by its issuer and the PI. System description v1.0 PI-approved and tagged, with every cited source verified. Primary-outcome definition settled (RDR-20). Draft adult and youth information texts, stating the disclosure rules of RDR-10 pt 5 (WP19-T07). Instrument licences confirmed. SFS 2026:1229 transitional provisions (SRC-LAW-01) verified (VER), and `ethics_approval.law_version` keyed to the verified trigger (RDR-13). Q-17(a) decided: Object Lock period and the retention criteria stated in notices and the DPA. Q-29 decided. Departures-from-the-application table signed by the PI (RDR-22 point 5). Every RDR whose index row says G2 approved. An operational adherence/feasibility definition is recommended in the pilot protocol (required at G3). **Kritisk-Studie change control starts.** |
 | G2b Focus group | after its approval | Approval recorded. No participant data on the platform. Co-design log ready. |
-| **G3** Pilot go-live | 2027-08-16 … 09-01 (not July) | Pilot approval recorded and PI-verified for the exact texts and release. DPA, annex, hosting and 46elks DPA signed. Controller DPIA signed. Intended-purpose statement approved. Art. 30 input, DPA and annex, adult and youth notices published. Journal-duty opinion received; RDR-11 approved. All pre-pilot BL items closed with tests. PITR drills on staging and prod. Monitoring and dead-man switch live. WCAG audit passed and statement published. Safety SOP signed. MFA enrolled. pilot-1.0 frozen. OQ/UAT signed. Pilot registered (recommended). |
-| **G4** RCT application and freeze | 2027-10-01 … 12-15 | RCT application filed during the pilot under SFS 2026:1229 (EPL 16–18 §§ re-verified). Pilot technical validation report. rct-1.0 candidate with CHG and ändringsansökan assessments. Statistician's randomisation plan. System description v2.0. SAP estimands incl. post-crossover handling. Archive format agreed. |
-| **G5** RCT go-live | 2028-01-17 … 02-15 (latest 2028-03-31) | RCT approval and amendments verified. Trial registered, and the registry-ID gate active. Allocation list hash in the TMF, staging OQ, two-person activation. rct-1.0 and app tag frozen. Pen-test highs closed. Load test, time-travel/DST suite and second restore drill passed. Export validated on pilot data. DPIA re-checked. |
-| **GC** Change control | standing from G2 | Every PR carries its class and IDs. Kritisk-Studie changes need the PI's written ändringsansökan assessment, and code blocks activation until any amendment is recorded. CONSORT item-10 change log. |
-| **G6** Enrolment closed and T1 lock | ≈2028-09 … 11 | Last allocation logged. Reconciliation done. T1 lock export and hashed dump. Deviations assessed. The single runtime-upgrade window (Q4 2028) is used only while no participant is in an active programme. |
-| **G7** Final lock, archive, decommission | lock ≤ 2029-11-15; handover ≤ 2029-12-15 | Last T4 window closed. Review items and DSRs closed. Final export, key file and archive package receipted by the forskningshuvudman. Gallring and deletion only by recorded decision. Destruction record filed. Final regulatory review. |
+| M-DPIA Controller DPIA residual-risk conclusion | ≤ 2027-05-10 | The controller's DPIA concludes whether high residual risk remains. That is 14 weeks before the earliest G3 date, leaving room for an IMY prior consultation (Art. 36(2): up to 8 + 6 weeks) before G3 (RSK-15). |
+| **G3** Pilot go-live | 2027-08-16 … 09-01 (not July) | Pilot approval recorded and PI-verified for the exact texts and release. DPA, annex and hosting signed; 46elks contract meeting GDPR Art. 28(3) (or the Art. 28(4) flow-down; SRC-LAW-02, EXT) signed (RDR-21 pt 2). Controller DPIA signed, and either it concludes no high residual risk or IMY's Art. 36 response has been received. Intended-purpose statement re-confirmed against the frozen pilot-1.0 release (unchanged, or re-approved with a CHG and a history row). Art. 30 input, DPA and annex published. Adult and youth notices published, stating the storage period or the criteria for it and the Art. 6(3) task basis (`study.gdpr_task_basis`). The published adult and youth information texts state the disclosure rules of RDR-10 pt 5 and, if RDR-21 pt 11 option (b) is chosen, the hashed-number check (WP19-T07). Q-17(b) decided (gallringsbeslut for prospects who never join), or the notices say that prospect data are kept until gallring is decided. Journal-duty opinion received; RDR-11 approved. All pre-pilot BL items closed with tests. PITR drills on staging and prod. Monitoring and dead-man switch live. WCAG audit passed and statement published. Safety SOP signed. MFA enrolled. pilot-1.0 frozen. OQ/UAT signed. Pilot registered (recommended). OSL outsourcing opinion received and RDR-21 pt 3 documented. If consents given from 2027-07-01 fall under the new wording of SFS 2026:1229, the pilot information, consent and youth texts are reviewed against the new 16–19 §§ (especially 18 §; SRC-LAW-01, EXT) before pilot-1.0 is frozen. Every CHG since G2 that touched participant texts is covered by the approval or a komplettering. Operational adherence/feasibility definition (unit; numerator; denominator, including system-caused missed and paused days; grace and late-registration rule, Q-14) recorded in the pilot protocol or SAP. Every RDR whose index row says G3 approved. |
+| **G4** RCT application and freeze | 2027-10-01 … 12-15 | RCT application filed during the pilot under SFS 2026:1229 (EPL 16–19 §§ re-verified). Pilot technical validation report. rct-1.0 candidate with CHG and ändringsansökan assessments. Randomisation statistician's randomisation plan. System description v2.0. SAP estimands incl. post-crossover handling. Archive format agreed (Q-17(c)). RCT ad texts and targeting parameters included in the RCT application. Escalation decision taken from the recruitment arithmetic: an Afa extension, or a shortened T4 pre-specified in ProtocolConfig. Monthly recruitment-rate decision rule pre-specified (WP20-T01). Unblinding plan recorded (Q-34, RDR-18). The SAP hand-off includes a pre-specified sensitivity analysis for withdrawal by arm (Q-30). RDR-09b decision taken from pilot data (RDR-09 pt 5). Departures table re-checked. Pilot validation report includes the progression metrics (WP18-T06). |
+| **G5** RCT go-live | 2028-01-17 … 02-15 (target window; the absolute latest G5 is the hard stop minus 160 ÷ the actual monthly rate, ≈2028-02-22 at 22 per month, see the recruitment arithmetic below) | RCT approval and amendments verified. Trial registered, and the registry-ID gate active. Allocation list hash in the TMF, staging OQ, two-person activation. rct-1.0 and app tag frozen. Pen-test highs closed. Load test, time-travel/DST suite and second restore drill passed. Export validated on pilot data. DPIA re-checked. End-to-end staging walkthrough on the post-upgrade build with staff test phones (WP18-T08). Signed summer 2028 rota (operator, deputy, clinicians) with feedback-calendar cover for every planned allocation month, plus inbound-review and follow-up cover for summer 2029 (WP20-T03). |
+| **GC** Change control | standing from G2 | Every PR carries its class and IDs. Kritisk-Studie changes need the PI's written ändringsansökan assessment, and code blocks activation until any amendment is recorded. CONSORT item-10 change log. Change-control layers per §13. |
+| **G6** Enrolment closed and T1 lock | ≈2028-09 … 11 | Last allocation ≤ 2028-09-30 logged. T1 lock ≈ last allocation + 40 days. Reconciliation done. T1 lock export with deviation counts by kind and arm; the lock dump is processor-side integrity evidence only (RDR-18). Deviations assessed. No runtime major upgrade after G5; the only window was the pilot→RCT boundary (G4), recorded in a CHG with re-validation. |
+| **G7** Final lock, archive, decommission | lock ≤ 2029-11-15; handover ≤ 2029-12-15 | Last T4 window closed. Review items and DSRs closed. Final export, key file and archive package receipted by the forskningshuvudman. Gallring and deletion only by recorded decision. Destruction record filed. Final regulatory review. The code handover README and the Q-21 licence carry the post-project clause: any use of the code or an instance outside an approved sub-study is a new intended purpose that needs its own MDR qualification by whoever puts it into service (RDR-02). |
 
-**Recruitment arithmetic.** About 22 randomised per month means 160 are reached in roughly 7–8 months. Enrolment has a hard stop of about 2028-09-30, and the SAP pre-specifies how a late T4 is handled. If G5 looks likely to slip past 2028-03-31, raise an Afa extension or a shortened-T4 option by 2027-12. Coordinator calls and clinician time, not software, are the binding capacity constraint: an estimated 300–400 calls for 160 randomised.
+**Recruitment arithmetic.** About 22 randomised per month means 160 take ≈7.3 months (seasonal assumption: Q-35). With G5 on 2028-02-15 the last allocation falls ≈2028-09-23, so the target path has no slack; the latest G5 that still reaches 160 by the hard stop of 2028-09-30 is ≈2028-02-22. Holding the hard stop with a G5 on 2028-03-31 gives only ≈132 randomised, below the 160 behind the power calculation (SRC-APP-19). The escalation decision is therefore taken at G4 entry (2027-10): an Afa extension, or a shortened T4 pre-specified in ProtocolConfig before G5 (for participants randomised after a cut-off date, the T4 window closes at min(R+395, a fixed calendar date); it is materialised at allocation and recorded in the registry entry and the SAP). The anchor chosen in Q-12 moves the hard stop (R anchor 2028-09-30; intervention-end anchor ≈2028-09-02; own-programme-end anchor for both arms ≈2028-07-26). Coordinator calls and clinician time, not software, are the binding capacity constraint: an estimated 300–400 calls for 160 randomised. Statistical analysis stays out of scope (§1).
+
+**End game.**
+
+| Milestone | Target (R anchor) | Owner |
+|---|---|---|
+| Last allocation | ≤ 2028-09-30 | PI and research coordinator |
+| T1 lock | last allocation + ≈40 days (≈2028-11-09) | data manager |
+| Last T4 window closes | last R + 395 (≈2029-10-30; ≈2029-11-27 if T2–T4 are anchored on the end of the intervention, Q-12) | research coordinator / data manager (confirms in the final-lock record that the last window has closed) |
+| Final lock | ≤ 2029-11-15 | data manager and trial statistician |
+| Archive handover | ≤ 2029-12-15 | controller |
+| Slutrapport to Afa | deadline to be confirmed with Afa (Q-20) | PI |
 
 ## 7. Architecture
 
@@ -171,7 +191,7 @@ The decision and the alternatives are recorded in `adr/2026-12-10-study-system-a
  └──────────────┘                              │                        │
         │                                      │                        │
  ┌──────▼──────────┐                  ┌────────▼────────┐      ┌────────▼────────┐
- │ web-participant │ role app_public  │   web-staff     │      │ 46elks callbacks│ (IP allowlist + path secret,
+ │ web-participant │ role app_public  │   web-staff     │      │ 46elks callbacks│ (IP allowlist + per-dispatch HMAC or path secret,
  │ Fastify, no-JS  │ EXECUTE pub_* only│ Fastify, MFA    │      │ → web-participant│  pub_ingest_* functions)
  │ pages           │                  │ role app_staff  │      └─────────────────┘
  └──────┬──────────┘                  └────────┬────────┘
@@ -194,10 +214,31 @@ The decision and the alternatives are recorded in `adr/2026-12-10-study-system-a
 
 | Process | Responsibility | DB role | Holds secrets |
 |---|---|---|---|
-| `web-participant` | Token pages: consent, checklist, questionnaires, feedback read, withdrawal, crisis block, (RCT) interest page; 46elks delivery-report and inbound webhooks | `app_public`: EXECUTE on `pub_*` functions only | Token-derivation verifier key only (no field key, no 46elks credentials) |
-| `web-staff` | Staff login (MFA), study configuration, prospects, calls, consent links, eligibility, review queue, feedback composer, safety records, withdrawals, worklists, deviation lists | `app_staff`: table grants per capability, no DELETE | Field-encryption KEK, session key, Idura client secret |
-| `worker` | Plan materialisation on activation events, outbox claim and dispatch, reconciliation, missed-window detection, daily metric, minor-status recompute, heartbeat | `app_worker`: no SELECT on answer values or free-text tables | 46elks credentials, token-derivation key, phone decryption |
-| `studyctl` | Content-release import, allocation-list import and verification, exports, key file, audit-chain verification, retention apply, controller-decided erasure | `app_export` / `app_admin_cli` (two-person flags) | Per command, from the operator's session; never stored in the image |
+| `web-participant` | Token pages: consent, checklist, questionnaires, feedback read, withdrawal, crisis block, (RCT) interest page; 46elks delivery-report and inbound webhooks | `app_public`: EXECUTE on `pub_*` functions only | Phone-HMAC key; `whendelivered` HMAC key (verify); inbound-webhook path secret; public halves of the participant-write keys. No field KEK, no token-derivation key, no 46elks credentials (key-custody table) |
+| `web-staff` | Staff login (MFA), study configuration, prospects, calls, consent links, eligibility, review queue, feedback composer, safety records, withdrawals, worklists, deviation lists | `app_staff`: table grants per capability, no DELETE | Field KEK, phone-HMAC key, TOTP-secret key (under the KEK), session key, Idura client secret |
+| `worker` | Plan materialisation on activation events, outbox claim and dispatch, reconciliation, missed-window detection, daily metric, minor-status recompute, heartbeat | `app_worker`: no SELECT on answer values or free-text tables | 46elks credentials, token-derivation key, `whendelivered` HMAC key, field KEK (phone decryption for sends) |
+| `studyctl` | Content-release import, allocation-list import and verification, approved export runs, key file, audit-chain verification, retention apply, controller-decided erasure | `app_export` (exports, key file); EXECUTE on `retention.apply()` and `erasure.apply()` (owned by `retention_owner`); nothing else | Per command, from the operator's session (KEK for decrypting exports; the custodian's age/X25519 key for the allocation import); never stored in the image |
+
+**Key custody.**
+
+| Key | web-participant | web-staff | worker | studyctl | Notes |
+|---|---|---|---|---|---|
+| Field KEK (wraps each person's data key) | no | yes | yes (phone decryption for sends) | per command (export, key file, erase) | Same VM as the database (RDR-21 pt 7) |
+| Per-person data key (DEK) | no | unwraps | unwraps | unwraps | Created by web-staff when the prospect is recorded; carried over to the participant; destroyed by erasure |
+| Participant-write key pair (recommended: per-person X25519) | public half only | private half via the DEK | — | private half via the DEK | Lets web-participant write `_enc` values without the KEK; final design in the key-custody ADR (WP02-T10) |
+| Phone-HMAC key | yes | yes | no | no | Inbound matching, interest-page dedupe |
+| Token-derivation key | no | no | yes | no | Tokens are looked up by SHA-256; there is no verify-only key |
+| `whendelivered` HMAC key | yes (verify) | no | yes (create) | no | Per-dispatch MAC in the callback URL |
+| Inbound-webhook path secret | yes | no | no | no | Static, configured on the 46elks number |
+| 46elks API credentials | no | no | yes | no | |
+| Session key, Idura client secret | no | yes | no | no | |
+| TOTP-secret key | no | yes (under the KEK) | no | no | |
+| Backup encryption key | no | no | no | no | Off-host; backup job only |
+| Export recipient key | no | no | no | public half only | Private half held by the controller |
+
+There is no randomisation key (RDR-14). Each service receives only its own column (§7.6). The key-custody ADR (WP02-T10, `docs/adr/2027-02-key-custody.md`, by 2027-02-19) decides how the feedback read page decrypts the message body, how RCT interest-page writes and unmatched inbound bodies are encrypted, and whether web-participant instead holds the KEK (with the residual risk stated in RDR-21 pt 7 and the DPIA input). This table shows the recommended design.
+
+Only if the G0 OSL opinion finds that processor staff and the owner with decrypting CLI rights fall outside OSL 10 kap. 2 a § (SRC-LAW-17, EXT): the decrypting `studyctl` commands (export, key file, erase, per-participant extract) move to controller staff, recorded here and in the DPA annex (RDR-21 pt 3).
 
 ### 7.3 Repository layout (new private repository, working name `study-core`)
 
@@ -205,7 +246,9 @@ The decision and the alternatives are recorded in `adr/2026-12-10-study-system-a
 study-core/
 ├─ CLAUDE.md                     study non-negotiables for Claude Code sessions
 ├─ docs/                         this plan set, ADRs, RDRs, intended-purpose statement, system descriptions,
-│                                runbooks/, validation/, reviews/, changes/ (CHG-nnnn), evidence/
+│                                runbooks/, validation/, reviews/, changes/ (CHG-nnnn), evidence/,
+│                                regulatory/ (sponsor memo template, rdr-01-status.json), governance/,
+│                                system-description/, correspondence/, gates.json, freeze.json
 ├─ content/afa-20260248/<release>/   texts (Markdown), checklist + instruments (YAML with item/option codes),
 │                                SMS templates, goal catalogue, crisis block, INSTRUMENTS.md, CODESIGN-LOG.md
 ├─ db/migrations/NNNN_*.sql      SQL-first migrations (ON_ERROR_STOP), roles, grants, triggers, views, functions
@@ -213,7 +256,7 @@ study-core/
 ├─ packages/core                 pure domain: phase transition table, schedule materialiser, consent/minor rules,
 │                                STOPP normaliser, GSM-7 counter, codebook generator, CONSORT counter
 ├─ packages/db                   Kysely types (generated), role-specific pools, migration runner
-├─ packages/crypto               AES-256-GCM field encryption with per-participant DEKs, HMAC blind index, token derivation
+├─ packages/crypto               AES-256-GCM field encryption with per-person DEKs, HMAC blind index, token derivation
 ├─ packages/sms                  46elks adapter + fake, webhook parsing, phone normalisation (ported)
 ├─ packages/auth                 sessions, TOTP, Idura OIDC (ported), capability checks
 ├─ apps/web-participant · apps/web-staff · apps/worker · apps/cli (studyctl)
@@ -226,18 +269,18 @@ study-core/
 
 | Concern | Choice | Notes |
 |---|---|---|
-| Language/runtime | TypeScript (strict) on Node 26 LTS; Node 27 LTS from G4 | Node 26 EOL 2029-04-30; Node 27 EOL ≈2030-04 (schedule "not final", UNVERIFIED). No major upgrade after G5. |
-| HTTP | Fastify 5 | Hono is acceptable only via a WP00 ADR. Do not start on a framework release less than 30 days old. |
-| Templates | Server-side, auto-escaping (e.g. TSX with an escaping runtime, or Eta with autoEscape) | Chosen in a WP00 ADR. Pages work without JavaScript. |
+| Language/runtime | TypeScript (strict) on Node 26 LTS; Node 27 LTS from G4 | Node 26 EOL 2029-04-30; Node 27 EOL ≈2030-04 (schedule "not final", UNVERIFIED). See §7.9. |
+| HTTP | Fastify (major version per the WP01-T07 framework ADR: Fastify 6 if it has been GA for at least 30 days by WP02, otherwise Fastify 5 with 5→6 in the G4 window) | Hono is acceptable only via the WP01-T07 framework ADR (`docs/adr/2027-01-framework.md`). Do not start on a framework release less than 30 days old. |
+| Templates | Server-side, auto-escaping (e.g. TSX with an escaping runtime, or Eta with autoEscape) | Chosen in the WP01-T07 framework ADR. Pages work without JavaScript. |
 | DB access | Kysely + kysely-codegen; plain SQL migrations with a small runner (or dbmate), `ON_ERROR_STOP` | No Prisma, no `db push`. |
 | Validation | zod | Shared between web and CLI. |
 | Time | Temporal (native if available in Node 26, else `@js-temporal/polyfill`) or Luxon, behind an injected `Clock` | All local-time logic in `packages/core`. |
 | Scheduling inside the worker | Explicit loops plus a small cron library with explicit `Europe/Stockholm` timezone | No external queue. pg-boss is acceptable via ADR. |
-| Auth | DB-backed hashed sessions (8 h absolute, 60 min idle); TOTP (otplib); BankID via Idura OIDC (PKCE, nonce, JWKS via jose), ported from journalsystem | WebAuthn optional later. |
-| Crypto | AES-256-GCM (ported from Egenvård `src/lib/db/encryption.ts`), per-participant data keys wrapped by a KEK; HMAC-SHA256 blind index for phone; HMAC token derivation | Keys sit on the same VM as the database; the DPIA says so (RDR-21). |
+| Auth | DB-backed hashed sessions (8 h absolute, 60 min idle; `__Host-` cookie, SameSite=Strict, rotated at login and MFA); scrypt first factor; TOTP (otplib) with the last accepted step stored against replay; attempt limits; BankID via Idura OIDC (PKCE, nonce, JWKS via jose), ported from journalsystem (REQ-SEC-011) | WebAuthn optional later. |
+| Crypto | AES-256-GCM, ported from journalsystem `src/lib/db/encryption.ts` with its HMAC-key validation (every key must decode to exactly 32 bytes; decryption failure throws; the blank-on-failure `decryptFields` and null-returning `safeDecrypt` are not ported); per-person data keys wrapped by a KEK; HMAC-SHA256 blind index for phone; HMAC token derivation | Keys sit on the same VM as the database; the DPIA says so (RDR-21). |
 | Package manager | pnpm 11 workspace, frozen lockfile, `minimumReleaseAge`, `allowBuilds` allowlist | Budget: ≤ about 25 direct runtime dependencies. |
 | Tests | Vitest (unit/integration against PostgreSQL 18), DB catalogue tests, Playwright (e2e, axe), k6 or autocannon (load) | CI runs everything against `postgres:18`. |
-| Supply chain | Blocking `pnpm audit` at high, Renovate with minimum release age, SBOM + Trivy image scan, digest-pinned base images, signed tags | |
+| Supply chain | Blocking `pnpm audit` at high, Renovate with minimum release age, SBOM + Trivy image scan, digest-pinned base images, signed tags, a transitive package-count ceiling, lockfile-diff review on every PR that changes `pnpm-lock.yaml` | Emergency path in §13. |
 | Hosting | Docker Compose on a named Swedish IaaS VM; staging twin; Caddy 2 | A managed EU DBaaS is evaluated at G0 (Q-26) and adopted only if it supports RDR-19's role model. |
 
 ### 7.5 Database principles ("A6-lite", RDR-19)
@@ -246,29 +289,33 @@ study-core/
 |---|---|---|---|
 | `owner_migrate` | LOGIN, used only by the migrate container | DDL | Not available to any runtime process |
 | `app_public` | LOGIN (web-participant) | EXECUTE `pub_resolve_token`, `pub_record_open`, `pub_submit_*`, `pub_consent_*`, `pub_withdraw`, `pub_ingest_dlr`, `pub_ingest_inbound`, `pub_interest_register` | Any direct table access |
-| `app_staff` | LOGIN (web-staff) | Capability-scoped SELECT/INSERT/limited UPDATE (status columns) | DELETE; SELECT on `alloc.slot`; UPDATE of ledgers |
-| `app_worker` | LOGIN (worker) | Outbox claim/update, token insert, delivery events, deviations, heartbeats | SELECT on `resp.answer`, `fb.feedback_message.body_enc`, `inbound.inbound_message.body_enc`; INSERT on feedback |
-| `app_export` | LOGIN (studyctl export) | SELECT on research schemas, INSERT `export.export_run` | Writes elsewhere |
+| `app_staff` | LOGIN (web-staff) | Capability-scoped SELECT/INSERT/limited UPDATE (status columns) | DELETE; SELECT on any `alloc.*` object; UPDATE of ledgers |
+| `app_worker` | LOGIN (worker) | Outbox claim/update, token insert, delivery events, deviations, heartbeats | SELECT on `resp.answer`, `fb.feedback_body`, `inbound.inbound_body`; INSERT on feedback |
+| `app_export` | LOGIN (studyctl export) | SELECT on research schemas, INSERT/UPDATE `export.export_run` (only for an approved run) | Writes elsewhere |
 | `alloc_owner` | NOLOGIN | Owns `alloc.*` and `alloc.assign()` (SECURITY DEFINER, pinned `search_path`) | — |
-| `queue_owner` | NOLOGIN | Owns worker-path and review-queue views / `BEGIN ATOMIC` functions | SELECT on answer and free-text tables, so value opacity can be proven via `pg_depend` |
+| `queue_owner` | NOLOGIN | Owns worker-path and review-queue views and SECURITY DEFINER functions (pinned `search_path`) | SELECT on answer and free-text tables; value opacity is proven by the transitive `pg_depend` test (I-05) |
+| `pub_owner` | NOLOGIN | Owns every `pub_*` SECURITY DEFINER function, with only the table grants those functions need | — |
+| `retention_owner` | NOLOGIN | Owns `retention.apply(decision_id)` and `erasure.apply(decision_id)` (SECURITY DEFINER), with only the UPDATE/DELETE grants they need; the only role the ledger triggers let through | Any other function |
 
 Additional rules:
 
-- Append-only triggers (UPDATE, DELETE and statement-level TRUNCATE) on `audit.event`, `consent.*`, `study.phase_transition`, `resp.answer`, `sched.delivery_event`, `ref.content_release`/`content_item`, `alloc.allocation`, `wdr.withdrawal`.
-- Gallring runs only through `studyctl retention apply` under a recorded decision (RDR-18).
-- Erasure ordered by the controller runs through `studyctl erase`, which destroys the participant's data key (crypto-shredding). The rows and the hash chain remain, but are unreadable (RDR-15).
+- Append-only triggers (UPDATE, DELETE and statement-level TRUNCATE) on `audit.event`, `consent.*`, `study.phase_transition`, `resp.answer`, `sched.delivery_event`, `ref.content_release`/`content_item`, `alloc.allocation`, `wdr.withdrawal`, `ops.deviation`, `ops.deviation_assessment`, `resp.invalidation`, `safety.safety_contact`, `safety.referral`, `safety.harm` and `sched.token_open`. Outcome changes are follow-up rows.
+- A NOLOGIN `retention_owner` owns the SECURITY DEFINER functions `retention.apply(decision_id)` and `erasure.apply(decision_id)`, and holds only the UPDATE and DELETE grants they need. Ledger triggers allow a change only when `current_user = 'retention_owner'`, never because of a session setting (GUC). Both functions need a decision row approved by two distinct MFA-authenticated members through the WP06-T04 primitive: a gallringsbeslut, or the controller's DSR decision plus a gallring basis reference. `studyctl` passes only the decision ID. An operator with root or database-owner access could still bypass this; the off-host audit anchor (REQ-AUD-005) is the detective control. Erasure destroys the participant's data key (crypto-shredding); what survives is listed in RDR-15's erasure-footprint table (Q-36).
+- EXECUTE on new functions is revoked from PUBLIC by default privileges; TEMPORARY on the database is revoked from PUBLIC; every definer's `search_path` ends in `pg_temp` (REQ-SEC-013).
+- Allocation custody (RDR-14): Arm codes are stored in `alloc.slot` (column `arm`), owned by the NOLOGIN `alloc_owner`. No app role holds SELECT on any `alloc.*` object, and the only path to an arm is `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). There is no separate randomisation key. The list file arrives encrypted to the custodian (age/X25519) and is imported with `studyctl alloc import`. Residual risk: an operator with database-owner access could read the list; the randomisation statistician's reconciliation against the commitment is the detective control.
 
 ### 7.6 Security architecture
 
-- **Hosts and transport.** Two neutral hostnames: participant/link and staff. HSTS. CSP `default-src 'self'` on participant pages, with no third parties. `Referrer-Policy: no-referrer` and `noindex` on token pages. Caddy logs neither token paths nor query strings (fbclid/gclid stripped). The app binds only to the internal network.
-- **Tokens.** Each token is HMAC(K_tok, slot_id ‖ purpose ‖ nonce), base64url-encoded, and only its SHA-256 is stored. A retry re-sends the same link. Validity is set per purpose. A GET never consumes a token; submission does. The user-agent class is recorded on opens so that link-preview bots can be excluded offline.
-- **Staff.** MFA is mandatory before any participant data. Re-authentication is required before feedback sends and exports. The capability matrix is enforced server-side and in grants. Two-person actions:
+- **Hosts and transport.** Two neutral hostnames: participant/link and staff. HSTS. CSP on both hosts: `default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'` (separate policy for the ALTCHA page), with no third parties. `Referrer-Policy: no-referrer` and `noindex` on token pages. Neither Caddy nor the app (Fastify request serializer) logs token paths, webhook secrets, the `whendelivered` HMAC or query strings (fbclid/gclid stripped). Only the Caddy service publishes ports (80/443); app services listen on the internal Compose network only.
+- **Tokens.** A token is derived from what it opens with the token-derivation key (worker only), base64url-encoded, and only its SHA-256 is stored; web-participant resolves it by hash lookup with no key. Sources: the daily outbox row (checklist); the `sched.assessment_event`, so the invite and every re-send carry the same link for the whole window; the feedback message (read link); the consent invite. Every outbox row has a NOT NULL `dedupe_key` (§8.1). Validity is set per purpose. Submission consumes a token (an assessment token once every instrument is submitted or the window closes). Every GET writes an append-only `sched.token_open` event (UA class, kind) through `pub_record_open`, rate-limited per token; the first non-bot open is derived offline. A GET never consumes a token.
+- **Staff.** MFA is mandatory before any participant data. Re-authentication is required before feedback sends and exports. The capability matrix is enforced server-side (capability checks plus route × role tests); grants separate processes, not staff roles (RSK-23). Session and MFA controls per REQ-SEC-011; MFA reset is a two-person action. Two-person actions:
   - ethics verification;
   - opening enrolment;
   - activating the allocation list;
   - the key-file export;
-  - the unblinded export.
-- **Secrets.** `.env.prod` mode 0600, outside the repository. Env-parity test. Keys are never in images or logs. The key ceremony and rotation follow the ported key-management runbook. Backups use a separate key, stored off-host.
+  - the unblinded export;
+  - retention and erasure decisions (§7.5).
+- **Secrets.** One env file or set of Compose `secrets:` per service (web-participant, web-staff, worker, migrate), each equal to its column of the §7.2 key-custody table and checked by a compose test; `studyctl` secrets per command; mode 0600, outside the repository; env sync and the parity test per service. Keys are never in images or logs. The key ceremony and rotation follow the ported key-management runbook. Backups use a separate key, stored off-host.
 - **Abuse.** Postgres-backed rate limits keyed on the trusted proxy hop (ported `request-ip.ts`). ALTCHA (self-hosted proof-of-work with an accessible fallback) on the RCT interest page only.
 
 ### 7.7 Environments and deployment
@@ -277,17 +324,17 @@ Additional rules:
 |---|---|---|---|
 | dev / CI | Development, unit, integration and catalogue tests | Synthetic only | PostgreSQL 18 required; the cloud-session setup script installs Node 26 and PG18 (REQ-OPS-010) |
 | staging | UAT, OQ, time-travel runs, focus-group static prototypes, pen test | Synthetic + staff test phones | Same image tag and configuration as prod; the only place a fake-clock offset is honoured |
-| prod | Pilot and RCT | Real participants | One instance if pilot and RCT share a controller; otherwise two instances sharing the phone-HMAC key (Q-02) |
+| prod | Pilot and RCT | Real participants | One instance per controller. If the pilot and RCT controllers differ, two instances that share no keys or data; pilot participants are kept out of the RCT by self-declaration or a one-bit query answered by the pilot instance (RDR-21 pt 11, Q-02) |
 
-Deploys run from signed tags only, through the ported `deploy-update.sh` pattern (`{}` grouping, re-exec guard, env sync), with rollback by image tag and a deploy log. Production access belongs to named operators (Q-23). Claude Code sessions never touch staging secrets or prod.
+Deploys run from signed tags only, through the ported `deploy-update.sh` pattern (`{}` grouping, re-exec guard, per-service env sync), with rollback by image tag and a deploy log. Production access belongs to named operators (Q-23). Claude Code sessions never touch staging secrets or prod.
 
 ### 7.8 External services (sub-processors)
 
 | Service | Role | Status |
 |---|---|---|
 | Swedish IaaS (GleSYS / Binero / City Network / Bahnhof / Safespring) | Hosting | Choose and contract at G0 (Q-04, BL-40) |
-| EU S3-compatible storage with Object Lock, at a second provider | Backups, WAL | Contract by G3; Object Lock period documented (RDR-21) |
-| 46elks AB | SMS out/in, delivery reports | Art. 28 DPA or the controller's written position (BL-39); `dontlog=message` on token-bearing and feedback SMS |
+| EU S3-compatible storage with Object Lock, at a second provider | Backups, WAL | Contract by G3; Object Lock period decided by G2 (Q-17(a)); also holds the audit anchors and the erasure register |
+| 46elks AB | SMS out/in, delivery reports | Contract meeting Art. 28(3) by G3: a direct DPA, or the Art. 28(4) flow-down plus the controller's prior written authorisation if Klara Psykiatri contracts; an alternative only as an RDR-approved controller analysis that covers stored inbound bodies (RDR-21 pt 2, BL-39). Dedicated study sub-account with MFA and named dashboard users. `dontlog=message` on token-bearing and feedback SMS. On a provider switch, the number is ported (portability UNVERIFIED) |
 | Idura | BankID for staff (and optionally participants) | Register as a sub-processor before use; TOTP fallback |
 | External uptime / dead-man monitor (EU) | Heartbeats | Counts and timestamps only, no personal data |
 
@@ -295,33 +342,41 @@ Nothing else. No analytics, CDN, error-tracking SaaS or AI provider.
 
 ### 7.9 Runtime lifecycle
 
-- **Node:** 26 LTS until G4, then 27 LTS.
-- **PostgreSQL:** 18 throughout (EOL ≈ 2030-11, UNVERIFIED).
+Node 26 LTS until G4, then Node 27 LTS; PostgreSQL 18 throughout. The only runtime major-upgrade window is the pilot→RCT boundary (G4), with re-validation and a CHG record. There is no major upgrade after G5, except through the emergency security path (plan §13). If Node 27 LTS plus validation cannot complete before the rct-1.0 freeze (2027-12-15), the system stays on Node 26 and a CHG plans for Node 26 EOL (2029-04-30). The Fastify major version follows the WP01-T07 framework ADR.
+
+- **PostgreSQL 18** EOL ≈ 2030-11 (UNVERIFIED).
 - **Patch updates** are Standard-class changes, deployed outside the send window and logged by date for CONSORT-EHEALTH 5-iii.
-- **Major upgrades** happen only at the pilot→RCT boundary, never after G5.
 
 ## 8. Data model
 
-A sketch only. WP02 and later WPs implement it as SQL migrations. Personal and free-text fields marked `_enc` are AES-256-GCM-encrypted with the participant's data key.
+A sketch only. WP02 and later WPs implement it as SQL migrations. Personal and free-text fields marked `_enc` are AES-256-GCM-encrypted with the person's data key, which web-staff creates when the prospect is recorded and which carries over to the participant (participant-side writes per the key-custody ADR, WP02-T10).
 
 ### 8.1 Schemas and main tables
 
 | Schema | Tables (key columns) |
 |---|---|
 | `ref` | `content_release` (code, sha256, git_sha, manifest, approved_by, approved_at, status). `content_item` (release, kind, key, lang, sha256, body). `instrument` (release, code, version, licence_ref). `instrument_item` (instrument, item_code, type, options[{option_code, label, option_score}]). `sms_template` (release, purpose, variant, body, segments) |
-| `study` | `study` (forskningshuvudman, controller, gdpr_basis, tz). `sub_study` (kind focus_group/pilot/rct, status, registry_id, opened_by_1, opened_by_2). `arm` (code, has_crossover). `protocol_version` (sub_study, config jsonb validated by zod, release, sha256, amendment_required). `ethics_approval` (dnr, kind, decision_date, law_version, covers_*[], decision_sha256, mdr_memo_sha256, minor_consent_rule, entered_by, verified_by). `account`, `member` (role, valid_from/to, appointed_by), `delegation` (kind, granted_by). `phase_transition` (append-only) |
-| `identity` | `prospect` (first_name_enc, phone_enc, phone_hmac, dob_enc, works_in_retail, channel_code, sub_study, status). `participant` (study_code, sub_study, arm, phase, first_name_enc, phone_enc, phone_hmac, dob_enc, dek_wrapped, send_time_local). `phone_change` |
-| `consent` | `oral_information`, `maturity_assessment`, `consent_invite` (token_sha256, expires_at, used_at), `research_consent` (append-only: scope, granted, text ids + sha256, ethics_approval, protocol_version, registry_id, identity_method, age_at_consent, maturity_ref, ip_trusted, ua_class), `eligibility_decision` (criterion_code, met, reason_code, decided_by) |
-| `sched` | `plan` (participant, kind intervention/crossover/assessments, activated_at, activated_by, release). `outbox` (purpose, study_day or timepoint, local_date, due_at, valid_until, status, lease_until, attempt, provider_message_id, template_version, release; UNIQUE (participant, purpose, study_day/timepoint)). `token` (outbox, purpose, sha256, valid_until, revoked_at, first_opened_at, consumed_at). `delivery_event` (append-only). `assessment_event` (timepoint, window_open, window_close, status). `contact_attempt` |
-| `resp` | `submission` (token UNIQUE, participant, release, received_at). `answer` (append-only: submission, item_code, option_code, value_enc, option_score). `invalidation` (submission, reason, by) |
-| `fb` | `feedback_message` (kind study_feedback/study_admin, category, body_enc, sha256, length, sent_by, outbox, token, sent_at, delivered_at, first_read_at) |
-| `inbound` | `inbound_message` (phone_hmac, body_enc, received_at, matched_participants[]) |
-| `safety` | `review_item` (source_kind, source_id, participant, created_at, reviewed_at, reviewed_by). `safety_contact`, `referral`, `harm` (coded fields only) |
-| `alloc` | `list` (sha256 commitment, imported_by, verified_by, activated_by_1/2, status). `slot` (stratum, seq, arm_enc, used_at, used_by). `allocation` (append-only: participant, list, stratum, seq, arm, protocol_version, app_sha). Function `alloc.assign()` |
-| `wdr` | `withdrawal` (scope, channel, effective_at, recorded_by, cancelled_sms, revoked_tokens). `dsr` (kind, received_at, forwarded_at, decision_ref, executed_at). `retention_decision` (gallringsbeslut ref, scope, dry_run_report, applied_at, applied_by). `erasure_tombstone` |
-| `audit` | `event` (append-only, hash-chained: at, actor_kind, actor_id, actor_role, action, participant_id, sub_study_id, resource, metadata, prev_hash, hash) |
-| `ops` | `deviation` (participant, kind, system_caused, outbox, detected_at, coded notes). `heartbeat`. `dispatch_daily`. `release_activation` (app SHA, content release, build, at) |
-| `export` | `export_run` (kind, requested_by, approved_by_2, sha256, row_counts, codebook_version, release_codes, app_sha, cutoff) |
+| `study` | `study` (forskningshuvudman, controller, gdpr_basis, gdpr_task_basis, tz). `sub_study` (kind focus_group/pilot/rct, status, registry_id, opened_by_1, opened_by_2). `arm` (code, has_crossover). `protocol_version` (sub_study, config jsonb validated by zod (offsets, windows, timepoint anchors, default send time, `max_resends`, `max_crossover_postponement_days`, `max_t0_to_allocation_days`, stratum merge rule, optional shortened-T4 cut-off), release, sha256, amendment_required). `ethics_approval` (dnr, kind, decision_date, law_version (selected by the verified SFS 2026:1229 transitional trigger), covers_*[], decision_sha256, mdr_memo_sha256, minor_consent_rule, entered_by, verified_by). `account` (scrypt hash, encrypted TOTP secret, last TOTP step, attempt counters), `member` (role, valid_from/to, appointed_by), `delegation` (kind, granted_by). `phase_transition` (append-only) |
+| `identity` | `prospect` (first_name_enc, phone_enc, phone_hmac, dob_enc, birth_year_hash (salted), works_in_retail, channel_code (fixed list, path segment), `source` (default and only value `self_referral`), `attested_by`, `dek_wrapped`, sub_study, status incl. `not_proceeding`). `participant` (study_code, sub_study, arm, phase, `stratum_code` (frozen after allocation), first_name_enc, phone_enc, phone_hmac, dob_enc, dek_wrapped (taken over from the prospect), send_time_local). `phone_change`. `phone_block` (per Q-36(b)) |
+| `consent` | `oral_information`, `maturity_assessment`, `consent_invite` (token_sha256, expires_at, used_at), `research_consent` (append-only: scope, `scope_kind` (required/optional), granted, text ids + sha256, ethics_approval, protocol_version, registry_id, identity_method, age_at_consent, maturity_ref, ip_trusted, ua_class), `eligibility_decision` (criterion_code, met, reason_code, decided_by; incl. the acute-risk criterion, after consent) |
+| `sched` | `plan` (participant, kind intervention/crossover/assessments, activated_at, activated_by, release). `outbox` (`dedupe_key` NOT NULL UNIQUE (I-06), purpose, study_day or timepoint, local_date, due_at, valid_until, status per §8.4, lease_until, attempt, provider_message_id, template_version, release, `withdrawn_during_send`, `release_before`/`release_after` when migrated). `send_attempt` (outbox, attempt, started_at, outcome; UNIQUE (outbox, attempt), CHECK attempt ≤ 2). `token` (source: outbox row, assessment_event, feedback message or consent invite; purpose, sha256, valid_until, revoked_at, consumed_at). `token_open` (append-only: token, at, ua_class, kind get/post). `delivery_event` (append-only). `assessment_event` (participant, timepoint, anchor, window_open, window_close, status). `contact_attempt` |
+| `resp` | `submission` (token, instrument, participant, timepoint or study_day, release, received_at, mode, entered_by; UNIQUE (participant, timepoint, instrument) WHERE NOT invalidated; UNIQUE (participant, study_day) for checklists). `answer` (append-only: submission, item_code, value_enc, which holds the option code, option score or `not_answered` per Q-36(a)). `invalidation` (append-only: submission, reason, by) |
+| `fb` | `feedback_message` (kind study_feedback/study_admin, category, `compose_key` UNIQUE, sha256, length, sent_by, outbox, token, sent_at, delivered_at; opens are `sched.token_open` events). `feedback_body` (feedback_message, body_enc) |
+| `inbound` | `inbound_message` (provider_message_id UNIQUE, phone_hmac, received_at, matched_participants[]). `inbound_body` (inbound_message, participant, body_enc; one copy per matched participant) |
+| `safety` | `review_item` (source_kind, source_id, participant (nullable: unmatched inbound), created_at, reviewed_at, reviewed_by). `safety_contact`, `referral` (destination code, disclosure ground, legal-ground ref) and `harm` (`ascertainment_source`): coded fields only, append-only, with outcome changes as follow-up rows |
+| `alloc` | `list` (sha256 commitment, imported_by, verified_by, activated_by_1/2, status). `slot` (stratum, seq, arm, used_at, used_by). `allocation` (append-only: participant, list, stratum, seq, arm, protocol_version, app_sha). Functions `alloc.assign(participant_id)` and `alloc.reconcile()` (used-slot comparisons and unused counts per stratum, never arms) |
+| `wdr` | `withdrawal` (scope incl. `withdraw_optional:<scope>`, channel, effective_at, recorded_by, cancelled_sms, revoked_tokens). `reinstatement`. `dsr` (kind, received_at, forwarded_at, decision_ref, gallring_ref, executed_at). `retention_decision` (gallringsbeslut ref, scope, dry_run_report, approved_by_1/2, applied_at, applied_by). `erasure_tombstone` (participant, decision_ref, gallring_ref, at). Functions `retention.apply`, `erasure.apply` |
+| `audit` | `event` (append-only, hash-chained: at, actor_kind, actor_id, actor_role, action, participant_id, sub_study_id, resource, metadata (IDs and codes only; CHECK, REQ-AUD-006), prev_hash, hash). `chain_head` (one row) |
+| `ops` | `deviation` (append-only: participant, kind (list below), detected_by, related entity, system_caused, outbox, detected_at). `deviation_assessment` (append-only). `heartbeat`. `dispatch_daily`. `release_activation` (app SHA, content release, build, enabled flags with their approved RDR ids, at) |
+| `export` | `export_run` (kind, state requested/approved/executed, requested_by, approved_by_2, sha256, row_counts, tombstoned_excluded, codebook_version, release_codes, app_sha, cutoff) |
+
+**Dedupe keys and link tokens.** Every outbox row carries a NOT NULL `dedupe_key` under UNIQUE (`dedupe_key`): `daily:<participant>:<study_day>`, `asm:<participant>:<timepoint>:<send_no>` (invite = 0; re-sends 1 … `max_resends`, ProtocolConfig, default 2), `alloc:<participant>`, `fb:<feedback_id>`, `rcpt:<participant>:<local_date>`, `stopp:<inbound_id>`, `consent:<invite_id>`. A feedback send is idempotent: `fb.feedback_message.compose_key` is UNIQUE, so a double-submitted composer send creates one feedback message and therefore one `fb:<feedback_id>` row. Link tokens are derived from what they open: the daily outbox row (checklist); the `sched.assessment_event`, one per participant and timepoint, so the invite and every re-send carry the same link, valid for the whole window; the feedback message (read link); the consent invite. Only SHA-256 hashes are stored, and web-participant resolves tokens by hash lookup with no key. Assessment submissions are one row per (token, instrument), with UNIQUE (participant, timepoint, instrument) WHERE NOT invalidated. The token is consumed when every instrument is submitted or the window closes. Checklist submissions are UNIQUE (participant, study_day). Corrections are invalidation rows.
+
+**Deviation kinds.** `ops.deviation.kind` is one of: `missed_send`, `uncertain_send`, `sent_during_withdrawal`, `crossover_hold`, `reassigned_number`, `ineligible_randomised`, `wrong_stratum`, `text_version_mismatch`, `identity_mismatch`, `missed_feedback_slot`, `late_feedback`, `out_of_window_assessment`, `erroneous_withdrawal`, `other_coded`. Each row has `detected_by` (system/staff), the related entity id and the participant, and no free text. The PI's classification (major/minor) is an append-only `ops.deviation_assessment` row.
+
+**Referral, disclosure and harm codes.** Referral destination codes: `emergency`, `ordinary_care`, `1177`, `occupational_health` (the study only advises the participant to make contact; no referral and no data are sent, because företagshälsovård is procured by the employer), `student_health`, `other`. Disclosure ground codes: `consent`, `statutory_report_sol`, `necessity_other`, `none_disclosed`; any non-consent ground needs a legal-ground reference. Harm `ascertainment_source`: `questionnaire`, `clinician_contact`, `inbound`, `other`.
+
+**Changes in v0.4.** New or renamed objects: `study.gdpr_task_basis`; `identity.prospect.source` (default and only value `self_referral`), `attested_by`, `dek_wrapped`, `birth_year_hash`; `identity.participant.stratum_code`; `identity.phone_block` (per Q-36(b)); `sched.outbox.dedupe_key`, `withdrawn_during_send`, `release_before`/`release_after`; `sched.send_attempt`; `sched.token_open` (append-only: token, at, ua_class, kind get/post; written by `pub_record_open`); `sched.token` loses `first_opened_at`; `resp.submission` per (token, instrument) with `mode`, `entered_by`; `fb.feedback_body` (feedback_message, body_enc); `fb.feedback_message` loses `body_enc` and `first_read_at` and gains `compose_key` (UNIQUE); `inbound.inbound_message.provider_message_id` (UNIQUE); `inbound.inbound_body` (inbound_message, participant, body_enc); `safety.review_item.participant` nullable; `safety.harm.ascertainment_source`; `alloc.slot.arm` (not `arm_enc`); `alloc.reconcile()`; `wdr.reinstatement`; `wdr.dsr.gallring_ref`; `wdr.erasure_tombstone` (decision_ref, gallring_ref); `audit.chain_head`; `ops.deviation_assessment`; `export.export_run.state` (requested/approved/executed) and `tombstoned_excluded`.
 
 ### 8.2 Participant phases
 
@@ -331,7 +386,10 @@ prospect ─(consent)→ consented ─(T0 + screening submitted)→ baseline_com
    rct:    ─(alloc.assign in the same transaction)→ int_active ─(day 28)→ follow_up ─→ completed
                                                   └→ waiting ─(fixed crossover date)→ crossover_active ─→ follow_up ─→ completed
 any phase ─→ withdrawn (scope leave_study)      consented/baseline_complete ─→ excluded (reason code)
+prospect ─→ not_proceeding (no reason stored)
 ```
+
+**RCT stratum (REQ-RND-009).** At the `baseline_complete` transition, web-staff derives a non-health `identity.participant.stratum_code` from the participant's own T0 self-reported gender answer (and, if the randomisation plan uses it, the age band 16–19 / 20–25 from the date of birth), using the merge rule frozen in ProtocolConfig. It writes an audit row citing the source submission. `alloc.assign(participant_id)` reads `stratum_code` itself, takes no stratum argument and depends on no `resp.*` column. A trigger blocks any change to `stratum_code` after allocation. Allocation is refused if baseline is older than `max_t0_to_allocation_days`.
 
 Every transition is one transaction in `packages/core` with a transition-table check, a `study.phase_transition` row and a fail-closed audit row. `pause_program_sms` is a flag, not a phase (RDR-15).
 
@@ -341,16 +399,30 @@ Every transition is one transaction in `packages/core` with a transition-table c
 |---|---|---|
 | I-01 | No prospect, consent invite, research consent, participant or outbox row unless the sub-study is open with a verified ethics approval covering the active protocol version and texts | REQ-GOV-001 |
 | I-02 | RCT: no consent invite or consent without a registry ID | REQ-GOV-002 |
-| I-03 | Ledgers are append-only (UPDATE/DELETE/TRUNCATE blocked) | REQ-SEC-002, REQ-AUD-003 |
+| I-03 | Ledgers are append-only (UPDATE/DELETE/TRUNCATE blocked); only `retention_owner` passes the trigger (REQ-SEC-014) | REQ-SEC-002, REQ-AUD-003, REQ-SEC-014 |
 | I-04 | No app role holds DELETE on any study table | REQ-SEC-002 |
-| I-05 | Worker-path and review-queue objects depend on no answer-value or free-text column (`pg_depend`) | REQ-MDR-001, REQ-SAF-002 |
-| I-06 | UNIQUE (participant, purpose, study_day/timepoint) on outbox; UNIQUE token on submission | REQ-SCH-004, REQ-ASM-003 |
-| I-07 | Arms are readable only through `alloc.assign()`; used slots are immutable | REQ-RND-002, REQ-RND-004 |
-| I-08 | Audit hash chain verifies end to end (`studyctl audit verify`) | REQ-AUD-001 |
+| I-05 | The transitive `pg_depend` closure of every worker-path and review-queue object (views via pg_rewrite, functions, triggers on tables they write) reaches no answer-value or free-text table, with no table-level dependency on `resp.answer`, `inbound.inbound_body` or `fb.feedback_body`, and no reached function outside pg_catalog lacks a SQL body. Database objects only; TypeScript consumers are covered by route, sort-parameter and template-context tests | REQ-MDR-001, REQ-SAF-002 |
+| I-06 | NOT NULL `dedupe_key` UNIQUE on outbox; assessment submissions UNIQUE (participant, timepoint, instrument) WHERE NOT invalidated; checklist submissions UNIQUE (participant, study_day); `fb.feedback_message.compose_key` UNIQUE | REQ-SCH-004, REQ-ASM-003, REQ-FBK-001 |
+| I-07 | Arms are readable only through `alloc.assign()` (no app role has SELECT on `alloc.*`); used slots are immutable | REQ-RND-002, REQ-RND-004 |
+| I-08 | Audit hash chain verifies end to end (`studyctl audit verify`) and against the off-host anchors | REQ-AUD-001, REQ-AUD-005 |
 | I-09 | `release_id` NOT NULL on every outbox row, token, submission and consent | REQ-INT-002 |
-| I-10 | An outbox row cannot be claimed for a withdrawn participant (claim function re-checks) | REQ-SCH-007, REQ-WDR-001 |
+| I-10 | No outbox row is claimed or sent for a withdrawn or paused participant (claim and dispatch step B re-check under lock) | REQ-SCH-007, REQ-WDR-001 |
 | I-11 | Feedback rows are insertable only by `app_staff`, through a function that checks the arm/phase guard | REQ-FBK-001, REQ-FBK-003 |
-| I-12 | `app_public` has no table privileges | REQ-SEC-001 |
+| I-12 | `app_public` has no table privileges; every `pub_*` function is owned by `pub_owner` | REQ-SEC-001, REQ-SEC-013 |
+
+### 8.4 Outbox state machine
+
+Normative for WP03, WP09 and WP15; REQ-SCH-005/006/012/017 and REQ-WDR-001 use these names.
+
+States: `scheduled` → `claimed` → `sending` → `accepted` | `failed` | `uncertain`; `accepted` → `delivered` | `undelivered`; end states `missed` and `cancelled`.
+- The worker claims due `scheduled` rows (SKIP LOCKED, lease) → `claimed`.
+- Step A commits `claimed` → `sending`. Step B, in a new transaction, locks the row `FOR UPDATE` and re-checks withdrawal, pause, phase and status. If the re-check fails, the row becomes `cancelled` with no provider call. Otherwise step B calls the provider (`fetchWithTimeout`), records the outcome and commits: 2xx → `accepted` (provider id stored); a definite 4xx → `failed` plus a deviation; a timeout or 5xx → `uncertain`.
+- An expired lease on a `sending` row moves it to `uncertain`, never back to claimable.
+- Reconciliation resolves `uncertain` in this order: delivery report by dispatch id → provider history by recipient and window → operator queue. At most one resend inside the window, and only when non-acceptance is positively established (`sched.send_attempt`: UNIQUE (outbox, attempt), CHECK (attempt ≤ 2)).
+- Delivery reports move `accepted` → `delivered` | `undelivered`.
+- `valid_until` is the only window column. A row not sent by `valid_until` becomes `missed` plus a deviation; there is no catch-up.
+- Withdrawal (and pause, within its scope) moves `scheduled` and `claimed` rows to `cancelled`. Rows already `sending`, `uncertain` or `accepted` keep their state and get `withdrawn_during_send` with timestamps for reconciliation and the deviation record. Such a row is never resent.
+- The daily metric counts due / sent / delivered / missed.
 
 ## 9. Functional design by journey
 
@@ -359,57 +431,67 @@ The decisions are fixed in the RDRs. This section shows how they fit together.
 | # | Journey | Design (RDR) |
 |---|---|---|
 | 9.1 | Study set-up | The data manager creates study, sub-study, arms and protocol version (typed config). The PI and a second member verify the ethics approval. `studyctl content import` loads the release, which the PI approves in-app. Two people open enrolment (RDR-12; REQ-GOV-*). |
-| 9.2 | Pilot entry | Staff enter prospects (minimal data). A delegated researcher calls, gives oral information, checks age and retail work, and — for 16–17-year-olds — records a maturity assessment. A clinician assesses acute risk (include/exclude) (RDR-12, RDR-13). |
-| 9.3 | RCT entry | Adds the static interest page: no SMS, no third parties, abuse controls. Then the same call flow as the pilot (RDR-12). |
-| 9.4 | Consent | A single-use 7-day link is sent to the called number. The page shows the approved texts (adult or youth) and their hashes. Each scope gets its own tick, then "Jag samtycker". The participant and their data key are created in the same transaction. A receipt page lets the participant re-read the texts (RDR-12). |
-| 9.5 | Screening and T0 | One bundle after consent, with "Formulär X av Y" position only. A human eligibility decision is made per criterion. A bare sum is shown to the reviewer only if the protocol has a cut-off (RDR-08). |
-| 9.6 | Activation / allocation | Pilot: confirming eligibility activates the plan. RCT: `alloc.assign()` runs in the eligibility-confirmation transaction and both arms' plans are materialised (the wait-list with a fixed crossover date). The allocation notice is queued inside the send window (RDR-14, RDR-03). |
-| 9.7 | Daily programme | On the first page of the participant's own programme they choose a goal (catalogue) and a send time (in 15-minute steps within the window). They get 28 daily neutral SMS with a link. The checklist has three sections with explicit Ja/Nej per item and "Dag N av 28". There is a static crisis block, an "Avsluta deltagande" link, and an offer to save the sender as a contact (vCard) against unknown-sender filtering (RDR-06, RDR-16, RDR-17). |
-| 9.8 | Feedback | The worklist follows the protocol calendar. The composer shows raw data since the last feedback. The clinician sends by click. The participant gets a neutral SMS and a read link. Feedback in the wrong arm is refused. AI is absent (RDR-05, RDR-07). |
-| 9.9 | Inbound and review | Every inbound SMS is stored and matched to all participants with that phone hash. One static receipt per 24 h. Review items for every questionnaire, inbound message, withdrawal note and checklist week. The queue is oldest-first, complete and identical across arms. There is a count-only SLA monitor, and coded safety, referral and harm records (RDR-04, RDR-10, RDR-11). |
-| 9.10 | Assessments | One invite when each window opens. Coordinators see an arm-masked list of open windows with no submission. Protocol-fixed re-sends are human-confirmed. Phone follow-up is recorded as a contact attempt (RDR-09). |
-| 9.11 | Crossover | Time-based on the stored date. A 7-day pre-start worklist lets a clinician hold or postpone with a reason, which is recorded as a deviation (RDR-03). |
-| 9.12 | Withdrawal | Via a link on every page, tolerant STOPP, or staff. One transaction cancels and revokes everything in scope. One confirmation SMS. Data subject requests (DSR) go to the controller (RDR-15). |
-| 9.13 | Data out | `studyctl export`: outcomes package (blinded) and process package; codebook; key file (two-person); T1 lock and final lock with hashed dumps (RDR-18). |
-| 9.14 | Close-out | Archive package in open formats with a checksum manifest, delivered decrypted to the controller's archive. Then the controller's receipt, deletion on written instruction, a destruction record and decommissioning. Klara Psykiatri keeps the code, not the data (RDR-18, RDR-21). |
+| 9.2 | Pilot entry | Prospects contact the study themselves through channels that only distribute study information. Staff record them with minimal data, a source code and an attestation, and log the short Art. 13 notice given at first contact. A delegated researcher calls, gives oral information, checks age and retail work and, for 16–17-year-olds, records a maturity assessment. Acute risk is not assessed or stored before consent. If it comes up, the clinician acts outside the platform per the safety SOP, and the prospect is recorded only as `not_proceeding` (RDR-12, RDR-13, RDR-10). |
+| 9.3 | RCT entry | Adds the static interest page (channel code as a path segment from a fixed list; no SMS, no third parties, abuse controls). Then the same call flow as the pilot (RDR-12). |
+| 9.4 | Consent | A single-use 7-day link goes to the called number, unless that number already belongs to a non-withdrawn participant. The page shows the approved texts (adult or youth) and their hashes. Each scope is `required` or `optional` and has its own tick, then "Jag samtycker". The participant record is created in the same transaction only if every required scope is granted, and it takes over the data key created with the prospect; otherwise the outcome is "declined consent". A receipt page lets the participant re-read the texts (RDR-12). |
+| 9.5 | Screening and T0 | One bundle after consent, with "Formulär X av Y" position only. A delegated clinician or the PI decides eligibility per criterion, including acute risk. A bare sum is shown to the reviewer only if the protocol has a cut-off and the PI wants it shown (RDR-08, Q-07). |
+| 9.6 | Activation / allocation | Pilot: confirming eligibility activates the plan. RCT: at `baseline_complete`, web-staff derives the stratum code. `alloc.assign()` runs in the eligibility-confirmation transaction if baseline is within `max_t0_to_allocation_days`, and both arms' plans are materialised (the wait-list with a fixed crossover date). The allocation notice is queued inside the send window and carries the send-time link (RDR-14, RDR-03). |
+| 9.7 | Daily programme | Programme day 1 is the first local day after the allocation notice (pilot: after enrolment; wait-list: the crossover date). The participant may choose a send time (15-minute steps within the window) through the allocation-notice link; until then, the ProtocolConfig default applies. On the first page of their own programme they choose a goal (catalogue). They get 28 daily neutral SMS with a link. The checklist has three sections with Ja/Nej per item (an item left blank is stored as `not_answered`) and "Dag N av 28". There is a static crisis block, an "Avsluta deltagande" link and an offer to save the sender as a contact (vCard) (RDR-03, RDR-06, RDR-16, RDR-17). |
+| 9.8 | Feedback | The worklist follows the protocol calendar. The composer shows one block per submission or inbound message since the last feedback, with raw values only and no counts or grids. The clinician sends by click. The participant gets a neutral SMS and a read link; opens are recorded as events. Feedback in the wrong arm is refused. AI is absent (RDR-05, RDR-07). |
+| 9.9 | Inbound and review | Every inbound SMS, STOPP included, is stored once (deduplicated by the provider's message id), encrypted per matched participant, and matched to all participants with that phone hash. A message from an unmatched number gets a review item with no participant, and no receipt. One static receipt per 24 h. Review items for every questionnaire, inbound message, withdrawal note and checklist week. The queue is oldest-first, complete and identical across arms. A count-only SLA monitor; coded safety, referral and harm records (RDR-04, RDR-10, RDR-11). |
+| 9.10 | Assessments | One invite when each window opens; the invite and every re-send carry the same link. Coordinators see an arm-masked list of open windows with no submission, and confirm the number before each follow-up window. Protocol-fixed re-sends are human-confirmed. Phone follow-up is a reminder recorded as a contact attempt, unless Q-33 decides otherwise. T2–T4 start pages may ask for a typed birth year (Q-10) (RDR-09). |
+| 9.11 | Crossover | Time-based on the stored date. A 7-day pre-start worklist (study code, first name and date only; owned by `queue_owner`) lets a clinician hold or postpone with a coded reason linked to a SafetyContact row. The system never suggests a hold. Each hold creates a deviation (RDR-03). |
+| 9.12 | Withdrawal | Via a link on every page, STOPP, or staff. One transaction cancels and revokes everything in scope; in-flight sends are flagged, not relabelled. One confirmation SMS. A multi-match STOPP pauses every matched participant until a staff call. Optional scopes can be withdrawn alone, and an erroneous withdrawal can be reinstated. Data-subject requests (DSR) go to the controller (RDR-15). |
+| 9.13 | Data out | A data manager requests an export in web-staff; unblinded and key-file exports need a second member's approval. `studyctl export --run <id>` runs only an approved run: the outcomes package (blinded, allowlist) and the process package; codebook; key file; T1 lock and final lock with hashed dumps (processor-side only). Tombstoned participants are excluded by query (RDR-18). |
+| 9.14 | Close-out | Archive package in open formats with a checksum manifest, delivered decrypted to the controller's archive. Then the controller's receipt, deletion on written instruction, a destruction record and decommissioning. Klara Psykiatri keeps the code, not the data (RDR-18, RDR-21). The handover README carries the post-project clause (RDR-02). |
 
-**Message purposes and timing.** Every outbound SMS falls into one of these purposes. Nothing else is ever sent:
+**Message purposes and timing.** Every outbound SMS falls into one of these purposes. Nothing else is ever sent.
 
-| Purpose | Trigger | Content |
-|---|---|---|
-| `consent_link` | Staff action after the call | Neutral text + single-use link |
-| `allocation_notice` | Eligibility-confirmation transaction (RCT) | Frozen arm-specific text, inside the send window |
-| `daily_checklist` | Plan materialised at activation | Neutral text + daily link (variant by day index) |
-| `assessment_invite` | Plan materialised at activation | Neutral text + link at window open |
-| `assessment_resend` | Coordinator-confirmed batch (protocol rule) | Same text as the invite |
-| `feedback_notice` | Clinician click | "Du har ett nytt meddelande från studien: <länk>" |
-| `admin_notice` | Clinician click (study_admin, categorised) | Neutral text + read link |
-| `inbound_receipt` | Inbound SMS (≤ 1 per 24 h, after RDR-04 approval) | Static receipt with crisis numbers |
-| `stopp_confirmation` | STOPP | Static confirmation |
+Tier: `plan` = fixed at activation; `A` = tier-A exception; `B` = tier-B action (intended-purpose-statement §2); `ops` = operations alert with no participant data.
+
+| Purpose | Trigger | Content | Tier | IPS function | RDR |
+|---|---|---|---|---|---|
+| `consent_link` | Staff action after the call | Neutral text + single-use link | B | F-14 | RDR-12 |
+| `allocation_notice` | Eligibility-confirmation transaction (RCT) | Frozen arm-specific text with the send-time link, inside the send window | B | F-17 | RDR-14 |
+| `daily_checklist` | Plan materialised at activation | Neutral text + daily link (variant by day index) | plan | F-03 | RDR-03 |
+| `assessment_invite` | Plan materialised at activation | Neutral text + link at window open | plan | F-03 | RDR-03 |
+| `assessment_resend` | Coordinator-confirmed batch (protocol rule) | Same text and link as the invite | B | F-13 | RDR-09 |
+| `feedback_notice` | Clinician click | "Du har ett nytt meddelande från studien: <länk>" | B | F-08 | RDR-05 |
+| `admin_notice` | Clinician click (study_admin, categorised) | Neutral text + read link | B | F-08 | RDR-05 |
+| `inbound_receipt` | Inbound SMS (≤ 1 per 24 h, after RDR-04 approval) | Static receipt with crisis numbers | A | F-09 | RDR-04 |
+| `stopp_confirmation` | STOPP from a matched participant | Static confirmation | A | F-21 | RDR-15 |
+
+**Staff notifications.** The system raises no other alert:
+
+| Notification | Trigger | Content | Tier | IPS function | RDR |
+|---|---|---|---|---|---|
+| `safety_queue_sla` | Review items older than the SOP limit | Counts per item type | A | F-11 | RDR-10 |
+| `dispatch_alarm` | Due rows unclaimed > 10 min; the 21:45 send audit; a missing heartbeat | Counts and timestamps only | ops | F-30 | RDR-03 |
 
 ## 10. Reuse and porting
 
 Code moves between the owner's own repositories. Ownership and licence terms towards Klara Psykiatri and the forskningshuvudman are an open question (Q-21).
 
-### 10.1 Port as code (with their tests)
+### 10.1 Port as code (with their tests where the donor has them; WP18-T07 records which)
 
 | Source | What | Into |
 |---|---|---|
 | journalsystem `src/lib/security/request-ip.ts` | Trusted proxy hop for audit and rate limits | `packages/auth` / web apps |
 | journalsystem `src/lib/resilience/fetch-with-timeout.ts`, `src/lib/base-url.ts`, `src/lib/security/api-key-compare.ts` | Timeouts, fail-loud base URL, constant-time compare | `packages/sms`, web apps |
-| journalsystem `src/app/api/webhooks/46elks/delivery/route.ts` (+ `tests/unit/webhooks/46elks-delivery.test.ts`), `src/lib/sms/client.ts` (`normalizePhoneNumber`, `whendelivered`) | Delivery webhook with IP allowlist and terminal-state guard; E.164 normalisation | `packages/sms`, web-participant |
+| journalsystem `src/lib/sms/client.ts` (`normalizePhoneNumber` only, with `tests/unit/sms/phone-normalization.test.ts`) | E.164 normalisation | `packages/sms` |
 | journalsystem `src/lib/bankid/{idura,provider,index}.ts`, `src/lib/auth/bankid-state-cookie.ts`, `src/lib/auth/bankid-login.ts` (+ tests) | Idura OIDC with PKCE, nonce, JWKS | `packages/auth` (staff login; optional participant consent) |
-| journalsystem `src/lib/utlatande-otp/index.ts` (+ tests) | OTP step-up, generalised with neutral SMS text | `packages/auth` (only if needed: RDR-12 fallback) |
-| journalsystem `src/lib/validation/personnummer.ts`, `scripts/recompute-isminor.ts` (concept) | Age helpers; daily minor recompute | `packages/core`, worker |
-| journalsystem `src/lib/forms/option-scores.ts`, `scoreValue`/`scoreResponses` from `src/lib/forms/scoring.ts` | Explicit option scores; bare mechanical sum | `packages/core` (eligibility sum only) |
-| journalsystem `scripts/backup.sh`, `basebackup.sh`, `pitr-restore.sh`, `wal-cleanup.sh`, `restore-drill.sh`, `pitr-restore-drill.sh`, `docker/pg-config/wal-archive.sh`, `wal-restore.sh`, `scripts/cron-watchdog.sh` (pruned), `scripts/lib/alert.sh` (use the study's SMTP variable names), `scripts/sync-env-prod.sh` + `tests/unit/ops/env-parity.test.ts`, `scripts/deploy-update.sh` guard pattern + `tests/unit/ops/deploy-script.test.ts` | Operations chain | `ops/` |
-| journalsystem `.github/workflows/ci.yml` patterns, `.github/pull_request_template.md`, `.githooks/pre-commit`, `tests/unit/docs/doc-consistency.test.ts` | CI and process guards | repo root |
-| Egenvård `src/lib/db/encryption.ts` (AES-256-GCM, HMAC blind index) | Field encryption | `packages/crypto` (extended with per-participant DEKs) |
+| journalsystem `scripts/backup.sh`, `basebackup.sh`, `pitr-restore.sh`, `wal-cleanup.sh`, `restore-drill.sh`, `pitr-restore-drill.sh`, `docker/pg-config/wal-archive.sh`, `wal-restore.sh`, `postgresql.conf`, `docker-entrypoint-wrapper.sh`, `init-wal-dir.sh`, `docker/Dockerfile.db`, `scripts/cron-watchdog.sh` (pruned), `scripts/lib/alert.sh` (use the study's SMTP variable names), `scripts/sync-env-prod.sh` + `tests/unit/ops/env-parity.test.ts` (made per service), `scripts/deploy-update.sh` guard pattern + `tests/unit/ops/deploy-script.test.ts` | Operations chain; port and adapt to postgres:18 (WP05-T10) | `ops/` |
+| journalsystem `.github/workflows/ci.yml` patterns, `.github/pull_request_template.md`, `.githooks/pre-commit`, `tests/unit/docs/doc-consistency.test.ts` | CI and process guards; the migration smoke test is a pattern only (journalsystem's job uses `prisma db push` on postgres:17-alpine) | repo root |
+| journalsystem `src/lib/db/encryption.ts` (AES-256-GCM, HMAC blind index, HMAC-key validation) | Field encryption; the blank-on-failure `decryptFields` and null-returning `safeDecrypt` are not ported; decryption failure throws | `packages/crypto` (extended with per-person data keys) |
 
 ### 10.2 Port as concept or document pattern
 
-- Egenvård: hash-only token storage (`src/lib/tokens/generate.ts`); the append-only consent ledger; the Veckoöversikt click-to-send pattern and composer (`src/components/admin/weekly-review-panel.tsx`); `recoverStuckSms` reconciliation idea; document formats of the IUD, the AI memo (MDCG walk), `adhd-parent-material-design.md` (per-item boundary tests), DPIA and Art. 30.
+- Egenvård: hash-only token storage (`src/lib/tokens/generate.ts`); the append-only consent ledger; the Veckoöversikt click-to-send pattern and composer (`src/components/admin/weekly-review-panel.tsx`; stricter than the donor: `submissionsSummary` and the `totalAnswers`/`materialCount` grouping are not ported, RDR-05); `recoverStuckSms` reconciliation idea; document formats of the IUD, the AI memo (MDCG walk), `adhd-parent-material-design.md` (per-item boundary tests), DPIA and Art. 30.
 - journalsystem: ISI and PSS-10 item scaffolds in `prisma/seed-forms.ts` (wording replaced by the licensed Swedish versions; labels never ported); ADR, progress-tracker, change-control (`docs/andringsstyrning.md`), risk-file (`docs/risk-form-scoring.md`), human-review-checklist and regulatory-review formats; the Läkemedelsverket reply (`docs/läkemedelsverket-correspondance.md`) as evidence.
+- journalsystem 46elks delivery route `src/app/api/webhooks/46elks/delivery/route.ts` (concept): the 46elks source-IP list as an explicit config value with a test; the last-hop trusted-IP rule; only terminal reports change state, through a conditional update; ack 200 for unknown ids. Tests are rewritten against `pub_ingest_dlr` and the fake provider. `client.ts`'s null returns and 'Info' fallback are not carried over.
+- journalsystem `src/lib/validation/age.ts` (concept): reimplemented as `ageOn(dob: PlainDate, today: PlainDate)` in `packages/core`, with `today` from the injected Clock in Europe/Stockholm; daily minor recompute (concept of `scripts/recompute-isminor.ts`) in the worker. `personnummer.ts` is not used.
+- journalsystem `src/lib/forms/option-scores.ts`, `scoreValue`/`scoreResponses` (concept only): replaced by the new `sumOptionScores` (WP13-T03). Only the intent carries over: zero and negative scores honoured, explicit scores win, PSS-10 reverse keying. The LOCKED tests, `serializeOptionScores` and every parseFloat or index fallback are not ported.
+- journalsystem `docs/software-lifecycle.md` format for the IEC 62304-aligned records (RDR-01).
 
 ### 10.3 Never port
 
@@ -419,13 +501,14 @@ Code moves between the owner's own repositories. Ownership and licence terms tow
 | Egenvård and journalsystem scoring with labels (`matchRange`, `getScoreLabel`, `calculateScore`), score trends (`score-trend.tsx`), goal progress (`goal-progress.ts`), `form-journal-text.ts` | Clinical interpretation (RC-04) |
 | Egenvård branching, `GroupProgressBar`, bundle percentage | RC-02, RC-05 |
 | Any AI code (Egenvård `src/lib/ai/*`, journalsystem `src/lib/ai/*`) | RDR-07 |
-| journalsystem `withApi` fire-and-forget audit | Audit must be transactional and fail-closed |
-| journalsystem Fortnox, `PatientContact`/`consentToShare`, consent v2.0 text, FB 6:13 dual-guardian logic | Wrong purpose or legal basis; guardian path only if the ethics decision requires it (RDR-13) |
+| journalsystem `createAuditEntry` (catch-and-count, fail-open) and `withApi` fire-and-forget audit | Audit must be transactional and fail-closed |
+| journalsystem Fortnox, `PatientContact`/`consentToShare`, consent v2.0 text, FB 6:13 dual-guardian logic (`src/lib/consent/require-dual-guardian.ts`, which fails open when no guardian is registered) | Wrong purpose or legal basis; guardian path only if the ethics decision requires it (RDR-13) |
+| journalsystem `src/lib/utlatande-otp/` | Requires a personnummer and a second channel, neither of which exists in the study; RDR-12 names BankID as the step-up fallback and lists OTP as not built |
 | Next.js, RSC, Server Actions, Prisma | ADR |
 
 ### 10.4 Baseline defects become a do-not-repeat specification
 
-Egenvård's 40 baseline defects (`traceability-matrix.md` §5) are no longer work to fix for the study. Each one maps to the requirement that prevents it from recurring in the study system. For example: a superuser runtime (BL-04) → REQ-SEC-001; fail-open audit (BL-09) → REQ-AUD-001; capped review queue (BL-23) → REQ-SAF-002.
+Egenvård's 41 baseline defects (`traceability-matrix.md` §5) are no longer work to fix for the study. Each one maps to the requirement that prevents it from recurring in the study system. For example: a superuser runtime (BL-04) → REQ-SEC-001; fail-open audit (BL-09) → REQ-AUD-001; capped review queue (BL-23) → REQ-SAF-002.
 
 Fixing Egenvård itself is outside this plan. One Egenvård item is still recommended to the owner now: take the public dev host (`egenvarddev.terapistod.se`, mock BankID active) off the internet.
 
@@ -436,10 +519,13 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 - Task IDs are `WPnn-Tmm`.
 - Code tasks are test-first: write the failing test (its title carries the REQ/BL IDs), run it, implement, run it again, update the matrix and `progress.md`, then commit (`claude-code-playbook.md` §2).
 - Paths refer to the new repository (§7.3).
-- **Traces** lists the REQ rows the WP turns `implemented`, the RDRs it needs `approved`, and the BL items it must not repeat.
+- **Traces** follows this format: `- **Traces:** Implements: <REQ list>. Contributes to: <REQ list, or none>. <RDR approvals>. Do not repeat: <BL list>.` on one line. Implements lists exactly the REQ rows whose matrix WP cell is this WP (plus I-nn invariants). Contributes to lists rows the WP supports without changing their status.
+- **RDR approval.** RDR approval gates status and activation, not code. (1) "RDR-nn must be approved" in a WP's Traces gates only (a) setting a REQ to `implemented` and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ stays `in-progress` meanwhile. (2) A task that hits a playbook §3 tripwire may be built only if an RDR (proposed or approved) scopes exactly that function. The function sits behind a default-off flag, and the release-activation record and a startup check refuse to enable the flag while that RDR is not `approved` (REQ-GOV-011). With no RDR at all, the session stops. (3) WP target dates are code-complete dates. A REQ reaches `implemented` only once its RDRs are approved and, for the areas RDR-01 lists, once the sponsor's preliminary position is recorded (G1).
+- **Placeholders.** Claude may write participant-facing text only as clearly marked placeholders prefixed `[PLATSHÅLLARE]`. A content release that contains the marker can be imported only into dev, CI and staging as a placeholder release. It can never be PI-approved, frozen or activated, and the freeze guard refuses the marker in frozen paths. UI labels fixed verbatim in an RDR (for example "Avsluta deltagande", "Jag samtycker") are exempt.
+- The checkboxes in this section are the task list. Tick a task with its commit hash; `progress.md` shows which WP is active.
 - **Human** lists actions that Claude Code prepares but never performs.
 
-**Order and parallel tracks.** The critical path runs WP00 → WP01 → WP02 → (WP03 ∥ WP06/WP07 ∥ WP04) → WP09 → WP08 → WP11/WP12/WP13/WP15 → WP16 → WP17/WP18 → G3. WP05 runs alongside from WP01. WP19 runs alongside throughout. WP14 and the RCT parts of WP08, WP09 and WP16 come after the pilot starts. WP20 runs from G3.
+**Order and parallel tracks.** The critical path runs WP00 → WP01 → WP02 → (WP03 ∥ WP06/WP07 ∥ WP04) → WP09 → WP08 → WP11/WP12/WP13/WP15 → WP16 → WP17/WP18 → G3. WP05 runs alongside from WP01. WP19 runs alongside throughout. WP14 and the RCT parts of WP08, WP09 and WP16 come after the pilot starts. WP20 runs from G3. Dependencies are given at task level where a WP is split (WP03, WP16).
 
 | WP | Title | Target | Gate |
 |---|---|---|---|
@@ -448,7 +534,7 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 | WP02 | Database foundation, roles, audit chain, crypto, staff auth | spike 2027-02-19, done 2027-03-05 | G3 |
 | WP03 | SMS dispatch engine and 46elks | spike 2027-02-19, done 2027-03-12 | G3 |
 | WP04 | Content releases and participant-web foundation | 2027-03-12 | G3 |
-| WP05 | Operations and environments | staging 2027-03-15, prod 2027-07-31 | G3 |
+| WP05 | Operations and environments | staging 2027-03-15, prod 2027-07-23 | G3 |
 | WP06 | Staff web, team roles and capability matrix | 2027-03-05 | G3 |
 | WP07 | Study governance records and hard gates | 2027-03-12 | G3 |
 | WP08 | Recruitment, information, consent, eligibility, enrolment | pilot part 2027-03-31; RCT page 2027-11-15 | G3 / G5 |
@@ -467,13 +553,15 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 **Milestone M1 (2027-03-31) — golden path green on staging.** The path runs: staff-entered prospect → call record → consent link → consent → screening/T0 → human eligibility → plan activation → 28 sends to the fake provider across a DST date → checklist submit → review queue → feedback send/read → STOPP cancelling everything. If M1 fails, cut to the pilot-minimum scope (ADR kill criteria).
 
+**M1 slices (dated 2027-03-24)** keep the golden path reachable by 2027-03-31: WP15-T00 core withdrawal; WP12-T01 review items with a minimal list view; WP11-T01 and T03 guarded insert, notice and read token; WP04-T01 placeholder screening/T0 instrument (marked `[PLATSHÅLLARE]`).
+
 ---
 
 ### WP00 — Repository, governance and traceability scaffolding
 
 - **Goal:** a repository where every later change is traceable and guarded from the first commit.
 - **Depends on:** the owner creating the private repository (T01).
-- **Traces:** REQ-DOC-001, -002, -003; REQ-INT-008 (lint skeleton); REQ-MDR-001, -002 (guard skeletons); REQ-MDR-005 (claims lint); REQ-GOV-006; REQ-OPS-010. Do not repeat: BL-01, BL-29, BL-31.
+- **Traces:** Implements: REQ-DOC-001, -002, -003; REQ-GOV-006; REQ-INT-008 (lint skeleton); REQ-MDR-001, -002 (guard skeletons); REQ-MDR-005 (claims lint); REQ-OPS-010. Contributes to: REQ-GOV-007 (RDR-01 gate test); REQ-MDR-004 (IPS function-row test). Do not repeat: BL-01, BL-29, BL-31.
 - **Reuse:**
   - journalsystem `tests/unit/docs/doc-consistency.test.ts`, `.github/pull_request_template.md`, `.githooks/pre-commit`;
   - ADR and progress formats;
@@ -483,13 +571,16 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - [x] **T01 (human).** Create the private repository and give the Claude GitHub App access. *Done 2026-12-10: `mammaspappa/study-core`.*
 - [x] **T02.** Move the plan set from Egenvård `docs/studies/afa-20260248/` into `docs/`, put the seed `CLAUDE.md` at the root, and leave a pointer README in Egenvård. *Done 2026-12-10; the history before the move is on the Egenvård branch `claude/kind-newton-x64czl`.*
+- [x] **T02a.** Minimal toolchain so the guards run in CI: a pnpm 11 workspace, a strict `tsconfig`, a Vitest `guards` project, a CI job that runs the guards, and a pre-commit typecheck. *Done 2026-12-10 in 4c2ed3b.*
+- [ ] **T02b (human).** Merge `claude/kind-newton-x64czl` into `main` by PR before any WP branch is cut.
 - [x] **T03.** Write `tests/docs/study-traceability.test.ts`. It parses `docs/traceability-matrix.md` and enforces rules 1–5: every REQ has a source and a WP; `implemented` requires a test whose title carries the ID; `verified` requires evidence in `progress.md`; RDR approval comes before an `implemented` REQ; no ID is reused. It also lists EXT sources per gate.
-- [x] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every file under `docs/regulatory/` and every RDR, ADR and system description has a version header and a history row, and that internal links resolve.
+- [x] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every file under `docs/regulatory/` and every RDR, ADR and system description has a version header and a history row, and that internal links resolve. T04 checks that a version header and a history row are present; it does not diff against main.
 - [x] **T05.** Write `tests/docs/terminology-lint.test.ts`. It checks the banned words, efficacy claims and Swedish diacritics in `content/` and participant templates, with an exemption list for EPM-approved texts and licensed instrument wording.
 - [x] **T06.** Write `tests/study/boundary-invariants.test.ts` (skeleton; it grows per WP). It checks import rules, a dependency deny-list (no LLM SDKs, no analytics, no Next.js/Prisma), and the tripwire word allowlist in participant, queue and worker code.
 - [x] **T07.** Write `tests/docs/freeze-guard.test.ts`. While `docs/freeze.json` declares a freeze, changes to `content/**` or participant routes fail unless a `docs/changes/CHG-nnnn.md` record references them.
 - [x] **T08.** Add `.github/pull_request_template.md` (playbook §5), `docs/changes/CHG-template.md`, `docs/adr/` (move the architecture ADR here), and `CODEOWNERS` (informational).
 - [ ] **T09.** Write the cloud-environment setup script that installs Node 26 and PostgreSQL 18. Propose it through the environment tools only with the owner's approval. Verify in a fresh session that the server reports 18. *Partly done 2026-12-10:* `scripts/setup-dev-env.sh` installs Node 26.15.0 (SHA-256-verified) and pnpm 11.29.0 from nodejs.org/npm. PostgreSQL 18.7 comes from the npm package `@embedded-postgres/linux-x64`, because PGDG apt is blocked. `scripts/dev-db.sh` runs the server as an unprivileged user (PostgreSQL refuses root). Both were verified in the planning session. Saving the script as the environment's setup script is still pending.
+- [x] **T10.** Guard extensions from the 2026-12-10 review: the RDR-01 status gate (`tests/docs/rdr01-gate.test.ts`); the RDR-01 area rule on `implemented`; the Traces Implements/Contributes rule; the D:/I: evidence rule; SRC reverse coverage (matrix rule 6); the RDR Sources-line and controller-signatory rules; the IPS function-row and message-purpose mapping (`tests/docs/ips-functions.test.ts`); shared wording; outbox-state vocabulary; WP structure; the placeholder marker in the freeze guard; the trigger-bypass lint; and the eligibility-sum import allowlist. *Done 2026-12-10.*
 
 **Acceptance**
 
@@ -500,21 +591,22 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 **Human**
 
 - T01.
+- T02b.
 - Approving the environment change.
-- Branch protection with `enforce_admins` on (T01 of WP01).
+- Branch protection with `enforce_admins` (WP01 Human).
 
 ### WP01 — Toolchain, CI and supply-chain baseline
 
 - **Goal:** a green, reproducible build before any feature.
 - **Depends on:** WP00.
-- **Traces:** REQ-SEC-008; REQ-OPS-004. Do not repeat: BL-01, BL-02, BL-03, BL-31, BL-35.
-- **Reuse:** journalsystem `.github/workflows/ci.yml` (changes job, migration smoke test, audit gate) and `.githooks/pre-commit`.
+- **Traces:** Implements: REQ-SEC-008; REQ-OPS-004. Contributes to: none. Do not repeat: BL-01, BL-02, BL-03, BL-31, BL-35.
+- **Reuse:** journalsystem `.github/workflows/ci.yml` patterns (changes job, audit gate) and `.githooks/pre-commit`; the migration smoke test is a pattern only: base-branch checkout + seed + apply the PR's SQL migrations with `ON_ERROR_STOP` (journalsystem's job uses `prisma db push` on postgres:17-alpine).
 
 **Tasks**
 
-- [ ] **T01.** Set up a pnpm 11 workspace: frozen lockfile, `minimumReleaseAge`, `allowBuilds` allowlist, `engines` pinned to Node 26, `packageManager` field.
-- [ ] **T02.** Configure TS strict, ESLint (flat config) and Vitest projects (unit / integration with a `postgres:18` service / db-catalogue). Add `typecheck` and `prepare` scripts and a pre-commit hook (typecheck, plus a guard against schema changes without a migration).
-- [ ] **T03.** Write the CI workflow:
+- [ ] **T01.** Extend the WP00 toolchain (T02a): give the pnpm 11 workspace a frozen lockfile, `minimumReleaseAge`, `allowBuilds` allowlist, `engines` pinned to Node 26, `packageManager` field.
+- [ ] **T02.** Extend the WP00 toolchain (T02a): configure TS strict, ESLint (flat config) and Vitest projects (unit / integration with a `postgres:18` service / db-catalogue). Add `typecheck` and `prepare` scripts and a pre-commit hook (typecheck, plus a guard against schema changes without a migration).
+- [ ] **T03.** Extend the WP00 toolchain (T02a): write the CI workflow:
   - a docs-only `changes` job;
   - lint, typecheck, unit, integration and DB-catalogue jobs;
   - a migration smoke test on an empty PG18;
@@ -524,7 +616,9 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
   - Node 24-based action runners.
 - [ ] **T04.** Add Renovate config (minimum release age, grouped patches, no auto-merge of majors).
 - [ ] **T05.** Write a dependency-budget test: at most 25 direct runtime dependencies per app, and deny-listed packages fail.
-- [ ] **T06.** Write `docs/runtime-register.md`: Node 26 → 27 at G4, PostgreSQL 18, Fastify 5, with EOL dates marked UNVERIFIED where so.
+- [ ] **T06.** Write `docs/runtime-register.md`: Node 26 → 27 at G4, PostgreSQL 18, and, for Fastify, Kysely, pg, otplib and jose, their supported Node ranges and EOL forecasts; EOL dates marked UNVERIFIED where so.
+- [ ] **T07.** Framework ADR (`docs/adr/2027-01-framework.md`). Fastify major version: start on Fastify 6 if it has been GA for at least 30 days when WP02 starts; otherwise Fastify 5, with the 5→6 upgrade scheduled in the G4 window, because v5's security support ends six months after v6 GA. The ADR also chooses the template engine and settles Hono vs Fastify.
+- [ ] **T08.** CI checks: the deployed Node major is in every framework's declared support matrix; a transitive package-count ceiling holds; a PR that changes `pnpm-lock.yaml` must carry a lockfile-diff review.
 
 **Acceptance**
 
@@ -538,9 +632,9 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** the A6-lite database contract and secure staff access, proven by tests.
 - **Depends on:** WP01.
-- **Traces:** REQ-SEC-001…007; REQ-AUD-001…003; REQ-SEC-004; I-03, I-04, I-08, I-12. RDR-19 and RDR-21 must be approved. Do not repeat: BL-04, BL-05, BL-06, BL-07, BL-08, BL-09, BL-10, BL-33, BL-34.
+- **Traces:** Implements: REQ-SEC-001…007, -011…014; REQ-AUD-001…003, -006; I-03, I-04, I-08, I-12. Contributes to: REQ-AUD-005 (`studyctl audit verify --anchors`). RDR-19 and RDR-21 must be approved. Do not repeat: BL-04, BL-05, BL-06, BL-07, BL-08, BL-09, BL-10, BL-33, BL-34, BL-41.
 - **Reuse:**
-  - Egenvård `src/lib/db/encryption.ts`;
+  - journalsystem `src/lib/db/encryption.ts` (with its HMAC-key validation; blank-on-failure `decryptFields` and null-returning `safeDecrypt` not ported);
   - journalsystem `src/lib/security/request-ip.ts`, `src/lib/security/api-key-compare.ts`, `src/lib/bankid/*`, `src/lib/auth/bankid-state-cookie.ts`.
 
 **Tasks**
@@ -550,14 +644,20 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
   - `app_public` has no table privileges;
   - no DELETE anywhere;
   - every SECURITY DEFINER function pins `search_path`;
-  - no egress extensions.
-- [ ] **T03.** Add append-only triggers, including statement-level TRUNCATE, with a generic test over the ledger list.
-- [ ] **T04.** Build the hash-chained `audit.event`: same-transaction write; `studyctl audit verify`; per-participant rows; actor role. Fault injection: if the audit insert fails, the action rolls back.
-- [ ] **T05.** In `packages/crypto`: AES-256-GCM, per-participant DEK wrapped by a KEK, HMAC phone index, token derivation. Add tests for rotation and decrypt-failure-is-error.
-- [ ] **T06.** Staff accounts and DB-backed sessions (8 h absolute, 60 min idle). Mandatory TOTP before any data route. Port Idura OIDC with its tests. Re-authentication before sends and exports.
-- [ ] **T07.** Trusted-IP extraction and a Postgres-backed rate limiter. Secure headers (HSTS, CSP, no-referrer).
-- [ ] **T08.** Env templates and the env-parity test. Ensure the key report and secrets never enter the repository or image (`.gitignore`, `.dockerignore`, plus a test).
-- [ ] **T09.** Compose test: the app containers carry no owner or superuser credentials.
+  - no egress extensions;
+  - every `pub_*` function owned by `pub_owner`; no SECURITY DEFINER function owned by `owner_migrate` or a superuser;
+  - EXECUTE revoked from PUBLIC by default privileges, and each function's EXECUTE ACL exactly as intended;
+  - every definer's `search_path` a fixed list ending in `pg_temp`;
+  - TEMPORARY revoked from PUBLIC; no CREATE on any schema for app roles;
+  - every `pub_*` function `LANGUAGE sql` with `prosqlbody IS NOT NULL`, or PL/pgSQL without `EXECUTE` (REQ-SEC-013).
+- [ ] **T03.** Add append-only triggers, including statement-level TRUNCATE, with a generic test over the ledger list. The ledger list includes `ops.deviation`, `ops.deviation_assessment`, `resp.invalidation`, `safety.*` and `sched.token_open`. Triggers let a change through only when `current_user = 'retention_owner'`, never on a session setting; negative tests show that every app role, after `SET` of any custom GUC, still cannot UPDATE or DELETE a ledger (REQ-SEC-014).
+- [ ] **T04.** Build the hash-chained `audit.event`: the audit insert function updates the single-row `audit.chain_head` with `UPDATE … RETURNING`, so the row lock serialises writers; audited transactions run in READ COMMITTED and write the audit row as their last statement; same-transaction write; per-participant rows; actor role; `metadata` limited to IDs and codes by a CHECK (REQ-AUD-006). Tests: a 20-writer concurrency test that verifies the chain; fault injection (if the audit insert fails, the action rolls back); `studyctl audit verify`.
+- [ ] **T05.** In `packages/crypto`: AES-256-GCM, per-person DEK wrapped by a KEK, HMAC phone index, token derivation. Tests: rotation; decryption failure throws; every KEK, HMAC key and token-derivation key must decode to exactly 32 bytes, including rejection of non-hex input that `Buffer.from` would silently truncate; no decrypt path returns ciphertext, an empty string or null in place of a value (REQ-SEC-012, BL-41).
+- [ ] **T06.** Staff accounts and DB-backed sessions (8 h absolute, 60 min idle). Mandatory TOTP before any data route. Port Idura OIDC with its tests. Re-authentication before sends and exports. Controls per REQ-SEC-011 (`__Host-` cookie, SameSite=Strict, rotation at login and MFA, scrypt, TOTP replay block, attempt limits, TOTP secrets under the KEK, two-person MFA reset).
+- [ ] **T07.** Trusted-IP extraction and a Postgres-backed rate limiter. Secure headers: HSTS, the CSP of §7.6 on both hosts, no-referrer; an Origin/Sec-Fetch-Site check on every non-GET staff route; e2e tests prove that a cross-origin POST is rejected and that framing is blocked.
+- [ ] **T08.** Env templates per service (web-participant, web-staff, worker, migrate) and a per-service env-parity test (example ↔ every prod template). Ensure the key report and secrets never enter the repository or image (`.gitignore`, `.dockerignore`, plus a test).
+- [ ] **T09.** Compose tests: the app containers carry no owner or superuser credentials; no service except caddy has `ports:`; each service's secret set equals its column of the §7.2 key-custody table.
+- [ ] **T10.** Key-custody ADR (`docs/adr/2027-02-key-custody.md`), accepted by the spike date 2027-02-19. It decides per flow which process holds which key (§7.2 key-custody table): participant-side `_enc` writes (recommended: per-person X25519 key pairs, with web-participant holding public halves only), RCT interest-page writes, the feedback read path, goal storage (recommended: a plain catalogue code), unmatched inbound bodies. Alternatively it states plainly that web-participant holds the KEK, with the residual risk recorded in RDR-21 pt 7 and the DPIA input.
 
 **Acceptance**
 
@@ -565,6 +665,7 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 - The audit chain verifies on a seeded run.
 - A login without MFA cannot reach any data route.
 - The spike criteria in the ADR (catalogue/privilege tests) pass by 2027-02-19.
+- The key-custody ADR is accepted by 2027-02-19.
 
 **Human**
 
@@ -574,75 +675,81 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 ### WP03 — SMS dispatch engine and 46elks
 
 - **Goal:** time-critical, at-most-once, response-independent dispatch.
-- **Depends on:** WP02.
-- **Traces:** REQ-SCH-004…007, -011, -013, -014, -016, -017; REQ-SAF-006; REQ-INT-009 (sender check); REQ-WDR-002 (STOPP ingest). RDR-03, RDR-04 and RDR-21 must be approved. Do not repeat: BL-12, BL-13, BL-14, BL-15.
-- **Reuse:**
-  - journalsystem `src/lib/sms/client.ts`, `src/lib/resilience/fetch-with-timeout.ts`;
-  - the 46elks delivery webhook and its tests;
-  - Egenvård `recoverStuckSms` (idea).
+- **Depends on:** WP03 spike (T01–T03, T08, T09) depends on WP02-T01–T03; WP03 done depends on WP02 done.
+- **Traces:** Implements: REQ-SCH-004…007, -011, -013, -014, -016, -017; REQ-SAF-006. Contributes to: REQ-INT-009 (sender check); REQ-WDR-002 (STOPP ingest through the `WithdrawalPort` interface). RDR-03, RDR-04 and RDR-21 must be approved. Do not repeat: BL-12, BL-13, BL-14, BL-15.
+- **Reuse:** journalsystem `normalizePhoneNumber` (with `phone-normalization.test.ts`) and `src/lib/resilience/fetch-with-timeout.ts`; the 46elks delivery route as a concept only (§10.2), with its tests rewritten against `pub_ingest_dlr` and the fake provider; Egenvård `recoverStuckSms` (idea).
 
 **Tasks**
 
-- [ ] **T01.** Build the `packages/sms` adapter interface, a fake provider with a controllable clock and failure modes, and the 46elks adapter (`fetchWithTimeout`, `whendelivered` URL carrying the dispatch id plus HMAC, `dontlog=message` for token-bearing and feedback SMS).
-- [ ] **T02.** Outbox claim. The view or `BEGIN ATOMIC` function `sched.claim_due()` is owned by `queue_owner`: SKIP LOCKED, lease, single leader via advisory lock, and gate re-check at claim time (phase, withdrawal, scope, sub-study, consent). Test it with two workers.
-- [ ] **T03.** Send states: `sending` → 2xx stores the provider id; a definite 4xx is `failed` plus a deviation; a timeout or 5xx is `uncertain`.
-- [ ] **T04.** Reconciliation, in order: delivery report by dispatch id → 46elks history by recipient and time window → operator queue. At most one resend inside the window, and only when non-acceptance is positively established. A row past `valid_until` becomes `missed` plus a deviation.
+- [ ] **T01.** Build the `packages/sms` adapter interface, a fake provider with a controllable clock and failure modes, and the 46elks adapter (`fetchWithTimeout`, `whendelivered` URL carrying the dispatch id plus a per-dispatch HMAC, `dontlog=message` for token-bearing and feedback SMS). Send outcomes are typed: accepted / rejected-4xx / uncertain (5xx or timeout).
+- [ ] **T02.** Outbox claim: `sched.claim_due()` (SECURITY DEFINER, owned by `queue_owner`) with SKIP LOCKED and a lease, and a gate re-check at claim time (phase, withdrawal, scope, sub-study, consent). Leader-only jobs hold the leader lock on a dedicated `pg.Client` outside the pool, with keepalive and a re-check each loop (or take `pg_try_advisory_xact_lock` inside each job transaction). Correctness never depends on leadership. Tests: two workers; two leaders through reconciliation and missed marking with no duplicate provider call.
+- [ ] **T03.** Send states per §8.4: step A commits `sending`; step B locks the row FOR UPDATE, re-checks, calls the provider and records the result. An expired lease on a `sending` row → `uncertain`. Test both interleavings with a concurrent withdrawal.
+- [ ] **T04.** Reconciliation, in order: delivery report by dispatch id → 46elks history by recipient and time window → operator queue. At most one resend inside the window, and only when non-acceptance is positively established, recorded in `sched.send_attempt` with UNIQUE (outbox, attempt) and CHECK (attempt ≤ 2). A row past `valid_until` becomes `missed` plus a deviation.
 - [ ] **T05.** Send window and quiet hours apply to every purpose, including manual and retries.
-- [ ] **T06.** Delivery-report and inbound webhooks: IP allowlist (`ELKS_TRUSTED_IPS`) plus path secret, constant-time compare, terminal-state guard. Inbound messages are stored encrypted and matched to all participants with that phone hash, and each creates a review item in the same transaction. STOPP is normalised with tolerance and calls the withdrawal service (WP15).
+- [ ] **T06.** Delivery-report and inbound webhooks (REQ-SCH-013). Delivery-report callbacks authenticate by the 46elks IP allowlist (trusted last proxy hop) plus a per-dispatch HMAC carried in the `whendelivered` URL. Inbound-SMS callbacks authenticate by the IP allowlist plus a static path secret configured on the number. All secrets are compared in constant time, and neither Caddy nor the app logs these paths. Terminal delivery states are guarded by a conditional update, and unknown ids are acknowledged with 200. (UNVERIFIED option to check in WP03 Human: HTTP Basic credentials in the callback URL, if 46elks sends them as an Authorization header on both callbacks.) The allowlist is the config value `ELKS_TRUSTED_IPS`, with a test. Inbound messages are deduplicated by `provider_message_id` (ON CONFLICT DO NOTHING; a replay creates no row, review item, STOPP effect or SMS), stored encrypted per matched participant, matched to all participants with that phone hash, and each creates a review item in the same transaction, including every STOPP and unmatched numbers (an item with no participant). STOPP is normalised and handed to the `WithdrawalPort` interface (implemented by WP15-T00). Replay tests for inbound and delivery reports.
 - [ ] **T07.** Startup check: in production the sender must be a reply-capable numeric number.
 - [ ] **T08.** Crash-after-accept test: kill the worker after the provider accepts. Expect no duplicate and a correct reconciliation outcome.
 - [ ] **T09.** DST property tests for 2027-03-28 and 2027-10-31, extended to all dates 2027–2029 in WP09.
 
-**Acceptance:** the ADR spike passes by 2027-02-19 (race, crash-after-accept, DST). Zero duplicates across 10,000 simulated sends with injected failures.
+**Acceptance:** the ADR spike passes by 2027-02-19 (race, crash-after-accept, DST). Zero duplicates across 10,000 simulated sends with injected failures. No provider request starts after a withdrawal commit; an in-flight request is recorded with timestamps.
 
 **Human**
 
 - Ordering the 46elks number.
-- The 46elks DPA.
+- The 46elks contract meeting Art. 28(3) (RDR-21 pt 2).
+- Dedicated study sub-account with MFA and named dashboard users, with periodic access review.
 - Verifying on a staff phone that 46elks keeps query parameters on `whendelivered` (UNVERIFIED).
+- Verify (UNVERIFIED) whether inbound messages can be deleted or retention-limited through the API, and record the result in the DPIA input and the retention decision.
+- Verify (UNVERIFIED) whether HTTP Basic credentials in the callback URL reach the app as an Authorization header on both callbacks.
+- Verify the 46elks inbound message `id` field (UNVERIFIED; otherwise SHA-256 of from, to, created and message).
 
 ### WP04 — Content releases and participant-web foundation
 
 - **Goal:** participants only ever see frozen, versioned content, served safely without login.
 - **Depends on:** WP02.
-- **Traces:** REQ-INT-001…003, -007, -012; REQ-ASM-003, -004; REQ-PRV-002, -003, -004, -006, -007; I-06, I-09. RDR-06 must be approved. Do not repeat: BL-18, BL-19, BL-20, BL-21, BL-22, BL-36.
+- **Traces:** Implements: REQ-INT-001…003, -007, -012; REQ-ASM-003, -004; REQ-PRV-002, -003, -004, -006, -007; I-06, I-09. Contributes to: none. RDR-06 must be approved. Do not repeat: BL-18, BL-19, BL-20, BL-21, BL-22, BL-36.
 
 **Tasks**
 
-- [ ] **T01.** Content schema (Markdown plus YAML with item and option codes) and `studyctl content import`: SHA-256 per file, manifest, immutable release. The PI approves the release in staff-web.
-- [ ] **T02.** web-participant skeleton (Fastify, server-side auto-escaping templates, no JavaScript needed). Token resolution through `pub_resolve_token`. GET never consumes a token. `first_opened_at` and UA class recorded.
-- [ ] **T03.** Submission through `pub_submit_*`: validation against the frozen item definitions, UNIQUE per token, server timestamps, explicit Ja/Nej per checklist item, no empty rows. Corrections by invalidation only.
+- [ ] **T01.** Content schema (Markdown plus YAML with item and option codes) and `studyctl content import`: SHA-256 per file, manifest, immutable release. The PI approves the release in staff-web. Import rejects any instrument option without a finite `option_score`. A release containing `[PLATSHÅLLARE]` is a placeholder release: never approvable or activatable (§11 conventions, Placeholders). M1 slice (2027-03-24): a placeholder screening/T0 instrument.
+- [ ] **T02.** web-participant skeleton (Fastify, server-side auto-escaping templates, no JavaScript needed). Token resolution through `pub_resolve_token`. GET never consumes a token. Each GET writes a `sched.token_open` event (UA class, kind) through `pub_record_open`, rate-limited per token, with one audit row per token per day. Token resolution is a SHA-256 lookup; web-participant holds no token-derivation key.
+- [ ] **T03.** Submission through `pub_submit_*`: validation against the frozen item definitions; one row per (token, instrument); UNIQUE (participant, timepoint, instrument) WHERE NOT invalidated; checklist UNIQUE (participant, study_day); server timestamps; explicit Ja/Nej per checklist item, with an unanswered checklist item stored as `not_answered` and empty strings refused. Corrections by invalidation only.
 - [ ] **T04.** Base layout: versioned crisis block, "Avsluta deltagande" link, "Dag N av 28" / "Formulär X av Y" position only, offer to save the sender as a contact (vCard).
-- [ ] **T05.** Headers and logging: CSP `'self'`, no third parties (network-assertion e2e), noindex, no-referrer. Strip and do not log query strings. Caddy redacts token paths.
+- [ ] **T05.** Headers and logging: the CSP of §7.6, no third parties (network-assertion e2e), noindex, no-referrer. Strip and do not log query strings. Caddy redacts token paths. A Fastify request serializer replaces token and webhook-secret path segments and drops query strings. A test captures logger output during token GET/POST and webhook calls and asserts that no token, secret or HMAC appears; the same assertion runs on the Caddy log-filter config.
 - [ ] **T06.** Template-context test: no participant template receives a count, percentage or score.
 
-**Acceptance:** e2e opens a token page with JavaScript disabled and submits it. Link-preview fetches consume nothing. The network log shows only first-party requests.
+**Acceptance:** e2e opens a token page with JavaScript disabled and submits it. Link-preview fetches consume nothing. The network log shows only first-party requests. Captured app logs contain no token, webhook secret or HMAC.
 
 ### WP05 — Operations and environments
 
 - **Goal:** environments, backups, monitoring and deploys good enough for a three-year trial.
 - **Depends on:** WP01 (runs in parallel).
-- **Traces:** REQ-OPS-001…008, -010; REQ-SCH-012; REQ-GOV-008; REQ-PRV-001. RDR-21 must be approved. Do not repeat: BL-26, BL-27, BL-35, BL-03.
-- **Reuse:** the journalsystem ops chain (§10.1).
+- **Traces:** Implements: REQ-OPS-001, -002, -003, -005, -006, -008, -011; REQ-SCH-012; REQ-GOV-008; REQ-PRV-001, -008; REQ-AUD-005. Contributes to: REQ-OPS-004, -007, -010. RDR-21 must be approved. Do not repeat: BL-26, BL-27, BL-35, BL-03.
+- **Reuse:** the journalsystem ops chain (§10.1), ported and adapted to postgres:18 (T10).
 
 **Tasks**
 
-- [ ] **T01.** Compose files: caddy, web-participant, web-staff, worker, migrate, postgres:18. The app binds to the internal network. Use a staging overlay.
+- [ ] **T01.** Compose files: caddy, web-participant, web-staff, worker, migrate, postgres:18. Only caddy publishes ports (80/443); apps listen on the internal network. One env file or set of Compose secrets per service. Staging overlay.
 - [ ] **T02.** Port the backup chain: daily dump, weekly base backup, encrypted WAL archive to EU Object Lock storage, PITR restore, restore drills, WAL cleanup.
 - [ ] **T03.** Health (DB `SELECT 1` plus worker heartbeat age), `/version` (git SHA, active releases), and an external dead-man switch.
 - [ ] **T04.** A daily due/sent/delivered/missed metric and a 21:45 send audit that pages the operator.
 - [ ] **T05.** Port the cron watchdog (pruned) and `alert.sh` (study SMTP variable names).
-- [ ] **T06.** Deploy script: `{}` grouping, re-exec guard, env sync, tag-only deploys, rollback by tag, deploy log. Port the deploy-script tests.
+- [ ] **T06.** Deploy script: `{}` grouping, re-exec guard, per-service env sync, tag-only deploys, rollback by tag, deploy log. Port the deploy-script tests.
 - [ ] **T07.** Provisioning for a Swedish IaaS VM: ufw, SSH hardening, auditd, unattended upgrades. Key report outside the repository.
 - [ ] **T08.** Fake-clock offset is honoured only when `STUDY_ENV=staging`. Startup refuses it in prod.
-- [ ] **T09.** Runbooks: restore, PITR, SMS outage, daily dispatch check, release, key rotation.
+- [ ] **T09.** Runbooks (before G3): restore and PITR (re-applying the erasure register), SMS outage, daily dispatch check, release, key rotation, incident/breach (processor → controller within the deadline set in the DPA annex, Q-27; until set, without undue delay and at most 24 h).
+- [ ] **T10.** PostgreSQL 18 adaptation: pin the postgres:18 image by digest; set PGDATA and the volume mount explicitly (`/var/lib/postgresql` with `PGDATA=/var/lib/postgresql/18/docker`, or an explicit override); choose Debian or alpine and use the matching postgres uid; make sure openssl is present for `wal-archive.sh`; adapt `pitr-restore.sh`, the restore drills and the wal-cleanup paths to that layout. The PITR drill runs on the PG18 compose.
+- [ ] **T11.** Daily audit anchor: write the audit head hash and row count to the Object Lock bucket, and add them to each lock export. `studyctl audit verify --anchors` (REQ-AUD-005).
+- [ ] **T12.** Off-host erasure register (append-only, in the Object Lock bucket). The ported `restore.sh` and `pitr-restore.sh` re-apply every registered erasure before the instance reopens. A drill step shows that a participant erased after the restore point stays unreadable (REQ-OPS-011).
+- [ ] **T13.** DNS check script: DNSSEC and CAA on the participant domains, run against staging and prod DNS, with an evidence record (REQ-PRV-008).
 
-**Acceptance:** staging is live by 2027-03-15. A recorded PITR drill on staging, and later on prod, meets RPO ≤ 5 min and RTO ≤ 4 h. Prod is live on PostgreSQL 18 by 2027-07-31.
+**Acceptance:** staging is live by 2027-03-15. A recorded PITR drill on staging, and later on prod, meets RPO ≤ 5 min and RTO ≤ 4 h. Prod is live on PostgreSQL 18 by 2027-07-23. The PITR drill runs on the PostgreSQL 18 compose and shows that a participant erased after the restore point stays unreadable.
 
 **Human**
 
 - Choosing the hosting and backup providers.
 - DNS for the neutral domains.
+- DNSSEC and CAA on the participant domains.
 - Secrets and the production key ceremony.
 - Production deploys and drill sign-off.
 
@@ -650,31 +757,33 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** each study role sees and does exactly what it needs.
 - **Depends on:** WP02.
-- **Traces:** REQ-STU-002, -003, -004; REQ-MDR-003; REQ-DAT-010; REQ-FBK-006. RDR-02 and RDR-07 must be approved. Do not repeat: BL-11.
+- **Traces:** Implements: REQ-STU-002, -003, -004; REQ-MDR-003; REQ-DAT-010; REQ-FBK-006. Contributes to: none. RDR-02 and RDR-07 must be approved. Do not repeat: BL-11.
 
 **Tasks**
 
 - [ ] **T01.** Member, role and delegation records. Appointment by the PI, audited. Membership ends when the account is deactivated.
-- [ ] **T02.** Capability matrix (`packages/auth/capabilities.ts`) for pi, study_clinician, research_coordinator, data_manager, randomisation_custodian, statistician, monitor and operator. A table-driven test covers every route × role.
+- [ ] **T02.** Capability matrix (`packages/auth/capabilities.ts`). Study roles in the capability matrix (WP06-T02, REQ-STU-003): `pi`, `study_clinician`, `research_coordinator`, `data_manager`, `randomisation_custodian`, `randomisation_statistician` (unblinded; receives the reconciliation report; no analysis role), `trial_statistician` (blinded; never receives the list, the reconciliation report or the key file), `qualitative_researcher` (capability `interview.list` only), `monitor`, `operator`. Database roles: `owner_migrate` (LOGIN, migrate only), `app_public`, `app_staff`, `app_worker`, `app_export` (LOGIN); `pub_owner`, `alloc_owner`, `queue_owner`, `retention_owner` (NOLOGIN). `app_admin_cli` does not exist. A table-driven test covers every route × role.
 - [ ] **T03.** Route inventory: every route is listed with its capability, and an unlisted route fails the test.
-- [ ] **T04.** Two-person approval primitive (request → second-person approve; both audited). Used by WP07, WP14 and WP16.
+- [ ] **T04.** Two-person approval primitive (request → second-person approve; both audited). Used by WP07, WP14, WP15 (erasure decisions), WP16 (export approval, retention decisions) and MFA reset (REQ-SEC-011).
 - [ ] **T05.** Deny-list test: no employer, union, reference-group or funder role, and no LLM SDK or AI environment variable.
 
 **Acceptance:** the role × route matrix test is green, and the research coordinator cannot see answer values, inbound text or feedback text.
+
+Grants separate processes, not staff roles: role separation inside web-staff rests on the capability matrix and the route × role test, and the residual risk goes into the DPIA input and the risk file (RSK-23). Optional hardening, not required: NOLOGIN roles per study role granted to `app_staff` WITH INHERIT FALSE, SET TRUE, used through `SET LOCAL ROLE` per request.
 
 ### WP07 — Study governance records and hard gates
 
 - **Goal:** ethics, registration and change-control gates enforced in code.
 - **Depends on:** WP06.
-- **Traces:** REQ-GOV-001…005; REQ-STU-001; REQ-RND-007; I-01, I-02. RDR-12 must be approved.
+- **Traces:** Implements: REQ-GOV-001…005, -011; REQ-STU-001; REQ-RND-007; I-01, I-02. Contributes to: none. RDR-12 must be approved.
 
 **Tasks**
 
-- [ ] **T01.** Study, sub-study, arm and protocol-version records. ProtocolConfig zod schema (offsets, windows, send window, quiet hours, feedback calendar, re-send rule, token validity, checklist reference-day rule, optional T1b).
-- [ ] **T02.** Ethics-approval records: entered by one person, verified by the PI. Covers protocol, text and release IDs. Stores the decision and memo hashes, the law version and the minors' rule.
+- [ ] **T01.** Study, sub-study, arm and protocol-version records. ProtocolConfig zod schema (offsets, windows, timepoint anchors and validations (WP09-T01), default send time, send window, quiet hours, feedback calendar, re-send rule, `max_resends`, `max_crossover_postponement_days`, `max_t0_to_allocation_days` (default 14), stratum merge rule, token validity including daily token validity (reference-day rule plus grace), checklist reference-day rule, optional T1b, optional shortened-T4 cut-off). Study record holds `gdpr_basis` and `gdpr_task_basis`.
+- [ ] **T02.** Ethics-approval records: entered by one person, verified by the PI. Covers protocol, text and release IDs. Stores the decision and memo hashes, the law version selected by the verified SFS 2026:1229 transitional trigger, and the minors' rule.
 - [ ] **T03.** Gate triggers (I-01, I-02) and the two-person opening of enrolment.
 - [ ] **T04.** Releases or protocol versions flagged "ändringsansökan krävs" stay inactive until a covering amendment is verified.
-- [ ] **T05.** Release-activation record (app SHA, content release, build) for each sub-study phase.
+- [ ] **T05.** Release-activation record (app SHA, content release, build) for each sub-study phase. It also records which default-off flags are enabled, with the approved RDR id for each; a startup check refuses a flag whose RDR is not approved (REQ-GOV-011).
 
 **Acceptance:** gate tests prove that no creation path bypasses an unverified or uncovering approval.
 
@@ -684,21 +793,22 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** the human-mediated, consent-first funnel.
 - **Depends on:** WP04, WP07.
-- **Traces:** REQ-ENR-001…006; REQ-CON-001…009; REQ-ELG-001, -003. RDR-12 and RDR-13 must be approved. Do not repeat: BL-30, BL-21.
-- **Reuse:** journalsystem `src/lib/validation/personnummer.ts` (age helpers); the minor-recompute concept.
+- **Traces:** Implements: REQ-ENR-001…008; REQ-CON-001…009; REQ-ELG-001, -003. Contributes to: none. RDR-12 and RDR-13 must be approved. Do not repeat: BL-30, BL-21.
+- **Reuse:** concept of journalsystem `src/lib/validation/age.ts` (`ageOn(dob, today)` with the injected clock) and of `scripts/recompute-isminor.ts`.
 
 **Tasks**
 
-- [ ] **T01 (pilot).** Staff-entered prospects, with minimal data only. A test proves no health field exists before consent.
-- [ ] **T02.** Oral-information record (script and text versions). Maturity assessment by a delegated member. Acute-risk include/exclude only.
-- [ ] **T03.** Consent invite: single-use 7-day link to the called number. Pilot participants are blocked from the RCT by phone HMAC.
-- [ ] **T04.** Consent page: adult or youth text with its hash, layered summary and full text, per-scope ticks, an affirmative act, and refusals recorded. Participant and data key are created in the same transaction. A receipt page lets the participant re-read the texts.
-- [ ] **T05.** Age at consent from the date of birth: under 16 or 26 and over blocked; the minors' rule comes from the approval; daily `isMinor` recompute.
-- [ ] **T06.** Eligibility decision per criterion with a reason code. Exclusion moves the participant to `excluded`.
-- [ ] **T07 (RCT, after G3).** Static interest page: no SMS, ALTCHA, rate limit, +46 7x only, phone-HMAC dedupe, Art. 13 notice, channel code, query-string stripping.
+- [ ] **T01 (pilot).** Staff-entered prospects after self-referral: minimal data, `source` plus staff attestation (only `self_referral`), no bulk-import path, Art. 13 notice logged; web-staff creates the prospect's data key and the salted birth-year hash. Tests: no health field exists before consent, including no acute-risk field; `not_proceeding` carries no reason.
+- [ ] **T02.** Oral-information record (script and text versions). Maturity assessment by a delegated member. No acute-risk field; acute risk is an eligibility criterion after consent (T06).
+- [ ] **T03.** Consent invite: single-use 7-day link to the called number. Refused for a phone hash held by a non-withdrawn participant. Pilot participants are kept out of the RCT per RDR-21 pt 11 (REQ-ENR-006).
+- [ ] **T04.** Consent page: adult or youth text with its hash, layered summary and full text, per-scope ticks classified `required`/`optional`, an affirmative act, refusals recorded. The participant row takes over the prospect's data key, and is created only if every required scope is granted; otherwise "declined consent" with a CONSORT code (gate test). A receipt page lets the participant re-read the texts.
+- [ ] **T05.** Age at consent from the date of birth: under 16 or 26 and over blocked; the minors' rule comes from the approval; daily `isMinor` recompute. Test the 16/18/26 birthday boundaries at 00:30 Europe/Stockholm with process TZ=UTC.
+- [ ] **T06.** Eligibility decision per criterion with a reason code, including the acute-risk criterion. Exclusion moves the participant to `excluded`.
+- [ ] **T07 (RCT, after G3).** Static interest page: no SMS, ALTCHA, rate limit, +46 7x only, phone-HMAC dedupe, Art. 13 notice, channel code as a path segment from a fixed list (`/i/<code>`, unknown → `other`); a test proves that all query parameters are dropped before logging and storage.
 - [ ] **T08.** Data from prospects who never join is handled only through a retention decision (WP16).
+- [ ] **T09.** Interview-invitation list behind the `qualitative_researcher` role (capability `interview.list`): interview scope granted, not withdrawn, arm only after the T1 lock, audited per participant (REQ-ENR-008).
 
-**Acceptance:** the pilot part of the M1 golden path. An e2e consent flow covers a 16-year-old with a maturity assessment and a blocked 15-year-old.
+**Acceptance:** the pilot part of the M1 golden path. An e2e consent flow covers a 16-year-old with a maturity assessment and a blocked 15-year-old. Gate tests: one number per participant; a refused required scope creates no participant; acute risk only after consent; self-referral only.
 
 **Human**
 
@@ -711,34 +821,37 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** response-independent plans materialised at activation.
 - **Depends on:** WP03, WP07.
-- **Traces:** REQ-SCH-001…003, -008…010; REQ-INT-005; REQ-ASM-008. RDR-03 must be approved.
+- **Traces:** Implements: REQ-SCH-001…003, -008…010, -018; REQ-INT-005; REQ-ASM-008. Contributes to: none. RDR-03 must be approved.
 
 **Tasks**
 
-- [ ] **T01.** Materialiser in `packages/core`: intervention (28 days), crossover (fixed date), assessments (windows from ProtocolConfig). Computed in Europe/Stockholm with an injected clock. One transaction writes the plans, outbox rows and an audit row listing the IDs.
+- [ ] **T01.** Materialiser in `packages/core`: intervention (28 days), crossover (fixed date), assessments (windows from ProtocolConfig). Computed in Europe/Stockholm with an injected clock. One transaction writes the plans, outbox rows and an audit row listing the IDs. Anchors and validations: Programme day 1 is the first local day after the allocation notice is sent (pilot: after the enrolment confirmation; wait-list: the fixed crossover date). Every timepoint has an explicit anchor in ProtocolConfig: `allocation` (R), `own_programme_day1`, `own_programme_last_day`, or `crossover_start` (for T1b). Validation rejects a T1 window that opens before programme day 28 has ended, and overlapping windows for one participant, including after the maximum crossover postponement (`max_crossover_postponement_days`). The participant may choose a send time through the allocation-notice link. Until they do, the ProtocolConfig default send time applies, so programme start never waits for a participant action.
 - [ ] **T02.** Static and integration invariants: nothing reads responses (import rule plus `app_worker` grants), and submitting or not submitting changes no plan.
 - [ ] **T03.** DST suite for every transition date 2027–2029.
-- [ ] **T04.** Participant send-time change, which rewrites only pending rows from the next local day, with an audit row.
+- [ ] **T04.** Participant send-time change, which rewrites only pending rows from the next local day, with an audit row. The send time can be chosen through the allocation-notice link; the ProtocolConfig default applies until then.
 - [ ] **T05.** Checklist attribution by token, using the frozen reference-day rule.
-- [ ] **T06 (RCT).** Crossover hold or postpone with a reason, recorded as a deviation. A 7-day pre-start worklist.
+- [ ] **T06 (RCT).** Crossover hold or postpone, only with a coded reason linked to a SafetyContact row (no free text), recorded as a deviation. The 7-day pre-start worklist lists every waiting participant whose crossover date falls in the next 7 days, ordered by date, showing study code, first name and date only. It is a view owned by `queue_owner` inside the I-05 test, and the system never pre-selects, flags or suggests a hold.
 - [ ] **T07.** Time-travel harness (staging): 160 or more synthetic participants over 400 days (used in WP18).
+- [ ] **T08.** Release migration (RDR-03 §2(d)): migrate pending rows for a pre-defined cohort, citing a CHG, with `release_before`/`release_after` on each row and one audit row. An integration test proves that sent rows, consumed tokens, submissions and consents keep their original release and that migration never depends on responses (REQ-SCH-018).
 
-**Acceptance:** property tests show each planned SMS exactly once and inside the window. Crossover dates hold.
+**Acceptance:** property tests show each planned SMS exactly once and inside the window. Crossover dates hold. Migration never touches sent rows, consumed tokens, submissions or consents.
 
 ### WP10 — Content: daily checklist, personal goal, SMS templates, texts
 
 - **Goal:** co-designed content, frozen and traceable.
 - **Depends on:** WP04; humans author the content.
-- **Traces:** REQ-INT-004, -006, -008…011; REQ-ACC-003; REQ-PRV-001. RDR-06, RDR-16 and RDR-17 must be approved. Do not repeat: BL-32, BL-38.
+- **Traces:** Implements: REQ-INT-004, -006, -009…011; REQ-ACC-003. Contributes to: REQ-INT-008; REQ-PRV-001, -008. RDR-06, RDR-16 and RDR-17 must be approved. Do not repeat: BL-32, BL-38.
 
 **Tasks**
 
 - [ ] **T01.** Checklist schema test: three sections, Ja/Nej items, stable codes, no free text, no time or duration fields.
-- [ ] **T02.** Goal catalogue and the goal-choice page (first page of the participant's own programme), stored encrypted as a code, with a static echo and weekly change with history.
-- [ ] **T03.** SMS templates per purpose (§9 table): one GSM-7 segment test, variant chosen by day index only, STOPP footer, neutral wording.
+- [ ] **T02.** Goal catalogue and the goal-choice page (first page of the participant's own programme), stored as a catalogue code, as the key-custody ADR decides (recommended: plain code), with a static echo and weekly change with history.
+- [ ] **T03.** SMS templates per purpose (§9 table): one GSM-7 segment test, variant chosen by day index only, STOPP footer, a second footer keyword if Q-30 adopts it (both fit one segment), neutral wording; links only on the study's own hosts (REQ-PRV-008).
 - [ ] **T04.** Reviewer export (HTML/PDF) of each release, for the PI, the ethics annex and the reference group (content only, no data).
 - [ ] **T05.** `CODESIGN-LOG.md` with decision IDs, and the per-item MDR boundary tests (pattern from `adhd-parent-material-design.md`) in `content/afa-20260248/CONTENT-DESIGN.md`.
 - [ ] **T06.** Freeze pilot-1.0 by 2027-06-15 and rct-1.0 by 2027-12-15. Freeze guard on.
+
+**Acceptance:** checklist schema and one-segment template tests green; no release containing `[PLATSHÅLLARE]` can be approved; reviewer export renders every release; pilot-1.0 frozen with the freeze guard on.
 
 **Human**
 
@@ -750,14 +863,14 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** click-to-send personal feedback behind a read link.
 - **Depends on:** WP03, WP06.
-- **Traces:** REQ-FBK-001…005, -007; I-11. RDR-05 and RDR-07 must be approved. Do not repeat: BL-24.
-- **Reuse:** the Egenvård Veckoöversikt composer (concept).
+- **Traces:** Implements: REQ-FBK-001…005; I-11. Contributes to: REQ-FBK-007. RDR-05 and RDR-07 must be approved. Do not repeat: BL-24.
+- **Reuse:** the Egenvård Veckoöversikt composer (concept; stricter: no `submissionsSummary` or `totalAnswers`/`materialCount` grouping).
 
 **Tasks**
 
-- [ ] **T01.** Feedback insert function with guards checked before the row is created: consent, phase, arm, withdrawal. `study_feedback` vs `study_admin` (category required). A refusal returns 409 and writes an audit row.
-- [ ] **T02.** Composer showing raw data since the last feedback. Optional frozen phrase bank, inserted by hand. No totals.
-- [ ] **T03.** Neutral notice SMS plus a message-only read token valid 14–30 days. The read page shows the crisis block and records `first_read_at`. Test that no feedback text reaches the outbox or provider payload.
+- [ ] **T01 (M1 slice, 2027-03-24).** Feedback insert function with guards checked before the row is created: consent, phase, arm, withdrawal. `study_feedback` vs `study_admin` (category required). A refusal returns 409 and writes an audit row. One click sends one message: the composer form carries a single-use `compose_key` minted when the composer opens; `fb.feedback_message.compose_key` is UNIQUE, and a repeated submit returns the existing message. Test: a double-submitted composer send (two concurrent POSTs with the same key) yields one feedback message, one `fb:<feedback_id>` outbox row and one provider call (REQ-FBK-001).
+- [ ] **T02.** Composer per RDR-05 point 3: one block per submission or inbound message since the last feedback, in received order, item code, label and raw value only; no counts, tallies, grids, percentages or trends. A view-context test proves that no number derived from more than one answer reaches the template. Optional frozen phrase bank, inserted by hand.
+- [ ] **T03 (M1 slice, 2027-03-24).** Neutral notice SMS plus a message-only read token valid 14–30 days. The read page shows the crisis block and records open events in `sched.token_open`. The body lives only in `fb.feedback_body`. Test that no feedback text reaches the outbox or provider payload.
 - [ ] **T04.** Worklist from the protocol calendar and the clinicians' own sends only.
 - [ ] **T05.** Fidelity fields (sent, delivered, read, length, SHA-256).
 
@@ -769,15 +882,16 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** every incoming item is seen by a named human, and the platform judges nothing.
 - **Depends on:** WP03, WP04.
-- **Traces:** REQ-SAF-001…005, -007; REQ-INT-012; I-05. RDR-04, RDR-10 and RDR-11 must be approved. Do not repeat: BL-23.
+- **Traces:** Implements: REQ-SAF-001…005, -007; REQ-DEV-001…003; I-05. Contributes to: REQ-INT-012. RDR-04, RDR-10 and RDR-11 must be approved. Do not repeat: BL-23.
 
 **Tasks**
 
-- [ ] **T01.** Review items created in the same transaction as each source event. Test: exactly one per source.
-- [ ] **T02.** Queue view (owned by `queue_owner`, value-blind, `pg_depend` test): oldest first, uncapped, paginated, exact count, team-wide. Mark-reviewed with an audit row.
+- [ ] **T01 (M1 slice, 2027-03-24, with a minimal list view).** Review items created in the same transaction as each source event, including every STOPP message with its full text and unmatched inbound numbers (item without participant). Tests: exactly one per source; a table-driven case: STOPP with trailing text gives one withdrawal, one confirmation and exactly one review item.
+- [ ] **T02.** Queue view (SECURITY DEFINER functions and views owned by `queue_owner`; value-blind; transitive value-opacity test (I-05)): oldest first, uncapped, paginated, exact count, team-wide. Mark-reviewed with an audit row.
 - [ ] **T03.** `safety_queue_sla` monitor: counts only. Checklist weeks are excluded from the SLA.
-- [ ] **T04.** Coded safety-contact, referral and harm records. Schema test: no free-text columns.
+- [ ] **T04.** Coded, append-only safety-contact, referral and harm records (codes in §8.1), with outcome changes as follow-up rows. Schema test: no free-text columns.
 - [ ] **T05.** Inbound receipt (static, at most one per 24 h), built behind a flag that stays off until RDR-04 is approved.
+- [ ] **T06.** Deviation capture: the coded taxonomy, the audited "record deviation" staff function behind a capability, an append-only `ops.deviation`, and append-only `ops.deviation_assessment` rows for the PI's classification (REQ-DEV-001…003).
 
 **Acceptance:** the completeness invariants hold over the time-travel run.
 
@@ -791,16 +905,19 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** licensed instruments captured raw; follow-up without automated reminders.
 - **Depends on:** WP04, WP09.
-- **Traces:** REQ-ASM-001, -002, -005…007; REQ-ELG-002; REQ-SAF-008; REQ-PRV-005. RDR-08, RDR-09 and RDR-20 must be approved.
-- **Reuse:** journalsystem ISI/PSS-10 scaffolds; `option-scores.ts`; `scoreValue`/`scoreResponses` (bare sum only).
+- **Traces:** Implements: REQ-ASM-001, -002, -005…007, -009; REQ-ELG-002; REQ-SAF-008; REQ-PRV-005. Contributes to: none. RDR-08, RDR-09 and RDR-20 must be approved.
+- **Reuse:** journalsystem ISI/PSS-10 scaffolds; option-scores and scoring as concept only (§10.2).
 
 **Tasks**
 
-- [ ] **T01.** Instrument YAML with code, version, licence reference, item and option codes, and explicit option scores. Characterisation test for PSS-10 reverse keying.
+- [ ] **T01.** Instrument YAML with code, version, licence reference, item and option codes, and explicit option scores. Characterisation test for PSS-10 reverse keying. Content import rejects any option without a finite `option_score`. Intent tests: zero and negative scores honoured, explicit scores win.
 - [ ] **T02.** `INSTRUMENTS.md` licence register: holder, scope incl. electronic administration and post-project maintenance, date. Gate G2.
-- [ ] **T03.** Bare mechanical sum for the eligibility reviewer only, and only if the protocol cut-off exists. No label, no comparison. A snapshot test proves no other view renders an aggregate.
-- [ ] **T04.** Assessment events per timepoint. An arm-masked list of open windows without a submission. Protocol-fixed re-sends, confirmed by a human in batch, with a contact attempt and audit row per participant.
-- [ ] **T05.** Battery completeness test against the protocol: recovery questionnaire in both arms, tiling sickness-absence recall, concomitant care, demographics without employer.
+- [ ] **T03.** Only if the protocol cut-off exists and the PI wants a displayed sum (Q-07): `sumOptionScores` with explicit option scores only. `sumOptionScores(answers, instrument)` lives in `packages/core/src/eligibility-sum.ts` and is never re-exported. Only the staff eligibility-view module under `apps/web-staff/src/eligibility/` may import it or name it (boundary-invariants test). It throws on an unknown code or a missing or non-finite score, with no parseFloat or index fallback and no subscale path; it fails closed (no number shown). No label; never shown next to the cut-off; never persisted or exported (catalogue/schema test and export test). Import allowlist test; snapshot test that no other view renders an aggregate.
+- [ ] **T04.** Assessment events per timepoint. An arm-masked list of open windows without a submission. Protocol-fixed re-sends, confirmed by a human in batch, with a contact attempt and audit row per participant. Tokens derived from `sched.assessment_event` (invite and re-sends share the link); re-sends up to `max_resends`; the coordinator confirms the number before each window; phone follow-up per Q-33. Integration tests: abandon a bundle mid-way and resume; submit from the invite link and a re-send link; a second re-send; phone entry if chosen.
+- [ ] **T05.** Battery completeness test against the protocol: recovery questionnaire in both arms, tiling sickness-absence recall, concomitant care, demographics without employer, a PI-approved self-reported kön item; an AE item set only if Q-32 adopts it.
+- [ ] **T06.** If Q-10 adopts it: a birth-year identity check on T2–T4 start pages through a `pub_*` function against the salted hash written when the prospect was recorded. A mismatch stores no answers and records an `identity_mismatch` deviation (REQ-ASM-009). Participant text uses `[PLATSHÅLLARE]` until the PI supplies approved wording.
+
+**Acceptance:** PSS-10 reverse-keying test; the eligibility view is the only view rendering an aggregate; no table or export carries a computed sum; INSTRUMENTS.md complete except the human fields.
 
 **Human**
 
@@ -813,20 +930,23 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** concealed allocation from an independent list.
 - **Depends on:** WP07, WP08 (after G3).
-- **Traces:** REQ-RND-001…006, REQ-RND-008; I-07. RDR-14 must be approved.
+- **Traces:** Implements: REQ-RND-001…006, -008, -009; I-07. Contributes to: none. RDR-14 must be approved.
 
 **Tasks**
 
 - [ ] **T01.** `studyctl alloc import`: decrypt the list (age/X25519 recipient), verify the SHA-256 commitment, produce a balance report, require second-person verification.
-- [ ] **T02.** `alloc` schema owned by `alloc_owner`, with no SELECT for app roles, and `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). Arm codes sit in `alloc.slot` without a separate randomisation key; concealment rests on grants (RDR-14 custody decision). It runs inside the eligibility-confirmation transaction, fails closed when a stratum is exhausted, and writes an append-only allocation row.
-- [ ] **T02a.** `pg_depend` test: `alloc.assign()` depends on no answer column except the demographics form's gender item; strata are non-health only (REQ-RND-008).
+- [ ] **T02.** `alloc` schema owned by `alloc_owner`, and `alloc.assign()` (SECURITY DEFINER, pinned `search_path`). Arm codes sit in `alloc.slot` (column `arm`); no app role holds SELECT on any `alloc.*` object, `alloc.assign()` is the only path to an arm, and there is no separate randomisation key (custody per §7.5 and RDR-14). `alloc.assign(participant_id)` reads `stratum_code` and takes no stratum argument; allocation is refused if baseline is older than `max_t0_to_allocation_days`. It runs inside the eligibility-confirmation transaction, fails closed when a stratum is exhausted, and writes an append-only allocation row.
+- [ ] **T02a.** `pg_depend` test: `alloc.assign()` depends on no `resp.*` column (REQ-RND-008).
 - [ ] **T03.** Allocation notice from frozen arm texts, queued inside the send window. Both plans materialised.
 - [ ] **T04.** OQ suite: a separate test list, 10,000 or more simulated allocations, a concurrency test and a leakage test (no API or role reveals unused slots).
-- [ ] **T05.** Reconciliation report (monthly and at each lock).
+- [ ] **T05.** Reconciliation report from `alloc.reconcile()` (used-slot comparisons and per-stratum unused counts, never arms), monthly and at each lock, delivered to the randomisation statistician only; it includes days from baseline_complete to allocation by arm.
+- [ ] **T06.** Stratum derivation at `baseline_complete` in web-staff from the T0 gender answer (plus the age band if used), with the ProtocolConfig merge rule, an audit row citing the submission, and a trigger that freezes `stratum_code` after allocation (REQ-RND-009).
+
+**Acceptance:** OQ suite green on staging (≥10,000 allocations, concurrency, leakage); catalogue test that no app role can SELECT `alloc.*`; stratum derivation tested; `validation/oq-randomisation.md` drafted for human sign-off.
 
 **Human**
 
-- Generating the sequence (independent statistician).
+- Generating the sequence (randomisation statistician).
 - Custody: the list file arrives encrypted to the custodian; the residual risk that a database-owner operator could read `alloc.slot` goes into the risk file and the DPIA input.
 - Two-person activation.
 
@@ -834,36 +954,41 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** withdrawal takes effect immediately everywhere; rights requests are handled lawfully.
 - **Depends on:** WP03, WP09.
-- **Traces:** REQ-WDR-001…007; I-10. RDR-15 must be approved. Do not repeat: BL-14, BL-15.
+- **Traces:** Implements: REQ-WDR-001…010; I-10. Contributes to: none. RDR-15 must be approved. Do not repeat: BL-14, BL-15.
 
 **Tasks**
 
-- [ ] **T01.** `withdrawParticipant(scope, channel, actor)`: one transaction, idempotent, fail-closed audit. Cancels scheduled, claimed and uncertain rows; revokes tokens; ends plans; blocks feedback; stores the counts.
+- [ ] **T00 (M1 slice, 2027-03-24).** Core `withdrawParticipant` for `leave_study` (cancels `scheduled`/`claimed` rows, revokes tokens), implementing the `WithdrawalPort` interface that WP03-T06 calls. The rest of WP15 builds on it.
+- [ ] **T01.** `withdrawParticipant(scope, channel, actor)`: one transaction, idempotent, fail-closed audit; locks the participant's outbox rows FOR UPDATE (no SKIP LOCKED) so it serialises with dispatch step B; cancels `scheduled` and `claimed` rows; flags `sending`, `uncertain` and `accepted` rows `withdrawn_during_send` (§8.4); revokes tokens; ends plans; blocks feedback; stores the counts.
 - [ ] **T02.** Self-service page: scope choice, no one-time code, no required reason.
-- [ ] **T03.** Tolerant STOPP across all phone-hash matches. One confirmation SMS. Multi-match review list.
+- [ ] **T03.** STOPP: one number per participant, so normally one match → withdrawal plus one confirmation; every STOPP also creates a review item with its full text; multi-match → pause all matched participants, list for staff (phone-hash metadata only), `leave_study` only after a staff call (REQ-WDR-009); unmatched STOPP → no confirmation; keyword set per Q-30.
 - [ ] **T04.** Staff-recorded withdrawal with the effective time.
 - [ ] **T05.** DSR register with a 2-working-day forwarding deadline to the controller. Art. 20 export absent.
-- [ ] **T06.** `studyctl erase`: controller decision reference required, dry-run then apply, destroys the data key, writes a tombstone and an audit row. Hash chain intact.
+- [ ] **T06.** `studyctl erase` requires both the DSR decision reference and a gallring basis reference (a gallringsbeslut or an archive-authority föreskrift covering the records). It records both in `wdr.dsr` and the tombstone, runs `erasure.apply(decision_id)` on a two-person-approved decision, destroys the participant's data key, and appends an entry (participant ID, decision ref, time) to the off-host erasure register. Dry-run then apply; it writes a tombstone and an audit row, and the hash chain stays intact.
 - [ ] **T07.** Phone change verified by a staff call. Tokens sent to the old number revoked. Deviation if a message reached a reassigned number.
+- [ ] **T08.** `withdraw_optional:<scope>` through the same service (REQ-WDR-008).
+- [ ] **T09.** `reinstate_erroneous_withdrawal`: an audited staff action with a reason and a deviation record. It restores only schedules not yet passed and replays nothing (REQ-WDR-010).
 
-**Acceptance:** integration tests show zero sends, zero valid tokens and no feedback after withdrawal, including in-flight claims.
+**Acceptance:** integration tests show zero valid tokens and no feedback after withdrawal, and no provider request starting after the withdrawal commit; any in-flight request is recorded with timestamps. Both interleavings with dispatch step B are tested.
 
 ### WP16 — Research export and data lifecycle
 
 - **Goal:** analysis-ready, pseudonymised data; no wrongful deletion; a readable archive.
-- **Depends on:** WP08–WP15.
-- **Traces:** REQ-DAT-001…007, -009, -011, -012; REQ-FBK-007; REQ-ENR-005. RDR-18 must be approved. Do not repeat: BL-16, BL-17, BL-25.
+- **Depends on:** WP16 v1 depends on WP08 (pilot), WP09 (pilot), WP11–WP13 and WP15; WP16 full also depends on WP14 and the RCT parts of WP08/WP09.
+- **Traces:** Implements: REQ-DAT-001…007, -009, -011…013; REQ-FBK-007. Contributes to: REQ-ENR-005. RDR-18 must be approved. Do not repeat: BL-16, BL-17, BL-25.
 
 **Tasks**
 
-- [ ] **T01.** `studyctl export` writes an export-run record and an audit row with the file hash. Output is encrypted to the controller's recipient key.
-- [ ] **T02.** Outcomes package (blinded A/B; arm-revealing datasets excluded until the SAP-lock CHG) and process package (daily, feedback events, delivery, deviations). Day offsets plus year-month instead of calendar dates. Codebook generated from the instruments.
-- [ ] **T03.** Key file as a separate two-person export, to the controller only.
-- [ ] **T04.** CONSORT counter: one pure module with characterisation tests.
-- [ ] **T05.** Lock exports and hashed dumps (T1 lock and final lock).
-- [ ] **T06.** `studyctl retention plan|apply`, driven by a decision reference. No other deletion path exists (catalogue test: no DELETE grants).
-- [ ] **T07.** Archive package in open formats (CSV/JSON plus PDF/A) with a checksum manifest, delivered decrypted to the controller's archive over a secure channel. A readability test opens the package without processor keys.
-- [ ] **T08.** Golden-file tests on a synthetic full study.
+- [ ] **T01.** Export model (RDR-18). Exports are requested in web-staff by a data manager after MFA re-authentication. A run is `approved` when requested (blinded outcomes and process packages), or only after a second member approves through the WP06-T04 two-person primitive (unblinded and key-file exports). `studyctl export --run <id>` executes only an approved run, under `app_export`, operated by a named operator on the controller's instruction. It excludes participants with an erasure tombstone by query before any decryption and reports their count. It records the SHA-256, row counts, codebook version, release codes and app SHA in `export.export_run` with an audit row, and encrypts the output to the controller's recipient key for delivery to the controller's storage. Exports never run as worker jobs, and there is no web download. The export module declares the tables and columns its answer and free-text queries read in one exported constant; a catalogue test (`tests/db/export-grants.test.ts`) proves that `app_worker` holds no SELECT, table- or column-level, on any of them (REQ-DAT-001).
+- [ ] **T02.** Outcomes package. The blinded outcomes package contains only: study code; masked arm (A/B); stratum; T0, T1 and T2–T4 questionnaire answers (item and option codes, raw values) with the timepoint and the day offset from allocation; mode of administration, if phone collection is allowed (Q-33); demographics. Everything else stays in the process or unblinded package until unblinding (Q-34). That includes T1b, deviations, checklist days, feedback events, open events, inbound metadata, safety records, contact attempts, crossover dates and allocation notices. A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm, or if its presence or timing alone separates the arms. Process package per REQ-DAT-013 (daily, feedback events, delivery, deviations, open events, release-exposure history, baseline-to-allocation days). Day offsets plus year-month instead of calendar dates. Codebook generated from the instruments.
+- [ ] **T03.** Key file as a separate two-person export, to the controller only, requested and approved through the two-person primitive.
+- [ ] **T04.** CONSORT counter: one pure module with characterisation tests. It distinguishes discontinued intervention (pause) from withdrawal (leave_study) by channel, and records declined consent.
+- [ ] **T05.** Lock exports and hashed dumps (T1 lock and final lock), with deviation counts by kind and arm; lock dumps are processor-side evidence only.
+- [ ] **T06.** `studyctl retention plan|apply` through `retention.apply(decision_id)` (owned by `retention_owner`) on a two-person-approved decision. No other destruction path exists, including key destruction: a catalogue test proves that only `retention.apply` and `erasure.apply`, as owner, can change `dek_wrapped`, and only with a non-null gallring reference.
+- [ ] **T07.** Archive package in open formats (CSV/JSON plus PDF/A) with a checksum manifest, delivered decrypted to the controller's archive over a secure channel. A readability test opens every file in the manifest without processor keys.
+- [ ] **T08.** Golden-file tests on a synthetic full study, with known arms: fails if any blinded-package variable is present for only one arm, or if its presence or timing separates the arms.
+
+**Acceptance:** golden-file export of a synthetic full study; decryption failure aborts except for tombstoned participants excluded by query; the blinded package passes the allowlist test; the archive is readable without processor keys.
 
 **Human**
 
@@ -875,13 +1000,15 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** WCAG 2.1 AA on every participant page.
 - **Depends on:** WP04, WP08, WP10.
-- **Traces:** REQ-ACC-001, -002.
+- **Traces:** Implements: REQ-ACC-001, -002. Contributes to: none.
 
 **Tasks**
 
 - [ ] **T01.** axe checks in Playwright CI over all participant routes and states.
 - [ ] **T02.** Manual checks with VoiceOver (iOS) and TalkBack (Android) on real devices. Keyboard and zoom checks. The BankID third-party step is noted if used.
 - [ ] **T03.** Draft the accessibility statement for the controller to publish.
+
+**Acceptance:** axe green on every participant route and state in CI; manual device checks recorded for a human; statement draft ready for the controller.
 
 **Human**
 
@@ -893,16 +1020,20 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 - **Goal:** evidence that the system does what the ethics description says, before real participants.
 - **Depends on:** all pilot WPs.
-- **Traces:** REQ-SCH-015; REQ-OPS-007; REQ-SEC-009, -010; REQ-RND-005; REQ-DOC-007. Do not repeat: BL-35.
+- **Traces:** Implements: REQ-SCH-015; REQ-OPS-007; REQ-SEC-009, -010; REQ-DOC-007, -008. Contributes to: REQ-RND-005; REQ-GOV-010 (provenance table, T07). Do not repeat: BL-35.
 
 **Tasks**
 
-- [ ] **T01.** `docs/validation/validation-plan.md`: OQ scripts per journey; the pilot as performance qualification; acceptance criteria (fewer than 2 system-caused missed windows per 100 sends; zero sends after withdrawal).
+- [ ] **T01.** `docs/validation/validation-plan.md`: OQ scripts per journey; the pilot as performance qualification of pilot paths only; RCT-only paths (`alloc.assign`, allocation notice, wait-list and crossover plans, T2–T4 windows, interest page) qualified by the staging OQ, time-travel and T08 before G5; acceptance criteria (fewer than 2 system-caused missed windows per 100 sends; no provider request after a withdrawal commit); a "Development method and review evidence" section (REQ-DOC-008).
 - [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock, the worker killed mid-send, both DST dates. Zero duplicates and zero unexplained misses.
 - [ ] **T03.** Threat model and OWASP ZAP baseline before G3. External pen test before G3 (pilot surface) and G5 (full).
 - [ ] **T04.** Load test before G5: 160 sends/min, webhook burst, 80 concurrent pages.
 - [ ] **T05.** Release notes generated from CHG records, with CONSORT-EHEALTH change notes. Signed tags. `/version`.
-- [ ] **T06.** Pilot technical validation report (G4).
+- [ ] **T06.** Pilot technical validation report (G4), including call → consent → eligible yield, T1 completion, adherence per the protocol definition, STOPP and pause rates by phase, feedback read rate, and the first-open rate of daily links (bots excluded by UA class) against a pre-set threshold, with the pre-agreed action if it is missed.
+- [ ] **T07.** Generate the ported-module provenance table for the system description from plan §10.1. For each module: source, whether it came with donor tests, and the study-system test that now covers it (REQ-GOV-010, RDR-22 point 1).
+- [ ] **T08.** End-to-end staging walkthrough of the RCT journey on the post-upgrade build with staff test phones: interest page, call, consent, T0, eligibility, allocation and both plans, crossover, T1–T4 windows on a time-shifted clock, withdrawal. A G5 entry item.
+
+**Acceptance:** validation plan drafted; soak, chaos and load scripts green on staging; release notes generated from CHG records; provenance table generated.
 
 **Human**
 
@@ -912,37 +1043,50 @@ Fixing Egenvård itself is outside this plan. One Egenvård item is still recomm
 
 ### WP19 — Regulatory documentation
 
-Phases follow §14.
+- **Goal:** the regulatory documents each gate needs, drafted for human signature.
+- **Depends on:** nothing; runs alongside from G0.
+- **Traces:** Implements: REQ-GOV-007, -009, -010, -012; REQ-MDR-004; REQ-DOC-004…006; REQ-SAF-009. Contributes to: REQ-ACC-002.
 
-- **Traces:** REQ-GOV-007, -009, -010; REQ-MDR-004; REQ-DOC-004…006; REQ-SAF-009; REQ-ACC-002.
+Phases follow §14.
 
 **Tasks**
 
 - [ ] **T01 (human, G0–G2).** Verify every EXT source cited in the system description against the primary text, and set the status to VER with name and date.
-- [ ] **T02.** Intended-purpose statement for the study system (`intended-purpose-statement.md`), with an MDCG 2019-11 rev.1 walk per function. Replaces the plan's earlier reliance on Egenvård IUD v2.3.
+- [ ] **T02.** Intended-purpose statement (`intended-purpose-statement.md`), steps 1–5 per function and §3a per Art. 2(1) indent; approved and signed before G2. It replaces the earlier plan's planned (never written) Egenvård IUD v2.3; the current Egenvård declaration is v2.2.
 - [ ] **T03.** Sponsor MDR qualification memo template (RDR-01).
 - [ ] **T04.** System description v1.0 for the pilot application, generated from the REQ and RDR set and tagged. Records that the system is new and reuses journalsystem components (RDR-22).
 - [ ] **T05.** DPA v1.3-equivalent for the study plus study annex; sub-processor list; Object Lock and erasure clause.
-- [ ] **T06.** Controller DPIA input pack: IMY criteria, risks including minors, employees, employer and funder disclosure, keys next to data, inbound text at 46elks, recruitment ads.
-- [ ] **T07.** Art. 30 input; adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89).
-- [ ] **T08.** Research statute section, `regelverk-forskning.md`: EPL with SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 28, NIS2 (Cybersäkerhetslagen 2025:1506).
+- [ ] **T06.** Controller DPIA input pack: IMY criteria, risks including minors, employees, employer and funder disclosure, keys next to data, inbound text at 46elks, recruitment ads; prospect data that may indirectly reveal health status (C-184/20, SRC-GUIDE-11, EXT); recruitment via workplaces and social partners (dependency relationship); the self-referral intake route; the ad rule set; the interview contact flow; the key-custody residual risk; coordinator-route residual risk (RSK-23); 46elks account controls; harms ascertainment asymmetry; the disclosure rules of RDR-10 pt 5: study information goes to a care provider only with the participant's recorded consent (OSL 12 kap. 2 §, SRC-LAW-17, EXT), unless a statutory duty applies, such as orosanmälan for a child under 18 (SoL 2025:400 19 kap. 1 §, SRC-LAW-16, EXT), and any other ground follows the G0 referral-disclosure opinion; employer-procured företagshälsovård gets advice only, with no referral and no data; nothing goes to an employer, union, reference group or the funder; the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02): a phone-hash lookup if one controller runs both sub-studies on one instance, otherwise (a) self-declaration in the RCT screening call or (b) a one-bit query answered by the pilot instance under a written inter-controller arrangement. The controller's residual-risk conclusion is due by 2027-05-10 (M-DPIA).
+- [ ] **T07.** Art. 30 input, including the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02; for option (b), the inter-controller arrangement and its OSL ground). Adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89); notices state the storage period or criteria and the Art. 6(3) task basis; interview contact flow. The adult and youth information texts state the disclosure rules of RDR-10 pt 5, as listed in T06: care providers only with recorded consent; the statutory exception (orosanmälan); företagshälsovård advice only, because the employer procures it; nothing to an employer, union, reference group or the funder. If option (b) is chosen, the pilot information and consent text states that the hashed number will be checked to exclude the participant from the later RCT. Checked at G2 (draft texts) and G3 (published texts).
+- [ ] **T08.** Research statute section, `regelverk-forskning.md`: EPL with SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 26(3) and 28(2), NIS2 (Cybersäkerhetslagen 2025:1506); PDL, SoL (2025:400), TF, OSL 10 and 12 kap., LOU, lag (2020:914), and högskolelagen / HSL as Art. 6(3) bases (SRC-LAW-07, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20, SRC-LAW-21; all EXT).
 - [ ] **T09.** Study risk file (RSK-nn, ISO 14971-style).
-- [ ] **T10.** Safety and enrolment SOP drafts. Breach procedure with the processor → controller 24 h step.
+- [ ] **T10.** Safety and enrolment SOP drafts. Breach procedure with the processor → controller step within the deadline set in the DPA annex (Q-27); until set, without undue delay and at most 24 h.
 - [ ] **T11.** Copy the Läkemedelsverket reply into `docs/evidence/`.
 - [ ] **T12.** System description v2.0 (G4), archive plan, final review (G7).
+- [ ] **T13.** Departures-from-the-application table (RDR-22 point 5), drafted for the PI to sign before G2 and re-check at G4 (REQ-GOV-012).
+- [ ] **T14.** `coi-and-ip-memo.md` (phase A): code ownership and licence, the post-project clause, the contracting chain, COI declarations, the Q-03 procurement route (Q-21).
+
+**Acceptance:** each phase's documents exist with a version header, a history row and EXT/VER statuses, ready for signature; no human field filled in.
 
 **Human:** every signature and submission. The controller owns the DPIA, notices and statement.
 
 ### WP20 — Operations during conduct and close-out
 
-**Traces:** REQ-OPS-008, -009; REQ-AUD-004; REQ-DAT-006, -008.
+- **Goal:** operate the study safely from G3 to decommissioning.
+- **Depends on:** G3 (WP05, WP18).
+- **Traces:** Implements: REQ-OPS-009, -012; REQ-AUD-004; REQ-DAT-008; REQ-DEV-004. Contributes to: REQ-DAT-006; REQ-OPS-008; REQ-DEV-003 (PI classification rows, T05).
 
 **Tasks**
 
-- [ ] **T01.** Daily dispatch check, weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record.
-- [ ] **T02.** Node 26 → 27 upgrade at the pilot→RCT boundary only, with re-validation and a CHG record.
-- [ ] **T03.** Summer operator and clinician rota (Q-23).
-- [ ] **T04.** T1 lock (G6) and final lock (G7). Archive handover, destruction record and decommissioning. Domain and number continuity per Q-24.
+- [ ] **T01.** Daily dispatch check, weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record. Also a monthly recruitment-rate check against 22 per month using the CONSORT counter, with a decision rule pre-specified at G4; STOPP and pause rates by phase and arm (REQ-OPS-012).
+- [ ] **T02.** Runtime per §7.9: Node 26 → 27 only at the pilot→RCT boundary (G4), with re-validation and a CHG record; no major upgrade after G5 except through the emergency security path (§13); if Node 27 cannot be validated before the rct-1.0 freeze, stay on Node 26 with a CHG for its EOL.
+- [ ] **T03.** Summer operator and clinician rota (Q-23) — signed before G5 (target 2027-12-15).
+- [ ] **T04.** T1 lock (G6) and final lock (G7). Archive handover, destruction record and decommissioning. Domain and number continuity per Q-24. The handover README carries the post-project clause (RDR-02).
+- [ ] **T05.** Weekly deviation review with PI classification rows, and the monthly offline eligibility audit: exported raw T0 answers checked against the cut-offs outside the system, with findings recorded as deviations (REQ-DEV-003, REQ-DEV-004).
+
+**Acceptance:** each runbook has dated evidence records; locks and handover done by the G6 and G7 dates.
+
+**Human:** production operation, rota, deviation classification by the PI.
 
 ## 12. Verification and validation strategy
 
@@ -953,16 +1097,16 @@ Phases follow §14.
 - **Simulation:** an injectable clock plus a staging time-travel run of the full 12-month journey for at least 160 synthetic participants across all DST dates 2027–2029.
 - **Qualification:**
   - OQ on staging before G3 and G5, including the randomisation OQ;
-  - the pilot serves as performance qualification of the production configuration;
+  - the pilot serves as performance qualification of the production configuration for pilot paths only; RCT-only paths are qualified by the staging OQ, the time-travel run and the G5 staging walkthrough (WP18-T08);
   - external pen test and load test before G5.
-- **Pilot technical validation report** (G4). Its criteria include fewer than 2 system-caused missed send windows per 100 scheduled sends, and zero sends after withdrawal.
+- **Pilot technical validation report** (G4). Its criteria include fewer than 2 system-caused missed send windows per 100 scheduled sends, no provider request after a withdrawal commit, and a pre-set first-open rate of daily links with a pre-agreed action, plus the progression metrics in WP18-T06.
 
 ## 13. Change control
 
 Change classes are Standard, Normal, Kritisk and Kritisk-Studie (`claude-code-playbook.md` §4).
 
 - **Kritisk-Studie triggers (from G2):**
-  - participant-facing text, ads or channels;
+  - participant-facing text, ads or channels (including the ad rule set in RDR-12 pt 9);
   - timing or frequency;
   - instruments, items or windows;
   - eligibility;
@@ -971,8 +1115,11 @@ Change classes are Standard, Normal, Kritisk and Kritisk-Studie (`claude-code-pl
   - data categories, flows or sub-processors (including AI);
   - the safety routine;
   - retention or archiving;
-  - any feature on the CLAUDE.md MDR list (these also need a new IUD row).
-- **Records.** Each such change gets a CHG record under `changes/CHG-nnnn.md`. It holds the class, IDs, risk assessment, and the PI's written "ändringsansökan behövs? ja/nej + skäl". If the answer is yes, code refuses to activate the release or protocol version until the amendment is recorded and verified (REQ-GOV-005).
+  - any function on the study `CLAUDE.md` Non-negotiables or a playbook §3 tripwire (these also need a new row in `intended-purpose-statement.md` §3, a version bump and an RDR).
+- **Layers.** Before G2, participant-facing changes are Normal. From G2 to the content freeze of the active phase, they are Kritisk-Studie with a CHG record in `docs/changes/`; while the ethics decision is pending, the CHG records whether the change goes in as a komplettering to the pending application. After the freeze, tripwire T9 and the freeze guard apply as well.
+- **Records.** Each such change gets a CHG record under `docs/changes/CHG-nnnn.md`. It holds the class, IDs, risk assessment, and the PI's written "ändringsansökan behövs? ja/nej + skäl". If the answer is yes, code refuses to activate the release or protocol version until the amendment is recorded and verified (REQ-GOV-005).
+- **Applying an amendment to active participants** (RDR-03 §2(d), REQ-SCH-018). Pending rows move to a new release only through the fourth plan change of RDR-03 §2: (d) response-independent migration of pending (unsent) rows to a newly activated release or protocol version. It is applied uniformly to a cohort defined in advance (by sub-study, phase and/or allocation-date range) and cites the CHG id. It records `release_before` and `release_after` on each migrated row and writes one audit row listing the row ids. Sent rows, consumed tokens, submissions and consents keep their original release (REQ-SCH-018). Proposed policy, for the PI to confirm: safety and crisis text → all pending rows; instruments and items → new participants only; timing → new allocations only, unless the CHG says otherwise.
+- Emergency security change (Kritisk). When a high or critical advisory has no fix that the normal rules allow, a CHG may add a time-boxed `auditConfig.ignoreGhsas` entry or a package-specific `minimumReleaseAgeExclude` entry in `pnpm-workspace.yaml` (setting names to be confirmed against the pnpm 11 docs). Each entry carries an expiry date that a test enforces, and the next Renovate cycle removes it. A major upgrade forced by security or EOL after G5 is a Kritisk-Studie change, with re-validation (a full OQ and time-travel re-run on staging), a dated CONSORT-EHEALTH 5-iii change note, a release-activation record and the PI's ändringsansökan assessment.
 - **Release notes** are generated from CHG records and carry the CONSORT-EHEALTH 5-iii change notes (REQ-DOC-007).
 - **Approvals.** In a solo-owner repository, approvals are recorded in CHG and RDR records, not by CODEOWNERS alone, because a PR author cannot approve their own PR.
 
@@ -980,9 +1127,9 @@ Change classes are Standard, Normal, Kritisk and Kritisk-Studie (`claude-code-pl
 
 | Phase | By gate | Documents |
 |---|---|---|
-| A | G0 / G2 | Roles and data-flow memo. Sponsor MDR qualification memo (template → signed). Intended-purpose statement for the study system. System description v1.0 (`system-description/v1.0.md`, tagged; hash on the ethics approval; states that the system is new and reuses journalsystem components — RDR-22). DPA plus study annex draft (processor and sub-processors). RDR-01…22 reviewed. Legal-opinion questions. Läkemedelsverket reply copied into `evidence/`. Every cited source verified. |
-| B | G3 | Intended-purpose statement final (an MDCG walk for each function). Controller study-DPIA input pack (IMY criteria; minors; employees; employer and funder disclosure; keys next to data; inbound text at 46elks; recruitment ads; NIS2 flow-down). Art. 30 input. Adult and youth participant privacy notices. `regelverk-forskning.md` (EPL incl. SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 28, Cybersäkerhetslagen 2025:1506). Content rules (adapted from Egenvård materialguide-sv). Breach procedure (processor → controller within 24 h). Key management. Runbooks. Safety SOP and enrolment SOP drafts. Content design doc. Validation plan. DMP and codebook spec. Risk file (RSK-nn). Accessibility statement draft. |
-| C | G4 | System description v2.0. DPIA re-check. Registry text. Pilot validation report. Randomisation plan (statistician). Archive plan. |
+| A | G0 / G2 | Roles and data-flow memo. Sponsor MDR qualification: preliminary position (G1), memo with claims audit (G2). Intended-purpose statement v1.0 approved and signed (G2). System description v1.0 (`system-description/v1.0.md`, tagged; hash on the ethics approval; states that the system is new and reuses journalsystem components — RDR-22). DPA plus study annex draft (processor and sub-processors). RDR-01…22 reviewed. Legal-opinion questions. Läkemedelsverket reply copied into `evidence/`. Every cited source verified. COI and IP memo (`coi-and-ip-memo.md`). Departures-from-the-application table (RDR-22 point 5). RDR approval batch: every RDR whose index row says G2. |
+| B | G3 | Intended-purpose statement re-confirmed against pilot-1.0. DPIA residual-risk conclusion ≤ 2027-05-10 (M-DPIA). Controller study-DPIA input pack (IMY criteria; minors; employees; employer and funder disclosure; keys next to data; inbound text at 46elks; recruitment ads; NIS2 flow-down). Art. 30 input. Adult and youth participant privacy notices. `regelverk-forskning.md` (EPL incl. SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 26(3)/28(2), Cybersäkerhetslagen 2025:1506; PDL, SoL, TF, OSL 10/12 kap., LOU, lag 2020:914, högskolelagen/HSL (Art. 6(3)); SRC IDs as in WP19-T08, all EXT). Content rules (adapted from Egenvård materialguide-sv). Breach procedure (processor → controller within the deadline set in the DPA annex, Q-27). Key management. Runbooks. Safety SOP and enrolment SOP drafts. Content design doc. Validation plan (incl. development method and review evidence). DMP and codebook spec. Risk file (RSK-nn). Accessibility statement draft. RDR approval batch: every RDR whose index row says G3. |
+| C | G4 | System description v2.0. DPIA re-check. Registry text. Pilot validation report. Randomisation plan (randomisation statistician). Archive plan. Unblinding plan (Q-34). SAP hand-off notes (withdrawal-by-arm sensitivity analysis; harms ascertainment). |
 | D | G7 | Archive package manifest. Final regulatory review. Destruction record. |
 
 ## 15. Open questions for the sponsor
@@ -992,33 +1139,41 @@ Each question has the default this plan assumes until it is answered.
 | ID | Question | Default assumed | Needed by |
 |---|---|---|---|
 | Q-01 | Which sub-studies does each of the three ethics applications cover, and when? | (1) focus group, (2) pilot, (3) RCT plus post-RCT interviews | G0 |
-| Q-02 | Who is forskningshuvudman/controller per application (Region Stockholm/SLSO vs KI; Art. 26)? | Region Stockholm/SLSO | G0 |
+| Q-02 | Who is forskningshuvudman/controller per application (Region Stockholm/SLSO vs KI; Art. 26)? Which national provision lays down its public task under Art. 6(3) (`study.gdpr_task_basis`)? Who is its authorised representative for controller decisions, and which legal entity issues the intended-purpose statement? | Region Stockholm/SLSO; task basis HSL (2017:30) 18 kap. 2 § (SRC-LAW-21, EXT), or högskolelagen 1 kap. 2 § (SRC-LAW-20, EXT) if KI; issuer: the forskningshuvudman | G0 |
 | Q-03 | Who is the processor/operator (Klara Psykiatri AB?), what role do its staff have, and what procurement route applies (LOU)? | Klara Psykiatri AB as sole processor; staff hold no study role | G0 |
-| Q-04 | Which hosting and backup providers? What is the status of the 46elks DPA? Is there a second SMS provider? | Swedish IaaS + Swedish/EU Object Lock; 46elks DPA pursued | G0 / G3 |
+| Q-04 | Which hosting and backup providers? What is the status of the 46elks Art. 28(3) contract? Is there a second SMS provider? | Swedish IaaS + Swedish/EU Object Lock; a 46elks contract meeting Art. 28(3) (direct, or the Art. 28(4) flow-down if Klara contracts) by G3 (RDR-21 pt 2) | G0 / G3 |
 | Q-05 | Which recovery-behaviour questionnaire is given to both arms? What role do daily registrations play? | Questionnaire both arms; daily = process/adherence | G2 |
 | Q-06 | Exact Swedish versions and licences of ISI, PSS-10, turnover, sickness absence and recovery instruments; recall periods; any register linkage (personnummer)? | Licensed verbatim versions; no personnummer | G2 |
-| Q-07 | Eligibility criteria and cut-offs; exclusions (acute risk, ongoing treatment, language) | Cut-offs per protocol; acute risk assessed in the call | G2 |
-| Q-08 | Do clinician feedback and referrals count as hälso- och sjukvård? Which vårdgivare's journal? What are the clinicians' employer and capacity? | Research record; referrals journaled by the clinician's vårdgivare | G3 |
+| Q-07 | Eligibility criteria and cut-offs; exclusions (acute risk, ongoing treatment, language); and whether a displayed bare sum is needed at all, or the reviewer sums the displayed raw items from the codebook (RDR-08) | Cut-offs per protocol; acute risk is an eligibility criterion assessed after consent (RDR-12 pt 5); a displayed sum only if the PI decides it is needed, otherwise REQ-ELG-002 is withdrawn | G2 |
+| Q-08 | Do clinician feedback and referrals count as hälso- och sjukvård? Which vårdgivare's journal? What are the clinicians' employer and capacity? Does a clinician's acute-risk assessment of a prospect (pre-consent call) or of a participant at eligibility count as care? | Research record; referrals journaled by the clinician's vårdgivare; acute risk in a pre-consent call is handled outside the platform | G3 |
 | Q-09 | EPM consent route for 16–17-year-olds (own consent plus maturity; guardian path?); orosanmälan routine owner | Own consent; not-mature excluded; SOP covers orosanmälan | G2 |
-| Q-10 | Is the identity assurance at consent acceptable (oral call + SMS link vs BankID)? | Oral call + SMS link | G2 |
-| Q-11 | Randomisation plan: strata, block sizes, who is the independent statistician? | Gender (merged small categories); blocks 2/4/6 | G4 |
-| Q-12 | Timepoint windows; re-send rule; T1b for the wait-list; estimands after crossover | T1 R+28 (7–10 d); T2 R+91 ±14; T3 R+182 ±21; T4 R+365 ±30; 2 re-sends | G2 / G4 |
+| Q-10 | Is the identity assurance at consent acceptable (oral call + SMS link vs BankID)? Do T2–T4 start pages ask for a typed birth year as an identity check (REQ-ASM-009)? | Oral call + SMS link; birth-year check on T2–T4 (wording approved by the PI and the ethics review) | G2 / G4 |
+| Q-11 | Randomisation plan: strata (non-health variables only: self-reported gender, optionally an age band; baseline severity belongs in the SAP as an offline covariate, and any health-based stratum needs a new RDR, a new IPS §3 row and a Kritisk-Studie change), block sizes, `max_t0_to_allocation_days`, and who are the randomisation statistician (unblinded) and the trial statistician (blinded)? | Gender (merged small categories); block sizes 4/6 (size 2 is too predictable in an open trial with unblinded confirmers; the randomisation statistician decides); 14 days from baseline to allocation, PI to confirm; two different people | G4 |
+| Q-12 | Timepoints: (1) which reading of the application is adopted for T2–T4: anchored on randomisation (R) or on the end of the intervention arm's programme ("3, 6 och 12 månader efter avslutad insats", p.4, versus "uppföljningar efter 3, 6 och 12 månader", p.6)? (2) which timepoints does the pilot protocol include? Any beyond T1 ship in pilot-1.0 and are materialised at activation; the ADR's 2027-07-30 kill criterion cannot defer them. (3) windows, `max_resends`, T1b for the wait-list (anchored on the actual crossover start), the maximum crossover postponement, the default send time, estimands after crossover. Hard-stop sensitivity, keeping the 16-day margin before the G7 lock: R anchor → enrolment hard stop 2028-09-30; intervention-end anchor → ≈2028-09-02; own-programme-end anchor for both arms → ≈2028-07-26, or a shortened T4 or an Afa extension. A choice that departs from p.4 goes into the departures table (RDR-22 point 5). | T2–T4 on R; T1 opens the day after programme day 28 (≈R+29; 7–10 d); T2 R+91 ±14; T3 R+182 ±21; T4 R+365 ±30; 2 re-sends; pilot T0 and T1 only | G2 / G4 |
 | Q-13 | Feedback calendar; clinician staffing and deputy rota; SLA; pause/stop rules; DMC decision | Days 4, 7, 11, 14, 18, 21, 25, 28; SLA 1/2 working days; no DMC, harms reviewed by PI | G3 |
-| Q-14 | Checklist reference day ("idag"/"igår"), send window, token validity, late-registration rule | Decided in co-design and frozen in pilot-1.0 | G3 |
+| Q-14 | Checklist reference day ("idag"/"igår"), send window, token validity, late-registration rule; may checklist items be left unanswered (stored as `not_answered`); daily token validity (reference-day rule plus grace) | Decided in co-design and frozen in pilot-1.0; blank items are stored as `not_answered` | G3 |
 | Q-15 | Participant languages (Swedish only, justified?); who publishes the accessibility statement? | Swedish only as an explicit eligibility criterion; the controller publishes | G2 |
-| Q-16 | Recruitment channels; social-media ad rules (DSA Art. 28 for minors; no health targeting); channel codes; incentives (outside the platform) | Coarse channel codes; no profiling to minors | G4 |
-| Q-17 | Archive authority and e-archive format; gallringsbeslut; Object Lock period | Region archive; format agreed by G4 | G4 |
+| Q-16 | Recruitment channels; social-media ad rules (DSA Art. 26(3) and 28(2), SRC-LAW-14, EXT; the controller's own duties); channel codes; incentives (outside the platform) | Channel codes as path segments from a fixed list; no pixel, Conversions API or offline-conversion upload; no custom or lookalike audiences built from prospect or participant data; ad landing URLs only from the fixed list; joint-controllership assessment before any audience tool; ad texts and targeting in the RCT application (G4) | G4 |
+| Q-17 | Retention and archive: (a) the Object Lock period and the retention criteria stated in notices and the DPA (BG-plan Forskningsverksamhet v2.0 classes or the KI DHP, SRC-LAW-05, EXT); (b) the gallringsbeslut for prospects who never join; (c) the e-archive format and delivery | Region archive. (a) by G2, and before WP05 configures production backups; (b) by G3, or the notices say that prospect data are kept until gallring is decided; (c) by G4 | G2 / G3 / G4 |
 | Q-18 | Which trial registry? Is the pilot registered too? | Register both | G3 / G5 |
 | Q-19 | Research participant insurance | Sponsor resolves per application | G2 |
-| Q-20 | Funder reporting format | Aggregate only, n<5 suppression | G4 |
-| Q-21 | Code ownership and licence towards Klara Psykiatri and the forskningshuvudman (e.g. perpetual licence, source access, open licence such as EUPL-1.2); the owner's legal relationship with Klara Psykiatri AB; COI declarations; the contracting chain (who signs the DPA, sub-processor status of the owner's company) | Owner keeps the code; Klara and the forskningshuvudman get a perpetual licence with source access; COI declared | G0 |
+| Q-20 | Funder reporting format and the deadline for the slutrapport (application p.1; Afa's terms UNVERIFIED), which the final lock must precede | Aggregate only, n<5 suppression | G4 |
+| Q-21 | Code ownership and licence towards Klara Psykiatri and the forskningshuvudman (e.g. perpetual licence, source access, open licence such as EUPL-1.2); the owner's legal relationship with Klara Psykiatri AB; COI declarations; the contracting chain (who signs the DPA, sub-processor status of the owner's company); the post-project clause in the licence and handover terms (RDR-02); whether the system description and any notice to Afa disclose the developer's commercial products and the Klara relationship (PI decision) | Owner keeps the code; Klara and the forskningshuvudman get a perpetual licence with source access; COI declared; the licence carries the post-project clause | G0 |
 | Q-22 | Owner capacity January–July 2027 and who funds it; funding for two pen tests, an accessibility audit and hosting | ≈ 0.8 FTE; costs in the project budget or Klara | G0 |
 | Q-23 | Production operator and deputy for 2027–2029, incl. summers and the 07:00–21:45 send window; who holds production access | Named Klara staff, with the owner as deputy, which makes the owner a sub-processor | G0 / G3 |
-| Q-24 | Who registers and holds the neutral domain and the 46elks number, and for how long after 2030; can the journalsystem Idura tenant and 46elks account be reused? | Registered by the controller or Klara; kept ≥ 5 years after close, then redirected to a static notice | G0 |
-| Q-25 | Does Afa need to be told that the study runs on a new system reusing journalsystem components (grant terms UNVERIFIED)? How is this stated in the ethics applications? | The PI informs Afa; system descriptions state it plainly (RDR-22) | G2 |
-| Q-26 | Self-managed Swedish IaaS VM, or a managed EU PaaS/DBaaS that Klara could run with less specialist skill (only if it supports RDR-19's role model)? | Self-managed VM with the ported journalsystem chain | G0 |
-| Q-27 | NIS2 (Cybersäkerhetslagen 2025:1506) supply-chain and incident requirements passed down by the controller | Accepted in the DPA annex | G3 |
+| Q-24 | Who registers and holds the neutral domain and the 46elks number, and for how long after 2030; can the journalsystem Idura tenant and 46elks account be reused? Should the domain(s) be registered and the number ordered at G0, so that they gain history and can be named in system description v1.0 and the texts? | Registered at G0 by the controller or Klara; kept ≥ 5 years after close, then redirected to a static notice | G0 |
+| Q-25 | Which departures from the approved application must Afa be told about (grant terms UNVERIFIED): every row of the departures table (RDR-22 point 5), including the new system that reuses journalsystem components? Do system descriptions say the code was implemented by Claude Code sessions under the owner's supervision? How is this stated in the ethics applications? | The PI decides row by row in the table; system descriptions state the new system plainly (RDR-22); AI-assisted development is stated in the validation plan, and in system descriptions only if the PI decides | G2 / G4 |
+| Q-26 | Self-managed Swedish IaaS VM, or a managed EU PaaS/DBaaS that Klara could run with less specialist skill (only if it supports RDR-19's role model)? Would off-host key custody (KMS or HSM) lower the DPIA's residual risk enough to avoid an IMY prior consultation? | Self-managed VM with the ported journalsystem chain | G0 |
+| Q-27 | NIS2 (Cybersäkerhetslagen 2025:1506) supply-chain and incident requirements passed down by the controller | Accepted in the DPA annex; the breach deadline is derived from the controller's NIS2 incident procedure (until set: without undue delay, at most 24 h) | G3 |
 | Q-28 | Option-value questions: may an external server use the KI or Karolinska REDCap API (DET or polling, version freeze)? Can Karolinska Trial Alliance provide randomisation? | Ask now; answers do not block | G4 |
+| Q-29 | May clinicians give individual sleep-restriction advice (sleep windows, time-in-bed or bedtime-restriction prescriptions) in study feedback? (RDR-16) | Option 1: no. The feedback SOP and the frozen phrase bank forbid it, the clinicians' feedback delegation references the SOP, and feedback refers back only to the static educational principles. Option 2 needs a new RDR on collecting sleep times, plus changes to the RDR-01 memo, the intended-purpose statement, the information texts, the protocol, the risk file and RDR-11/Q-08 | G2 |
+| Q-30 | Withdrawal keywords: (a) should programme SMS carry a second footer keyword (e.g. "PAUS") mapped to `pause_program_sms`, and/or (b) should STOPP be matched exactly, with other messages containing "stopp" going to the review queue and staff recording the withdrawal effective from when it was expressed? Wording needs EPM approval and must keep withdrawal easy (EPL 19 §). (RDR-15, REQ-WDR-002) | (a): a "PAUS" footer keyword for `pause_program_sms`; STOPP stays tolerant and means `leave_study`; both footers fit one GSM-7 segment | G2 |
+| Q-31 | Pilot user experience and research question 1 (desirability, usability): interviews only, or also a T1 acceptability item? If an item, it goes into REQ-ASM-007 and INSTRUMENTS.md | Interviews only (the application ties feasibility understanding to the interviews, p.3) | G2 |
+| Q-32 | Should a short, arm-neutral adverse-events or negative-experiences item set be given at T1 (and T1b) in both arms? It would be worded about the past 4 weeks, not about "the programme", and contain no self-harm or suicidality items (REQ-SAF-008) | None added. Harms stay clinician-coded records with `ascertainment_source`, and the SAP acknowledges the ascertainment asymmetry | G2 |
+| Q-33 | T4 phone follow-up: a reminder only, or collection of specified instruments through a staff entry path that records `mode='phone'` and `entered_by`, with mode exported in the codebook? (RDR-09, REQ-ASM-006) | Reminder only | G4 |
+| Q-34 | Unblinding plan: when are arm codes revealed to the trial statistician (at the T1 lock for the primary analysis, or only at the final lock); who is unblinded; what may be disseminated before the final lock? (RDR-18; SPIRIT/CONSORT) | The trial statistician analyses masked A/B labels; arm codes are revealed only at the final lock; no arm-level result is disseminated before it unless the SAP pre-specifies otherwise | G4 |
+| Q-35 | Seasonal recruitment: what monthly rate is assumed in summer (retail summer jobs), and does RCT enrolment pause in July? A pause would be a sub-study status change with two-person approval and a CHG record, and would move the hard-stop arithmetic (§6) | A flat ≈22 per month and no pause, for the PI to confirm | G4 |
+| Q-36 | Erasure footprint (controller decision, RDR-15): (a) are answer option codes and scores encrypted under the participant's data key, or do pseudonymous coded answers survive erasure (Art. 17(3)(d), EPL 19 §)? (b) is `phone_hmac` kept after erasure, so that REQ-ENR-006 still keeps the person out of the RCT? | (a) Encrypted inside `value_enc`; nothing in SQL needs plaintext codes. (b) Kept only in the side table `identity.phone_block`, which `studyctl erase` overwrites, so an erased pilot participant is no longer blocked | G1 (before the WP04 schema) |
 
 ## 16. Risk register (summary)
 
@@ -1026,26 +1181,29 @@ The full study risk file (RSK-nn, ISO 14971-style hazards with design, protectiv
 
 | ID | Risk | Mitigation |
 |---|---|---|
-| RSK-01 | The sponsor's memo concludes the intervention is MDSW, changing the authority route and timeline | Memo before G2; stop condition; truthful framing audit (RDR-01) |
+| RSK-01 | The sponsor's memo concludes the intervention is MDSW, changing the authority route and timeline | Preliminary position by G1; memo with claims audit before G2; status file, CI gate and tripwire T19 (RDR-01) |
 | RSK-02 | Baseline remediation and the study build slip past the pilot window | G1 kill criteria; randomisation and the public page deferred past the pilot; no July pilot |
 | RSK-03 | A missed or duplicate daily SMS (protocol deviation in a sleep study) | At-most-once dispatch, quiet hours, dead-man switch, time-travel suite (RDR-03) |
 | RSK-04 | A send after withdrawal | One withdrawal service; dispatcher re-check; integration tests (RDR-15) |
 | RSK-05 | A distress message unseen | Inbound storage, receipt with crisis numbers, complete queue, SLA counts, SOP (RDR-04, RDR-10) |
 | RSK-06 | Feature creep across the MDR boundary (scores, reminders, progress, AI) | Tripwires, invariant tests, RDR-before-REQ rule |
-| RSK-07 | Allocation leakage | Independent list, dedicated key, no slot API, reconciliation (RDR-14) |
+| RSK-07 | Allocation leakage | Independent list; grant-based concealment in `alloc.slot` with no app-role SELECT; no slot API; reconciliation by the randomisation statistician (RDR-14) |
 | RSK-08 | Primary-outcome design defect reaches the ethics application | RDR-20 before G2 |
 | RSK-09 | Legal uncertainty on journal duty, OSL outsourcing and minors | Opinions commissioned at G0, needed at G3 |
-| RSK-10 | 46elks DPA unresolved, or an SMS outage | DPA or written acceptance; adapter with a second provider |
-| RSK-11 | Runtime EOL during follow-up | PostgreSQL 18 from the start; one Node upgrade window in Q4 2028 |
-| RSK-12 | Unblinding through process data | Blinded export excludes arm-revealing datasets (RDR-18) |
-| RSK-13 | Coordinator and clinician capacity | Staffing derived from about 22 per month; worklists; deputy rota |
+| RSK-10 | 46elks Art. 28(3) contract unresolved, or an SMS outage | A contract meeting Art. 28(3) (or the flow-down) required by G3 (RDR-21 pt 2); adapter with a second provider; number ported on a switch |
+| RSK-11 | Runtime EOL during follow-up | PostgreSQL 18 from the start; one Node 26→27 upgrade at the pilot→RCT boundary (G4, Q4 2027) with re-validation and a CHG record; none after G5 except the emergency path (§13); stay on Node 26 if Node 27 cannot be validated before the rct-1.0 freeze |
+| RSK-12 | Unblinding through process data | Blinded outcomes package by allowlist, with a known-arms golden-file test; separate randomisation and trial statisticians; unblinding plan (Q-34) (RDR-18) |
+| RSK-13 | Coordinator and clinician capacity | Staffing derived from about 22 per month; worklists; deputy rota; signed summer rota before G5 (WP20-T03); seasonal assumption (Q-35) |
 | RSK-14 | Workplace contamination (colleagues in different arms) | Recorded as a protocol limitation; no workplace identifiers collected |
-| RSK-15 | Greenfield schedule slip: the pilot system is not ready by early August 2027 | Kill criteria 2027-02-19 / 03-31 / 07-30 (ADR); pilot-minimum scope; randomisation and the public page deferred |
+| RSK-15 | Greenfield schedule slip: the pilot system is not ready by early August 2027 | Kill criteria 2027-02-19 / 03-31 / 07-30 (ADR); pilot-minimum scope; randomisation and the public page deferred; DPIA residual-risk conclusion ≤ 2027-05-10, leaving room for an IMY prior consultation of up to 8 + 6 weeks (Art. 36(2)) and a possible suspension |
 | RSK-16 | Klara Psykiatri cannot maintain the TypeScript + PostgreSQL stack | Written statement by 2027-01-31; Django variant pre-approved; managed DBaaS option (Q-26) |
-| RSK-17 | SMS links distrusted (fraud warnings) or filtered as unknown sender (iOS) | Co-design the sender name and wording; "spara numret" vCard; information given in the call; read rates measured in the pilot |
-| RSK-18 | Recycled or shared phone numbers answer the 3-, 6- and 12-month questionnaires | Name and age-band check on the questionnaire start page; contact attempt by phone for T4; deviations recorded |
-| RSK-19 | Erasure versus immutable ledgers and Object Lock | Per-participant data-key destruction on a controller decision; backups expire under the documented lock period (RDR-15, RDR-21) |
+| RSK-17 | SMS links distrusted (fraud warnings) or filtered as unknown sender (iOS) | Co-design the vCard contact name and SMS wording; "spara numret" vCard; exact domain and number stated in the information texts and the call script; domains registered and the number ordered at G0; DNSSEC/CAA and no URL shorteners (REQ-PRV-008); a pilot first-open-rate criterion with a pre-set threshold and action (WP18-T06) |
+| RSK-18 | Recycled or shared phone numbers answer the 3-, 6- and 12-month questionnaires | Typed birth-year check on T2–T4 start pages (REQ-ASM-009, if adopted under Q-10); the coordinator confirms the number before each follow-up window and at the T4 contact attempt (REQ-ASM-006); `identity_mismatch` deviations recorded |
+| RSK-19 | Erasure versus immutable ledgers and Object Lock | Per-participant data-key destruction on a controller decision with a gallring reference; erasure-footprint table (RDR-15, Q-36); off-host erasure register re-applied on every restore (REQ-OPS-011); backups expire under the documented lock period (RDR-15, RDR-21) |
 | RSK-20 | Domain or number lapses after 2030, so old links can be hijacked | Ownership and continuity per Q-24; tokens expire; a static notice page after close |
+| RSK-21 | Differential withdrawal by arm. Before T1 the STOPP footer reaches the intervention arm far more often, so missing T1–T4 data may differ by arm | Q-30 (PAUS keyword or exact matching); STOPP and pause rates by phase and arm in the pilot report and the monthly review (REQ-OPS-012); the CONSORT counter separates discontinued intervention from withdrawal; a pre-specified sensitivity analysis in the SAP hand-off (G4) |
+| RSK-22 | Recruitment below ≈22 per month, or a late G5, leaves the sample short of 160 at the enrolment hard stop, or pushes the last T4 window past the final lock | Latest G5 ≈2028-02-15; the escalation decision at G4 entry; a monthly recruitment-rate check with a pre-specified decision rule (REQ-OPS-012); the end-game table (§6); the slutrapport deadline confirmed with Afa (Q-20) |
+| RSK-23 | A bug in a coordinator route exposes answer values or the arm, because database grants separate processes, not staff roles | Capability matrix and route × role tests (WP06); residual risk in the DPIA input and the risk file; optional per-role database roles (WP06) |
 
 ## History
 
@@ -1054,3 +1212,4 @@ The full study risk file (RSK-nn, ISO 14971-style hazards with design, protectiv
 | 2026-12-09 | 0.1 | Stack-independent sections: scope, roles, regulatory position, study→system mapping, gates G0–G7, change control, documentation programme, open questions, risks |
 | 2026-12-10 | 0.2 | §7–§10 for the separate study system (owner decision): architecture, data model and invariants, journeys, reuse and porting |
 | 2026-12-10 | 0.3 | §11 work packages WP00–WP20; §2/§4/§6/§14 re-based; Q-21…Q-28, RSK-15…RSK-20; moved to `mammaspappa/study-core` |
+| 2026-12-10 | 0.4 | Review batches 1–2 applied: G1 preliminary MDR position; IPS approved at G2 and re-confirmed at G3; two-tier response-independence rule; gates G0–G7 extended (legal opinions, DPIA/IMY milestone, SFS 2026:1229, notices, OSL, ad texts, end-game, rota); key custody, per-service secrets, definer hardening, retention_owner, audit chain mechanism and anchors; outbox state machine §8.4; dedupe keys and assessment links; token open events; statistician split; stratum derivation; deviations; release migration; Traces split into Implements/Contributes; M1 slices; Acceptance for every WP; Q-29…Q-36; RSK-21…RSK-23. Finisher pass: WP19-T06/T07 carry the RDR-10 pt 5 disclosure rules and the RDR-21 pt 11 exclusion route, checked at G2/G3; feedback `compose_key` (WP11-T01, I-06); export-grants catalogue test (WP16-T01); G5 latest date aligned with the recruitment arithmetic; end-game owner for the last T4 window |

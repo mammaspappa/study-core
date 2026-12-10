@@ -10,15 +10,15 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
 
 **Before any work, read:**
 
-1. `docs/progress.md`: where to resume.
-2. `docs/claude-code-playbook.md`: the session protocol, stop conditions T1–T18, change classes and PR template.
+1. `docs/progress.md`: which WP is active; resume at its first unchecked task in `docs/implementation-plan.md` §11.
+2. `docs/claude-code-playbook.md`: the session protocol, stop conditions T1–T19, change classes and PR template.
 3. The relevant WP section in `docs/implementation-plan.md` §11, with its RDRs (`docs/regulatory-decision-records.md`) and REQ rows (`docs/traceability-matrix.md`).
 
 ## Non-negotiables (stop and ask if a task needs to break one)
 
 - **No interpretation.** No score, total, label, threshold, trend, colour or ranking from answers is shown to anyone. The one exception is the bare eligibility sum shown to the eligibility reviewer under RDR-08.
 - **No participant-facing aggregation.** No counts, percentages, streaks or progress bars. Position text like "Dag 5 av 28" is fine.
-- **Nothing is sent because of what, or whether, someone answered.** Plans are materialised in full at activation. The only exceptions are the STOPP confirmation and, if RDR-04 is approved, the static inbound receipt.
+- **Nothing is sent by the system's own decision because of what, or whether, someone answered (two tiers below).** Plans are materialised in full at activation. Response independence has two tiers. Tier A: no send, cancellation, timing change or alert that the system decides on its own depends on the content or the presence of a participant's response or interaction, except the tier-A exceptions listed in intended-purpose-statement §2, each with its RDR. Tier B: an action that may follow a response or interaction is taken only by a named staff member, with an audit row, or at the participant's own explicit request, and only if it is a tier-B action listed in intended-purpose-statement §2. Anything on neither list needs an RDR and a new row in intended-purpose-statement §3 first.
 - **Clinician messages are always one deliberate click by a named clinician.** They are never scheduled, batched or drafted by software.
 - **No AI.** No LLM SDK, no AI environment variable, and no study data sent to any AI service.
 - **No sleep-parameter computation and no clock-time fields.**
@@ -30,14 +30,15 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
   - audit is hash-chained and fails closed;
   - the worker and the review queue cannot read answer values;
   - allocation runs only through `alloc.assign()`.
-- **Never port:** Next.js/RSC, Server Actions, Prisma, Egenvård retention/cleanup jobs, scoring labels, branching, progress bars, or fire-and-forget audit (plan §10.3).
+- **Never port:** Next.js/RSC, Server Actions, Prisma, Egenvård retention/cleanup jobs, scoring labels, branching, progress bars, fire-and-forget audit, journalsystem `src/lib/consent/require-dual-guardian.ts`, or journalsystem's fail-open `createAuditEntry` (plan §10.3).
 - **No therapeutic or efficacy claims anywhere**, including commits and PR text.
+- **RDR-01 stop condition (T19).** Stop if `docs/regulatory/rdr-01-status.json` says `MDSW`, or still says `none` after G1 is recorded in `docs/gates.json`; if a change would edit that file (only a human sets it, with the signed memo reference); or if a change alters the intended purpose, claims, target group or intervention content, or adds a function that has no row in intended-purpose-statement §3 (RDR-01 "Revisit if").
 - **Ethics gates live in code.** No prospect, consent, participant or SMS without a verified approval covering the active texts, plus a registry ID for the RCT.
-- **Never fill in approval, VER, ethics or registry fields.** Never touch production or real participant data.
+- **Never fill in approval, VER, ethics, registry or signature fields, `docs/gates.json` or `docs/regulatory/rdr-01-status.json`.** Never touch production or real participant data.
 
 ## Stack
 
-- TypeScript (strict) on Node 26 LTS (27 LTS from G4), Fastify 5 with server-side auto-escaping templates.
+- TypeScript (strict) on Node 26 LTS (27 LTS from G4), Fastify (major version per the WP01-T07 framework ADR) with server-side auto-escaping templates.
 - Kysely with SQL-first migrations (`ON_ERROR_STOP`), on PostgreSQL 18.
 - pnpm 11 with frozen lockfile, `minimumReleaseAge` and an `allowBuilds` allowlist; at most about 25 direct runtime dependencies.
 - Vitest against PostgreSQL 18, DB catalogue tests, and Playwright with axe.
@@ -49,4 +50,6 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
 - Test titles start with the IDs they prove, e.g. `REQ-SCH-004 BL-12: …`.
 - Every PR states its change class (Standard / Normal / Kritisk / Kritisk-Studie) and IDs, and updates the traceability matrix and `progress.md`.
 - Swedish participant text uses correct diacritics (å, ä, ö). A lint enforces this.
+- Participant-facing text you write is a placeholder prefixed `[PLATSHÅLLARE]`.
+- An unapproved RDR blocks only `implemented` and enabling a function outside dev/CI (playbook §2.8).
 - Check `git branch --show-current` before every commit or push, and chain commands with `&&`.

@@ -1,10 +1,15 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  BYPASS_DIRS,
+  BYPASS_EXTS,
+  checkEligibilitySum,
   checkImports,
   checkPackageJson,
+  checkTriggerBypass,
   checkTripwires,
   DENIED_ENV,
+  inBypassScope,
   listFiles,
   type PackageJson,
 } from "../lib/lint.ts";
@@ -54,8 +59,21 @@ describe("REQ-MDR-001 REQ-FBK-006: dependency and environment deny-lists", () =>
 
 describe("REQ-MDR-001: import boundaries", () => {
   it("REQ-MDR-001: no participant, worker or package code crosses an import boundary", () => {
-    const v = codeFiles().flatMap((f) => checkImports(f, fs.readFileSync(`${repoRoot}/${f}`, "utf8")));
+    const v = codeFiles().flatMap((f) => {
+      const text = fs.readFileSync(`${repoRoot}/${f}`, "utf8");
+      return [...checkImports(f, text), ...checkEligibilitySum(f, text)];
+    });
     expect(v).toEqual([]);
+  });
+
+  it("REQ-ELG-002 REQ-MDR-001: only the staff eligibility view may import or name the eligibility sum (fixtures)", () => {
+    const composer = 'import { sumOptionScores } from "../../../packages/core/src/eligibility-sum.ts";';
+    expect(checkEligibilitySum("apps/web-staff/src/feedback/composer.ts", composer)).toHaveLength(2);
+    expect(checkEligibilitySum("packages/core/src/index.ts", 'export { sumOptionScores } from "./eligibility-sum.ts";')).toHaveLength(2);
+    expect(checkEligibilitySum("packages/core/src/index.ts", 'export * from "./eligibility-sum.ts";')).toHaveLength(1);
+    expect(checkEligibilitySum("apps/worker/src/x.ts", "const total = sumOptionScores(a, i);")).toHaveLength(1);
+    expect(checkEligibilitySum("apps/web-staff/src/eligibility/view.ts", composer)).toEqual([]);
+    expect(checkEligibilitySum("packages/core/src/eligibility-sum.ts", "export function sumOptionScores() {}")).toEqual([]);
   });
 
   it("REQ-MDR-001: catches participant pages importing scoring, the worker reading answers, and AI clients (fixtures)", () => {
@@ -64,6 +82,29 @@ describe("REQ-MDR-001: import boundaries", () => {
     expect(checkImports("apps/worker/src/claim.ts", "const q = sql`select value_enc from resp.answer`;")).toHaveLength(1);
     expect(checkImports("packages/core/src/x.ts", 'import OpenAI from "openai";')).toHaveLength(1);
     expect(checkImports("apps/web-staff/src/queue.ts", 'import { db } from "../../packages/db/src/index.ts";')).toEqual([]);
+  });
+});
+
+describe("REQ-SEC-014 REQ-SEC-002: no trigger bypass in seeds, fixtures, ops or code", () => {
+  it("REQ-SEC-014 REQ-SEC-002: no file in scope uses session_replication_role or DISABLE TRIGGER", () => {
+    const files = BYPASS_DIRS.flatMap((d) => listFiles(repoRoot, d, BYPASS_EXTS)).filter(inBypassScope);
+    const hits = files.flatMap((f) => checkTriggerBypass(f, fs.readFileSync(`${repoRoot}/${f}`, "utf8")));
+    expect(hits).toEqual([]);
+  });
+
+  it("REQ-SEC-014 REQ-SEC-002: catches both bypasses in seeds, ops scripts and fixtures (fixtures)", () => {
+    expect(checkTriggerBypass("db/seeds/dev.sql", "SET session_replication_role = replica;")).toHaveLength(1);
+    expect(checkTriggerBypass("scripts/load.sh", 'psql -c "ALTER TABLE sched.outbox DISABLE  TRIGGER ALL"')).toHaveLength(1);
+    expect(checkTriggerBypass("tests/fixtures/seed.ts", "await sql`alter table x disable trigger y`;")).toHaveLength(1);
+    expect(checkTriggerBypass("ops/compose.yml", "PGOPTIONS: '-c session_replication_role=replica'")).toHaveLength(1);
+  });
+
+  it("REQ-SEC-014 REQ-SEC-002: honours bypass-allow only on a documentation line, and skips out-of-scope files (fixtures)", () => {
+    expect(checkTriggerBypass("db/README.sql", "-- never use session_replication_role here (bypass-allow: documentation)")).toEqual([]);
+    expect(checkTriggerBypass("db/seeds/dev.sql", "SET session_replication_role = replica; -- bypass-allow: speed")).toHaveLength(1);
+    expect(checkTriggerBypass("tests/lib/lint.ts", "/session_replication_role/i")).toEqual([]);
+    expect(checkTriggerBypass("tests/study/x.test.ts", "disable trigger")).toEqual([]);
+    expect(checkTriggerBypass("docs/plan.md", "disable trigger")).toEqual([]);
   });
 });
 

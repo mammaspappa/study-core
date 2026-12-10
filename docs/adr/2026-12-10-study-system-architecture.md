@@ -1,9 +1,9 @@
 # ADR 2026-12-10 — The study runs on a separate, purpose-built study system
 
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
 **Decision date:** 2026-12-10
-**Related:** `implementation-plan.md` §7–§11; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
+**Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.2; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
 
 ## Context
 
@@ -21,7 +21,7 @@ Six options were each argued as strongly as possible by an advocate and scored b
 | A2 Egenvård shell + Go study-core service | Go + TypeScript | **Rejected as specified.** Three toolchains for post-project maintenance; tokens readable only with JavaScript. Its boundary ideas are grafted in (derived tokens, per-process roles). |
 | A3 Greenfield minimal system | Python 3.14 / Django 6.2 LTS (compared with Phoenix, Go+htmx, Rails, .NET, slim TS) | **Formal alternative.** Same architecture as the decision, in Python. Use it only if Klara Psykiatri's named maintainer requires Python in writing by 2027-01-31. |
 | A4 REDCap hybrid | REDCap + small SMS service | **Rejected.** Participant-facing REDCap surveys do not meet WCAG 2.1 AA. It would mean two systems of record, and it depends on institutional API and firewall permissions. Written questions to the KI and Karolinska REDCap teams are kept as cheap option value (Q-28). |
-| A5 Fork of journalsystem | TypeScript, Next.js | **Rejected.** It would need deletion of 35–50% of a 107k-line patient-record system whose own risk file says it is "sannolikt regel 11, klass IIa". It also inherits the Next.js public surface and fire-and-forget audit. |
+| A5 Fork of journalsystem | TypeScript, Next.js | **Rejected.** It would need deletion of 35–50% of a 107k-line patient-record system whose own risk file (`docs/risk-form-scoring.md` §9) says scoring with interpretation labels *may* qualify as MDSW and, if so, would probably be rule 11 class IIa; no formal qualification has been made. It also inherits the Next.js public surface and fire-and-forget audit. |
 | A6 Database-centric | PostgreSQL 18 + thin layer | **Adopted in "lite" form.** The database enforces invariants, ledgers and privileges. The full PL/pgSQL state machine is rejected because the maintainer skill is scarce. |
 
 The critic listed options no advocate examined. Each is recorded here as rejected or deferred, with the reason:
@@ -42,18 +42,18 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 
 1. **The study runs on a separate, purpose-built study system (working name "Study Core").** This one system is the record for both the pilot and the RCT. Egenvård and journalsystem are **code and document donors only**. Neither runs in the study path. Egenvård's intended-use declaration v2.2 is **not** amended. The study system gets its own intended-purpose statement (`intended-purpose-statement.md`).
 2. **Language: TypeScript** (owner's choice, 2026-12-10).
-   - Runtime: Node 26 LTS for the pilot; Node 27 LTS from the pilot→RCT boundary (G4). There are no major runtime upgrades after G5. Node 27's EOL of April 2030 comes from the Node.js schedule, which is marked "not final" (UNVERIFIED).
-   - Libraries: Fastify 5 with auto-escaping server-side templates; Kysely; plain numbered SQL migrations run with `ON_ERROR_STOP`; zod; jose; otplib.
+   - Runtime: Node 26 LTS for the pilot; Node 27 LTS from the pilot→RCT boundary (G4). There are no major runtime upgrades after G5, except a security- or EOL-forced upgrade under the plan's §13 emergency path. If Node 27 LTS plus validation cannot complete before the rct-1.0 freeze (2027-12-15), the system stays on Node 26, and a CHG plans for Node 26 EOL (2029-04-30). Node 27's EOL of April 2030 comes from the Node.js schedule, which is marked "not final" (UNVERIFIED).
+   - Libraries: Fastify (5 or 6, per the WP01-T07 framework ADR, `docs/adr/2027-01-framework.md`) with auto-escaping server-side templates; Kysely; plain numbered SQL migrations run with `ON_ERROR_STOP`; zod; jose; otplib.
    - At most about 25 direct runtime dependencies. pnpm 11 with `minimumReleaseAge` and an `allowBuilds` allowlist.
    - **No Next.js, React Server Components, Server Actions or Prisma** on any path.
    - SQL is the second language, used only for schema, roles, constraints, triggers, views and a few narrow functions.
 3. **Database: PostgreSQL 18, "A6-lite".**
    - One LOGIN role per process. The participant role may only EXECUTE a small set of functions. No app role has DELETE.
-   - Append-only triggers, including statement-level TRUNCATE, on: audit, consent, state transitions, answers, delivery events, content releases and allocations.
+   - Append-only triggers, including statement-level TRUNCATE, on: audit, consent, state transitions, answers, delivery events, content releases, allocations, withdrawals, deviations and safety records.
    - A hash-chained audit, written in the same transaction as the action, so it fails closed.
    - Ethics- and registration-gate triggers.
    - Allocation through a SECURITY DEFINER function owned by a NOLOGIN role.
-   - Worker and review-queue paths built as views or `BEGIN ATOMIC` SQL functions, owned by NOLOGIN roles with no SELECT on answer tables, so the "never decides on answer values" property can be proven from the catalogue.
+   - Worker and review-queue paths built as views and SECURITY DEFINER SQL functions owned by the NOLOGIN `queue_owner`, which has no SELECT on answer or free-text tables, so its privileges constrain them (RDR-19 pt 5). The transitive `pg_depend` test (I-05, `db/tests/value-opacity.sql`) proves the "never decides on answer values" property for database objects only; TypeScript consumers are covered by route, sort-parameter and template-context tests.
    - Participant state transitions live in **one TypeScript module**, one transaction per transition.
 4. **Processes**, one OCI image per release tag:
    - `web-participant`: neutral host; pages work without JavaScript.
@@ -77,14 +77,14 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 
 ## What did NOT change
 
-- The regulatory decisions RDR-01 and RDR-03 … RDR-18, RDR-20 and RDR-21. They were written system-agnostically.
+- The regulatory decisions RDR-01 and RDR-03 … RDR-18, RDR-20 and RDR-21. They were written system-agnostically; the 2026-12-10 review renamed a few donor model names in their invariants to study-schema objects.
 - The requirement areas, gates G0–G7, the change classes and the open questions.
 
 ## Consequences
 
 - Egenvård does not become the research-segment reference case for this study. That is the commercial cost the owner accepted on 2026-12-10.
-- The baseline-defect register (BL-01…BL-40) changes role. It is now a **do-not-repeat specification**: each defect maps to a requirement that prevents it in the study system (`traceability-matrix.md` §5).
-- About 25 owner-supervised weeks are needed to pilot readiness, plus 6–8 weeks for the RCT increment, at roughly 0.8 FTE of owner time from January to June 2027 (Q-22). UAT readiness is planned around 2027-06-30 (P50) and production readiness for G3 by early August 2027 (P85). Randomisation, the public interest page and the long follow-up windows are deferred past the pilot.
+- The baseline-defect register (BL-01…BL-41; BL-41 added by the 2026-12-10 review) changes role. It is now a **do-not-repeat specification**: each defect maps to a requirement that prevents it in the study system (`traceability-matrix.md` §5).
+- About 25 owner-supervised weeks are needed to pilot readiness, plus 6–8 weeks for the RCT increment, at roughly 0.8 FTE of owner time from January to June 2027 (Q-22). UAT readiness is planned around 2027-06-30 (P50) and production readiness for G3 by early August 2027 (P85). Randomisation, the public interest page and the long follow-up windows are deferred past the pilot. The pilot's performance qualification therefore covers pilot paths only. RCT-only paths are qualified by the staging OQ, the time-travel run and a G5 staging walkthrough (plan WP18). Any timepoint the pilot protocol includes ships in pilot-1.0 (Q-12).
 - Klara Psykiatri must name a maintainer and accept the TypeScript + PostgreSQL stack in writing by 2027-01-31 (Q-03).
 - The ethics system descriptions and any information to the funder must describe the system as it actually is: a new system reusing journalsystem components. That is RDR-22.
 
@@ -92,10 +92,10 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 
 | When | Trigger | Action |
 |---|---|---|
-| 2027-01-31 | Klara Psykiatri's maintainer refuses TypeScript in writing | Switch to the A3 variant (Django) before WP03 starts |
+| 2027-01-31 | Klara Psykiatri's maintainer refuses TypeScript in writing | Switch to the A3 variant (Django) before WP02 starts (the WP00/WP01 guards are language-agnostic enough to port) |
 | 2027-02-19 | Dispatcher and database-privilege spike not green: two-worker race, crash-after-accept, DST properties for 2027-03-28 and 2027-10-31, catalogue privilege tests | Cut the database layer to constraints, ledgers and privileges only; re-plan dispatch |
-| 2027-03-31 | Golden path (staff-entered prospect → call → consent link → screening/T0 → human eligibility → 28 sends to the fake provider across a DST date → checklist submit → review queue → feedback → STOPP cancelling all sends) not green on staging | Cut to pilot-minimum scope (e.g. BankID, export polish) |
-| 2027-07-30 | System not production-ready | Pilot-minimum scope; long follow-up windows and randomisation move to the RCT stream |
+| 2027-03-31 | Golden path (staff-entered prospect → call → consent link → screening/T0 → human eligibility → 28 sends to the fake provider across a DST date → checklist submit → review queue → feedback → STOPP cancelling all sends) not green on staging (dated M1 slices in plan §11 keep this path reachable) | Cut to pilot-minimum scope (e.g. BankID, export polish) |
+| 2027-07-30 | System not production-ready | Pilot-minimum scope; long follow-up windows and randomisation move to the RCT stream; a timepoint the pilot protocol includes is never deferred (Q-12) |
 | any time | Sponsor memo concludes MDSW (RC-27) | STOP; re-plan under MDR Art. 82 / lag 2021:600 |
 | G0 | The controller requires region/KI hosting or a mandated platform | Re-plan hosting; REDCap (staff-side only) if mandated |
 | any time | npm supply-chain incident in the thin layer's dependencies | Consider a Go thin layer over the same database contract (A2-style) |
@@ -109,3 +109,4 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-10 | 1.0 | Decision recorded after the broad architecture review and the owner's answers |
+| 2026-12-10 | 1.1 | Corrections after review: journalsystem risk-file wording (A5); runtime fallback and the Fastify ADR; Django switch before WP02; M1 slices; pilot PQ scope; append-only list; BL register range; Decision 3 queue-path bullet aligned with RDR-19 pt 5 (SECURITY DEFINER, `queue_owner`, database objects only); decision unchanged |

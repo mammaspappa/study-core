@@ -132,17 +132,64 @@ export function parseRdrStatuses(rdrDoc: string): Map<string, string> {
   return map;
 }
 
-/** WP id → REQ ids listed on its `**Traces:**` line in implementation-plan §11. */
-export function parseWpTraces(plan: string): Map<string, Set<string>> {
-  const map = new Map<string, Set<string>>();
+export interface WpTraces {
+  /** REQs whose primary WP this is (`Implements:` segment). */
+  implements: Set<string>;
+  /** REQs this WP supports without owning them (`Contributes to:` segment). */
+  contributes: Set<string>;
+}
+
+/**
+ * WP id → REQ ids on its single `**Traces:**` line in implementation-plan §11,
+ * split into `Implements:` and `Contributes to:` (EC-15). A line without
+ * `Implements:` counts wholly as implements (older fixtures).
+ */
+export function parseWpTraces(plan: string): Map<string, WpTraces> {
+  const map = new Map<string, WpTraces>();
   const parts = plan.split(/^### (WP\d\d) —/m);
   for (let i = 1; i < parts.length; i += 2) {
     const wp = parts[i] ?? "";
     const body = parts[i + 1] ?? "";
-    const t = /\*\*Traces:\*\*(.*)/.exec(body);
-    map.set(wp, t ? expandReqRefs(t[1] ?? "") : new Set());
+    const line = /\*\*Traces:\*\*(.*)/.exec(body)?.[1] ?? "";
+    const iIdx = line.indexOf("Implements:");
+    if (iIdx < 0) {
+      map.set(wp, { implements: expandReqRefs(line), contributes: new Set() });
+      continue;
+    }
+    const cIdx = line.indexOf("Contributes to:", iIdx);
+    const impl = line.slice(iIdx + "Implements:".length, cIdx >= 0 ? cIdx : undefined);
+    const contrib = cIdx >= 0 ? line.slice(cIdx + "Contributes to:".length) : "";
+    map.set(wp, { implements: expandReqRefs(impl), contributes: expandReqRefs(contrib) });
   }
   return map;
+}
+
+/** The `### WPnn —` sections of the plan, each cut at the next `##`/`###` heading. */
+export function wpSections(plan: string): Array<{ wp: string; body: string }> {
+  const out: Array<{ wp: string; body: string }> = [];
+  const parts = plan.split(/^### (WP\d\d) —/m);
+  for (let i = 1; i < parts.length; i += 2) {
+    const raw = parts[i + 1] ?? "";
+    const end = /^#{2,3} /m.exec(raw);
+    out.push({ wp: parts[i] ?? "", body: end ? raw.slice(0, end.index) : raw });
+  }
+  return out;
+}
+
+/** WP structure (EC-16): Goal, Depends on, a two-part Traces line and Acceptance. */
+export function checkWpStructure(plan: string): string[] {
+  const v: string[] = [];
+  for (const { wp, body } of wpSections(plan)) {
+    if (!body.includes("**Goal:**")) v.push(`${wp}: no **Goal:**`);
+    if (!body.includes("**Depends on:**")) v.push(`${wp}: no **Depends on:**`);
+    const traces = /\*\*Traces:\*\*(.*)/.exec(body)?.[1];
+    if (traces === undefined) v.push(`${wp}: no **Traces:** line`);
+    else if (!traces.includes("Implements:") || !traces.includes("Contributes to:")) {
+      v.push(`${wp}: **Traces:** line lacks "Implements:" or "Contributes to:"`);
+    }
+    if (!/\*\*Acceptance\b/.test(body)) v.push(`${wp}: no **Acceptance**`);
+  }
+  return v;
 }
 
 export interface FsAdapter {
@@ -168,14 +215,35 @@ export interface MatrixInput {
   plan: string;
   progress: string;
   fs: FsAdapter;
+  /** `status` of docs/regulatory/rdr-01-status.json; enables the RDR-01 area rule (matrix rule 7). */
+  rdr01Status?: string;
 }
 
-/** The five matrix rules of traceability-matrix §1, plus plan ↔ matrix consistency. */
+/** REQ areas that RDR-01 lists: `implemented` needs a not-MDSW sponsor position (matrix rule 7). */
+export const RDR01_AREAS = new Set(["ENR", "CON", "ELG", "RND", "SCH", "INT", "FBK", "SAF", "ASM", "WDR", "DAT", "PRV", "DEV"]);
+export const RDR01_NOT_MDSW = new Set(["preliminary-not-MDSW", "final-not-MDSW"]);
+
+/** Does an I:/D: target look like a repository path (matrix rule 8)? */
+export function looksLikeRepoPath(target: string): boolean {
+  return target.includes("/") || /\.(?:md|json|ya?ml|ts)$/.test(target);
+}
+
+/** Lines of the progress.md `## Verification evidence` section (matrix rule 3). */
+export function verificationEvidenceLines(progress: string): string[] {
+  const start = /^## Verification evidence\b.*$/m.exec(progress);
+  if (!start) return [];
+  const rest = progress.slice(start.index + start[0].length);
+  const end = /^## /m.exec(rest);
+  return (end ? rest.slice(0, end.index) : rest).split("\n").filter((l) => l.trim().startsWith("|"));
+}
+
+/** Matrix rules 1–5, 7, 8 of traceability-matrix §1, plus plan ↔ matrix consistency. */
 export function checkMatrix(input: MatrixInput): string[] {
   const v: string[] = [];
   const rows = parseReqRows(input.matrix);
   const rdrStatus = parseRdrStatuses(input.rdrDoc);
   const wpTraces = parseWpTraces(input.plan);
+  const evidence = verificationEvidenceLines(input.progress);
 
   // Rule 5: unique IDs.
   const seen = new Set<string>();
@@ -207,6 +275,12 @@ export function checkMatrix(input: MatrixInput): string[] {
           v.push(`${r.id}: is ${r.status} but ${id} is "${st}", not approved`);
         }
       }
+      // Rule 7: areas RDR-01 lists need a not-MDSW sponsor position.
+      const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? "";
+      const s = input.rdr01Status;
+      if (s !== undefined && RDR01_AREAS.has(area) && !RDR01_NOT_MDSW.has(s)) {
+        v.push(`${r.id}: is ${r.status} but rdr-01-status is "${s}" (RDR-01 stop condition)`);
+      }
       // Rule 2: every T: file exists and carries the ID in a test title.
       const ver = parseVerification(r.verification);
       if (ver.length === 0) v.push(`${r.id}: is ${r.status} but has no verification entry`);
@@ -219,30 +293,368 @@ export function checkMatrix(input: MatrixInput): string[] {
           v.push(`${r.id}: is ${r.status} but ${file} has no test titled with ${r.id}`);
         }
       }
+      // Rule 8: without a T: entry, at least one I:/D: target is an existing repository path.
+      if (ver.length > 0 && !ver.some((e) => e.kind === "T")) {
+        const ok = ver
+          .filter((e) => e.kind === "I" || e.kind === "D")
+          .map((e) => e.target.split(/\s/)[0] ?? "")
+          .some((p) => looksLikeRepoPath(p) && input.fs.exists(p));
+        if (!ok) v.push(`${r.id}: is ${r.status} with only I:/D: evidence and no existing evidence path`);
+      }
     }
 
-    // Rule 3: verified needs dated evidence in progress.md.
+    // Rule 3: verified needs a dated row in the progress.md Verification evidence table.
     if (r.status === "verified") {
-      const ok = input.progress
-        .split("\n")
-        .some((l) => l.includes(r.id) && /\d{4}-\d{2}-\d{2}/.test(l) && /verified/i.test(l));
+      const ok = evidence.some((l) => l.includes(r.id) && /\d{4}-\d{2}-\d{2}/.test(l) && /verified/i.test(l));
       if (!ok) v.push(`${r.id}: is verified but progress.md has no dated verification line`);
     }
   }
 
-  // Plan ↔ matrix: every traced REQ exists, and each REQ's WP traces it.
-  const ids = new Set(rows.map((r) => r.id));
-  for (const [wp, reqs] of wpTraces) {
-    for (const id of reqs) if (!ids.has(id)) v.push(`${wp}: traces unknown ${id}`);
+  // Plan ↔ matrix (rule 1): traced REQs exist; each REQ's primary WP, and only it, lists it under Implements.
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  for (const [wp, t] of wpTraces) {
+    for (const id of new Set([...t.implements, ...t.contributes])) {
+      if (!byId.has(id)) v.push(`${wp}: traces unknown ${id}`);
+    }
+    for (const id of t.implements) {
+      const primary = byId.get(id)?.wp;
+      if (primary !== undefined && primary !== wp) {
+        v.push(`${wp}: lists ${id} under Implements but its primary WP is ${primary}`);
+      }
+    }
   }
   for (const r of rows) {
     if (r.status === "withdrawn") continue;
     const traced = wpTraces.get(r.wp);
-    if (wpTraces.size > 0 && !(traced?.has(r.id) ?? false)) {
-      v.push(`${r.id}: primary ${r.wp} does not list it under **Traces:** in implementation-plan §11`);
+    if (wpTraces.size > 0 && !(traced?.implements.has(r.id) ?? false)) {
+      v.push(`${r.id}: primary ${r.wp} does not list it under **Traces:** Implements in implementation-plan §11`);
     }
   }
   return v;
+}
+
+/** Text of a `## n.` section up to the next `## ` heading (e.g. plan §5). */
+export function h2Section(doc: string, startRe: RegExp): string {
+  const m = startRe.exec(doc);
+  if (!m) return "";
+  const rest = doc.slice(m.index + m[0].length);
+  const end = /^## /m.exec(rest);
+  return end ? rest.slice(0, end.index) : rest;
+}
+
+/** Header cells and data rows of the first table in `text` whose header satisfies `isHeader`. */
+export function findTable(
+  text: string,
+  isHeader: (cells: string[], line: string) => boolean,
+): { header: string[]; rows: Array<{ cells: string[]; line: number }> } | null {
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] ?? "";
+    if (!line.trim().startsWith("|")) continue;
+    const header = splitRow(line);
+    if (!isHeader(header, line)) continue;
+    const rows: Array<{ cells: string[]; line: number }> = [];
+    for (let j = i + 1; j < lines.length; j++) {
+      const l = (lines[j] ?? "").trim();
+      if (!l.startsWith("|")) break;
+      if (/^\|\s*:?-{3}/.test(l)) continue;
+      rows.push({ cells: splitRow(l), line: j + 1 });
+    }
+    return { header, rows };
+  }
+  return null;
+}
+
+/** Regex for a full ID that must not run into a further digit (SRC-APP-1 ≠ SRC-APP-10). */
+function idRe(id: string): RegExp {
+  return new RegExp(`${id.replace(/[-]/g, "\\-")}(?!\\d)`);
+}
+
+/**
+ * Matrix rule 6 (completeness-01): every non-PEND SRC-APP/SRC-FLOW row of §2.1
+ * is cited by a REQ row, the RDR document, plan §5 or the ADR, or its Coverage
+ * cell starts with "out of scope:".
+ */
+export function checkSrcCoverage(input: { matrix: string; rdrDoc: string; plan: string; adr: string }): string[] {
+  const v: string[] = [];
+  const section = /^### 2\.1\b[\s\S]*?(?=^### |^## )/m.exec(input.matrix)?.[0] ?? "";
+  const table = findTable(section, (h) => h.includes("ID") && h.includes("Coverage"));
+  if (!table) return ["traceability-matrix §2.1: no source table with an ID and a Coverage column"];
+  const idCol = table.header.indexOf("ID");
+  const covCol = table.header.indexOf("Coverage");
+  const statusCol = table.header.indexOf("Status");
+  const reqRows = input.matrix.split("\n").filter((l) => /^\| REQ-[A-Z]{3}-\d{3} \|/.test(l)).join("\n");
+  const plan5 = h2Section(input.plan, /^## 5\..*$/m);
+  const corpora = [reqRows, input.rdrDoc, plan5, input.adr];
+  for (const { cells } of table.rows) {
+    const id = cells[idCol] ?? "";
+    if (!/^SRC-(?:APP|FLOW)-\d\d$/.test(id)) continue;
+    const status = (statusCol >= 0 ? cells[statusCol] : cells[cells.length - 1]) ?? "";
+    if (status.startsWith("PEND")) continue;
+    const re = idRe(id);
+    if (corpora.some((c) => re.test(c))) continue;
+    if ((cells[covCol] ?? "").startsWith("out of scope:")) continue;
+    v.push(`${id}: cited by no REQ row, RDR, plan §5 row or the ADR, and its Coverage cell does not start with "out of scope:"`);
+  }
+  return v;
+}
+
+/** `## RDR-nn —` sections of the RDR document, each cut at the next `## ` heading. */
+export function rdrSections(rdrDoc: string): Array<{ id: string; body: string }> {
+  const out: Array<{ id: string; body: string }> = [];
+  const parts = rdrDoc.split(/^## (RDR-\d\d) —/m);
+  for (let i = 1; i < parts.length; i += 2) {
+    const raw = parts[i + 1] ?? "";
+    const end = /^## /m.exec(raw);
+    out.push({ id: parts[i] ?? "", body: end ? raw.slice(0, end.index) : raw });
+  }
+  return out;
+}
+
+/**
+ * Matrix rule 9, first part (law-08; REQ-DOC-005): every SRC-LAW/SRC-GUIDE ID
+ * cited in an RDR is on its **Sources:** line, and an RDR with an "(EXT" marker
+ * lists at least one there.
+ */
+export function checkRdrSources(rdrDoc: string): string[] {
+  const v: string[] = [];
+  for (const { id, body } of rdrSections(rdrDoc)) {
+    const at = body.indexOf("**Sources:**");
+    if (at < 0) {
+      v.push(`${id}: has no **Sources:** line`);
+      continue;
+    }
+    const tail = body.slice(at + "**Sources:**".length).split("\n")[0] ?? "";
+    const stop = tail.indexOf("· **");
+    const segment = stop >= 0 ? tail.slice(0, stop) : tail;
+    const listed = new Set(segment.match(/\bSRC-(?:LAW|GUIDE)-\d\d\b/g) ?? []);
+    for (const src of new Set(body.match(/\bSRC-(?:LAW|GUIDE)-\d\d\b/g) ?? [])) {
+      if (!listed.has(src)) v.push(`${id}: cites ${src} but its **Sources:** line does not list it`);
+    }
+    if (body.includes("(EXT") && listed.size === 0) {
+      v.push(`${id}: has an "(EXT" marker but lists no SRC-LAW/SRC-GUIDE ID on its **Sources:** line`);
+    }
+  }
+  return v;
+}
+
+/** RDRs whose approval needs the controller's authorised signatory (law-11). */
+export const CONTROLLER_RDRS = new Set(["RDR-11", "RDR-15", "RDR-18", "RDR-21"]);
+
+/** RDR IDs in a cell, expanding `RDR-11, -15` shorthand. */
+function rdrIdsIn(cell: string): string[] {
+  const out: string[] = [];
+  const re = /RDR-(\d\d)((?:\s*,\s*-\d\d)*)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(cell)) !== null) {
+    out.push(`RDR-${m[1]}`);
+    for (const n of (m[2] ?? "").match(/\d\d/g) ?? []) out.push(`RDR-${n}`);
+  }
+  return out;
+}
+
+const isBlank = (c: string): boolean => c === "" || /^[—–-]$/.test(c);
+
+/**
+ * Matrix rule 9, second part (law-11; REQ-DOC-001): the approval table has a
+ * "Controller signatory" column, and a filled-in row for RDR-11, -15, -18 or
+ * -21 has it filled in.
+ */
+export function checkApprovalTable(rdrDoc: string): string[] {
+  const at = /^## Approval table\b.*$/m.exec(rdrDoc);
+  if (!at) return ["regulatory-decision-records: no ## Approval table section"];
+  const rest = rdrDoc.slice(at.index + at[0].length);
+  const end = /^## /m.exec(rest);
+  const section = end ? rest.slice(0, end.index) : rest;
+  const table = findTable(section, (h) => h.some((c) => c.includes("Controller signatory")));
+  if (!table) return ['Approval table: no header with a "Controller signatory" column'];
+  const rdrCol = table.header.findIndex((c) => c === "RDR");
+  const ctlCol = table.header.findIndex((c) => c.includes("Controller signatory"));
+  const v: string[] = [];
+  for (const { cells, line } of table.rows) {
+    const rdrCell = cells[rdrCol < 0 ? 0 : rdrCol] ?? "";
+    if (!rdrIdsIn(rdrCell).some((id) => CONTROLLER_RDRS.has(id))) continue;
+    const filled = cells.some((c, i) => i !== (rdrCol < 0 ? 0 : rdrCol) && !isBlank(c));
+    if (filled && isBlank(cells[ctlCol] ?? "")) {
+      v.push(`Approval table line ${line}: ${rdrCell} has entries but no controller signatory (mandatory for RDR-11, -15, -18, -21)`);
+    }
+  }
+  return v;
+}
+
+/** Retired outbox-state vocabulary (EC-12; plan §8.4 holds the state machine). */
+export const RETIRED_OUTBOX_TERMS: RegExp[] = [/\bfailed_unknown\b/, /\bmissed_window\b/, /\bnotAfter\b/, /pending and sending/];
+
+export function checkOutboxVocabulary(docName: string, text: string): string[] {
+  const v: string[] = [];
+  text.split("\n").forEach((line, i) => {
+    for (const re of RETIRED_OUTBOX_TERMS) {
+      const m = re.exec(line);
+      if (m) v.push(`${docName}:${i + 1}: uses retired outbox term "${m[0]}" (see plan §8.4)`);
+    }
+  });
+  return v;
+}
+
+/**
+ * Normalise text for shared-wording comparison: drop `**`, table pipes and
+ * leading list dashes, and collapse whitespace.
+ */
+export function normaliseWording(text: string): string {
+  return text
+    .split("\n")
+    .map((l) => l.trim().replace(/^- /, ""))
+    .join(" ")
+    .replace(/\*\*/g, "")
+    .replace(/\|/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function containsWording(doc: string, canonical: string): boolean {
+  return normaliseWording(doc).includes(normaliseWording(canonical));
+}
+
+// ---------------------------------------------------------------------------
+// Intended-purpose statement §3 function rows (REQ-MDR-004; mdr-02, mdr-03)
+// ---------------------------------------------------------------------------
+
+export const IPS_TIERS = new Set(["plan", "A", "B", "ops", "n/a"]);
+export const IPS_COLUMNS = ["ID", "Function", "Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Conclusion", "Tier", "RDR"] as const;
+
+export interface IpsFunction {
+  id: string;
+  cells: Record<(typeof IPS_COLUMNS)[number], string>;
+  tier: string;
+  rdrs: string[];
+  line: number;
+}
+
+const stripTicks = (s: string): string => s.replace(/`/g, "").trim();
+
+/** Parse IPS §3 rows `| F-nn |`, locating columns by header text. */
+export function parseIpsFunctions(ips: string): { rows: IpsFunction[]; violations: string[] } {
+  const section = h2Section(ips, /^## 3\. .*$/m);
+  const table = findTable(section, (h) => h[0] === "ID" && h.some((c) => c.startsWith("Step 1")));
+  if (!table) return { rows: [], violations: ["IPS §3: no function table with ID and Step 1…5 columns"] };
+  const idx = IPS_COLUMNS.map((name) =>
+    table.header.findIndex((c) => (name.startsWith("Step") ? c.startsWith(name) : c === name)),
+  );
+  const violations: string[] = [];
+  IPS_COLUMNS.forEach((name, i) => {
+    if ((idx[i] ?? -1) < 0) violations.push(`IPS §3: no "${name}" column`);
+  });
+  const rows: IpsFunction[] = [];
+  for (const { cells, line } of table.rows) {
+    const id = cells[idx[0] ?? 0] ?? "";
+    if (!/^F-\d\d$/.test(id)) continue;
+    const rec = Object.fromEntries(IPS_COLUMNS.map((name, i) => [name, cells[idx[i] ?? -1] ?? ""])) as IpsFunction["cells"];
+    if (cells.length !== table.header.length) {
+      violations.push(`IPS §3 ${id}: ${cells.length} cells, header has ${table.header.length}`);
+    }
+    rows.push({ id, cells: rec, tier: stripTicks(rec.Tier), rdrs: rec.RDR.match(/RDR-\d\d/g) ?? [], line });
+  }
+  return { rows, violations };
+}
+
+/** IPS §3 rules (a): unique IDs, F-01…F-<last> present, no empty cell, valid tier, existing RDRs. */
+export function checkIpsFunctions(ips: string, rdrIds: Set<string>, last = 30): string[] {
+  const { rows, violations: v } = parseIpsFunctions(ips);
+  const seen = new Set<string>();
+  for (const r of rows) {
+    if (seen.has(r.id)) v.push(`IPS §3 ${r.id}: duplicate function row ID`);
+    seen.add(r.id);
+    for (const name of IPS_COLUMNS) {
+      if (isBlank(r.cells[name].trim())) v.push(`IPS §3 ${r.id}: empty "${name}" cell`);
+    }
+    if (!IPS_TIERS.has(r.tier)) v.push(`IPS §3 ${r.id}: tier "${r.tier}" not in {plan, A, B, ops, n/a}`);
+    for (const rdr of r.rdrs) if (!rdrIds.has(rdr)) v.push(`IPS §3 ${r.id}: cites unknown ${rdr}`);
+  }
+  for (let n = 1; n <= last; n++) {
+    const id = `F-${String(n).padStart(2, "0")}`;
+    if (!seen.has(id)) v.push(`IPS §3: function row ${id} is missing`);
+  }
+  return v;
+}
+
+/** IPS rule (b): §2 names every tier-A/B function row and carries the tier rule. */
+export function checkIpsSection2(ips: string, tierRule: string): string[] {
+  const v: string[] = [];
+  const s2 = h2Section(ips, /^## 2\. .*$/m);
+  for (const r of parseIpsFunctions(ips).rows) {
+    if ((r.tier === "A" || r.tier === "B") && !idRe(r.id).test(s2)) {
+      v.push(`IPS §2: tier-${r.tier} function ${r.id} is not listed`);
+    }
+  }
+  if (!containsWording(s2, tierRule)) v.push("IPS §2: does not contain the two-tier response-independence rule verbatim");
+  return v;
+}
+
+export const MESSAGE_PURPOSES = [
+  "consent_link",
+  "allocation_notice",
+  "daily_checklist",
+  "assessment_invite",
+  "assessment_resend",
+  "feedback_notice",
+  "admin_notice",
+  "inbound_receipt",
+  "stopp_confirmation",
+];
+export const STAFF_NOTIFICATIONS = ["safety_queue_sla", "dispatch_alarm"];
+const PLAN_TIERS = new Set(["plan", "A", "B", "ops"]);
+
+/**
+ * IPS rule (c): plan §9 maps every message purpose and staff notification to a
+ * tier, an IPS §3 row with the same tier, and an existing RDR; the two sets are
+ * exactly the closed lists.
+ */
+export function checkPlanMessageTables(plan: string, ips: string, rdrIds: Set<string>): string[] {
+  const v: string[] = [];
+  const s9 = h2Section(plan, /^## 9\. .*$/m);
+  const ipsRows = new Map(parseIpsFunctions(ips).rows.map((r) => [r.id, r]));
+  const tables: Array<[string, (h: string[]) => boolean, string[]]> = [
+    ["message-purpose", (h) => h.includes("Purpose") && h.includes("IPS function"), MESSAGE_PURPOSES],
+    ["staff-notification", (h) => h.some((c) => c.includes("Notification")), STAFF_NOTIFICATIONS],
+  ];
+  for (const [label, isHeader, expected] of tables) {
+    const t = findTable(s9, (h) => isHeader(h));
+    if (!t) {
+      v.push(`plan §9: no ${label} table`);
+      continue;
+    }
+    const col = (name: string) => t.header.findIndex((c) => c === name || c.includes(name));
+    const [kCol, tierCol, fCol, rdrCol] = [0, col("Tier"), col("IPS function"), col("RDR")];
+    if (tierCol < 0 || fCol < 0 || rdrCol < 0) {
+      v.push(`plan §9 ${label} table: needs Tier, IPS function and RDR columns`);
+      continue;
+    }
+    const keys: string[] = [];
+    for (const { cells } of t.rows) {
+      const key = stripTicks(cells[kCol] ?? "");
+      keys.push(key);
+      const tier = stripTicks(cells[tierCol] ?? "");
+      const f = stripTicks(cells[fCol] ?? "");
+      if (!PLAN_TIERS.has(tier)) v.push(`plan §9 ${key}: tier "${tier}" not in {plan, A, B, ops}`);
+      const row = ipsRows.get(f);
+      if (!row) v.push(`plan §9 ${key}: IPS function "${f}" is not a row of intended-purpose-statement §3`);
+      else if (row.tier !== tier) v.push(`plan §9 ${key}: tier ${tier} but IPS §3 ${f} has tier ${row.tier}`);
+      const rdrs = (cells[rdrCol] ?? "").match(/RDR-\d\d/g) ?? [];
+      if (rdrs.length === 0) v.push(`plan §9 ${key}: no RDR`);
+      for (const r of rdrs) if (!rdrIds.has(r)) v.push(`plan §9 ${key}: cites unknown ${r}`);
+    }
+    const got = [...new Set(keys)].sort().join(", ");
+    const want = [...expected].sort().join(", ");
+    if (got !== want || keys.length !== expected.length) v.push(`plan §9 ${label} table: has {${got}}, expected {${want}}`);
+  }
+  return v;
+}
+
+/** IPS rule (d): every F-nn cited in a document is a row of IPS §3. */
+export function checkFunctionRefs(docName: string, text: string, ipsIds: Set<string>): string[] {
+  return [...new Set(text.match(/\bF-\d\d\b/g) ?? [])]
+    .filter((id) => !ipsIds.has(id))
+    .map((id) => `${docName}: cites ${id}, which is not a row of intended-purpose-statement §3`);
 }
 
 /** Every ID of the given families cited in `text` must be defined somewhere. */
@@ -266,6 +678,10 @@ export function checkIdsExist(
   }
   for (const id of expandReqRefs(text)) {
     if (!defined.req.has(id)) v.push(`${docName}: cites undefined ${id}`);
+  }
+  // mdr-08: a sub-item is written Q-17(a), never Q-17a (which would also escape the check above).
+  for (const id of new Set(text.match(/\bQ-\d\d[a-z]\b/g) ?? [])) {
+    v.push(`${docName}: ${id} — Q IDs take no letter suffix; use Q-nn(a)`);
   }
   return v;
 }

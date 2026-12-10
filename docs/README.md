@@ -12,12 +12,12 @@
 
 | Document | Purpose | State |
 |---|---|---|
-| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.3 |
-| `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner |
-| `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.1 |
-| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (157 REQs); donor-code defect register as a do-not-repeat specification | draft v0.2 |
-| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.2 (all `proposed`) |
-| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T18, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.2 |
+| `implementation-plan.md` | What is built, in which order, and why: architecture, data model, journeys, porting, work packages WP00–WP20, gates G0–G7, timeline, open questions, risks | draft v0.4 |
+| `adr/2026-12-10-study-system-architecture.md` | The architecture decision, including other languages and the rejected options | accepted by owner (v1.1) |
+| `intended-purpose-statement.md` | The study system's own intended purpose and MDCG walk per function | draft v0.2 |
+| `traceability-matrix.md` | Source → constraint → requirement → decision → WP → verification (183 REQs); donor-code defect register as a do-not-repeat specification | draft v0.3 |
+| `regulatory-decision-records.md` | RDR-01 … RDR-22: every judgement call on MDR, ethics, GDPR, archive law, accessibility, AI Act and disclosure | draft v0.4 (all `proposed`) |
+| `claude-code-playbook.md` | How Claude Code executes the plan: session protocol, tripwires T1–T19, change classes, PR template, data handling, human-only actions, per-WP starter prompts | draft v0.3 |
 | `../CLAUDE.md` | Briefing loaded by every Claude Code session in this repository | draft |
 | `progress.md` | Living status; a new session reads this first | living |
 | `evidence/` | Source PDFs (with hashes), codebase and regulatory mapping, design panel, architecture review | snapshots |

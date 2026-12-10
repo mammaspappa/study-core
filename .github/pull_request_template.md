@@ -16,9 +16,10 @@
 - [ ] No AI dependency, variable or call (T6)
 - [ ] No therapeutic or efficacy claims in copy, code, commit or PR text (T10)
 - [ ] Nothing from the never-port list; no new DELETE or table grant for app roles (T17, T18)
+- [ ] `docs/regulatory/rdr-01-status.json` untouched; no study feature while it says MDSW, or none after G1 (T19)
 
 ## Ethics / data impact
-- [ ] Changes participant-facing content, timing, measures, eligibility or data flow → Kritisk-Studie, CHG with the PI's ändringsansökan assessment attached
+- [ ] From G2: changes participant-facing content, timing, measures, eligibility or data flow → Kritisk-Studie, CHG with the PI's ändringsansökan assessment attached
 - [ ] Touches participant-data paths → per-participant audit verified
 - [ ] Touches retention, deletion or export → RDR cited
 
