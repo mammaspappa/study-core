@@ -46,10 +46,27 @@ before the next one can change anything:
 - `stages/1-after-fields/` contains the two practice dossiers and the eleven
   reconciler field reports, as the reconcilers wrote them. The `.json` files
   are the reconcilers' own structured copies.
-- Further stage folders are added as the run finishes: after synthesis,
-  after the critic, and after gap-fill.
+- `stages/2-synthesis-before-rule/` contains the cross-field report, the
+  question sheet for the PI and the README that the synthesis produced. The
+  synthesis ran before the owner gave the direction recorded in
+  `docs/progress.md` ("stricter reading by design", 2026-12-10).
 
-The final versions will sit at the top of this folder.
+  The agent harness refused to let the synthesis agent write these files
+  ("Subagents should return findings as text"), so the agent returned the
+  three texts inside its result instead. They were split out of
+  `agents/36-synthesis.json` exactly as returned.
+
+### The run was stopped to apply the owner's new direction
+
+The critic (agent 37) had started when the owner gave the direction, and
+the run was stopped at that point. The critic's partial working files are in
+`work/critic-work-stopped/`; it returned no result. The synthesis's own
+working files are in `work/synth/`.
+
+A follow-up run applies the direction field by field and then redoes the
+synthesis and the completeness check. Its agent results and documents are
+added here the same way as those above. The final versions will sit at the
+top of this folder.
 
 ## `work/`: agents' working files that are results
 

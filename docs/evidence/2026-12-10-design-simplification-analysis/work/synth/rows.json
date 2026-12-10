@@ -1,0 +1,4489 @@
+[
+{
+"field": "F01",
+"id": "Q-09 (age range); G0 criterion (PI confirms 16–25); FH-14 (age part)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "≈0.5 person-day (stops upkeep of the options text in five documents)"
+},
+{
+"field": "F01",
+"id": "Q-09 (consent route); RDR-13 pt 3–4; RC-16; REQ-CON-008 (guardian_path branch); REQ-GOV-003 / WP07-T02 (minors' consent rule); JF-05 c, e",
+"proposal": "cut",
+"who": "nobody (EPM guidance; the ethics decision governs)",
+"effort": "1–2 person-days (enum, branch, tests, RDR and REQ upkeep), plus any lawyer time on JF-05 c and e"
+},
+{
+"field": "F01",
+"id": "JF-05 a, b; RDR-13 pt 7; W-08; REQ-GOV-003 (law_version); WP07-T02 (law version); G2 criterion (SFS 2026:1229 VER); G3 criterion (married-minor confirmation); G4 criterion (SFSR and 19 § check)",
+"proposal": "simplify",
+"who": "named verifier at the forskningshuvudman (J-27)",
+"effort": "≈1–1.5 person-days (field, derivation, tests, two gate checks, legal question)"
+},
+{
+"field": "F01",
+"id": "PROC-EXT-verification (sources this field relies on); plan §6 gate rule; SRC-GUIDE-03; SRC-LAW-01; SRC-LAW-16; SRC-LAW-17; J-27; WP19-T01",
+"proposal": "confirm-fact",
+"who": "named verifier at the forskningshuvudman (PI or delegate)",
+"effort": "0 (it costs about 0.5 person-day of the verifier's time; it is what makes the other savings real)"
+},
+{
+"field": "F01",
+"id": "JF-05 d; RDR-13 pt 2; REQ-CON-008 (maturity assessment); REQ-STU-002 (maturity delegation); WP08-T02",
+"proposal": "assume-default",
+"who": "PI (call script)",
+"effort": "≈0.25 person-day net (free-form fields dropped, per-question codes added), plus any lawyer time on JF-05 d"
+},
+{
+"field": "F01",
+"id": "JF-05 i; JF-04 e; RDR-13 pt 8; Q-09 (turning 18); WP08-T05 (conditional birthday worklist event)",
+"proposal": "assume-default",
+"who": "nobody (EPM guidance; the ethics decision governs)",
+"effort": "≈0.5–1 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-CON-009; RDR-13 pt 6; WP08-T05 (daily isMinor recompute)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.5 person-day net (job, scheduling, monitoring and DST tests removed; marker test added), and one fewer decryption path"
+},
+{
+"field": "F01",
+"id": "JF-05 f",
+"proposal": "cut",
+"who": "nobody (huvudman DPO during notice review)",
+"effort": "≈0.25–0.5 person-day"
+},
+{
+"field": "F01",
+"id": "JF-05 g; W-09",
+"proposal": "cut",
+"who": "nobody",
+"effort": "≈0.5 person-day (watch re-checks at G2 and G4, legal question)"
+},
+{
+"field": "F01",
+"id": "JF-05 h; REQ-GOV-003 (laga-kraft date)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.25 person-day"
+},
+{
+"field": "F01",
+"id": "JF-05 j; RDR-12 pt 4 (EPL 14 § special attention); WP19-T07 (special-attention wording)",
+"proposal": "assume-default",
+"who": "nobody (EPM decides at review)",
+"effort": "≈0.5 person-day"
+},
+{
+"field": "F01",
+"id": "JF-05 k; RDR-12 pt 7 (EPL 6 § measures); REQ-GOV-001; REQ-GOV-005; WP07-T03; WP07-T04",
+"proposal": "keep",
+"who": "nobody (huvudman's routine)",
+"effort": "0 build; ≈0.5 person-day of legal-question handling"
+},
+{
+"field": "F01",
+"id": "JF-04 a, b, c; RDR-10 pt 5 (OSL 40 kap. 7 g §); REQ-SAF-009 (who reports); RSK-09 (orosanmälan part); J-18",
+"proposal": "confirm-fact",
+"who": "huvudman legal function (SLSO jurist, or KI legal office)",
+"effort": "The outside lawyer's fee for JF-04 in the Region and KI-positive branches; ≈1–2 person-days of question handling"
+},
+{
+"field": "F01",
+"id": "JF-04 d, f, g, h; REQ-SAF-009 (orosanmälan routine); RDR-13 pt 5; G3 criterion (SOP orosanmälan ground)",
+"proposal": "assume-default",
+"who": "PI (SOP); huvudman's existing routine",
+"effort": "≈0.5 person-day on top of the JF-04 a–c saving"
+},
+{
+"field": "F01",
+"id": "REQ-SAF-009 (orosanmälan scope); RDR-10 pt 5; WP19-T07 (adult text)",
+"proposal": "assume-default",
+"who": "huvudman legal function (with JF-04); PI (SOP)",
+"effort": "0 (prevents an SOP gap)"
+},
+{
+"field": "F01",
+"id": "REQ-GOV-002; Q-18 (pilot registration); RC-23; WP07-T01 (registry_required flag); playbook T15",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.5 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-GOV-003; REQ-GOV-004; WP07-T02; WP07-T03 (two-person opening); PROC-two-person-approval-verification",
+"proposal": "simplify",
+"who": "owner (design); PI (confirm)",
+"effort": "≈0.5 person-day (shared component; three fields fewer)"
+},
+{
+"field": "F01",
+"id": "REQ-GOV-006; RC-26; plan §13 Kritisk-Studie triggers; GC criterion; CHG template; PROC-ändringsansökan-assessment",
+"proposal": "simplify",
+"who": "PI (under the huvudman's delegation)",
+"effort": "≈0.5–1 person-day over 2027–2029"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-001; REQ-ENR-007; RDR-12 pt 1 (pilot entry); WP08-T01",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.25–0.5 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-002; WP08-T07; RDR-12 pt 1 (RCT interest page); §7.6 ALTCHA; Q-16",
+"proposal": "defer",
+"who": "PI and owner",
+"effort": "3–6 person-days if the form is not built (ALTCHA, abuse controls, dedupe, form write path, e2e and OQ); WP02-T10 is not saved"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-003; RDR-12 pt 2; RDR-12 'Not built' (pre-consent screening)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-004; RDR-12 pt 3; RDR-10 pt 4 (no acute-risk assessment before consent)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "≈0.25 person-day (one record instead of three)"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-005; REQ-CON-002 (refusals of non-joiners); RDR-12 pt 4 and pt 8; WP08-T04; WP08-T08",
+"proposal": "simplify",
+"who": "PI; Regionarkivet (gallringsbeslut)",
+"effort": "≈0.5–1 person-day, plus an avoided komplettering"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-006; RDR-21 pt 11 (pilot→RCT exclusion options); JF-15 d",
+"proposal": "robust-design",
+"who": "owner; PI",
+"effort": "1.5–2 person-days, plus the JF-15 d question"
+},
+{
+"field": "F01",
+"id": "REQ-ENR-008; WP08-T09; F-27",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.25–0.5 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-CON-001; WP19-T07 (adult and youth texts and notices); RDR-12 pt 4 (layered text); RDR-13 pt 5; G2 criterion (draft adult and youth texts); G3 criterion (published texts); W-03",
+"proposal": "simplify",
+"who": "PI (texts); huvudman DPO (notice)",
+"effort": "2–3 person-days (writing, DPO and legal review, approvals, upkeep across amendments)"
+},
+{
+"field": "F01",
+"id": "REQ-CON-002 (scope model); RDR-12 pt 4 (required/optional classification)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈1 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-CON-003; REQ-CON-004; WP08-T03",
+"proposal": "keep",
+"who": "owner; PI (cap)",
+"effort": "0 (the cap costs about 0.25 day)"
+},
+{
+"field": "F01",
+"id": "REQ-CON-005; WP08-T04 (receipt page)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.25–0.5 person-day"
+},
+{
+"field": "F01",
+"id": "REQ-CON-006; RC-17",
+"proposal": "simplify",
+"who": "huvudman DPO",
+"effort": "≈0.5–1 person-day (shared with F02; count once)"
+},
+{
+"field": "F01",
+"id": "REQ-CON-007; RDR-13 pt 1; WP08-T05 (age boundaries)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "REQ-ELG-001; REQ-ELG-003; RDR-12 pt 5; WP08-T06",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "REQ-ELG-002; F-16; RDR-08 (sum exception); Q-07 (displayed sum)",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "2–3 person-days in the ISI-only branch; 0 otherwise"
+},
+{
+"field": "F01",
+"id": "Q-07 (criteria and cut-offs)",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "Q-10 (identity assurance at consent); RDR-12 pt 6 (BankID fallback); ADR (deferred BankID signing)",
+"proposal": "assume-default",
+"who": "nobody (EPM decides)",
+"effort": "≈0.5 person-day of document upkeep; avoids 20–30 person-days of BankID work unless it is demanded"
+},
+{
+"field": "F01",
+"id": "REQ-ASM-009; Q-10 (T2–T4 birth-year check); Q-12(2); RSK-18; F-26",
+"proposal": "defer",
+"who": "PI",
+"effort": "2–3 person-days in the pilot window (all of it if the PI declines)"
+},
+{
+"field": "F01",
+"id": "RDR-12 pt 9 (minors and paid ads); Q-16 (16–17 channel rule); RSK-22 (too few 16–17-year-olds)",
+"proposal": "confirm-fact",
+"who": "PI; trial statistician",
+"effort": "≈0.5 person-day"
+},
+{
+"field": "F01",
+"id": "RDR-13 pt 9; REQ-CON-008 (MDR guardian-consent clause)",
+"proposal": "defer",
+"who": "nobody",
+"effort": "≈0.25 person-day"
+},
+{
+"field": "F01",
+"id": "RDR-13 pt 10 (SPIRIT-C / CONSORT-C)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.1 person-day (RDR upkeep)"
+},
+{
+"field": "F01",
+"id": "W-30",
+"proposal": "cut",
+"who": "PI",
+"effort": "≈0.25 person-day"
+},
+{
+"field": "F01",
+"id": "Q-01; G2b (focus-group gate); REQ-STU-001 (focus_group sub-study type)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.5 person-day"
+},
+{
+"field": "F01",
+"id": "Q-19 (research-participant insurance, incl. 16–17-year-olds); G2 criterion (insurance); Q-22 (cost)",
+"proposal": "confirm-fact",
+"who": "huvudman insurance office / Löf",
+"effort": "≈0.5 person-day"
+},
+{
+"field": "F01",
+"id": "Q-15 (Swedish-only eligibility criterion)",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.25 person-day"
+},
+{
+"field": "F01",
+"id": "Q-30 (withdrawal keyword wording needs EPM approval)",
+"proposal": "defer",
+"who": "PI",
+"effort": "≈0.25 person-day"
+},
+{
+"field": "F01",
+"id": "JF-21; REQ-DAT-016; WP16-T10; Q-17(d) (per-participant PDF/A consent record)",
+"proposal": "robust-design",
+"who": "Regionarkivet (or KI archivist)",
+"effort": "≈1–1.5 person-days (per-participant template and its veraPDF golden test), possibly only deferred; plus any lawyer time on JF-21"
+},
+{
+"field": "F01",
+"id": "G3 criteria (pilot approval PI-verified; CHGs covered by approval or komplettering; ÖNEP supervisory evidence); G5 criteria (RCT approval and amendments verified; registry gate active; supervisory evidence repeated)",
+"proposal": "simplify",
+"who": "owner; PI",
+"effort": "≈0.5–1 person-day"
+},
+{
+"field": "F01",
+"id": "G4 criteria (RCT application under the amended law; ad texts and targeting in the application; registry entry; rct-1.0 CHG and ändringsansökan assessments); PROC-ethics-timeline",
+"proposal": "keep",
+"who": "PI",
+"effort": "0 (prevents a G5 slip)"
+},
+{
+"field": "F01",
+"id": "RSK-09 (minors and orosanmälan part); JF document §6 (G0 order)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "counted in the JF-04 and JF-05 items"
+},
+{
+"field": "F01",
+"id": "REQ-GOV-010; RDR-22 pt 1; WP18-T07 (provenance table in the EPM system description)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.5 person-day (translation and alignment at G2 and G4)"
+},
+{
+"field": "F01",
+"id": "REQ-GOV-012; RDR-22 pt 5 (departures table)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "PROC-re-information after an ändringsansökan; RDR-13 pt 1 ('any re-consent'); F-08",
+"proposal": "robust-design",
+"who": "PI (amendment application); EPM decides",
+"effort": "1–2 person-days not spent unless EPM requires re-consent"
+},
+{
+"field": "F01",
+"id": "PROC-guardian-enquiries; SOP (enrolment and safety)",
+"proposal": "assume-default",
+"who": "huvudman registrator routine; PI (SOP)",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "PROC-EPM-fee; Q-02 (recruiting huvudman); application budget (ethics fees)",
+"proposal": "huvudman-decision",
+"who": "forskningshuvudman (Q-02); PI",
+"effort": "0"
+},
+{
+"field": "F01",
+"id": "PROC-Ethix signatory; roles memo P-35; Q-02",
+"proposal": "confirm-fact",
+"who": "huvudman",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "JF-06(a); Q-02 (Art. 6(3) task-basis part); REQ-CON-006 (gdpr_task_basis); G3 criterion 'notices state the Art. 6(3) task basis'",
+"proposal": "assume-default",
+"who": "nobody (controller's Art. 30 routine; DPO may comment)",
+"effort": "1–2 person-days plus a share of any external fee; removes a G3 notice dependency"
+},
+{
+"field": "F02",
+"id": "JF-06(b), (c), (d), (f), (g), (h), (i), (j)",
+"proposal": "assume-default",
+"who": "nobody (controller signatory records the assumptions; DPO consulted)",
+"effort": "2–3 person-days of question drafting and answer handling plus an external fee"
+},
+{
+"field": "F02",
+"id": "JF-06(e); RDR-15 pt 5 (legal premise for erasure); G0 criterion 'legal opinion commissioned: erasure of allmänna handlingar'",
+"proposal": "assume-default",
+"who": "huvudman registrator (routine); controller signatory (decision); DPO consulted",
+"effort": "2–3 person-days plus an external fee; enables the WP15 savings"
+},
+{
+"field": "F02",
+"id": "JF-23; Q-41; RDR-05 pt 9; RDR-10 pt 5; G0 criterion 'legal opinion: dataskyddslagen 4 kap. 3 §'; G2 'Q-41 principle settled'; G3 'safety SOP states the ground for each measure'",
+"proposal": "huvudman-decision",
+"who": "huvudman (controller signatory) after DPO consultation; PI supplies the JF-01 context",
+"effort": "3–5 person-days of commissioning and coordination plus an external fee (no legal budget line, SRC-APP-25)"
+},
+{
+"field": "F02",
+"id": "JF-10; Q-16 (paid-ad rules); RDR-12 pt 9; W-06; W-07; G4 criterion 'platform policy evidence and zero-spend review'",
+"proposal": "defer",
+"who": "PI (budget), then the huvudman communications unit",
+"effort": "1–3 person-days (legal question, TTPA analysis, W-06 monitoring); more if the PI drops ads"
+},
+{
+"field": "F02",
+"id": "JF-14; Q-17(a) (Object Lock period); RDR-21 pt 4; gallringsframställan row H",
+"proposal": "assume-default",
+"who": "owner (period); archive (lock-dump question in the samråd)",
+"effort": "1–2 person-days plus an external fee"
+},
+{
+"field": "F02",
+"id": "JF-16; RDR-21 pt 2; Q-04 (46elks part); RSK-10; BL-39; G3 criterion '46elks Art. 28(3) contract signed'",
+"proposal": "confirm-fact",
+"who": "46elks; then the controller signatory if 46elks refuses",
+"effort": "1–3 person-days of legal analysis; avoids a late G3 surprise"
+},
+{
+"field": "F02",
+"id": "RDR-21 pt 8 (inbound bodies at 46elks); gallringsframställan row J; WP03 inbound webhook (new design point)",
+"proposal": "robust-design",
+"who": "46elks (API fact); owner (build); archive (row J)",
+"effort": "0 (adds about 0.5 person-day); removes the main residual risk behind JF-16"
+},
+{
+"field": "F02",
+"id": "RDR-21 pt 8 (account controls); REQ-PRV-001 (account part)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0 (reuse)"
+},
+{
+"field": "F02",
+"id": "RDR-21 pt 1; RC-25; Q-04 (hosting and backup); W-16",
+"proposal": "robust-design",
+"who": "owner; backup provider (Object Lock fact)",
+"effort": "1–2 person-days of provider analysis; removes W-16 monitoring"
+},
+{
+"field": "F02",
+"id": "Q-02 (Art. 26 part); JF-15(b); W-17; REQ-CON-006 (art26_ref); RDR-18 pt 13 (transfers to KI)",
+"proposal": "assume-default",
+"who": "PI with the huvudman (G0 roles memo)",
+"effort": "1–2 person-days (Art. 26 drafting, W-17 monitoring)"
+},
+{
+"field": "F02",
+"id": "RDR-21 pt 11; REQ-ENR-006; JF-15(d); WP19-T07 (option (b) text)",
+"proposal": "simplify",
+"who": "PI / huvudman",
+"effort": "2–3 person-days (design, agreement, legal question)"
+},
+{
+"field": "F02",
+"id": "REQ-CON-006; RC-17",
+"proposal": "simplify",
+"who": "owner",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 1; REQ-WDR-001; WP15-T00, T01; RSK-04; I-10",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 2; REQ-WDR-008; WP15-T08",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "Q-30; REQ-WDR-002 (keyword rules); RSK-21",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 3 (multi-match); REQ-WDR-009; WP15-T03 (multi-match part); IPS F-20",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 1 person-day"
+},
+{
+"field": "F02",
+"id": "REQ-WDR-003; REQ-WDR-004; WP15-T02, T04",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "REQ-WDR-006; WP15-T07; RSK-18 (privacy part)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 7; REQ-WDR-010; WP15-T09; JF-06(h)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 4; RDR-15 pt 6",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 5 (DSR register); REQ-WDR-005; WP15-T05; IPS F-24 (register part); gallringsframställan row N; Q-38 (link)",
+"proposal": "simplify",
+"who": "huvudman registrator (confirm routine)",
+"effort": "2–3 person-days"
+},
+{
+"field": "F02",
+"id": "RDR-15 pt 5 (erasure mechanism); REQ-WDR-007; WP15-T06; RSK-19; RDR-21 pt 4 (erasure register); REQ-OPS-011; WP05-T12; REQ-DAT-007 (dek_wrapped clause); REQ-CON-004; §7.2 DEK and participant-write key rows; WP02-T05, T10; WP08-T01, T04; RDR-18 pt 8 (data-key escrow); gallringsframställan rows A and C; W-05",
+"proposal": "simplify",
+"who": "owner (ADR); controller signatory informed through RDR-15; DPO consulted",
+"effort": "5–8 person-days (per-person key layer, key handover, ADR sections, erasure-only tooling, residual-ciphertext analysis); a little less than the analyst's 6–9 because a study-wide write key pair stays"
+},
+{
+"field": "F02",
+"id": "Q-36 (a), (b); identity.phone_block",
+"proposal": "simplify",
+"who": "owner; huvudman at the time of any decision",
+"effort": "0.5–1 person-day; removes a G1 blocker"
+},
+{
+"field": "F02",
+"id": "REQ-DAT-011; RDR-18 pt 9; REQ-AUD-004 (per-participant log extract part)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "0.5–1 person-day (no second code path or test set)"
+},
+{
+"field": "F02",
+"id": "REQ-PRV-001; REQ-PRV-007; REQ-PRV-008; RDR-21 pt 6; RC-10",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "REQ-PRV-002; REQ-PRV-004",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "REQ-PRV-003; REQ-PRV-006",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "REQ-PRV-005; REQ-DAT-010; Q-20; RC-20",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-05 pt 2",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-05 pt 6; REQ-FBK-007",
+"proposal": "simplify",
+"who": "PI (at G4)",
+"effort": "about 1 person-day before G3"
+},
+{
+"field": "F02",
+"id": "RDR-05 pt 7",
+"proposal": "keep",
+"who": "PI at G4",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RDR-05 pt 8",
+"proposal": "defer",
+"who": "huvudman (via the PI)",
+"effort": "0 now (avoids building the eID gate speculatively, about 4–6 person-weeks)"
+},
+{
+"field": "F02",
+"id": "RDR-05 pts 1, 3, 4, 5",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "RC-18; M-DPIA (≤2027-05-10); WP19-T06; RSK-15",
+"proposal": "simplify",
+"who": "controller (template, signature); DPO consulted; owner (input)",
+"effort": "3–5 person-days"
+},
+{
+"field": "F02",
+"id": "WP19-T07 (Art. 30 input and adult/youth notices); G2 draft-text and G3 published-notice criteria (F02 elements)",
+"proposal": "simplify",
+"who": "huvudman DPO (format); PI (texts)",
+"effort": "2–3 person-days"
+},
+{
+"field": "F02",
+"id": "WP19-T05 (DPA, sub-processor list); RC-25",
+"proposal": "simplify",
+"who": "huvudman procurement / DPO",
+"effort": "2–4 person-days"
+},
+{
+"field": "F02",
+"id": "WP19-T10; WP05-T09; REQ-OPS-008 (breach track); Q-27(b)",
+"proposal": "simplify",
+"who": "huvudman (deadline)",
+"effort": "1–2 person-days"
+},
+{
+"field": "F02",
+"id": "WP19-T08 (GDPR and dataskyddslagen part of regelverk-forskning.md); REQ-DOC-005 (VER of F02 sources)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "1–2 person-days per gate cycle"
+},
+{
+"field": "F02",
+"id": "Q-26 (KMS/HSM sub-question); RDR-21 pt 7",
+"proposal": "assume-default",
+"who": "owner; controller (DPIA conclusion)",
+"effort": "1–3 person-days of KMS evaluation"
+},
+{
+"field": "F02",
+"id": "Q-06",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "Q-18 (data-sharing / IPD part)",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "0.5 person-day"
+},
+{
+"field": "F02",
+"id": "REQ-ENR-001; REQ-ENR-003; REQ-ENR-007; RDR-12 pts 1–2 (minimisation part)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "REQ-ENR-004; REQ-ENR-007 (notice log); identity.art13_notice",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 0.5 person-day"
+},
+{
+"field": "F02",
+"id": "REQ-ENR-002",
+"proposal": "defer",
+"who": "PI",
+"effort": "0 now; 2–3 person-days if the RCT uses SMS self-referral only"
+},
+{
+"field": "F02",
+"id": "REQ-AUD-006; REQ-DAT-002; REQ-DAT-003",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "W-02",
+"proposal": "defer",
+"who": "owner",
+"effort": "0.5 person-day"
+},
+{
+"field": "F02",
+"id": "W-03; W-04",
+"proposal": "simplify",
+"who": "owner",
+"effort": "1–2 person-days over the project"
+},
+{
+"field": "F02",
+"id": "W-05; W-18",
+"proposal": "cut",
+"who": "owner",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F02",
+"id": "W-15; W-19; W-20; W-22",
+"proposal": "defer",
+"who": "owner",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F02",
+"id": "RSK-09 (data-protection part)",
+"proposal": "simplify",
+"who": "controller signatory; DPO consulted",
+"effort": "included above"
+},
+{
+"field": "F02",
+"id": "RSK-23",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F02",
+"id": "Q-39 (Art. 15 search after 2030)",
+"proposal": "defer",
+"who": "archive",
+"effort": "0 now"
+},
+{
+"field": "F02",
+"id": "GDPR Art. 30(2) processor record (missing from WP19)",
+"proposal": "keep",
+"who": "owner; Klara Psykiatri",
+"effort": "0 (adds under 1 person-day)"
+},
+{
+"field": "F02",
+"id": "GDPR Art. 16, 18 and 19 (no handling rule in RDR-15 or WP19)",
+"proposal": "assume-default",
+"who": "controller (case decisions); owner (SOP)",
+"effort": "0 (avoids building restriction flags)"
+},
+{
+"field": "F02",
+"id": "Personal data outside the system; REQ-ENR-008 (interview list); interview recordings and transcripts; staff personal data",
+"proposal": "assume-default",
+"who": "PI; controller (confirm-fact)",
+"effort": "0 (avoids an ad hoc solution later)"
+},
+{
+"field": "F02",
+"id": "PROC-legal-order-F02",
+"proposal": "simplify",
+"who": "controller signatory; DPO consulted",
+"effort": "5–10 person-days of coordination plus external fees (no legal budget line)"
+},
+{
+"field": "F03",
+"id": "RC-19",
+"proposal": "keep",
+"who": "nobody (VER by a named person)",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "JF-02 a–b",
+"proposal": "cut",
+"who": "nobody (statute); registrator applies",
+"effort": "≈1 PD coordination; ≈1 lawyer-day avoided"
+},
+{
+"field": "F03",
+"id": "JF-02 (i),(ii),(iv), c–g; RDR-21 pt 3; Q-23 (owner as deputy)",
+"proposal": "huvudman-decision",
+"who": "huvudman DPO and legal function (own assessment), signed by the controller signatory",
+"effort": "≈2–3 PD coordination; ≈3–5 lawyer-days avoided"
+},
+{
+"field": "F03",
+"id": "JF-02 h; Q-03 (role separation)",
+"proposal": "robust-design",
+"who": "owner (staffing); huvudman (contracts)",
+"effort": "≈1 lawyer-day avoided; adds ≈0.5 PD of contract wording"
+},
+{
+"field": "F03",
+"id": "JF-02 (iii)",
+"proposal": "robust-design",
+"who": "huvudman DPO (records the basis); 46elks (letter A, F02)",
+"effort": "≈1 lawyer-day avoided"
+},
+{
+"field": "F03",
+"id": "RSK-09 (OSL-outsourcing part)",
+"proposal": "simplify",
+"who": "huvudman DPO",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "JF-06 e (records-law part); RDR-15 pt 5; REQ-WDR-005; REQ-WDR-007",
+"proposal": "robust-design",
+"who": "huvudman DPO; controller signatory",
+"effort": "≈1–2 lawyer-days avoided"
+},
+{
+"field": "F03",
+"id": "Q-36; RDR-15 erasure footprint vs PDL 3 kap. 14 § (new)",
+"proposal": "robust-design",
+"who": "huvudman (JF-01, care field); nobody for the build",
+"effort": "adds ≈0.5–1 PD"
+},
+{
+"field": "F03",
+"id": "JF-07 (a, b, d, f, g)",
+"proposal": "simplify",
+"who": "Regionarkivet (samråd); registrator",
+"effort": "≈1–2 PD"
+},
+{
+"field": "F03",
+"id": "JF-07 c; Q-17(b) prospects; REQ-ENR-005; gallringsframställan row A; G3 criterion Q-17(b)",
+"proposal": "keep",
+"who": "huvudman (decision); Regionarkivet (tillstyrkan, SQ-19)",
+"effort": "≈0.5 PD (smaller prospect record)"
+},
+{
+"field": "F03",
+"id": "PROC-gallringsframställan rows B–N",
+"proposal": "simplify",
+"who": "Regionarkivet; arkivredogörare",
+"effort": "≈1–2 PD reconciliation; shorter first filing on the RSK-25 path"
+},
+{
+"field": "F03",
+"id": "JF-14; RDR-21 pt 4",
+"proposal": "assume-default",
+"who": "huvudman DPO (objection only)",
+"effort": "≈1–2 PD; ≈1–2 lawyer-days avoided"
+},
+{
+"field": "F03",
+"id": "REQ-OPS-011; WP05-T12 (off-host register)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "net +0.25 PD (+0.5 for gallring runs, −0.25 for no dump reconciliation)"
+},
+{
+"field": "F03",
+"id": "RSK-19",
+"proposal": "simplify",
+"who": "huvudman DPO",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "Q-17(a)",
+"proposal": "assume-default",
+"who": "huvudman DPO (objection only)",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "JF-17; RDR-21 pt 12",
+"proposal": "confirm-fact",
+"who": "Regionarkivet; huvudman if the answer is utlån",
+"effort": "≈2–4 lawyer-days avoided"
+},
+{
+"field": "F03",
+"id": "RSK-24",
+"proposal": "simplify",
+"who": "Regionarkivet (via JF-17)",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "JF-18; Q-38; PU-10",
+"proposal": "confirm-fact",
+"who": "registrator",
+"effort": "≈1–2 lawyer-days avoided; +0.1 PD for the extra timestamp"
+},
+{
+"field": "F03",
+"id": "REQ-DAT-014; WP16-T09; IPS F-31",
+"proposal": "defer",
+"who": "registrator",
+"effort": "≈1–1.5 PD if not adopted; ≈0.5–1 PD if adopted as a profile"
+},
+{
+"field": "F03",
+"id": "JF-19",
+"proposal": "confirm-fact",
+"who": "Regionarkivet",
+"effort": "≈1–2 lawyer-days avoided"
+},
+{
+"field": "F03",
+"id": "JF-20",
+"proposal": "robust-design",
+"who": "nobody before G4",
+"effort": "≈0.5–1 PD; ≈1 lawyer-day avoided"
+},
+{
+"field": "F03",
+"id": "Q-40(a), Q-40(c)",
+"proposal": "assume-default",
+"who": "PI (a); Afa grant officer (c)",
+"effort": "≈0.5 PD and one G2 decision"
+},
+{
+"field": "F03",
+"id": "Q-40(b)",
+"proposal": "defer",
+"who": "PI and huvudman; Regionarkivet",
+"effort": "≈0.5 PD at G2"
+},
+{
+"field": "F03",
+"id": "JF-21; Q-17(d); REQ-DAT-016; WP16-T10",
+"proposal": "defer",
+"who": "Regionarkivet (SQ-05)",
+"effort": "≈2–3 PD if not triggered (PDF/A toolchain counted under REQ-DAT-012)"
+},
+{
+"field": "F03",
+"id": "JF-22; RDR-18 pt 13",
+"proposal": "assume-default",
+"who": "huvudman registrator",
+"effort": "≈1 PD; ≈1 lawyer-day avoided"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 6; REQ-DAT-006; WP16-T05 (lock dumps)",
+"proposal": "simplify",
+"who": "PI (objection only)",
+"effort": "≈1–2 PD; removes gallring row I and one reconciliation"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 7; REQ-DAT-007; REQ-SEC-014; REQ-AUD-003",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "WP16-T06 (type-level gallring engine); ARK 2026/112 rules 5–6",
+"proposal": "simplify",
+"who": "Regionarkivet (SQ-11)",
+"effort": "≈1–2 PD (hardcoding would save ≈1 PD more but fails rule 5 if the samråd applies it)"
+},
+{
+"field": "F03",
+"id": "Q-17(e)",
+"proposal": "assume-default",
+"who": "Regionarkivet (objection only)",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 8 formats; REQ-DAT-012; WP16-T07; Q-17(c); G3 proof-export criterion",
+"proposal": "simplify",
+"who": "Regionarkivet (leveransspecifikation, SQ-02/03)",
+"effort": "≈5–8 PD (XML schema ≈2–3; in-app PDF/A level-a generation and veraPDF in CI ≈3–5)"
+},
+{
+"field": "F03",
+"id": "REQ-DOC-009; WP18-T10; ARK 2026/112 rule 4",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.5–1 PD (toolchain counted under REQ-DAT-012)"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 11; REQ-DAT-015; WP02-T11 (retention map)",
+"proposal": "simplify",
+"who": "Regionarkivet (samråd)",
+"effort": "≈1–2 PD over the project"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 8 handover; REQ-DAT-008; WP20-T04; G7 criteria",
+"proposal": "keep",
+"who": "huvudman arkivansvarig; Regionarkivet",
+"effort": "≈1–2 PD"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 9; REQ-DAT-011",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "RDR-18 pt 12; Q-37; WP19-T15; samrådsunderlag-regionarkivet.md; G0 criterion 15; G3 tillstyrkan criterion",
+"proposal": "keep",
+"who": "huvudman arkivansvarig; Regionarkivet",
+"effort": "≈0.5 PD (draft exists); faster handling"
+},
+{
+"field": "F03",
+"id": "PROC-samråd-questions SQ-01…SQ-20",
+"proposal": "simplify",
+"who": "Regionarkivet",
+"effort": "≈0.5–1 PD; shorter Regionarkivet review on the RSK-25 path"
+},
+{
+"field": "F03",
+"id": "RSK-25",
+"proposal": "keep",
+"who": "Regionarkivet",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "RDR-21 pt 13; WP19-T05 (archive clauses)",
+"proposal": "keep",
+"who": "huvudman legal function",
+"effort": "≈0.5–1 PD"
+},
+{
+"field": "F03",
+"id": "Q-39; PU-11",
+"proposal": "defer",
+"who": "huvudman arkivansvarig",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "WP19-T16; informationsredovisning-underlag.md; G3 informationsredovisning criterion",
+"proposal": "simplify",
+"who": "arkivredogörare",
+"effort": "≈1 PD over the project"
+},
+{
+"field": "F03",
+"id": "WP19-T12 (archive plan as preservation strategy); G4 archive-plan criterion",
+"proposal": "simplify",
+"who": "huvudman arkivansvarig",
+"effort": "≈1–2 PD"
+},
+{
+"field": "F03",
+"id": "REQ-OPS-013; WP20-T06 (web archiving)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.5–1 PD"
+},
+{
+"field": "F03",
+"id": "WP20-T07; G5 pilot-archive-package criterion; ARK 2026/112 rule 7; SQ-12",
+"proposal": "defer",
+"who": "Regionarkivet (SQ-12); huvudman (Q-02)",
+"effort": "≈2–3 PD plus one gate criterion (single-controller case only)"
+},
+{
+"field": "F03",
+"id": "PROC-archive-check (plan §13); WP20-T02",
+"proposal": "keep",
+"who": "huvudman arkivansvarig",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "REQ-OPS-014",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "W-19",
+"proposal": "defer",
+"who": "nobody",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "W-14",
+"proposal": "defer",
+"who": "KI archive (if KI)",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "W-15",
+"proposal": "defer",
+"who": "nobody",
+"effort": "≈0.25 PD"
+},
+{
+"field": "F03",
+"id": "PROC-G0-legal-order (secrecy and archive part); G0 legal-opinion criterion; G3 'OSL opinion received' and 'utlån opinion received'",
+"proposal": "simplify",
+"who": "huvudman DPO and legal; Regionarkivet; registrator",
+"effort": "≈10–18 lawyer-days avoided across JF-02, JF-06 e, JF-14, JF-17–JF-22 (sum of the items, not additional)"
+},
+{
+"field": "F03",
+"id": "PROC-arkivansvar (G0 criterion 14; PU-09; BG-plan 3.0 §5)",
+"proposal": "huvudman-decision",
+"who": "huvudman (both parties if KI–Region)",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "PROC-delegation (G0 criterion 18)",
+"proposal": "keep",
+"who": "huvudman",
+"effort": "0"
+},
+{
+"field": "F03",
+"id": "Q-22 (archive-cost part)",
+"proposal": "defer",
+"who": "Regionarkivet",
+"effort": "0 (shortens the first request)"
+},
+{
+"field": "F03",
+"id": "G4 archive criteria (format agreed; gallringsframställan for remaining NOT COVERED types; archive plan for the decommissioning samråd)",
+"proposal": "simplify",
+"who": "Regionarkivet",
+"effort": "≈0.5 PD"
+},
+{
+"field": "F03",
+"id": "PROC-avgränsning (RS 2019-0549 §2.5; ARC-18) (new)",
+"proposal": "assume-default",
+"who": "huvudman registrator or arkivredogörare",
+"effort": "adds ≈0.25 PD"
+},
+{
+"field": "F04",
+"id": "JF-01(a)(b)(e)(f)(h); Q-08 (care-classification part); RDR-05 pt 8 premise; RDR-11 core",
+"proposal": "legal-opinion",
+"who": "PI (step 1, Q-08); huvudman legal function (step 2); Klara (only if Q-08 names Klara care staff)",
+"effort": "3–5 person-days of jurist and PI time compared with the eight-part JF-01 order: (c)(d)(g) are dropped and the JF-23 route is folded in. All of it is saved if step 1 finds a precedent."
+},
+{
+"field": "F04",
+"id": "JF-01(c)(d)(g); RDR-11 default wording",
+"proposal": "robust-design",
+"who": "nobody (RDR-11 text); controller signatory approves RDR-11",
+"effort": "2–4 person-days of jurist and PI time; SRC-GUIDE-12 and several SRC-LAW-11 passages leave the WP19-T01 verification load for this point"
+},
+{
+"field": "F04",
+"id": "RDR-11 / RDR-10 pt 5 ('Narrative belongs in the care provider's journal'); roles memo §8.3 P-20 (new, challenger R4)",
+"proposal": "huvudman-decision",
+"who": "forskningshuvudman (controller signatory); PI proposes",
+"effort": "0 (a decision); avoids a later push to add free text to safety records"
+},
+{
+"field": "F04",
+"id": "Q-08 (employer and capacity); roles memo §5.4, §8.2; FH-05; J-04",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0 (it is a fact); prevents a late JF-02 re-assessment of about 2–5 person-days"
+},
+{
+"field": "F04",
+"id": "RDR-11 'Revisit when' branch (journal module with spärr, aktivt val, break-glass; BL-28)",
+"proposal": "cut",
+"who": "owner (plan edit); PI signs RDR-11",
+"effort": "Avoids a 20–40 person-day contingency and the RDR text needed to verify it"
+},
+{
+"field": "F04",
+"id": "JF-23(a)(e)(f); Q-41 (feedback and non-emergency measures); RDR-05 pt 9; RDR-11 (4 kap. 3 § bullet); PU-12",
+"proposal": "huvudman-decision",
+"who": "controller signatory after DPO consultation; huvudman legal function only if the controller cannot choose",
+"effort": "2–3 person-days (no separate JF-23 opinion; one decision taken with JF-01)"
+},
+{
+"field": "F04",
+"id": "JF-23(b) acute part, (c), (d); JF-03(d)(g); JF-04(h); RDR-10 pt 5 (4 kap. 3 § paragraph)",
+"proposal": "assume-default",
+"who": "huvudman DPO (notes)",
+"effort": "1–2 person-days of jurist time"
+},
+{
+"field": "F04",
+"id": "JF-03(a)(f); RDR-10 pt 5 (`consent` code)",
+"proposal": "assume-default",
+"who": "nobody; huvudman DPO notes the assumption",
+"effort": "1–2 person-days of jurist time"
+},
+{
+"field": "F04",
+"id": "JF-03(b); RDR-10 pt 5 (`necessity_other`); REQ-SAF-005 legal-ground reference",
+"proposal": "assume-default",
+"who": "huvudman legal function or DPO (two lines at SOP signature)",
+"effort": "1–2 person-days"
+},
+{
+"field": "F04",
+"id": "JF-03(c); SRC-GUIDE-12 (SOU 2023:76 avsn. 8.3.1, 15.6) as used in RDR-11 and roles memo §8.3",
+"proposal": "cut",
+"who": "nobody",
+"effort": "0.5–1 person-day of verification and jurist time"
+},
+{
+"field": "F04",
+"id": "JF-03(e); RDR-10 pt 5 (`occupational_health` = advice only)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0.5 person-day of jurist time"
+},
+{
+"field": "F04",
+"id": "JF-04(a)–(g); Q-09 (orosanmälan routine owner); J-18; REQ-SAF-009 (orosanmälan part); RDR-13 pt 5",
+"proposal": "confirm-fact",
+"who": "huvudman legal function (coverage); PI (adopting the routine)",
+"effort": "1–2 person-days of jurist time"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 5 (OSL 40 kap. 7 g § paragraph); JF-04(a) last part; RDR-18 restricted safety export",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F04",
+"id": "RDR-04; REQ-SAF-006; REQ-SAF-007; WP12-T05; WP03 inbound webhook; F-09",
+"proposal": "keep",
+"who": "PI (RDR-04 approval)",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "F-21; plan §9 `stopp_confirmation`; RDR-15 pt 3; RDR-04 (new, challenger missed item)",
+"proposal": "assume-default",
+"who": "PI (text, through EPM)",
+"effort": "0 (adds about 0.1 dev day)"
+},
+{
+"field": "F04",
+"id": "RDR-15 pt 2 `leave_study`; RDR-10 pt 5; WP19-T07 information texts; RDR-15 invariants (new, challenger missed item; analyst gap)",
+"proposal": "robust-design",
+"who": "PI (text); implementer (tests)",
+"effort": "0 (adds about 0.25 dev day and one sentence)"
+},
+{
+"field": "F04",
+"id": "Roles memo §9 (study_clinician); REQ-STU-003; RDR-10 pt 5 safety contacts (analyst gap, challenger S6)",
+"proposal": "simplify",
+"who": "owner (capability matrix); PI (SOP)",
+"effort": "About 0.5 dev day compared with a reveal capability"
+},
+{
+"field": "F04",
+"id": "RDR-13 pt 6 (`isMinor`); RDR-10 pt 2 queue metadata; REQ-FBK-004 (new, challenger missed item)",
+"proposal": "assume-default",
+"who": "nobody",
+"effort": "0 (adds about 0.1 dev day)"
+},
+{
+"field": "F04",
+"id": "RDR-04 receipt; IPS §2 crisis numbers; REQ-INT-012; RDR-13 youth texts (new, challenger missed item)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "REQ-FBK-001; REQ-STU-002 (legitimation for feedback.send); WP06-T01; PROC-clinician-delegation (new, challenger missed item)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-05 pts 1, 2, 4, 5; REQ-FBK-001; REQ-FBK-002; REQ-FBK-003; REQ-FBK-005; WP11-T01, T03, T04; I-06, I-11; F-08",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-05 pt 3 (phrase bank part); REQ-FBK-004; WP11-T02; F-07",
+"proposal": "simplify",
+"who": "PI",
+"effort": "1–2 dev days"
+},
+{
+"field": "F04",
+"id": "RDR-05 pt 3 and pt 6; REQ-FBK-004; REQ-FBK-007; WP11-T05; WP16 restricted content export; Q-29 compliance (challenger R5)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1–1.5 dev days net before the pilot (export deferred, about 0.5 day for the history list)"
+},
+{
+"field": "F04",
+"id": "RDR-05 pt 7; WP18-T06 (read-rate criterion)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-05 pt 8 (pre-drafted MFA/eID fallback)",
+"proposal": "defer",
+"who": "huvudman legal function or controller signatory (trigger)",
+"effort": "2–3 person-days of premature design, and an eID sub-processor kept off the G0 list"
+},
+{
+"field": "F04",
+"id": "RDR-07; REQ-FBK-006; WP06-T05",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 1; REQ-SAF-001; WP12-T01; IPS §2 ('every incoming item') and §3a Monitoring",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 0.75 dev day net (generator dropped, about 0.25 day for (b)), plus about 720 queue reviews (about 12–24 clinician-hours)"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 2; REQ-SAF-002; REQ-SAF-003; WP12-T02; I-05; F-10",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 3; REQ-SAF-004; WP12-T03; F-11",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0 (the analyst's 0.5-day saving was already in the plan)"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 4; REQ-SAF-008; REQ-INT-012",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "Q-07 (acute-risk criterion method); RDR-12 pt 5; REQ-ELG-001; JF-01(d) (new, challenger missed item)",
+"proposal": "huvudman-decision",
+"who": "PI (protocol); EPM through the application",
+"effort": "About 65–85 clinician-hours if the default holds"
+},
+{
+"field": "F04",
+"id": "RDR-12 pt 3; plan §9.2; RDR-10 pt 4 (acute risk in the pre-consent call) (new, challenger missed item)",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 5 (records); REQ-SAF-005; WP12-T04; F-12",
+"proposal": "keep",
+"who": "nobody (implementer); PI approves the code lists",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RDR-10 pt 6; REQ-SAF-009; WP19-T10; G3 'Safety SOP signed'; PROC-safety-SOP",
+"proposal": "simplify",
+"who": "PI",
+"effort": "2–4 person-days (PI and clinicians)"
+},
+{
+"field": "F04",
+"id": "Q-13",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "0.5 person-day of debate"
+},
+{
+"field": "F04",
+"id": "Q-29 (no individual sleep-restriction advice); RDR-16",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "Q-32; RDR-10 pt 5 (CONSORT-C 15.1 / SPIRIT-C 17.1 paragraph)",
+"proposal": "assume-default",
+"who": "PI (when writing the protocol)",
+"effort": "0 (removes one G2 decision item)"
+},
+{
+"field": "F04",
+"id": "REQ-DEV-001; REQ-DEV-002; WP12-T06; F-25",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "REQ-DEV-003; ops.deviation_assessment; WP20-T05",
+"proposal": "simplify",
+"who": "PI",
+"effort": "0.5–1 dev day"
+},
+{
+"field": "F04",
+"id": "REQ-AUD-003 (care branch); REQ-OPS-009 (care branch); WP20-T01 (logguppföljning)",
+"proposal": "robust-design",
+"who": "nobody; the archive confirms the frist in the samråd",
+"effort": "0.5 person-day"
+},
+{
+"field": "F04",
+"id": "REQ-SCH-008; WP09-T06; F-19 (crossover hold and 7-day pre-start worklist)",
+"proposal": "defer",
+"who": "PI",
+"effort": "0 before the pilot; 1–2 dev days if dropped at G4"
+},
+{
+"field": "F04",
+"id": "RSK-05",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "RSK-09",
+"proposal": "simplify",
+"who": "owner (plan edit)",
+"effort": "Counted in the JF items"
+},
+{
+"field": "F04",
+"id": "RSK-13; plan §6 recruitment arithmetic",
+"proposal": "keep",
+"who": "PI",
+"effort": "See the over-engineering list"
+},
+{
+"field": "F04",
+"id": "W-20",
+"proposal": "defer",
+"who": "nobody",
+"effort": "About 0.25 person-day per gate review"
+},
+{
+"field": "F04",
+"id": "W-03",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "G0 criterion 'legal opinions commissioned' (journal duty incl. acute risk; referral disclosure; orosanmälan; dataskyddslagen 4 kap. 3 §); FH-04; G0 item 16; JF prioritisation §6",
+"proposal": "simplify",
+"who": "huvudman (authorised representative); DPO; PI",
+"effort": "Counted in the JF items (about 6–10 person-days in total for this field)"
+},
+{
+"field": "F04",
+"id": "G2 criteria: 'JF-01 answered, including its MFA question (Q-08)'; 'Q-41 principle settled'; adult and youth texts state the RDR-10 pt 5 disclosure rules",
+"proposal": "simplify",
+"who": "PI; controller signatory; DPO",
+"effort": "Counted above"
+},
+{
+"field": "F04",
+"id": "G3 criteria: 'Journal-duty opinion received; RDR-11 approved'; 'Safety SOP signed'; 'SOP states the ground for each measure (Q-41) and the orosanmälan disclosure ground'; 'MFA enrolled'",
+"proposal": "simplify",
+"who": "PI; controller signatory",
+"effort": "1 person-day (no separate grounds memo)"
+},
+{
+"field": "F04",
+"id": "G5 criterion: signed summer 2028 rota with feedback-calendar cover, plus inbound-review and follow-up cover for summer 2029; WP20-T03",
+"proposal": "keep",
+"who": "PI",
+"effort": "0.5 person-day"
+},
+{
+"field": "F04",
+"id": "PROC-reauth-before-feedback (plan §7.6; WP02-T06; roles memo §9)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 0.5 dev day plus clinician time on every send"
+},
+{
+"field": "F04",
+"id": "PROC-clinician-delegation (REQ-STU-002 legitimation and feedback.send delegation; WP06-T01)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F04",
+"id": "IPS F-07…F-12, F-21; MDR reasoning in RDR-04, RDR-05, RDR-10",
+"proposal": "keep",
+"who": "nobody (issuer and PI sign the IPS at G2)",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "RDR-01 memo content (items 1–5) / WP19-T03 / regulatory/sponsor-mdr-kvalificering-mall.md v0.3 / MK-01…MK-26 / D-01…D-07 / REQ-GOV-003 (memo hash)",
+"proposal": "simplify",
+"who": "PI (for the forskningshuvudman)",
+"effort": "About 2.5–3.5 person-days net (the template is already written, so most upkeep is sunk): PI about 1.5–2 days, controller representative about 0.5 day, operator 0.5–1 day of template revisions in later citation rounds."
+},
+{
+"field": "F05",
+"id": "RDR-01 stop condition / docs/regulatory/rdr-01-status.json / REQ-GOV-007 / playbook T19 / traceability-matrix rule 7",
+"proposal": "keep",
+"who": "nobody (a named human sets the file)",
+"effort": "0 (already built)"
+},
+{
+"field": "F05",
+"id": "G1 criterion: sponsor's preliminary MDR position (RDR-01; MK-25; G0 pack GB-18, FH-06(c))",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 0.5 person-day of PI time at G1; G1 calendar risk reduced."
+},
+{
+"field": "F05",
+"id": "RDR-01 optional informal letter to Läkemedelsverket (template §8, D-04, MK-18, questions F1–F5) / RDR-01 'Revisit if: Läkemedelsverket replies' / template §7.3 trigger list",
+"proposal": "cut",
+"who": "PI",
+"effort": "About 1 person-day (verifying the F1–F5 references, waiting, and the §7.3 re-assessment on reply)."
+},
+{
+"field": "F05",
+"id": "RC-27 / RDR-01 option (a) and re-baseline list / template §1.1, §7.2, V-03, V-07, V-08, V-10, V-11, V-12, MK-17 / G0 pack route row / system description v1.0 source rows (lag 2021:600, 2021:603, MDR Art. 62/70/82)",
+"proposal": "defer",
+"who": "nobody (until the trigger)",
+"effort": "About 2–3 person-days: verifying six V-items (about 1.5–2 days) and keeping route wording consistent across five documents in each citation round (about 0.5–1 day)."
+},
+{
+"field": "F05",
+"id": "WP19-T01 / REQ-DOC-005 for MDR sources / V-01, V-02, V-04, V-05, V-06, V-16 / SRC-LAW-08, SRC-GUIDE-01, SRC-GUIDE-16 (C-427/24), SRC-GUIDE-23 (Borderline Manual)",
+"proposal": "simplify",
+"who": "owner (named verifier)",
+"effort": "About 0.5–1 person-day of verifier time before G2 (V-16 and the narrower V-05 scope)."
+},
+{
+"field": "F05",
+"id": "RDR-01 item 4 claims audit / template §6 K-01…K-17, §6.2, MK-15 / REQ-MDR-005 / RC-08 (external documents) / K-14, V-13 (registry health-condition field)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1 person-day (PI and reviewer)."
+},
+{
+"field": "F05",
+"id": "RDR-02 pts 1–5 / RC-01…RC-13 / REQ-STU-004 / REQ-GOV-009 (own IPS) / Egenvård IUD v2.2 not amended",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "RDR-02 post-project clause / Q-21 (licence clause) / IPS §1 'In which situations' and §4 'After the project' / G7 handover README",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0 (already drafted)"
+},
+{
+"field": "F05",
+"id": "IPS §3 rows F-01…F-31 and §3a (per-indent arguments) / REQ-GOV-009",
+"proposal": "keep",
+"who": "nobody",
+"effort": "About 0.5 person-day over the project (shorter new rows), plus about 0.5 day avoided by not expanding existing rows."
+},
+{
+"field": "F05",
+"id": "IPS §5 change control / RC-12 / plan §13 Kritisk-Studie triggers",
+"proposal": "simplify",
+"who": "owner (plan) and PI (Kritisk-Studie scope)",
+"effort": "About 1 person-day over the project (RDR drafting and approval for 2–3 staff-only listing functions)."
+},
+{
+"field": "F05",
+"id": "IPS issuer and signatures (§6) / REQ-GOV-009 / G2 'IPS v1.0 approved and signed by its issuer and the PI' / G3 re-confirmation / Q-02 (issuer part) / template MK-20 (independent reviewer)",
+"proposal": "simplify",
+"who": "PI; the huvudman's behörig företrädare (Ethix signature)",
+"effort": "About 0.5 person-day, and one Region signature step off the G2 critical path."
+},
+{
+"field": "F05",
+"id": "IPS §2 tier-A exceptions (F-09, F-11, F-21) and tier-B actions (F-04, F-08, F-13, F-14, F-17, F-19, F-20) / plan §4 pt 3 / playbook T3",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "IPS F-16 / RDR-08 pt 3 / REQ-ELG-002 / WP13-T03 / template §4.6, D-03 / W-27 and V-16 (Borderline Manual part)",
+"proposal": "defer",
+"who": "PI",
+"effort": "About 2.5–3 person-days: function and tests about 2 days; F-16/§4.6 argument upkeep and V-16/W-27 verification 0.5–1 day. The SOP check costs minutes per borderline case."
+},
+{
+"field": "F05",
+"id": "Q-07 (eligibility cut-offs, exclusions, displayed-sum choice) / MK-04, MK-06, D-02",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0 for the decision; the 'no sum' default removes the F-16 work (counted there)."
+},
+{
+"field": "F05",
+"id": "RDR-08 pts 1, 2, 4 / REQ-ASM-001 / REQ-ASM-002 / RC-04 (captureOnly instruments, explicit option scores; no total, subscale, label, range or colour)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "REQ-DEV-004 (monthly offline check of exported raw T0 answers against protocol cut-offs)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "RDR-16 (system part) / REQ-INT-004 (binary checklist; no time or duration fields) / playbook T5 / RC-01",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "Q-29 / RDR-16 (sleep restriction in clinician feedback) / memo D-07, MK-09 / departures-table row 'Sleep-restriction exclusion' (RDR-22 pt 5)",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "About 0.25 person-day (no separate D-07 step); the fidelity review adds about 0.5–1 day. Option 1 avoids 2–4 days of sleep-time RDR and memo rework."
+},
+{
+"field": "F05",
+"id": "RDR-06 / RDR-07 / REQ-MDR-002 / REQ-MDR-005 / playbook T1, T4, T6, T10 / W-28",
+"proposal": "keep",
+"who": "nobody",
+"effort": "About 0–0.25 person-day (donor-guide cross-referencing only; W-28 saves nothing)."
+},
+{
+"field": "F05",
+"id": "REQ-MDR-001 (boundary invariants; the transitive pg_depend/pg_rewrite closure proving I-05) / RDR-19 pt 5",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 1–1.5 developer days net of the two extra assertions, plus less false-positive maintenance as the schema grows."
+},
+{
+"field": "F05",
+"id": "REQ-RND-008 / WP09-T02a (pg_depend test that alloc.assign() reads no resp.* column) / RDR-14, F-18 note (health-based stratum needs a new RDR)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 0.5 developer day."
+},
+{
+"field": "F05",
+"id": "REQ-MDR-003 / REQ-MDR-004 (route inventory with capability; ips_function F-nn on every route, outbox purpose and staff notification)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "REQ-FBK-004 (composer view-context test) / REQ-INT-007 (participant template-context test) / REQ-SCH-002 (no response-dependent schedule change)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "REQ-GOV-011 (default-off flags for tripwire functions scoped only by a proposed RDR; release-activation record and startup refusal) / WP07-T05 / playbook §2.8",
+"proposal": "keep",
+"who": "owner",
+"effort": "0–0.5 developer day (by keeping the mechanism generic)."
+},
+{
+"field": "F05",
+"id": "REQ-ASM-003 / REQ-ASM-004 (server-side submission validation, uniqueness, no resubmission; corrections by invalidation rows)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "REQ-ASM-005 (instrument licence register; scope includes post-project maintenance; G2)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 0.25–0.5 person-day."
+},
+{
+"field": "F05",
+"id": "REQ-ASM-006 / RDR-09 pts 1–4 / F-13 (number re-confirmation before each follow-up window and at T4) / RSK-18",
+"proposal": "robust-design",
+"who": "PI (Q-10)",
+"effort": "About 4–6 coordinator person-days (about 160 participants × 3 windows of calls) when the birth-year check is built; 0 otherwise."
+},
+{
+"field": "F05",
+"id": "REQ-ASM-007 / Q-31 / Q-32 (battery content; optional T1 acceptability item; optional arm-neutral AE item set without self-harm items)",
+"proposal": "keep",
+"who": "PI",
+"effort": "About 0.5 person-day (no extra items to license, word or test)."
+},
+{
+"field": "F05",
+"id": "REQ-ASM-008 (optional wait-list T1b) / Q-12(3) part",
+"proposal": "robust-design",
+"who": "PI",
+"effort": "About 0.5 developer day."
+},
+{
+"field": "F05",
+"id": "REQ-ASM-009 / IPS F-26 / Q-10 (birth-year part) / RSK-18 / WP13-T06",
+"proposal": "defer",
+"who": "PI",
+"effort": "0 net; about 3 developer days moved off the pre-G3 path."
+},
+{
+"field": "F05",
+"id": "W-01 (MDR/IVDR targeted revision COM(2025) 1023) / W-29 (MDCG 2019-11 rev.1, MDCG 2025-4, MDCG 2021-24 rev.1) / template V-15",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "About 1–1.5 person-days (5–7 checks with write-ups in gate snapshots)."
+},
+{
+"field": "F05",
+"id": "W-27 (Borderline Manual part; the SPS-terms part belongs to the insurance field)",
+"proposal": "defer",
+"who": "nobody",
+"effort": "Counted in the F-16 row."
+},
+{
+"field": "F05",
+"id": "RSK-01 (the sponsor's memo concludes MDSW)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "RSK-06 (feature creep across the MDR boundary: scores, reminders, progress, AI)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "T19 scope: '… or if a change alters the intended purpose, claims, target group or intervention content …' (CLAUDE.md non-negotiable; playbook T19)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 0.5–1 person-day of stopped sessions and hand-backs during WP10."
+},
+{
+"field": "F05",
+"id": "G0 criterion 'Sponsor MDR memo drafted' (FH-06; D-01 method accepted)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 0–0.5 person-day; shorter G0 critical path."
+},
+{
+"field": "F05",
+"id": "G2 MDR criteria: memo signed with claims check; IPS v1.0 signed; Q-29 decided; RDR-01, -02, -08, -16 approved in the G2 batch; cited sources verified (REQ-DOC-005); JF-01 answered",
+"proposal": "keep",
+"who": "PI",
+"effort": "0 here (counted in the memo, VER, route and signature rows)."
+},
+{
+"field": "F05",
+"id": "G4 memo re-check before the RCT application (template §1.4, §7.3) / registry health-condition field (K-14, V-13) / RDR-09b status",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1 person-day."
+},
+{
+"field": "F05",
+"id": "PROC-gate-boundary-audit (playbook §6: boundary audit and dated snapshot before every gate G0–G7) / template §6.3, MK-15 / IPS G3 re-confirmation",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 1–1.5 person-days."
+},
+{
+"field": "F05",
+"id": "PROC-PR-template MDR checklist (playbook §5) and the plan §13 Kritisk-Studie trigger for functions on the non-negotiables or a tripwire",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "WP19-T09 study risk file (ISO 14971-style) / RDR-01 'Lifecycle records' (IEC 62304 mapping) / LMV reply #6",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 1.5–2 person-days."
+},
+{
+"field": "F05",
+"id": "WP19-T11 (copy the Läkemedelsverket reply into docs/evidence/)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "PROC-prior-practice (the PI group's earlier digital sleep and self-care trials; the huvudman's own MDR qualification routine or advisory service)",
+"proposal": "confirm-fact",
+"who": "PI; huvudman research support (KTA / KI)",
+"effort": "About 1–2 person-days if a precedent or house format exists."
+},
+{
+"field": "F05",
+"id": "WP10-T05 per-item MDR boundary tests in content/afa-20260248/CONTENT-DESIGN.md (checklist, goal catalogue, SMS templates)",
+"proposal": "keep",
+"who": "PI (content approval)",
+"effort": "0 here (enables the memo saving)."
+},
+{
+"field": "F05",
+"id": "Template K-16 / MK-21 (notice to people not included is neutral, with no health verdict) / RDR-12 / eligibility SOP",
+"proposal": "keep",
+"who": "PI",
+"effort": "0 (moves a rule; removes one memo field)."
+},
+{
+"field": "F05",
+"id": "RDR-17 / REQ-INT-006 / IPS F-06 (personal goal: catalogue choice, static echo, never evaluated)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "RDR-09 pt 5 / contingency RDR-09b (automated, arm-identical reminders decided at G4 from pilot data)",
+"proposal": "defer",
+"who": "PI (at G4)",
+"effort": "0"
+},
+{
+"field": "F05",
+"id": "Q-30 PAUS keyword / RDR-04 STOPP normalisation / IPS §2 'only content parsing' sentence / F-20, F-21",
+"proposal": "robust-design",
+"who": "PI (Q-30 at G2)",
+"effort": "About 0.5 person-day (avoids an IPS re-approval and CHG if PAUS is adopted after v1.0)."
+},
+{
+"field": "F05",
+"id": "Q-08 / JF-01 coupling with the memo ('By whom?' MK-05c, T-09, MK-11, §5 Recital 19 row)",
+"proposal": "robust-design",
+"who": "PI; lawyer for JF-01 (already commissioned at G0)",
+"effort": "About 0.5 person-day of late rework avoided."
+},
+{
+"field": "F05",
+"id": "RDR-01 area list (DEV) / template §1.4 and §7.1 / G0 pack FH-06 and risk table / matrix rule 7 / tests/lib/trace.ts RDR01_AREAS",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "RDR-14 pt 1; Q-11 (strata, block sizes, max_t0_to_allocation_days); REQ-RND-008; REQ-RND-009; F-18; WP14-T06",
+"proposal": "robust-design",
+"who": "PI with the list generator (G4 entry)",
+"effort": "About 1 developer day for the age band, and 1–1.5 more if the plan chooses 'ALL'."
+},
+{
+"field": "F06",
+"id": "RDR-14 pt 2; Q-11 (roles); Q-28 (KTA part); plan §3 rows 'Randomisation statistician (unblinded)' and 'Trial statistician (blinded)'; G4 'Randomisation statistician's randomisation plan'; G5 'Allocation list hash in the TMF'",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0 developer days. Avoids funding a second statistician the budget does not contain (about 3–5 person-days over the trial)."
+},
+{
+"field": "F06",
+"id": "RDR-14 pts 3–5; REQ-RND-001; REQ-RND-002; REQ-RND-003; REQ-RND-004; REQ-RND-005; I-07; RSK-07; G5 (list hash, staging OQ, two-person activation); WP14-T01…T04",
+"proposal": "simplify",
+"who": "owner (non-negotiable I-07); PI",
+"effort": "About 0.5–1 developer day."
+},
+{
+"field": "F06",
+"id": "RDR-14 pt 4 ('baseline is repeated'); REQ-RND-003; REQ-ASM-003; plan §8.1 sched.assessment_event (one per participant and timepoint)",
+"proposal": "robust-design",
+"who": "PI (protocol rule)",
+"effort": "0. It adds about 0.5 developer day and avoids a schema change in the middle of the RCT."
+},
+{
+"field": "F06",
+"id": "RDR-14 pt 6; REQ-RND-006; WP14-T05; REQ-OPS-012 and WP20-T01 (monthly allocation reconciliation); RDR-14 residual risk; DPIA input",
+"proposal": "simplify",
+"who": "PI; owner (runbook)",
+"effort": "About 1–2 person-days of operator and list-generator time."
+},
+{
+"field": "F06",
+"id": "REQ-RND-007",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "RDR-14 pt 7; RDR-21 pt 11 (a)/(b); REQ-ENR-006; JF-15 (d); JF-22 (c); WP19-T06/T07 (option (b) notice and consent text)",
+"proposal": "robust-design",
+"who": "PI (protocol exclusion criterion); controller (instance choice, Q-02)",
+"effort": "About 3 developer days plus about 1–2 days of legal and agreement work."
+},
+{
+"field": "F06",
+"id": "WP20-T07 (pilot avställning before G5); JF-19; REQ-ENR-006; RDR-18 pt 7",
+"proposal": "robust-design",
+"who": "controller's arkivansvarig with the PI (G4 archive plan)",
+"effort": "0. It prevents an unplanned loss of the lookup."
+},
+{
+"field": "F06",
+"id": "RDR-03 pt 1; RDR-03 pt 3; REQ-SCH-001; REQ-SCH-008 (crossover date fixed at allocation); SRC-APP-18",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "RDR-03 pt 2(c); REQ-SCH-008 (hold/postpone, 7-day pre-start worklist); F-19; ProtocolConfig max_crossover_postponement_days; REQ-SCH-009 (overlap validation after maximum postponement); WP09-T06",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "About 0.5–1 developer day (one action instead of separate hold and postpone)."
+},
+{
+"field": "F06",
+"id": "RDR-03 pt 2(d); REQ-SCH-018; F-29; WP09-T08; plan §13 'Applying an amendment to active participants'",
+"proposal": "defer",
+"who": "PI (policy); owner",
+"effort": "About 3–4 developer days if never triggered."
+},
+{
+"field": "F06",
+"id": "REQ-INT-012; RDR-10 pt 4; REQ-INT-002 (pages render only the frozen release); I-09",
+"proposal": "robust-design",
+"who": "owner; PI (approves crisis-block versions)",
+"effort": "0. It adds about 0.5–1 developer day, and it is what makes deferring WP09-T08 safe."
+},
+{
+"field": "F06",
+"id": "RDR-03 pt 2 (exposure history); REQ-INT-002; I-09; REQ-DAT-002 (release-exposure history); REQ-ASM-004; RC-24",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "REQ-DOC-007; WP18-T05 (release notes generated from CHG records); GC gate 'CONSORT item-10 change log'",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 1 developer day."
+},
+{
+"field": "F06",
+"id": "RDR-09 pts 1–4; REQ-ASM-006 (re-sends); F-13; WP13-T04; IPS §2 tier-B list; plan §8.1 dedupe key asm:<participant>:<timepoint>:<send_no>",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "If B is chosen: about 2–3 developer days and about 5–10 coordinator person-days over 2028–2029."
+},
+{
+"field": "F06",
+"id": "RDR-09 pt 5 (RDR-09b contingency); G4 'RDR-09b decision taken from pilot data'",
+"proposal": "defer",
+"who": "PI; owner (non-negotiable)",
+"effort": "0 now (already deferred). If option B is chosen, no RDR-09b drafting is needed."
+},
+{
+"field": "F06",
+"id": "RSK-18; RDR-09 pt 6; REQ-ASM-009; Q-10 (T2–T4 birth-year check); F-26; WP13-T06; REQ-ASM-006 (number confirmed before each follow-up window); RDR-15 pt 3 ('Avsluta deltagande' link with no one-time code)",
+"proposal": "defer",
+"who": "PI (G4)",
+"effort": "About 3–5 coordinator person-days, because the routine per-window confirmation goes. F-26's 2–3 developer days move from G3 to G4 scope; they do not disappear."
+},
+{
+"field": "F06",
+"id": "Q-12 (1) and (3); REQ-SCH-009; REQ-ASM-008 (T1b); REQ-STU-001 (ProtocolConfig anchors, windows, shortened-T4 cut-off); REQ-ASM-007 (sickness-absence recall periods tile the timepoints)",
+"proposal": "robust-design",
+"who": "PI",
+"effort": "About 1 analysis day."
+},
+{
+"field": "F06",
+"id": "Q-12 (2)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "If the answer is T0 and T1 only, about 2 days of pilot-scope build and qualification before G3."
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 1; REQ-DAT-001; WP16-T01",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 2; REQ-DAT-002 (long format, day offsets, codebook); REQ-DAT-009",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 3; REQ-DAT-003; WP16-T03; RDR-18 pt 11 row 24; gallringsframställan row M; G7 'Final export and key file receipted'",
+"proposal": "cut",
+"who": "controller; owner",
+"effort": "About 0.5–1 developer day and one archive record type."
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 4; REQ-DAT-004; WP16-T02; WP16-T08 (known-arms separation test); RSK-12; RDR-20 ('days since own programme start')",
+"proposal": "simplify",
+"who": "PI with the trial statistician",
+"effort": "About 1.5–2 developer days."
+},
+{
+"field": "F06",
+"id": "Q-34; G4 'Unblinding plan recorded'; SPIRIT 2025 items 24a and 24c",
+"proposal": "assume-default",
+"who": "PI and the trial statistician (only if they object)",
+"effort": "0 developer days. It brings the primary analysis forward by about a year and removes one decision meeting."
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 5; REQ-DAT-013; F-28; G2/G3 operational adherence and feasibility definition; WP18-T06 (pilot technical validation report, progression metrics)",
+"proposal": "keep",
+"who": "PI (definition at G3)",
+"effort": "About 0.5 day."
+},
+{
+"field": "F06",
+"id": "RDR-18 pt 6; REQ-DAT-006; WP16-T05; G6 'T1 lock export … lock dump'; G7 final lock; gallringsframställan row I; samrådsunderlag SQ-07",
+"proposal": "simplify",
+"who": "controller (authorised representative); PI",
+"effort": "About 1–2 developer days plus the archive handling of row I."
+},
+{
+"field": "F06",
+"id": "REQ-DAT-005; WP16-T04; F-22; REQ-ELG-003; REQ-ENR-005 (coded CONSORT counts of prospects who do not enrol)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "About 1–1.5 developer days."
+},
+{
+"field": "F06",
+"id": "REQ-FBK-007; WP11-T05",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1–2 developer days."
+},
+{
+"field": "F06",
+"id": "REQ-DAT-010; RDR-18 pt 10",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "REQ-DEV-001; REQ-DEV-002; REQ-DEV-003; plan §8.1 deviation kinds; WP12-T06",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "REQ-OPS-012 (daily dispatch, weekly deviation review, monthly reconciliation, monthly recruitment check, STOPP/pause rates); WP20-T01; WP20-T05; REQ-DEV-004 (monthly eligibility audit); WP20-T08 (incident log reviewed weekly)",
+"proposal": "simplify",
+"who": "PI; owner (runbooks)",
+"effort": "About 5–8 person-days of PI, data-manager and coordinator time."
+},
+{
+"field": "F06",
+"id": "REQ-GOV-002; I-02; RC-23; G5 'Trial registered, and the registry-ID gate active'",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "Q-18 (registry, pilot registration, data-sharing statement, IPD access, PPI, dissemination); G2/G3 'Pilot registered'; G4 'Complete RCT registry entry'",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "About 1–2 days of analysis and drafting."
+},
+{
+"field": "F06",
+"id": "REQ-GOV-012 (departures from the approved application); RDR-22 pt 5",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "W-24; SRC-GUIDE-08 (WHO TRDS version)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 0.5–1 person-day across the gates."
+},
+{
+"field": "F06",
+"id": "W-30; W-26",
+"proposal": "cut",
+"who": "nobody",
+"effort": "About 0.5 person-day."
+},
+{
+"field": "F06",
+"id": "W-25; Q-20 (results-posting duties, slutrapport deadline)",
+"proposal": "cut",
+"who": "PI / Afa grant officer (governance field)",
+"effort": "About 0.5 day."
+},
+{
+"field": "F06",
+"id": "PROC-reporting-guideline-selection (plan §14 phase C; RDR-18 pt 4 'Reporting and protocol standards'; RDR-03 pt 2 TREND note; RDR-14 pt 6 CONSORT-C items; RDR-20; SRC-GUIDE-05, -06, -07, -14, -15; CONSORT-EHEALTH crosswalk)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 2–3 person-days of drafting and upkeep."
+},
+{
+"field": "F06",
+"id": "PROC-guideline-VER (REQ-DOC-005 applied to SRC-GUIDE-05, -06, -07, -08, -14, -15; WP19-T01; verification/source-verification-checklist.md)",
+"proposal": "simplify",
+"who": "owner; PI",
+"effort": "About 2–3 person-days of verification by a named human."
+},
+{
+"field": "F06",
+"id": "PROC-SAP-handoff (G4: SAP estimands incl. post-crossover, withdrawal-by-arm sensitivity analysis, harms-ascertainment note; plan §14 phase C 'SAP hand-off notes'; G5 'Export validated on pilot data')",
+"proposal": "simplify",
+"who": "PI with the trial statistician",
+"effort": "About 1 person-day of gate upkeep."
+},
+{
+"field": "F06",
+"id": "RDR-20; Q-05; RSK-08; G2 'Primary-outcome definition settled'",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "Q-32; REQ-ASM-007 (optional arm-neutral adverse-events set at T1/T1b)",
+"proposal": "robust-design",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "Q-33; REQ-ASM-006 (phone mode); plan §8.1 resp.submission mode/entered_by",
+"proposal": "defer",
+"who": "PI",
+"effort": "About 1–2 developer days if phone collection is never adopted."
+},
+{
+"field": "F06",
+"id": "RSK-21; REQ-OPS-012 (STOPP and pause rates by phase and arm); WP20-T01; WP18-T06 (pilot rates by phase)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1.5–2 person-days of operations over enrolment."
+},
+{
+"field": "F06",
+"id": "RSK-22; REQ-OPS-012 (monthly recruitment-rate check with decision rule); G4 escalation decision; ProtocolConfig shortened-T4 cut-off",
+"proposal": "simplify",
+"who": "PI",
+"effort": "About 1 person-day."
+},
+{
+"field": "F06",
+"id": "Q-35 (seasonal recruitment, July enrolment pause)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "About 0.5 day of analysis."
+},
+{
+"field": "F06",
+"id": "RSK-14",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "Q-28 (REDCap API part; KTA part folded into Q-11)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "About 0.5 day."
+},
+{
+"field": "F06",
+"id": "Q-16 (trial-method parts: a meaningful 16–17 share; age-band stratum; CONSORT-C age-group reporting)",
+"proposal": "cut",
+"who": "PI (recruitment field)",
+"effort": "About 0.5 day."
+},
+{
+"field": "F06",
+"id": "JF-22 (a), (d); RDR-18 pt 13",
+"proposal": "confirm-fact",
+"who": "PI; huvudman research office or registrator",
+"effort": "About 1 day of legal analysis."
+},
+{
+"field": "F06",
+"id": "WP14-T03; REQ-SCH-001; RDR-14 pt 4 (arm-specific frozen allocation notices)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F06",
+"id": "REQ-SCH-015 (time-travel run, ≥160 synthetic participants); REQ-OPS-007 (load test at 160 sends/min, webhook burst, 80 concurrent pages); G5",
+"proposal": "simplify",
+"who": "owner (V&V field)",
+"effort": "About 0.5 developer day."
+},
+{
+"field": "F07",
+"id": "JF-09 (a), (e); RDR-21 pt 9",
+"proposal": "robust-design",
+"who": "nobody for the design; the controller applies its own classification",
+"effort": "1–2 person-days (lawyer brief, review, follow-up) plus one paid opinion section"
+},
+{
+"field": "F07",
+"id": "JF-09 (b); G0 criterion 17 (Klara's NIS2 statement); KP-07 (NIS2 half)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "about 0.25 person-day, and one G0 dependency fewer"
+},
+{
+"field": "F07",
+"id": "JF-09 (c); Q-27 (a); G0 criterion 17 (supply-chain assessment); WP19-T05 (annex)",
+"proposal": "assume-default",
+"who": "huvudman DPO / information-security function (signs); owner prepares the pack",
+"effort": "2–3 person-days"
+},
+{
+"field": "F07",
+"id": "JF-09 (d); Q-27 (b); REQ-OPS-008 (deadline part); WP05-T09",
+"proposal": "assume-default",
+"who": "huvudman DPO (confirms the PUB-avtal figure)",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F07",
+"id": "JF-14 (a), (b), (c), (e); RDR-21 pt 4; RSK-19",
+"proposal": "robust-design",
+"who": "owner drafts; huvudman DPO accepts in the DPA",
+"effort": "2–3 person-days plus one paid opinion section (shared with F02 and F03; count once)"
+},
+{
+"field": "F07",
+"id": "JF-14 (d), (f); gallringsframställan row H (backup part)",
+"proposal": "cut",
+"who": "nobody (primary text); archive confirms in the samråd",
+"effort": "0.5–1 person-day plus a shorter samråd"
+},
+{
+"field": "F07",
+"id": "Q-17 (a) (Object Lock period)",
+"proposal": "assume-default",
+"who": "owner; huvudman DPO (objection only)",
+"effort": "0.5 person-day"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 1 (VM hosting); Q-04 (hosting); BL-40; G0 criterion 9",
+"proposal": "confirm-fact",
+"who": "Klara Psykiatri",
+"effort": "1–2 person-days"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 1 (backups at a second provider; no US-HQ provider); Q-04 (backup); W-16",
+"proposal": "keep",
+"who": "owner; Region information security only if it wants a different arrangement",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 2; BL-39; Q-04 (46elks contract status)",
+"proposal": "confirm-fact",
+"who": "46elks",
+"effort": "0 here (the analysis sits in F08)"
+},
+{
+"field": "F07",
+"id": "Q-04 (second SMS provider); RSK-10; REQ-SCH-014",
+"proposal": "defer",
+"who": "owner; controller (authorisation)",
+"effort": "1–2 person-days (counted in F08)"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 3 (OSL outsourcing, design side); JF-02 (i)–(iv) design impact",
+"proposal": "robust-design",
+"who": "huvudman DPO",
+"effort": "about 1 person-day (no separate fallback design)"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 5; JF-08",
+"proposal": "confirm-fact",
+"who": "procurement (Region)",
+"effort": "1 person-day"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 6; REQ-PRV-001; REQ-PRV-008; WP05-T13; RSK-17 (DNS and sender verification)",
+"proposal": "keep",
+"who": "owner; registrant per Q-24",
+"effort": "0.25–0.5 person-day"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 7 (keys next to data)",
+"proposal": "keep",
+"who": "owner; controller accepts in the DPIA",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 8 (46elks account controls)",
+"proposal": "simplify",
+"who": "owner / Klara operator",
+"effort": "about 0.5 person-day over the conduct period"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 10; RSK-20; Q-24 (domains, number, continuity)",
+"proposal": "keep",
+"who": "Klara Psykiatri / controller",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RDR-21 pt 11; REQ-ENR-006; Q-02 (instance count)",
+"proposal": "simplify",
+"who": "PI / huvudman (Q-02)",
+"effort": "2–3 person-days (counted in F01, F02 and F06)"
+},
+{
+"field": "F07",
+"id": "RDR-21 pts 12–13 (utlån; archive clauses)",
+"proposal": "keep",
+"who": "archive",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RDR-19 pts 1–4, 6–9; I-03; I-04; I-08; I-12; REQ-SEC-001; REQ-SEC-002; REQ-SEC-013; REQ-SEC-014; WP02-T01…T04",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RDR-19 pt 5; I-05; REQ-MDR-001 (proof method); REQ-DAT-001 (export-grants test); REQ-RND-008",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 1–1.5 developer days (counted in F05)"
+},
+{
+"field": "F07",
+"id": "ADR kill criterion 2027-02-19 (RDR-19 kill clause)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "I-01; I-02; I-06; I-07; I-09; I-10; I-11",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-003; REQ-SEC-005; REQ-GOV-008; REQ-OPS-006; §7.7; G0 'Egenvård dev host off the internet'",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-004; REQ-SEC-011; WP02-T06; §7.6 re-authentication; §7.8 Idura row; RDR-05 pt 8 / JF-01 (h) (link only)",
+"proposal": "simplify",
+"who": "owner; huvudman infosec only if it requires eID for staff",
+"effort": "2–3 person-days (Idura port and tests, tenant contract, sub-processor registration)"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-011 (attempt limits); MCFFS 2026:11 4 kap. 15 §",
+"proposal": "assume-default",
+"who": "owner",
+"effort": "about 0.25 person-day compared with a two-person unlock"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-006; WP02-T07",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-007; WP02-T08; WP02-T09",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-012; RDR-15 pt 5; WP02-T05; WP02-T10; Q-36 (crypto part); W-05",
+"proposal": "simplify",
+"who": "owner; huvudman DPO informed (RDR-15 controller signatory)",
+"effort": "5–8 person-days (counted in F02)"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-008; WP01-T01…T08; G1 (audit, CI)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "0.5–1 person-day"
+},
+{
+"field": "F07",
+"id": "REQ-SEC-009; REQ-SEC-010; WP18-T03; Q-22 (pen-test part); Q-25; §7.7",
+"proposal": "simplify",
+"who": "PI / Klara (funding, Q-22); Region infosec (if its terms require more)",
+"effort": "3–5 external days plus 1–2 owner days (one external test fewer)"
+},
+{
+"field": "F07",
+"id": "REQ-AUD-001; REQ-AUD-003; REQ-AUD-005; REQ-AUD-006; WP05-T11",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-AUD-002; REQ-AUD-004",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 1 person-day"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-001; REQ-OPS-003; REQ-OPS-005; REQ-SCH-012; WP05-T01; WP05-T03…T06; RSK-03 (ops part)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "WP05-T05 (watchdog re-run list); RDR-03; RSK-03",
+"proposal": "robust-design",
+"who": "owner",
+"effort": "0 (adds about 0.25 person-day)"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-002; REQ-OPS-011; WP05-T02; WP05-T10; WP05-T12; G3 'PITR drills on staging and prod'; G5 'second restore drill'",
+"proposal": "simplify",
+"who": "owner",
+"effort": "1–2 person-days"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-004; WP20-T02; WP01-T06; RSK-11; G6 'no runtime major upgrade after G5'",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-007; WP18-T04; G5 'load test'",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 1 person-day"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-008; WP05-T09; WP19-T10 (runbooks and breach procedure)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "2–3 person-days"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-009; REQ-OPS-012; WP20-T01; WP20-T05",
+"proposal": "keep",
+"who": "owner / Klara operator; PI for deviations",
+"effort": "0.5 person-day (reuse)"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-010",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-013; WP20-T06",
+"proposal": "simplify",
+"who": "archive",
+"effort": "0.5–1 person-day (counted in F03)"
+},
+{
+"field": "F07",
+"id": "REQ-OPS-014; WP20-T08",
+"proposal": "keep",
+"who": "Klara operator",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "WP05-T07 (provisioning); MCFFS 2026:11 4 kap. 17 §, 23 §, 29 §",
+"proposal": "keep",
+"who": "owner",
+"effort": "0 (adds about 0.5–1 person-day)"
+},
+{
+"field": "F07",
+"id": "Technical-log retention: gallringsframställan row G (G-08); REQ-PRV-003; REQ-PRV-006; MCFFS 2026:11 4 kap. 21–22 §§",
+"proposal": "robust-design",
+"who": "owner; archive (G-08)",
+"effort": "0 (adds about 0.25 person-day)"
+},
+{
+"field": "F07",
+"id": "Q-23; WP20-T03; G5 'signed summer rota'",
+"proposal": "confirm-fact",
+"who": "Klara Psykiatri; owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "WP20-T04; G7 (close-out: deletion at the processor, destruction record, decommissioning)",
+"proposal": "keep",
+"who": "archive; controller",
+"effort": "0.5 person-day"
+},
+{
+"field": "F07",
+"id": "Q-26; RSK-15 (KMS/HSM part); M-DPIA",
+"proposal": "assume-default",
+"who": "owner; huvudman DPO (DPIA)",
+"effort": "1–2 person-days (partly counted in F02)"
+},
+{
+"field": "F07",
+"id": "Q-22",
+"proposal": "confirm-fact",
+"who": "PI; Klara Psykiatri",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "W-13; SRC-LAW-13 (verification status)",
+"proposal": "cut",
+"who": "nobody (a named human for VER)",
+"effort": "0.5 person-day"
+},
+{
+"field": "F07",
+"id": "W-19",
+"proposal": "defer",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "W-22; W-23",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "W-02",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "RSK-16",
+"proposal": "simplify",
+"who": "Klara Psykiatri",
+"effort": "about 0.5 person-day"
+},
+{
+"field": "F07",
+"id": "RSK-23",
+"proposal": "simplify",
+"who": "owner",
+"effort": "1–2 person-days (if the option would otherwise have been built)"
+},
+{
+"field": "F07",
+"id": "RSK-24 (hosting fallback); ADR revisit trigger 'controller requires region/KI hosting'",
+"proposal": "robust-design",
+"who": "archive; huvudman",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "G0 (security and ops criteria: hosting chosen, supply-chain assessment, Klara NIS2 statement, domains and number, Egenvård dev host offline)",
+"proposal": "simplify",
+"who": "Klara Psykiatri; huvudman DPO",
+"effort": "counted in the items above"
+},
+{
+"field": "F07",
+"id": "G1 (CI green on a single lockfile, blocking audit, branch protection with enforce_admins, guards live)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "G3 (ops criteria: PITR drills on staging and prod, monitoring and dead-man live, MFA enrolled, DPA, annex, hosting and backup contracts signed)",
+"proposal": "simplify",
+"who": "owner; controller",
+"effort": "counted in the items above"
+},
+{
+"field": "F07",
+"id": "G5 (ops criteria: pen-test highs closed, load test, second restore drill, signed rota)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "counted in the items above"
+},
+{
+"field": "F07",
+"id": "PROC-change-control (plan §13; REQ-GOV-006; Kritisk-Studie triggers for sub-processors and storage; archive check)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "PROC-emergency-security-path (plan §13); MCFFS 2026:11 4 kap. 31 §",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "PROC-key-ceremony-and-rotation (WP02 Human, WP05 Human, §7.6); RSK-07 residual",
+"proposal": "simplify",
+"who": "owner; Klara Psykiatri (holders); huvudman DPO (informed; holds the sealed copy)",
+"effort": "about 1 person-day net (no scheduled rotation, no staging ceremony; escrow adds about 0.5 person-day)"
+},
+{
+"field": "F07",
+"id": "PROC-two-person-actions (§7.6; WP06-T04 primitive)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "PROC-ops-calendar-and-access-review",
+"proposal": "keep",
+"who": "Klara operator",
+"effort": "0.5 person-day (reuse)"
+},
+{
+"field": "F07",
+"id": "MCFFS 2026:11 4 kap. 18 § (e-legitimation for external services); RDR-12; Q-10",
+"proposal": "assume-default",
+"who": "owner drafts; controller accepts",
+"effort": "0 (adds about 0.25 person-day; pre-empts a flow-down finding)"
+},
+{
+"field": "F07",
+"id": "MCFFS 2026:11 4 kap. 24 § (malware protection)",
+"proposal": "assume-default",
+"who": "owner; controller (flow-down)",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "MCFFS 2026:11 4 kap. 6 § p.1 and 10 § (operating documentation)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "about 0.5 person-day compared with a separate document"
+},
+{
+"field": "F07",
+"id": "§7.8 alert e-mail relay (SMTP) and push monitor",
+"proposal": "assume-default",
+"who": "owner; huvudman DPO (sub-processor list)",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "§7.6 ALTCHA (RCT interest page)",
+"proposal": "defer",
+"who": "PI (Q-16); owner",
+"effort": "0.5–1 person-day if ALTCHA is not needed"
+},
+{
+"field": "F07",
+"id": "Staff endpoint and export-landing policy (§7.1 'IP-allowlist optional')",
+"proposal": "confirm-fact",
+"who": "controller information-security function",
+"effort": "0"
+},
+{
+"field": "F07",
+"id": "§7.7 'Claude Code sessions never touch staging secrets or prod'; Q-25",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "JF-16 (a)(b)(c)(f); RDR-21 pt 2 (contract route); BL-39",
+"proposal": "huvudman-decision",
+"who": "46elks; controller signatory (after DPO); procurement / KI IT",
+"effort": "≈2–4 lawyer-days; avoids a late switch (≈5–10 pd)"
+},
+{
+"field": "F08",
+"id": "PROC-controller-SMS-service (new)",
+"proposal": "confirm-fact",
+"who": "KI IT; Region procurement",
+"effort": "Up to the whole 46elks Art. 28 track if it qualifies; otherwise 0"
+},
+{
+"field": "F08",
+"id": "JF-16 (d); RDR-21 pt 8 (inbound bodies)",
+"proposal": "robust-design",
+"who": "46elks; DPO; archive (row J)",
+"effort": "≈0.5–1 lawyer-day (adds ≈0.5 pd build, counted in F02)"
+},
+{
+"field": "F08",
+"id": "JF-16 (e); JF-02 (iii); G0 criterion 3 (46elks part)",
+"proposal": "robust-design",
+"who": "controller DPO / legal",
+"effort": "≈1 lawyer-day"
+},
+{
+"field": "F08",
+"id": "JF-16 (g); WP03-T10",
+"proposal": "robust-design",
+"who": "46elks",
+"effort": "≈0.5 pd + ≈0.5 lawyer-day"
+},
+{
+"field": "F08",
+"id": "JF-18 (b); Q-38 (SMS part)",
+"proposal": "robust-design",
+"who": "archive (registrator)",
+"effort": "≈0.5 lawyer-day"
+},
+{
+"field": "F08",
+"id": "RDR-21 pt 2 (second provider); REQ-SCH-014; Q-04 (SMS); RSK-10; GB-32",
+"proposal": "simplify",
+"who": "controller; procurement; owner",
+"effort": "≈1–2 pd + vetting"
+},
+{
+"field": "F08",
+"id": "RDR-21 pt 8 (LEK retention); G3 criterion \"46elks LEK status confirmed\"",
+"proposal": "simplify",
+"who": "46elks",
+"effort": "≈0.5–1 pd"
+},
+{
+"field": "F08",
+"id": "Egenvård R13 control 1 vs reconciliation; RDR-21 pt 8 (history retention setting) (new)",
+"proposal": "robust-design",
+"who": "46elks; DPO",
+"effort": "0; removes a contradiction"
+},
+{
+"field": "F08",
+"id": "RDR-21 pt 10; Q-24; RSK-20; G0 \"number ordered\"",
+"proposal": "assume-default",
+"who": "owner; procurement",
+"effort": "0; ends the debate"
+},
+{
+"field": "F08",
+"id": "Q-14; REQ-INT-005; WP09-T05",
+"proposal": "robust-design",
+"who": "PI (co-design)",
+"effort": "Unblocks WP09"
+},
+{
+"field": "F08",
+"id": "Q-30; RSK-21; REQ-WDR-002 footer; REQ-INT-009 STOPP footer",
+"proposal": "huvudman-decision",
+"who": "PI (EPM wording)",
+"effort": "≈0.5–1 pd"
+},
+{
+"field": "F08",
+"id": "Q-23; WP05-T04; REQ-OPS-012 (daily check); §9 `dispatch_alarm`; IPS F-30",
+"proposal": "simplify",
+"who": "PI (accepts the deviation risk); owner",
+"effort": "≈0.25 pd build; ≈15–30 pd standby and records"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 1; REQ-SCH-001; WP09-T01; REQ-INT-002; I-09",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 2(a)–(c); REQ-SCH-002; WP09-T02; IPS §2",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 2(d); REQ-SCH-018; WP09-T08; F-29",
+"proposal": "defer",
+"who": "PI (policy); owner",
+"effort": "≈2–3 pd (pilot); possibly never"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 3; REQ-SCH-008; WP09-T06; F-19",
+"proposal": "simplify",
+"who": "PI (Q-12(3))",
+"effort": "≈0.5–1 pd if never needed"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 4; REQ-SCH-003; REQ-SCH-006; WP03-T05; WP03-T09; WP09-T03",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.5 pd"
+},
+{
+"field": "F08",
+"id": "RDR-04 receipt timing vs RDR-03 pt 4; WP12-T05; F-09; F-21 (timing)",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0 (removes an internal contradiction)"
+},
+{
+"field": "F08",
+"id": "RDR-03 pt 5 dispatch; REQ-SCH-004/005/007; §8.4; I-06; I-10; WP03-T02/T03/T08; RSK-03; RSK-04",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈1.5–2 pd"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-017; WP03-T04",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈2 pd"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-013; WP03-T06; WP03 Human (query parameters, HTTP Basic, inbound id); key-custody \"whendelivered HMAC key\"",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈1 pd, one key, two Human tasks"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-016",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.1 pd; one decision"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-011",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0 (adds ≈0.25 pd)"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-009; REQ-ASM-008",
+"proposal": "robust-design",
+"who": "PI",
+"effort": "Unblocks WP09"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-010; F-04; WP09-T04",
+"proposal": "simplify",
+"who": "PI (co-design)",
+"effort": "≈0.5 pd + one WCAG page"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-012; WP05-T03",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "REQ-SCH-015; WP09-T07; WP05-T08; G5 (time-travel)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈1.5–2.5 pd"
+},
+{
+"field": "F08",
+"id": "REQ-INT-009; WP10-T03; WP03-T07; SRC-APP-25",
+"proposal": "keep",
+"who": "46elks (price)",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "REQ-SAF-006; RDR-04 (inbound storage); WP03-T06 (inbound); WP12-T01; RSK-05",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.5–1 pd; smaller key-custody ADR"
+},
+{
+"field": "F08",
+"id": "REQ-WDR-009; RDR-15 pt 3 (multi-match); WP15-T03 (multi-match); REQ-CON-003",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈1.5 pd"
+},
+{
+"field": "F08",
+"id": "REQ-WDR-002; F-21; WP15-T03 (single match)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "Phone-number normalisation parity (REQ-WDR-002, REQ-SAF-006, REQ-CON-003; WP03 reuse of journalsystem `normalizePhoneNumber`) (new)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0 (adds ≈0.25 pd)"
+},
+{
+"field": "F08",
+"id": "REQ-WDR-006; WP15-T07",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RSK-18; REQ-ASM-006 (re-confirmation before each window and at T4); REQ-ASM-009; Q-10",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "≈5–8 pd coordinator time (with F-26)"
+},
+{
+"field": "F08",
+"id": "REQ-PRV-001; RC-10",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "REQ-PRV-007",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "REQ-PRV-008; WP05-T13",
+"proposal": "robust-design",
+"who": "PI",
+"effort": "≈0.5 pd"
+},
+{
+"field": "F08",
+"id": "REQ-OPS-001",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RSK-17; WP18-T09; G3 handset check",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "W-10 (SMS part)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "≈0.25 pd"
+},
+{
+"field": "F08",
+"id": "W-12; W-22; W-23; WP03 Human (sender-name assessment)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈1 pd"
+},
+{
+"field": "F08",
+"id": "PROC-46elks-account-controls (RDR-21 pt 8; plan §7.8; WP03 Human)",
+"proposal": "simplify",
+"who": "owner; 46elks (q.9)",
+"effort": "≈0.5 pd over the project"
+},
+{
+"field": "F08",
+"id": "PROC-letter-A (correspondence §A)",
+"proposal": "confirm-fact",
+"who": "owner; 46elks",
+"effort": "Enables ≈4–6 lawyer-days saved and avoids a late switch"
+},
+{
+"field": "F08",
+"id": "G0 criterion (Q-27(a), SMS part); Q-27(b)",
+"proposal": "simplify",
+"who": "controller (information security)",
+"effort": "≈0.5–1 pd"
+},
+{
+"field": "F08",
+"id": "M1 golden path (SMS part)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RDR-05 pt 2; REQ-FBK-002 (dispatch)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "RDR-09 pts 1, 3 (dispatch); REQ-ASM-006 (re-sends); F-13",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "Plan §9 message purposes; §8.1 dedupe keys; F-17",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F08",
+"id": "WP05-T09 (SMS-outage runbook): inbound re-ingest (new)",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "0 (adds ≈0.5 pd)"
+},
+{
+"field": "F08",
+"id": "WP05-T07 provisioning; REQ-OPS-003 health (time sync) (new)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0 (adds ≈0.1 pd)"
+},
+{
+"field": "F08",
+"id": "REQ-OPS-012 (STOPP and pause rates by phase and arm); RSK-21",
+"proposal": "simplify",
+"who": "PI",
+"effort": "Counted in F06"
+},
+{
+"field": "F09",
+"id": "JF-12 (a, c, e)",
+"proposal": "assume-default",
+"who": "nobody (Digg on file); named human VERs SRC-LAW-06",
+"effort": "1–2 lawyer days, 0.5 owner day, no staff-web audit scope (1–2 days)"
+},
+{
+"field": "F09",
+"id": "JF-12 (b) / Q-15 (statement publisher and location)",
+"proposal": "robust-design",
+"who": "controller web/accessibility function",
+"effort": "≈1 lawyer day; no feedback form on the study host (≈2 days); no dependency on the controller's web team for re-dates"
+},
+{
+"field": "F09",
+"id": "JF-12 (d) / Q-15 (Swedish only)",
+"proposal": "assume-default",
+"who": "PI (protocol); EPM decides",
+"effort": "≈1 lawyer day; no multilingual scaffolding"
+},
+{
+"field": "F09",
+"id": "REQ-ACC-001 (build level) / W-11 / RC-21 / EN 301 549 V3.2.1 vs V4.1.1",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "0.5–1 day; no audit re-scope"
+},
+{
+"field": "F09",
+"id": "REQ-ACC-001 (external audit) / WP17 Human / G3 accessibility criterion / Q-22 / G0 pack GB-16 / system description row Tillgänglighet and SB-44",
+"proposal": "simplify",
+"who": "owner (plan); controller accessibility function (policy); PI approves wording",
+"effort": "2–4 person-days plus the external fee (market range unverified); one item off the G3 critical path"
+},
+{
+"field": "F09",
+"id": "REQ-ACC-002 / WP17-T03 (statement)",
+"proposal": "simplify",
+"who": "controller web/accessibility function",
+"effort": "1–2 days"
+},
+{
+"field": "F09",
+"id": "REQ-ACC-003 / Q-15 (language policy)",
+"proposal": "simplify",
+"who": "PI with focus group",
+"effort": "≈1 day"
+},
+{
+"field": "F09",
+"id": "W-10",
+"proposal": "simplify",
+"who": "owner (15-minute check)",
+"effort": "≈0.5 day"
+},
+{
+"field": "F09",
+"id": "WP17-T01",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "WP17-T02 (manual checklist)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "≈0.5 day"
+},
+{
+"field": "F09",
+"id": "REQ-ACC-001 (scope: staff web) / Digg kap. 6",
+"proposal": "assume-default",
+"who": "owner records; nobody",
+"effort": "1–2 days (no staff-web audit scope)"
+},
+{
+"field": "F09",
+"id": "JF-10 (a, b, e, f) / Q-16 (ad targeting, minors, TTPA)",
+"proposal": "assume-default",
+"who": "PI (ad pack); EPM reviews",
+"effort": "2–3 lawyer days + ≈1 owner day"
+},
+{
+"field": "F09",
+"id": "RDR-12 pt 9 / RDR-22 pt 5 / Q-16 (paid-ad target age)",
+"proposal": "huvudman-decision",
+"who": "PI for the forskningshuvudman; statistician input",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "JF-10 (c, d)",
+"proposal": "confirm-fact",
+"who": "controller DPO",
+"effort": "1–2 lawyer days"
+},
+{
+"field": "F09",
+"id": "JF-10 (g) / W-07 / G4 ad criteria",
+"proposal": "defer",
+"who": "PI; controller communications function",
+"effort": "1–2 days (fewer or no platforms)"
+},
+{
+"field": "F09",
+"id": "Q-16 (whether paid ads run at all)",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0 if ads run; 3–6 days of ad work plus 4–6 days of form if not"
+},
+{
+"field": "F09",
+"id": "Q-16 / RDR-12 pt 9 (ad rule set) / PROC-VER of SRC-LAW-14, SRC-LAW-26, SRC-GUIDE-11, -20, -21, -22 / WP19-T08 (DSA, TTPA sections)",
+"proposal": "simplify",
+"who": "owner (plan); PI signs checklist",
+"effort": "1–2 days of verification + ≈0.5 day of compendium"
+},
+{
+"field": "F09",
+"id": "Q-16 (incentives)",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.5 day"
+},
+{
+"field": "F09",
+"id": "Q-16 (16–17 share, fallback channels) / RSK-22",
+"proposal": "keep",
+"who": "PI; trial statistician",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "W-06",
+"proposal": "cut",
+"who": "nobody",
+"effort": "≈0.5 day"
+},
+{
+"field": "F09",
+"id": "W-16 (ad-tool part)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "≈0.25 day"
+},
+{
+"field": "F09",
+"id": "W-17",
+"proposal": "defer",
+"who": "controller DPO",
+"effort": "≈0.25 day if no ads"
+},
+{
+"field": "F09",
+"id": "REQ-ENR-001 / REQ-ENR-007 / RDR-12 pt 1 (pilot entry)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-ENR-002 / WP08-T07 / RDR-12 pt 1 (RCT interest form) / IPS F-14",
+"proposal": "robust-design",
+"who": "PI (G4); owner (F-14 wording before G2)",
+"effort": "4–6 person-days if no form"
+},
+{
+"field": "F09",
+"id": "RDR-21 pt 6 (recruitment-host build) / static study page / REQ-OPS-013 (public pages)",
+"proposal": "defer",
+"who": "controller communications function; PI",
+"effort": "2–3 days in the pilot; more if no ads at all"
+},
+{
+"field": "F09",
+"id": "RDR-21 pt 6 / §7.6 (host separation)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "Plan §7.6 Abuse / WP08-T07 (ALTCHA)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "1.5–2 person-days, one dependency, one CSP exception"
+},
+{
+"field": "F09",
+"id": "REQ-OPS-013 / WP20-T06 (web capture)",
+"proposal": "simplify",
+"who": "Regionarkivet (samråd); owner",
+"effort": "1–2 days (no synthetic-token harness), less ≈0.5 day for the WARC 1.1 tool"
+},
+{
+"field": "F09",
+"id": "REQ-CON-001 (youth variant) / RDR-13 pt 5 / G2 and G3 youth-text criteria",
+"proposal": "simplify",
+"who": "PI; EPM decides",
+"effort": "2–3 days plus lower CHG sync cost"
+},
+{
+"field": "F09",
+"id": "WP19-T07 (adult and youth privacy notices) / G2 draft-texts and G3 notices criteria",
+"proposal": "simplify",
+"who": "controller DPO (format); PI",
+"effort": "2–3 days"
+},
+{
+"field": "F09",
+"id": "RDR-06 pts 1–3, 5, 6 / REQ-INT-007 / WP04-T06",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "RDR-06 pt 4 (static encouraging copy)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "0.5–1 day"
+},
+{
+"field": "F09",
+"id": "REQ-INT-001 / -002 / -003 / WP04-T01",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-INT-004 / WP10-T01 / RDR-16",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-INT-005 / Q-14",
+"proposal": "defer",
+"who": "PI with focus group",
+"effort": "0 (already deferred)"
+},
+{
+"field": "F09",
+"id": "REQ-INT-006 / WP10-T02 / RDR-17 (personal goal)",
+"proposal": "keep",
+"who": "owner (ADR)",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-INT-008 / REQ-INT-010 / CLAUDE.md conventions",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-INT-009 / WP10-T03 / WP10 Acceptance (SMS templates)",
+"proposal": "simplify",
+"who": "PI (wording); 46elks (price)",
+"effort": "≈0.5 day of rewording"
+},
+{
+"field": "F09",
+"id": "REQ-INT-011 / WP10-T05 (co-design log, MDR boundary tests)",
+"proposal": "simplify",
+"who": "PI; owner",
+"effort": "1–2 days"
+},
+{
+"field": "F09",
+"id": "REQ-INT-012 / WP04-T04 / REQ-PRV-007 (base layout)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "WP10-T04 (reviewer export, PDF/A)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "1–2 days"
+},
+{
+"field": "F09",
+"id": "WP10-T06 / playbook T9 / G3 and G4 freeze criteria",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "WP04-T02 / T03 / T05 (participant-web skeleton)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-STU-001",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "REQ-STU-002 / -003 / WP06-T01–T03",
+"proposal": "simplify",
+"who": "PI (whether a monitor exists)",
+"effort": "≈0.5 day"
+},
+{
+"field": "F09",
+"id": "REQ-STU-004 / REQ-MDR-003 / WP06-T05",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "WP06-T04 (two-person approval primitive)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "RSK-17 / WP18-T09 / WP18-T06 (link trust and delivery)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "≈0.5 day by sharing devices"
+},
+{
+"field": "F09",
+"id": "RSK-14",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "RDR-22 pt 5 (departures row: ad targeting age)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "Q-30 (PAUS footer, STOPP matching)",
+"proposal": "huvudman-decision",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "Q-31",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.5–1 day"
+},
+{
+"field": "F09",
+"id": "Q-35",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "PROC-co-design-and-reference-group / G2b",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "Q-29 (frozen phrase bank) / REQ-FBK-002 / RDR-06 pt 5 (lint scope)",
+"proposal": "robust-design",
+"who": "PI (Q-29 by G2)",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "WP08 Human (call script) / RDR-12 pt 1",
+"proposal": "robust-design",
+"who": "PI (script; EPM approves)",
+"effort": "0"
+},
+{
+"field": "F09",
+"id": "Consent page (F-14) / REQ-WDR-003 / REQ-ASM-003 (WCAG 3.3.4)",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "Q-02, JF-15 (a)(b), FH-01, P-01a–c, P-02a–c",
+"proposal": "huvudman-decision",
+"who": "PI with KI compliance and SLSO research support (joint routine); each huvudman's behörig företrädare signs",
+"effort": "1–2 person-days (no inter-controller analysis while one controller is the aim); JF-15 (a)(b) leaves the paid order (≈1–2 lawyer-days). Possible extra cost: up to 22 000 kr in EPM fees if two huvudmän recruit in the pilot and the RCT."
+},
+{
+"field": "F10",
+"id": "G0 criterion 14, BG-plan 3.0 §5 (arkivansvar), roles memo (arkivansvarig, arkivredogörare)",
+"proposal": "simplify",
+"who": "Each named huvudman's behörig företrädare; PI drafts",
+"effort": "1–2 person-days (no separate archive agreement)"
+},
+{
+"field": "F10",
+"id": "CLAUDE.md archive-rules non-negotiable (trigger wording), plan §6 'Samråd with Regionarkivet … applies only if a Region Stockholm authority is forskningshuvudman'",
+"proposal": "huvudman-decision",
+"who": "Owner (reading of the non-negotiable); the huvudmän (archive clause); Regionarkivet (one-line confirmation)",
+"effort": "0 if the Region regime applies; otherwise the Region-only archive work counted in F03 falls away"
+},
+{
+"field": "F10",
+"id": "Letter F (samråd request), G0 criterion 15, G0 criterion 18, Q-37",
+"proposal": "defer",
+"who": "PI; huvudman arkivansvarig; Regionarkivet",
+"effort": "0–3 person-days (the Region-only filings, if KI is archive-responsible); more in F03"
+},
+{
+"field": "F10",
+"id": "Q-02 (Art. 6(3) task basis, reglemente SRC-LAW-28, authorised representative), JF-15 (c), FH-02, PU-01, G0 criterion 18 (delegation part), §13 PI ändringsansökan assessment",
+"proposal": "confirm-fact",
+"who": "Huvudman DPO or registrator",
+"effort": "1–2 person-days (no bespoke delegation instrument, no legal analysis of the reglemente)"
+},
+{
+"field": "F10",
+"id": "§3 issuer of the intended-purpose statement (GB-33, P-39), RDR-01 item 5",
+"proposal": "assume-default",
+"who": "Huvudman (accepts); PI",
+"effort": "0.5 day of G0 discussion"
+},
+{
+"field": "F10",
+"id": "JF-15 (d), RDR-21 pt 11 options (a)/(b), REQ-ENR-006 cross-instance path, roles memo §3.5, P-31",
+"proposal": "robust-design",
+"who": "Nobody (design choice); PI confirms the screening question",
+"effort": "2–4 person-days (endpoint, arrangement, OSL analysis, texts); JF-15 (d) leaves the paid order"
+},
+{
+"field": "F10",
+"id": "Q-01, FH-03, G2b, REQ-STU-001 (`focus_group` sub-study type)",
+"proposal": "simplify",
+"who": "PI",
+"effort": "0.5–1 person-day (type, G2b record and gate tests)"
+},
+{
+"field": "F10",
+"id": "Q-03, KP-01, SRC-APP-23, SRC-APP-24, SRC-APP-27 (Intyg Klara), RDR-22 pt 4, J-06, J-13",
+"proposal": "assume-default",
+"who": "PI (Intyg, clinicians' employer); Klara (legal name, org. nr)",
+"effort": "1–2 days of speculative analysis of Klara's role"
+},
+{
+"field": "F10",
+"id": "JF-08, RDR-21 pt 5, G0 criterion 12, J-14, J-15, KP-06, PU-04, roles memo §3.3 p.6",
+"proposal": "assume-default",
+"who": "Klara (expected charge); huvudman procurement unit only if a payment exists",
+"effort": "2–4 lawyer-days (≈20–40 kSEK) and one G0 criterion"
+},
+{
+"field": "F10",
+"id": "WP19-T05, JF-15 (e), RDR-21 pt 13 (contract form), Art. 28(2)/(4) sub-processor chain, Q-27 (b) deadline in the annex",
+"proposal": "simplify",
+"who": "Huvudman DPO or legal (template); Klara",
+"effort": "2–3 person-days of drafting and negotiation"
+},
+{
+"field": "F10",
+"id": "Q-04 (46elks contract part), letter A, BL-39, J-09",
+"proposal": "confirm-fact",
+"who": "46elks; Klara",
+"effort": "≈1–2 days of speculative analysis"
+},
+{
+"field": "F10",
+"id": "JF-11, Q-19, W-27 (SPS part), G2 insurance criterion, J-16",
+"proposal": "confirm-fact",
+"who": "Huvudman insurance function (KI insurance office / Kammarkollegiet, or LÖF / Region research support)",
+"effort": "1–3 lawyer-days"
+},
+{
+"field": "F10",
+"id": "JF-13, Q-25, RDR-22 pt 3, letter E, FH-10, J-12, K-14, K-15",
+"proposal": "confirm-fact",
+"who": "PI; Afa FoU grant officer",
+"effort": "2–3 lawyer-days"
+},
+{
+"field": "F10",
+"id": "Q-20, W-25, §6 end-game 'Slutrapport to Afa'",
+"proposal": "confirm-fact",
+"who": "Afa FoU; huvudman research office",
+"effort": "0.5 day; one watch row closed"
+},
+{
+"field": "F10",
+"id": "RSK-22 (funder-extension branch), G4 escalation decision",
+"proposal": "robust-design",
+"who": "Afa FoU (input); PI (G4 decision)",
+"effort": "0 (the analyst's 1–2 days do not exist; the field is needed under either branch)"
+},
+{
+"field": "F10",
+"id": "Q-21, ÄG-01, G0 criterion 11, WP19-T14 (coi-and-ip-memo.md), RDR-02 post-project clause, J-19",
+"proposal": "simplify",
+"who": "Owner (licence form); huvudman and Klara (accept); each declarant (COI)",
+"effort": "1–3 person-days (no negotiation, no separate memo); one G0 criterion"
+},
+{
+"field": "F10",
+"id": "CRA (Regulation (EU) 2024/2847) — new watch row tied to Q-21",
+"proposal": "defer",
+"who": "Owner",
+"effort": "0 (adds one watch row)"
+},
+{
+"field": "F10",
+"id": "Q-22, ÄG-02, KP-06, SRC-APP-25 (budget fit), RDR-22 pt 5 'Unbudgeted IT costs'",
+"proposal": "huvudman-decision",
+"who": "PI, Klara, huvudman research finance",
+"effort": "0 directly; it is the precondition for ranking every other cut by money"
+},
+{
+"field": "F10",
+"id": "Q-23, KP-04, roles memo §6.1 and §10 (operator and deputy)",
+"proposal": "confirm-fact",
+"who": "Klara; owner",
+"effort": "1–3 person-days (no separate owner sub-processing agreement)"
+},
+{
+"field": "F10",
+"id": "Q-23 (send-window response level), RSK-03, RSK-05, plan §7.8 dead-man monitor",
+"proposal": "robust-design",
+"who": "Klara (operator agreement); PI (SOP)",
+"effort": "Avoids an on-call arrangement (cost not estimated)"
+},
+{
+"field": "F10",
+"id": "Q-24, KP-05, RDR-21 pt 10, G0 criterion 13, RSK-17, RSK-20",
+"proposal": "simplify",
+"who": "Klara",
+"effort": "One G0 criterion; 0.5 day"
+},
+{
+"field": "F10",
+"id": "RDR-22 pt 1–2, REQ-GOV-010, WP18-T07, REQ-DOC-004",
+"proposal": "simplify",
+"who": "PI (approves)",
+"effort": "0.5 day per description"
+},
+{
+"field": "F10",
+"id": "RDR-22 pt 5, REQ-GOV-012, WP19-T13",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "RDR-22 pt 6, Q-25 (AI-assisted development disclosure), REQ-DOC-008",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-001, REQ-GOV-005, REQ-GOV-008, WP07-T03",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-004 (two-person opening of enrolment, 'PI and data manager')",
+"proposal": "simplify",
+"who": "PI",
+"effort": "Avoids a staffing decision just for this gate (≈0.5 day)"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-002",
+"proposal": "keep",
+"who": "PI (Q-18)",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-003, WP07-T02 (ethics-approval record incl. derived law_version, laga kraft and research-start dates)",
+"proposal": "simplify",
+"who": "nobody",
+"effort": "0.5–1 day"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-011, WP07-T05 (default-off flags with a runtime RDR-approval startup check)",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "1–2 days"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-007, REQ-GOV-009, G1 MDR criterion, docs/regulatory/rdr-01-status.json",
+"proposal": "keep",
+"who": "PI for the huvudman",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "REQ-GOV-006, plan §13 (Kritisk-Studie triggers, layers, records), playbook §4, docs/changes/CHG-template.md, GC",
+"proposal": "simplify",
+"who": "PI (assessment); huvudman (routine)",
+"effort": "2–5 PI and owner days over 2027–2029 (net of the coverage record)"
+},
+{
+"field": "F10",
+"id": "plan §13 archive check (CHG field 'Samråd med Regionarkivet behövs?'), RS 2019-0549 §2.1",
+"proposal": "keep",
+"who": "Huvudman arkivansvarig",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "plan §13 emergency security path, runtime-upgrade windows, REQ-DOC-007 (CONSORT-EHEALTH release notes generated from CHGs)",
+"proposal": "simplify",
+"who": "owner; PI",
+"effort": "1–2 days"
+},
+{
+"field": "F10",
+"id": "RDR approval table: controller-signatory column (mandatory for RDR-11, -15, -18, -21) and operator column; WP00-T03 guard rule",
+"proposal": "simplify",
+"who": "Huvudman (accepts); PI",
+"effort": "1–3 person-days of controller-side review (net of the clause map)"
+},
+{
+"field": "F10",
+"id": "PROC-legal-order: G0 criteria 3 and 16, FH-04, frågor-till-juridisk-bedömning §6 and §8, RSK-09",
+"proposal": "simplify",
+"who": "Huvudman DPO/legal; the named fact-holders",
+"effort": "6–12 lawyer-days in this field (≈60–120 kSEK); more across fields"
+},
+{
+"field": "F10",
+"id": "PROC-source-verification: REQ-DOC-005, WP19-T01, FH-09, J-21, J-27, G0 criterion 8",
+"proposal": "simplify",
+"who": "Named reviewer at the huvudman (DPO or lawyer)",
+"effort": "4–8 person-days of a named reviewer"
+},
+{
+"field": "F10",
+"id": "PROC-watch-list: WP19-T17, traceability-matrix §2.4 (W-01…W-30), gate snapshots",
+"proposal": "simplify",
+"who": "owner",
+"effort": "2–4 person-days over 2027–2029"
+},
+{
+"field": "F10",
+"id": "W-21",
+"proposal": "cut",
+"who": "nobody",
+"effort": "0.5 day"
+},
+{
+"field": "F10",
+"id": "W-26",
+"proposal": "cut",
+"who": "nobody",
+"effort": "0.5–1 day"
+},
+{
+"field": "F10",
+"id": "G0 as a whole (g0-beslutsunderlag §3 criteria 1–19, target 2027-01-31), RSK-15",
+"proposal": "simplify",
+"who": "PI with the huvudmän; owner (snapshot)",
+"effort": "3–5 person-days of G0 coordination; 2–4 weeks of calendar risk"
+},
+{
+"field": "F10",
+"id": "G0 criterion 9, RDR-21 pt 1 timing, BL-40, plan §7.8 'Choose and contract at G0'",
+"proposal": "defer",
+"who": "Klara (current provider); huvudman at G3",
+"effort": "1–2 days; one G0 criterion"
+},
+{
+"field": "F10",
+"id": "G0 criterion 17, Q-27 (a), KP-07 (NIS2 half), W-13",
+"proposal": "simplify",
+"who": "Huvudman DPO; Klara (evidence)",
+"effort": "0.5 day and one G0 dependency (counted in F07)"
+},
+{
+"field": "F10",
+"id": "docs/gates.json semantics",
+"proposal": "robust-design",
+"who": "owner (schema); PI (each carry)",
+"effort": "0.5 day to implement; avoids whole-gate blocks over single paper items"
+},
+{
+"field": "F10",
+"id": "G1 (CI green, branch protection, trace/boundary/freeze guards, no study feature before G1, preliminary MDR position)",
+"proposal": "keep",
+"who": "owner; PI (MDR position)",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "G2 governance criteria (RDR batch, departures table, insurance, Afa decision Q-25, SFS 2026:1229 VER, Regionarkivet leveransspecifikationer Q-17(c), JF-01 answered, Q-41 principle)",
+"proposal": "simplify",
+"who": "PI; huvudman DPO/legal (JF-01, JF-23 positions)",
+"effort": "1–2 days and less G2 slip risk"
+},
+{
+"field": "F10",
+"id": "M-DPIA (controller DPIA residual-risk conclusion ≤ 2027-05-10)",
+"proposal": "keep",
+"who": "Controller (DPIA owner)",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "G3 governance criteria (RDR batch, 'opinions received' for JF-01/JF-02/JF-17, DPA/annex/46elks signed, CHG coverage, EPL 34–35 producibility, pen test)",
+"proposal": "simplify",
+"who": "Controller; PI",
+"effort": "2–4 days of coordination (beyond the legal-order savings)"
+},
+{
+"field": "F10",
+"id": "G4 governance criteria (RCT application, system description v2.0, departures re-check, randomisation plan, escalation decision, recruitment decision rule)",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "G5, WP20-T03 (signed summer 2028/2029 rota)",
+"proposal": "keep",
+"who": "PI; Klara (operator)",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "G6, G7, WP20-T04 (handover README with the RDR-02 post-project clause)",
+"proposal": "keep",
+"who": "Controller; data manager",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "RSK-16, KP-02, ADR A3 (Django variant), G0 criterion 10",
+"proposal": "simplify",
+"who": "Klara (maintainer)",
+"effort": "0 (nothing was being prepared)"
+},
+{
+"field": "F10",
+"id": "RSK-13, Q-13 (staffing part), Q-08 (employer), application 'en kliniker', §6 '300–400 calls'",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "Avoids rota or SLA features beyond confirmed capacity (≈1 day)"
+},
+{
+"field": "F10",
+"id": "Q-11 (staffing: two statisticians), Q-28 letter D (Karolinska Trial Alliance), RDR-14 pt 2",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0.5–1 day (letter D, if not needed)"
+},
+{
+"field": "F10",
+"id": "Q-13 (DMC decision)",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.5 day"
+},
+{
+"field": "F10",
+"id": "TMF / investigator site file holder (plan §6 G5 'Allocation list hash in the TMF')",
+"proposal": "assume-default",
+"who": "PI; huvudman",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "Q-28 letters B and C (REDCap API at KI and at Region Stockholm/Karolinska)",
+"proposal": "cut",
+"who": "nobody",
+"effort": "1–2 days"
+},
+{
+"field": "F10",
+"id": "PROC-roles-memo-and-G0-pack: governance/roller-och-dataflöden.md (561 lines), governance/g0-beslutsunderlag.md (833 lines)",
+"proposal": "simplify",
+"who": "owner (drafting); PI",
+"effort": "1–2 days of signatory reading and rounds"
+},
+{
+"field": "F10",
+"id": "WP19-T08 (regelverk-forskning.md statute compendium), plan §14 phase B item",
+"proposal": "cut",
+"who": "nobody",
+"effort": "3–5 person-days"
+},
+{
+"field": "F10",
+"id": "RSK-02, RSK-15, ADR kill criteria (2027-01-31, 02-19, 03-31, 07-30), GB-29",
+"proposal": "keep",
+"who": "PI; owner",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "plan §5 budget row (SMS 5 000/15 000/5 000 kr), EPM fees (SRC-APP-25)",
+"proposal": "keep",
+"who": "46elks price list; PI",
+"effort": "0"
+},
+{
+"field": "F10",
+"id": "PROC-fact-emails (bundling of about 15 confirm-facts in this field)",
+"proposal": "simplify",
+"who": "PI (sends); the five recipients",
+"effort": "1–2 person-days of coordination"
+},
+{
+"field": "F11",
+"id": "REQ-DOC-001, WP00-T03 (matrix rules 1–9), PROC-REQ-status-lifecycle, G1 'No study feature merged before G1'",
+"proposal": "robust-design",
+"who": "owner",
+"effort": "≈3.5–5.5 person-days over 2027–2029: per-PR status edits and rule-driven fix-ups, less ≈0.5 day to code the derived status."
+},
+{
+"field": "F11",
+"id": "REQ-DOC-005 (unverified-source gate rule), plan §6 preamble, g0-beslutsunderlag criterion 8, FH-09, WP19-T01, §14 Phase A, G2 'every cited source verified', source-verification-checklist.md",
+"proposal": "simplify",
+"who": "owner (rule text); sponsor/PI with the huvudman's research support (step 3)",
+"effort": "≈20–23 person-days of jurist/DPO time (51 sections at ~0.5 day each, reduced to ≈2–4 days); also removes the G0 blocker."
+},
+{
+"field": "F11",
+"id": "RDR document 'How to use' rule 4 (EXT/PRIM citations verified before an RDR is approved)",
+"proposal": "simplify",
+"who": "owner; PI and controller signatory approve the amended rule",
+"effort": "Included in the REQ-DOC-005 figure. Without this amendment, roughly 10–15 of those days come back."
+},
+{
+"field": "F11",
+"id": "G2 criterion (SFS 2026:1229 transitional provisions VER), W-08, RDR-13 pt 7 (law_version), JF-05",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.5–1 person-day, and one G2 blocker removed."
+},
+{
+"field": "F11",
+"id": "REQ-DOC-005 (gate review snapshot), plan §6 snapshot rule, g0-beslutsunderlag criterion 7, playbook §6 boundary-audit Workflow",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈3–4 person-days (about six fewer audit runs and write-ups)."
+},
+{
+"field": "F11",
+"id": "REQ-DOC-002, REQ-DOC-006, PROC-binds-to-version-chains, tests/docs/shared-wording.test.ts, regulatory-docs.test.ts scope",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1.5–2.5 person-days over the project, plus faster plan edits."
+},
+{
+"field": "F11",
+"id": "PROC-progress-tracking (progress.md, plan §11 checkboxes with commit hashes, playbook §2 step 4e–f)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1–2 person-days."
+},
+{
+"field": "F11",
+"id": "PROC-conventions (CLAUDE.md Conventions lines on matrix/progress updates and on unapproved RDRs; playbook §2 steps 4e–f and 5, §2.8(3), PR template 'Docs updated')",
+"proposal": "simplify",
+"who": "owner",
+"effort": "0 (enables the savings counted elsewhere)."
+},
+{
+"field": "F11",
+"id": "PROC-branch-push (owner decision recorded in progress.md 2026-12-10; playbook §2 step 7)",
+"proposal": "assume-default",
+"who": "owner",
+"effort": "0 (avoids lost work)."
+},
+{
+"field": "F11",
+"id": "PROC-session-protocol (playbook §2 steps 1–6)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "T1–T19 (playbook §3), PR-template MDR-boundary checklist, RSK-06",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "REQ-GOV-006, plan §13, playbook §4, docs/changes/CHG-template.md, GC (standing change control)",
+"proposal": "keep",
+"who": "owner + PI",
+"effort": "≈0 (the analyst's simplification is already current practice)."
+},
+{
+"field": "F11",
+"id": "REQ-DOC-003, docs/freeze.json, tests/docs/freeze-guard.test.ts, T9",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "REQ-MDR-001, REQ-MDR-002, REQ-MDR-004, REQ-MDR-005, REQ-INT-008, REQ-GOV-007, WP00-T05, WP00-T06, WP00-T10; doc-structure checks in study-traceability.test.ts",
+"proposal": "keep",
+"who": "owner",
+"effort": "≈0.5 person-day (fewer doc-format failures blocking plan edits)."
+},
+{
+"field": "F11",
+"id": "WP00-T02b, WP00-T09, REQ-OPS-010",
+"proposal": "keep",
+"who": "owner",
+"effort": "0 (≈0.5 day remaining)"
+},
+{
+"field": "F11",
+"id": "WP01-T01, WP01-T02, WP01-T03, WP01-T04, WP01-T05, REQ-SEC-008",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP01-T06 (runtime register), WP01-T08 (Node support-matrix check, transitive package-count ceiling, mandatory lockfile-diff review), REQ-OPS-004, RSK-11",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1–2 person-days."
+},
+{
+"field": "F11",
+"id": "WP01-T09, REQ-DAT-012 (PDF/A part), REQ-DAT-016, Q-17(d), JF-21",
+"proposal": "confirm-fact",
+"who": "Regionarkivet via the controller's arkivansvarig (samråd)",
+"effort": "≈1–2 person-days if the ledger is accepted; 0 otherwise."
+},
+{
+"field": "F11",
+"id": "WP01-T07 (framework ADR), WP02-T10 (key-custody ADR), PROC-ADR-format",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "RSK-16, ADR A3 Django variant (kill criterion 2027-01-31)",
+"proposal": "confirm-fact",
+"who": "Klara Psykiatri",
+"effort": "≈0"
+},
+{
+"field": "F11",
+"id": "ADR kill criteria, M1 (2027-03-31) and M1 slices, RSK-02, RSK-15",
+"proposal": "keep",
+"who": "owner + PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP18-T01, G3 'OQ/UAT signed', G5 'staging OQ', plan §12 qualification, REQ-RND-005",
+"proposal": "simplify",
+"who": "owner; PI signs; research coordinator and clinician walk the UAT",
+"effort": "≈1.5–3.5 person-days (net of the four added steps)."
+},
+{
+"field": "F11",
+"id": "WP18-T02, WP18-T04, REQ-SCH-015, REQ-OPS-007, G5 'load test, time-travel/DST suite'",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈2–3 person-days."
+},
+{
+"field": "F11",
+"id": "WP18-T03, REQ-SEC-009, REQ-SEC-010, plan §12, G5 'Pen-test highs closed', WP18 Human 'Pen-test contracting', Q-22",
+"proposal": "simplify",
+"who": "owner + PI (funding, Q-22)",
+"effort": "≈3–6 external consultant days (unbudgeted) plus ≈1–2 owner days."
+},
+{
+"field": "F11",
+"id": "WP18-T05, REQ-DOC-007, plan §13 'Release notes are generated from CHG records'",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1–2 person-days."
+},
+{
+"field": "F11",
+"id": "WP18-T06, G4 pilot technical validation report",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP18-T07, REQ-GOV-010, RDR-22 pt 1",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1 person-day."
+},
+{
+"field": "F11",
+"id": "WP18-T08, G5 end-to-end staging walkthrough",
+"proposal": "simplify",
+"who": "owner + research coordinator",
+"effort": "≈0.5–1 person-day."
+},
+{
+"field": "F11",
+"id": "WP18-T09, RSK-17 (handset delivery check)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP18-T10, REQ-DOC-009",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.5–1 person-day (per-tag PDF/A rendering and manual handling)."
+},
+{
+"field": "F11",
+"id": "WP18 Acceptance, WP19 Acceptance, WP19-T04 wording (plan-consistency edits)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "0 (enables the savings counted elsewhere)."
+},
+{
+"field": "F11",
+"id": "WP19-T02, REQ-GOV-009, REQ-MDR-004, G2 IPS signature, G3 IPS re-confirmation",
+"proposal": "keep",
+"who": "PI + IPS issuer",
+"effort": "≈0.5 person-day."
+},
+{
+"field": "F11",
+"id": "WP19-T03 (sponsor MDR memo template, 797 lines), RDR-01 memo walk",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈1.5–2.5 person-days of sponsor/PI time."
+},
+{
+"field": "F11",
+"id": "WP19-T04, WP19-T12 (system description v1.0/v2.0), REQ-DOC-004, RDR-22 ('generated from the REQ and RDR set')",
+"proposal": "simplify",
+"who": "owner; PI approves",
+"effort": "≈1–2 person-days (the citation verification it avoids is counted under REQ-DOC-005)."
+},
+{
+"field": "F11",
+"id": "WP19-T05, WP19-T06, WP19-T07 (document format), REQ-DOC-006 (§14 phase B list)",
+"proposal": "simplify",
+"who": "huvudman DPO; arkivansvarig for the annex",
+"effort": "≈3–5 person-days."
+},
+{
+"field": "F11",
+"id": "WP19-T08 (regelverk-forskning.md), REQ-DOC-006 (that entry)",
+"proposal": "cut",
+"who": "owner",
+"effort": "≈3–5 person-days."
+},
+{
+"field": "F11",
+"id": "WP19-T09 (study risk file, ISO 14971-style)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈3–4 person-days."
+},
+{
+"field": "F11",
+"id": "WP19-T10, WP19-T11, REQ-SAF-009",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP19-T13, REQ-GOV-012, RDR-22 pt 5",
+"proposal": "keep",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP19-T14, Q-21 (COI and IP memo), G0 Q-21 criterion",
+"proposal": "defer",
+"who": "owner, Klara, huvudman",
+"effort": "≈0.5 person-day, and one G0 blocker removed."
+},
+{
+"field": "F11",
+"id": "WP19-T15, WP19-T16",
+"proposal": "keep",
+"who": "controller's arkivansvarig",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "WP19-T17, REQ-DOC-005 (watch-list re-check), traceability-matrix §2.4 guard",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈6–8 person-days in total; the W-row figures below are its breakdown, not additional."
+},
+{
+"field": "F11",
+"id": "W-01, W-29",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-02, W-03, W-04, W-05, W-13",
+"proposal": "cut",
+"who": "huvudman DPO",
+"effort": "≈2 person-days (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-06, W-09, W-15, W-16, W-17, W-18, W-19, W-20, W-21, W-22, W-28",
+"proposal": "cut",
+"who": "nobody (W-16 trigger: backup-provider decision)",
+"effort": "≈3–4 person-days (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-10, W-11",
+"proposal": "robust-design",
+"who": "nobody",
+"effort": "≈0.5 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-12, W-23",
+"proposal": "simplify",
+"who": "46elks",
+"effort": "≈1 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-07",
+"proposal": "defer",
+"who": "PI",
+"effort": "≈1 person-day if ads are dropped (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-14",
+"proposal": "defer",
+"who": "PI (Q-02)",
+"effort": "≈0.5 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-24, W-26, W-30",
+"proposal": "cut",
+"who": "PI",
+"effort": "≈1 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "W-25, W-27",
+"proposal": "cut",
+"who": "PI",
+"effort": "≈0.5 person-day (part of the WP19-T17 total)."
+},
+{
+"field": "F11",
+"id": "REQ-DOC-008, RDR-22 pt 6, Q-25 (AI-assisted development part)",
+"proposal": "keep",
+"who": "owner",
+"effort": "≈0 (one fewer decision item)."
+},
+{
+"field": "F11",
+"id": "JF-13, RDR-22 pt 3",
+"proposal": "cut",
+"who": "PI / Afa grant officer",
+"effort": "≈1–2 days of lawyer time."
+},
+{
+"field": "F11",
+"id": "RDR-22 pt 2",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "RDR-22 pt 4, SRC-APP-27, FH-10",
+"proposal": "confirm-fact",
+"who": "PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "Q-22",
+"proposal": "confirm-fact",
+"who": "PI + Klara",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "REQ-DEV-001, REQ-DEV-002, REQ-DEV-003",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "REQ-DEV-004, WP20-T05",
+"proposal": "keep",
+"who": "data manager",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "REQ-OPS-014, WP20-T08",
+"proposal": "simplify",
+"who": "operator",
+"effort": "≈0.5–1 person-day."
+},
+{
+"field": "F11",
+"id": "REQ-DAT-017 (proposed, not applied)",
+"proposal": "cut",
+"who": "owner",
+"effort": "≈0.5 person-day."
+},
+{
+"field": "F11",
+"id": "PROC-RDR-approval (RDR rules 1–4 and approval table; G2 and G3 'every RDR whose index row says Gx approved')",
+"proposal": "simplify",
+"who": "PI + controller signatory",
+"effort": "≈1–2 person-days of PI/controller time."
+},
+{
+"field": "F11",
+"id": "REQ-GOV-011, playbook §2.8(2)–(3) (RDR approval semantics), RSK-06",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.5 person-day."
+},
+{
+"field": "F11",
+"id": "PROC-human-records (docs/gates.json, docs/regulatory/rdr-01-status.json, RDR approval rows, CHG ändringsansökan assessments)",
+"proposal": "robust-design",
+"who": "owner + controller",
+"effort": "0 (closes a gap)."
+},
+{
+"field": "F11",
+"id": "PROC-TMF (trial master file / studiepärm; RDR-14 pt 2, roller-och-dataflöden §9 and F10, G5 'Allocation list hash in the TMF')",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "0 (closes a gap)."
+},
+{
+"field": "F11",
+"id": "PROC-archive-row-28 (RDR-18 retention table row 28: system and regulatory documentation, validation records)",
+"proposal": "confirm-fact",
+"who": "controller's arkivansvarig (samråd)",
+"effort": "≈2–4 person-days of conversion avoided at G7, compared with archiving every repository document."
+},
+{
+"field": "F11",
+"id": "REQ-STU-003 'monitor' role, WP06-T02",
+"proposal": "assume-default",
+"who": "PI",
+"effort": "≈0.5 person-day (no monitoring plan)."
+},
+{
+"field": "F11",
+"id": "PROC-G0-drafts (g0-beslutsunderlag, roller-och-dataflöden, frågor-till-juridisk-bedömning, correspondence, samrådsunderlag, gallringsframställan, informationsredovisning, sponsor template, system description)",
+"proposal": "simplify",
+"who": "owner; PI decides",
+"effort": "≈2–4 days of PI/huvudman time (≈1 owner day to condense)."
+},
+{
+"field": "F11",
+"id": "PROC-JF-answer-handling (frågor-till-juridisk-bedömning §5, §7, §8)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.5–1 person-day."
+},
+{
+"field": "F11",
+"id": "PROC-code-donor-porting (plan §10.1–§10.4, BL do-not-repeat register)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0 (porting itself saves weeks)"
+},
+{
+"field": "F11",
+"id": "PROC-adversarial-review (playbook §6), CODEOWNERS",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈1.5–3 person-days."
+},
+{
+"field": "F11",
+"id": "PROC-playbook §7–§8 (data-handling rules, placeholder marker, seeds rule, human-only actions)",
+"proposal": "keep",
+"who": "owner",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "PROC-playbook §9 (21 per-WP starter prompts)",
+"proposal": "simplify",
+"who": "owner",
+"effort": "≈0.5–1 person-day."
+},
+{
+"field": "F11",
+"id": "PROC-plan-baseline (planning rounds P7–P10; plan status 'Proposed')",
+"proposal": "simplify",
+"who": "owner + PI",
+"effort": "≈3–5 person-days of owner review over Q1 2027."
+},
+{
+"field": "F11",
+"id": "PROC-evidence-snapshots (docs/evidence: mapping, design panel, architecture options, primary sources)",
+"proposal": "keep",
+"who": "nobody",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "G1 (engineering foundation)",
+"proposal": "keep",
+"who": "owner + PI",
+"effort": "0"
+},
+{
+"field": "F11",
+"id": "G3 supervisory-evidence check (EPL 34–35 §§), G5 repeat",
+"proposal": "simplify",
+"who": "PI",
+"effort": "≈0.5 person-day."
+},
+{
+"field": "F11",
+"id": "G7 'Final regulatory review', §14 Phase D",
+"proposal": "simplify",
+"who": "owner + controller",
+"effort": "≈1 person-day."
+}
+]

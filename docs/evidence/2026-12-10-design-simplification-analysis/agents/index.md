@@ -39,4 +39,5 @@ Every agent's returned result, extracted verbatim from the workflow journal. `.j
 | 33 | reconcile:F09-accessibility-ux-content-recruitment | Fields | ac4b8c31778693ce1 | 77053 | Bash, StructuredOutput, Write | [json](33-reconcile-F09-accessibility-ux-content-recruitment.json), [md](33-reconcile-F09-accessibility-ux-content-recruitment.md) |
 | 34 | reconcile:F10-governance-contracts-budget | Fields | a673d89b7e15c363c | 100509 | Bash, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write | [json](34-reconcile-F10-governance-contracts-budget.json), [md](34-reconcile-F10-governance-contracts-budget.md) |
 | 35 | reconcile:F11-engineering-process-documentation | Fields | a927fa7bfedc47cfc | 94123 | Bash, StructuredOutput, ToolSearch, WebFetch, WebSearch, Write | [json](35-reconcile-F11-engineering-process-documentation.json), [md](35-reconcile-F11-engineering-process-documentation.md) |
-| 36 | synthesis | Synthesis | a1b3ae86ed85af722 | not finished | | |
+| 36 | synthesis | Synthesis | a1b3ae86ed85af722 | 78966 | Bash, StructuredOutput, Write | [json](36-synthesis.json), [md](36-synthesis.md) |
+| 37 | critic | Completeness | aa98237d9e96b00ae | not finished | | |

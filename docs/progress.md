@@ -106,6 +106,23 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-10 — **Owner direction (stricter reading by design).** The owner's words: "If there is a question that is difficult to answer but design implications are minor in scope (such as archiving an extra field from material that is already being archived), then perhaps we should solve that question via design and not legal advice or similar. Meaning we should always, in these instances, default to the stricter interpretation of the relevant regulatory framework."
+
+  **How Claude applies it.** These are working criteria, not part of the direction, and the owner may adjust them. The rule closes a question by design only when all five hold:
+  1. **The question is about interpretation**, that is, what a rule requires or whether it applies. It is not a fact that only a named party holds. It is not an approval, permit, registration, contract or role assignment. It is not a decision the law reserves to a named body: the ethics review authority, the forskningshuvudman, Regionarkivet's tillstyrkan, or the sponsor's RDR-01 memo.
+  2. **One stricter reading satisfies every framework involved.** If the stricter reading under one framework conflicts with another, there is no single stricter reading, and the question stays open but is narrowed. Typical conflicts: archive retention against GDPR minimisation, or anything beyond what the approved application describes against the ethics approval.
+  3. **The design change is minor.** It stays within the existing functions, so it adds no new intended-purpose-statement §3 row and does not trigger T19. It adds:
+     - no new participant data item;
+     - no new participant-facing text or step;
+     - no new data flow, recipient or sub-processor;
+     - no breach of a non-negotiable or invariant.
+
+     The working threshold is about 3 person-days one-off, including tests and documentation, and negligible recurring effort.
+  4. **The choice is reversible.** If a later answer allows less, the extra can be dropped without touching participant data.
+  5. **The adopted reading is recorded** as an assumption ("stricter reading adopted by design"), so it can be relaxed later.
+
+  The rule cuts both ways. Where an item was closed by assuming the lenient reading, and the stricter reading meets the criteria above, the stricter reading is adopted instead. The design simplification analysis applies the rule in a follow-up pass before its final report.
+
 - 2026-12-10 — **Open from the CONSORT-EHEALTH check.** WP16-T02 and RDR-18 pt 2 now export withdrawal, pause and reinstatement events (RDR-15 pt 4), but no REQ row or test carries them yet; the proposed REQ-DAT-017 was not applied. Decide after the design simplification analysis (2026-12-10) whether REQ-DAT-013 absorbs them or a new row is needed. REQ-OPS-014 (an operator-kept incident and outage log, outside the system) was added by the same check and is also up for that analysis.
 
 - 2026-12-10 — **Owner direction (age range).** Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path, the orosanmälan duty for participants under 18 and the CONSORT-C and SPIRIT-C items, but it would have departed from the approved application (SRC-APP-10) and narrowed its target group. Recorded in plan §15 Q-09 and RDR-13; the PI's confirmation is a G0 criterion.
