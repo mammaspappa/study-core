@@ -1,8 +1,8 @@
 # Claude Code playbook — Afa Dnr 20260248 study system
 
-**Version:** 0.4 (DRAFT)
+**Version:** 0.5 (DRAFT)
 **Date:** 2026-12-10
-**Binds to:** `implementation-plan.md` v0.5, `traceability-matrix.md` v0.4, `regulatory-decision-records.md` v0.5, `intended-purpose-statement.md` v0.3, `adr/2026-12-10-study-system-architecture.md` v1.2, and the root `CLAUDE.md`
+**Binds to:** `implementation-plan.md` v0.6, `traceability-matrix.md` v0.5, `regulatory-decision-records.md` v0.6, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.1, and the root `CLAUDE.md`
 
 ## 1. Purpose
 
@@ -61,7 +61,7 @@ Adapted from `journalsystem/docs/andringsstyrning.md` §3. The class goes in the
 | **Standard** | Docs-only, dependency patch, refactor with no behaviour change, test-only | Owner (self-merge on green CI) | — |
 | **Normal** | New or changed behaviour that does not touch participant-facing content, timing, data captured, access control, encryption, audit or retention | Owner | Tests carrying REQ IDs |
 | **Kritisk** | Schema change; access control; encryption/keys; audit; retention/deletion; backups; public endpoints; SMS dispatch; randomisation; export | Owner + recorded risk assessment in the PR | Adversarial review (§6) + migration smoke test |
-| **Kritisk-Studie** | From G2 onwards: any change to participant-facing content, SMS text or timing, measures, eligibility, arms/schedule, data flows, or anything listed in §3 | Owner **and** the PI's written "ändringsansökan needed? yes/no + reason" (RC-26) | CHG record in `docs/changes/` plus a release-notes entry; new tagged release; CONSORT-EHEALTH change note |
+| **Kritisk-Studie** | From G2 onwards: any change to participant-facing content, SMS text or timing, measures, eligibility, arms/schedule, data flows, or anything listed in §3 | Owner **and** the forskningshuvudman's written "ändringsansökan needed? yes/no + reason", made by the PI under a recorded delegation (RC-26; REQ-GOV-006) | CHG record in `docs/changes/` plus a release-notes entry; new tagged release; CONSORT-EHEALTH change note |
 
 **Layers.** Before G2, participant-facing changes are Normal. From G2 to the content freeze of the active phase, they are Kritisk-Studie with a CHG record in `docs/changes/`; while the ethics decision is pending, the CHG records whether the change goes in as a komplettering to the pending application. After the freeze, tripwire T9 and the freeze guard apply as well.
 
@@ -168,7 +168,7 @@ Names the prompts use:
 | WP16 | "Implement WP16 (export and lifecycle) per RDR-18: exports requested and approved in web-staff, run by `studyctl export --run`; export runs with hashes; blinded allowlist for the outcomes package, plus the process package; tombstoned participants excluded by query; day offsets; generated codebook; two-person key file; CONSORT counter with characterisation tests; locks; `retention plan/apply` as the only destruction path, including key destruction; open-format archive package with a readability test over every manifest file; golden-file tests with known arms. Archive export in ARK 2026/92 formats (XML or vertical-bar CSV, PDF/A, UTF-8 text; never JSON or Markdown; SRC-LAW-23, EXT) with format and readability tests, the retention-map refusal in `retention.apply()`, the PDF/A consent record (T10) and, only if Q-38 adopts it, the register extract (T09). Branch `feat/afa-wp16-export`." |
 | WP17 | "Implement WP17 automated parts: axe checks (`wcag22aa`) across all participant routes and states in Playwright CI, plus a draft accessibility statement. List the manual checks for a human. Branch `feat/afa-wp17-a11y`." |
 | WP18 | "Implement WP18 automation: validation-plan skeleton, soak/chaos test (200 × 28 days, worker kill, DST), load-test scripts, release-notes generator from CHG records, the ported-module provenance table for the system description (T07, RDR-22). Do not contract or run external pen tests. Also T10: the schema document at each release tag. Branch `feat/afa-wp18-validation`." |
-| WP19 | "Draft the WP19 phase-<A/B/C> documents listed in plan §14. Draft only: never set VER, approval, ethics, registry or signature fields, and never edit `docs/gates.json` or `docs/regulatory/rdr-01-status.json`. Every legal citation keeps its EXT/VER status. Phase A also covers the samrådsunderlag, the gallringsframställan and the informationsredovisning input (Swedish drafts in `docs/governance/`). Branch `docs/afa-wp19-<phase>`." |
+| WP19 | "Draft the WP19 phase-<A/B/C> documents listed in plan §14. Draft only: never set VER, approval, ethics, registry or signature fields, and never edit `docs/gates.json` or `docs/regulatory/rdr-01-status.json`. Every legal citation keeps its EXT/PRIM/VER status; PRIM counts as unverified, like EXT. Phase A also covers the samrådsunderlag, the gallringsframställan and the informationsredovisning input (Swedish drafts in `docs/governance/`). Branch `docs/afa-wp19-<phase>`." |
 | WP20 | "Implement WP20 tooling: runbook checklists, deviation and reconciliation report commands, logguppföljning export. Never run against production. Also T06 web captures (WARC/WACZ) and T07 pilot avställning. Branch `feat/afa-wp20-ops-conduct`." |
 
 ## History
@@ -179,3 +179,4 @@ Names the prompts use:
 | 2026-12-10 | 0.2 | Paths for `study-core`; T6/T8 re-targeted; T17–T18 added; per-WP starter prompts |
 | 2026-12-10 | 0.3 | Review batches 1–2: two-tier T3; T17/T18 extended; T19 (RDR-01 stop condition); RDR approval semantics (§2.8); task list in plan §11; branch rule; change-control layers, emergency security path and runtime rule (§4); placeholder and seeds rules; role and ADR names for the prompts (§9); §8 roles (controller signatory, issuer, randomisation statistician); starter prompts updated |
 | 2026-12-10 | 0.4 | Round 3: archive check in §4 and the PR template; T13 covers storage and archive formats; human-only actions for samråd, informationsredovisning, the age-range confirmation and watch-list re-checks; `registrator` role; WP prompts updated (archive formats, WCAG 2.2, blocked deliveries) |
+| 2026-12-10 | 0.5 | Citation check round 4: binds to the updated plan set and the source-verification checklist; the WP19 prompt names the PRIM status (unverified, like EXT) |

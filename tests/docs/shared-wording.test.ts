@@ -19,9 +19,13 @@ export const T19_RULE =
  * Round 3 (owner-01, primary-01, primary-02): copied verbatim from the
  * coordinator's sharedWording list (round 3, 2026-12-10), keys
  * AGE-RANGE-DIRECTION, TRANSITIONAL-RULE and SAMRAD-POINTS.
+ * Round 4 (citation check, 2026-12-10): AGE-RANGE-DIRECTION corrected
+ * against the CONSORT-C/SPIRIT-C scope (0–19 years, SRC-GUIDE-14); the
+ * dated progress.md entry with the earlier wording is kept and a restated
+ * entry carries the current wording.
  */
 export const AGE_RANGE_DIRECTION =
-  "Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path, the orosanmälan duty for participants under 18 and the CONSORT-C and SPIRIT-C items, but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.";
+  "Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path and the orosanmälan duty for participants under 18; CONSORT-C and SPIRIT-C (scope 0–19 years) might still have applied to 18–19-year-olds, which the PI would decide from the statement articles (SRC-GUIDE-14, EXT); but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.";
 
 export const TRANSITIONAL_RULE =
   "SFS 2026:1229 transitional rule (primary text on file; EXT until a named human verifies): the amended Etikprövningslagen enters into force on 2027-07-01. Research approved before that date keeps the older provisions, except that the new 27 and 35 §§ and the new 35 a § apply. Research whose application was submitted to Etikprövningsmyndigheten before that date also keeps the older provisions, except that the new 18, 27 and 35 §§ and the new 35 a § apply. The trigger is the date the ethics application is submitted and, for approved research, the approval date, not the consent date or the start of the research. The pilot application (G2, target 2027-03-31) therefore falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01. The RCT application (G4, 2027-10 to 2027-12) falls under the new law in full. An ändringsansökan for the pilot stays under the pilot's rules.";

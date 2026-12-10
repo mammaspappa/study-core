@@ -10,7 +10,7 @@ Copy this file to `docs/changes/CHG-nnnn.md` (next free number) for every Kritis
 | IDs | REQ-…, RDR-…, BL-…, WP… |
 | Files | Every changed path under a frozen path, listed in full |
 | Risk assessment | What could go wrong for participants, data or the MDR boundary; mitigations |
-| Ändringsansökan behövs? | ja / nej — skäl (written by the PI for the forskningshuvudman; required for Kritisk-Studie) |
+| Ändringsansökan behövs? | ja / nej — skäl (the forskningshuvudman's assessment, written by the PI under a recorded delegation from the forskningshuvudman's behörig företrädare; REQ-GOV-006; required for Kritisk-Studie) |
 | Samråd med Regionarkivet behövs? | ja / nej — skäl (the controller's arkivansvarig; archive check, plan §13); if ja, the change is not applied before tillstyrkan |
 | Readability check | Only for a database major-version migration or a hosting move: readability check and risk assessment (ARK 2026/92 §2.2; SRC-LAW-23, EXT) |
 | EPM amendment reference | Dnr, if an amendment was needed (code blocks activation until it is verified) |

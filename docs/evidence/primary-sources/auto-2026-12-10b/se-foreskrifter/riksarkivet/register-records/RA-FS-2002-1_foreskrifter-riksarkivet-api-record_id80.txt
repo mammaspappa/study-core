@@ -1,0 +1,36 @@
+{
+  "id": "RA-FS 80",
+  "idNummer": 80,
+  "rubrik": "Föreskrifter om ändring i Riksarkivets föreskrifter (1999:1) och allmänna råd om gallring av handlingar i statliga myndigheters forskningsverksamhet",
+  "nummer": "2002:1",
+  "grundforfattning": "1999:1",
+  "statusText": "Giltig",
+  "bemyndigande": "12 § arkivförordningen (1991:446) och 2 § förordningen (1994:1495) om överlämnande av allmänna handlingar till andra organ än myndigheter för förvaring",
+  "beslutsdatum": "2002-04-15",
+  "ikrafttradandedatum": "2002-07-01",
+  "diarienummer": null,
+  "anmarkning": null,
+  "foregangareList": [
+    {
+      "relationsNamn": "ändras",
+      "dokumentPostId": 75,
+      "serieText": "RA-FS",
+      "nummer": "1999:1",
+      "beskrivning": "(ändr. 1 §)"
+    }
+  ],
+  "efterfoljareList": null,
+  "huvuddokument": [
+    {
+      "typString": "Författning",
+      "typId": 2,
+      "path": "rafs/RA-FS 2002-01.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-FS 2002-01.pdf"
+    }
+  ],
+  "ovrigaDokument": [],
+  "visaFulltext": true,
+  "fulltext": "Föreskrifter om ändring i Riksarkivets föreskrifter (1999:1) och allmänna råd om gallring av handlingar i statliga myndigheters forskningsverksamhet;\n\nbeslutade den 15 april 2002.\n\nRA-FS 2002:1\n\nMed stöd av 12 § arkivförordningen (1991:446) och 2 § förordningen (1994:1495) om överlämnande av allmänna handlingar till andra organ än myndigheter för förvaring, beslutar Riksarkivet att 1 § i verkets föreskrifter (RA-FS 1999:1 och allmänna råd om gallring av handlingar i statliga myndigheters forskningsverksamhet skall ha följande lydelse.\n\nTillämpning\n1 § Följande föreskrifter gäller för\n- statliga myndigheter med undantag för riksdagens myndigheter, regeringen, Regeringskansliet och utrikesrepresentationen,\n- sådana enskilda organ som avses i förordningen (1994:1495) om överlämnande av allmänna handlingar till andra organ än myndigheter, såvitt gäller organens förvaring av statliga myndigheters allmänna handlingar,\n- allmänna försäkringskassor samt i tillämpliga delar\n- sådana enskilda organ som avses i 1 kap. 8 § andra stycket, första meningen sekretesslagen (1980:100), till den del handlingarna härrör från den verksamhet som avses i bilagan till sekretesslagen.\n\nI dessa föreskrifter avses med begreppet myndighet, sådana myndigheter och organ som upptas i första stycket.\n__________\nDenna författning träder i kraft den 1 juli 2002.\n\nERIK NORBERG\nPeter Sivervall"
+}

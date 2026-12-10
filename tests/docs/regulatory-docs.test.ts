@@ -12,7 +12,7 @@ function versionedDocs(): string[] {
     "docs/claude-code-playbook.md",
     "docs/intended-purpose-statement.md",
   ];
-  const dirs = ["docs/adr", "docs/regulatory", "docs/governance", "docs/system-description", "docs/correspondence"];
+  const dirs = ["docs/adr", "docs/regulatory", "docs/governance", "docs/system-description", "docs/correspondence", "docs/verification"];
   const nested = dirs.flatMap((d) => listMarkdown(repoRoot, d));
   return [...top, ...nested].filter((rel) => !/(^|\/)(README|.*-template)\.md$/.test(rel));
 }

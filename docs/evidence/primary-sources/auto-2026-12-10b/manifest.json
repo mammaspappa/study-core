@@ -1,0 +1,1768 @@
+{
+  "title": "Primary sources fetched in citecheck round 4 (texts missing from the study-core evidence set)",
+  "purpose": "Primary texts behind SRC-LAW and SRC-GUIDE rows of /home/user/study-core/docs/traceability-matrix.md §2.2 that had no primary text in docs/evidence/primary-sources/auto-2026-12-10/ or manual/. Retrieved 2026-12-10 through the session's agent proxy.",
+  "verificationStatus": "NOT VER. None of these files counts as verification. A named human checks each citation against the authentic text before it is marked verified.",
+  "retrieved": "2026-12-10",
+  "retrievedVia": "session agent proxy (allowlisted hosts only); curl with a plain User-Agent; EU texts through publications.europa.eu with http:// redirects refetched over https://",
+  "generated": "2026-12-10T11:21:33Z",
+  "baseDir": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched",
+  "hashCheck": {
+    "method": "sha256 computed for every listed file and its .txt when the manifest was built",
+    "filesChecked": 65,
+    "textFilesChecked": 65,
+    "unlistedFilesOnDisk": []
+  },
+  "groups": [
+    {
+      "id": "se-statutes",
+      "label": "Swedish statutes and preparatory works",
+      "contents": "Files in se-statutes/ and se-preparatory-works/.",
+      "savedCount": 7,
+      "notRetrievedCount": 1
+    },
+    {
+      "id": "se-foreskrifter",
+      "label": "Swedish föreskrifter (Riksarkivet RA-FS, Digg MDFFS, Socialstyrelsen HSLF-FS)",
+      "contents": "Files in se-foreskrifter/.",
+      "savedCount": 35,
+      "notRetrievedCount": 3
+    },
+    {
+      "id": "eu-law",
+      "label": "EU law and CJEU case law",
+      "contents": "Files in eu/.",
+      "savedCount": 5,
+      "notRetrievedCount": 0
+    },
+    {
+      "id": "guidance",
+      "label": "Guidance (European Commission, IMY, MDCG)",
+      "contents": "Files in guidance/<publisher>/.",
+      "savedCount": 13,
+      "notRetrievedCount": 1
+    },
+    {
+      "id": "trial-standards",
+      "label": "Trial reporting and registration standards",
+      "contents": "Files in trial-reporting-registration/.",
+      "savedCount": 5,
+      "notRetrievedCount": 3
+    }
+  ],
+  "saved": [
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-20",
+        "SRC-LAW-25",
+        "Q-02"
+      ],
+      "title": "Högskolelag (1992:1434), consolidated",
+      "statedVersion": "Ändrad: t.o.m. SFS 2025:557 (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-1992-1434.html (text: https://data.riksdagen.se/dokument/sfs-1992-1434.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-1992-1434_Hogskolelagen_konsoliderad.html",
+      "fileRelative": "se-statutes/SFS-1992-1434_Hogskolelagen_konsoliderad.html",
+      "bytes": 37622,
+      "sha256": "1cf748f0b96b5450263ba92a03abc40f75de2e49f08520cb539d353ec85fc5c0",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-1992-1434_Hogskolelagen_konsoliderad.txt",
+      "textSha256": "273598fc68b76a08a166fff3cf515a2cdb4db16b5db79598a84bc04482001247",
+      "textBytes": 25844,
+      "notes": "1 kap. 2 § första stycket: 'Staten ska som huvudman anordna högskolor för 1. utbildning som vilar på vetenskaplig eller konstnärlig grund samt på beprövad erfarenhet, och 2. forskning och konstnärlig forskning samt utvecklingsarbete.' The paragraph ends with the tag 'Lag (2021:317)'. This is the provision SRC-LAW-20 cites. Related texts saved in this run: prop. 2017/18:298 p. 43 (regeringens bedömning in avsnitt 7.2.2: 'För universitet och högskolor med staten som huvudman är uppgiften att forska fastställd i svensk rätt genom bestämmelser i högskolelagen.'), and RA-FS 1999:1 2 §, which defines forskningsverksamhet by reference to '1 kap. 2 § 2 p. högskolelagen (1992:1434)'. The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-21",
+        "SRC-LAW-28",
+        "Q-02"
+      ],
+      "title": "Hälso- och sjukvårdslag (2017:30) (HSL), consolidated",
+      "statedVersion": "Ändrad: t.o.m. SFS 2026:1990 (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2017-30.html (text: https://data.riksdagen.se/dokument/sfs-2017-30.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2017-30_Halso-och-sjukvardslagen_HSL_konsoliderad.html",
+      "fileRelative": "se-statutes/SFS-2017-30_Halso-och-sjukvardslagen_HSL_konsoliderad.html",
+      "bytes": 71999,
+      "sha256": "50a8eaf38472b82307a9c77969b5371669c30a6a37a8807b57f51cff39018477",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2017-30_Halso-och-sjukvardslagen_HSL_konsoliderad.txt",
+      "textSha256": "a5539e964feeaeb4588fc53db9f3eedde4d3d178d4ff35e70297c382ff1da814",
+      "textBytes": 52353,
+      "notes": "18 kap. 2 § (heading 'Forskning'), verbatim: 'Regioner och kommuner ska medverka vid finansiering, planering och genomförande av dels kliniskt forskningsarbete på hälso- och sjukvårdens område, dels folkhälsovetenskapligt forskningsarbete. Regioner och kommuner ska i dessa frågor, i den omfattning som behövs, samverka med varandra och med berörda universitet och högskolor. Lag (2019:973).' The words 'folkhälsovetenskapligt forskningsarbete' are in the statutory text itself. SRC-LAW-21 leaves the statutory wording to the verifying human; this is the text for that. In the same chapter, 1 § gets new wording on 2028-01-01 and 3 § with its heading ceases on 2027-01-01; 2 § carries no such marker. The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-12",
+        "RDR-21",
+        "W-12"
+      ],
+      "title": "Förordning (2022:511) om elektronisk kommunikation (FEK), consolidated",
+      "statedVersion": "Ändrad: t.o.m. SFS 2026:2088 (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2022-511.html (text: https://data.riksdagen.se/dokument/sfs-2022-511.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2022-511_Forordning-om-elektronisk-kommunikation_FEK_konsoliderad.html",
+      "fileRelative": "se-statutes/SFS-2022-511_Forordning-om-elektronisk-kommunikation_FEK_konsoliderad.html",
+      "bytes": 119639,
+      "sha256": "5d3765d4bda6a6844c2fde892a90c8725f31ff8c2c611c490882508922f0a484",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2022-511_Forordning-om-elektronisk-kommunikation_FEK_konsoliderad.txt",
+      "textSha256": "bb762ca16f605c7d37d11dede09eb46f440ecc551f3bf1667772cbe34b821d28",
+      "textBytes": 93116,
+      "notes": "SRC-LAW-12 says the consolidated FEK is on file under auto-2026-12-10. It is not: that folder holds the consolidated LEK (SFS 2022:482) but no FEK. This file fills the gap. Several paragraphs SRC-LAW-12 cites appear twice, marked '/Upphör att gälla U:2027-01-01/' and '/Träder i kraft I:2027-01-01/' (for example 4 kap. 7 § and 12 §, 9 kap. 2 a §), so the wording to quote depends on the date. The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-26",
+        "RDR-12",
+        "JF-10"
+      ],
+      "title": "Lag (2025:1408) med kompletterande bestämmelser till EU:s förordning om politisk reklam",
+      "statedVersion": "Utfärdad 2025-11-27; no amendments listed ('Ändrad:' empty) (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2025-1408.html (text: https://data.riksdagen.se/dokument/sfs-2025-1408.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2025-1408_lag-kompletterande-bestammelser-EU-politisk-reklam.html",
+      "fileRelative": "se-statutes/SFS-2025-1408_lag-kompletterande-bestammelser-EU-politisk-reklam.html",
+      "bytes": 13315,
+      "sha256": "f92cf3d0a01d41807357ddd9390504f906903a790c5d8d8c669eab834e4c3335",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2025-1408_lag-kompletterande-bestammelser-EU-politisk-reklam.txt",
+      "textSha256": "3fdd2ebfbc73ce8b86473b7552058e2a37d09a7c701f7c790d11dde6642ea3d1",
+      "textBytes": 8925,
+      "notes": "Övergångsbestämmelser p. 1: 'Denna lag träder i kraft den 1 januari 2026.' The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-26",
+        "RDR-12"
+      ],
+      "title": "Förordning (2025:1410) med kompletterande bestämmelser till EU:s förordning om politisk reklam, consolidated",
+      "statedVersion": "Utfärdad 2025-11-27; Ändrad: t.o.m. SFS 2026:2096 (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2025-1410.html (text: https://data.riksdagen.se/dokument/sfs-2025-1410.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2025-1410_forordning-kompletterande-bestammelser-EU-politisk-reklam_konsoliderad.html",
+      "fileRelative": "se-statutes/SFS-2025-1410_forordning-kompletterande-bestammelser-EU-politisk-reklam_konsoliderad.html",
+      "bytes": 5215,
+      "sha256": "0da1225ca2825e70a077fdadfa203acfc327eaa2ff5543ace89125709ed00e57",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2025-1410_forordning-kompletterande-bestammelser-EU-politisk-reklam_konsoliderad.txt",
+      "textSha256": "cc6399a2532b17b2da3682f8f2869a3607c5a371751872afb010d77aab12b2ef",
+      "textBytes": 3582,
+      "notes": "9 § in the wording from 2027-01-01 (Förordning 2026:2096) names Integritetsskyddsmyndigheten, Konsumentverket, Mediemyndigheten and Digitaliseringsmyndigheten (coordinating function under TTPA Art. 22.3). The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-06",
+        "W-10"
+      ],
+      "title": "Förordning (2026:1769) med instruktion för Digitaliseringsmyndigheten",
+      "statedVersion": "Utfärdad 2026-09-03; no amendments listed (Källa: Regeringskansliet / Lagrummet)",
+      "url": "https://data.riksdagen.se/dokument/sfs-2026-1769.html (text: https://data.riksdagen.se/dokument/sfs-2026-1769.text)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2026-1769_forordning-instruktion-Digitaliseringsmyndigheten.html",
+      "fileRelative": "se-statutes/SFS-2026-1769_forordning-instruktion-Digitaliseringsmyndigheten.html",
+      "bytes": 31115,
+      "sha256": "d5e55c680439ea8fd367c99fe9609da36b1d58c4e1f7aa03365d345828c88c9b",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-statutes/SFS-2026-1769_forordning-instruktion-Digitaliseringsmyndigheten.txt",
+      "textSha256": "d11c03140ee5bdcd2c5af06662ce242a373553207a38e1a414ab22eb7498b45c",
+      "textBytes": 23718,
+      "notes": "Övergångsbestämmelser: '1. Denna förordning träder i kraft den 1 januari 2027. 2. Genom förordningen upphävs a) förordningen (2007:951) med instruktion för Post- och telestyrelsen, och b) förordningen (2018:1486) med instruktion för Myndigheten för digital förvaltning.' So the text repeals the instructions of both PTS and Digg on 2027-01-01. SRC-LAW-06 and W-10 mention only Digg being replaced; whether PTS's supervisory roles cited elsewhere in the plan (SRC-LAW-12, PTS föreskrifter) move is not settled by this text alone. The .txt is Riksdagen's own plain-text rendering of the same document (the .text endpoint), as for the statutes in auto-2026-12-10."
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-21",
+        "SRC-LAW-20",
+        "SRC-LAW-03",
+        "SRC-LAW-28",
+        "Q-02"
+      ],
+      "title": "Prop. 2017/18:298 Behandling av personuppgifter för forskningsändamål",
+      "statedVersion": "'Stockholm den 6 september 2018' (Stefan Löfven; Helene Hellmark Knutsson, Utbildningsdepartementet); 338 pp.; proposed entry into force 2019-01-01",
+      "url": "https://data.riksdagen.se/fil/EE98A9C2-15EE-4013-A65E-5CA137101E9F (doc id H503298; found via https://data.riksdagen.se/dokumentlista/?doktyp=prop&rm=2017/18&bet=298&utformat=json)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-preparatory-works/prop-2017-18-298_Behandling-av-personuppgifter-for-forskningsandamal.pdf",
+      "fileRelative": "se-preparatory-works/prop-2017-18-298_Behandling-av-personuppgifter-for-forskningsandamal.pdf",
+      "bytes": 3899794,
+      "sha256": "1d17b5b23c16148a9da799088794101f8ff05e0ac65b513be58a5cda896da1eb",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-preparatory-works/prop-2017-18-298_Behandling-av-personuppgifter-for-forskningsandamal.txt",
+      "textSha256": "ae0b2048c22434c16c16a1dc8e1dfd2a11d18712b35c0c67f296a512ff9777c5",
+      "textBytes": 1329981,
+      "notes": "PDF page numbers equal the printed page numbers (checked on pp. 35 and 49). Passages located by text search, for the human who checks SRC-LAW-21's 'pp. 34–35, 43, 49': p. 34 (what 'fastställd i nationell rätt' means under Art. 6.3); p. 35 ('När det gäller hälso- och sjukvårdsverksamhet, i både offentlig och privat regi, fastställs dock uppgiften i bl.a. hälso- och sjukvårdslagen (2017:30).'); p. 43 (avsnitt 7.2.2, regeringens bedömning: högskolor under högskolelagen; for kommuner and landsting 'kan forskningsuppgiften vara fastställd genom beslut om verksamheten i kommunen som fattats i enlighet med bestämmelserna i kommunallagen'); pp. 46–47 (remiss responses on 18 kap. 2 § HSL, including Datainspektionen's doubt about its precision and Stockholms läns landsting on fakultativa forskningsuppgifter); p. 49 (quotes 18 kap. 2 § HSL and dataskyddslagen 2 kap. 2 § 1). The .txt is pdftotext -layout."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "SRC-LAW-05",
+        "RC-19",
+        "RDR-18",
+        "W-14"
+      ],
+      "title": "RA-FS 1999:1 Riksarkivets föreskrifter och allmänna råd om gallring av handlingar i statliga myndigheters forskningsverksamhet (grundförfattning, printed)",
+      "statedVersion": "Beslutade den 29 september 1999; utkom från trycket den 12 november 1999; i kraft 2000-01-01. Riksarkivet register status (2026-12-10): 'Giltig'; changed by RA-FS 2002:1 (1 §). No consolidated version is published.",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%201999-01.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/75; human page: https://foreskrifter.riksarkivet.se/rafs/75)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-1999-1_gallring-forskningsverksamhet_grundforfattning.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-1999-1_gallring-forskningsverksamhet_grundforfattning.pdf",
+      "bytes": 129761,
+      "sha256": "32affe181ea6543a97a1b8ae68a7b016287183054014bdf73a79b930b697d02b",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-1999-1_gallring-forskningsverksamhet_grundforfattning.txt",
+      "textSha256": "2bb70020622b1f4b832bf625eb4accd50f23b6f00bd05491d8c145b19045b82e",
+      "textBytes": 7035,
+      "notes": "Image scan (CCITT) with no text layer; pdftotext gives nothing and no OCR tool is installed. The .txt holds Riksarkivet's own transcription (the 'fulltext' field of the register record saved under register-records/), with a header saying so. The transcription has errors (for example 2 § 'tillämpas forskning' where the print reads 'tillämpad forskning'), so quote from the PDF image. Read from the image (pp. 1–2): 6 § 'Från gallring skall alltid undantas handlingar som innehåller grundläggande uppgifter om syfte, metod och resultat i resp. forskningsprojekt.'; 5 § gallring only if 6–8 §§ are met, at a time or frist the authority sets; 2 § forskningsverksamhet refers to '1 kap. 2 § 2 p. högskolelagen (1992:1434)'. 1 § (scope: state authorities) now has the wording given by RA-FS 2002:1. Text file: Riksarkivet API transcription, not an extraction of the PDF."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "RA-FS 2002:1 Föreskrifter om ändring i Riksarkivets föreskrifter (1999:1) och allmänna råd om gallring av handlingar i statliga myndigheters forskningsverksamhet (printed)",
+      "statedVersion": "Beslutade den 15 april 2002; utkom från trycket den 17 maj 2002; i kraft 2002-07-01 (new wording of 1 §)",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202002-01.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/80; human page: https://foreskrifter.riksarkivet.se/rafs/80)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2002-1_andring-RA-FS-1999-1.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2002-1_andring-RA-FS-1999-1.pdf",
+      "bytes": 32124,
+      "sha256": "88172cac20f19e3007cba5951f2b82b7c7c3b85a9f4c978575c496fa8ddc12a4",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2002-1_andring-RA-FS-1999-1.txt",
+      "textSha256": "4160f37deb017af6b4d663042c107aca087e85ddf388007ca9e5534c5ee85b63",
+      "textBytes": 1885,
+      "notes": "Image scan, no text layer; the .txt holds Riksarkivet's transcription from the register record. Read from the image: new 1 § applies the föreskrifter to 'statliga myndigheter med undantag för riksdagens myndigheter, regeringen, Regeringskansliet och utrikesrepresentationen', certain private bodies holding state records, and 'allmänna försäkringskassor'. Text file: Riksarkivet API transcription, not an extraction of the PDF."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "SRC-LAW-05",
+        "RDR-18",
+        "REQ-DAT-012",
+        "W-14"
+      ],
+      "title": "RA-FS 2009:1 Riksarkivets föreskrifter och allmänna råd om elektroniska handlingar (upptagningar för automatiserad behandling), consolidated",
+      "statedVersion": "'RA-FS 2009:1 med ändringar till och med RA-FS 2026:3'. The page says the printed version applies in law.",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FKONSOLIDERAD%20RA-FS%202009-1.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/105; human page: https://foreskrifter.riksarkivet.se/rafs/105)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_konsoliderad.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_konsoliderad.pdf",
+      "bytes": 321491,
+      "sha256": "85af5b32d9f2aba72a013d7e39341f60fe79ad1044fcd6e54d06d87e903dd0a9",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_konsoliderad.txt",
+      "textSha256": "7e36359ca332e996f7d33ca0b748c42c645097e3c6f3c78f273f82e52baba95c",
+      "textBytes": 18369,
+      "notes": "Includes RA-FS 2026:3, which enters into force only on 2027-02-01 (repeals 1 kap. 7 § and 4 kap. 2 §, new 3 kap. 3 §). Before that date the earlier wording applies; compare with the grundförfattning and the amendments (2018:7, 2024:3, 2026:3) listed in the register record. Amendments 2018:7 and 2024:3 were not downloaded."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "RA-FS 2009:1 (grundförfattning, printed)",
+      "statedVersion": "Beslut 2009-04-30; i kraft 2009-07-01 (register record)",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202009-01.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/105; human page: https://foreskrifter.riksarkivet.se/rafs/105)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_grundforfattning.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_grundforfattning.pdf",
+      "bytes": 131777,
+      "sha256": "315b3b247801b087aabaceb914fc3829060f4a4ea053d1f3c605e493caa9dabf",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-1_elektroniska-handlingar_grundforfattning.txt",
+      "textSha256": "525b869212373159334316e1128cc93c32499ea06ba215f74b3e946bd14926ec",
+      "textBytes": 27271,
+      "notes": "Original printed text; read with RA-FS 2018:7, 2024:3 and 2026:3."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "RA-FS 2026:3 Föreskrifter om ändring av RA-FS 2009:1 (printed)",
+      "statedVersion": "Beslutade den 9 november 2026; utkom från trycket den 18 nov 2026; 'Dessa föreskrifter träder i kraft den 1 februari 2027.'",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202026-3.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1188; human page: https://foreskrifter.riksarkivet.se/rafs/1188)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-3_andring-RA-FS-2009-1.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2026-3_andring-RA-FS-2009-1.pdf",
+      "bytes": 189455,
+      "sha256": "cd882a568c30086ef6c3ad7de15137a75ff7468e1e073d9fc2b275bdbbf0a871",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-3_andring-RA-FS-2009-1.txt",
+      "textSha256": "26eee3bd6ce7de8714fdea2f78acf1625d2fd32a5e659ab0e1ccf7b595314561",
+      "textBytes": 2040,
+      "notes": "'dels att 1 kap. 7 § och 4 kap. 2 § ska upphöra att gälla, dels att rubriken närmast före 4 kap. 2 § ska utgå, dels att 3 kap. 3 § ska ha följande lydelse.' The new 3 kap. 3 § no longer refers to 4 kap. 2 §. Issued together with RA-FS 2026:2, which repeals RA-FS 2009:2."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet, PM om ändring av RA-FS 2009:1 (accompanies RA-FS 2026:3)",
+      "statedVersion": "2 pp.; undated in the register record",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FPM%20om%20%C3%A4ndring%20av%20RA-FS%202009-1.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1188; human page: https://foreskrifter.riksarkivet.se/rafs/1188)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-3_PM-om-andring-RA-FS-2009-1.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2026-3_PM-om-andring-RA-FS-2009-1.pdf",
+      "bytes": 182734,
+      "sha256": "29d330491c0eb8844449a79f23a921b8688fab9417b4afad79e1b829f9c4155f",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-3_PM-om-andring-RA-FS-2009-1.txt",
+      "textSha256": "efb72f83792152a6765e48c807b3e314136711d4277063ba3320fa8949e07d96",
+      "textBytes": 1562,
+      "notes": "Explanatory memo, not a föreskrift."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "SRC-LAW-05",
+        "RDR-18",
+        "REQ-DAT-012",
+        "W-14"
+      ],
+      "title": "RA-FS 2009:2 Riksarkivets föreskrifter och allmänna råd om tekniska krav för elektroniska handlingar (upptagningar för automatiserad behandling) (grundförfattning, printed)",
+      "statedVersion": "Beslut 2009-04-30; i kraft 2009-07-01; register status 'Giltig', 'upphävda genom RA-FS 2026:2' (from 2027-02-01)",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202009-02.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/106; human page: https://foreskrifter.riksarkivet.se/rafs/106)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-2_tekniska-krav-elektroniska-handlingar_grundforfattning.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2009-2_tekniska-krav-elektroniska-handlingar_grundforfattning.pdf",
+      "bytes": 278483,
+      "sha256": "eb2c506679ce49b62dc313c0a859ed503693c2548d32b47449533386bfc91227",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2009-2_tekniska-krav-elektroniska-handlingar_grundforfattning.txt",
+      "textSha256": "50fb20a54710a6f33e1f525cf518256fd9a4381d531cb1d5aebc52f2825554d5",
+      "textBytes": 29123,
+      "notes": "No amendments; in force until 2027-02-01 (RA-FS 2026:2)."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "RA-FS 2026:2 Föreskrifter om upphävande av RA-FS 2009:2 (printed)",
+      "statedVersion": "Beslutade den 9 november 2026; utkom från trycket den 18 nov 2026",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202026-2.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1187; human page: https://foreskrifter.riksarkivet.se/rafs/1187)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-2_upphavande-RA-FS-2009-2.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2026-2_upphavande-RA-FS-2009-2.pdf",
+      "bytes": 159806,
+      "sha256": "446097b45fc2ac5953f62ac93f0e225a109e12dabb06eab499a9ddf4a508d051",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-2_upphavande-RA-FS-2009-2.txt",
+      "textSha256": "cba5f1e654b8d44f1bf5067b981c0b026fa008bfcb8a5d8533b35ee22add3927",
+      "textBytes": 982,
+      "notes": "Operative text: 'Riksarkivet föreskriver med stöd av 2 och 11 §§ arkivförordningen (1991:446) att Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:2) om tekniska krav för elektroniska handlingar (upptagningar för automatiserad behandling) ska upphöra att gälla den 1 februari 2027.' SRC-LAW-25 calls this a repeal 'planned 2027-02'; the repeal is now decided and published."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "Riksarkivet, Promemoria: Upphävandet av RA-FS 2009:2 om tekniska krav för elektroniska handlingar",
+      "statedVersion": "Promemoria Dnr RA-KS 2026/00148, 2026-10-19; 19 pp.",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FPM%20om%20upph%C3%A4vande%20av%20RA-FS%202009-2.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1187; human page: https://foreskrifter.riksarkivet.se/rafs/1187)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-2_PM-om-upphavande-RA-FS-2009-2.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2026-2_PM-om-upphavande-RA-FS-2009-2.pdf",
+      "bytes": 731699,
+      "sha256": "e9516d08fcdd9f8766da819328e24a2f883283eb48c2a382b2c838195a38aea5",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2026-2_PM-om-upphavande-RA-FS-2009-2.txt",
+      "textSha256": "c739923bc6e2c94c6e6c0e17de40318aad8f9260dcf9c460bcda8e59207dc5a6",
+      "textBytes": 51224,
+      "notes": "Explains the repeal (functional requirements that steer format choice; guidance texts; Riksarkivet's instruction for handing over electronic records). Explanatory memo, not a föreskrift."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "SRC-LAW-05",
+        "RC-19",
+        "W-14"
+      ],
+      "title": "RA-FS 1991:1 Riksarkivets föreskrifter och allmänna råd om arkiv hos statliga myndigheter, consolidated",
+      "statedVersion": "'RA-FS 1991:1 med ändringar till och med RA-FS 2025:3'. The page says the printed version applies in law.",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FKONSOLIDERAD%20RA-FS%201991-1.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/13; human page: https://foreskrifter.riksarkivet.se/rafs/13)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-1991-1_arkiv-hos-statliga-myndigheter_konsoliderad.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-1991-1_arkiv-hos-statliga-myndigheter_konsoliderad.pdf",
+      "bytes": 433615,
+      "sha256": "26527e07696e9f76f220ce02bc2f469dc72f93af73e414cd9fc20e79714585fd",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-1991-1_arkiv-hos-statliga-myndigheter_konsoliderad.txt",
+      "textSha256": "0950117b19467634626a9ae68ba989a80a6fd8e3460ac455222116b771012186",
+      "textBytes": 28997,
+      "notes": "Omtryck through RA-FS 2019:2 (saved), later changed by 2021:4, 2021:5, 2022:4, 2024:1 and 2025:3 (only 2025:3 saved)."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "RA-FS 2019:2 Föreskrifter om ändring av RA-FS 1991:1 (ändring och omtryck, printed)",
+      "statedVersion": "Beslut 2019-06-24; i kraft 2019-09-01 (register record: 'ändras och omtrycks')",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202019-02.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/154; human page: https://foreskrifter.riksarkivet.se/rafs/154)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2019-2_andring-och-omtryck-RA-FS-1991-1.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2019-2_andring-och-omtryck-RA-FS-1991-1.pdf",
+      "bytes": 112432,
+      "sha256": "57008e845609e6ecff6b907ecba36361a11228efec00312db17230249d829848",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2019-2_andring-och-omtryck-RA-FS-1991-1.txt",
+      "textSha256": "1b3a5b79724590b453d3c937454e39d3f055ff44b307497d2588b31a80518d70",
+      "textBytes": 39112,
+      "notes": "The omtryck the task names ('RA-FS 1991:1 (omtryck 2019:2)')."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "RA-FS 2025:3 Föreskrifter om ändring av RA-FS 1991:1 (printed)",
+      "statedVersion": "Beslut 2025-11-24; i kraft 2026-01-01 (register record)",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202025-3.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1185; human page: https://foreskrifter.riksarkivet.se/rafs/1185)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2025-3_andring-RA-FS-1991-1.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2025-3_andring-RA-FS-1991-1.pdf",
+      "bytes": 184347,
+      "sha256": "503e734a733216484aaaeab7bbc150312674eb33c7a9e07775868ec2787fc765",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2025-3_andring-RA-FS-1991-1.txt",
+      "textSha256": "4fc3823af2f86e0484915e02ebff05b0fa1f392d89880e6966c42d543aeae2e4",
+      "textBytes": 973,
+      "notes": "Latest amendment of RA-FS 1991:1 listed by Riksarkivet on 2026-12-10. Its PM (RA-KS 2025-01768) was not downloaded."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-03",
+        "SRC-LAW-05",
+        "RC-19"
+      ],
+      "title": "RA-FS 2024:8 Riksarkivets föreskrifter om behandling av personuppgifter för arkivändamål av allmänt intresse (printed)",
+      "statedVersion": "Beslutade den 30 september 2024; utkom från trycket den 15 oktober 2024; i kraft 2024-11-01 (register record); no amendments",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202024-8.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1180; human page: https://foreskrifter.riksarkivet.se/rafs/1180)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2024-8_personuppgifter-arkivandamal.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2024-8_personuppgifter-arkivandamal.pdf",
+      "bytes": 239214,
+      "sha256": "91aa54026c5544998bec600e65a272931f0bdf40f51691210ff7e84444b77369",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2024-8_personuppgifter-arkivandamal.txt",
+      "textSha256": "523f83c585109320229a486aa09b3cabf983612588b4dd21c91af3cf9a3fef4e",
+      "textBytes": 7721,
+      "notes": "Issued under 7 § förordningen (2018:219). 1 §: 'Syftet med dessa föreskrifter är att ge personuppgiftsansvariga som inte omfattas av föreskrifter om arkiv möjlighet att behandla personuppgifter för arkivändamål av allmänt intresse.' 3 § scope: '1. enskilda arkivbildare när de enligt artikel 5.1 b i EU:s dataskyddsförordning vidarebehandlar personuppgifter som avses i artikel 9.1 … för arkivändamål av allmänt intresse, och 2. den som i egenskap av personuppgiftsansvarig övertar personuppgifter för arkivändamål av allmänt intresse.' The text does not say how it applies to an authority under arkivlagen; that is a question for the verifying human."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-03",
+        "SRC-LAW-05"
+      ],
+      "title": "Riksarkivet, Promemoria accompanying RA-FS 2024:8",
+      "statedVersion": "39 pp.; listed as 'Promemoria.pdf (1)' in the register record",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FPromemoria.pdf%20%281%29 (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/1180; human page: https://foreskrifter.riksarkivet.se/rafs/1180)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2024-8_promemoria.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2024-8_promemoria.pdf",
+      "bytes": 1576885,
+      "sha256": "f286aa4076239b651280d1e1e91b3dfe9207fd6c23aecc7559a8afaf9f70280a",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2024-8_promemoria.txt",
+      "textSha256": "706cfe9edda9692d4e1406730c9343b8606514d8dfdd892fb9950a03c4f3bc9b",
+      "textBytes": 131500,
+      "notes": "Explanatory memo, not a föreskrift."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-05",
+        "SRC-LAW-25",
+        "REQ-ENR-005"
+      ],
+      "title": "RA-FS 2021:6 Riksarkivets föreskrifter och allmänna råd om gallring av handlingar av uppenbart ringa betydelse och handlingar som är generiska för styr-, stöd- och kärnverksamheter, consolidated",
+      "statedVersion": "'RA-FS 2021:6 med ändringar till och med RA-FS 2024:6'. The page says the printed version applies in law.",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FKONSOLIDERAD%20VERSION%20RA-FS%202021-6.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/164; human page: https://foreskrifter.riksarkivet.se/rafs/164)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_konsoliderad.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_konsoliderad.pdf",
+      "bytes": 684140,
+      "sha256": "76f15c8e85bf3fa6253dbc25c02e0140cef128e9ae214750f2c1caaa18ed204a",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_konsoliderad.txt",
+      "textSha256": "86d8235aca78637560aeb631b9896c2d47a8916ab11aadfeaa43f92ce4c4ea33",
+      "textBytes": 15485,
+      "notes": "Register record: beslut 2021-06-24, i kraft 2022-01-01; changed by 2021:8, 2022:1, 2023:2, 2024:6 (amendments not downloaded; PM till RA-FS 2021:6 not downloaded)."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-05",
+        "SRC-LAW-25"
+      ],
+      "title": "RA-FS 2021:6 (grundförfattning, printed)",
+      "statedVersion": "Beslut 2021-06-24; i kraft 2022-01-01 (register record)",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/pdf/rafs%2FRA-FS%202021-6.pdf (record: https://foreskrifter.riksarkivet.se/api/rafs/sok/164; human page: https://foreskrifter.riksarkivet.se/rafs/164)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_grundforfattning.pdf",
+      "fileRelative": "se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_grundforfattning.pdf",
+      "bytes": 257269,
+      "sha256": "f5f1d2c768e2b2175bc0605a169ddc383d41d22dba9fd7d955586dc7bafb9285",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/RA-FS-2021-6_gallring-ringa-betydelse-generiska_grundforfattning.txt",
+      "textSha256": "9a6954e867adf925e96f62b5f3ac619e6455ff83cc91f67487e6a1856a25d5d9",
+      "textBytes": 13102,
+      "notes": "Original printed text."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-06",
+        "RC-21",
+        "REQ-ACC-001",
+        "REQ-ACC-002"
+      ],
+      "title": "MDFFS 2019:2 Myndigheten för digital förvaltnings föreskrifter om tillgänglighet till digital offentlig service, consolidated version (web page)",
+      "statedVersion": "Konsoliderad version (grundförfattning and MDFFS 2021:2). The page says: 'Det är alltid den tryckta versionen som gäller i rättssammanhang.'",
+      "url": "https://www.digg.se/om-oss/forfattningssamling/foreskrifter-om-tillganglighet-till-digital-offentlig-service-mdffs-20192/konsoliderad-version",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2019-2_Digg-tillganglighet-digital-offentlig-service_konsoliderad-version-page.html",
+      "fileRelative": "se-foreskrifter/digg/MDFFS-2019-2_Digg-tillganglighet-digital-offentlig-service_konsoliderad-version-page.html",
+      "bytes": 85817,
+      "sha256": "136930bd4f424ed488438778cdce61e40d6c3aa14f9203043117e884c0ea6cea",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2019-2_Digg-tillganglighet-digital-offentlig-service_konsoliderad-version-page.txt",
+      "textSha256": "ff1f3b92a2333bb4a51e9ebf865603f58d5140b8d758ee021c28af55d82b258d",
+      "textBytes": 6372,
+      "notes": "5 §: 'Digital offentlig service som överensstämmer med de krav som anges i Annex A (bilaga A) i den europeiska standarden EN 301 549 V3.2.1 (2021-03) uppfyller kraven i 4 §.' 4 §: 'Digital offentlig service ska vara möjlig att uppfatta, vara hanterbar, begriplig och robust.' 6 § lists the contents of the tillgänglighetsredogörelse, including 'information om att upplevd brist … kan anmälas till Myndigheten för digital förvaltning'. The föreskrift names EN 301 549 V3.2.1 and does not name a WCAG version; the link to WCAG 2.1 AA runs through the standard, which was not retrieved (etsi.org not allowed)."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-06"
+      ],
+      "title": "MDFFS 2019:2 (grundförfattning, printed)",
+      "statedVersion": "Beslutade den 15 maj 2019; utkom från trycket den 16 maj 2019; i kraft 2019-06-01",
+      "url": "https://www.digg.se/download/18.129a4fef1939e2e1c1f21960/1653918115721/DIGGs-foreskrifter-om-tillganglighet-till-digital-offentlig-service.pdf (page: https://www.digg.se/om-oss/forfattningssamling/foreskrifter-om-tillganglighet-till-digital-offentlig-service-mdffs-20192/grundforfattning-mdffs-20192)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2019-2_grundforfattning.pdf",
+      "fileRelative": "se-foreskrifter/digg/MDFFS-2019-2_grundforfattning.pdf",
+      "bytes": 119638,
+      "sha256": "13dde6d36bc08a28e4aac4c6cf1a591a80d8cbed13d5e806fe871946839de11d",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2019-2_grundforfattning.txt",
+      "textSha256": "230bd53028d0c22c5f1961ad83a6357ad6b137dce3d81479ac7810e52a60c883",
+      "textBytes": 5512,
+      "notes": "Original 5 § was replaced by MDFFS 2021:2."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-06"
+      ],
+      "title": "MDFFS 2021:2 Föreskrifter om ändring i MDFFS 2019:2 (printed)",
+      "statedVersion": "Beslutade den 1 november 2021; utkom från trycket den 2 november 2021; i kraft 2022-01-01; the older 5 § could be applied until 2022-02-11",
+      "url": "https://www.digg.se/download/18.129a4fef1939e2e1c1f2195c/1653918115712/%C3%84ndringsf%C3%B6reskrift%20tillg%C3%A4nglighet%20till%20digital%20offentlig%20service%20slutlig.pdf (page: https://www.digg.se/om-oss/forfattningssamling/foreskrifter-om-tillganglighet-till-digital-offentlig-service-mdffs-20192/andringsforfattning-mdffs-20212)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2021-2_andring-MDFFS-2019-2.pdf",
+      "fileRelative": "se-foreskrifter/digg/MDFFS-2021-2_andring-MDFFS-2019-2.pdf",
+      "bytes": 71098,
+      "sha256": "5d12d39680e54faaa5e78b53e859570d407c3c5e5ef7d37e3698ddc16d906a3b",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/digg/MDFFS-2021-2_andring-MDFFS-2019-2.txt",
+      "textSha256": "55ae1e55d65c8585010d863533abb73c8f7983dc35e27421cb4aa2ea871241df",
+      "textBytes": 1194,
+      "notes": "New 5 § names EN 301 549 V3.2.1 (2021-03). Digg's författningssamling lists no later amendment of MDFFS 2019:2 on 2026-12-10."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-11",
+        "RDR-11"
+      ],
+      "title": "HSLF-FS 2016:40 Socialstyrelsens föreskrifter och allmänna råd om journalföring och behandling av personuppgifter i hälso- och sjukvården (grundförfattning, printed)",
+      "statedVersion": "Beslutade den 25 april 2016; utkom från trycket den 27 maj 2016; Artikelnummer 2016-4-44; 16 pp.",
+      "url": "https://www.socialstyrelsen.se/contentassets/18ce5d1eb9b74d8fb70fc97e17aa0e07/2016-4-44.pdf (page: https://www.socialstyrelsen.se/publikationer/hslf-fs-201640-socialstyrelsens-foreskrifter-och-allmanna-rad-om-journalforing-och-behandling-av-personuppgifter-i-halso--och-sjukvarden--2016-4-44/)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2016-40_grundforfattning_tryckt.pdf",
+      "fileRelative": "se-foreskrifter/socialstyrelsen/HSLF-FS-2016-40_grundforfattning_tryckt.pdf",
+      "bytes": 259367,
+      "sha256": "a5e7857c21e38a8453e8ed813b43ca50ce0814c5a3893495811d18c692475400",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2016-40_grundforfattning_tryckt.txt",
+      "textSha256": "a977f83cc2084a35ad1dbec5236f2632c2a0e9b9bc36cc8416f393ed35009576",
+      "textBytes": 28699,
+      "notes": "One of the printed texts that the consolidated internet version in auto-2026-12-10 says are authentic. SRC-LAW-11 asks a human to verify against the printed text; the full printed set (2016:40, 2017:3, 2018:22, 2020:56, 2025:57) is now on file."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-11"
+      ],
+      "title": "HSLF-FS 2017:3 Socialstyrelsens föreskrifter om ändring i HSLF-FS 2016:40 (printed)",
+      "statedVersion": "Artikelnummer 2017-3-32",
+      "url": "https://www.socialstyrelsen.se/contentassets/d4614f2fd74b4a1f88682d4594599530/2017-3-32.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2017-3_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "fileRelative": "se-foreskrifter/socialstyrelsen/HSLF-FS-2017-3_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "bytes": 107917,
+      "sha256": "51a028ade6d0ef865a962868da71a93eb720d5051b0a6eb6e5e6c1608067925b",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2017-3_andring-HSLF-FS-2016-40_tryckt.txt",
+      "textSha256": "e62739388a4809786c46f53796bd1db063b1647c74ea23814cbb96def2b48364",
+      "textBytes": 1983,
+      "notes": "Printed amendment."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-11"
+      ],
+      "title": "HSLF-FS 2018:22 Socialstyrelsens föreskrifter om ändring i HSLF-FS 2016:40 (printed)",
+      "statedVersion": "Artikelnummer 2018-5-9",
+      "url": "https://www.socialstyrelsen.se/contentassets/77cfb357a7224c1786dcf34c6e666cd3/2018-5-9.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2018-22_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "fileRelative": "se-foreskrifter/socialstyrelsen/HSLF-FS-2018-22_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "bytes": 150453,
+      "sha256": "8f1a0948f90b116055b40ffa2b08306ebe18abfa96bbc8a09856c5778f5a2f61",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2018-22_andring-HSLF-FS-2016-40_tryckt.txt",
+      "textSha256": "887cc3260f7b11df33a21ddc80d23e8e2dc79de665301b15f5a960a1174ae62b",
+      "textBytes": 1977,
+      "notes": "Printed amendment."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-11"
+      ],
+      "title": "HSLF-FS 2020:56 Socialstyrelsens föreskrifter om ändring i HSLF-FS 2016:40 (printed)",
+      "statedVersion": "Artikelnummer 2020-11-6986",
+      "url": "https://www.socialstyrelsen.se/contentassets/877491fac0b14ce6ae826e82ed3bf622/2020-11-6986.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2020-56_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "fileRelative": "se-foreskrifter/socialstyrelsen/HSLF-FS-2020-56_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "bytes": 186979,
+      "sha256": "264d11a8a1711fab2e039c3ef551cac7018ca853762a1ac7799c0145b1af565b",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2020-56_andring-HSLF-FS-2016-40_tryckt.txt",
+      "textSha256": "786876db6e302b4b5037887deae8b27866d577573e8d59238ca3997745a6f47b",
+      "textBytes": 3793,
+      "notes": "Printed amendment."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-11",
+        "RDR-11"
+      ],
+      "title": "HSLF-FS 2025:57 Socialstyrelsens föreskrifter om ändring i HSLF-FS 2016:40 (printed)",
+      "statedVersion": "Beslutade den 23 september 2025; utkom från trycket den 9 oktober 2025; 'Denna författning träder i kraft den 1 februari 2026.'; Artikelnummer 2025-10-9830; 12 pp.",
+      "url": "https://www.socialstyrelsen.se/contentassets/387350f793154a38821222a4952732e6/2025-10-9830.pdf (page: https://www.socialstyrelsen.se/publikationer/hslf-fs-202557-socialstyrelsens-foreskrifter-om-andring-i-foreskrifterna-och-allmanna-raden-hslf-fs-201640-om-journalforing-och-behandling-av-personuppgifter-i-halso--och-sjukvarden-2025-10-9830/)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2025-57_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "fileRelative": "se-foreskrifter/socialstyrelsen/HSLF-FS-2025-57_andring-HSLF-FS-2016-40_tryckt.pdf",
+      "bytes": 385130,
+      "sha256": "531d2f09d4f1501de5f11e47430e9b77eb975d3b00f58a63f1e5420ce416aa69",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/socialstyrelsen/HSLF-FS-2025-57_andring-HSLF-FS-2016-40_tryckt.txt",
+      "textSha256": "e8fb240a0452d7aa5f2c6425af21479230441f8a24d938202cd9852c2d3ebe0a",
+      "textBytes": 17626,
+      "notes": "Ingress: 4 kap. 6 § repealed; 1 kap. 2 och 3 §§, 2 kap. 1 §, 3 kap. 15 §, 4 kap. 1, 2, 4 och 7–12 §§ get new wording; seven new paragraphs are inserted (the ingress lists 3 kap. 17 a och 17 b §§ first). Matches the 'applies from 2026-02-01' in SRC-LAW-11."
+    },
+    {
+      "group": "eu-law",
+      "srcIds": [
+        "SRC-LAW-26",
+        "RDR-12",
+        "JF-10"
+      ],
+      "title": "Regulation (EU) 2024/900 on the transparency and targeting of political advertising (TTPA), Official Journal text",
+      "statedVersion": "OJ L, 2024/900, 20.3.2024; Regulation of 13 March 2024 (as published; no consolidated version checked)",
+      "url": "https://publications.europa.eu/resource/cellar/825b8717-e65c-11ee-8b2b-01aa75ed71a1.0006.03/DOC_1 (CELEX 32024R0900; resolved from https://publications.europa.eu/resource/celex/32024R0900, whose http:// redirect was refetched over https)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/TTPA_2024-900_OJ-L-2024-900_32024R0900_EN.xhtml",
+      "fileRelative": "eu/TTPA_2024-900_OJ-L-2024-900_32024R0900_EN.xhtml",
+      "bytes": 370804,
+      "sha256": "ae0a5e8fca438c320dcd9838c114b5abb8ea70292e3608d4f0e0e1eb83993302",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/TTPA_2024-900_OJ-L-2024-900_32024R0900_EN.txt",
+      "textSha256": "b85635755b4eb6981424bf5ce6d871cb633b8abdf13f4b847665129e666c9cd3",
+      "textBytes": 175322,
+      "notes": "eur-lex.europa.eu answered with an AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge) and was not used; the Publications Office cellar served the same OJ text. Contains Art. 3, 18 and 19 cited by SRC-LAW-26."
+    },
+    {
+      "group": "eu-law",
+      "srcIds": [
+        "SRC-GUIDE-16",
+        "RDR-01",
+        "RC-01"
+      ],
+      "title": "CJEU C-329/16 Snitem and Philips France, judgment of 7 December 2017",
+      "statedVersion": "Judgment of the Court (Fourth Chamber), 7 December 2017 (CELEX 62016CJ0329)",
+      "url": "https://publications.europa.eu/resource/cellar/e24e8841-db30-11e7-a506-01aa75ed71a1.0011.05/DOC_1 (CELEX 62016CJ0329)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-329-16_Snitem-Philips_judgment_2017-12-07_62016CJ0329_EN.xhtml",
+      "fileRelative": "eu/CJEU_C-329-16_Snitem-Philips_judgment_2017-12-07_62016CJ0329_EN.xhtml",
+      "bytes": 58799,
+      "sha256": "229c141476696e5b2d8ea62485524dabeffb6ac4624abfb1c49411849d1a2adc",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-329-16_Snitem-Philips_judgment_2017-12-07_62016CJ0329_EN.txt",
+      "textSha256": "e3634cf8329bc35720549910f093614ef57ffafea404854780d7f21ffc075273",
+      "textBytes": 26309,
+      "notes": "The judgment interprets Directive 93/42/EEC (subject line: 'Medical devices — Directive 93/42/EEC — Scope — ‘Medical device’'), the MDR's predecessor. SRC-GUIDE-16 relies on it through C-427/24 para 45, which restates it."
+    },
+    {
+      "group": "eu-law",
+      "srcIds": [
+        "SRC-GUIDE-17",
+        "RDR-12"
+      ],
+      "title": "CJEU C-21/23 Lindenapotheke, judgment of 4 October 2024",
+      "statedVersion": "Judgment of the Court (Grand Chamber), 4 October 2024 (CELEX 62023CJ0021); cited in C-474/24 as EU:C:2024:846",
+      "url": "https://publications.europa.eu/resource/cellar/c3c3e732-8238-11ef-a67d-01aa75ed71a1.0004.05/DOC_1 (CELEX 62023CJ0021)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-21-23_Lindenapotheke_judgment_2024-10-04_62023CJ0021_EN.xhtml",
+      "fileRelative": "eu/CJEU_C-21-23_Lindenapotheke_judgment_2024-10-04_62023CJ0021_EN.xhtml",
+      "bytes": 131647,
+      "sha256": "ceaa80f6522272de3f18118dabcb42c43ad818f55aac32104f46d706e7b53bfc",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-21-23_Lindenapotheke_judgment_2024-10-04_62023CJ0021_EN.txt",
+      "textSha256": "dc75986f8189606cc5dd823d777bd45016fe17918244c46af7dd8304ae4c00e0",
+      "textBytes": 66121,
+      "notes": "C-474/24 paras 59–60 cite this judgment, paras 82–83."
+    },
+    {
+      "group": "eu-law",
+      "srcIds": [
+        "SRC-GUIDE-17",
+        "RDR-12"
+      ],
+      "title": "CJEU C-474/24 NADA Austria, judgment of 14 July 2026 (provisional text)",
+      "statedVersion": "'Provisional text'; Judgment of the Court (Grand Chamber), 14 July 2026. No ECLI appears in the saved text; SRC-GUIDE-17 gives ECLI:EU:C:2026:579.",
+      "url": "https://publications.europa.eu/resource/cellar/85486632-7f58-11f1-bf5e-01aa75ed71a1.0010.01/DOC_1 (CELEX 62024CJ0474; served as text/html only, no XHTML or PDF manifestation)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-474-24_NADA-Austria_judgment_2026-07-14_62024CJ0474_EN.html",
+      "fileRelative": "eu/CJEU_C-474-24_NADA-Austria_judgment_2026-07-14_62024CJ0474_EN.html",
+      "bytes": 111724,
+      "sha256": "a68d5f60b9e3714e9529afa714c4ae11ed98c1fdd3182ca4d55ec1465fadd791",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-474-24_NADA-Austria_judgment_2026-07-14_62024CJ0474_EN.txt",
+      "textSha256": "e39676b86edf48d7613921dd2a01690512144bc847e21f1c7d57b69f6135e99e",
+      "textBytes": 94947,
+      "notes": "Para 60, verbatim: 'Therefore, in order for personal data to be classified as ‘data concerning health’, within the meaning of Article 9(1) of the GDPR, it is sufficient that they are capable of revealing information about the health status of the data subject by means of an intellectual operation involving collation or deduction (judgment of 4 October 2024, Lindenapotheke, C‑21/23, EU:C:2024:846, paragraph 83 and the case-law cited).' A provisional text can change before the final report; recheck the paragraph numbers against the final text."
+    },
+    {
+      "group": "eu-law",
+      "srcIds": [
+        "SRC-GUIDE-11",
+        "W-17"
+      ],
+      "title": "CJEU C-287/26 Bundesverband für Inkasso und Forderungsmanagement: request for a preliminary ruling (OJ notice)",
+      "statedVersion": "OJ C, C/2026/3825, 27.7.2026; lodged on 4 April 2026 by the Oberlandesgericht Düsseldorf; language of the case German",
+      "url": "https://publications.europa.eu/resource/cellar/8ea485d4-8958-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1 (CELEX 62026CN0287)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-287-26_request-preliminary-ruling_62026CN0287_EN.xhtml",
+      "fileRelative": "eu/CJEU_C-287-26_request-preliminary-ruling_62026CN0287_EN.xhtml",
+      "bytes": 4047,
+      "sha256": "bbfeb63ad172dc8b2a0e58c42f5ce15ce20f5e55b632fcc1cf20c970e662ef60",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/eu/CJEU_C-287-26_request-preliminary-ruling_62026CN0287_EN.txt",
+      "textSha256": "50d1db5c08e44d0175a015594600f6ec11613201b51c2d685e5d7cdfec51b656",
+      "textBytes": 1410,
+      "notes": "Question referred, verbatim: 'Where both the platform operator and the website owner are jointly responsible for the processing of data when a website is accessed via a platform, are the controllers then required to make the essence of their arrangement within the meaning of Article 26(1) of Regulation (EU) 2016/679 available on that website or at least on another website to which the accessed website refers by means of an appropriately marked link?' This is the pending case W-17 tracks; no judgment yet."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-20",
+        "SRC-LAW-14",
+        "RDR-12"
+      ],
+      "title": "Communication from the Commission: Guidelines on measures to ensure a high level of privacy, safety and security for minors online, pursuant to Article 28(4) of Regulation (EU) 2022/2065",
+      "statedVersion": "OJ C, C/2025/5519, 10.10.2025",
+      "url": "https://publications.europa.eu/resource/cellar/7a8e0348-a571-11f0-a7c5-01aa75ed71a1.0006.03/DOC_1 (CELEX 52025XC05519)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/ec/EC-Guidelines-DSA-Art28-4-protection-of-minors_C-2025-5519_52025XC05519_EN.xhtml",
+      "fileRelative": "guidance/ec/EC-Guidelines-DSA-Art28-4-protection-of-minors_C-2025-5519_52025XC05519_EN.xhtml",
+      "bytes": 383060,
+      "sha256": "447cc28fd6dfe4572eab9636e1b2be00292b37f8522d4cbe69e9ba36854febe6",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/ec/EC-Guidelines-DSA-Art28-4-protection-of-minors_C-2025-5519_52025XC05519_EN.txt",
+      "textSha256": "f31220b5347972c0d35d9c6e3adb3dfc402ab1f098efd75c96b3e4d3ba262a56",
+      "textBytes": 162104,
+      "notes": "Para 69 lists measures for providers of online platforms accessible to minors, including (b) 'Ensure that minors are not exposed to harmful, unethical and unlawful advertising … This may entail, for example considering the appropriateness of advertising campaigns for different age groups …' and (g) 'Ensure that minors are not exposed to marketing and communication of products or services that can have an adverse impact on their privacy, safety and security, … including those associated with negative impacts on their physical and mental health'. The Commission document number 'C(2025) 6826' given in SRC-GUIDE-20 does not appear in the OJ text."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22",
+        "SRC-LAW-26",
+        "RDR-12"
+      ],
+      "title": "Communication from the Commission: Guidelines to support the implementation of Regulation (EU) 2024/900 on the transparency and targeting of political advertising",
+      "statedVersion": "OJ C, C/2025/5514, 10.10.2025",
+      "url": "https://publications.europa.eu/resource/cellar/d0c5169e-a571-11f0-a7c5-01aa75ed71a1.0006.03/DOC_1 (CELEX 52025XC05514)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/ec/EC-Guidelines-TTPA_C-2025-5514_52025XC05514_EN.xhtml",
+      "fileRelative": "guidance/ec/EC-Guidelines-TTPA_C-2025-5514_52025XC05514_EN.xhtml",
+      "bytes": 285928,
+      "sha256": "f3d06e537a421b184cb284b5e9c0e13338d2b0e3000e92783ee236eb0c6618e2",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/ec/EC-Guidelines-TTPA_C-2025-5514_52025XC05514_EN.txt",
+      "textSha256": "a67812a7afc3e99385a86dd22be2acda5ac4592a7b67949b8e2f1a55a939584c",
+      "textBytes": 136731,
+      "notes": "Examples are numbered paragraphs under 'For example:' (for instance 18–21 on information campaigns by Member State authorities and EU institutions, first and second exceptions). The numbering cited in SRC-GUIDE-22 (examples 20–24, 44, 46) can be checked here. IMY's guidance (saved) says the Commission guidelines do not cover Art. 18–19."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-04",
+        "RC-18"
+      ],
+      "title": "IMY, Vägledning vid konsekvensbedömning – En praktisk guide",
+      "statedVersion": "'Februari 2025'; 58 pp.",
+      "url": "https://www.imy.se/globalassets/dokument/vagledningar/en-praktisk-guide.pdf (page: https://www.imy.se/publikationer/vagledning-vid-konsekvensbedomning/)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-konsekvensbedomning_en-praktisk-guide.pdf",
+      "fileRelative": "guidance/imy/IMY-Vagledning-konsekvensbedomning_en-praktisk-guide.pdf",
+      "bytes": 2046701,
+      "sha256": "1879f199fc463aeb7500ccb33891f7455a323b1b6bcf22d1f6c5ee70caffc9cc",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-konsekvensbedomning_en-praktisk-guide.txt",
+      "textSha256": "e8311887a810b511783a335c8cdb0d80edbbee6726bdb9749b9d369e2d591294",
+      "textBytes": 129000,
+      "notes": "The 'praktisk guide' SRC-GUIDE-04 names."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-04",
+        "RC-18"
+      ],
+      "title": "IMY, Vägledning vid konsekvensbedömning – Rättsligt tolkningsstöd",
+      "statedVersion": "'Februari 2025'; 36 pp.",
+      "url": "https://www.imy.se/globalassets/dokument/vagledningar/rattsligt-tolkningsstod.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-konsekvensbedomning_rattsligt-tolkningsstod.pdf",
+      "fileRelative": "guidance/imy/IMY-Vagledning-konsekvensbedomning_rattsligt-tolkningsstod.pdf",
+      "bytes": 475249,
+      "sha256": "9eb427c89f1591dd62f5103b4b64e73925e203e57347219b5cd99dbc38110c21",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-konsekvensbedomning_rattsligt-tolkningsstod.txt",
+      "textSha256": "8c9c55334510a7be487851836132684608f119c96569372bfa6755076c6f5913",
+      "textBytes": 110489,
+      "notes": "The 'legal annex' SRC-GUIDE-04 names."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-04",
+        "RC-18"
+      ],
+      "title": "IMY, Mall för konsekvensbedömning enligt dataskyddsförordningen",
+      "statedVersion": "File name dated 2025-05-26 (as linked from the IMY publication page); PDF creation date 2025-03-18; 33 pp.; the template has a version-history table but no version number on the cover",
+      "url": "https://www.imy.se/globalassets/dokument/mallar/mall-for-konsekvensbedomning-enligt-dataskyddsforordningen-2025-05-26.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-mall-for-konsekvensbedomning-enligt-dataskyddsforordningen_2025-05-26.pdf",
+      "fileRelative": "guidance/imy/IMY-mall-for-konsekvensbedomning-enligt-dataskyddsforordningen_2025-05-26.pdf",
+      "bytes": 525611,
+      "sha256": "32b28b734a96c0a4ac0fedfed9aaa61cd2d7a1722f7e1c1750fb28ac4f543a9d",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-mall-for-konsekvensbedomning-enligt-dataskyddsforordningen_2025-05-26.txt",
+      "textSha256": "a3cc403c771b022067d756967c066935e82f1ee0c1e77bdad40c32bb481a53b2",
+      "textBytes": 28236,
+      "notes": "The 'DPIA template 2025-05-26' in SRC-GUIDE-04."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-04"
+      ],
+      "title": "IMY, Mall för bedömning av behovet av konsekvensbedömning",
+      "statedVersion": "PDF creation date 2025-02-13; 11 pp.",
+      "url": "https://www.imy.se/globalassets/dokument/mallar/mall-for-bedomning-av-behovet-av-konsekvensbedomning.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-mall-bedomning-av-behovet-av-konsekvensbedomning.pdf",
+      "fileRelative": "guidance/imy/IMY-mall-bedomning-av-behovet-av-konsekvensbedomning.pdf",
+      "bytes": 311035,
+      "sha256": "f7243abe899dceb9af3b1ccdd3267eee6a5e6ff1a3a61ed69b44ed263e99434f",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-mall-bedomning-av-behovet-av-konsekvensbedomning.txt",
+      "textSha256": "ec4dd350b4b9d8c65902cbcb2d95bfa948ee5dc4436e15feb7d752cd45fe44cd",
+      "textBytes": 16370,
+      "notes": "Screening template linked from the same IMY pages."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-04"
+      ],
+      "title": "IMY publication page: Vägledning vid konsekvensbedömning",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.imy.se/publikationer/vagledning-vid-konsekvensbedomning/",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-publikation-vagledning-vid-konsekvensbedomning-page.html",
+      "fileRelative": "guidance/imy/IMY-publikation-vagledning-vid-konsekvensbedomning-page.html",
+      "bytes": 389800,
+      "sha256": "b0e7a3bd58d87925ac1792530e9d44cf99ac28f9154bea5e5fc9cc2f79445269",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-publikation-vagledning-vid-konsekvensbedomning-page.txt",
+      "textSha256": "e87df65da7fff444cb835f64481acd4ff06fa6339787c59b3d5371d39201f585",
+      "textBytes": 20073,
+      "notes": "Lists the guide, the legal annex, both templates and an Excel risk sheet (riskhantering-vid-konsekvensbedomning.xlsx, not downloaded). The page carried a notice of planned maintenance on 10 December."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22",
+        "SRC-LAW-26",
+        "RDR-12"
+      ],
+      "title": "IMY, Vägledning om riktad politisk onlinereklam",
+      "statedVersion": "Dnr IMY-2026-2792; 'Datum 2026-03-16'; 22 pp.",
+      "url": "https://www.imy.se/globalassets/dokument/vagledningar/vagledning-om-riktad-politisk-onlinereklam.pdf",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-om-riktad-politisk-onlinereklam_2026-03-16.pdf",
+      "fileRelative": "guidance/imy/IMY-Vagledning-om-riktad-politisk-onlinereklam_2026-03-16.pdf",
+      "bytes": 516003,
+      "sha256": "f0db98928b543a32937884fca90958f76ebe4983c747fbf9638c976de84b83b1",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-Vagledning-om-riktad-politisk-onlinereklam_2026-03-16.txt",
+      "textSha256": "aa2340c165e9386b10c503b1130e1645327bf714b4a84c6f0d2371e103b9ce5d",
+      "textBytes": 71008,
+      "notes": "The 'IMY guidance on political advertising (2026-03-16)' in SRC-GUIDE-22."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22"
+      ],
+      "title": "IMY publication page: Vägledning om riktad politisk onlinereklam",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.imy.se/publikationer/vagledning-om-riktad-politisk-onlinereklam/",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-publikation-vagledning-om-riktad-politisk-onlinereklam-page.html",
+      "fileRelative": "guidance/imy/IMY-publikation-vagledning-om-riktad-politisk-onlinereklam-page.html",
+      "bytes": 381423,
+      "sha256": "94f959bc281b769114c869d4dd0cb9fcc0c1ea4180e3b5937f4b0b95e80fb0db",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-publikation-vagledning-om-riktad-politisk-onlinereklam-page.txt",
+      "textSha256": "e5b4e2376d1831483b770d1ffa586a9b7a7c1afa3f15df3b792830f5a3d0e93d",
+      "textBytes": 19014,
+      "notes": "Verbatim: 'IMY är behörig tillsynsmyndighet för förordningens bestämmelser om riktad politisk onlinereklam (artikel 18–19).' … 'För övriga delar i EU-förordningen har Mediemyndigheten huvudansvaret.' Also: 'EU-kommissionens riktlinjer med vägledning om förordningen omfattar inte artikel 18–19.'"
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22"
+      ],
+      "title": "IMY news: Vägledning för nya regler om politisk reklam",
+      "statedVersion": "'Publicerad: 16 mars 2026'",
+      "url": "https://www.imy.se/nyheter/vagledning-for-nya-regler-om-politisk-reklam/",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-nyhet-vagledning-for-nya-regler-om-politisk-reklam.html",
+      "fileRelative": "guidance/imy/IMY-nyhet-vagledning-for-nya-regler-om-politisk-reklam.html",
+      "bytes": 385695,
+      "sha256": "8aea2f202b8b6aae26c57fa6bf8bf594ec54933a4bd641cbce1816a0350705c4",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-nyhet-vagledning-for-nya-regler-om-politisk-reklam.txt",
+      "textSha256": "cab4a8a6fa5a5558e208fee372127f0a47296a3f160630d55cc6049ffa526530",
+      "textBytes": 19790,
+      "notes": "Announces the guidance."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22",
+        "SRC-LAW-26"
+      ],
+      "title": "IMY page: Förordningen om politisk reklam",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.imy.se/om-oss/vart-uppdrag/forordningen-om-politisk-reklam/",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-forordningen-om-politisk-reklam.html",
+      "fileRelative": "guidance/imy/IMY-forordningen-om-politisk-reklam.html",
+      "bytes": 421301,
+      "sha256": "d7730de3c6f8185c5ee445422fde5715188d0a90454b0dc2ca567a1452d20e2d",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-forordningen-om-politisk-reklam.txt",
+      "textSha256": "a8efd48f599a6b111fb124246f958ad65f5b9b11c2fc05ef0640ae250ac266cd",
+      "textBytes": 23389,
+      "notes": "IMY's description of its role under the TTPA."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-22"
+      ],
+      "title": "IMY FAQ: Vilket ansvar har IMY enligt förordningen om politisk reklam?",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.imy.se/vanliga-fragor-och-svar/vilket-ansvar-har-imy-enligt-forordningen-om-politisk-reklam/",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-FAQ-vilket-ansvar-har-imy-forordningen-om-politisk-reklam.html",
+      "fileRelative": "guidance/imy/IMY-FAQ-vilket-ansvar-har-imy-forordningen-om-politisk-reklam.html",
+      "bytes": 377943,
+      "sha256": "9280e0c9b061c44122787ced92ba33b087ce6f089578740d9c07efa1bdddba66",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/imy/IMY-FAQ-vilket-ansvar-har-imy-forordningen-om-politisk-reklam.txt",
+      "textSha256": "d175fe3cfa994b0aa43656c12ad2fc30f192e7314a42bb71d4b39971f585312c",
+      "textBytes": 17648,
+      "notes": "FAQ entry."
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-GUIDE-01",
+        "W-29",
+        "RDR-01"
+      ],
+      "title": "MDCG 2021-24 rev.1 Guidance on classification of medical devices",
+      "statedVersion": "'April 2026'; 59 pp.; PDF created 2026-04-20",
+      "url": "https://health.ec.europa.eu/document/download/cbb19821-a517-4e13-bf87-fdc6ddd1782e_en?filename=mdcg_2021-24_en.pdf (listed on https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en as 'MDCG 2021-24 rev.1 Guidance on classification of medical devices April 2026')",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/mdcg-ec/MDCG-2021-24-rev1_classification-medical-devices.pdf",
+      "fileRelative": "guidance/mdcg-ec/MDCG-2021-24-rev1_classification-medical-devices.pdf",
+      "bytes": 1086327,
+      "sha256": "6bd1d1f4f6733ba38d5e9e904fe0cc2d1be60b6a30a1c1750a28e555e7fa2541",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/guidance/mdcg-ec/MDCG-2021-24-rev1_classification-medical-devices.txt",
+      "textSha256": "ddd1ce14623dc0fdc77c087d3172483311284b0ed3a1fc93c29d2a133768a19a",
+      "textBytes": 221281,
+      "notes": "SRC-GUIDE-01 and W-29 say this matters only if the RDR-01 stop condition fires; saved so it is on file if it does."
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-08",
+        "RC-23",
+        "REQ-GOV-002",
+        "W-24"
+      ],
+      "title": "WHO, WHO Trial Registration Data Set (Version 1.3.1) (ICTRP web page)",
+      "statedVersion": "Page heading 'WHO Trial Registration Data Set (Version 1.3.1)'; 'There are currently 24 items in the WHO Trial Registration Data Set.'",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set (requested as https://www.who.int/clinical-trials-registry-platform/network/who-data-set, the URL the ICMJE Recommendations cite; WHO redirected)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-TRDS_v1.3.1_who-data-set-page.html",
+      "fileRelative": "trial-reporting-registration/WHO-TRDS_v1.3.1_who-data-set-page.html",
+      "bytes": 190804,
+      "sha256": "7a2511e21161cb816efccfe26818aa291139289a366483cb83ca334a1725ec77",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-TRDS_v1.3.1_who-data-set-page.txt",
+      "textSha256": "da8f4306a9886160a1c524313781020e080b7276ba639e964771b09228eb61bf",
+      "textBytes": 17074,
+      "notes": "WHO publishes the TRDS as this web page; no separate file was linked. With the archive page, this answers the W-24 currency question for 2026-12-10: 1.3.1 is the current version."
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-08",
+        "W-24"
+      ],
+      "title": "WHO, Archived data sets (WHO Trial Registration Data Set archive)",
+      "statedVersion": "Lists Versions 1.1, 1.2, 1.2.1 and 1.3",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/archived",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-TRDS_archived-versions-page.html",
+      "fileRelative": "trial-reporting-registration/WHO-TRDS_archived-versions-page.html",
+      "bytes": 174894,
+      "sha256": "c601b9d586fed0d08660f7708401e7c9ffbf0b5f19a2ed578e8bd899cd03b349",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-TRDS_archived-versions-page.txt",
+      "textSha256": "d4b90f223e49a66a22eef0065573590fdc2095b0f177249ff346eeb4323c9301",
+      "textBytes": 5372,
+      "notes": "No version later than 1.3.1 is listed anywhere on the two pages."
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-08",
+        "RC-23",
+        "REQ-GOV-002"
+      ],
+      "title": "WHO ICTRP, Primary registries",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/primary-registries",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-ICTRP_primary-registries-page.html",
+      "fileRelative": "trial-reporting-registration/WHO-ICTRP_primary-registries-page.html",
+      "bytes": 189843,
+      "sha256": "d53585fe6b43c3ba5cd2cfbef43209bc46f0d8af5f32df9670eccbdabc7f9462",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-ICTRP_primary-registries-page.txt",
+      "textSha256": "2da57f20c15b2f3a14124ef8ef73a76f4adff7b23bb8c2fdebd32133c23a409d",
+      "textBytes": 7228,
+      "notes": "The registry list the ICMJE FAQ cites (noted as not retrieved in auto-2026-12-10)."
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-08"
+      ],
+      "title": "WHO ICTRP, Registry criteria",
+      "statedVersion": "Retrieved 2026-12-10",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/registry-criteria",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-ICTRP_registry-criteria-page.html",
+      "fileRelative": "trial-reporting-registration/WHO-ICTRP_registry-criteria-page.html",
+      "bytes": 188078,
+      "sha256": "bffb610381b2abbef472091ecd68077df978122a106b4519b8dafecccc0eb309",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/WHO-ICTRP_registry-criteria-page.txt",
+      "textSha256": "f91321e8a3d2394f1eb41edad86fcd16d9d76e73eafd4cd4db9fc60b59943ba4",
+      "textBytes": 10507,
+      "notes": "Context for what makes a registry a WHO primary registry."
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-15",
+        "RC-24"
+      ],
+      "title": "EQUATOR Network guideline page: TREND statement (nonrandomized evaluations of behavioral and public health interventions)",
+      "statedVersion": "Bibliographic reference on the page: 'Des Jarlais DC, Lyles C, Crepaz N, Trend Group. Improving the reporting quality of nonrandomized evaluations of behavioral and public health interventions: the TREND statement. Am J Public Health. 2004;94(3):361-366.' PubMed ID 14998794",
+      "url": "https://www.equator-network.org/reporting-guidelines/trend/ (served from https://equator-network.org/reporting-guidelines/trend/)",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/trend-2004_equator-guideline-page.html",
+      "fileRelative": "trial-reporting-registration/trend-2004_equator-guideline-page.html",
+      "bytes": 45415,
+      "sha256": "93b45475fa6c7f53c181edf6d6bbd8d59a6fcef6a474894bff05613b77a250df",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/trial-reporting-registration/trend-2004_equator-guideline-page.txt",
+      "textSha256": "8727ac786ec2731520f35ec369a473c1cda50e9dbff28fdbdbd7f096305afc44",
+      "textBytes": 4310,
+      "notes": "Matches the citation in SRC-GUIDE-15. The page links the statement and checklist on stacks.cdc.gov (149676, 149677) and the CDC TREND site; those hosts are not allowed in this session, so the statement and checklist themselves are listed as manual."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 1991-1 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/13",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-1991-1_foreskrifter-riksarkivet-api-record_id13.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-1991-1_foreskrifter-riksarkivet-api-record_id13.json",
+      "bytes": 22421,
+      "sha256": "bb11a1d5e6839e8827c5f52edb411fd10cf877a419235ff6c2ef40b7ad55d672",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-1991-1_foreskrifter-riksarkivet-api-record_id13.txt",
+      "textSha256": "c2d28f6f8b4cc8762340b871e973ea980eeead2c11d9b95c92805491ba4d552f",
+      "textBytes": 23216,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/13 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 1999-1 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/75",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-1999-1_foreskrifter-riksarkivet-api-record_id75.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-1999-1_foreskrifter-riksarkivet-api-record_id75.json",
+      "bytes": 7553,
+      "sha256": "5aa13298c1374be213241dcf9a94483418d35846915c8e010dc887e690da36d4",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-1999-1_foreskrifter-riksarkivet-api-record_id75.txt",
+      "textSha256": "d536f72efc37b5501d39ee722c017960598615c6fa837c7c5aa3fe63e2267bfc",
+      "textBytes": 7737,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/75 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2002-1 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/80",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2002-1_foreskrifter-riksarkivet-api-record_id80.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2002-1_foreskrifter-riksarkivet-api-record_id80.json",
+      "bytes": 2362,
+      "sha256": "0ecbb522082606ae5d8729b080a5f91c26fd7fe30f8bbaa6bcb8404fcb5eee0a",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2002-1_foreskrifter-riksarkivet-api-record_id80.txt",
+      "textSha256": "69720eb3f012f716c5f5aba81e2c9189e3fad1984b3b3634b461eceb940b0bff",
+      "textBytes": 2546,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/80 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2009-1 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/105",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2009-1_foreskrifter-riksarkivet-api-record_id105.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2009-1_foreskrifter-riksarkivet-api-record_id105.json",
+      "bytes": 24161,
+      "sha256": "45a8a64cde6a93b018030f70ccd529391c40b91851f841956fbd6c6bf2608995",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2009-1_foreskrifter-riksarkivet-api-record_id105.txt",
+      "textSha256": "6f5e58c378022c79ed8919898b919eb082b4d3be100e5ab47baf431f2b137168",
+      "textBytes": 24756,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/105 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2009-2 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/106",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2009-2_foreskrifter-riksarkivet-api-record_id106.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2009-2_foreskrifter-riksarkivet-api-record_id106.json",
+      "bytes": 21431,
+      "sha256": "60b473997847e824e33b950881eee57a3fc39cee602c86e672b8dbcca0d84a2e",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2009-2_foreskrifter-riksarkivet-api-record_id106.txt",
+      "textSha256": "8ee9d68f44e47285da37ede95fc4f87394032e40a7b6d95e0dc3942af4d211b3",
+      "textBytes": 21668,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/106 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2019-2 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/154",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2019-2_foreskrifter-riksarkivet-api-record_id154.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2019-2_foreskrifter-riksarkivet-api-record_id154.json",
+      "bytes": 35587,
+      "sha256": "d974f7da010f25547d770e31cfa6bdb123eb25ba39a0444c5e36f393a6d2caf3",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2019-2_foreskrifter-riksarkivet-api-record_id154.txt",
+      "textSha256": "f0a9192e419ca13159e66ad0e509d19a45084b4596e11ee57d0a73c8e5f58fa6",
+      "textBytes": 35737,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/154 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-05",
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2021-6 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/164",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2021-6_foreskrifter-riksarkivet-api-record_id164.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2021-6_foreskrifter-riksarkivet-api-record_id164.json",
+      "bytes": 10039,
+      "sha256": "6467b773b80fc462f2507056c0e0e94d4c05a92ab64c3242c64bcafee8bbf2be",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2021-6_foreskrifter-riksarkivet-api-record_id164.txt",
+      "textSha256": "558cdc41d460f8332360da55c7687715703168ce0d7c827e3096191c2713b7de",
+      "textBytes": 10455,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/164 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-03",
+        "SRC-LAW-05"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2024-8 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/1180",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2024-8_foreskrifter-riksarkivet-api-record_id1180.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2024-8_foreskrifter-riksarkivet-api-record_id1180.json",
+      "bytes": 7387,
+      "sha256": "aa930743b0e092eb7b5ef808eed317c88ac504d1989b5ebc1484e827940063f8",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2024-8_foreskrifter-riksarkivet-api-record_id1180.txt",
+      "textSha256": "5952cc8810591a69b16482974a91bea08de066f6cf07cb7e9dd8e0a9729ae78d",
+      "textBytes": 7579,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/1180 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2025-3 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/1185",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2025-3_foreskrifter-riksarkivet-api-record_id1185.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2025-3_foreskrifter-riksarkivet-api-record_id1185.json",
+      "bytes": 1568,
+      "sha256": "c61d036e8e5546ded250a401695711f47ff810fc12dae57891fad05c03a84895",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2025-3_foreskrifter-riksarkivet-api-record_id1185.txt",
+      "textSha256": "ef10bb556cd76bf35d6f8274380a75da4ba3ca07a53babb270948b0eeaf1445e",
+      "textBytes": 1804,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/1185 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2026-2 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/1187",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2026-2_foreskrifter-riksarkivet-api-record_id1187.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2026-2_foreskrifter-riksarkivet-api-record_id1187.json",
+      "bytes": 1797,
+      "sha256": "9c96a68e4250f8216d2a9645e7832fdb18078e9226c023fe8941757fb22002a8",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2026-2_foreskrifter-riksarkivet-api-record_id1187.txt",
+      "textSha256": "0655e0cb92a98b4ccdd3977b2263371d84929a499f4048a58d0c3e6ac8c84760",
+      "textBytes": 2042,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/1187 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "W-14"
+      ],
+      "title": "Riksarkivet register record for RA:FS 2026-3 (foreskrifter.riksarkivet.se API, JSON)",
+      "statedVersion": "Retrieved 2026-12-10; fields statusText, beslutsdatum, ikrafttradandedatum, predecessor/successor lists",
+      "url": "https://foreskrifter.riksarkivet.se/api/rafs/sok/1188",
+      "file": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2026-3_foreskrifter-riksarkivet-api-record_id1188.json",
+      "fileRelative": "se-foreskrifter/riksarkivet/register-records/RA-FS-2026-3_foreskrifter-riksarkivet-api-record_id1188.json",
+      "bytes": 2801,
+      "sha256": "1d8f0885bf482cf6c711293f870cae7e51b4b64be7c25f5773f0efe300798932",
+      "sha256Verified": "2026-12-10",
+      "textFile": "/tmp/claude-0/s/347011750638/scratchpad/citecheck/fetched/se-foreskrifter/riksarkivet/register-records/RA-FS-2026-3_foreskrifter-riksarkivet-api-record_id1188.txt",
+      "textSha256": "40639bc3f1c778bc9126ff6333122c14884568c804c3ef6764f0a3c2e5d78326",
+      "textBytes": 3046,
+      "notes": "Machine record behind https://foreskrifter.riksarkivet.se/rafs/1188 (the site is a single-page app that renders this JSON). Evidence of status and of amending or repealing acts; not a legal text. The .txt is the same JSON, pretty-printed."
+    }
+  ],
+  "notRetrieved": [
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-06",
+        "RC-24",
+        "RDR-06",
+        "RDR-18",
+        "REQ-INT-001",
+        "REQ-DOC-007",
+        "W-24"
+      ],
+      "what": "CONSORT-EHEALTH article (Eysenbach G; CONSORT-EHEALTH Group. J Med Internet Res 2011;13(4):e126, doi 10.2196/jmir.1923) and the CONSORT-EHEALTH v1.6.1 checklist form (items 5-iii and 6a-ii)",
+      "why": "www.jmir.org answered with an AWS WAF bot challenge (HTTP 202, empty body, header 'x-amzn-waf-action: challenge'). Per instructions it was not worked around. Repository copies (PubMed Central, Europe PMC) are on hosts this session does not allow; the proxy refused them and they were not pursued further. Items 5-iii and 6a-ii therefore remain without primary text.",
+      "manualUrl": "https://www.jmir.org/2011/4/e126/ (checklist: distributed by JMIR with its instructions for authors; https://doi.org/10.2196/jmir.1923)",
+      "kind": "manual download (bot challenge)"
+    },
+    {
+      "group": "guidance",
+      "srcIds": [
+        "SRC-LAW-06",
+        "RC-21",
+        "W-11"
+      ],
+      "what": "ETSI EN 301 549 V3.2.1 (2021-03), the standard MDFFS 2019:2 5 § names, and EN 301 549 V4.1.1",
+      "why": "www.etsi.org is not allowed in this session (proxy: connect_rejected, 403).",
+      "manualUrl": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+      "kind": "manual download (host not allowed)"
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-13",
+        "RDR-21",
+        "W-13"
+      ],
+      "what": "MCFFS 2026:8, 2026:11 and 2026:12 (Myndigheten för civilt försvar, föreskrifter under the cybersäkerhetslag)",
+      "why": "www.mcf.se is not allowed in this session (proxy: connect_rejected, 403).",
+      "manualUrl": "https://www.mcf.se/",
+      "kind": "manual download (host not allowed)"
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-15",
+        "RC-24"
+      ],
+      "what": "TREND statement article (Am J Public Health 2004;94(3):361–366) and the TREND checklist",
+      "why": "The links on the EQUATOR page go to stacks.cdc.gov; that host and ajph.aphapublications.org are not allowed in this session (proxy: connect_rejected, 403). The EQUATOR page with the bibliographic reference is saved.",
+      "manualUrl": "https://stacks.cdc.gov/view/cdc/149676 (statement); https://stacks.cdc.gov/view/cdc/149677 (checklist); https://doi.org/10.2105/AJPH.94.3.361",
+      "kind": "manual download (host not allowed)"
+    },
+    {
+      "group": "se-statutes",
+      "srcIds": [
+        "SRC-LAW-19",
+        "RDR-15",
+        "RDR-18",
+        "W-19"
+      ],
+      "what": "HFD 2024 not. 6 (Högsta förvaltningsdomstolen)",
+      "why": "www.domstol.se is not allowed in this session (proxy: connect_rejected, 403).",
+      "manualUrl": "https://www.domstol.se/hogsta-forvaltningsdomstolen/avgoranden/",
+      "kind": "manual download (host not allowed)"
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-25",
+        "Q-02"
+      ],
+      "what": "Karolinska Institutet's dokumenthanteringsplan (needed only if KI is forskningshuvudman)",
+      "why": "ki.se is not allowed in this session (proxy: connect_rejected, 403).",
+      "manualUrl": "https://ki.se/",
+      "kind": "manual download (host not allowed)"
+    },
+    {
+      "group": "se-foreskrifter",
+      "srcIds": [
+        "SRC-LAW-28",
+        "Q-02"
+      ],
+      "what": "Reglemente of the Region Stockholm nämnd or styrelse that is personuppgiftsansvarig for the study",
+      "why": "Register status PEND: the nämnd is to be named in the G0 roles memo, so the document cannot be identified yet. regionstockholm.se was found not allowed in the auto-2026-12-10 run and was not retried.",
+      "manualUrl": "https://www.regionstockholm.se/",
+      "kind": "pending (depends on G0) and manual download"
+    },
+    {
+      "group": "trial-standards",
+      "srcIds": [
+        "SRC-GUIDE-14",
+        "RDR-13"
+      ],
+      "what": "CONSORT-C 2026 and SPIRIT-C 2026 statement articles (BMJ 2026;392:e085061, e085062) and the CONSORT-C explanation and elaboration (e085063)",
+      "why": "bmj.com refuses automated requests (recorded in auto-2026-12-10); not retried. The checklists are on file in auto-2026-12-10.",
+      "manualUrl": "https://doi.org/10.1136/bmj-2025-085061; https://doi.org/10.1136/bmj-2025-085062; https://doi.org/10.1136/bmj-2025-085063",
+      "kind": "manual download (refuses automated requests)"
+    }
+  ],
+  "notAttempted": [
+    {
+      "what": "RA-FS 2009:1 amendments RA-FS 2018:7 and 2024:3; RA-FS 1991:1 amendments 2021:4, 2021:5, 2022:4 and 2024:1 and the PM to RA-FS 2025:3; RA-FS 2021:6 amendments 2021:8, 2022:1, 2023:2 and 2024:6 and the PM to RA-FS 2021:6. All are reachable through https://foreskrifter.riksarkivet.se/api/rafs/sok/<id> (ids in the saved register records); the consolidated versions cover their content."
+    },
+    {
+      "what": "IMY Excel risk sheet riskhantering-vid-konsekvensbedomning.xlsx (linked from the IMY DPIA publication page)."
+    },
+    {
+      "what": "Authentic SFS prints of the amending acts behind the consolidated LEK and FEK (SFS 2026:1302, 2026:1303, 2026:2088): svenskforfattningssamling.se refuses automated requests (auto-2026-12-10); the Riksdagen consolidations show their content."
+    }
+  ],
+  "coverage": [
+    {
+      "srcId": "SRC-LAW-01",
+      "source": "Etikprövningslagen 2003:460, SFS 2026:1229",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (consolidated EPL, EPF, prop. 2025/26:260, bet. UbU31); manual (SFS 2026:1229 print, Riksdagen text)",
+      "gap": "SFSR register cross-check optional (rkrattsbaser.gov.se refuses)"
+    },
+    {
+      "srcId": "SRC-LAW-02",
+      "source": "GDPR",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-03",
+      "source": "Dataskyddslagen 2018:218",
+      "status": "complete",
+      "onFile": "auto-2026-12-10; fetched (this run): prop. 2017/18:298 (DSL 4 kap. 3 § and 2 kap. 2 § 1 context), RA-FS 2024:8",
+      "gap": "prop. 2017/18:298 cited in the row is now on file"
+    },
+    {
+      "srcId": "SRC-LAW-04",
+      "source": "OSL 24 kap. 8 §, OSF",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-05",
+      "source": "Arkivlag, arkivförordning, BG-plan 3.0",
+      "status": "complete",
+      "onFile": "auto-2026-12-10; manual (BG-plan 3.0); fetched (this run): RA-FS 2021:6, 2024:8 (context)",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-06",
+      "source": "DOS-lag, DOS-förordning, MDFFS 2019:2, EN 301 549, förordning 2026:1769",
+      "status": "partial",
+      "onFile": "auto-2026-12-10 (DOS-lag, DOS-förordning, Digg pages); fetched (this run): MDFFS 2019:2 (+2021:2), förordning 2026:1769",
+      "gap": "EN 301 549 V3.2.1 / V4.1.1: manual (etsi.org not allowed)"
+    },
+    {
+      "srcId": "SRC-LAW-07",
+      "source": "Patientdatalagen",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (PDL, prop. 2007/08:126)",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-08",
+      "source": "MDR",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-09",
+      "source": "Lag 2021:600, 2021:603, förordning 2021:631, HSLF-FS 2021:32",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": "SFSR cross-check optional"
+    },
+    {
+      "srcId": "SRC-LAW-10",
+      "source": "AI Act as amended by 2026/1744",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-11",
+      "source": "HSLF-FS 2016:40 as amended by 2025:57",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (consolidated web version); fetched (this run): printed 2016:40, 2017:3, 2018:22, 2020:56, 2025:57",
+      "gap": "printed set now on file for the human check"
+    },
+    {
+      "srcId": "SRC-LAW-12",
+      "source": "LEK, FEK, prop. 2025/26:233, PTS ER 2024:31",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (LEK, prop., PTS report); fetched (this run): FEK (was claimed on file but missing)",
+      "gap": "46elks operator status: no primary text (search extract only)"
+    },
+    {
+      "srcId": "SRC-LAW-13",
+      "source": "Cybersäkerhetslag/-förordning, NIS2, MCFFS 2026:8/11/12",
+      "status": "partial",
+      "onFile": "auto-2026-12-10",
+      "gap": "MCFFS 2026:8, 2026:11, 2026:12: manual (mcf.se not allowed)"
+    },
+    {
+      "srcId": "SRC-LAW-14",
+      "source": "DSA",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-15",
+      "source": "LOU",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-16",
+      "source": "Socialtjänstlagen 2025:400",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-17",
+      "source": "OSL (several chapters), prop. 2022/23:97",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-18",
+      "source": "Lag 2020:914, prop. 2019/20:201",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-19",
+      "source": "Tryckfrihetsförordningen; HFD 2024 not. 6",
+      "status": "partial",
+      "onFile": "auto-2026-12-10 (TF)",
+      "gap": "HFD 2024 not. 6: manual (domstol.se not allowed)"
+    },
+    {
+      "srcId": "SRC-LAW-20",
+      "source": "Högskolelagen 1992:1434",
+      "status": "complete",
+      "onFile": "fetched (this run): consolidated HL; prop. 2017/18:298 p. 43",
+      "gap": "was 'not attempted' in auto-2026-12-10"
+    },
+    {
+      "srcId": "SRC-LAW-21",
+      "source": "HSL 2017:30 18 kap. 2 §; prop. 2017/18:298",
+      "status": "complete",
+      "onFile": "fetched (this run): consolidated HSL; prop. 2017/18:298",
+      "gap": "was 'not attempted' in auto-2026-12-10"
+    },
+    {
+      "srcId": "SRC-LAW-22",
+      "source": "Region Stockholm ARK 2026/112",
+      "status": "complete",
+      "onFile": "manual",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-23",
+      "source": "Region Stockholm ARK 2026/92",
+      "status": "complete",
+      "onFile": "manual",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-24",
+      "source": "Region Stockholm RS 2019-0549",
+      "status": "complete",
+      "onFile": "manual",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-25",
+      "source": "RA-FS 1999:1, 2009:1, 2009:2; KI dokumenthanteringsplan",
+      "status": "partial",
+      "onFile": "auto-2026-12-10 (RA index, FGS); fetched (this run): RA-FS 1999:1 (+2002:1), 2009:1 (+2026:3), 2009:2 (+2026:2 repeal), 1991:1 (2019:2 omtryck, 2025:3), register records",
+      "gap": "KI dokumenthanteringsplan: manual (ki.se not allowed)"
+    },
+    {
+      "srcId": "SRC-LAW-26",
+      "source": "TTPA 2024/900; lag 2025:1408, förordning 2025:1410",
+      "status": "complete",
+      "onFile": "fetched (this run)",
+      "gap": "was not in the evidence set"
+    },
+    {
+      "srcId": "SRC-LAW-27",
+      "source": "EHDS 2025/327",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-LAW-28",
+      "source": "Reglemente of the Region Stockholm nämnd (PEND)",
+      "status": "pending",
+      "onFile": "none",
+      "gap": "nämnd not yet named (G0 roles memo); regionstockholm.se not allowed"
+    },
+    {
+      "srcId": "SRC-GUIDE-01",
+      "source": "MDCG 2019-11 rev.1",
+      "status": "complete",
+      "onFile": "auto-2026-12-10; fetched (this run): MDCG 2021-24 rev.1 (named in the row, W-29)",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-02",
+      "source": "Läkemedelsverket reply (internal)",
+      "status": "internal",
+      "onFile": "journalsystem/docs/läkemedelsverket-correspondance.md",
+      "gap": "internal document, not a download"
+    },
+    {
+      "srcId": "SRC-GUIDE-03",
+      "source": "Etikprövningsmyndigheten FAQ and guidance",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": "EPM 6 a § guidance not published yet (due 2027-03-31)"
+    },
+    {
+      "srcId": "SRC-GUIDE-04",
+      "source": "IMY Art. 35(4) list; IMY praktisk guide, legal annex, DPIA template",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (list, decision, pages); fetched (this run): praktisk guide, rättsligt tolkningsstöd, DPIA template 2025-05-26, screening template",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-05",
+      "source": "CONSORT 2025",
+      "status": "complete",
+      "onFile": "manual; auto-2026-12-10 (checklists)",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-06",
+      "source": "CONSORT-EHEALTH v1.6.1",
+      "status": "none",
+      "onFile": "auto-2026-12-10 (EQUATOR page only)",
+      "gap": "article and v1.6.1 checklist: manual (jmir.org bot challenge)"
+    },
+    {
+      "srcId": "SRC-GUIDE-07",
+      "source": "SPIRIT 2025",
+      "status": "complete",
+      "onFile": "manual; auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-08",
+      "source": "ICMJE; WHO TRDS",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (ICMJE); fetched (this run): WHO TRDS v1.3.1 page, archive, primary registries, registry criteria",
+      "gap": "W-24 currency: v1.3.1 current on 2026-12-10"
+    },
+    {
+      "srcId": "SRC-GUIDE-09",
+      "source": "EDPB Guidelines 1/2026",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": "final version not adopted yet"
+    },
+    {
+      "srcId": "SRC-GUIDE-10",
+      "source": "MDCG 2023-1",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-11",
+      "source": "CJEU C-210/16, C-40/17; C-287/26 pending",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (C-210/16, C-40/17); fetched (this run): C-287/26 OJ notice",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-12",
+      "source": "SOU 2023:76",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-13",
+      "source": "eSam ES2023-06",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-14",
+      "source": "CONSORT-C / SPIRIT-C 2026",
+      "status": "partial",
+      "onFile": "auto-2026-12-10 (checklists)",
+      "gap": "statement articles: manual (bmj.com refuses)"
+    },
+    {
+      "srcId": "SRC-GUIDE-15",
+      "source": "TREND statement",
+      "status": "partial",
+      "onFile": "fetched (this run): EQUATOR page with bibliographic reference",
+      "gap": "statement and checklist: manual (stacks.cdc.gov, AJPH not allowed)"
+    },
+    {
+      "srcId": "SRC-GUIDE-16",
+      "source": "CJEU C-329/16, C-427/24",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (C-427/24); fetched (this run): C-329/16",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-17",
+      "source": "CJEU C-184/20, C-21/23, C-474/24",
+      "status": "complete",
+      "onFile": "auto-2026-12-10 (C-184/20); fetched (this run): C-21/23, C-474/24 (provisional text)",
+      "gap": "C-474/24: recheck against final text"
+    },
+    {
+      "srcId": "SRC-GUIDE-18",
+      "source": "CJEU C-413/23 P",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-19",
+      "source": "EDPB 01/2025, 02/2026",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": "final versions not adopted yet"
+    },
+    {
+      "srcId": "SRC-GUIDE-20",
+      "source": "Commission DSA Art. 28(4) guidelines",
+      "status": "complete",
+      "onFile": "fetched (this run): OJ C/2025/5519",
+      "gap": "was not in the evidence set"
+    },
+    {
+      "srcId": "SRC-GUIDE-21",
+      "source": "EDPB Guidelines 3/2025",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    },
+    {
+      "srcId": "SRC-GUIDE-22",
+      "source": "Commission TTPA guidelines; IMY TTPA guidance",
+      "status": "complete",
+      "onFile": "fetched (this run): OJ C/2025/5514; IMY vägledning 2026-03-16 and pages",
+      "gap": "was not in the evidence set"
+    },
+    {
+      "srcId": "SRC-GUIDE-23",
+      "source": "EC Manual on borderline and classification v5",
+      "status": "complete",
+      "onFile": "auto-2026-12-10",
+      "gap": ""
+    }
+  ]
+}

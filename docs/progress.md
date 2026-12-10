@@ -2,14 +2,14 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.5 (draft)
+- **Plan:** `implementation-plan.md` v0.6 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
 ## How to resume
 
 1. `git branch --show-current`.
-2. Planning: the first Planning-status row that is not ✅ (now P9: run the guards on the round-3 changes, then commit).
+2. Planning: the first Planning-status row that is not ✅ (now P10: a named human works through `verification/source-verification-checklist.md`, WP19-T01; Claude Code never sets VER).
 3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
 4. Results from background workflows are kept under `evidence/` once they arrive.
 
@@ -29,7 +29,8 @@
 | P6e | Move the plan to the new private repository | ✅ done 2026-12-10 — owner created `mammaspappa/study-core`; plan set moved to `docs/`, briefing to `CLAUDE.md` | this commit |
 | P7 | Adversarial review of the plan (MDR, ethics/GDPR, trial methodology, codebase accuracy, Claude Code executability, completeness) | ✅ done 2026-12-10 — findings in batches 1 (mdr-boundary, codebase-accuracy, law-ethics-gdpr) and 2 (trial-methodology, executability-consistency, security-architecture, completeness) | — |
 | P8 | Apply review fixes; final commit | ✅ done 2026-12-10 — batch 1 RDRs in 500a697; remaining fixes in 1b05725 | 1b05725 |
-| P9 | Round 3: owner direction on the age range, SFS 2026:1229 primary text, Region Stockholm archive rules, regulatory horizon scan, primary-source fetch notes, G0 consistency | ◐ applied 2026-12-10; guards to be run | — |
+| P9 | Round 3: owner direction on the age range, SFS 2026:1229 primary text, Region Stockholm archive rules, regulatory horizon scan, primary-source fetch notes, G0 consistency | ✅ done 2026-12-10 — guards green | 74f7b69 |
+| P10 | Citation check round 4: every SRC-LAW/SRC-GUIDE citation located and quoted against the primary texts (`verification/source-verification-checklist.md`); status code PRIM; confirmed corrections applied to the plan set and the Swedish G0 drafts; texts fetched in this round filed under `evidence/primary-sources/auto-2026-12-10b/`; guards treat PRIM like EXT | ◐ applied and committed 2026-12-10, guards green; VER by a named human pending (WP19-T01) | this commit |
 
 ## Implementation status
 
@@ -100,10 +101,12 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - randomisation and trial statistician roles split; `qualitative_researcher` role;
   - placeholder and seeds rules; change-control layers; emergency security path.
 - **2026-12-10** — Round 3 applied: owner direction (Q-09); SFS 2026:1229 transitional rule; Region Stockholm archive rules (samråd, retention map, formats, registration, utlån, custody; three Swedish drafts in `docs/governance/`); horizon scan (W-01…W-30 watch list); fetch notes; G0 drafts aligned. Plan v0.5, matrix v0.4 (188 REQs), RDRs v0.5, IPS v0.3, playbook v0.4, ADR v1.2.
+- **2026-12-10** — Citation check round 4 applied: 37 source rows set to PRIM (primary text on file, every citation located and quoted in `verification/source-verification-checklist.md`; still unverified for every gate), 12 rows stay EXT with the missing item named in the Status cell; the corrections confirmed against the primary texts applied to the matrix v0.5, RDR v0.6, plan v0.6, IPS v0.4, ADR v1.3, playbook v0.5 and the Swedish G0 drafts; `extSources` now returns EXT and PRIM rows, and new guards check the status codes, that VER names a human and a date, and that no gate recorded in `docs/gates.json` relies on an unverified source (REQ-DOC-005). No VER, approval or sign-off field was filled in.
 
 ## Issues / decisions
 
 - 2026-12-10 — **Owner direction (age range).** Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path, the orosanmälan duty for participants under 18 and the CONSORT-C and SPIRIT-C items, but it would have departed from the approved application (SRC-APP-10) and narrowed its target group. Recorded in plan §15 Q-09 and RDR-13; the PI's confirmation is a G0 criterion.
+- 2026-12-10 — **Age-range direction restated after the citation check (round 4).** The entry above is kept as recorded; its CONSORT-C/SPIRIT-C clause overstated what option A would have removed, because the extensions' stated scope is 0–19 years. The current wording: Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path and the orosanmälan duty for participants under 18; CONSORT-C and SPIRIT-C (scope 0–19 years) might still have applied to 18–19-year-olds, which the PI would decide from the statement articles (SRC-GUIDE-14, EXT); but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.
 - 2026-12-10 — **Owner decision needed (horizon scan H-27):** should the default send time be jittered within its slot, and should a count-only alarm fire on the daily undelivered rate? Recommended: neither, unless the G3 handset checks or the pilot show traffic-pattern blocking; decide with 46elks's answer to letter A (plan Q-14, WP05-T04).
 - 2026-12-10 — **Corrections to the round-3 change requests.** EPL 6 § (the forskningshuvudman's duty to prevent research without approval or in breach of conditions, and the two-year lapse), 38 § and 14 § second paragraph are existing law (since Lag 2019:1144 or earlier), not new in SFS 2026:1229, so they apply to the pilot too (SRC-LAW-01, EXT). The Borderline Manual on file is v5 (April 2026), not v4 (SRC-GUIDE-23, EXT).
 - 2026-12-10 — New sponsor and controller decisions from round 3, recorded in plan §15: Q-37 (samråd with Regionarkivet), Q-38 (registration of study records), Q-39 (custody of the archive package), Q-40 (retention wording and frist start under BG-plan 3.0; SRC-LAW-05, EXT) and Q-41 (research use limitation under dataskyddslagen 4 kap. 3 §, SRC-LAW-03, EXT; horizon scan H-01; G0 opinion, principle settled before G2). Each Q row carries a recommended default and its gate.

@@ -1,0 +1,122 @@
+{
+  "id": "RA-FS 13",
+  "idNummer": 13,
+  "rubrik": "Riksarkivets föreskrifter och allmänna råd om arkiv hos statliga myndigheter",
+  "nummer": "1991:1",
+  "grundforfattning": "1991:1",
+  "statusText": "Giltig",
+  "bemyndigande": "11,12 och 16 §§ arkivförordningen (1991:446)",
+  "beslutsdatum": "1991-05-23",
+  "ikrafttradandedatum": "1991-07-01",
+  "diarienummer": null,
+  "anmarkning": "Se även punkterna 3 och 4 sist i RA-FS 1991:1.",
+  "foregangareList": [
+    {
+      "relationsNamn": "upphävs",
+      "dokumentPostId": 0,
+      "serieText": "RA-FS",
+      "nummer": "",
+      "beskrivning": "Riksarkivets cirkulär (1968:473) om tillämpningen av allmänna arkivstadgan den 10 november 1961 (nr 590)"
+    },
+    {
+      "relationsNamn": "upphävs",
+      "dokumentPostId": 0,
+      "serieText": "RA-FS",
+      "nummer": "",
+      "beskrivning": "Riksarkivets cirkulär (1979:679) om ändring av Riksarkivets cirkulär (1968:473) om tillämpningen av allmänna arkivstadgan den 10 november 1961 (nr 590)"
+    }
+  ],
+  "efterfoljareList": [
+    {
+      "relationsNamn": "ändrade och omtryckta genom",
+      "dokumentPostId": 68,
+      "serieText": "RA-FS",
+      "nummer": "1997:4",
+      "beskrivning": "(Omtryck)"
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 104,
+      "serieText": "RA-FS",
+      "nummer": "2008:4",
+      "beskrivning": "(ny 1 kap. 4 §, ändr. 2 kap. 6 kap.)"
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 112,
+      "serieText": "RA-FS",
+      "nummer": "2012:1",
+      "beskrivning": "(ändr. 1 kap. 1§ )"
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 143,
+      "serieText": "RA-FS",
+      "nummer": "2018:2",
+      "beskrivning": "(Ny 1 kap. 6 §, ändrad 2 kap. och 9 kap.)"
+    },
+    {
+      "relationsNamn": "ändrade och omtryckta genom",
+      "dokumentPostId": 154,
+      "serieText": "RA-FS",
+      "nummer": "2019:2",
+      "beskrivning": ""
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 162,
+      "serieText": "RA-FS",
+      "nummer": "2021:4",
+      "beskrivning": ""
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 163,
+      "serieText": "RA-FS",
+      "nummer": "2021:5",
+      "beskrivning": ""
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 170,
+      "serieText": "RA-FS",
+      "nummer": "2022:4",
+      "beskrivning": ""
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 1173,
+      "serieText": "RA-FS",
+      "nummer": "2024:1",
+      "beskrivning": ""
+    },
+    {
+      "relationsNamn": "ändrade genom",
+      "dokumentPostId": 1185,
+      "serieText": "RA-FS",
+      "nummer": "2025:3",
+      "beskrivning": ""
+    }
+  ],
+  "huvuddokument": [
+    {
+      "typString": "Konsoliderad författning",
+      "typId": 1,
+      "path": "rafs/KONSOLIDERAD RA-FS 1991-1.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "KONSOLIDERAD RA-FS 1991-1.pdf"
+    },
+    {
+      "typString": "Författning",
+      "typId": 2,
+      "path": "rafs/RA-FS 1991-01.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-FS 1991-01.pdf"
+    }
+  ],
+  "ovrigaDokument": [],
+  "visaFulltext": true,
+  "fulltext": "Riksarkivets föreskrifter och allmänna råd om arkiv hos statliga myndigheter;\n\nbeslutade den 23 maj 1991.                                                   RA-FS 1991:1\n\nMed stöd av 11, 12 och 16 §§ arkivförordningen (1991:446) beslutar riksarkivet, efter samråd med krigsarkivet, följande föreskrifter och allmänna råd om arkiv hos statliga myndigheter (\"allmänna arkivföreskrifter\", Aaf).\n\nInledning\n\nRiksarkivets föreskrifter och allmänna råd om arkiv hos statliga myndigheter omfattar allmänna regler om myndigheternas arkivverksamhet. \n\nMediespecifika regler om framställning, hantering, förvaring och vård finns i riksarkivets föreskrifter och allmänna råd om handlingar på olika medier. \n\nRegler om arkivlokaler finns i riksarkivets föreskrifter och allmänna råd om arkivlokaler samt i riksarkivets föreskrifter och allmänna råd om tekniska krav vid inrättande av arkivlokaler.\n\nRegler om val av skrivmateriel som uppfyller riksarkivets tekniska krav finns i riksarkivets föreskrifter och allmänna råd om val av produkter och kvalitetssystem.\n\nTekniska regler avseende produkter och kvalitetssystem finns i riksarkivets föreskrifter och allmänna råd om tekniska krav inom olika medieområden.\n\n\nInnehållsförteckning\n\nKap. \n1    Tillämpning\n2    Definitioner \n3    Arkivbildning\n4    Framställning av handlingar \n5    Hantering, förvaring och skydd av handlingar \n6    Arkivredovisning\n7    Gallring\n8    Återlämnande av handlingar \n9    Överlämnande av handlingar \n10  Utlån av handlingar\n\n1 kap.  Tillämpning \n\n1 §  Föreskrifterna gäller för arkiv hos\n- statliga myndigheter med undantag för riksdagens myndigheter, regeringen,  \n  myndigheter inom regeringens kansli och utrikesrepresentationen,\n- kyrkokommunala myndigheter, \n- sådana organ som avses i 1 kap 8 § andra stycket sekretesslagen (1980:100), \n  till den del arkivet härrör från den verksamhet som avses i bilagan till \n  sekretesslagen, och\n- allmänna försäkringskassor.\n\nI dessa föreskrifter avses med begreppet myndighet, sådana myndigheter och organ som upptas i första stycket.\n\n\n2 §  Föreskrifterna gäller även i tillämpliga delar för handlingar som \n- överlämnats till myndigheten från annan myndighet eller enskild och som \n  införlivats med myndighetens arkiv,\n  - överlämnats till myndigheten från annan myndighet och som förvaras skilda \n  från den egna myndighetens arkiv,\n- myndigheten med full äganderätt övertagit som gåva eller legat från enskild \n  uteslutande för förvaring och vård eller för forsknings- och studieändamål,\n- myndigheten framställer för annan myndighets räkning eller förvarar för annan \n  myndighets räkning för teknisk bearbetning eller teknisk lagring, och\n- för handlingar som myndigheten lånat in från annan myndighet.\n\n\n3 § I de fall myndigheten genom uppdrag överlåter framställning, teknisk bearbetning eller teknisk lagring till kommunal myndighet eller enskild, skall denna genom skriftligt avtal åläggas skyldig-het att följa tillämpliga föreskrifter inom arkivområdet.\n\nAllmänna råd: Sådant avtal bör upprättas även vid överenskommelse med annan statlig myndighet.\n\n\n2 kap.  Definitioner\n\nI detta avsnitt har endast sådana definitioner medtagits som avviker från gällande standarder inom områdena arkivteknik (svensk standard SS 62 80 10) och informationsteknik (svensk standard SS 01 16 01). Om en term förekommer i båda standarderna tillämpas den som finns inom området arkivteknik.\n\n1 §  I dessa föreskrifter avses med \n\nallmän handling        detsamma som i 2 kap. tryckfrihetsförordningen,                             \n\narkiv                         bestånd av handlingar/uppgifter som har tillkommit i en\n                                 myndighets verksamhet och som har arkiverats,                       \n                       \narkivera                     tillföra arkivet handlingar / uppgifter,\n                                    \navställa                      ta ut handlingar / uppgifter som redan givits en bestämd         \n                                  ordning för att ge dem en annan ordning,\n\ndatabärare                 fysiskt underlag för handlingar/uppgifter,\n\ngallra                        förstöra allmänna handlingar eller uppgifter i allmänna  \n                                 handlingar; förstöring av sådana handlingar/uppgifter i        \n                                 samband med överföring till annan databärare räknas som \n                                 gallring om överföringen medför\n\n                                 - informationsförlust,\n                                 - förlust av möjliga informationssammanställningar,\n                                 - förlust av sökmöjligheter eller\n                                 - förlust av möjligheter att fastställa informationens    \n                                    autenticitet,\n\nmedium                    medel och metoder för överföring och lagring av \n                                information,\n                       \nrensa                        avskilja sådana handlingar/uppgifter som inte är allmänna \n                                och som inte skall arkiveras.         \n\n\n3 kap. Arkivbildning \n\nPlanering av arkivbildningen \n\n1 §  Myndigheten skall fortlöpande planera och styra arkivbildningen.\n\nAllmänna råd. Vid planeringen bör myndigheten beakta \n- hur arkivet skall avgränsas och struktureras för att avspegla myndighetens \n  verksamhet,\n- vilka handlingar som skall gallras,\n- vilka handlingar som kan innehålla sekretessbelagda uppgifter,\n- vilka sökbehoven är på kort och lång sikt, samt\n- hur handlingarna skall lagras under olika faser av bevarandet.\n \nMyndigheter med omfattande arkivbildning bör fastställa en plan för hur arkivering, avställning, seriebildning, volymbildning m m skall ske (arkivbildningsplan).  \n\nArkivets avgränsning\n\n2 §  Myndigheten skall, utöver de allmänna handlingarna från myndighetens verksamhet, arkivera sådana handlingar som avses i 2 kap. 9 § tryckfrihetsförordningen, om de kan anses vara av betydelse för myndighetens verksamhet, allmänhetens insyn, rättskipning, förvaltning eller forskning. \n\nAllmänna råd. Vid arkivering av sådana handlingar som myndigheten upprättat som tryck eller på annat sätt upprättat och mångfaldigat för spridning bör de exemplar som tillförs arkivet märkas med ordet \"arkivexemplar\".\n\n3 §  De handlingar / uppgifter som inte skall tillhöra arkivet skall rensas ut.\n\nAllmänna råd. Rensningen bör omfatta sådana handlingar/uppgifter som inte har tillfört ett mål eller ärende sakuppgift samt sådana handlingar vars betydelse upphört i och med att ett slutligt exemplar framställts eller ett arbete fullbordats.\n\n4 §  Myndighetens arkiv skall hållas skilt från andra arkiv som myndigheten förvarar. \n\nArkivets struktur\n\n5 §  Vid arkiveringen skall handlingarna ges en bestämd ordning inom arkivets akter, dossiéer och serier.\n\nArkivet skall ges en struktur som befrämjar sökning och tillgänglighet i arkivet och som underlättar gallring.\n  \nAllmänna råd. Vid uppläggning av registreringsrutiner bör myndigheten särskilt uppmärksamma konsekvenserna för arkivets struktur.\nHandlingar som skall gallras bör så snart som möjligt skiljas från de handlingar som skall bevaras. \n\n\n4 kap.  Framställning av handlingar  \n\n1 §  Myndigheten skall välja medium och databärare med beaktande av att handlingarna skall kunna framställas, hanteras, förvaras och vårdas på ett tillfredsställande sätt. \n\nHänsyn skall även tas till de olika mediernas förutsättningar avseende sökbarhet och tillgänglighet.\n\nAllmänna råd. Myndigheten bör även beakta de olika databärarnas lagrings- kapacitet. \n\n2 §  Handlingarna skall framställas så att de kan läsas och överföras till annan databärare under den tid som de skall bevaras.\n\n3 §  Vid överföring av handlingar/uppgifter till annan databärare skall myndigheten beakta om en förstöring av den ursprungliga databäraren innebär gallring.\n\nAllmänna råd. Överföring av information till en databärare inom samma medium (t.ex. från skivminne till magnetband) räknas i allmänhet inte som gallring, medan överföring till en databärare inom annat medium (t.ex. från magnetband till mikrofilm eller papper) alltid räknas som gallring.\n\nVad som räknas som gallring framgår av definitionen av gallringsbegreppet i \n2 kap 1 §. \n\n\n5 kap.  Hantering, förvaring och skydd av handlingar  \n\n1 §  Handlingarna skall under hela bevarandetiden hanteras, förvaras och skyddas så att den fysiska och logiska kvaliteten bibehålls, så långt detta är tekniskt möjligt.\n\nAllmänna råd. Myndigheten bör fastställa rutiner för att skydda handlingarna mot obehörig åtkomst, manipulation och stöld. Även rutiner för transport inom och utom myndigheten bör fastställas. \n\nHandlingarna bör endast efter myndighetens medgivande vara tillgängliga för personer som inte tillhör myndigheten. Vid tillhandahållande av handlingar till allmänheten bör myndigheten övervaka hur handlingarna handhas. \n\n2 §  Myndigheten skall välja förvaringsmedel med hänsyn till de krav som ställs på handlingarnas användning och skydd.\n\nAllmänna råd. Myndigheten bör härvid beakta\n\n- handlingarnas bevarandetid,\n- handlingarnas användning (hanterlighet, slitage m.m.).\n- behov av skydd mot yttre påverkan samt\n- krav på säkerhet (skydd mot skingring m.m.).\n\n3 §  Myndigheten skall förvara arkivet i sådan ordning att kontroll av och sökning i arkivet underlättas.\n\n\n6 kap.  Arkivredovisning  \n\nArkivbeskrivning\n\n1 §  Arkivbeskrivningen skall utformas på ett sådant sätt att den ger en samlad överblick över myndighetens arkiv och arkivbildning samt underlättar användningen av arkivet.\n\nArkivbeskrivningen skall fortlöpande kompletteras. \n\n2 §  I arkivbeskrivningen skall ingå uppgifter om\n\n- myndighetens organisation och arbetsuppgifter,\n- sambandet mellan myndighetens arbetsuppgifter och viktigare handlingar och \n  ärendeslag,\n- vilka arkiv som myndigheten förvarar, \n- sökingångar i arkivet/arkiven,\n- inskränkningar i tillgängligheten genom sekretess,\n- gallringsregler och\n- vem som är ansvarig för arkivverksamheten.\n\nAllmänna råd. Arkivbeskrivningens omfattning bör anpassas till arkivets storlek och komplexitet. Den bör dock för att fylla sin funktion hållas relativt kortfattad.\n\n\nArkivförteckning\n\nUtformning och omfattning\n\n3 §  Arkivförteckningen skall utformas så att den kan användas som sökmedel i arkivet och som instrument för kontroll av arkivbeståndet.\n\nArkivförteckningen skall årligen kompletteras.\n\nVid förändringar i organisation och arbetssätt som medför stora förändringar i arkivbildningen får myndigheten dock, efter arkivmyndighetens medgivande, avsluta arkivförteckningen och påbörja en ny.\n\n4 §  Arkivet skall redovisas i en enda, för myndigheten gemensam \narkivförteckning. Denna får dock uppdelas på flera delförteckningar, om detta väsentligt underlättar upprättandet och användningen av arkivförteckningen.\n\nAllmänna råd. En uppdelning i flera delförteckningar bör begränsas till fall, då myndighetens arbetsuppgifter och/eller förläggningsorter är så åtskilda att det uppenbart är ändamålsenligt.\n\n5 §  Till arkivförteckningen skall fogas en innehållsförteckning som visar arkivets seriestruktur.\n\n6 §  Om förkortningar och koder används skall de förklaras i klartext. Sådan förklaring får ges i en särskild lista som bifogas arkivförteckningen. \n\nFörteckningsplan och seriesystematik\n\n7 §  Arkivet skall redovisas i huvudavdelningar i enlighet med nedanstående förteckningsplan.\n\nA. Protokoll\nB. Arkivexemplar av utgående handlingar\nC. Diarier\nD. Register och liggare\nE. Inkomna handlingar\nF. Handlingar ordnade efter ämne \nG. Räkenskaper\nÖ. Övriga handlingar\n\nRiksarkivet kan besluta om annan förteckningsplan.\n\nAllmänna råd. Om det inte är lämpligt att redovisa arkivet i enlighet med den föreskrivna förteckningsplanen bör myndigheten göra en framställning till riksarkivet om annan förteckningsplan. För myndigheter som har krigsarkivet som arkivmyndighet görs sådan framställning till krigsarkivet.\n\n8 §  Arkivets serier skall, inom varje huvudavdelning, redovisas i systematisk ordning.\n\nOm en huvudavdelning omfattar flera serier skall en indelning i underavdelningar göras. Indelningar i flera nivåer skall göras om detta underlättar sökningen i arkivet.\n\nAllmänna råd. Den systematiska ordningen bör avspegla samband avseende informationsinnehåll, organisation och / eller arbetssätt. \n\nSystematiseringen bör ske oberoende av medium.\n\nRedovisning av handlingar som bevaras hos myndigheten\n\n9 §  För varje serie skall myndigheten redovisa uppgifter om \n\n- arkivets benämning,\n- seriens benämning och\n- seriesignum.\n\nHänvisning skall göras till serier som har ett nära samband med den serie som redovisas.\n\n10 §  För handlingar som sammanförts till volymer redovisas volymens \nlöpnummer inom serien samt volymens tidsomfattning.   \n\nFör upptagningar som överförts till databärare för långtidslagring får \nvolymredovisning ske separat. Om sådan redovisning sker skall en hänvisning till denna göras i arkivförteckningen. \n\n11 §  För handlingar som ännu inte sammanförts till volymer eller överförts till databärare för långtidslagring, skall vid behov lämnas uppgift om hur användaren kan få tillgång till handlingarna.\n\nRedovisning av handlingar som myndigheten avhänder sig genom gallring, återlämnande eller överlämnande\n\n12 §  För handlingar / serier som gallras skall myndigheten redovisa uppgifter om \n- arkivets benämning,\n- handlingarnas / seriens benämning,\n- seriesignum (i förekommande fall),\n- handlingarnas / seriens tidsomfattning,\n- gallringsföreskrifter / beslut som tillämpats samt\n- gallringsfrist. \n\nRedovisningen får även ske genom att de gallringsföreskrifter / beslut som tillämpats bifogas arkivförteckningen eller dokumenteras i bilaga till arkiv- förteckningen. \n\n13 §  Återlämnande eller överlämnande av hela serier skall dokumenteras i arkivförteckningen. Återlämnande eller överlämnande av enstaka handlingar får dokumenteras på annat sätt.\n\nAllmänna råd. När det gäller enstaka handlingar kan dokumentation i allmänhet ske genom notering i diariet.\n\n\n7 kap. Gallring \n\n1 §  Myndigheten skall fortlöpande pröva förutsättningarna för gallring.\n\nAllmänna råd. Myndigheten bör med utgångspunkt från 3 § arkivlagen och i samråd med arkivmyndigheten formulera riktlinjer för bevarande och gallring i arkivet. \n\nFör gallring krävs dock, i enlighet med 14 § arkivförordningen, föreskrifter eller särskilt beslut av riksarkivet, om inte särskilda gallringsföreskrifter finns i lag eller förordning eller har meddelats med stöd av 6, 6 a och 18 §§ datalagen (1973:289).\n\n2 §  Framställning om föreskrifter eller särskilt beslut om gallring skall göras till riksarkivet eller till krigsarkivet, för myndigheter som har krigsarkivet som arkivmyndighet.\n\nAllmänna råd. Framställningen bör innehålla en beskrivning av de handlingar som föreslås till gallring, uppgift om handlingarnas omfattning, redogörelse för deras användning och betydelse samt en motivering till gallringsförslaget.\n\n3 §  Myndigheten skall utan dröjsmål förstöra handlingar för \nvilka gallringsfristen har löpt ut. Förstöringen skall ske under kontroll.\n\nAllmänna råd. Särskild aktsamhet bör iakttas när det gäller handlingar som innehåller sekretessbelagda uppgifter. \n\n\n8 kap  Återlämnande \n\n1 §  Framställning om föreskrifter om återlämnande av handlingar till annan myndighet eller enskild skall göras till arkivmyndigheten. \n\nAllmänna råd. Framställningen bör innehålla en beskrivning av de handlingar som föreslås till återlämnande, uppgift om handlingarnas omfattning, redogörelse för deras användning samt en motivering till förslaget.\n\n\n9 kap  Överlämnande till annan myndighet eller till arkivmyndigheten \n\nÖverlämnande till annan myndighet\n\n1 §  Framställning om föreskrifter om överlämnande av handlingar till annan myndighet skall göras till arkivmyndigheten.\n\nAllmänna råd. Framställningen bör innehålla en beskrivning av de handlingar som föreslås till överlämnande, uppgift om handlingarnas omfattning, redogörelse för deras användning samt en motivering till förslaget.\n\n2 §  Den övertagande myndigheten får, om särskilda skäl föreligger, införliva handlingarna med det egna arkivet. Riksarkivet beslutar om sådant undantag från föreskrifterna i 3 kap. 4 §.  \n\nÖverlämnande till arkivmyndigheten\n\n3 §  Framställning om överlämnande av handlingar till arkivmyndigheten skall göras till arkivmyndigheten.\n\nAllmänna råd. Myndighetens framställning avses utgöra underlag för en överenskommelse om överlämnande till arkivmyndigheten. Fram- ställningen bör innehålla en förteckning över de handlingar som avses. \n\n\n10 kap  Utlån\n\n1 §  Handling som lånats in till en myndighet för tjänsteändamål får lånas vidare till annan myndighet för tjänsteändamål under förutsättning att den långivande myndighetens medgivande inhämtas.\n\n2 §  Utlån för forsknings- och studieändamål får endast ske till myndigheter och institutioner vilka erhållit inlåningsrätt av riksarkivet. \n\n3 §  Utlån för utställningsändamål och därmed jämförligt ändamål får ske efter arkivmyndighetens beslut i varje enskilt fall.\n\n4 §  Annat utlån än vad som avses i 1-3 §§ får inte ske utan medgivande från riksarkivet eller från krigsarkivet när det gäller myndigheter som har krigsarkivet som arkivmyndighet.\n_______________________\n\n1. Denna författning träder i kraft den 1 juli 1991. \n2. Genom föreskrifterna upphävs riksarkivets cirkulär (1968:473) om tillämp- ningen av allmänna arkivstadgan den 10 november 1961 (nr 590) och riksarkivets cirkulär (1979:679) om ändring av detta cirkulär.\n3. Arkivbeskrivning, i enlighet med 6 kap 1-2 §§, skall omfatta myndighetens arkiv fr.o.m. tidpunkten för den senaste större omorganisationen, dock senast fr.o.m. arkivlagens ikraftträdande. \n4. Riksarkivet och krigsarkivet har den 23 maj 1991 beslutat att riksarkivets och krigsarkivets cirkulär (1979:277) angående plan till förteckning över centrala ämbetsverks m.fl. arkiv skall upphöra att gälla fr.o.m. den 1 juli 1991. \nI de fall myndigheten har upprättat arkivförteckning i enlighet med \n- kungörelsen (1903:56) angående plan till förteckning över vissa centrala    \n  ämbetsverks arkiv, \n- riksarkivets och krigsarkivets cirkulär (1962:110) angående plan till förteckning \n  över centrala ämbetsverks m.fl. arkiv eller\n- riksarkivets och krigsarkivets cirkulär (1979:277) angående plan till förteckning \n  över centrala ämbetsverks m.fl. arkiv \nfår myndigheten fortsätta att använda den avvikande förteckningsplanen till dess att arkivförteckningen avslutas och en ny arkivförteckning påbörjas.\n   I de fall riksarkivet eller krigsarkivet har beslutat om särskild förteckningsplan för en myndighet eller en grupp av myndigheter skall förteckningsplanen gälla till dess att riksarkivet beslutar annat.           \n\nSVEN LUNDKVIST\n                                                     Claes Gränström"
+}

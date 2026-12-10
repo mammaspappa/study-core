@@ -1,0 +1,386 @@
+IMY:s mall för
+
+Bedömning av behovet av
+konsekvensbedömning enligt
+dataskyddsförordningen
+Motsvarar Steg 1 i En praktisk guide
+                   Om mallen
+                   Mallen motsvarar Steg 1 i En praktisk guide. Mallen är tänkt att underlätta för er som
+                   personuppgiftsansvariga att på ett strukturerat sätt dokumentera bedömningen av
+                   behovet av att genomföra en konsekvensbedömning avseende dataskydd i enlighet
+                   med artikel 35 i dataskyddsförordningen1.
+
+                   Vid bedömningen av om en konsekvensbedömning är obligatorisk ska den person­
+                   uppgiftsansvarige utgå från:
+
+                   •   de faktorer som anges i artikel 35.1 i dataskyddsförordningen
+                   •   exemplen i artikel 35.3 i dataskyddsförordningen
+                   •   IMY:s förteckning enligt artikel 35.4 i dataskyddsförordningen (som bygger på
+                       kriterierna i EDPB:s riktlinjer om konsekvensbedömning).
+
+                   Läs mer om bedömningen av behovet av
+                   konsekvensbedömning
+                   En praktisk guide: Steg 1
+                   Bilagan Rättsligt tolkningsstöd: avsnitt 4
+                   Allt material finns på imy.se/konsekvensbedomning
+
+                   Vår webbplats www.imy.se erbjuder översiktlig information om konsekvensbedömningar.
+
+
+                   Dokumentation
+                   I mallen är utrymmet för anteckningar begränsat. Om ni har behov av mer utrymme för
+                   er dokumentation går det bra att hänvisa till en bilaga.
+
+
+
+
+                   Kom ihåg!
+                   Det är typen av behandling som är relevant när behovet av konsekvens­bedömning ska
+                   bedömas. Åtgärder som ska reducera eller eliminera risker vid den enskilda planerade
+                   behandlingen kan därför inte beaktas vid denna bedömning.
+
+
+
+
+            1
+                	Europaparlamentets och rådets förordning (EU) 2016/679 av den 27 april 2016 om skydd för fysiska personer
+                  med avseende på behandling av personuppgifter och om det fria flödet av sådana uppgifter och om upphävande
+                  av direktiv 95/46/EG (allmän dataskyddsförordning).
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.         2 av 11
+Övergripande information
+
+
+
+
+            Övergripande information
+
+               Roller
+
+               Ange den personuppgiftsansvarige för den planerade personuppgiftsbehandlingen och vilka roller som
+               deltagit i bedömningen av behovet av att genomföra en konsekvensbedömning.
+
+               Personuppgiftsansvarig
+
+
+
+
+               Personuppgiftsbiträde(n)
+
+
+
+
+               De roller som deltagit i
+               bedömningen
+
+
+
+
+               Ansvarig för bedömningen
+               av behovet av att
+               genomföra en
+               konsekvensbedömning
+
+
+
+
+               Planerad personuppgiftsbehandling
+
+               Beskriv övergripande vilken behandling som planeras, exempelvis tjänsten, processen eller systemet som
+               ska implementeras.
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   3 av 11
+       Bedöm behovet
+
+
+
+
+            Steg 1. Bedöm behovet av att genomföra
+            en konsekvensbedömning
+            De faktorer som anges i artikel 35.1 i dataskydds­förordningen
+            Utgå från faktorerna i artikel 35.1 i dataskyddsförordningen när ni avgör om det
+            är en sådan typ av behandling som sannolikt leder till en hög risk för fysiska
+            personers rättigheter och friheter, och som innebär att en konsekvensbedömning
+            ska göras.
+
+            •     Användning av ny teknik
+            •     Behandlingens art
+            •     Behandlingens omfattning
+            •     Behandlingens sammanhang
+            •     Behandlingens ändamål
+
+            Läs mer om faktorernas innebörd i bilagan Rättsligt tolkningsstöd – avsnitt 4.1.
+
+
+
+                Fråga: Finns det redan med hänsyn till dessa faktorer något som talar för att en
+                konsekvensbedömning behöver genomföras?
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   4 av 11
+       Bedöm behovet
+
+
+
+
+            Exemplen i artikel 35.3 i dataskyddsförordningen
+            a. En systematisk och omfattande bedömning av fysiska personers personliga aspekter
+               som grundar sig på automatisk behandling, inbegripet profilering,
+               och på vilken beslut grundar sig som har rättsliga följder för fysiska personer eller på
+               liknande sätt i betydande grad påverkar fysiska personer.
+            b. Behandling i stor omfattning av särskilda kategorier av uppgifter, som avses i artikel 9.1,
+               eller av personuppgifter som rör fällande domar i brottmål och lagöverträdelser som
+               innefattar brott, som avses i artikel 10.
+            c. Systematisk övervakning av en allmän plats i stor omfattning.
+
+            Läs mer om tolkning av artikel 35.3 a−c i dataskyddsförordningen i bilagan
+            Rättsligt tolkningsstöd – avsnitt 4.2.
+
+
+
+               Fråga: Motsvarar eller liknar den planerade behandlingen något av exemplen i
+               artikel 35.3 i dataskyddsförordningen (se ovan)?
+
+                   Ja
+
+                   Nej
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   5 av 11
+       Bedöm behovet
+
+
+
+
+            IMY:s förteckning enligt artikel 35.4 i dataskydds­förordningen
+            Huvudregeln är att om en planerad behandling uppfyller minst två av kriterierna
+            i IMY:s förteckning enligt artikel 35.4 i dataskyddsförordningen måste en konsekvens­
+            bedömning genomföras. Förteckningen är inte uttömmande. En konsekvens­bedömning
+            kan behöva genomföras i ett enskilt fall även om bara ett av kriterierna i förteckningen
+            är uppfyllt.
+
+            Om den personuppgiftsansvarige gör bedömningen att typen av behandling i ett enskilt
+            fall sannolikt inte leder till en hög risk, trots att två eller flera av kriterierna är uppfyllda,
+            ska en noggrann motivering för detta dokumenteras.
+
+
+
+               Fråga: Vilka av kriterierna i förteckningen är uppfyllda?
+
+               Kriterium                                          Exempel                                            Svar
+
+               1. Innebär behandlingen utvärdering                Ett företag som erbjuder genetiska                     Ja
+               eller poängsättning av människor?                  tester till konsumenter för att bedöma
+                                                                  och förutse risker för sjukdomar, ett                  Nej
+                                                                  kreditupplysningsföretag eller ett före­
+                                                                  tag som profilerar internetanvändare.
+
+               2. Behandlas personuppgifter i syfte                                                                      Ja
+               att fatta automatiserade beslut som
+               har rättsliga följder eller liknande                                                                      Nej
+               betydande följder för den registrerade?
+
+               3. Innebär behandlingen systematisk                Genom kameraövervakning av en                          Ja
+               övervakning av människor?                          allmän plats eller genom att samla
+                                                                  in personuppgifter från internet­                      Nej
+                                                                  användning i offentliga miljöer
+
+               4. Behandlas känsliga personuppgifter              Ett sjukhus som lagrar patientjournaler,               Ja
+               enligt artikel 9 eller uppgifter som är av         ett företag som samlar in lokaliserings­
+               mycket personlig karaktär?                         uppgifter eller en bank som hanterar                   Nej
+                                                                  finansiella uppgifter
+
+               5. Behandlas personuppgifter i stor                                                                       Ja
+               omfattning?
+                                                                                                                         Nej
+
+               6. Kombineras personuppgifter från                 Samkörning av register                                 Ja
+               två eller flera behandlingar på ett sätt
+               som avviker från vad de registrerade                                                                      Nej
+               rimligen kunnat förvänta sig?
+
+               7. Behandlas personuppgifter om                    Barn, anställda, asylsökande, äldre                    Ja
+               personer som av något skäl befinner                och patienter
+               sig i ett underläge eller i beroende­                                                                     Nej
+               ställning och därför är sårbara?
+
+               8. Används ny teknik eller nya                     Sakernas internet-applikation (Internet                Ja
+               organisatoriska lösningar?                         of things, IoT)
+                                                                                                                         Nej
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.         6 av 11
+       Bedöm behovet
+
+
+
+
+               Fråga: Vilka av kriterierna i förteckningen är uppfyllda?
+
+               Kriterium                                          Exempel                                            Svar
+
+               9. Behandlas personuppgifter i syfte att           När en bank granskar sina kunder mot                   Ja
+               hindra registrerade från att få tillgång           en databas för kreditupplysning för att
+               till en tjänst eller ingå ett avtal?               besluta om de ska erbjudas lån.                        Nej
+
+
+            Läs mer om IMY:s förteckning enligt artikel 35.4 i dataskyddsförordningen i bilagan
+            Rättsligt tolkningsstöd – avsnitt 4.3.
+
+
+
+               Fråga: Är två eller fler av kriterierna i förteckningen uppfyllda?
+
+                   Ja (huvudregeln som innebär att en konsekvensbedömning ska genomföras är därmed uppfylld)
+
+                   Nej
+
+
+               Fråga: Om svaret är ja, är bedömningen att typen av behandling ändå inte medför att
+               en konsekvensbedömning ska genomföras?
+
+                   Ja (ange en utförlig motivering för svaret nedan)
+
+                   Nej
+
+
+               Fråga: Om svaret är nej, är bedömningen att typen av behandling innebär att en
+               konsekvensbedömning ska genomföras ändå?
+
+                   Ja (ange motivering nedan)
+
+                   Nej
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.         7 av 11
+       Bedöm behovet
+
+
+
+
+            Ingen skyldighet att genomföra en konsekvensbedömning
+               Fråga: Är behandlingen mycket lik en behandling för vilken det redan genomförts
+               en konsekvensbedömning?
+
+                   Ja (utveckla detta nedan)
+
+                   Nej
+
+
+               Fråga: Omfattas behandlingen av en allmän konsekvensbedömning enligt artikel
+               35.10 i dataskyddsförordningen?
+
+                   Ja (utveckla detta nedan)
+
+                   Nej
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   8 av 11
+       Bedöm behovet
+
+
+
+
+            Rådfråga dataskyddsombudet
+            Om två eller fler av kriterierna är uppfyllda och den personuppgiftsansvarige trots detta
+            överväger att inte genomföra en konsekvensbedömning, bör dataskydds­ombudet (om ett
+            sådant utsetts) rådfrågas. Dataskyddsombudet kan ange sina bedömningar nedan och
+            därefter returnera dokumentet till den som är ansvarig.
+
+               Fråga: Delar dataskyddsombudet bedömningen att en konsekvensbedömning inte
+               ska genomföras? (I de fall minst två kriterier i förteckningen är uppfyllda bör svaret
+               utvecklas noggrant.)
+
+                   Ja (ange motivering nedan)
+
+                   Nej (ange motivering nedan)
+
+                   Inte aktuellt
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   9 av 11
+       Bedöm behovet
+
+
+
+
+               Fråga: Har dataskyddsombudet några rekommendationer?
+
+                    Ja (ange dessa i tabellen nedan)
+
+                    Nej
+
+
+               Nr              Dataskyddsombudets                Datum                 Den personuppgiftsansvariges svar
+                               rekommendation                                          på rekommendationen
+
+               001                                                                         Accepterar
+
+                                                                                           Accepterar och vidtar åtgärd
+
+                                                                                           Avfärdar
+
+                                                                                       Om dataskyddsombudets
+                                                                                       rekommendationer avfärdats,
+                                                                                       ange en noggrann motivering nedan.
+
+               002                                                                         Accepterar
+
+                                                                                           Accepterar och vidtar åtgärd
+
+                                                                                           Avfärdar
+
+                                                                                       Om dataskyddsombudets
+                                                                                       rekommendationer avfärdats,
+                                                                                       ange en noggrann motivering nedan.
+
+               003                                                                         Accepterar
+
+                                                                                           Accepterar och vidtar åtgärd
+
+                                                                                           Avfärdar
+
+                                                                                       Om dataskyddsombudets
+                                                                                       rekommendationer avfärdats,
+                                                                                       ange en noggrann motivering nedan.
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.      10 av 11
+       Bedöm behovet
+
+
+
+
+            Slutsats
+               Fråga: Bedömer den personuppgiftsansansvarige att det finns ett behov av
+               att genomföra en konsekvensbedömning före den planerade behandlingen?
+
+                   Ja
+
+                   Nej
+
+
+
+
+IMY | Bedömning av behovet av konsekvensbedömning enligt dataskyddsförordningen. Motsvarar Steg 1 i En praktisk guide.   11 av 11
+

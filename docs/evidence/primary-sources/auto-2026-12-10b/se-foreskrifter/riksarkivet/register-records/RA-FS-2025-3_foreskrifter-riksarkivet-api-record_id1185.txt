@@ -1,0 +1,45 @@
+{
+  "id": "RA-FS 1185",
+  "idNummer": 1185,
+  "rubrik": "Föreskrifter om ändring av Riksarkivets föreskrifter (RA-FS 1991:1) och allmänna råd om arkiv hos statliga myndigheter",
+  "nummer": "2025:3",
+  "grundforfattning": "1991:1",
+  "statusText": "Giltig",
+  "bemyndigande": "11 § 2 arkivförordningen (1991:446)",
+  "beslutsdatum": "2025-11-24",
+  "ikrafttradandedatum": "2026-01-01",
+  "diarienummer": "RA-KS 2025/01446",
+  "anmarkning": null,
+  "foregangareList": [
+    {
+      "relationsNamn": "ändras",
+      "dokumentPostId": 13,
+      "serieText": "RA-FS",
+      "nummer": "1991:1",
+      "beskrivning": ""
+    }
+  ],
+  "efterfoljareList": null,
+  "huvuddokument": [
+    {
+      "typString": "Författning",
+      "typId": 2,
+      "path": "rafs/RA-FS 2025-3.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-FS 2025-3.pdf"
+    }
+  ],
+  "ovrigaDokument": [
+    {
+      "typString": "Övrigt dokument",
+      "typId": 3,
+      "path": "rafs/RA-KS 2025-01768 PM.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-KS 2025-01768 PM.pdf"
+    }
+  ],
+  "visaFulltext": true,
+  "fulltext": "RA-FS 2025:3\nUtkom från trycket\nden 4 december 2025\n\nFöreskrifter om ändring av Riksarkivets föreskrifter (RA-FS 1991:1) och allmänna råd om arkiv hos statliga myndigheter;\nbeslutade den 24 november 2025.\n\nRiksarkivet föreskriver med stöd av 11 § 2 arkivförordningen (1991:446) ifråga om Riksarkivets föreskrifter (1991:1) och allmänna råd om arkiv hos statliga myndigheter att det allmänna rådet till 9 kap. 4 § samt 9 kap. 12–25 §§ ska upphöra att gälla.\n \nDessa föreskrifter träder i kraft den 1 januari 2026.\n\nKARIN ÅSTRÖM IKO\n                                                            Carl Billengren\n"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "RA-FS 1188",
+  "idNummer": 1188,
+  "rubrik": "Föreskrifter om ändring av Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:1) om elektroniska handlingar (upptagningar för automatiserad behandling)",
+  "nummer": "2026:3",
+  "grundforfattning": "2009:1",
+  "statusText": "Giltig",
+  "bemyndigande": "11 § arkivförordningen (1991:446)",
+  "beslutsdatum": "2026-11-09",
+  "ikrafttradandedatum": "2027-02-01",
+  "diarienummer": "RA-KS 2026/00809",
+  "anmarkning": null,
+  "foregangareList": [
+    {
+      "relationsNamn": "ändras",
+      "dokumentPostId": 105,
+      "serieText": "RA-FS",
+      "nummer": "2009:1",
+      "beskrivning": ""
+    }
+  ],
+  "efterfoljareList": null,
+  "huvuddokument": [
+    {
+      "typString": "Författning",
+      "typId": 2,
+      "path": "rafs/RA-FS 2026-3.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-FS 2026-3.pdf"
+    }
+  ],
+  "ovrigaDokument": [
+    {
+      "typString": "Övrigt dokument",
+      "typId": 3,
+      "path": "rafs/PM om ändring av RA-FS 2009-1.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "PM om ändring av RA-FS 2009-1.pdf"
+    }
+  ],
+  "visaFulltext": true,
+  "fulltext": "Riksarkivets författningssamling\nISSN 0283-2941\nAnsvarig utgivare: Jens Västberg\n\nRA-FS 2026:3\n\nUtkom från trycket den 18 nov 2026\n\nFöreskrifter om ändring av Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:1) om elektroniska handlingar (upptagningar för automatiserad behandling);\nbeslutade den 9 november 2026.\n\nRiksarkivet föreskriver med stöd av 11 § arkivförordningen (1991:446) i fråga om Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:1) om elektroniska handlingar (upptagningar för automatiserad behandling)\ndels att 1 kap. 7 § och 4 kap. 2 § ska upphöra att gälla,\ndels att rubriken närmast före 4 kap. 2 § ska utgå,\ndels att 3 kap. 3 § ska ha följande lydelse.\n\n3 kap. Strategi och planering för bevarande\n3 § Myndigheten ska redan vid planeringen ta ställning till\n– bevarande och gallring av elektroniska handlingar enligt 4 kap. 4 §,\n– hur de elektroniska handlingarna ska överföras till bevarande enligt 4 kap.,\n– hur sökbehoven enligt 4 kap. 7 § ska kunna tillgodoses,\n– hur god informationskvalitet ska kunna upprätthållas enligt 4 kap. 8 §,\n– hur de ursprungliga elektroniska handlingarna ska bevaras innan ändringar\ngörs i handlingarna enligt 4 kap. 9 §,\n– vilket behov av uppgifter om de elektroniska handlingarna som föreligger\nenligt 4 kap. 10 §,\n– vilken dokumentation som ska framställas och hållas aktuell enligt 5 kap.,\n– vilka åtgärder som behöver vidtas för att elektroniska handlingar ska kunna\nskyddas enligt 6 kap. och\n– hur de elektroniska handlingarna ska kunna överlämnas till arkivmyndigheten.\nDessa föreskrifter träder i kraft den 1 februari 2027.\nDANIEL FORSMAN\n                                                                      Mathias Söderberg\n\n\nElanders Sverige AB, 2026"
+}

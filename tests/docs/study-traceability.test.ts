@@ -1,23 +1,32 @@
 import { describe, expect, it } from "vitest";
 import {
   checkApprovalTable,
+  checkGateSources,
   checkIdsExist,
   checkMatrix,
   checkOutboxVocabulary,
   checkRdrSources,
+  checkSourceStatuses,
   checkSrcCoverage,
   checkWatchList,
   checkWpStructure,
+  checklistSections,
   expandReqRefs,
   extSources,
+  isVerified,
   parseReqRows,
+  parseSignOff,
+  parseSourceRows,
   parseRdrStatuses,
   parseVerification,
   parseWpTraces,
   readRepoFile,
   realFs,
   tableIds,
+  unverifiedSources,
+  verNamesHuman,
   type FsAdapter,
+  type GateEntry,
 } from "../lib/trace.ts";
 
 const matrix = readRepoFile("docs/traceability-matrix.md");
@@ -26,6 +35,8 @@ const plan = readRepoFile("docs/implementation-plan.md");
 const progress = readRepoFile("docs/progress.md");
 const adr = readRepoFile("docs/adr/2026-12-10-study-system-architecture.md");
 const rdr01Status = (JSON.parse(readRepoFile("docs/regulatory/rdr-01-status.json")) as { status: string }).status;
+const checklist = readRepoFile("docs/verification/source-verification-checklist.md");
+const gates = JSON.parse(readRepoFile("docs/gates.json")) as { passed: GateEntry[] };
 
 /** Source rows added in round 3 (2026-12-10): SRC-LAW-22…28 and SRC-GUIDE-14…23. */
 const ROUND3_SRC = [
@@ -101,10 +112,110 @@ describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () 
     expect(() => expect(ids).toEqual(expect.arrayContaining(ROUND3_SRC))).toThrow();
   });
 
-  it("REQ-DOC-001 REQ-DOC-005: EXT sources are listed so a gate review can see what is unverified", () => {
+  it("REQ-DOC-001 REQ-DOC-005: EXT and PRIM sources are listed so a gate review can see what is unverified", () => {
     const ext = extSources(matrix);
-    // Planning could not reach the primary legal texts; they stay EXT until a named human verifies them.
-    expect(ext).toContain("SRC-LAW-01");
+    // The primary texts are on file (PRIM) or partly missing (EXT); none counts until a named human verifies it.
+    const status = new Map(parseSourceRows(matrix).map((r) => [r.id, r.code]));
+    expect(status.get("SRC-LAW-01")).toBe("PRIM");
+    expect(status.get("SRC-LAW-02")).toBe("EXT");
+    expect(ext).toEqual(expect.arrayContaining(["SRC-LAW-01", "SRC-LAW-02"]));
+    expect(unverifiedSources(matrix, checklist)).toEqual(expect.arrayContaining(["SRC-LAW-01", "SRC-LAW-02"]));
+  });
+});
+
+describe("REQ-DOC-005: source verification status (traceability-matrix §2 legend)", () => {
+  /** A minimal source register with one row per status. */
+  const reg = (rows: Array<[string, string]>) =>
+    ["| ID | Source | Provisions relied on | Status |", "|---|---|---|---|", ...rows.map(([id, s]) => `| ${id} | x | y | ${s} |`)].join("\n");
+  const prim = "PRIM (primary text on file: `evidence/primary-sources/manual/x.pdf`; every citation located and quoted in `verification/source-verification-checklist.md`; not yet checked by a named human)";
+  const human = "VER (verified by A. Example, jurist, 2027-01-15)";
+  const section = (id: string, signOff: string) => `### ${id} — Title\n\n| Location | Result |\n|---|---|\n| a | supports |\n\n${signOff}\n\n`;
+  const blank = "Verified by (name, role): ______ Date: ______ Result: VER / corrections needed";
+  const filled = "Verified by (name, role): A. Example, jurist Date: 2027-01-15 Result: VER";
+
+  it("REQ-DOC-005: the real register uses only VER, PRIM, EXT, INT and PEND, and every PRIM row points to its evidence and checklist section", () => {
+    expect(checkSourceStatuses(matrix, checklist)).toEqual([]);
+  });
+
+  it("REQ-DOC-005: no gate recorded in docs/gates.json relies on an unverified source", () => {
+    expect(checkGateSources(gates, matrix, checklist)).toEqual([]);
+  });
+
+  it("REQ-DOC-005: the checklist has a section with a sign-off line for every SRC-LAW and SRC-GUIDE row", () => {
+    const ids = parseSourceRows(matrix)
+      .map((r) => r.id)
+      .filter((id) => /^SRC-(?:LAW|GUIDE)-/.test(id));
+    expect(ids.length).toBe(51);
+    const sections = checklistSections(checklist);
+    const missing = ids.filter((id) => parseSignOff(sections.get(id) ?? "") === null);
+    expect(missing).toEqual([]);
+  });
+
+  it("REQ-DOC-005: a PRIM source blocks a gate exactly like an EXT source (fixture)", () => {
+    const m = reg([
+      ["SRC-LAW-01", prim],
+      ["SRC-LAW-02", "EXT (consolidated text on file)"],
+      ["SRC-LAW-03", human],
+      ["SRC-GUIDE-02", "INT (internal)"],
+    ]);
+    const cl = section("SRC-LAW-01", blank) + section("SRC-LAW-03", filled);
+    expect(extSources(m)).toEqual(["SRC-LAW-01", "SRC-LAW-02"]);
+    expect(unverifiedSources(m, cl)).toEqual(["SRC-LAW-01", "SRC-LAW-02"]);
+    const g = (src: string): { passed: GateEntry[] } => ({ passed: ["G0", { gate: "G2", reliesOn: [src] }] });
+    expect(checkGateSources(g("SRC-LAW-01"), m, cl)).toEqual([
+      "G2: relies on SRC-LAW-01, whose status is PRIM (unverified; only VER by a named human counts)",
+    ]);
+    expect(checkGateSources(g("SRC-LAW-02"), m, cl)).toEqual([
+      "G2: relies on SRC-LAW-02, whose status is EXT (unverified; only VER by a named human counts)",
+    ]);
+    expect(checkGateSources(g("SRC-LAW-03"), m, cl)).toEqual([]);
+    expect(checkGateSources(g("SRC-GUIDE-02"), m, cl)).toEqual([]);
+    expect(checkGateSources(g("SRC-LAW-99"), m, cl)).toEqual(["G2: relies on SRC-LAW-99, which is not in the source register"]);
+  });
+
+  it("REQ-DOC-005: VER is never accepted without a named human, a role and a date (fixture)", () => {
+    for (const cell of [
+      "VER",
+      "VER (primary text on file)",
+      "VER (verified by ______, ______, 2027-01-15)",
+      "VER (verified by <name>, <role>, 2027-01-15)",
+      "VER (verified by Claude Code, assistant, 2026-12-10)",
+      "VER (verified by A. Example, jurist)",
+      "VER (verified by [ATT FYLLA I], jurist, 2027-01-15)",
+    ]) {
+      expect(verNamesHuman(cell), cell).toBe(false);
+      const m = reg([["SRC-LAW-01", cell]]);
+      expect(checkSourceStatuses(m)).toEqual(["SRC-LAW-01: VER without a named human, role and date — only a human sets VER"]);
+      expect(isVerified(parseSourceRows(m)[0]!)).toBe(false);
+      expect(checkGateSources({ passed: [{ gate: "G2", reliesOn: ["SRC-LAW-01"] }] }, m)).toHaveLength(1);
+    }
+    expect(verNamesHuman(human)).toBe(true);
+  });
+
+  it("REQ-DOC-005: a VER in the matrix also needs the human's VER sign-off in the checklist (fixture)", () => {
+    const m = reg([["SRC-LAW-03", human]]);
+    expect(checkSourceStatuses(m, section("SRC-LAW-03", blank))).toEqual([
+      "SRC-LAW-03: VER in the matrix but no human VER sign-off in the checklist",
+    ]);
+    expect(checkSourceStatuses(m, section("SRC-LAW-03", filled.replace("Result: VER", "Result: corrections needed")))).toHaveLength(1);
+    expect(checkSourceStatuses(m, section("SRC-LAW-03", filled))).toEqual([]);
+    expect(checkGateSources({ passed: [{ gate: "G2", reliesOn: ["SRC-LAW-03"] }] }, m, section("SRC-LAW-03", blank))).toHaveLength(1);
+  });
+
+  it("REQ-DOC-005: flags an unknown status code and a PRIM row without evidence, checklist reference or section (fixture)", () => {
+    const m = reg([
+      ["SRC-LAW-04", "Verified 2026-12-10"],
+      ["SRC-LAW-05", "PRIM (on file)"],
+      ["SRC-LAW-06", prim],
+    ]);
+    expect(checkSourceStatuses(m, "")).toEqual([
+      'SRC-LAW-04: Status cell "Verified 2026-12-10" starts with no status code (VER, PRIM, EXT, INT, PEND)',
+      "SRC-LAW-05: PRIM without an evidence/primary-sources/ path",
+      "SRC-LAW-05: PRIM without a reference to verification/source-verification-checklist.md",
+      "SRC-LAW-05: PRIM but the checklist has no section for it",
+      "SRC-LAW-06: PRIM but the checklist has no section for it",
+    ]);
+    expect(unverifiedSources(m)).toEqual(["SRC-LAW-04", "SRC-LAW-05", "SRC-LAW-06"]);
   });
 });
 

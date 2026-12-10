@@ -1,0 +1,45 @@
+{
+  "id": "RA-FS 1187",
+  "idNummer": 1187,
+  "rubrik": "Föreskrifter om upphävande av Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:2) om tekniska krav för elektroniska handlingar (upptagningar för automatiserad behandling)",
+  "nummer": "2026:2",
+  "grundforfattning": "2009:2",
+  "statusText": "Giltig",
+  "bemyndigande": "2 och 11 §§ arkivförordningen (1991:446)",
+  "beslutsdatum": "2026-11-09",
+  "ikrafttradandedatum": "2027-02-01",
+  "diarienummer": "RA-KS 2026/00148",
+  "anmarkning": null,
+  "foregangareList": [
+    {
+      "relationsNamn": "upphävs",
+      "dokumentPostId": 106,
+      "serieText": "RA-FS",
+      "nummer": "2009:2",
+      "beskrivning": ""
+    }
+  ],
+  "efterfoljareList": null,
+  "huvuddokument": [
+    {
+      "typString": "Författning",
+      "typId": 2,
+      "path": "rafs/RA-FS 2026-2.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "RA-FS 2026-2.pdf"
+    }
+  ],
+  "ovrigaDokument": [
+    {
+      "typString": "Övrigt dokument",
+      "typId": 3,
+      "path": "rafs/PM om upphävande av RA-FS 2009-2.pdf",
+      "publicerad": true,
+      "beskrivning": "",
+      "namn": "PM om upphävande av RA-FS 2009-2.pdf"
+    }
+  ],
+  "visaFulltext": true,
+  "fulltext": "Riksarkivets författningssamling\nISSN 0283-2941\nAnsvarig utgivare: Jens Västberg\n\nRA-FS 2026:2\nUtkom från trycket\nden 18 nov 2026\n\nFöreskrifter om upphävande av Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:2) om tekniska krav för elektroniska handlingar\n(upptagningar för automatiserad behandling);\nbeslutade den 9 november 2026.\n\nRiksarkivet föreskriver med stöd av 2 och 11 §§ arkivförordningen (1991:446) att Riksarkivets föreskrifter och allmänna råd (RA-FS 2009:2) om tekniska krav för elektroniska handlingar (upptagningar för automatiserad behandling) ska upphöra att gälla den 1 februari 2027.\n\nDANIEL FORSMAN\n                                                                                   Mathias Söderberg\n\nElanders Sverige AB, 2026"
+}

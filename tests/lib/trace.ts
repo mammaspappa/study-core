@@ -731,14 +731,182 @@ export function checkWatchList(matrix: string): string[] {
   return v;
 }
 
-/** Sources whose verification status is EXT (must be verified before a gate relies on them). */
-export function extSources(matrix: string): string[] {
-  const out: string[] = [];
-  for (const line of matrix.split("\n")) {
+// ---------------------------------------------------------------------------
+// Source verification status, traceability-matrix §2 (REQ-DOC-005; WP19-T01)
+// ---------------------------------------------------------------------------
+
+/**
+ * Status codes of the §2 source register. VER = checked by a named human;
+ * PRIM = primary text on file and every citation located and quoted in the
+ * source-verification checklist, not yet checked by a human; EXT = not
+ * verified, with something missing; INT = internal; PEND = does not exist yet.
+ */
+export const SOURCE_STATUSES = ["VER", "PRIM", "EXT", "INT", "PEND"] as const;
+export type SourceStatus = (typeof SOURCE_STATUSES)[number];
+
+/** Statuses that count as unverified for every gate. PRIM is treated exactly like EXT. */
+export const UNVERIFIED_STATUSES: ReadonlySet<SourceStatus> = new Set<SourceStatus>(["EXT", "PRIM"]);
+
+/** The source-verification checklist that a PRIM row points to (relative to docs/). */
+export const CHECKLIST_REL = "verification/source-verification-checklist.md";
+
+export interface SourceRow {
+  id: string;
+  /** The Status cell (last cell of the row). */
+  status: string;
+  /** Its leading status code, or null if it starts with none. */
+  code: SourceStatus | null;
+  line: number;
+}
+
+/** Leading status code of a Status cell (`PRIM (primary text on file …)` → `PRIM`). */
+export function statusCode(cell: string): SourceStatus | null {
+  const m = /^(VER|PRIM|EXT|INT|PEND)\b/.exec(cell.trim());
+  return (m?.[1] as SourceStatus | undefined) ?? null;
+}
+
+/** Every `| SRC-… |` row of the matrix with its Status cell. */
+export function parseSourceRows(matrix: string): SourceRow[] {
+  const out: SourceRow[] = [];
+  matrix.split("\n").forEach((line, i) => {
     const m = /^\| (SRC-[A-Z]+-\d\d) \|/.exec(line);
-    if (!m?.[1]) continue;
+    if (!m?.[1]) return;
     const cells = splitRow(line);
-    if ((cells[cells.length - 1] ?? "").startsWith("EXT")) out.push(m[1]);
-  }
+    const status = cells[cells.length - 1] ?? "";
+    out.push({ id: m[1], status, code: statusCode(status), line: i + 1 });
+  });
   return out;
+}
+
+/** Placeholder or non-human verifier names that never make a VER count. */
+const NOT_A_HUMAN = /^[\s_.\-…]*$|[<>[\]]|\b(?:TBD|TODO|ATT FYLLA|name|namn|role|roll|n\/a|Claude Code|script|automated|automatiskt)\b/i;
+
+/**
+ * A VER Status cell counts only if it names the human verifier, a role and a
+ * date: `VER (verified by <name>, <role>, <YYYY-MM-DD>)` (traceability-matrix
+ * §2 legend). Placeholders, blanks and Claude Code never count.
+ */
+export function verNamesHuman(cell: string): boolean {
+  const m = /^VER\s*\(\s*verified by\s+([^,()]+),\s*([^,()]+),\s*(\d{4}-\d{2}-\d{2})\s*\)/i.exec(cell.trim());
+  if (!m) return false;
+  const name = (m[1] ?? "").trim();
+  const role = (m[2] ?? "").trim();
+  return !NOT_A_HUMAN.test(name) && !NOT_A_HUMAN.test(role);
+}
+
+/** The human sign-off line of one checklist section (`### SRC-…`). */
+export interface SignOff {
+  verifier: string;
+  date: string;
+  result: string;
+}
+
+/** `### SRC-nn …` sections of the checklist, each cut at the next `##`/`###` heading. */
+export function checklistSections(checklist: string): Map<string, string> {
+  const map = new Map<string, string>();
+  const parts = checklist.split(/^### (SRC-[A-Z]+-\d\d)\b.*$/m);
+  for (let i = 1; i < parts.length; i += 2) {
+    const raw = parts[i + 1] ?? "";
+    const end = /^#{2,3} /m.exec(raw);
+    map.set(parts[i] ?? "", end ? raw.slice(0, end.index) : raw);
+  }
+  return map;
+}
+
+/** Parse `Verified by (name, role): … Date: … Result: …` in a checklist section. */
+export function parseSignOff(section: string): SignOff | null {
+  const m = /^Verified by \(name, role\):\s*(.*?)\s+Date:\s*(.*?)\s+Result:\s*(.*?)\s*$/m.exec(section.replace(/\*\*/g, ""));
+  if (!m) return null;
+  return { verifier: (m[1] ?? "").trim(), date: (m[2] ?? "").trim(), result: (m[3] ?? "").trim() };
+}
+
+/** A sign-off is complete only when a human verifier, a date and the result VER are filled in. */
+export function signOffIsVer(s: SignOff | null): boolean {
+  if (!s) return false;
+  return !NOT_A_HUMAN.test(s.verifier) && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && s.result === "VER";
+}
+
+/**
+ * Is the source verified for gate purposes? Only VER naming a human and a date
+ * counts, and, when the checklist is given, only with that human's VER
+ * sign-off in its section. EXT and PRIM never count; nor does PEND or a
+ * missing code. INT (internal documents) is not subject to verification.
+ */
+export function isVerified(row: SourceRow, checklist?: string): boolean {
+  if (row.code === "INT") return true;
+  if (row.code !== "VER" || !verNamesHuman(row.status)) return false;
+  if (checklist === undefined) return true;
+  return signOffIsVer(parseSignOff(checklistSections(checklist).get(row.id) ?? ""));
+}
+
+/**
+ * Sources whose verification status is EXT or PRIM: they must be verified by a
+ * named human before an ethics application, DPIA, contract or gate relies on
+ * them. PRIM is treated exactly like EXT.
+ */
+export function extSources(matrix: string): string[] {
+  return parseSourceRows(matrix)
+    .filter((r) => r.code !== null && UNVERIFIED_STATUSES.has(r.code))
+    .map((r) => r.id);
+}
+
+/** Every SRC row that does not count as verified (EXT, PRIM, PEND, no code, or VER without a human). */
+export function unverifiedSources(matrix: string, checklist?: string): string[] {
+  return parseSourceRows(matrix)
+    .filter((r) => !isVerified(r, checklist))
+    .map((r) => r.id);
+}
+
+/**
+ * Status-cell rules (REQ-DOC-005): every SRC row starts with a known status
+ * code; a VER row names a human, a role and a date and, when the checklist is
+ * given, has that human's VER sign-off there; a PRIM row names its evidence
+ * under evidence/primary-sources/ and the checklist, and (when the checklist
+ * is given) has a section there.
+ */
+export function checkSourceStatuses(matrix: string, checklist?: string): string[] {
+  const v: string[] = [];
+  const sections = checklist === undefined ? undefined : checklistSections(checklist);
+  for (const r of parseSourceRows(matrix)) {
+    if (r.code === null) {
+      v.push(`${r.id}: Status cell "${r.status.slice(0, 40)}" starts with no status code (${SOURCE_STATUSES.join(", ")})`);
+      continue;
+    }
+    if (r.code === "VER") {
+      if (!verNamesHuman(r.status)) v.push(`${r.id}: VER without a named human, role and date — only a human sets VER`);
+      else if (sections !== undefined && !signOffIsVer(parseSignOff(sections.get(r.id) ?? ""))) {
+        v.push(`${r.id}: VER in the matrix but no human VER sign-off in the checklist`);
+      }
+    }
+    if (r.code === "PRIM") {
+      if (!r.status.includes("evidence/primary-sources/")) v.push(`${r.id}: PRIM without an evidence/primary-sources/ path`);
+      if (!r.status.includes(CHECKLIST_REL)) v.push(`${r.id}: PRIM without a reference to ${CHECKLIST_REL}`);
+      if (sections !== undefined && !sections.has(r.id)) v.push(`${r.id}: PRIM but the checklist has no section for it`);
+    }
+  }
+  return v;
+}
+
+/** A gate recorded in docs/gates.json, optionally with the sources it relies on. */
+export type GateEntry = string | { gate: string; reliesOn?: string[] };
+
+/**
+ * REQ-DOC-005: a gate recorded as passed may not rely on an unverified source.
+ * EXT and PRIM block a gate alike; so does an unknown ID or a VER without a
+ * named human (and, given the checklist, without the human's sign-off).
+ */
+export function checkGateSources(gates: { passed: GateEntry[] }, matrix: string, checklist?: string): string[] {
+  const rows = new Map(parseSourceRows(matrix).map((r) => [r.id, r]));
+  const v: string[] = [];
+  for (const g of gates.passed) {
+    if (typeof g === "string") continue;
+    for (const id of g.reliesOn ?? []) {
+      const row = rows.get(id);
+      if (!row) v.push(`${g.gate}: relies on ${id}, which is not in the source register`);
+      else if (!isVerified(row, checklist)) {
+        v.push(`${g.gate}: relies on ${id}, whose status is ${row.code ?? "unknown"} (unverified; only VER by a named human counts)`);
+      }
+    }
+  }
+  return v;
 }

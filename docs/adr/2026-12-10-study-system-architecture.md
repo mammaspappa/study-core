@@ -1,6 +1,6 @@
 # ADR 2026-12-10 — The study runs on a separate, purpose-built study system
 
-**Version:** 1.2
+**Version:** 1.3
 **Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
 **Decision date:** 2026-12-10
 **Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.3; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
@@ -31,7 +31,7 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | 1177 Stöd och behandling (Inera) | Programme content is owned by the regions; the platform is "delvis förenlig" with WCAG 2.1 AA; it does not support the trial's randomisation, export and protocol schedule; onboarding is a regional decision. |
 | formr / m-Path / other research frameworks | Not designed for Swedish SMS providers or BankID; their R/OpenCPU or app-based delivery adds dependencies and sub-processors; no Swedish archive/OSL fit. |
 | Managed EU PaaS / DBaaS (Scalingo, Aiven, UpCloud, Elastx) | **Deferred to G0 (Q-26).** Adopt only if the database service supports the role, grant and SECURITY DEFINER model of RDR-19. |
-| Institutional randomisation (Karolinska Trial Alliance / ALEA) | **Deferred.** In-system concealed allocation from an independent list (RDR-14) meets CONSORT. Using KTA instead would add a second system on the allocation path. Ask KTA as option value (Q-28). |
+| Institutional randomisation (Karolinska Trial Alliance / ALEA) | **Deferred.** In-system concealed allocation from an independent list (RDR-14) is a central-computer type of mechanism; its sequence generation, concealment and access can be reported under CONSORT 2025 items 17a–19 (SRC-GUIDE-05, EXT). Using KTA instead would add a second system on the allocation path. Ask KTA as option value (Q-28). |
 | SMS-reply checklist ("J N J") | It would remove the web path but drop item codes, versioned content, accessibility and the crisis block, and inbound bodies would be stored at the provider. Rejected. |
 | Concierge pilot (semi-manual pilot, build only for the RCT) | Rejected. The application states the pilot is run "för att verifiera den tekniska stabiliteten" (SRC-APP-17), so the pilot must run on the system the RCT will use. |
 | Managed BankID consent signing (Scrive / Idura Signatures) | **Deferred.** It is the fallback if the ethics decision demands BankID-level consent evidence (RDR-12). It adds a sub-processor, and not every 16–17-year-old has BankID. If it is ever introduced, the signed document is a final PDF/A-2 before signing, signed under PAdES, validated before handover and never converted afterwards (ARK 2026/92 §3.2, §5.7; SRC-LAW-23, EXT). |
@@ -112,3 +112,4 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | 2026-12-10 | 1.0 | Decision recorded after the broad architecture review and the owner's answers |
 | 2026-12-10 | 1.1 | Corrections after review: journalsystem risk-file wording (A5); runtime fallback and the Fastify ADR; Django switch before WP02; M1 slices; pilot PQ scope; append-only list; BL register range; Decision 3 queue-path bullet aligned with RDR-19 pt 5 (SECURITY DEFINER, `queue_owner`, database objects only); decision unchanged |
 | 2026-12-10 | 1.2 | Round 3: neutral MDR route in the MDSW kill trigger; utlån and the samråd with Regionarkivet as hosting triggers; archive note on BankID signing; consequences of the Region Stockholm archive rules |
+| 2026-12-10 | 1.3 | Citation check round 4: CONSORT 2025 gives reporting items, not design rules (p. 6), so in-system allocation is described as reportable under items 17a–19 rather than as meeting CONSORT |

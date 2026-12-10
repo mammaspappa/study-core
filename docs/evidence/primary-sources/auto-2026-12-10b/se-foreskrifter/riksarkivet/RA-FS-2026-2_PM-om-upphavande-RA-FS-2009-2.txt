@@ -1,0 +1,879 @@
+                                                              1 (19)
+                           Promemoria          Dnr RA-KS 2026/00148
+                           2026-10-19
+
+
+
+
+Upphävandet av Riksarkivets föreskrifter och
+allmänna råd (RA-FS 2009:2) om tekniska krav
+för elektroniska handlingar
+                                                                                                                         2 (19)
+
+
+
+Innehåll
+1.      Sammanfattning ..................................................................................... 3
+2.      Ärendets beredning ................................................................................ 3
+3.      Bakgrund och syfte ................................................................................ 4
+     3.1 Format inom vissa områden reglerades inte ........................................ 4
+     3.2 Risk för mycket omfångsrika föreskrifter ............................................ 4
+     3.3 Syftet med föreskrifternas upphävande och en mer övergripande
+     styrning ...................................................................................................... 5
+4.      Funktionskrav som styr val av format ................................................... 5
+5.      Stöd vid val av format ............................................................................ 9
+     5.1 Vägledande texter .............................................................................. 10
+        5.1.2 Proprietära format ....................................................................... 10
+     5.2 Instruktion vid överlämnande av elektroniska handlingar till Riks-
+     arkivet ...................................................................................................... 10
+6.      Konsekvensutredning........................................................................... 11
+     6.1 Problemet ........................................................................................... 11
+     6.2 Vad som skulle uppnås ...................................................................... 12
+     6.3 Alternativa lösningar.......................................................................... 12
+        6.3.1 Komplettera Riksarkivets föreskrifter och allmänna råd om
+        tekniska krav för elektroniska handlingar ............................................ 12
+        6.3.2 Ingen åtgärd vidtas ...................................................................... 14
+     6.4 Vilka som berörs av förslaget ............................................................ 14
+        6.4.1 Staten .......................................................................................... 14
+        6.4.2 Kommuner och regioner ............................................................. 18
+        6.4.3 Vilka företag som berörs............................................................. 18
+     6.5 Remissförfarande ............................................................................... 18
+     6.6 Regeringens medgivande ................................................................... 18
+     6.7 EU-rätt och annan internationell rätt ................................................. 19
+     6.8 Anmälan av tekniska regler ............................................................... 19
+     6.9 Riksarkivet bemyndigande ................................................................ 19
+     6.10 Informationsinsatser......................................................................... 19
+     6.11 Ikraftträdande och övergångsbestämmelser..................................... 19
+                                                                                    3 (19)
+
+
+
+1. Sammanfattning
+Riksarkivet upphäver Riksarkivets föreskrifter och allmänna råd (RA-FS
+2009:2) om tekniska krav för elektroniska handlingar.
+Det området som reglerades av föreskrifterna ska på en övergripande nivå
+regleras av så kallade funktionskrav. Denna styrning kompletteras med väg-
+ledande och rådgivande webbtexter samt en instruktion vid överlämnande
+av elektroniska handlingar till Riksarkivet.
+Instruktionen vid överlämnande innehåller en lista med vanligt förekom-
+mande bevarandeformat som Riksarkivet accepterar vid ett överlämnande.
+Dessa bevarandeformat uppfyller även funktionskraven om de tillämpas
+som avsett i instruktionen. Det innebär till exempel att strukturerad data
+lämpar sig att bevaras i XML men inte i PDF/1-b, även om båda formaten
+förekommer i instruktionen. Denna lista bygger på merparten av de format
+och specifikationer som fanns i Riksarkivets föreskrifter och allmänna råd
+om tekniska krav för elektroniska handlingar och den innehåller även vissa
+tillägg.
+Myndigheterna behöver inte framställa om nya myndighetsspecifika före-
+skrifter för att använda format som inte förekommer i instruktionen, men de
+format som används behöver uppfylla de övergripande funktionskrav som
+ställs. Dessutom kan myndigheterna behöva rådgöra med Riksarkivet om de
+valda formaten kan accepteras vid ett överlämnande till arkivmyndigheten.
+Föreskrifterna om upphävande ska träda i kraft 1 februari 2027.
+
+
+2. Ärendets beredning
+Under beredningen av ärendet har förslaget till föreskrifter och tillhörande
+promemoria remitterats. Totalt har trettio remissvar inkommit och merpar-
+ten av remissinstanserna tillstyrkte eller var i grunden positiva till förslaget.
+Flera av dessa remissinstanser lämnade synpunkter, men delade bilden av att
+föreskrifterna som upphävdes var otillräckliga och att den föreslagna styr-
+ningen borde leda till en flexibilitet som är bättre anpassad till den tekniska
+utvecklingen.
+De vägledande texterna har lyfts fram som eftertraktade av remissinstan-
+serna överlag.
+Enstaka remissinstanser hade inga eller ett fåtal blandade synpunkter på
+Riksarkivets förslag och fyra avstyrkte förslaget. Inga remissinstanser hade
+haft några invändningar mot själva utformningen av föreskriftsförslaget.
+Många av de risker eller kostnadspådrivande faktorer som lyftes i remissva-
+ren bottnar i en bild av att förslaget skulle ge en otydlig styrning att hänvisa
+till, krav på att myndigheter åläggs att själva utreda och besluta om format
+för bevarande samt en risk för en oönskad mängd av olika format för beva-
+rande.
+                                                                                    4 (19)
+
+
+
+Riksarkivet bedömer att instruktionen vid överlämnande i kombination med
+de vägledande texterna reducerar eller till och med helt avlägsnar flera ris-
+ker och farhågor som har lyfts i remissvaren. Den tongivande roll som in-
+struktionen planeras att få, har förtydligats i promemorian.
+I denna promemoria behandlas slutliga förslag till föreskrifter som tillkom
+efter remisshanteringen. Dessutom behandlas ytterligare förslag till änd-
+ringar som föranletts av den nämnda remissbehandlingen.
+
+
+3. Bakgrund och syfte
+Riksarkivet upphäver Riksarkivets föreskrifter och allmänna råd om tek-
+niska krav för elektroniska handlingar.
+Föreskrifterna reglerade tekniska krav för elektroniska handlingar som
+skulle tillämpas vid
+       •   framställning
+       •   bevarande hos myndighet
+       •   överlämnande till arkivmyndighet.
+
+3.1 Format inom vissa områden reglerades inte
+Föreskrifterna hade detaljerade tekniska krav för till exempel databaser, re-
+gister och kontorsdokument, men reglerade inte vissa andra områden. Riks-
+arkivet godkände även format vid överlämnande av arkiv som inte framgick
+av föreskrifterna, vilket skapade en avvikelse mellan föreskrifter och god-
+kända format vid överlämnande. Exempel på sådana format var ljud och vi-
+deo, vilka redovisades på Riksarkivets hemsida.1
+
+3.2 Risk för mycket omfångsrika föreskrifter
+Att uppdatera föreskrifterna inom de områden som Riksarkivet hade identi-
+fierat som nödvändiga skulle skapa föreskrifter som skulle bli mycket om-
+fångsrika, kostsamma att förvalta och som behövde ändras relativt ofta. Inte
+nödvändigtvis för att filformat i föreskrifterna blir olämpliga för ett långsik-
+tigt bevarande, utan det skulle uppstå ett omfattande behov av att omvärlds-
+bevaka, utvärdera och komplettera med nya tillägg till standarder och nya
+versioner av standarder löpande. Det behöver dock påpekas att Riksarkivet
+även har ett behov av att omvärldsbevaka och utvärdera tillägg till standar-
+der efter ett upphävande av föreskrifterna.
+Återkommande förändringar av användargränssnitt kan upplevas av använ-
+dare som snabb teknisk utveckling, men underliggande format och standar-
+der kan fortfarande vara desamma. Ett flertal format för bevarande har även
+visat sig stå sig väl över tid, men i realiteten är skapandet av nya tillägg till
+standarder över tid inom området data- och informationsteknik långtifrån
+
+
+1
+    https://riksarkivet.se/resurser/ljud-och-video. Avläst 2026-02-05.
+                                                                                             5 (19)
+
+
+
+standardiserat. Det kan avse till exempel begreppsapparat och tekniska lös-
+ningar.2 Dessa tillägg som utgår från standarder eller skapas av helt nya tek-
+niska lösningar bidrar bland annat till den ständiga tekniska utvecklingen.
+Det finns inget som talar för att den tekniska utvecklingen och skapandet av
+nya tekniska lösningar eller specifikationer skulle avta framöver. Det skulle
+innebära att myndigheternas behov av att framställa om myndighetsspeci-
+fika föreskrifter för specifikationer och standarder som inte skulle omfattas
+av föreskrifterna skulle minska initialt om föreskrifterna skulle komplette-
+ras, men därefter öka med tiden till dess att nya föreskrifter träder ikraft.
+
+3.3 Syftet med föreskrifternas upphävande och en mer övergripande
+styrning
+En ny målsättning inom Riksarkivet är att gå från detaljerade till mer över-
+gripande krav. Styrningen kommer att göras genom föreskrifter när det är
+relevant, vilka kompletteras med stöd genom bland annat vägledande tex-
+ter. Riksarkivets föreskrifter och allmänna råd om tekniska krav för elektro-
+niska handlingar var en av Riksarkivets föreskrifter som berördes av detta
+förändringsarbete. Föreskrifternas detaljerade krav på format eller tillförseln
+av ytterligare format skulle innebära en avvikelse från den målsättningen.
+Syftet med upphävandet av föreskrifterna är att i grunden ändra styrningen
+från detaljerade tekniska krav till styrning genom funktionskrav. Styrningen
+kompletteras med stöd av vägledningar, råd och en instruktion vid överläm-
+nande av elektroniska handlingar till Riksarkivet. Det förväntas leda till ett
+mer effektivt bevarande av elektroniska handlingar inom staten.
+Genom funktionskrav behöver myndigheter inte låsa sig fast vid vissa for-
+mat och utpekade specifikationer.
+
+
+4. Funktionskrav som styr val av format
+Med funktionskrav avses krav som beskriver vad som ska uppnås, men inte
+exakt hur det ska göras. Hur de ska uppnås varierar beroende på val av for-
+mat, system och dess bakomliggande strukturer, lagring samt andra beroen-
+den.
+Det övergripande målet med funktionskraven är att säkerställa att de elektro-
+niska handlingarna behåller sin autenticitet, riktighet, integritet, tillförlitlig-
+het och kan uppfattas samt förstås under den tid de ska bevaras. De olika
+funktionskraven utgör därför underliggande ramverk som tillsammans bi-
+drar till att det övergripande målet uppfylls.
+Fördelar med funktionskrav är att myndigheten inte låser fast sig vid vissa
+format. Funktionskraven ger även bättre förutsättningar i att bibehålla aktua-
+
+
+
+2
+  Riksarkivets slutsatser inom FormatE för detaljerad redovisning av format och specifika-
+tioner. Dnr RA-KS 2021-00018. Se konsekvensutredning s. 137–140.
+                                                                                               6 (19)
+
+
+
+litet och tillämpbarhet över tid. Nasjonalarkivet i Norge tillämpar motsva-
+rande typ av styrning vilket bland annat uttrycks i den norska arkivlagen
+som trädde i kraft den 1 januari 2026 samt föreskrifter inom arkivområdet.3
+Styrning med funktionskrav tillämpas även inom andra sektorer. Till exem-
+pel föreskriver Boverket om byggregler med funktionskrav som komplette-
+ras med allmänna råd. Boverket vill med funktionskraven uppnå färre hinder
+för teknisk utveckling som kan uppstå genom alltför detaljerade krav.4
+Riksarkivets avsikt är inte att besluta om nya funktionskrav, utan bedömer
+att befintliga bestämmelser i arkivlagstiftningen, arkivförordningen och i
+Riksarkivets föreskrifter är tillräckliga. Riksarkivet avser dock fortlöpande
+att utvärdera om ytterligare funktionskrav behövs.
+
+
+Funktionskraven återges i följande lagrum och bestämmelser:
+    •   5 § 2 arkivlagen (1990:782).
+          Som grund för arkivvården skall myndigheterna
+            2. vid framställningen av handlingar använda materiel och
+          metoder som är lämpliga med hänsyn till behovet av arkivbe-
+          ständighet.
+
+        Funktionskravet beskriver vad som ska uppnås när myndigheter
+        framställer handlingarna, men inte vilka materiel och metoder som
+        de ska använda. Kärnan i kravet utgörs av att handlingarna som
+        framställs ska uppnå arkivbeständighet, inte hur det ska nås.
+
+
+    •   19 a § arkivförordningen (1991:446).
+          Innan en statlig myndighet upphandlar eller tar ett arkiv-
+          bildande informationssystem i drift ska myndigheten försäkra
+          sig om att systemet medger att handlingar och uppgifter kan
+          överföras till andra informationssystem och gallras.
+
+        Funktionskravet innebär att myndigheter ska säkerställa att systemen
+        stödjer överföring och gallring. Detta kan styra valet av format, men
+        det reglerar inte på vilket sätt myndigheterna ska säkerställa att sy-
+        stemen har detta stöd.
+
+
+
+
+3
+  https://www.nasjonalarkivet.no/offentlig-forvaltning/det-nye-arkivregelver-
+ket/#%3Cstrong%3Ekva-er-nytt?%3C/strong%3E samt https://www.nasjonalarki-
+vet.no/veiledere/veileder-for-risikovurdering-og-fysisk-sikring-av-arkiver/. Avläst 2026-02-
+25.
+4
+  https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/boverkets-bygg-
+regler/om-bbr/foreskrifter-och-allmanna-rad/. Avläst 2026-02-18.
+                                                                                 7 (19)
+
+
+
+•   4 kap. 1 § Riksarkivets föreskrifter och allmänna råd (RA-FS
+    2009:1) om elektroniska handlingar (upptagningar för automatiserad
+    behandling).
+     De elektroniska handlingarna ska fortlöpande framställas, över-
+     föras, dokumenteras, hanteras, förvaras och vårdas så att de kan
+     presenteras upprepat under den tid som de ska bevaras.
+     Det ska ske i överensstämmelse med den strategi som upprättas i
+     enlighet med 3 kap. 1 §.
+
+    Kärnan av funktionskravet utgörs av att handlingarna ska kunna åter-
+    ges upprepat under den tid som de ska bevaras. Det ställer krav på
+    vilka format som väljs.
+
+
+•   3 kap. 1 § RA-FS 2009:1.
+     Myndigheten ska upprätta en strategi för bevarande av elektro-
+     niska handlingar. Av strategin ska framgå vilka åtgärder myn-
+     digheten avser att vidta för att säkerställa ett bevarande av hand-
+     lingarna. Åtgärderna ska dokumenteras i enlighet med 2 §. Stra-
+     tegin ska fortlöpande kompletteras och hållas aktuell.
+
+    Till paragrafen finns allmänna råd med förtydligande av vad som av-
+    ses med åtgärder i paragrafen samt rekommendationer rörande pla-
+    nering av system och rutiner.
+    Allmänna råd. Med åtgärder avses hur elektroniska handlingar ska fram-
+    ställas, överföras, hanteras, förvaras och vårdas under den tid som de ska
+    bevaras. Myndigheten bör vid planeringen av system och rutiner, i enlighet
+    med bestämmelserna i 6 § arkivförordningen (1991:446), samråda med ar-
+    kivmyndigheten.
+    Bestämmelsen innebär att myndigheterna ska upprätta en strategi för
+    bevarande av elektroniska handlingar, men inte vilka åtgärder som
+    de förväntas vidta eller bakomliggande metoder för att ta fram strate-
+    gin. Till exempel genom analyser, inventeringar och processkart-
+    läggningar. Strategin kan påverka vilka format en myndighet väljer
+    och hur de övriga funktionskraven ska tillämpas, men den utgör en
+    intern styrning och bör därför betraktas som ett indirekt funktions-
+    krav.
+    Krav på förvaltning av handlingarna och detaljerade krav på strate-
+    gins innehåll återfinns i andra paragrafer i föreskrifterna, men de ut-
+    gör inte bestämmelser som styr val av format.
+                                                                                  8 (19)
+
+
+
+    3 kap. 2 § RA-FS 2009:1.
+     I strategin för bevarande ska följande uppgifter anges innan drift-
+     sättningen
+     – val av format för system i drift,
+     – val av format för bevarande och vid överlämnande till arkiv-
+     myndighet,
+     – plan för tidpunkter och periodicitet för överföring till bevarande,
+     – information om lagrad data, kodning av teckenmängder m.m.,
+     – överföring till annan databärare (tidpunkt och periodicitet),
+     – uppgifter om databärare och
+     – hänvisning till övrig dokumentation.
+
+    Formatvalen ska anges i strategin för bevarande före driftsättningen,
+    vilket kommer att påverka de format som en myndighet väljer.
+    Format för system i drift och för bevarande kan skilja sig åt. Val av
+    format som används under den tid som systemet är i drift kan vara
+    beroende av vilka format som systemet kan hantera. Val av format
+    för bevarande kan i sin tur påverka val av exportfunktion, så att in-
+    formationen i ett system ska kunna migreras till format som är mer
+    systemoberoende.
+    Format för överlämnande av handlingar till arkivmyndighet innebär
+    att instruktionen vid överlämnande behöver tillämpas om inte myn-
+    digheten har träffat en överenskommelse om andra format med Riks-
+    arkivet.
+
+
+•   3 kap. 1 § Riksarkivets föreskrifter och allmänna råd (RA-FS
+    1991:1) om arkiv hos statliga myndigheter.
+     Myndigheten ska fortlöpande planera och styra arkivets avgräns-
+     ning och organisation.
+    Till paragrafen finns allmänna råd med exempel på innehåll i planen,
+    vilket inte utgör funktionskrav, utan rekommendationer på hur kravet
+    kan tillämpas.
+      Allmänna råd. Myndigheter med omfattande eller komplex arkivbild-
+      ning bör fastställa en plan för framställning och hantering av de all-
+      männa handlingarna. Planen kan innehålla uppgifter om hur olika slag
+      av handlingar ska framställas och i vissa fall överföras till nya data-
+      bärare (val av medium, databärare och format), kontrolleras avseende
+      kvalitet och autenticitet vid framställning och överföring, registreras
+      och i vissa fall märkas, arkiveras, förvaras och skyddas samt gallras el-
+      ler långtidslagras. Vid behov kan planen kompletteras med grafiska be-
+      skrivningar.
+    Funktionskravet utgörs av att myndigheterna ska fortlöpande planera
+    och styra arkivets avgränsning och organisation, men inte hur det ska
+                                                                                                9 (19)
+
+
+
+         göras. Det framgår av det allmänna rådet att planen kan påverka val
+         av format vid framställning och migrering till andra format.
+
+
+    •    4 kap. 2 § RA-FS 1991:1.
+           Handlingarna ska framställas så att de kan läsas och överföras
+           till annan databärare under den tid som de ska bevaras.
+
+         Funktionskravet utgörs av att myndigheterna ska framställa hand-
+         lingarna så att de kan läsas och överföras till annan databärare under
+         den tid som de ska bevaras, men inte hur det ska uppnås.
+
+
+5. Stöd vid val av format
+På Riksarkivets hemsida har det funnits vägledande texter kring de övervä-
+ganden som en myndighet behöver göra avseende både val av format vid
+framställning och format vid överföring till bevarandeexemplar.5 På hemsi-
+dan fanns även vägledande texter om överlämnande av elektroniska hand-
+lingar till Riksarkivet.6 I samband med att Riksarkivets föreskrifter och all-
+männa råd om tekniska krav för elektroniska handlingar upphävdes har
+Riksarkivet uppdaterat och kompletterat texter på hemsidan om elektroniskt
+bevarande. Dessa texter kan delas upp i två huvudkategorier.
+    •    Vägledandet texter som stöd för bevarande av elektroniska hand-
+         lingar hos myndigheter. Stödet rör framställning, överföring till sy-
+         stem för bevarande och överföring till bevarandeexemplar.
+    •    Instruktion vid överlämnande av elektroniska handlingar till Riks-
+         arkivet.
+Riksarkivet bedömer att instruktionen, de rådgivande och vägledande tex-
+terna kommer att förvaltas mer kostnadseffektivt än detaljerade tekniska
+krav i generella föreskrifter och myndighetsspecifika föreskrifter.
+Myndigheterna får även själva välja format för handlingar som inte ska
+överlämnas till Riksarkivet. Valet av dessa format kräver inte att myndighet-
+erna framställer om myndighetsspecifika föreskrifter, men formaten behöver
+uppfylla funktionskraven. Det gör formaten i instruktionen vid överläm-
+nande om de tillämpas som avsett. Det innebär till exempel att strukturerad
+data lämpar sig att bevaras i XML och inte i PDF/1-b, även om båda forma-
+ten accepteras av Riksarkivet vid ett överlämnande. När myndigheterna har
+behov av att använda format som inte förekommer i instruktionen vid över-
+lämnande ger funktionskraven myndigheterna ramverket när de behöver ut-
+reda och välja format och specifikationer som är lämpliga för långsiktigt be-
+varande.
+
+5
+  https://riksarkivet.se/resurser/riktlinjer-elektroniska-handlingar. Avläst 2026-02-06.
+6
+  https://riksarkivet.se/arkivera-och-forvalta/overlamna-arkiv/overlamna-statliga-arkiv-till-
+riksarkivet/overlamnande-av-elektroniska-handlingar. Avläst 2026-02-05.
+                                                                                                 10 (19)
+
+
+
+5.1 Vägledande texter
+Det nya arbetssättet möjliggör att myndigheter kan ha en typ av format som
+lämpar sig för handlingar som bevaras hos dem och andra format som är ak-
+tuella vid överlämnande till Riksarkivet. I vissa fall kommer handlingarna
+att gallras hos myndigheterna och blir därför aldrig aktuella för överläm-
+nande till Riksarkivet. I dessa fall behöver inte myndigheterna använda de
+format som Riksarkivet har beslutat att ta emot, utan det räcker att formaten
+uppfyller funktionskraven för bevarandeperioden. De vägledande texterna
+kan användas som stöd för när myndigheterna utreder om format uppfyller
+funktionskraven.
+I andra fall kommer kraven på formaten att vara likadana vid framställning,
+överföring till bevarandeexemplar och överlämnande till Riksarkivet.
+
+5.1.2 Proprietära format
+En remissinstans menade att frånvaron av styrning genom detaljerade tek-
+niska krav i föreskrifter, utbyggandet av vägledningar och reglering genom
+funktionskrav skulle leda till en ökad risk för att myndigheter väljer proprie-
+tära format.7
+Det finns omständigheter när proprietära format kan användas. Det innebär
+att förekomsten av proprietära format i sig inte behöver utgöra ett problem,
+även om format baserade på förhållandevis öppna standarder generellt föror-
+das av Riksarkivet.8 Det bör dock framgå i Riksarkivets vägledningar och
+instruktion när mer eller mindre öppna standarder rekommenderas eller
+krävs.
+
+5.2 Instruktion vid överlämnande av elektroniska handlingar till Riks-
+arkivet
+I instruktionen för överlämnande av handlingar framgår vilka filformat som
+Riksarkivet har beslutat om att ta emot vid överlämnande av arkiv. Den har
+en tongivande roll i det nya arbetssättet. De filformat som förekommer i in-
+struktionen bygger på merparten av de formaten och specifikationer som
+fanns i Riksarkivets föreskrifter och allmänna råd om tekniska krav för
+elektroniska handlingar, men den innehåller även vissa tillägg. Formaten i
+instruktionen har även granskats under arbetet med FormatE, vilket innebär
+att de tidigare har kommunicerats ut av Riksarkivet och att det har funnits
+tillfälle att ge synpunkter på dem. En remissinstans hade pekat på att Na-
+sjonalarkivet hade publicerat en lista med format som arkivmyndigheten tar
+emot och såg gärna att Riksarkivet tillhandahåller en motsvarande lista.9
+
+
+7
+  Proprietära format innebär förenklat att dess specifika struktur för digital data ägs av ett
+företag, en organisation eller en individ.
+8
+  Definitionen av öppna specifikationer kan variera, vilket redovisas i Riksarkivets slutsat-
+ser inom FormatE för detaljerad redovisning av format och specifikationer. Dnr RA-KS
+2021-00018. Se konsekvensutredning s. 216–224.
+9
+  https://www.nasjonalarkivet.no/offentlig-forvaltning/dokumentasjonsforvaltning/anbe-
+falte-filformater-for-avlevering-til-nasjonalarkivet/. Avläst 2026-06-04.
+                                                                                                 11 (19)
+
+
+
+Riksarkivet har inkluderat en lista med format som arkivmyndigheten tar
+emot i instruktionen vid överlämnande av elektroniska handlingar.
+Instruktionen är inte definitiv, utan kan justeras med tiden. Dessutom kom-
+mer det att finnas utrymme för Riksarkivet och överlämnade myndighet att
+komma överens om andra format och specifikationer än de som anges i in-
+struktionen. Denna typ av överenskommelser vid överlämnade av arkiv-
+handlingar bedöms kunna genomföras på samma vis som idag, men det
+finns ett utrymme att beskriva dem mer i detalj genom de vägledande tex-
+terna.
+Instruktionen beskriver processen kring överlämnande till Riksarkivet tydli-
+gare än de tidigare föreskrifterna och webbtexterna, vilket ger myndighet-
+erna bättre förutsättningar för långsiktig planering inom elektroniskt beva-
+rande.
+För att instruktionen ska få den tongivande roll den är tänkt att ha, kommer
+den att versionshanteras, diarieföras och kunna exporteras från Riksarkivets
+hemsida. Detta är något som enstaka remissinstanser har efterlyst för att det
+ska vara möjligt att hänvisa till instruktionen vid t.ex. kravställning, upp-
+handling, utveckling och förvaltning.
+
+
+6. Konsekvensutredning
+Enligt förordningen (2024:183) om konsekvensutredningar ska en konse-
+kvensutredning genomföras för att kunna bedöma effekterna av olika förslag
+och för att kunna fatta välgrundade beslut.
+
+6.1 Problemet
+Som det framgår av utredningens bakgrund och syfte avvek föreskrifternas
+detaljerade krav på format väsentligt från Riksarkivets målsättning att ha
+mer generella föreskrifter som kompletteras av mer detaljerade vägledande
+texter.
+Föreskrifterna, vilka trädde i kraft 2009, reglerade inte flertalet områden,
+såsom ljud, rörlig bild och video. Riksarkivet godkände även format vid
+överlämning av arkiv som inte framgick av föreskrifterna, vilket skapade en
+skillnad mellan föreskrifternas krav och kraven i praktiken. Exempel på såd-
+ana format var ljud och video som redovisades på Riksarkivets hemsida.10
+Det förekom även filformat och specifikationer som skulle kunna lämpa sig
+för långsiktigt bevarande men som inte var godkända enligt föreskrifterna.
+Exempel på sådana filformat och specifikationer redogjordes för inom arbe-
+tet med FormatE.11
+
+
+
+10
+   https://riksarkivet.se/arkivera-och-forvalta/overlamna-arkiv/overlamna-statliga-arkiv-till-
+riksarkivet/overlamnande-av-elektroniska-handlingar. Avläst 2026-02-05.
+11
+   Dnr RA-KS 2021-00018.
+                                                                                  12 (19)
+
+
+
+Riksarkivet hade andra föreskrifter som krävde att vissa handlingar fram-
+ställdes i format som var godkända enligt RA-FS 2009:2, vilket ledde till in-
+låsningseffekter. Exempel på sådana hänvisningar förekom i 3 kap 4 § i
+Riksarkivets föreskrifter och allmänna råd (RA-FS 2021:1) om gallring av
+pappershandlingar efter skanning. Det innebär att andra format inte var god-
+kända vid skanning såvida inte Riksarkivet föreskrev om undantag från RA-
+FS 2009:2.
+Undantag från de tekniska kraven i föreskrifterna ansöktes i regel av myn-
+digheterna genom en framställan till Riksarkivet med administrativa proces-
+ser och kostnader förknippade med dessa.
+
+6.2 Vad som skulle uppnås
+Sammantaget fanns det problem med dåvarande hantering som gick att åt-
+gärda genom att upphäva föreskrifterna och i grunden ändra styrningen från
+detaljerade tekniska krav till styrning genom funktionskrav. Funktionskra-
+ven skulle med stöd av vägledande texter och rådgivning knyta samman
+   •   arkivlagen
+   •   arkivförordningen
+   •   Riksarkivets generella föreskrifter och allmänna råd
+   •   krav vid överlämnande till Riksarkivet
+   •   Riksarkivets övriga rådgivande och vägledande texter.
+Krav vid överlämnande till Riksarkivet kan specificeras i en instruktion vid
+överlämnande, vilken även inkluderar en lista med format som Riksarkivet
+tar emot.
+Det förväntas leda till ett mer effektivt bevarande av elektroniska handlingar
+inom staten. Genom funktionskrav uppstår inte onödiga låsningar till vissa
+format och utpekade specifikationer. Det gäller särskilt de handlingar som
+inte ska överlämnas till Riksarkivet.
+
+6.3 Alternativa lösningar
+
+6.3.1 Komplettera Riksarkivets föreskrifter och allmänna råd om tek-
+niska krav för elektroniska handlingar
+
+Fördelar
+Alternativet med fortsatt detaljreglering genom föreskrifter kunde få den ini-
+tiala effekten att myndigheterna skulle kunna fortsätta hänvisa till föreskrif-
+terna vid till exempel upphandlingar eller i sina interna styrdokument. Att
+fortsatt kunna hänvisa till föreskrifterna kan upplevas ge en viss legal tyngd.
+Kompletteringen av ytterligare format och specifikationer skulle göra före-
+skrifterna tillämpbara i fler sammanhang än idag. Föreskrifterna skulle sam-
+las och spridas i sin helhet i dokument och ändringar av dessa skulle kom-
+municeras i Riksarkivets etablerade informationskanaler för föreskrifter.
+                                                                                   13 (19)
+
+
+
+Eftersom Riksarkivet som arkivmyndighet skulle föreskriva om detaljerade
+krav om godkända format och specifikationer i föreskrifter, skulle det
+bakomliggande utredande arbetet stå som garant för formatens lämplighet.
+Det skulle i vissa fall innebära att myndigheter inte behöver utföra egna ut-
+redningar för dessa format, utan kan istället hänvisa till föreskrifterna.
+Denna typ av hänvisning skulle dock kunna riktas mot Riksarkivets före-
+skrifter med funktionskrav, men framförallt mot instruktionen vid överläm-
+nande av elektroniska handlingar till Riksarkivet.
+
+Nackdelar
+Om föreskrifterna uppdateras inom de områden som Riksarkivet har identi-
+fierat som nödvändiga skulle det generera föreskrifter som är mycket om-
+fångsrika, kostsamma att förvalta samt behöver ändras relativt ofta. Det
+skulle med andra ord uppstå en initial period då föreskrifterna ger en relativt
+god nivå av tillämpbarhet, men även att det kommer att uppstå behov av
+kompletteringar relativt ofta.
+För att ta höjd för format och specifikationer som saknades i föreskrifterna
+skulle omfattande kompletteringar behöva genomföras. Riksarkivets arbete
+med FormatE och de remitterade underlagen ger en god indikation på vid-
+den av kompletteringar som skulle behövas. Det remitterade utkastet Riks-
+arkivets föreskrifter och allmänna råd om arkivrättsliga krav vid framställ-
+ningen av allmänna handlingar uppgick till 12 sidor och utkastet Riksarki-
+vets föreskrifter och allmänna råd om tekniska krav vid framställning av
+elektroniska handlingar uppgick till 101 sidor.12
+Föreskrifterna skulle kunna kompletteras med ändringsföreskrifter, men
+dessa skulle i princip behöva vara mycket omfattande. Föreskrifter som är
+omfångsrika innebär inte ett problem i sig, men området med format och
+specifikationer till dessa förändras i en helt annan takt än papper eller andra
+analoga lagringsmedier. Dessa relativt snabba förändringar i kombination
+med det stora antalet format och specifikationer innebär att uppgifter i före-
+skrifterna riskerar att bli inaktuella eller behöver kompletteras ofta. Det har
+medfört inlåsningseffekter som hittills har krävt myndighetsspecifika före-
+skrifter. Förvaltningen av dessa föreskrifter skulle sannolikt bli mycket re-
+surskrävande. En konsekvens skulle bli att myndigheters hänvisningar till
+föreskrifterna riskerar att bli inaktuella periodvis. Det skulle uppstå väntepe-
+rioder innan föreskrifterna ändras, vilket Riksarkivet bedömer blir avsevärt
+längre än när ändringar av vägledande texter genomförs. Det skulle till ex-
+empel påverka myndigheters upphandlingar som inte kan avvakta, negativt.
+Ändringar av Riksarkivets föreskrifter och allmänna råd om tekniska krav
+för elektroniska handlingar kunde inneburit att andra föreskrifter som hän-
+visar till dessa skulle behöva ändras eftersom kapitel och paragrafer kan få
+en ny ordning eller ändrat innehåll. Behov av nya rådgivande och vägle-
+dande texter skulle sannolikt uppstå som ett resultat av ändringarna av före-
+skrifterna.
+
+12
+     Dnr RA-KS 2021-00018.
+                                                                                  14 (19)
+
+
+
+Detta alternativ med omfattande tekniska krav på format skulle avvika mar-
+kant från Riksarkivets målsättning att ha mer generella föreskrifter som
+kompletteras av mer detaljerade vägledande texter och rådgivande underlag.
+Om föreskrifterna förvaltas och Riksarkivet beslutar om ändringsföreskrif-
+ter, förväntas myndigheterna ändå behöva framställa om undantag. Det kan
+innebära ökade kostnader för myndigheterna men även för Riksarkivets för-
+valtning av föreskrifterna.
+Alternativet skulle även innebära fortsatta inlåsningseffekter för handlingar
+som inte ska överlämnas till Riksarkivet.
+Sammantaget bedömer Riksarkivet att alternativet skulle innebära vissa för-
+delar mot dagens reglering samt enstaka fördelar mot ett upphävande av fö-
+reskrifterna. Alternativet med en utökad detaljreglering skulle dock leda till
+påtagliga kostnadsökningar i form av förvaltning och inlåsningseffekter.
+Vissa fördelar som har identifierats är marginella samt i vissa fall av övergå-
+ende karaktär.
+
+6.3.2 Ingen åtgärd vidtas
+Myndigheter kommer fortsättningsvis behöva framställa om undantag från
+Riksarkivets föreskrifter och allmänna råd om tekniska krav för elektroniska
+handlingar för format och specifikationer som anges i föreskrifterna.
+Föreskrifterna tar enbart höjd för en mindre del av de format och specifikat-
+ioner som skulle kunna vara lämpliga vid framställning och bevarande hos
+myndighet samt vid överlämnande till arkivmyndighet. Alternativet skulle
+även innebära fortsatta inlåsningseffekter för handlingar som inte ska över-
+lämnas till Riksarkivet.
+Det kommer även fortsättningsvis att finnas format som godkänns av Riks-
+arkivet vid överlämnande av elektroniska handlingar som inte fastställts i
+föreskrifter. Avsaknaden av godkända tekniska krav i Riksarkivets föreskrif-
+ter innebär en otydlighet för myndigheter inom sitt arbete att långsiktigt be-
+vara sina elektroniska handlingar. Denna otydlighet riskerar att leda till in-
+formationsförluster och oönskade skillnader mellan myndigheters elektro-
+niska bevarande.
+
+6.4 Vilka som berörs av förslaget
+Samtliga statliga myndigheter (med undantag för riksdagens myndigheter,
+regeringen, Regeringskansliet och utrikesrepresentationen) samt de organ
+som avses i 2 kap. 4 § offentlighets- och sekretesslagen och de organ som
+förvarar allmänna handlingar med stöd av lagen (2015:602) om överläm-
+nande av allmänna handlingar för förvaring, berörs av förslaget.
+
+6.4.1 Staten
+Hur de förväntade kostnadsbesparingarna och kostnadsökningarna förhåller
+sig till varandra är svårbedömt. Upphävandet av Riksarkivets föreskrifter
+                                                                                    15 (19)
+
+
+
+och allmänna råd om tekniska krav för elektroniska handlingar uppskattas
+dock inte medföra en sammanlagd kostnadsökning för staten.
+Kostnader förknippade med handläggning av myndighetsspecifika före-
+skrifter bedöms minska med mer generella och funktionskrav på elektro-
+niska handlingar vid
+     •   framställning
+     •   bevarande hos myndighet
+     •   överlämnande till arkivmyndighet.13
+Upphävandet av föreskrifterna och en övergång mot funktionskrav öppnar
+upp för en mer övergripande styrning genom föreskrifter. Det medför att det
+kan vara svårare för myndigheterna att enbart hänvisa till Riksarkivets före-
+skrifter vid upphandlingar som påverkas av formatval och specifikationer av
+dessa. Riksarkivets rådgivande och vägledande texter kan bedömas ha en
+annan legal tyngd än föreskrifter i myndigheters arbete med arkivfrågor som
+ställs emot andra områden inom informationshantering.
+En remissinstans bedömde att det inte alltid är tillräckligt att hänvisa till
+funktionskrav och vägledningar, utan det krävs ofta en utvecklad förklaring
+till valet av format. Det skulle ha sin bakgrund i att det inom en myndighet
+finns många olika professioner som har olika sätt att se på format och dess
+funktion eller hållbarhet över tid. Remissinstansen menade att avsaknaden
+av en förskrift och hänvisning till vägledningar skulle försvåra arkivariernas
+arbete med kravställning och att det till och med kan leda till att arkivarier-
+nas arbete med kravställning inte tas på allvar.
+Det kommer visserligen fortfarande finnas krav i form av lag, förordning
+och föreskrifter, men de kommer att vara av mer generell karaktär än kraven
+i de upphävda föreskrifterna. Riksarkivet bedömer dock att hänvisningar till
+instruktionen vid överlämnande kan uppfylla detta behov i hög grad och den
+kommer att få en tongivande roll i detta hänseende. Att myndigheterna kan
+hänvisa till instruktionen vid överlämnande skulle innebära en fortsatt möj-
+lighet att hänvisa till detaljerade tekniska krav, även om föreskrifterna upp-
+hävs.
+Myndigheterna kan behöva genomföra kompletterande utredningar om
+elektroniskt bevarande, framförallt när de ska pröva lämpligheten hos for-
+mat som inte förekommer i instruktionen vid överlämnande. Motsvarande
+behov skulle dock även kunna uppstå om Riksarkivet detaljreglerar bevaran-
+deformat genom föreskrifter. Utredningsbehovet skulle till stor del bero på
+vilka format som anges i en föreskrift eller instruktionen vid överlämnande.
+Antalet relevanta format som redovisas får sannolikt större inverkan jämfört
+med om de redovisas i instruktionen eller föreskrifter.
+
+
+
+13
+ Handläggningen avser både den hos Riksarkivet och myndigheter som framställer om
+myndighetsspecifika föreskrifter.
+                                                                                   16 (19)
+
+
+
+Instruktion med utredda format
+Flera remissvarsinstanser ansåg att förslaget innebär ett ökat ansvar för
+myndigheterna. De ser ökade kostnader och krav på myndigheter som en
+följd av det. Enstaka remissvarsinstanser såg även risken att mindre myndig-
+heter med små resurser skulle ha svårt att klara av den omvärldsbevakning
+som krävts för att utreda och förvalta format för elektronisk bevarande. En
+av remissinstanserna framhävde att förslaget innebär att leverantörer kom-
+mer att sakna incitament för att arbeta mot gemensamma standarder. Riksar-
+kivet anser att de format som förekommer i listan i instruktion för överläm-
+nande är utredda av Riksarkivet i samband med FormatE. Myndigheterna
+kan därför förlita sig på att dessa format är väl förankrade för ett långsiktigt
+elektroniskt bevarande. För dessa format behövs ingen grundutredning av
+myndigheterna. Listan kommer att innehålla fler format än RA-FS 2009:2
+och myndigheterna bör kunna hänvisa till den i sin interna styrning samt vid
+till exempel upphandlingar eller ärenden rörande informationshantering.
+För myndigheter med små resurser inom elektroniskt bevarande kan denna
+lista i instruktionen utgöra en baslista med utredda format och specifikat-
+ioner. Listan i instruktionen innehåller fler format än RA-FS 2009:2, vilket
+till och med kan innebära att utredningsbehovet samt de förknippade kostna-
+derna tvärtom minskar för vissa myndigheter.
+Eftersom listan redovisar format som Riksarkivet tar emot ges även ett
+starkt incitament att utgå från den listan i myndigheternas arbete med
+elektroniskt bevarande. Den typ av långsiktighet ger även systemutveckling
+inom området en förutsägbarhet som bör främja arbetet med standarder och
+delar av processen kring överlämnande av elektroniska handlingar till Riks-
+arkivet.
+Instruktionen vid överlämnande kommer att erbjuda myndigheter en trans-
+parens kring vilka valideringsverktyg som behöver användas för att kontrol-
+lera dessa format. I dagsläget har inte Riksarkivet föreskrifter som anger
+vilka valideringsverktyg som behöver användas. Instruktionen ger en större
+transparens i den processen och ger myndigheterna en bättre förutsägbarhet i
+vad som krävs inför överlämnande till Riksarkivet. Den ökade transparensen
+kring överlämnandeprocessen bedöms minska risken för informationsförlus-
+ter och ge myndigheterna bättre möjligheter till ett proaktivt arbetssätt.
+Detta bör minska de tillfällen då myndigheter blir medvetna om krav vid
+överlämnande först efter överlämnandeprocessen inletts. Ett scenario där
+kraven uppmärksammas först vid överlämnande kan innebära att myndig-
+heterna behöver vidta extra åtgärder för sådant som hade kunnat hanterats
+redan vid handlingarnas framställning eller överföring till bevarande. Dessa
+extra åtgärder kan innebära oförutsedda kostnader som hade kunnat undvi-
+kas om myndigheterna blivit uppmärksammade på detaljer kring överläm-
+nande i ett tidigare skede.
+Förslaget ger myndigheter flexibiliteten att själva utreda och använda format
+som inte förekommer i instruktionen. Dessa utredningar behöver ta hänsyn
+till funktionskraven och utredningsarbetet kan med fördel utföras med stöd
+                                                                                  17 (19)
+
+
+
+av de vägledande texterna. Det är framför allt i områdesspecifika format
+som myndigheter själva kan behöva utreda. Det innebär att myndigheter
+med områdesspecifik verksamhet får möjlighet att använda format som in-
+struktionen inte specificerar, Riksarkivets målsättning är att detta ska
+minska risken för de inlåsningseffekter som föreskrifterna har gett upphov
+till. Utredningarna bör dock ses som komplement till de generellt förekom-
+mande format som redovisas i instruktionen vid överlämnande.
+Många myndigheter och särskilt mindre myndigheter bedöms inte behöva
+omfattande utredningar för de områdesspecifika formaten. De bör kunna
+utgå från listan med vanligt förkommande format i instruktionen vid över-
+lämnande.
+De format som utreds av myndigheterna och som inte förekommer i in-
+struktionen vid överlämnande, ställer andra krav inom arbetet med det
+elektroniska bevarandet. Myndigheterna kan behöva ha en plan för migre-
+ring till formaten i instruktionen vid överlämnande. Myndigheten behöver
+etablera en dialog med Riksarkivet för att på förhand försäkra sig om att de
+valda formaten kan tas emot av Riksarkivet vid ett överlämnande. Allmänna
+handlingar som inte ska överlämnas till Riksarkivet utan kommer att gallras,
+behöver varken uppfylla kraven i instruktionen eller ingå i en överenskom-
+melse där de godkänns för överlämnande till Riksarkivet. De behöver dock
+uppfylla funktionskraven under den tid de bevaras. Om handlingar migreras
+till format som förekommer i instruktionen behöver det finnas en medveten-
+het kring de risker som migreringen medför. De vägledande texterna på
+Riksarkivets hemsida bör informera om dessa risker, riskreducerande åtgär-
+der och processer kring överenskommelser med Riksarkivet om format som
+inte förekommer i instruktionen.
+
+Framtida ändringar
+Riksarkivet kommer att informera om nya regler och stöd inom området på
+liknande sätt som myndigheten brukar informera om ändrade föreskrifter.
+Det innebär att information kommer att förmedlas via Riksarkivets hemsida
+och nyhetsbrev. Riksarkivet har även möjlighet att skicka förslag på remiss,
+eller på annat sätt samla in insynpunkter inför kommande ändringar.
+
+Slutsatser av konsekvenser för staten
+Ändringar i form av mer omfattande råd och vägledande texter, instruk-
+tionen vid överlämnande samt funktionskraven förväntas ge Riksarkivet en
+mer komplett styrning än de upphävda föreskrifterna. Det skapar bättre för-
+utsättningar för myndigheterna att vid framställning av elektroniska hand-
+lingar använda materiel och metoder som är lämpliga med hänsyn till beho-
+vet av arkivbeständighet. Detta gäller även vid överföring till arkivbestän-
+diga format samt format som Riksarkivet godkänner vid överlämning av ar-
+kiv. Det kan bidra till minskade informationsförluster och minskade kostna-
+der för staten i sin helhet.
+Informationsförluster och kostnader som riskerar att uppstå till följd av detta
+bedöms minska med de föreslagna ändringarna. Sådana kostnader rör både
+                                                                                18 (19)
+
+
+
+ekonomiska värden och forskningsdata som förloras. Negativ inverkan på
+rättsskipning som kan uppstå till följd av informationsförluster bedöms
+minska. Det innebär att allmänhetens rätt att ta del av allmänna handlingar
+och kulturhistoriska värden förväntas påverkas positivt av de föreslagna
+ändringarna.
+Andra förväntade konsekvenser rör behov av att ändra hänvisningar till före-
+skrifterna. I huvudsak handlar det om administrativa och organisatoriska
+kostnader avseende ändringar av Riksarkivets föreskrifter samt interna styr-
+dokument inom statliga myndigheter. Kostnader som förknippas med detta
+behöver dock ställas mot de minskade kostnaderna av informationsförluster,
+färre inlåsningseffekter, ett reducerat utredningsbehov för myndigheterna,
+minskat antal framställningar av undantag från Riksarkivets föreskrifter och
+lägre förvaltningskostnader för Riksarkivets styrning av elektroniskt beva-
+rande inom staten, vilka förväntas ge en större samhällsnytta.
+
+6.4.2 Kommuner och regioner
+I förlängningen kan kommuner och regioner påverkas indirekt av Riksarki-
+vet föreskrifter. Riksarkivet kan ge råd till kommuner och regioner i gene-
+rella frågor, och Riksarkivets vägledande texter kan användas i den rådgiv-
+ningen. Den föreslagna ändringen bör inte leda till några ökade kostnader
+för regioner och kommuner.
+
+6.4.3 Vilka företag som berörs
+Ändringen medför inte några identifierade konsekvenser för företag. Änd-
+ringen bedöms inte påverka företagens kostnader, arbetsförutsättningar,
+konkurrensförmåga eller villkor i övrigt. Ingen särskild hänsyn behöver hel-
+ler tas till små företag. Regelrådets granskning saknar därför betydelse för
+dessa föreskrifter.
+
+6.5 Remissförfarande
+Förslaget remitterades under perioden den 24 mars till och med den 30 april
+2026. Remissvaren har därefter behandlats i handläggningen och i utform-
+ningen av promemorian.
+
+6.6 Regeringens medgivande
+Regeringens medgivande att besluta föreskrifterna ska inhämtas om före-
+skrifterna vid tillämpningen kan få effekter på kostnader som inte är ovä-
+sentliga för staten, kommuner eller regioner, enligt 2 § förordningen
+(2014:570) om regeringens medgivande till beslut om vissa föreskrifter.
+Riksarkivet har gjort bedömningen att något sådant medgivande inte be-
+hövs. En remissinstans hade en avvikande åsikt och ansåg att regeringens
+medgivande bör inhämtas samt hänvisar främst till vad den ser som en osä-
+kerhet kring kostnaderna. En redogörelse av faktorer som ökar och minskar
+kostnader för staten förekom i det remitterade underlaget, men dessa har för-
+tydligats i promemorian. Riksarkivets bedömning är att promemorian ger en
+                                                                                    19 (19)
+
+
+
+adekvat bild av att det inte uppstår väsentliga kostnader för staten, kommu-
+ner eller regioner och det saknas därför skäl att hämta regeringens medgi-
+vande.
+
+6.7 EU-rätt och annan internationell rätt
+Förslaget följer inte av EU-rätt eller annan internationell rätt, utan är ett na-
+tionellt initiativ som är förenligt med EU-rättsliga principer.
+
+6.8 Anmälan av tekniska regler
+Den föreslagna ändringen i förskrifterna bedöms inte föranleda någon anmä-
+lan av de tekniska reglerna.
+
+6.9 Riksarkivet bemyndigande
+Riksarkivet har genom 2 och 11 §§ arkivförordningen (1991:446) getts be-
+myndigande att reglera frågan och upphäver föreskrifterna med samma be-
+myndigande.
+
+6.10 Informationsinsatser
+Den 25 oktober 2025 publicerade Riksarkivet information om det pågående
+arbetet med översyn av Riksarkivets föreskrifter och allmänna råd om tek-
+niska krav för elektroniska handlingar på sin hemsida.
+Den 30 mars 2026 publicerade Riksarkivet nyheten om remiss gällande upp-
+hävandet av föreskrifterna på sin hemsida. Riksarkivet kommer att meddela
+myndigheterna om ändringarna i föreskrifterna genom nyhetstext på
+www.riksarkivet.se, utskick av nyhetsbrev och information på sociala me-
+dier. Information om ändringen kommer också att framgå av Riksarkivets
+hemsida. Föreskrifterna trycks på sedvanligt sätt och finns även att läsa på
+nämnda webbplats.
+
+6.11 Ikraftträdande och övergångsbestämmelser
+Det är angeläget att föreskrifterna träder i kraft så snart som möjligt för att
+Riksarkivet ska kunna tillhandahålla uppdaterade föreskrifter som är ända-
+målsenliga, användbara och anpassade efter de rådande förutsättningarna för
+att hantera elektroniska handlingar.
+Upphävandet av Riksarkivets föreskrifter och allmänna råd om tekniska
+krav för elektroniska handlingar innebär att det fortsatt finns restriktioner för
+vilka format som får användas, men de regleras på en mer övergripande
+nivå. Mot denna bakgrund framstår övergångsbestämmelserna som omoti-
+verade. Föreskrifterna träder i kraft den 1 februari 2027.
+
+Mathias Söderberg
+
