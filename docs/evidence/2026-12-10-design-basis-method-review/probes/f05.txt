@@ -1,0 +1,14 @@
+===== F6 inquiry medium real
+PROBLEM: The guard's adoption check looks for the DBR ID and the date separately, anywhere in progress.md. progress.md already has 30 lines containing 2026-12-10. Once any log line mentions an ID (for example 'DBR-001…DBR-012 drafted as proposed', which the session protocol will produce), any of those entries can be set to adopted with 'owner, progress.md 2026-12-10' and the guard passes, though no owner direction exists. The owner check /\bowner\b/ also matches 'not the owner'. REQ-DOC-010 claims the owner's adoption is traceable to progress.md, so in inquiry (d) the guard gives false assurance.
+FIX: basis.ts, replace lines 167–173 with:
+```ts
+const by = f("Adopted by");
+const dm = /^owner, progress\.md (\d{4}-\d{2}-\d{2})$/.exec(by);
+if (!dm) v.push(`${e.id}: status "${status}" needs "Adopted by: owner, progress.md YYYY-MM-DD"`);
+else {
+  const item = ctx.progress.split(/\n(?=- )/).find((b) => b.startsWith(`- ${dm[1]} — **Owner direction`) && /\badopt/i.test(b) && new RegExp(`\\b${e.id}\\b`).test(b));
+  if (!item) v.push(`${e.id}: no owner direction in progress.md dated ${dm[1]} adopts ${e.id}`);
+}
+```
+Test line 90: change the ctx progress to '- 2027-01-20 — **Owner direction:** adopt DBR-001.' Update the expected messages at test lines 171 and 176. Add a fixture whose progress is '- 2027-01-20 — Log: DBR-001 drafted.\n- 2027-01-20 — **Owner direction:** adopt DBR-002.' and expect adopted DBR-001 to fail and DBR-002 to pass. Add one with 'Adopted by: not the owner, progress.md 2027-01-20' that must fail.
+VR: basis.ts line 171 tests `progress.includes(e.id)` and `progress.includes(date)` separately. `grep -c 2026-12-10 docs/progress.md` returns 30, so any later log line that mentions a DBR ID satisfies the check. /\bowner\b/ (line 169) also matches 'not the owner'. The only fixture context (test line 90) puts the ID and the date on one line, so the separated case is never tested. progress.md Issues items begin '- 2026-12-10 — **Owner direction', and Log items begin '- **2026-12-10** —', so the proposed item match tells them apart. The existing fixture context must change, or the adopted, confirmed and superseded fixtures will fail.

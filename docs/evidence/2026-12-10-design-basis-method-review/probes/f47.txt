@@ -1,0 +1,10 @@
+===== G-18 guard low real
+PROBLEM: Two wording drifts:
+- Method §4 says the criteria wording 'is the working criteria recorded beside the owner's direction in progress.md'. It is not. Method criterion 2 lists four typical conflicts and adds the approved information texts, where progress.md line 147 lists two. Criterion 5 differs as well. An inquiry comparing the two records finds a discrepancy.
+- The playbook §2.9 list of decisions the method reserves omits two items from method §5: participant-facing text, and VER and signature fields.
+FIX: Method line 92: replace with 'The criteria restate the working criteria recorded beside the owner's direction in `../progress.md` (2026-12-10); criterion 2 lists more typical conflicts here. The owner may adjust them by a direction recorded in `../progress.md`.'
+
+Playbook line 33: replace with '   - Never use the method for a decision it reserves (method §5): approvals and their content, roles, gates, RDR-01 status, VER and signature fields, non-negotiables, participant-facing text, or anything under T19. Those stay stop conditions (§2.6).'
+VR: Confirmed. Method line 92 says 'The wording is the working criteria recorded beside the owner's direction in ../progress.md'. But method criterion 2 (lines 98-102) lists four typical conflicts, adding information texts, secrecy against a duty to disclose, and participant burden. progress.md line 144 lists two. Criterion 5 is worded differently as well. Playbook line 33 summarises method §5 but drops participant-facing text and VER/signature fields.
+
+The reviewer's 'where they differ, this section governs' would make a Claude-drafted method override the progress.md record that sits beside an owner direction. Better to say the owner adjusts both. Low severity.

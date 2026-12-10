@@ -1,0 +1,38 @@
+===== G-01 guard high real
+PROBLEM: The adoption check does not tie the owner's direction to the entry. It accepts any 'Adopted by' text that contains the word 'owner' somewhere plus 'progress.md YYYY-MM-DD'. It then only checks that the ID and the date each appear somewhere in progress.md, on any line, as plain substrings. A Claude-written Log line is enough, and so is a line where the owner declined. The date is never checked for validity. Method §6 and playbook §2.9 / §8 require 'a direction recorded in progress.md that names the DBR IDs'.
+FIX: In tests/lib/basis.ts, add above `export interface DbrContext`:
+```ts
+/** A real calendar date written YYYY-MM-DD (2027-02-30 and 2099-99-99 are not). */
+export function isIsoDate(d: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const t = Date.parse(`${d}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d;
+}
+
+/** A top-level progress.md item "- YYYY-MM-DD — **Owner direction …" (or "- **YYYY-MM-DD** — …") dated d that names id and matches verb. */
+export function ownerDirection(progress: string, d: string, id: string, verb: RegExp): boolean {
+  const head = new RegExp(`^- \\*{0,2}${d}\\*{0,2} — \\*{0,2}Owner direction`);
+  const idRe = new RegExp(`\\b${id}\\b`);
+  return progress.split(/\n(?=- \*{0,2}\d{4}-\d{2}-\d{2})/).some((t) => head.test(t) && idRe.test(t) && verb.test(t));
+}
+```
+Replace lines 165-174 with:
+```ts
+const adoptedBy = f("Adopted by");
+if (status === "proposed" && adoptedBy !== "—") v.push(`${e.id}: a proposed entry must have "Adopted by" —`);
+const needsAdoption = /^(adopted|confirmed|relaxed)$/.test(status) || ((sm?.[2] !== undefined || status === "withdrawn") && adoptedBy !== "—");
+if (needsAdoption) {
+  const d = /^owner, progress\.md (\d{4}-\d{2}-\d{2})$/.exec(adoptedBy)?.[1] ?? "";
+  if (!isIsoDate(d)) v.push(`${e.id}: status "${status}" needs "Adopted by: owner, progress.md YYYY-MM-DD" with a real date`);
+  else if (!ownerDirection(ctx.progress, d, e.id, /\badopt/i)) v.push(`${e.id}: progress.md has no "Owner direction" item dated ${d} that adopts ${e.id}`);
+}
+```
+I ran this in a scratch copy. The current fixture passes. It also passes the real progress.md format '- 2027-01-20 — **Owner direction (adopt DBR-001).**' and a proposed entry superseded before adoption. Each probe case above now fails.
+
+In tests/docs/design-basis.test.ts, update the expected messages at lines 170-172 and 176 to the new wording. Add fixtures for:
+- a Log-only mention;
+- '- 2027-01-20 — Owner declined DBR-001.';
+- DBR-0010;
+- 'owner, progress.md 2027-13-45' (must report, not throw);
+- a proposed entry with a filled 'Adopted by'.
+VR: Reproduced against tests/lib/basis.ts lines 165-174 with my own probes. All of these pass the adoption check: 'not the owner; Claude Code, progress.md 2027-01-20'; a progress.md holding only a Log line plus 'DBR-001 drafted'; '- 2027-01-20 — Owner declined DBR-001.'; a progress.md naming only DBR-0010; 'owner, see progress.md … and Claude Code'; and the date 2027-13-45 once that string is in progress.md. The check is `ctx.progress.includes(e.id)` plus `includes(date)` on separate substrings, so it does not meet playbook §2.9 ('an owner direction recorded in progress.md that names the DBR IDs') or progress.md line 136. The reviewer's fix has a bug. `new Date("2027-13-45T00:00:00Z").toISOString()` throws RangeError (checked under node), so the 2027-13-45 fixture the reviewer asks for would crash the test instead of reporting a violation. 'Owner declined' is caught only because the head regex wants 'Owner direction'. 'High' severity overstates it: the register is empty and the guard is a backstop. Still, the guard is the record an inquiry relies on.

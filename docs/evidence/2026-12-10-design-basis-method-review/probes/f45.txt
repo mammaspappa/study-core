@@ -1,0 +1,10 @@
+===== G-16 guard low real
+PROBLEM: The new playbook rule is cited as '§2 pt 9' in four places. The playbook itself and CLAUDE.md number its §2 items '§2.6', '§2.7' and '§2.8', and the new CLAUDE.md line says 'playbook §2.9'. (Plan '§4 pt 8' does follow the plan's own convention.)
+FIX: Replace '§2 pt 9' with '§2.9' in:
+- design-basis-method.md line 8 ('`../claude-code-playbook.md` v0.6 (§2.9, §8)');
+- design-basis-method.md line 157 ('`../claude-code-playbook.md` §2.9');
+- progress.md line 110 ('the playbook v0.6 (§2.9, §8);');
+- claude-code-playbook.md line 191 ('§2.9 (settle regulatory questions …').
+
+Optional: add `expect(/§2 pt \d/.test(text)).toBe(false)` over these four files in design-basis.test.ts.
+VR: Confirmed. '§2 pt 9' appears at method lines 8 and 157, progress.md line 110 and playbook history line 191. The playbook's own text (lines 25, 33, 37, 151), CLAUDE.md line 55 and the new CLAUDE.md line 56 use '§2.N' / '§2.9'. Both forms are unambiguous, so this is a nit, but the record should use one form.

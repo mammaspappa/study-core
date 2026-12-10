@@ -1,0 +1,22 @@
+===== G-13 guard low partly
+PROBLEM: The JF check uses /\bJF-\d\d\b/, so 'JF-07c' and 'JF-7 a' escape it entirely, and sub-question letters are never validated. The plan set mixes the formats 'JF-07 c', 'JF-06(e)', 'JF-15 (d)' and 'JF-02 (i'. trace.ts already rejects the equivalent 'Q-17a' form (mdr-08, lines 688-691), but this guard has no equivalent rule.
+FIX: In checkDbrEntry, after line 186, add:
+```ts
+const text = [...e.fields.values()].join(" ");
+for (const bad of new Set(text.match(/\bJF-(?:\d\d[a-z]|\d(?!\d)|\d{3,})\b/gi) ?? [])) v.push(`${e.id}: ${bad} — write JF-nn, and a sub-question as "JF-nn x"`);
+for (const m of text.matchAll(/\bJF-(\d\d) ?\(?([a-z]|[ivx]+)\)?(?![\wåäö])/g)) {
+  const subs = ctx.jfSubs?.get(`JF-${m[1]}`);
+  if (subs && !subs.has(m[2] ?? "")) v.push(`${e.id}: JF-${m[1]} has no sub-question ${m[2]}`);
+}
+```
+Add `jfSubs?: Map<string, Set<string>>` to DbrContext. In the test, build it from each `### JF-nn —` section of frågor-till-juridisk-bedömning.md. Collect both letter items and roman items:
+`[...section.matchAll(/^\s*- (?:([a-z])\)|\(([ivx]+)\))/gm)].map((x) => x[1] ?? x[2])`
+
+At test line 60, apply the same malformed-ID regex to METHOD and REGISTER. Add fixtures:
+- 'JF-99c' (malformed);
+- 'JF-7 a' (malformed);
+- 'JF-07 z' (unknown sub-question);
+- 'JF-02 (i)' (must pass).
+VR: The problem is real. 'See JF-99c and JF-7 a' and 'JF-07 z' return [], because /\bJF-\d\d\b/ skips 'JF-99c' and 'JF-7'. trace.ts lines 688-691 already reject the equivalent 'Q-17a' form.
+
+The reviewer's sub-question check breaks valid citations. JF-02 has top-level roman items '- (i)'…'(iv)' and letter items a)-h). The plan set cites 'JF-02 (i…' 56 times. The reviewer's regex reads 'JF-02 (i)' as letter i and reports 'JF-02 has no sub-question i' (I checked: the match is 'JF-02 (i)→i'). It also misses 'JF-06(e)', written with no space, which appears 15 times. Low severity.

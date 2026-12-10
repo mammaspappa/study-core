@@ -1,0 +1,48 @@
+===== G-02 guard high real
+PROBLEM: Only the NOT_A_HUMAN regex guards confirmation. That regex does not cover:
+- the owner, the platform operator or the processor, who is not the controller per CLAUDE.md, method §6 and playbook §8;
+- placeholder names, or 'Claude' without 'Code';
+- an empty or '—' document reference;
+- a name that only repeats the role;
+- impossible dates.
+
+'Confirmed by' is checked only when status is 'confirmed', so on any other status the field can hold anything. This includes a value written by Claude Code, which playbook §2.9 forbids ('Never fill in "Confirmed by"'). The template's 'not required' option (register line 73) is also something Claude Code would have to write itself. That conflicts with the same rule and with method §7 ('silence is not recorded as confirmation').
+FIX: In tests/lib/basis.ts, add next to isIsoDate (G-01):
+```ts
+/** Roles that never confirm: the owner is developer, platform operator and processor, not the controller (CLAUDE.md; method §6). */
+const NOT_CONFIRMER_ROLE = /^(?:(?:the )?owner|ägaren?|(?:the )?(?:platform )?operator|plattformsoperatör(?:en)?|operatören|processor|(?:personuppgifts)?biträde(?:t)?|developer|utvecklare(?:n)?|assistant)$/i;
+const PLACEHOLDER_NAME = /^(?:N\.?\s?N\.?|X+|Y+|Z+|\?+|Förnamn Efternamn|First Last)$/i;
+export function confirmerOk(cb: string): boolean {
+  const p = cb.split(",").map((s) => s.trim());
+  if (p.length < 4) return false;
+  const name = p[0] ?? ""; const role = p[1] ?? ""; const ref = p.slice(2, -1).join(", "); const d = p[p.length - 1] ?? "";
+  return isIsoDate(d) && /\S\s+\S/.test(name) && name.toLowerCase() !== role.toLowerCase() && !/^(?:—|-|n\/a)?$/i.test(ref)
+    && !PLACEHOLDER_NAME.test(name) && !NOT_CONFIRMER_ROLE.test(role)
+    && [name, role].every((s) => !NOT_A_HUMAN.test(s) && !/\bClaude\b/i.test(s));
+}
+```
+Replace lines 176-182 with:
+```ts
+const cb = f("Confirmed by");
+if (status === "confirmed" ? !confirmerOk(cb) : !(cb === "—" || confirmerOk(cb))) {
+  v.push(`${e.id}: "Confirmed by" must be — or "name, role, document reference, YYYY-MM-DD" naming a human of the forskningshuvudman or the controller`);
+}
+```
+I tested this in a scratch copy:
+- 'Anna Andersson, DPO, letter Dnr 1/2027, 2027-02-01' passes.
+- 'Anna Andersson, informationsägare, beslut Dnr 1/2027, 2027-02-01' passes.
+- All eleven bad values are rejected, including the proposed entry with 'Claude Code'.
+
+In design-basis.test.ts, update the expected message at line 186. Add fixtures for:
+- 'owner, owner, …';
+- 'Per Persson, processor, …';
+- an empty reference;
+- 2027-02-30;
+- a filled 'Confirmed by' on a proposed entry.
+
+Doc changes:
+- design-basis-register.md line 73: make the cell '— (until a named human of the forskningshuvudman or the controller confirms: "name, role, document reference, YYYY-MM-DD")'.
+- design-basis-method.md line 202: replace it with '- **Silence is not recorded as confirmation.** Every entry asks for the controller's confirmation. It stays `adopted`, with "Confirmed by" —, until a named human of the forskningshuvudman or the controller confirms it.'
+VR: Reproduced. With status 'confirmed', every listed value returns []. These include 'owner, owner, progress.md, 2027-02-01', 'Platform operator, processor, …', 'PI, PI, —, …', 'Anna, DPO, , …', '?, ?, ?, 2099-99-99' and '…, 2027-02-30'. 'Claude Code, script, n/a, 2027-02-01' on a proposed entry also returns [], because 'Confirmed by' is read only when the status is confirmed. Template line 73 offers 'not required', which only Claude Code could write. That conflicts with playbook §2.9 ('Never fill in "Confirmed by"'). The reviewer's fix has two defects:
+- Its date check throws RangeError on 2099-99-99, which is one of its own cases.
+- NOT_CONTROLLER uses ASCII \b with Swedish words. In my test it matched 'informationsägare', 'systemägare', 'information owner' and 'Data owner'. Those are legitimate controller-side roles at a Region, so they would be wrongly rejected. It does not match the bare word 'ägare', which is the case it was meant to catch.

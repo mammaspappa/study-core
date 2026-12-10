@@ -1,0 +1,32 @@
+===== G-09 guard medium partly
+PROBLEM: The decision order is not stated the same way across the documents:
+- CLAUDE.md is the briefing every session loads. It omits step 1 ('Settled', which needs no entry) and reduces step 3 to 'the stricter reading, if the change is minor', dropping criteria 1 (interpretive), 2 (one stricter reading satisfies every framework, e.g. archive retention vs minimisation), 4 and 5. A session following CLAUDE.md alone would adopt a stricter reading that conflicts with another framework.
+- Plan §4 pt 8 and method §1 list practice, robust design, stricter reading: robust design before the stricter reading, the reverse of method §3. They also do not separate 'no less strict' practice from lenient practice.
+- Only the playbook §2.9 bullet and progress.md match method §3.
+
+No guard compares the order across documents: test lines 75-83 check only that the method contains it.
+FIX: Canonical sentence:
+'The decision order (design-basis-method §3): settled, then practice no less strict, then the stricter reading if all five criteria of design-basis-method §4 hold, then robust design, then lenient practice shown openly, then ask.'
+
+- CLAUDE.md line 56: replace 'The order is: practice that is no less strict; then the stricter reading, if the change is minor; then robust design; then lenient practice, shown openly; then ask. Record every such choice' with '<canonical sentence> A settled question gets no entry; record every other such choice'.
+- Playbook line 29: replace the bullet text with the canonical sentence.
+- Plan §4 pt 8, lines 127-130: replace with '8. **Design basis.** Some questions about what a rule requires are settled without a legal opinion or an authority's decision. <canonical sentence>'. Keep the paragraph at line 132.
+- Method §3: after line 64, add the canonical sentence.
+- Method §1, lines 14-18: replace with 'There are four ways to do that, tried in the order of §3:' followed by these bullets:
+  - follow what is already done, if it is no less strict (existing practice);
+  - build for the stricter reading where that costs little (owner direction, 2026-12-10);
+  - build a design that works whatever the answer is (robust design);
+  - follow a practice that rests on a lenient reading, shown openly to the controller.
+
+In design-basis.test.ts, add:
+```ts
+const ORDER = "The decision order (design-basis-method §3): settled, then practice no less strict, then the stricter reading if all five criteria of design-basis-method §4 hold, then robust design, then lenient practice shown openly, then ask.";
+for (const d of ["CLAUDE.md", "docs/claude-code-playbook.md", "docs/implementation-plan.md", METHOD]) expect(containsWording(readRepoFile(d), ORDER), d).toBe(true);
+```
+VR: Real:
+- CLAUDE.md line 56, which every session loads, says 'The order is: practice that is no less strict; then the stricter reading, if the change is minor; …'. It drops step 1 (settled, no entry) and reduces the five criteria to 'minor'. A session working from it could skip the cross-framework conflict test (criterion 2).
+- Playbook line 29 says 'the five criteria of §4'. Inside the playbook, §4 is 'Change classes', so the reference is ambiguous.
+
+Not real as stated: plan §4 pt 8 (lines 127-130) and method §1 (lines 14-18) list ways, not an order. The plan then says the method 'sets the decision order', so neither contradicts method §3. Both do omit step 5 (lenient practice), and aligning them is cheap.
+
+The guard should use the repo's existing verbatim-wording pattern (containsWording). It belongs in the REQ-DOC-010 test file, so that the matrix verification cell still names the test.

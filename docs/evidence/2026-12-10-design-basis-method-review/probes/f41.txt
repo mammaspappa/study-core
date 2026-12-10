@@ -1,0 +1,13 @@
+===== G-12 guard low real
+PROBLEM: Method §3 says a practice claim is used only with its source and a verbatim quote, and is labelled strong, moderate or weak. The template asks for 'the practice and its strength'. The guard does not check the label for `practice` or `practice-lenient` entries. Those bases carry the user's 'leaning on practice' leg.
+FIX: In basis.ts, after line 150, add:
+```ts
+const why = f("Why no further answer was sought");
+if ((basis === "practice" || basis === "practice-lenient") && !/\b(?:strong|moderate|weak)\b/i.test(why)) v.push(`${e.id}: ${basis} entry does not label the practice strong, moderate or weak (method §3)`);
+if (basis === "practice-lenient" && !/\bnot minor\b|\bPD\b|person-days?/i.test(why)) v.push(`${e.id}: practice-lenient entry does not say why the stricter reading is not minor`);
+```
+Add fixtures:
+- practice with 'Everybody does this' (flagged);
+- practice with 'KI routine X, strong' (passes);
+- practice-lenient without a reason (flagged).
+VR: Reproduced. Basis 'practice' (and 'practice-lenient') with Why = 'Everybody does this' returns []. Method §3 line 88 requires a strong/moderate/weak label, and template line 64 asks for 'the practice and its strength'. Both bases carry the 'leaning on practice' leg the user asked to document. Low severity. The reviewer's practice-lenient check would accept the template's own wording ('why the stricter reading is not minor'). The template-equality check from G-05 covers that, so the fix stands with G-05.

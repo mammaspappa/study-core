@@ -1,0 +1,22 @@
+===== G-10 guard medium real
+PROBLEM: The Swedish summary is the part the controller and its DPO read, and it under-reports the method. It lists three ways (praxis, robust utformning, strängare tolkning). It gives no decision order. It says nothing about step 5: relying on a lenient practice, shown openly, which is exactly what method §3 says the controller must see. It does not say practice must be 'no less strict'. Its criterion 3 omits 'no new sub-processor' and 'no breach of a non-negotiable or invariant'. A DPO reading only §10 would not learn that lenient readings may be relied on.
+FIX: After line 234, insert: '**Ordning.** Det första steg som passar används: (1) frågan är redan avgjord av bindande text eller av den som får besluta (ingen post i registret); (2) praxis som inte är mindre sträng än övriga rimliga tolkningar; (3) den strängare tolkningen, om alla fem villkor nedan är uppfyllda; (4) en robust utformning som fungerar oavsett tolkning; (5) praxis som bygger på en mildare tolkning, redovisad öppet för PUA med villkor för omprövning; (6) en fråga till den som kan svara.'
+
+Replace line 238 with: '1. Frågan gäller tolkning, inte fakta, godkännanden, avtal, roller eller beslut som lagen förbehåller ett namngivet organ.'
+
+Replace line 240 with: '3. Ändringen är liten. Den tillför inga nya uppgifter om deltagare, inga nya texter eller steg för deltagare, inga nya dataflöden, mottagare eller underbiträden och ingen ny funktion, den bryter inte mot något icke förhandlingsbart krav eller någon invariant, och den kostar högst cirka 3 persondagar.'
+
+In 'Vad metoden aldrig avgör', replace the last two bullets with:
+- 'registrering av studien;'
+- 'RDR-01-status, grindar samt VER- och signaturfält;'
+- 'texter som riktar sig till deltagare;'
+- 'icke förhandlingsbara krav och invarianter;'
+- 'något som kräver en ny funktion eller ändrar avsett ändamål, påståenden, målgrupp eller insatsens innehåll (T19).'
+VR: Method §10 lines 230-234 list only three ways and give no order. They say nothing about relying on a lenient practice shown openly, although §2 (line 60) and §3 step 5 say the controller must see exactly that. Line 240 omits sub-processors and non-negotiables/invariants, which §4 lines 103-107 include.
+
+The Swedish list of what the method never decides (lines 253-261) also falls short of §5. It omits:
+- trial registration;
+- RDR-01 status, gates, VER and signature fields;
+- participant-facing text;
+- the other T19 changes (intended purpose, claims, target group, intervention content).
+This is the same under-reporting, so I fold it into this fix.

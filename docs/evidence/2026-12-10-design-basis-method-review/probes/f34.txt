@@ -1,0 +1,35 @@
+===== G-05 guard medium real
+PROBLEM: Three problems in row parsing and placeholder detection. First, an unescaped pipe inside a field silently truncates the field, because only cells 0 and 1 are read. Second, template prose copied verbatim passes as content, because only YYYY-MM-DD, DBR-nnn and <…> count as placeholders. Third, PLACEHOLDER wrongly rejects two legitimate forms: Markdown autolinks for Evidence URLs, and <br> line breaks, which are the only way to break a line inside a GFM table cell. Escaped pipes and an index row with extra spaces are handled correctly.
+FIX: basis.ts line 39:
+```ts
+const PLACEHOLDER = /YYYY-MM-DD|DBR-nnn|\bJF-nn\b|\bQ-nn\b|RDR-nn pt n|REQ-…|<(?!br\s*\/?>|https?:\/\/)[a-z][^>]*>/i;
+```
+Tested: autolink, '<br>' and '<br/>' pass; '<short title>', '<name>', 'JF-nn' and 'REQ-…' are caught; 'REQ-DAT-016' passes.
+
+In parseDbrEntries, after line 100 (`for (const r of rows ?? []) {`), add:
+```ts
+if (r.length !== 2) v.push(`${m[1]}: row "${r[0]}" has ${r.length} cells; escape a pipe inside a field as \\|`);
+```
+Add and export:
+```ts
+export function templateFields(register: string): Map<string, string> {
+  const m = /^## Entry template\s*$[\s\S]*?^```markdown\n([\s\S]*?)^```/m.exec(register);
+  const rows = m ? (tableRows(m[1] ?? "", (c) => c[0] === "Field" && c[1] === "Content") ?? []) : [];
+  return new Map(rows.map((r) => [r[0] ?? "", r[1] ?? ""]));
+}
+```
+In checkDbrRegister, after line 199, add:
+```ts
+const tpl = templateFields(register);
+for (const e of entries) for (const [k, val] of e.fields) if (k !== "Status" && tpl.get(k) === val.trim()) v.push(`${e.id}: field "${k}" is still the template text`);
+```
+Add fixtures for:
+- an unescaped pipe;
+- the template Why text, using a fixture register whose template carries that row;
+- an autolink;
+- <br>.
+VR: Reproduced:
+- Readings 'A | B' returns [], and the stored value is 'A'.
+- These template texts pass verbatim: Why, Evidence ('Paths under evidence/ or URLs …', which also satisfies the evidence check), Question and Design.
+- '<https://…>' autolinks and '<br>' are rejected as placeholders.
+The reviewer's new PLACEHOLDER drops the generic <[a-z]…> catch. Any future angle-bracket placeholder (for example '<name>') would then pass. Keeping the generic catch and exempting <br> and autolinks is safer, and I tested that version.

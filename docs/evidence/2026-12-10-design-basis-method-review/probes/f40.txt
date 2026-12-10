@@ -1,0 +1,36 @@
+===== G-11 guard medium partly
+PROBLEM: Method §7 and plan §4 pt 8 promise that the controller sees every entry at G0. That promise has no gate criterion, item ID or long-form point:
+- The new G0 checklist line is the only one without an FH/PU/KP/ÄG/GB/criterion reference.
+- It has no long-form point giving vad/vem/standardantagande/om det dröjer/varför människa, which the Läsanvisning says every point has.
+- It omits lenient practice from the ways listed.
+- Plan §6's G0 row has no criterion for it.
+- §1 of the pack does not list the method and register among the documents it covers.
+
+Separately, method §7 line 201 and §8 line 216 describe a PI question sheet section 'Antaganden enligt strängare tolkning' as existing. It does not exist: the only sheet, evidence/2026-12-10-design-simplification-analysis/stages/2-synthesis-before-rule/frågor-till-PI.md, has no such heading.
+FIX: G0 pack: after the PU-12 'Underlag' line (~558), add:
+'- [ ] **PU-13 · Metoden och registret för designunderlag (planen §4 p. 8; REQ-DOC-010)** · *genomgång G0*
+  - **Vad:** Gå igenom `../regulatory/design-basis-method.md` och `../regulatory/design-basis-register.md`. Där avgörs regelfrågor i utformningen utan rättsutlåtande: genom praxis som inte är mindre sträng, den strängare tolkningen när ändringen är liten, en robust utformning eller, öppet redovisat, praxis som bygger på en mildare tolkning.
+  - **Vem:** PUA; dataskyddsombudet ger råd.
+  - **Standardantagande:** Posterna gäller som antagna av ägaren men obekräftade; tystnad räknas inte som bekräftelse.
+  - **Om det dröjer:** Ingen post kan bli bekräftad, och poster som bygger på en mildare tolkning saknar PUA:s ställningstagande.
+  - *Varför människa: vad PUA godtar är PUA:s beslut.*'
+
+Other G0 pack changes:
+- Line 726: replace with '- [ ] Metoden och registret för designunderlag genomgångna med PUA och dataskyddsombudet, inklusive poster som bygger på en mildare tolkning (PU-13).'
+- §1 list, after the intended-purpose-statement bullet: add '  - `regulatory/design-basis-method.md` och `regulatory/design-basis-register.md` v0.1 (metod och register för designunderlag; poster DBR-nnn);'.
+- §B line 819: after 'PU-10 och PU-12 (utlåtanden beställda)', add ', PU-13 (genomgång)'.
+- §6 table: add the row '| Bekräfta en post i registret för designunderlag, eller begära mer eller mindre | Forskningshuvudman eller PUA (namngiven person, t.ex. PI, dataskyddsombudet eller arkivansvarig), med dokumentreferens | Från G0 | PU-13 |'.
+
+Method line 201: replace with '- **The PI question sheet** of each design analysis from the follow-up run of 2026-12-10 onward lists the stricter readings adopted, under "Antaganden enligt strängare tolkning". The sheet in `../evidence/2026-12-10-design-simplification-analysis/stages/2-synthesis-before-rule/` predates the rule and has no such section.'
+
+Leave plan §6 unchanged.
+VR: One claim is false. The new line 726 is not the only §8 line without a reference: line 731 ('Granskningsögonblicksbilden … finns och är genomgången.') has none either.
+
+The substance holds:
+- The Läsanvisning (line 11) says every point has vad/vem/standardantagande/om det dröjer/varför människa, and §8 is 'den korta versionen'. Line 726 has no §4 point behind it.
+- Line 726 omits lenient practice.
+- §1 does not list the method or the register.
+- §B 'Beslut som krävs, per grind' (line 819) does not include the item.
+- Method §7 line 201 describes a PI-sheet section 'Antaganden enligt strängare tolkning' as existing. grep finds no 'Antaganden' anywhere under evidence/2026-12-10-design-simplification-analysis/; the only sheet is in stages/2-synthesis-before-rule/.
+
+I do not recommend adding a plan §6 G0 entry criterion. It would make presenting the register a G0 pass condition, a heavier change than method §7's 'presents'. G0 pack §3 (criteria 1-19, which mirror plan §6) would then also need a criterion 20. A PU point listed under G0 in §B keeps the promise in plan §4 pt 8 traceable at lower cost.

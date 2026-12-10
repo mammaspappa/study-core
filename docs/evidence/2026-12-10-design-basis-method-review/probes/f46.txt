@@ -1,0 +1,16 @@
+===== G-17 guard low partly
+PROBLEM: Several version references were left inconsistent:
+- The commit edited the IPS Binds-to line (plan v0.8, matrix v0.7) with no history row. The IPS is the document the issuer signs, and its other edits each carry one.
+- The verification checklist still binds to matrix v0.6, which this commit superseded.
+- The method's Binds-to line omits the G0 pack v0.4 §8, which method §7 relies on.
+- The progress.md log of pointers omits docs/README.md and the IPS edit.
+FIX: - Checklist line 6: change '`traceability-matrix.md` v0.6 §2' to '`traceability-matrix.md` v0.7 §2'.
+- Method line 8: append '; `../governance/g0-beslutsunderlag.md` v0.4 (§8)'.
+- progress.md, after line 111 ('- the G0 pack v0.4 (§8);'): add '  - `docs/README.md` (regulatory row);' and '  - the intended-purpose statement Binds-to line (plan v0.8, matrix v0.7; no change to its content);'.
+- No IPS history row.
+VR: The IPS part is not a defect. Commit 9f0bd7d (CONSORT check) also changed the IPS Binds-to line (to plan v0.7, matrix v0.6) without an IPS history row; the history ends at the round-4 0.4 row. Bumping Binds-to without a history row is the established practice, and adding a second '0.4' row now would be inconsistent with it.
+
+The rest holds, all at nit level:
+- verification/source-verification-checklist.md line 6 still binds to matrix v0.6, while every other binding document was moved to v0.7.
+- Method line 8 omits the G0 pack, which method §7 relies on.
+- The progress.md Log pointer list (lines 107-112) omits docs/README.md and the IPS Binds-to edit.

@@ -1,0 +1,27 @@
+===== G-14 guard low real
+PROBLEM: The DBR citation check misses both documents and ID forms. It skips:
+- the G0 pack, which is the place every entry's 'Controller visibility' field names ('G0 pack §8');
+- docs/README.md and the other docs/governance drafts;
+- the register's own text outside entry fields, e.g. a History cell 'replaced by DBR-009'.
+
+It also silently ignores malformed IDs ('DBR-1', 'DBR-01', 'DBR-0012') and the far end of ranges ('DBR-001…004'), when it should report them.
+FIX: design-basis.test.ts: import { listMarkdown } from "../lib/docs.ts" and { repoRoot } from "../lib/trace.ts". Build the docs array as:
+`[...new Set([...<current list>, "docs/README.md", REGISTER, ...listMarkdown(repoRoot, "docs/governance")])]`
+The governance list includes g0-beslutsunderlag.md.
+
+Replace checkDbrCitations in basis.ts with:
+```ts
+export function checkDbrCitations(docName: string, text: string, ids: Set<string>): string[] {
+  const t = stripFences(text);
+  const bad = [...new Set(t.match(/\bDBR-(?!\d{3}\b)\d+\b/g) ?? [])].map((id) => `${docName}: malformed ${id} (use DBR-nnn)`);
+  const ranged = [...t.matchAll(/\bDBR-(\d{3})\s*(?:…|\.\.\.|–)\s*(?:DBR-)?(\d{3})\b/g)].flatMap((m) => { const out: string[] = []; for (let k = Number(m[1]); k <= Number(m[2]); k++) out.push(`DBR-${String(k).padStart(3, "0")}`); return out; });
+  const cited = new Set([...(t.match(/\bDBR-\d{3}\b/g) ?? []), ...ranged]);
+  return [...bad, ...[...cited].filter((id) => !ids.has(id)).map((id) => `${docName}: cites undefined ${id}`)];
+}
+```
+Add fixtures for 'DBR-1', 'DBR-0012' and 'DBR-001…004', the last with only DBR-001 defined.
+VR: Reproduced. checkDbrCitations('x.md', 'see DBR-1 and DBR-0012 and DBR-01', {DBR-001}) returns [], and 'DBR-001…004' returns []. The docs list at test lines 34-43 leaves out:
+- the G0 pack, which is where every entry's 'Controller visibility' points ('G0 pack §8');
+- docs/README.md;
+- the other governance drafts.
+The plan set writes ranges with '…' (e.g. 'Q-29…Q-36', 'FH-11 … FH-22'), so the range form will occur. Low severity: no DBR ID is cited anywhere yet (grep finds only 'DBR-nnn'), so the fix breaks nothing now.

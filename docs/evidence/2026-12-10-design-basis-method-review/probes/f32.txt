@@ -1,0 +1,46 @@
+===== G-03 guard high real
+PROBLEM: The criteria check only tests that some non-space character follows each 'n label:'. As a result it accepts:
+- empty answers, because the ';' separator itself satisfies \S;
+- the template's '…';
+- answers saying a criterion does NOT hold.
+
+A stricter-reading entry is allowed only when all five hold (method §4). The check never compares Cost with the 3 person-day threshold. It also wrongly rejects '1. Interpretive: yes', which uses the numbering the method itself uses.
+FIX: In tests/lib/basis.ts, add near the top:
+```ts
+/** Method §4 "about 3 person-days"; the owner may change it by a direction recorded in progress.md. */
+export const STRICTER_PD_THRESHOLD = 3;
+```
+Replace lines 152-158 with:
+```ts
+if (basis === "stricter-reading") {
+  const crit = f("Criteria");
+  DBR_CRITERIA.forEach((label, i) => {
+    const m = new RegExp(`(?:^|[;\\s])${i + 1}\\.?\\s+${label}:\\s*([^;]*)`, "i").exec(crit);
+    const ans = (m?.[1] ?? "").trim();
+    if (!ans || /^(?:…|\.\.\.|—|-|n\/a)/i.test(ans)) v.push(`${e.id}: stricter-reading entry does not answer criterion ${i + 1} (${label})`);
+    else if (/^(?:no|nej|fails?|not met|does not hold)\s*(?:$|[.,:(—–-])/i.test(ans)) v.push(`${e.id}: criterion ${i + 1} (${label}) does not hold; use robust-design, practice-lenient or ask (method §3)`);
+  });
+  const pds = [...f("Cost").matchAll(/(\d+(?:[.,]\d+)?)\s*(?:PD|person-days?)\b/gi)].map((m) => Number((m[1] ?? "").replace(",", ".")));
+  if (pds.length === 0) v.push(`${e.id}: Cost gives no person-days`);
+  else if (Math.max(...pds) > STRICTER_PD_THRESHOLD) v.push(`${e.id}: stricter-reading entry costs ${Math.max(...pds)} PD, above the ${STRICTER_PD_THRESHOLD} PD threshold (method §4); use robust-design (step 4)`);
+}
+```
+Results in a scratch copy:
+- The current fixture passes, and so does the line-154 'missing criterion 3' fixture.
+- 'no conflict found' and 'no new data item, 0.5 PD' pass.
+- 'no', empty and '…' answers are flagged.
+- 12 PD is flagged, and so is '0.1 PD recurring; 5 PD one-off'.
+- '1. Interpretive:' passes.
+
+In design-basis.test.ts, add `expect(method.includes("about 3 person-days")).toBe(true)` to the five-criteria test (method line 109), so the constant and the method cannot drift. Add fixtures for 'no', empty, '…', 12 PD, 'no conflict found' (must pass) and '1.' numbering.
+VR: Reproduced. These all return [] for a stricter-reading entry:
+- 'no' answers;
+- empty answers (the ';' satisfies \S);
+- '…';
+- the template Criteria text verbatim;
+- Cost '12 PD'.
+Method §4 allows the basis only when all five criteria hold and the effort is about 3 PD or less. The guard enforces neither.
+
+Rejecting '1. Interpretive:' is only template-format enforcement: the template line 65 uses '1 interpretive:'. Accepting both forms costs nothing.
+
+The reviewer's fix adds false positives. Its negative test /^(?:no|not|fails?|nej)\b/i fires on natural passing answers. I checked 'no conflict found' (criterion 2) and 'no new participant data item, 0.5 PD' (criterion 3, which uses the method's own §4 wording). It also reads only the first PD number, so 'recurring 0.1 PD; 5 PD one-off' would pass.

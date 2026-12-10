@@ -1,0 +1,31 @@
+===== G-04 guard medium real
+PROBLEM: The parser scans the whole register, not only '## Entries', which contradicts its own docstring at line 75. It also recognises an entry only by /^###\s+DBR/. As a result:
+- an entry placed under '## History', '## Index' or '## Entry template' (outside a fence) is accepted once it has an index row;
+- a DBR entry under any other heading form is silently invisible to every check: an h2 or h4 heading, '### Entry DBR-001', or '###DBR-001' with no space.
+
+The tests pass if the index row is also left out.
+FIX: In parseDbrEntries, replace lines 80-88 with:
+```ts
+const lines = text.split("\n");
+const entriesStart = lines.findIndex((l) => /^## Entries\s*$/.test(l));
+if (entriesStart < 0) v.push("register: no ## Entries section");
+let entriesEnd = lines.length;
+for (let j = entriesStart + 1; entriesStart >= 0 && j < lines.length; j++) if (/^## /.test(lines[j] ?? "")) { entriesEnd = j; break; }
+for (let i = 0; i < lines.length; i++) {
+  const line = lines[i] ?? "";
+  if (!/^#{1,6}.*\bDBR-?\d/.test(line)) continue;
+  const m = /^### (DBR-\d{3}) — (\S.*)$/.exec(line);
+  if (!m) { v.push(`line ${i + 1}: malformed entry heading "${line.trim()}" (use "### DBR-nnn — title")`); continue; }
+  if (i < entriesStart || i >= entriesEnd) { v.push(`line ${i + 1}: ${m[1]} sits outside ## Entries`); continue; }
+```
+Keep the rest of the loop as it is. Add fixtures for:
+- an h4 heading;
+- an h2 heading;
+- '### Entry DBR-001 — …';
+- '### **DBR-001** — …';
+- an entry under ## History.
+VR: Reproduced:
+- An entry placed under '## History' after the template returns [] when an index row exists.
+- '#### DBR-001 — x', '## DBR-001 — x', '### Entry DBR-001 — x' and '###DBR-001 — x' produce zero entries and []. Each was an adopted entry with 'Adopted by: Claude Code', so the entry is invisible to every check.
+- '### **DBR-001** — x' is also invisible.
+The docstring at line 75 says '## Entries', but the loop at line 81 scans the whole text. The reviewer's fix is sound. Its broad detector also catches the bold form. The existing malformed-heading fixture (test line 206, 'line 11') still matches.

@@ -1,0 +1,15 @@
+===== G-15 guard low real
+PROBLEM: The index check compares only basis and status. A wrong Title or Plan items cell passes, and a short row gets a misleading 'status differs' message instead of a column-count error. The index is the first thing an inquiry reads.
+FIX: In checkDbrRegister, inside the loop at line 209, after the `if (!row)` block, add:
+```ts
+if (row.length !== 5) v.push(`index: ${e.id} row has ${row.length} cells, expected 5`);
+if (!(row[1] && e.title.startsWith(row[1]))) v.push(`index: ${e.id} title is not the entry title or a prefix of it`);
+const body = `${e.fields.get("Design") ?? ""} ${e.fields.get("Question") ?? ""}`;
+for (const id of (row[4] ?? "").match(/\b(?:REQ-[A-Z]{3}-\d{3}|RDR-\d\d|Q-\d\d|WP\d\d(?:-T\d\d)?)\b/g) ?? []) if (!body.includes(id)) v.push(`index: ${e.id} plan item ${id} is not in the entry`);
+```
+In design-basis.test.ts, change the title cell 't' to 'Keep the consent date' in the index rows at lines 143, 164, 168, 174, 181 and 192. Add fixtures for a wrong title and a 3-cell row.
+VR: Reproduced:
+- An index title 'Totally different title' returns [].
+- The 3-cell row '| DBR-001 | t | stricter-reading |' reports only 'status differs'.
+
+The reviewer's fix would break six existing fixtures. Their index rows use the title 't' (test lines 143, 164, 168, 174, 181, 192), and 'Keep the consent date in the archive export' does not start with 't'. Those fixtures need updating in the same change. Low severity.

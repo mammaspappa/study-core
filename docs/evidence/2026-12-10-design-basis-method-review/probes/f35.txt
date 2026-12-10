@@ -1,0 +1,29 @@
+===== G-06 guard medium real
+PROBLEM: The Evidence check is a substring test for 'evidence/' or 'http(s)://'. It does not check that a named file exists, that a URL carries its retrieval date, or that a verbatim quote is present, all of which method §6 ('Evidence standard') requires. WP00-T11 and REQ-DOC-010 nevertheless claim that the guard checks 'the evidence path or URL'.
+FIX: Extend DbrContext with `exists: (rel: string) => boolean;`.
+- realCtx in design-basis.test.ts line 25: add `exists: (p) => fs.existsSync(path.join(repoRoot, p))`, importing repoRoot from ../lib/trace.ts.
+- Fixture ctx at line 90: add `exists: () => true`.
+
+Replace basis.ts lines 160-163 with:
+```ts
+const evidence = f("Evidence");
+const paths = (evidence.match(/(?:\.\.\/)?(?:docs\/)?evidence\/[^\s;:,"`)<>]+/g) ?? []).map((p) => p.replace(/\.+$/, ""));
+const urls = evidence.match(/https?:\/\/[^\s\/;)>]+\.[^\s;)>]+/g) ?? [];
+if (paths.length + urls.length === 0) v.push(`${e.id}: Evidence names no file under evidence/ and no URL`);
+for (const p of paths) if (!ctx.exists("docs/" + p.replace(/^(?:\.\.\/)?(?:docs\/)?/, ""))) v.push(`${e.id}: Evidence path ${p} does not exist`);
+if (urls.length && !/(?:retrieved|hämtad) \d{4}-\d{2}-\d{2}/i.test(evidence)) v.push(`${e.id}: a URL in Evidence has no retrieval date`);
+if (!/["“”«»]/.test(evidence)) v.push(`${e.id}: Evidence has no verbatim quote`);
+```
+In the fixture at test line 159, expect both 'names no file' and 'has no verbatim quote'. Add fixtures for:
+- 'will be filed under evidence/ later';
+- 'http://x';
+- a URL without a retrieval date;
+- a missing path (a ctx with exists: () => false).
+VR: Reproduced: 'will be filed under evidence/ later' and 'http://x' both return []. The fixture path 'evidence/primary-sources/x.txt' does not exist. Method §6 'Evidence standard' asks for a path or a URL with its retrieval date, plus a verbatim quote, and the template (register line 66) repeats this. The guard checks only for a substring.
+
+One part is overstated. WP00-T11 says the guard checks 'the evidence path or URL', and it does check that one is named. The gap is against method §6, not a false claim.
+
+The reviewer's fix needs three changes:
+- Strip a trailing sentence period from a path. 'evidence/x.txt.' would otherwise fail the existence check.
+- Require a dotted host in a URL, so that 'http://x' still fails.
+- Update the existing fixtures: the ctx needs `exists`, and the line-159 fixture would now also report 'no verbatim quote'.

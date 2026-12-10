@@ -1,0 +1,19 @@
+===== G-08 guard medium real
+PROBLEM: The user asked that 'leaning on practice' be documented, and the method's §3 practice steps rest on it. That practice leg comes from the owner's first direction ('Remember this is a small project …'), which is quoted only in method §2. The decision log (progress.md) does not record it, the method's Binds-to line names only the other two directions, and the guard checks only directions 2 and 3 verbatim. An inquiry tracing the practice basis back to an owner decision finds no dated record in progress.md.
+FIX: In progress.md Issues/decisions, insert this item after the stricter-reading item (after line 155, before '- 2026-12-10 — **Open from the CONSORT-EHEALTH check.**'):
+'- 2026-12-10 — **Owner direction (lean on existing practice).** The owner's words: "Remember this is a small project with a limited budget, some corners might have to be cut, needless debate of regulations need to be avoided. Perhaps answers can be found by looking at what is being done already." Applied through `regulatory/design-basis-method.md` §3 steps 2 and 5 (practice no less strict; lenient practice shown openly) and §3 "Where practice comes from".'
+
+Method line 41: replace with '**The owner's direction on existing practice (2026-12-10, recorded in `../progress.md`).**'.
+
+Method line 8: change the parenthesis to '(owner directions of 2026-12-10: "lean on existing practice", "stricter reading by design" and "document the design basis")'.
+
+In design-basis.test.ts, add:
+```ts
+const DIRECTION_PRACTICE = "Remember this is a small project with a limited budget, some corners might have to be cut, needless debate of regulations need to be avoided. Perhaps answers can be found by looking at what is being done already.";
+```
+At line 69, use `for (const d of [DIRECTION_PRACTICE, DIRECTION_STRICTER, DIRECTION_DOCUMENT])`.
+VR: grep finds 'needless debate' only in design-basis-method.md line 43. progress.md does not record the owner's first direction. The 'leaning on practice' leg, which the user explicitly asked to document, therefore has no dated entry in the decision log. The method's Binds-to line (line 8) names only two directions, and the test (lines 15-18, 69) guards only two.
+
+The reviewer's fix points at the wrong method line. Line 45 is the heading of the stricter-reading direction; renaming it 'on practice' would mislabel that direction. The heading of direction 1 is line 41 ('**The owner's concern (2026-12-10).**').
+
+Placement also needs care. The Issues/decisions items are newest-first: 'document' at line 118, then 'stricter' at line 140. The earliest direction belongs below the stricter-reading item, not above it.

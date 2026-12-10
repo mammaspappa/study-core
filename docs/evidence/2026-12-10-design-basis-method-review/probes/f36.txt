@@ -1,0 +1,40 @@
+===== G-07 guard medium real
+PROBLEM: The status lifecycle is inconsistent in both the guard and the method:
+- `superseded by` requires an owner adoption, so a proposed entry replaced by a refined proposal is wrongly rejected.
+- `withdrawn` needs nothing, so an adopted entry can be withdrawn with no owner record and no reason. That silently undoes an owner decision.
+- Supersession cycles pass.
+- Method §6 names no setter for `relaxed`, `superseded` or `withdrawn` ('Set with the reason'), and playbook §8 lists only adopt and confirm.
+
+An inquiry asking who withdrew or relaxed an entry has no rule to answer from.
+FIX: Method §6 table: replace lines 193-194 with:
+- '| `relaxed` | The owner, by a direction recorded in `../progress.md` that names the DBR ID, after the answer or the controller's request that allows less. The entry records that reference and the design change, and the entry stays. |'
+- '| `superseded by DBR-nnn` or `withdrawn` | Claude Code while the entry is `proposed`; once it is `adopted` or `confirmed`, only the owner, by a direction recorded in `../progress.md` that names the DBR ID. The History field gives the date and the reason. |'
+
+Playbook §8, after line 146, add: '| Relax, supersede or withdraw an adopted DBR entry | Owner, by a direction recorded in `progress.md` that names the DBR IDs | Claude Code records it in the entry's History (design-basis-method §6) |'.
+
+basis.ts: the G-01 `needsAdoption` already exempts a proposed entry that is superseded. After it, add:
+```ts
+const kind = sm?.[2] ? "superseded" : status;
+if (/^(superseded|withdrawn|relaxed)$/.test(kind)) {
+  const hm = new RegExp(`(\\d{4}-\\d{2}-\\d{2}) ${kind}\\b(?: by DBR-\\d{3})?([^;]*)`).exec(f("History"));
+  if (!hm || !/\w/.test(hm[2] ?? "")) v.push(`${e.id}: History has no dated "${kind}" line with its reason`);
+  else if (adoptedBy !== "—" && !ownerDirection(ctx.progress, hm[1] ?? "", e.id, /./)) v.push(`${e.id}: ${kind} after adoption needs an "Owner direction" item in progress.md dated ${hm[1]} naming ${e.id}`);
+}
+```
+In checkDbrRegister, after the entry loop, add:
+```ts
+const next = new Map(entries.flatMap((e) => { const m = /^superseded by (DBR-\d{3})$/.exec((e.fields.get("Status") ?? "").trim()); return m ? [[e.id, m[1] as string] as const] : []; }));
+for (const start of next.keys()) { const seen = new Set([start]); for (let cur = next.get(start); cur; cur = next.get(cur)) { if (seen.has(cur)) { v.push(`${start}: supersession cycle`); break; } seen.add(cur); } }
+```
+Update the fixture at test line 191: add History '2026-12-10 proposed; 2027-01-20 superseded by DBR-009 (narrower question)' and have its ctx progress name DBR-001 on 2027-01-20. Add fixtures for:
+- P2f (must pass);
+- an adopted entry withdrawn with no reason;
+- a cycle.
+VR: Reproduced:
+- A proposed DBR-001 'superseded by DBR-002' with 'Adopted by' — is rejected as needing an owner adoption.
+- An adopted entry set to 'withdrawn' with no reason returns [].
+- A supersession cycle 001→002→001 returns [].
+
+The method §6 table (lines 193-194) names no setter for relaxed, superseded or withdrawn. Playbook §8 has rows only for adopting and confirming. That leaves an inquiry with no rule for who undid an owner decision.
+
+The reviewer's doc rows are sound. Its History regex accepts 'superseded by DBR-002' with no reason. It also never checks for an owner direction when an adopted entry is withdrawn or superseded, though the reviewer's own method row requires one. The existing fixture at test line 191 (History '2026-12-10 proposed') would now also report a History violation.
