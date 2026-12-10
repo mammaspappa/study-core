@@ -1,0 +1,466 @@
+Specifikation
+
+FGS Databas
+(Baserad på SIARD)
+Förvaltningsgemensam
+specifikation (FGS) för
+relationsdatabaser baserad
+på SIARD
+RAFGS6V1.0
+
+Kontakta oss
+Information om arbetet med
+FGS:er
+hittar du på vår webbplats:
+www.riksarkivet.se/fgs-earkiv
+Du kan även kontakta oss via epost: ra-fgs@riksarkivet.se
+
+Juni 2021
+[Skriv här]
+
+1
+
+INNEHÅLLSFÖRTECKNING
+1.
+
+Inledning....................................................................................................................................................... 3
+1.1
+
+Läsanvisning ............................................................................................................................................ 3
+
+2.
+
+Omfattning och avgränsningar ..................................................................................................................... 3
+
+3.
+
+FGS:ens relation till CITS Relational Databases ......................................................................................... 3
+
+4.
+
+SIARD-exporten ........................................................................................................................................... 4
+4.1
+
+5.
+
+Kompletterande information .................................................................................................................... 4
+
+Metadata för SIARD filen ............................................................................................................................. 4
+5.1
+5.2
+
+Tabellförklaringar ..................................................................................................................................... 4
+Generella metadata för SIARD filen ........................................................................................................ 4
+
+2
+
+1. Inledning
+Den här förvaltningsgemensamma specifikationen (FGS) har tagits fram för att möjliggöra
+överföring av information exporterad från en relationsdatabas till andra informationssystem, till earkiv eller för att användas i andra sammanhang.
+FGS Databas (Baserad på SIARD) beskriver användning av standarden SIARD version 2.1
+Det här dokumentet förutsätter att läsaren har förkunskaper om de tekniska metoder och
+standarder som specifikationerna bygger på.
+1.1
+
+Läsanvisning
+
+
+Läs först dokumentet ”Introduktion till förvaltningsgemensamma specifikationer” där det
+finns en allmän översikt över FGS:er och hur de kan användas.
+
+FGS Databas (Baserad på SIARD) består av ett antal dokument som bör läsas i följande ordning:
+1. ”FGS Databas (Baserad på SIARD)” som specificerar användning av standarden SIARD.
+2. ”FGS Databas (Baserad på SIARD) Tillägg som innehåller ytterligare vägledning för att
+använda FGS:en samt utförligare beskrivningar av grundstandarden.
+Information som exporteras i SIARD-format i enlighet med FGS Databas (Baserad på SIARD)
+kan paketeras i ett informationspaket i enlighet med FGS Paketstruktur.
+FGS-dokumenten går att nå via länkar från: https://riksarkivet.se/fgs-earkiv.
+2. Omfattning och avgränsningar
+FGS Databas (Baserad på SIARD) beskriver information och metadata som rör överföringen av en
+relationsdatabas. Den kan användas till att överföra och ställa av information från informationssystem
+för att hanteras oberoende av det ursprungliga systemet eller målsystemet. Den kan också användas
+vid överföringar av information från ett informationssystem direkt till ett e-arkiv eller mellan olika earkiv.
+I det här dokumentet specificeras metadata på databas-nivå, övriga metadata tillhörande SIARDfilen finns i standarden SIARD 2.1. Dataelementen innehåller inte sådan information som gör det
+möjligt att göra en generell informationsåtersökning i överförd information. Eftersom en
+relationsdatabas ofta är så stor så behöver man i efterhand återskapa den för att effektivt kunna
+återsöka i och presentera informationen. Alternativt att man kan visa informationsinnehållet via ett
+gränssnitt som kan hantera exportformatet (SIARD).
+3. FGS:ens relation till CITS Relational Databases
+FGS Databas (Baserad på SIARD) är baserad på och följer det arbete som sker på Europanivå
+gällande arkivering av relationsdatabaser. Det innebär att FGS:en kan komma att utökas och
+kompletteras vartefter att nya versioner av SIARD och E-ARK Content Information Type
+Specification for Relational Databases using SIARD (CITS SIARD) har fastslagits.
+Användningen av CITS SIARD, paketering av SIARD-fil med hjälp av E-ARK CSIP, kan inte
+tillämpas fullt ut vid användande av nuvarande FGS Paketstruktur. Den här FGS:en utgår från att
+senast beslutad FGS Paketstruktur används vid eventuell paketering av ett överföringspaket (SIP).
+
+3
+
+4. SIARD-exporten
+Exporten av en relationsdatabas görs med hjälp ett verktyg i form av någon programvara. Det går
+att använda de verktyg som finns fritt tillgängliga via till exempel byggnadsblocket för e-arkivering
+alternativt kommersiella alternativ eller egenutvecklade programvaror.
+På grund av komplexiteten rekommenderas det inte att man genomför en manuell mappning och
+export av en relationsdatabas. Kompletterande information om hur exporten genomförs finns i
+dokumentet ” FGS Databas (Baserad på SIARD) Tillägg”.
+4.1
+
+Kompletterande information
+
+Vid en export behöver man sammanställa tillkommande och kompletterande information utöver
+själva informationen från relationsdatabasen. Exempelvis dokumentation av användargränssnitt och
+funktioner i det ursprungliga systemet, förklaring till värdelistor som förekommer i databasen eller de
+SQL-frågor som inte följer med vid export. Detta sker enligt leveransöverenskommelsen (submission
+agreement) i varje enskilt fall.
+5. Metadata för SIARD filen
+I det här kapitlet beskrivs den information som dokumenteras på databasnivå. Syftet är att
+underlätta i de fall information behöver tillföras manuellt i samband med att SIARD-filen skapas. Det
+sker vanligtvis via gränssnitten som finns tillgängliga i verktygen.
+5.1
+
+Tabellförklaringar
+
+I de kommande beskrivningarna av element och attribut definierade i denna FGS används ett
+gemensamt tabellformat med följande rubriker:
+Element
+
+Definition
+
+Förklaring
+
+Kard. SIARD
+
+Förklaring till rubriker
+Element:
+
+Anger det namn på svenska som används för elementet
+som används i schemat för element eller attribut.
+
+Definition:
+
+Definierar elementets funktion.
+
+Förklaring:
+
+Innehåller en beskrivning av elementet och ger exempel på
+värden.
+
+Kard.:
+
+Anger objektets kardinalitet, d v s antal möjliga
+förekomster.
+
+SIARD
+
+Visar med hakparanteser hur ”Elementet” placeras i vald
+standard.
+
+SIARD-formatet:
+För uttaget används standarden SIARD.
+5.2
+
+Generella metadata för SIARD filen
+
+Metadata i den här FGS:en är generella metadata på databasnivå och består av både obligatoriska
+och frivilliga element. FGS:en specificerar användande av SIARD standarden. Specifikationen
+4
+
+innehåller inga nya element eller striktare krav för användande av element. Vissa element behöver
+skrivas in manuellt, beroende på valt uttagsverktyg. Flertalet kan i allmänhet genereras med
+automatik av valt uttagsverktyg. Metadata på databasnivå beskrivs i tabellen nedan.
+Element
+Version
+
+Definition
+SIARD-format
+version
+
+Förklaring
+Den version av SIARD som
+används för att definiera uttaget
+
+Kard.
+1
+
+SIARD
+<siardArchive>
+<version>[Vers
+ion]
+
+Databasidentifier Kort
+are
+identifierare för
+databasen
+
+Kort identifierare för databasen
+
+1
+
+<siardArchive>
+<dbname>[Data
+basidentifierare
+]
+
+Beskrivning
+
+Beskrivning av
+databasens
+mening och
+innehåll.
+
+En förklarande text om databasens 0..1
+innehåll och vad den använts till.
+
+<siardArchive>
+<description>[
+Beskrivning]
+
+Uttagsansvarig
+
+Den person som
+har gjort uttaget
+
+Den person eller organisation som 0..1
+genomfört arbetet med att göra
+uttaget.
+
+<siardArchive>
+<archiver>[Utta
+gsansvarig]
+
+Uttagsansvarigs Kontaktinformati Kontaktinformation såsom telefon 0..1
+och/eller e-post till den som
+kontaktinformati on till den
+person som gjort genomförde uttaget.
+on
+uttaget.
+
+<siardArchive>
+<archiverConta
+ct>[Uttagsansva
+rigs
+kontaktinformat
+ion]
+
+Dataägare
+
+Ägaren av
+informationen i
+databasuttaget.
+
+Ägaren av databasen, den
+1
+institution eller person som vid
+uttagstillfället kan ge rättigheterna
+för användandet av informationen
+och är ansvarig för att följa
+dataskyddslagstiftningen.
+
+<siardArchive>
+<dataOwner>[
+Dataägare]
+
+Tidsspann
+
+Tidsspannet för
+datat i uttaget.
+
+Den tidsperiod som datat i uttaget
+omfattar.
+
+<siardArchive>
+<dataOriginTim
+espan>[Tidsspa
+nn]
+
+Lobkatalog
+
+Huvudkatalog
+för Lob-filer
+
+Utgångspunkt för LOB-kataloger, 0..1
+var stora objekt från databasen
+sparas vid SIARD-export.
+
+<siardArchive>
+<lobFolder>[Lo
+bkatalog]
+
+Uttagsprogram
+
+Program som
+skapat SIARDfil
+
+Namn på den programvara som
+har skapat uttaget.
+
+<siardArchive>
+<producerAppli
+cation>[Uttagsp
+rogram]
+
+Exempel:
+“Database Preservation Toolkit
+(version 2.6.5)”
+
+1
+
+0..1
+
+5
+
+Element
+Arkiveringsdatu
+m
+
+Definition
+Datum för när
+uttaget ur
+databasen har
+genomförts
+
+Förklaring
+Kard.
+Det datum som uttaget
+1
+genomförders på formatet ÅÅÅÅMM-DD HH:MM (UTC+2) Där
+sista delen anger tidszon i
+förhållande till UTC.
+
+SIARD
+<siardArchive>
+<archivalDate>
+[Arkiveringsdat
+um]
+
+Kontrollsumma
+
+Kontrollsumma
+för Contentkatalogen
+
+Kontrollsumma för katalogen
+Content med innehåll från
+databasen.
+
+0..1
+
+<siardArchive>
+<messageDiges
+t>[Kontrollsum
+ma]
+
+Klientmaskin
+
+Arbetsmaskin
+
+Namnet på den maskin som
+uttaget är genomförd på
+
+0..1
+
+<siardArchive>
+<clientMachine
+>[Klientmaskin
+]
+
+Databasprodukt
+
+Ursprunglig
+databasprodukt
+
+Den databashanterare som uttaget
+skedde ifrån och dess version
+
+0..1
+
+<siardArchive>
+<databaseProdu
+ct>[Databaspro
+dukt]
+
+Anslutningsinfor Anslutningsinfor Anslutningssträng för att
+mation
+mation till
+genomföra uttaget.Kan innehålla
+databasinstansen server, port och
+användarinformation för
+inloggning mot databasinstansen
+som uttaget ska genomföras mot.
+
+0..1
+
+<siardArchive>
+<connection>[
+Anslutningsinfo
+rmation]
+
+Verktygsanvänd
+are
+
+SIARDAnvändaren som använder
+databasanvändar verktyget som skapar SIARDen
+filen
+
+0..1
+
+<siardArchive>
+<databaseUser>
+[Verktygsanvän
+dare]
+
+Tabellscheman
+
+Beskrivning över Beskrivning av de olika
+kolumnerna
+kolumnerna i de ingående
+tabellerna i exporten
+
+1
+
+<siardArchive>
+<schemas>[Tab
+ellscheman]
+
+Databasanvändar Namn och
+e
+beskrivning av
+användare
+
+Lista de databasanvändare från
+databasen
+
+1
+
+<siardArchive>
+<users>[Databa
+sanvändare]
+
+Databasroller
+
+Rollbeskrivning för
+databasanvändarna
+
+0..1
+
+<siardArchive>
+<roles>[Databa
+sroller]
+
+0..1
+
+<siardArchive>
+<privileges>[D
+atabasprivilegie
+r]
+
+Beskrivning av
+roller
+
+Databasprivilegi Användarprivile Beskrivning av privilegier för
+er
+gier
+användare och deras roller
+
+6
+
+

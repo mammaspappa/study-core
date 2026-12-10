@@ -1,0 +1,2037 @@
+Specifikation
+
+FGS Paketstruktur
+
+Förvaltningsgemensam
+specifikation (FGS) för
+paketstruktur för e-arkiv
+RAFGS1V1.2
+
+Kontakta oss
+Information om arbetet med FGS:er
+hittar du på vår webbplats:
+www.riksarkivet.se/fgs-earkiv
+Du kan även kontakta oss via e-post:
+ra-fgs@riksarkivet.se
+
+Oktober 2017
+
+1
+
+INNEHÅLLSFÖRTECKNING
+1.
+
+Inledning....................................................................................................................................................... 3
+1.1
+
+Läsanvisning............................................................................................................................................ 3
+
+2.
+
+Omfattning och avgränsningar..................................................................................................................... 3
+
+3.
+
+Paketstruktur och metadata för överföring till e-arkiv .................................................................................. 3
+3.1 Definition av ett överföringspaket (en SIP) enligt FGS Paketstruktur ..................................................... 4
+3.1.1 Konventioner för namn på filer och filkataloger .............................................................................. 4
+3.1.2 Paketering av överföringen ............................................................................................................. 5
+3.1.2.1
+Exempel på namngivningskonvention.................................................................................... 5
+3.1.3 Katalogstruktur................................................................................................................................ 5
+3.2 Metadata för informations paket (IP) ....................................................................................................... 5
+3.2.1 Generella metadata för överföringspaket ....................................................................................... 6
+3.2.2 Ytterligare metadata för överföringpaket ...................................................................................... 17
+3.2.3 Kommentarer ................................................................................................................................ 17
+3.2.4 Metadata för filer refererade i filen sip.xml.................................................................................... 17
+3.2.5 Metadata i PREMIS-format ........................................................................................................... 21
+3.2.6 Arkivredovisning i EAD och EAC-CPF-format .............................................................................. 22
+3.2.7 Andra metadatastandarder ........................................................................................................... 23
+3.2.8 Användning av StructMap............................................................................................................. 23
+
+2
+
+1. Inledning
+Denna förvaltningsgemensamma specifikation (FGS) har tillkommit för att möjliggöra överföring
+av arkivinformation till ett e-arkiv, med detta innefattas att denna FGS kan användas för överföring
+mellan e-arkiv alternativt direkt från ett informationssystem till ett e-arkiv. Denna FGS beskriver hur
+en överföring till ett e-arkiv ska paketeras och vad den som paket ska ha för metadata. FGS:en består
+av tekniska specifikationer gällande struktur och metadatainnehåll. Detta dokument förutsätter att
+läsaren har kunskaper om de tekniska metoder och standarder1 som specifikationen bygger på.
+1.1
+
+Läsanvisning
+•
+
+Läs först ”Introduktion till förvaltningsgemensamma specifikationer” för en allmän översikt
+över FGS:erna och hur dessa kan användas samt de standarder som används.
+I den tillhörande METS-profilen CommonSpecificationSwedenPackageProfile.xml med exempel
+definieras samtliga dataelement för utbytesformatet. Filer skapade enligt METS-profilen
+CommonSpecificationSwedenPackageProfile.xml valideras med hjälp av schemat
+CSPackageMETS.xsd samt CSPackageExtensionMETS.xsd. Dessa XML och XML-scheman går att
+nå via länkar från http://riksarkivet.se/fgs-earkiv
+2. Omfattning och avgränsningar
+Denna FGS beskriver paketstrukturen och metadata som rör överföringen. Det ska vara möjligt att
+ställa av information från informationssystem och föra över informationen till ett e-arkiv. Det ska
+också vara möjligt att föra över information från ett e-arkiv till ett annat e-arkiv eller från ett
+informationssystem direkt till ett e-arkiv.
+De viktigaste OAIS-förkortningarna som används vid definitionen av dataelementen i denna FGSspecifikation rör de olika informationspaket som definierats i OAIS. Dessa är SIP (överföringspaket),
+AIP (arkivpaket) och DIP (utlämningspaket).
+För en närmare bakgrundsbeskrivning och konceptuell modell, se dokumentet ”Introduktion till
+förvaltningsgemensamma specifikationer (FGS)”.
+De dataelement som definieras i denna FGS ska användas för överföring, bevarande och
+återsökning av specifika informationspaket. Dataelementen innehåller dock inte sådan information att
+det går att göra en generell informationsåtersökning i överförd information. Återsökning av
+information i ett e-arkiv sker normalt med hjälp av de metadata som definierats i de FGS:er som
+specificerar respektive informationstyp. Dataelementen som definieras i denna FGS kan även
+användas för skapande av lagringspaket (AIP) samt utleveranspaket (DIP).
+3. Paketstruktur och metadata för överföring till e-arkiv
+Detta kapitel beskriver hur ett informationspaket för överföring är strukturerat och vad det ska, bör
+och kan innehålla för information. De beskrivningar som följer i detta kapitel ges för ett
+överföringspaket (en SIP) men kan även användas för lagringspaket (AIP) samt utleveranspaket
+(DIP). Vid användande av FGS:en för en aip/AIP eller dip/DIP ersätts sip/SIP alltid med aip/AIP
+eller dip/DIP i kommande avsnitt i tillämpliga delar i den egna implementationen. Samma konvention
+gäller för begreppet överföring som kan ersättas med lagring respektive utleverans.
+
+1 Som exempel på standarder kan METS samt OAIS nämnas
+
+3
+
+3.1
+
+Definition av ett överföringspaket (en SIP) enligt FGS Paketstruktur
+
+Överföringar till e-arkiv sker i form av överföringspaket, kallade Submission Information
+Packages (SIP) i OAIS modellen.
+För en SIP gäller följande:
+• Denna FGS använder de-facto standarden METS2 för att beskriva paket.
+• En SIP ska alltid beskrivas med en XML-fil med namnet ”sip.xml”, ”mets.xml” eller
+”info.xml” vilken innehåller generell metadata som beskriver SIP:en enligt denna FGSspecifikation. Dessa metadata beskrivs i avsnittet ”3.2 Metadata för informations paket”.
+Namnet på filen bestäms i leveransöverenskommelsen; i denna text används genomgående
+namnet ”sip.xml”.
+• Filen ”sip.xml” ska ligga i roten av katalogstrukturen inom SIP-paketet.
+• En SIP ska innehålla en och endast en informationstyp.
+• En SIP ska tillhöra en och endast en leveransöverenskommelse.
+• En SIP kan innehålla en eller flera datafiler samt kataloger vilka refereras i ”sip.xml”. I sin
+enklaste form kan en SIP endast bestå av filen ”sip.xml” innehållande inbäddad metadata.
+• En SIP innehåller en komplett lista över samtliga filer som ingår i paketet. Referens till filerna
+sker med fullständig sökväg utgående från rotkatalogen.
+• En SIP kan innehålla stora eller små datamängder beroende på vad som är lämpligt. I
+leveransöverenskommelsen definieras vad som ska konstituera en SIP för en överföring.
+• Denna FGS definierar ingen maximal fysisk storlek på en SIP. Eventuella sådana
+begränsningar beskrivs i leveransöverenskommelsen.
+3.1.1
+
+Konventioner för namn på filer och filkataloger
+
+En SIP innehåller referenser till filer, och eventuellt filkataloger, och dessa ska ges namn senast i
+samband med att SIP:en skapas.
+•
+•
+•
+•
+•
+
+Namn på filer och filkataloger får endast innehålla följande tecken:
+a..z, A..Z, 0..9, ”-” och ”_”. Några andra tecken får inte användas.
+Som skiljetecken till filnamnsändelse används ”.”. Några andra tecken får inte användas.
+Filnamnsändelser ska användas och vara de vedertagna för respektive filformat, exempelvis
+”.pdf” för PDF-filer och ”.xml” för XML-filer.
+Namn på filkataloger ska vara utan ändelse.
+Dubbla filnamnsändelser ska undvikas.
+
+Om en organisation använt svenska tecken i sina filnamn så måste filnamnen ändras senast i
+samband med överföringen. Det ursprungliga filnamnet kan sparas i ett fält enligt
+dataelementtabellen. Filnamn där svenska tecken ersatts av sina motsvarigheter ”utan ringar och
+prickar” är en accepterad lösning. Det är möjligt att använda andra alternativ för ersättning av
+svenska tecken. I leveransöverenskommelsen beskrivs hanteringen av svenska tecken.
+Observera att namngivningen av filer och filkataloger förutsätts vara skiftlägeskänsliga (case
+sensitive), dvs. namn på filer och mappar som ingår i överföringen måste överensstämma exakt vad
+gäller användandet av versaler och gemener.
+
+2 Standard som används för att beskriva digitala informationspaket. http://www.loc.gov/standards/mets
+
+4
+
+3.1.2
+
+Paketering av överföringen
+
+En SIP ska kunna paketeras antingen med tar-formatet eller med ZIP-formatet. Det finns inget i
+denna FGS som hindrar att paketet i sin enklaste form endast är en fil- och mappstruktur eller en
+referens till filer som mottagaren hämtar via ett http- eller https- eller sftp- eller ftpprotokoll. Hur
+paketeringen och överföringen sker ska överenskommas och dokumenteras i
+leveransöverenskommelsen.
+Filnamnet för den paketerade filen ska följa den filnamnskonvention som beskrivits i stycke 3.1.1.
+Förutom dessa generella regler krävs det också för att skapa unikt identifierbara paket att en specifik
+namngivningskonvention används även för själva paketfilen. Hur namngivningen av paketfilen sker
+överenskoms och dokumenteras i leveransöverenskommelsen.
+För att skapa unika filnamn kan man använda en namngivning baserad på att en UUID eller en
+GUID anges eller att man tar fram en namngivningskonvention. Ett exempel på en
+namngivningskonvention presenteras nedan.
+3.1.2.1 Exempel på namngivningskonvention
+Denna exempel namngivningskonvention använder de definierade dataelementen i ”FGS
+Paketstruktur” enligt beskrivningen nedan. (Dataelementens namn är givna inom hakparenteser.)
+[Arkivbildarens namn][Informationssystemets namn][Datum och tid].zip (eller .tar)
+I de fall paketet ingår som en del i en överföring bestående av flera paket förutsätts att filerna kan
+skiljas åt genom att sekunder anges i [Datum och tid].
+Mellanslag ska tas bort och varje nytt ord markeras med att första bokstaven är versal.
+Ett exempel på ett filnamn enligt denna namngivningskonvention är:
+RiksmyndighetenPersonalsystemet-RMPS2012-03-31T10-15-26.zip
+3.1.3
+
+Katalogstruktur
+
+En SIP bör organiseras med en katalogstruktur som specificeras och överenskoms i
+leveransöverenskommelsen.
+3.2
+
+Metadata för informations paket (IP)
+
+I de kommande beskrivningarna av element och attribut definierade i denna FGS används ett
+gemensamt tabellformat med följande rubriker:
+Element
+
+Definition
+
+Förklaring till rubriker
+Element:
+Definition:
+Förklaring:
+Kard.:
+METS:
+
+Förklaring
+
+Kard.
+
+METS
+
+Anger det namn på svenska som används för elementet
+som används i schemat för element eller attribut.
+Definierar elementets funktion.
+Innehåller en beskrivning av elementet och ger exempel på
+värden.
+Anger objektets kardinalitet, d v s antal möjliga
+förekomster.
+Anger vilket element enligt standarden METS som
+används. Detta uttrycks med XML-syntax.
+Inom hakparenteser anges var värdet placeras.
+
+5
+
+METS-formatet:
+I profilen specificeras förutom de dataelement som beskrivs i dataelementtabellen även element
+och attribut som till exempel identifiering av elementen som används av standarden för att kunna
+göra interna referenser i dokumentet, dessa element krävs inte för att beskriva informationen som
+överförs och beskrivs därför inte i denna text. Dessa id-n för identifiering i dokumentet är av typen
+XML-ID vilket medför att dessa inte får innehålla vissa tecken eller inledas med siffror, i profilen
+uttrycks rekommendationen att dessa id-n inleds med teckensträngen ”ID” följt av det valda id-et
+förslagsvis ett UUID eller GUID.
+Ordlistor:
+I tabellerna med dataelement avsedda för FGS:en hänvisas det i vissa fall till ordlistor. Dessa
+ordlistors innehåll redovisas inte i FGS:en. Namnet på ordlistan finns angivet i dataelements
+beskrivning och en beskrivning av ordlistan och alla dess värden finns i METS-profilen i dess sektion
+för ordlistor samt i dokumentet ”FGS Paketstruktur tillägg”.
+3.2.1
+
+Generella metadata för överföringspaket
+
+Generella metadata för ett överföringspaket anges i form av ett antal dataelement som ska ingå i
+filen ”sip.xml” som medföljer varje överföringspaket. Metadata i denna FGS är generella för samtliga
+informationstyper och består av både obligatoriska och frivilliga dataelement. Dessa beskrivs i
+dataelementtabellen nedan.
+Element
+Identitet
+
+Identitet METSdokument
+
+Beskrivning
+
+Definition
+Identifiering av
+paketet.
+
+Identitet för
+METSdokumentet.
+
+Beskrivning av
+paketet.
+
+Förklaring
+Kard.
+1
+En kod som unikt identifierar
+SIP:en. En UUID eller GUID kan
+användas för att skapa globalt
+unika identiteter. Identiteten inleds
+med att den valda typen av
+identifierare placeras först följt av
+ett kolon och därefter den UUID
+eller GUID som räknats fram.
+Exempel:
+“UUID:550e8400-e29b-41d4a716-446655440004”
+En identifierare av själva METSdokumentet. Rekommendationen
+är att använda filens namn, men
+andra regler kan gälla enligt
+leveransöverenskommelsen.
+Exempel:
+”sip.xml”
+En kort text som beskriver vad
+paketet innehåller.
+
+METS
+<mets
+OBJID=”[Identit
+et]”
+
+0..1
+
+<mets><metsHdr
+><metsDocumen
+tID>”[Identitet
+METSdokument]”
+
+0..1
+
+<mets
+LABEL=”[Beskr
+ivning]”
+
+Exempel:
+”Example of SIP for delivery of
+personnel information”
+
+6
+
+Element
+Pakettyp
+
+Profil
+
+Datum och tid
+
+Status
+
+Definition
+AIP/SIP/DIP
+
+Profilnamn.
+
+Tidpunkten när
+paketet skapats.
+
+Paketet och
+METSdokumentets
+status.
+
+Förklaring
+Kard.
+Anger var i OAIS-modellen detta 1
+paket hör hemma. I
+överföringspaket sätts värdet alltid
+till ”SIP” Enligt ordlista
+vcOAISSTATUS.
+Exempel:
+”SIP”
+Anger vilken profil för METS som 1
+använts för att beskriva paketet
+och tillika FGS. Namnet ska
+innehålla versionsnummer, vilket
+kan ske genom att detta är
+inkluderat i sökvägen till profilen.
+Exempel:
+”http://xml.ra.se/earkiv/METS/version1/NationalArc
+hiveSwedenPackageProfile.xml”
+1
+Datum och tid för paketet enligt
+XML-standard för tidsangivelser.
+Denna tidsangivelse anger när
+SIP:en och filen ”sip.xml” skapats.
+Exempel:
+”2012-04-26T12:45:00+01:00”
+0..1
+Här är det möjligt att ange status
+för ett paket, exempelvis
+”SUPPLEMENT” och
+”REPLACEMENT”. Enligt
+standarden gäller elementet
+METS-dokumentets status vilket
+med avseende på att det överförs
+tillsammans med informationen i
+ett paket innebär att det i denna
+användning även gäller paketets
+status. Möjliga värden i detta
+dataelement definieras i en ordlista
+i METS-profilen. Enligt ordlista
+vcRECORDSTATUS.
+
+METS
+<mets><metsHdr
+ext:OAISSTATU
+S=”[Pakettyp]”
+
+<mets
+PROFILE=”[Pro
+fil]”
+
+<mets><metsHdr
+CREATEDATE
+=”[Datum och
+tid]”
+
+<mets><metsHdr
+RECORDSTAT
+US=”[Status]”
+
+Exempel:
+”NEW”
+
+7
+
+Element
+Informationstyp
+
+Definition
+Den
+informationstyp
+som paketet
+tillhör.
+
+Förklaring
+Kard.
+Här anges vilken informationstyp 1
+den överförda informationen
+tillhör. En SIP kan tillhöra en och
+endast en informationstyp. Möjliga
+värden i detta dataelement
+definieras i en ordlista i METSprofilen. Enligt ordlista
+vcCONTENTTYPE.
+
+METS
+<mets
+TYPE=”[Informa
+tionstyp]”
+
+Exempel:
+”ERMS”
+Exempel:
+”Personnel”
+Informationstyps Informationstyps Namn eller referens till det
+specifikation
+specifikation för dokument som utgör den aktuella
+informationstyp. informationstypsspecifikationen
+för informationstypen.
+
+0..1
+
+Exempel:
+FGS Personal, version 1
+Exempel:
+”http://deliveryspecification.kb.se/
+digitisation/DD/newsissue/1_0/”
+1
+LeveransBeteckning och Här anges en beteckning
+(exempelvis diarienummer och
+överenskommels tidpunkt för
+handlingsnummer) samt en
+e
+upprättande av
+tidsangivelse för den
+den leveransöverenskommels leveransöverenskommelse som
+SIP:en tillhör. Beteckning och
+e som en SIP
+tidsangivelse anges åtskilda av
+tillhör.
+semikolon alternativt som en URI.
+Detta dataelement motsvarar
+”Submission agreement” i OAIS.
+
+<mets
+ext:CONTENTT
+YPESPECIFICA
+TION=”[Informa
+tionstypsspecifik
+ation]”
+
+<mets><metsHdr
+><altrecordID
+TYPE=”SUBMI
+SSIONAGREE
+MENT”>[Levera
+nsöverenskomme
+lse]
+
+Exempel:
+RA 13-2011/5329; 2012-04-12
+Exempel:
+”http://submissionagreement.kb.se
+/dnr331-1144-2011/20120711/”
+
+8
+
+Element
+Avtalsform
+
+Definition
+Typ av avtal för
+en överföring
+
+Förklaring
+Kard.
+Ett avtal kan vara i olika former. I 0..1
+elementet specificeras formen.
+Möjliga värden i detta dataelement
+definieras i en ordlista i METSprofilen. Enligt ordlista
+vcAGREEMENTFORM.
+
+METS
+<mets><metsHdr
+ext:AGREEMEN
+TFORM=”[Avtal
+sform]”
+
+Exempel:
+”AGREEMENT”
+
+Systemtyp
+
+Exempel:
+”GIFT”
+Den systemtyp
+Här anges vilken systemtyp IP:en
+tillhör. I vissa fall kan
+som
+informationspake informationstypen och
+tet tillhör.
+systemtypen skilja sig åt.
+
+0..1
+
+<mets
+ext:SYSTEMTY
+PE=”[Systemtyp]
+”
+
+Exempel:
+”Noark 3”
+Exempel:
+”Noark 5”
+0..*
+Tidigare
+Beteckning och Informationen kan ha flyttats
+tidpunkt för
+mellan olika e-arkiv. Det är då
+Leveransöverenskommels tidigare leverans- viktigt att även bevara information
+överenskommels om tidigare
+e
+leveransöverenskommelser.
+e för
+informationen
+när sådan finnes. Exempel:
+”FM 12-2387/12726, 2007-09-19”
+0..1
+Överföring
+Anger överföring Det ska vara möjligt att ange en
+viss överföring, med namn eller
+inom en
+nummer, inom en
+leveransöverenskommels leveransöverenskommelse.
+Motsvarar ”Data Submission
+e.
+Session” i OAIS.
+Exempel:
+”Submission, 2012-04-15 15:00”
+Ordningsnummer Ett löpnummer
+Det kan finnas anledning att löp0..1
+inom överföring för paket inom en numrera paket inom en överföring.
+överföring.
+Exempel:
+”SIP Number 2938”
+
+<mets><metsHdr
+><altrecordID
+TYPE=”PREVI
+OUSSUBMISSI
+ONAGREEMEN
+T”>[Tidigare
+Leveransöverens
+kommelse]
+<mets
+ext:DATASUB
+MISSIONSESSI
+ON=”[Överförin
+g]”
+
+<mets
+ext:PACKAGEN
+UMBER=”[Ordn
+ingsnummer
+inom
+överföring]”
+
+9
+
+Element
+Arkivets
+referenskod
+
+Arkivets namn
+
+Tidigare
+Referenskod
+
+Gallring
+
+Definition
+Referenskod i
+arkivredovisningen.
+
+Förklaring
+Kard.
+Det ska vara möjligt att ange
+0..1
+arkivets referenskod enligt
+arkivredovisningen för det
+överförda paketet. Om man i fältet
+väljer att ange referenskod enligt
+hierarkisk arkivredovisning eller
+enligt strukturenhetsreferenskod,
+handlingsslagsreferenskod,
+förvaringsenhetsreferenskod från
+den verksamhetsbaserade
+arkivredovisningen
+överenskommes i
+leveransöverenskommelsen. Det är
+även möjligt att ange
+kombinationer av de sistnämnda
+genom att använda ett
+överenskommet skiljetecken till
+exempel ”,”.
+
+Exempel:
+”SE/RA/123456/24/P”
+Arkivets namn i Det ska vara möjligt att ange
+arkivredovisning arkivets namn enligt
+arkivredovisningen för det
+en.
+levererade paketet.
+
+Tidigare
+referenskod i
+arkivredovisningen.
+
+Anger om
+paketets
+innehåller
+information som
+kan gallras eller
+inte.
+
+0..1
+
+Exempel:
+”Originaltraktater med
+främmande makter (traktater)”
+Informationen kan ha flyttats
+0..*
+mellan olika e-arkiv. Det är då
+viktigt att även bevara information
+om tidigare referenskoder.
+Exempel:
+”SE/FM/123/123.1/123.1.3”
+Det är möjligt att ange om paketet 0..1
+innehåller gallringsbar information
+eller ej. Gallring för enskilda
+arkivobjekt eller filer sätts i den
+informationstypsspecifika XMLfilen. En värdelista för detta
+dataelement definieras i METSprofilen. Enligt ordlista
+vcAPPRAISAL.
+
+METS
+<mets><metsHdr
+><altrecordID
+TYPE=”REFER
+ENCECODE”>[
+Arkivets
+referenskod]
+
+<mets
+ext:ARCHIVAL
+NAME=”[Arkive
+ts namn]”
+
+<mets><metsHdr
+><altrecordID
+TYPE=”PREVI
+OUSREFEREN
+CECODE”>[Tidi
+gare referenskod]
+<mets
+ext:APPRAISAL
+=”[Gallring]”
+
+Exempel:
+”Yes”
+
+10
+
+Element
+Sekretess
+
+Startdatum
+
+Slutdatum
+
+Definition
+Anger om
+paketet
+innehåller
+information som
+kan omfattas av
+sekretess eller
+personuppgiftsla
+gen.
+
+Startdatum för
+den överförda
+informationen.
+
+Slutdatum för
+den överförda
+informationen.
+
+Förklaring
+Kard.
+Det är möjligt att ange om paketet 0..1
+innehåller information som kan
+omfattas av sekretess. Sekretess
+för enskilda arkivobjekt eller filer
+sätts i den
+informationstypsspecifika XMLfilen eller i arkivredovisningen.
+Möjliga värden i detta dataelement
+definieras i en ordlista i METSprofilen. Enligt ordlista
+vcACCESSRESTRICT.
+Exempel:
+”Secrecy”
+Datum när den tidigaste
+informationen i överföringen
+skapades i källsystemet. Enligt
+XML-standard för att ange datum.
+Exempel:
+”1995-01-01”
+Datum när den senaste
+informationen i överföringen
+skapades i källsystemet. Enligt
+XML-standard för att ange datum.
+
+METS
+<mets
+ext:ACCESSRE
+STRICT=”[Sekre
+tess]”
+
+0..1
+
+<mets
+ext:STARTDAT
+E=”[Startdatum]
+”
+
+0..1
+
+<mets
+ext:ENDDATE=
+”[Slutdatum]”
+
+Exempel:
+”2001-01-01”
+0..1
+Informationsklas Informationsklas Här anges den högsta
+s
+sning för paketet förekommande
+som helhet.
+informationsklassen enligt
+leverantörens klassificering av den
+levererade informationen. För mer
+information om
+informationsklassning hänvisas till
+”Introduktion till
+Förvaltningsgemensamma
+specifikationer”.
+
+<mets
+ext:INFORMATI
+ONCLASS=”[
+Informationsklas
+s]”
+
+Exempel:
+”Klass 5”
+
+11
+
+Element
+Arkivbildare
+Namn
+
+Definition
+Namn på
+arkivbildaren.
+
+Förklaring
+Namn på arkivbildaren.
+Arkivbildaren är den organisation
+som har skapat arkivmaterialet.
+
+Kard.
+1
+
+Exempel:
+”Förslagsmyndigheten”
+
+Arkivbildare
+Identitetskod
+
+System
+Namn
+
+System
+Version
+
+En unik
+identitetskod för
+arkivbildaren.
+
+Namn på det
+system ur vilket
+överföringens
+filer är
+exporterade.
+
+Version för det
+system ur vilket
+överföringens
+filer är
+exporterade.
+
+Identifiering med unik
+identitetskod för arkivbildare.
+Koden föregås av ett prefix som
+anger typ av identitetskod,
+exempelvis VAT. Enligt ordlista
+vcTypeOfIdentificationCode.
+
+1
+
+Exempel:
+”VAT:SE201345098701”
+Talar om vilket system som filerna 1
+har exporterats ur, tex ”W3D3”.
+Om systemet är ett kommersiellt
+system avses produktnamnet. Om
+systemet är egenutvecklat avses
+det vedertagna systemnamnet inom
+organisationen. För de fall där det
+inte finns ett givet systemnamn
+anges i stället en förklarande text.
+(Värde på OTHERTYPE enligt
+vcOTHERTYPE.)
+Exempel:
+”Personalsystemet Personalen”
+Talar om version för det system
+som filerna har exporterats ur.
+(Värde på OTHERTYPE enligt
+vcOTHERTYPE.)
+Exempel:
+”5.0.34”
+
+0..1
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”ARCHI
+VIST”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Arkivbil
+dare Namn]
+<mets><metsHdr
+><agent
+ROLE=”ARCHI
+VIST”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Arkivbild
+are Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”ARCHI
+VIST”
+TYPE=”OTHER
+”
+OTHERTYPE=
+“SOFTWARE”>
+<name>[System
+Namn]
+
+<mets><metsHdr
+><agent
+ROLE=”ARCHI
+VIST”
+TYPE=”OTHER
+”
+OTHERTYPE=
+“SOFTWARE”>
+<note>[System
+Version]
+
+12
+
+Element
+Levererande
+organisation
+Namn
+
+Levererande
+organisation
+Identitetskod
+
+Definition
+Namn på den
+organisation som
+levererat SIP:en
+till e-arkivet.
+
+En unik
+identitetskod för
+levererande
+organisation.
+
+Förklaring
+Kard.
+Namn på den organisation som
+1
+levererat SIP:en till e-arkivet.
+Denna organisation är ofta identisk
+med den som anges som
+arkivbildare. Det skiljer sig i de
+fall där en myndighet övertagit en
+annan myndighets arkiv. Inom
+kommuner kan detta fält ange en
+förvaltning inom kommunen.
+För utökad granularitet vid
+beskrivning av ”Levererande
+organisation” används detta fält i
+kombination med fälten
+”Producerande organisation” och
+”Avsändande organisation”.
+Exempel:
+”Förslagsmyndigheten, Personal”
+Identifiering med unik
+0..1
+identitetskod för levererande
+organisation. Koden föregås av ett
+prefix som anger typ av
+identitetskod. Enligt ordlista
+vcTypeOfIdentificationCode.
+Exempel:
+”HSA:SE2098109810-AF87”
+
+Producerande
+organisation
+Namn
+
+Namn på den
+organisation som
+skapat den SIP
+som levereras till
+e-arkivet.
+
+Namn på den organisation som
+0..1
+skapat den SIP som levereras till earkivet. Detta fält används för att
+utöka informationen som anges i
+fältet ”Levererande organisation”.
+Exempel:
+”Förslagsmyndigheten,
+arkivfunktionen”
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Leverer
+ande organisation
+Namn]
+
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Leverera
+nde organisation
+Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”OTHER
+”
+OTHERROLE=”
+PRODUCER”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Produce
+rande
+organisation
+Namn]
+
+13
+
+Element
+Producerande
+organisation
+Identitetskod
+
+Definition
+En unik
+identitetskod för
+producerande
+organisation.
+
+Förklaring
+Identifiering med unik
+identitetskod för producerande
+organisation. Koden föregås av ett
+prefix som anger typ av
+identitetskod. Enligt ordlista
+vcTypeOfIdentificationCode.
+
+Kard.
+0..1
+
+Exempel:
+”HSA:SE2098109810-AF87”
+
+Avsändande
+organisation
+Namn
+
+Namn på den
+organisation som
+är avsändare till
+den SIP som
+levereras till earkivet.
+
+Namn på den organisation som är
+avsändare till den SIP som
+levereras till e-arkivet. Detta fält
+används för att utöka
+informationen som anges i fältet
+”Levererande organisation”.
+
+0..1
+
+Exempel:
+”Förslagsmyndigheten,
+servicefunktionen”
+
+Avsändande
+organisation
+Identitetskod
+
+En unik
+identitetskod för
+avsändande
+organisation.
+
+Identifiering med unik
+identitetskod för avsändande
+organisation. Koden föregås av ett
+prefix som anger typ av
+identitetskod. Enligt ordlista
+vcTypeOfIdentificationCode.
+
+0..1
+
+Exempel:
+”HSA:SE2098109810-AF87”
+
+Informationsägan Namn på den
+de organisation
+organisation som
+Namn
+är
+informationsägar
+e till
+informationen
+ingående i den
+levererade
+SIP:en.
+
+Namn på den organisation som är
+informationsägare till
+informationen ingående i den
+levererade SIP:en.
+Exempel:
+”Förslagsmyndigheten,
+Juridikavdelningen”
+
+0..1
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”OTHER
+”
+OTHERROLE=”
+PRODUCER”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Producer
+ande organisation
+Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”OTHER
+”
+OTHERROLE=”
+SUBMITTER”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Avsänd
+ande organisation
+Namn]
+<mets><metsHdr
+><agent
+ROLE=”OTHER
+”
+OTHERROLE=”
+SUBMITTER”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Avsända
+nde organisation
+Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”IPOWN
+ER”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Informa
+tionsägande
+organisation
+Namn]
+
+14
+
+Element
+Definition
+Förklaring
+Informationsägan En unik
+Identifiering med unik
+de organisation
+identitetskod för identitetskod för
+Identitetskod
+informationsägan informationsägande organisation.
+de organisation. Koden föregås av ett prefix som
+anger typ av identitetskod. Enligt
+ordlista
+vcTypeOfIdentificationCode.
+
+Kard.
+0..1
+
+Exempel:
+”HSA:SE2098109810-AF87”
+Konsult
+Namn
+
+Konsult
+Identitetskod
+
+Levererande
+System
+Namn
+
+Namn på
+konsultföretag
+som varit
+behjälplig med
+skapandet av
+SIP:en.
+
+En unik
+identitetskod för
+konsultföretag.
+
+Namn på det
+system som
+skapat SIP:en
+
+Ibland kan en organisation behöva 0..*
+ta hjälp av ett eller flera företag
+eller servicebyråer för att skapa en
+SIP. Även andra myndigheter kan
+vara behjälpliga i detta avseende.
+De företag eller organisationer som
+anlitats anges i detta dataelement.
+Flera konsultföretag kan anges
+genom att hela elementet ”agent”
+upprepas.
+Exempel:
+”Konsultbolaget AB”
+Identifiering med unik
+0..*
+identitetskod för konsultföretaget
+eller service-byrån. Koden föregås
+av ett prefix som anger typ av
+identitetskod. Enligt ordlista
+vcTypeOfIdentificationCode.
+Exempel:
+”VAT:SE999999999901”
+Det kan finnas behov av att
+identifiera det system som skapat
+själva SIP:en och som genererat
+filen sip.xml.
+(Värde på OTHERTYPE enligt
+vcOTHERTYPE.)
+Exempel:
+”Packageprogram Packager”
+
+0..1
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”IPOWN
+ER”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Informati
+onsägande
+organisation
+Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”EDITO
+R”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Konsult
+Namn]
+
+<mets><metsHdr
+><agent
+ROLE=”EDITO
+R”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Konsult
+Identitetskod]
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=”OTHER
+”
+OTHERTYPE=
+“SOFTWARE”>
+<name>[Leverer
+ande System
+Namn]
+
+15
+
+Element
+Levererande
+System
+Version
+
+Definition
+Version för det
+system som
+skapat SIP:en.
+
+Förklaring
+Det kan finnas behov av att ange
+version för det system som skapat
+själva SIP:en och som genererat
+filen sip.xml.
+(Värde på OTHERTYPE enligt
+vcOTHERTYPE.)
+
+Kard.
+0..1
+
+Exempel:
+”1.0”
+
+Kontaktperson
+Namn
+
+Kontaktperson
+för överföring.
+
+Det kan finnas behov av att
+identifiera den person som är
+ansvarig för överföringen hos
+leverantören. Flera
+kontaktpersoner kan anges genom
+att hela elementet ”agent”
+upprepas.
+
+Exempel:
+”Sven Svensson”
+Kontaktperson
+Kontaktuppgifter Telefonnummer och e-post adress
+Kontaktuppgifter för
+för kontaktpersonen.
+kontaktperson.
+Exempel:
+”08-12 34 56,
+sven.svensson@fm.se”
+
+Mottagare
+Namn
+
+Namn på den
+organisation som
+är mottagare av
+SIP:en.
+
+0..*
+
+0..*
+
+Namn på den organisation som
+0..1
+administrerar e-arkivet. Det kan
+vara en avdelning inom den egna
+organisationen eller en extern
+tillhandahållare av e-arkiv som
+tjänst. Informationen behövs för att
+verifiera att en SIP levererats till
+rätt adressat.
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=”OTHER
+”
+OTHERTYPE=
+“SOFTWARE”>
+<note>[Leverera
+nde System
+Version]
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=
+”INDIVIDUAL”
+>
+<name>[Kontakt
+person Namn]
+<mets><metsHdr
+><agent
+ROLE=”CREAT
+OR”
+TYPE=
+”INDIVIDUAL”
+>
+<note>[Kontaktp
+erson
+Kontaktuppgifter
+]
+<mets><metsHdr
+><agent
+ROLE=”PRESE
+RVATION”
+TYPE=
+”ORGANIZATI
+ON”>
+<name>[Mottaga
+re Namn]
+
+Exempel:
+”Riksarkivet”
+
+16
+
+Element
+Mottagare
+Identitetskod
+
+Definition
+Identitetskod för
+den organisation
+som är mottagare
+av SIP:en.
+
+Förklaring
+Kard.
+Identifiering med unik
+0..1
+identitetskod för mottagare. Se mer
+information i avsnitt 3.2.1. Koden
+föregås av ett prefix som anger typ
+av identitetskod. Enligt ordlista
+vcTypeOfIdentificationCode.
+Exempel:
+”ORG:2010340987”
+
+3.2.2
+
+METS
+<mets><metsHdr
+><agent
+ROLE=”PRESE
+RVATION”
+TYPE=
+”ORGANIZATI
+ON”>
+<note>[Mottagar
+e Identitetskod]
+
+Ytterligare metadata för överföringpaket
+
+METS-elementen <altrecordID> och <agent> som återfinns i elementet <metsHdr> är repeterbara.
+Det är alltså möjligt att lägga till ytterligare sådana element. Det är även möjligt att komplettera
+METS-formatet med fler attribut i en del element. Eventuella tillkommande metadata av detta slag
+ska registreras i den egna utökade profilen, för mer information om detta hänvisas till ”FGS
+Paketstruktur tillägg”.
+3.2.3
+
+Kommentarer
+
+Ibland krävs det att man i paket kan ange information som är bättre lämpad att ange som en
+kommentar än som en beskrivning av paketet. I de fallen rekommenderas att man i METS-elementet
+amdSec skapar en kommentar på nedan visat sätt i ett element av typen techMD. Elementet följer de
+regler som gäller enligt denna FGS.
+<techMD ID=”ID550e8400-e29b-41d4-a716-446655440000”>
+<mdWrap MDTYPE=”OTHER” OTHERMDTYPE=”COMMENT”>
+<xmlData>
+<comment:comment xmlns:comment= »commentnamespace »>
+[Informationstext]
+</comment:comment>
+</xmlData>
+</mdWrap>
+</techMD>
+3.2.4
+
+Metadata för filer refererade i filen sip.xml
+
+Varje fil som ingår i överföringspaketet ska refereras en och endast en gång i filen ”sip.xml”.
+Filerna grupperas i mets-elementet <fileSec> med hjälp av elementet <fileGrp>. Denna hantering
+förklaras i profilen samt tillägget. För varje fil som refereras kan metadata anges i form av element
+och attribut enligt METS-formatet. De definierade metadatafälten ger bland annat en möjlighet att
+implementera en generell hantering av checksummor som kan fungera på samma sätt oavsett
+informationstyp.
+Nedanstående tabell visar dataelement som ska eller bör anges för filer i filen sip.xml.
+Element
+
+Definition
+
+Förklaring
+
+Kard. METS
+
+17
+
+Element
+Definition
+Identitet för filen Identifierare för
+filobjektet.
+
+Filnamn
+
+Namn på filen.
+
+Förklaring
+Kard. METS
+En kod som identifierar filen unikt 1
+<file
+inom METS-filen och den
+ID=”[Identitet
+filstruktur som den levereras i.
+för filen]”
+Denna kod behöver inte ha någon
+funktion i övrigt. Koden föreslås
+bestå av ett prefix ”ID” direkt följt
+av en UUID eller GUID.
+Exempel:
+“ID550e8400-e29b-41d4-a7164466554400bg”
+Filens namn inklusive sökväg och 1
+filändelse. Filnamnet måste vara
+unikt inom SIP:en. Filnamnet ska
+alltid föregås av ett prefix ”file:///”.
+Exempel:
+”file:///personnelexport.xml”
+
+Filnamn i
+original
+
+Filens namn i
+original.
+
+Filens namn i original med
+0..1
+avseende på att ändring av å, ä och
+ö kan ha skett.
+
+Exempel:
+”ärendehantering.xml”
+Filens
+Den referenskod Det kan finnas filer som endast ska 0..1
+kunna placeras in i en
+referenskod i
+filen är märkt
+arkivredovisningstruktur utan att
+arkivbeskrivning med i
+en
+arkivredovisning tillhöra en annan informationstyp
+än ostrukturerade filer. Om man i
+en.
+fältet väljer att ange referenskod
+enligt hierarkisk arkivredovisning
+eller enligt
+strukturenhetsreferenskod,
+förvaringsenhetsreferenskod från
+den verksamhetsbaserade
+arkivredovisningen
+överenskommes i
+leveransöverenskommelsen. Det är
+även möjligt att ange
+kombinationer av de sistnämnda
+genom att använda ett
+överenskommet skiljetecken till
+exempel ”,”.
+
+<file>
+<flocat
+LOCTYPE=”UR
+L”
+xlink:href=”[Filn
+amn]”
+xlink:type=”simp
+le”
+<file
+ext:ORIGINALF
+ILENAME=”[Fil
+namn i original]”
+
+<file
+ext:ARCHIVAL
+REFERENCEC
+ODE=”[Filens
+referenskod i
+arkivbeskrivning
+en]”
+
+Exempel:
+”SE/RA/250679/A/A1/B”
+
+18
+
+Element
+Filens
+handlingstyp
+
+Datum och tid
+
+MIME-typ
+
+Definition
+Förklaring
+Kard. METS
+Den handlingstyp Det kan finnas filer som endast ska 0..1
+<file
+filen tillhör.
+kunna placeras in i en
+ext:ARCHIVAL
+arkivredovisningstruktur utan att
+RECORDTYPE
+tillhöra en annan informationstyp
+=”[Filens
+än ostrukturerade filer.
+handlingstyp]”
+
+Tidstämpel för
+filen.
+
+Ett sätt att via
+datatyp och
+formattyp ange
+filens filformat.
+
+Exempel:
+”Inspektionsrapporter”
+Datum och tid för filen.
+Tidsangivelsen ska följa XMLstandard. Tiden avser när filen
+senast uppdaterades innan den
+paketerades in i SIP:en.
+Exempel:
+”2012-04-20T13:30:00+01:00”
+Ett sätt att via en huvudtyp som
+beskriver vilken typ av
+datorprogram som kan tolka filen
+tillsammans med en undertyp som
+anger formatet tydligare beskriva
+en filtyp.
+
+1
+
+<file
+CREATED=”[D
+atum och tid]”
+
+1
+
+<file
+MIMETYPE=”[
+MIME-typ]”>
+
+0..1
+
+<file
+ext:FILEFORM
+ATNAME=”[Filf
+ormatsnamn]”
+
+0..1
+
+<file
+ext:FILEFORM
+ATVERSION=”[
+Filformat
+version]”
+
+Exempel:
+”text/plain”
+
+Filformatsnamn
+
+Namn på
+filformatet.
+
+Exempel:
+”application/pdf”
+Formatnamn i klartext.
+Exampel:
+“Extensible Markup Language”
+Exampel:
+”ISO/IEC 26300:2006”
+
+Filformatsversio
+n
+
+Versionen av
+filformatet.
+
+Här anges filformatets
+versionsnummer.
+Exempel:
+”1.7”
+
+19
+
+Element
+Formatregister
+
+Formatnyckel
+
+Filstorlek
+
+Funktion
+
+Definition
+Det använda
+formatregistret
+för att erhålla
+information om
+filformatet.
+
+Förklaring
+Här anges vilket formatregister
+som informerar om filformatet.
+De formatregister som kan
+användas beskrivs i ordlistan
+vcTypeOfFormatregistry.
+
+Formatregistrets
+id för formatet.
+
+Exempel:
+”PRONOM”
+Formatnyckel är den identifierare
+som formatregistret håller för
+formatet och anges alltid när ett
+formatregister har angetts.
+
+Filens storlek i
+bytes.
+
+Identifierar filer
+med speciell
+funktion.
+
+Kard. METS
+0..1
+<file
+ext:FORMATRE
+GISTRY=”[Filfo
+rmats register]”
+
+0..1
+
+Exempel:
+”sfw/2”
+Storlek i bytes ska anges för
+1
+samtliga filer som SIP:en omfattar.
+Exempel:
+”8765324”
+Det kan finnas behov av att peka ut 0..1
+filer med speciella funktioner inom
+en SIP, exempelvis
+informationstypsspecifika XMLfiler, för att underlätta vidare
+bearbetning.
+
+Exempel:
+”Delivery file”
+Checksumma
+Uträknat
+En summa som räknats ut och som 0..1
+checksummevärd är unik för just denna fil.
+e.
+Exempel:
+”574b69cf71ceb5534c8a2547f554
+7d”
+Används för att ange den algoritm 0..1
+Checksummetyp Den
+som använts för att generera
+checksummealgoritm som
+checksumman. Enligt fördefinierad
+använts.
+ordlista i METS.
+
+<file
+ext:FORMATRE
+GISTRYKEY=”[
+Formatnyckel]”
+
+<file
+SIZE=”[Filstorle
+k]”
+
+<file
+USE=”[Funktion
+]”
+
+<file
+CHECKSUM=”[
+Checksumma]”
+
+<file
+CHECKSUMTY
+PE=”[Checksum
+metyp]”
+
+Exempel:
+”SHA-256”
+
+20
+
+Element
+Definition
+Krypteringsnyck Krypteringsnyck
+el
+el för krypterad
+fil.
+
+Krypteringsalgoritm
+
+3.2.5
+
+Krypteringsalgoritm för
+krypterad fil.
+
+Förklaring
+Det är möjligt att ange
+krypteringsnyckel för en fil.
+(Värde på TRANSFORMTYPE
+enligt fördefinierad ordlista i
+METS.)
+
+Kard. METS
+0..1
+<file>
+<transformFile
+TRANSFORMT
+YPE=”decryptio
+n”
+TRANSFORMK
+Exempel:
+EY=
+”574b69cf71ceb5534c8a2547f554
+”[Krypteringsnyc
+7d”
+kel]”
+Det är möjligt att ange den
+0..1
+<file>
+krypteringsalgoritm som använts
+<transformFile
+för att kryptera en fil.
+TRANSFORM(Värde på TRANSFORMTYPE
+TYPE=”decrypti
+enligt fördefinierad ordlista i
+on”
+METS.)
+TRANSFORMALGORITHM=
+Exempel:
+”[Krypteringsalg
+oritm]”
+”DES”
+
+Metadata i PREMIS-format
+
+METS-formatet tillåter referenser till metadata i andra format. Ett format som är aktuellt och
+rekommenderas är PREMIS som kan användas för teknisk metadata om filer samt för information om
+själva bevarandeprocessen3. Det är exempelvis möjligt att ange händelser, ”events”, för enskilda filer.
+PREMIS-formatet utgår från OAIS-modellen och är utvecklat för att vara en utförligare
+implementation av det som kallas ”Preservation Description Information” i OAIS-modellen4. I denna
+FGS är användning av PREMIS inte obligatoriskt.
+Metadatat kan antingen infogas/bäddas in i METS-dokumentet eller sparas i en egen fil som
+refereras, i tabellen nedan visas båda möjligheterna. I leveransöverenskommelsen anges vad som
+gäller vid överföringen.
+Element
+PREMISmetadata fil
+
+Definition
+Metadata i
+PREMIS-format
+som refereras
+från sip.xml.
+
+Förklaring
+Metadata i andra format kan
+refereras från METS. En SIP kan
+exempelvis innehålla en eller flera
+filer i PREMIS-format vilka
+refereras i sip.xml. Det finns
+utökade krav som beskrivs i
+METS-Profilen.
+
+Kard. METS
+0..*
+<amdSec>
+<digiProvMD
+>
+<mdRef:
+MDTYPE=
+”PREMIS”
+xlink:href=”[PR
+EMIS metadata
+fil]”
+xlink:type=”simp
+le”>
+
+3 Metadata i PREMIS-format kan användas för att uppfylla en del av de krav som ställs i RA-FS 2009:1 5 Kap. §5 under
+
+rubriken ”Dokumentation av åtgärder vid bevarande”
+4 http://www.loc.gov/standards/premis
+
+21
+
+Element
+PREMISmetadata
+
+3.2.6
+
+Definition
+Metadata i
+PREMIS-format
+som inbäddas i
+sip.xml.
+
+Förklaring
+Metadata i andra format kan
+inbäddas i METS. En SIP kan
+exempelvis innehålla inbäddad
+PREMIS-information i filen
+sip.xml. Det finns utökade krav
+som beskrivs i METS-Profilen.
+
+Kard. METS
+0..*
+<amdSec>
+<digiProvMD>
+<mdWrap:
+MDTYPE=
+”PREMIS”>
+<xmlData>
+[PREMIS
+metadata i XMLformat]
+
+Arkivredovisning i EAD och EAC-CPF-format
+
+Det är möjligt att i en SIP ta med arkivredovisningsinformation i form av filer i EAD och/eller
+EAC-CPF-format. Det är inte obligatoriskt att ta med arkivredovisningar i en SIP.
+Metadatat kan antingen infogas/bäddas in i METS-dokumentet eller sparas i en egen fil som
+refereras, i tabellen nedan visas båda möjligheterna. I leveransöverenskommelsen anges vad som
+gäller vid överföringen.
+Element
+EAD-metadata
+
+EAD-metadata
+
+EAC-CPF
+metadata
+
+EAC-CPF
+metadata
+
+Definition
+Metadata i EADformat som
+refereras från
+sip.xml.
+
+Förklaring
+Kard. METS
+0..*
+<dmdSec>
+Metadata i andra format kan
+<mdRef:
+refereras från METS. En SIP kan
+MDTYPE=”EA
+exempelvis innehålla en eller flera
+D”
+filer i EAD-format vilka refereras i
+xlink:href=”[EA
+sip.xml. Det finns utökade krav
+D-metadata]”
+som beskrivs i METS-Profilen.
+xlink:type=”simp
+le”>
+0..*
+<dmdSec>
+Metadata i EAD- Metadata i andra format kan
+<mdWrap:
+inbäddas i METS. En SIP kan
+format som
+exempelvis innehålla inbäddad
+MDTYPE=”EA
+inbäddas i filen
+D”>
+EAD-metadata i filen sip.xml. Det
+sip.xml.
+<xmlData>
+finns utökade krav som beskrivs i
+[EAD metadata i
+METS-Profilen.
+XML-format]
+Metadata i EAC- Metadata i andra format kan
+0..*
+<dmdSec>
+<mdRef:
+CPF-format som refereras från METS. En SIP kan
+refereras från
+exempelvis innehålla en eller flera
+MDTYPE=
+sip.xml.
+filer i EAC-CPF format vilka
+”EAC-CPF”
+xlink:href=”[EA
+refereras i sip.xml. Det finns
+C-CPF
+utökade krav som beskrivs i
+metadata]”
+METS-Profilen.
+xlink:type=”simp
+le”>
+Metadata i EAC- Metadata i andra format kan
+0..*
+<dmdSec>
+<mdWrap:
+CPF-format som inbäddas i METS. En SIP kan
+MDTYPE=
+inbäddas i filen
+exempelvis innehålla inbäddad
+”EAC-CPF”>
+sip.xml.
+EAD-CPF-metadata i filen sip.xml.
+<xmlData>
+Det finns utökade krav som
+
+22
+
+Element
+
+3.2.7
+
+Definition
+
+Förklaring
+beskrivs i METS-Profilen.
+
+Kard. METS
+[EAC-CPF
+metadata i XMLformat]
+
+Andra metadatastandarder
+
+På samma sätt som för PREMIS, EAD och EAC-CPF är det möjligt att referera till andra
+metadatastandarder från en METS-fil. Exempel på andra standarder som kan komma i fråga är
+MODS som används för att beskriva bibliografisk information inom framförallt biblioteksvärlden och
+MIX som används för att ange metadata om digitala bilder. Huruvida dessa eller andra format ska
+användas definieras i informationstypsspecifikationerna för respektive informationstyp alternativt i
+den egna anpassningen av FGS:en. PREMIS, EAD och EAC-CPF är de enda metadataformat som
+generellt ska kunna ingå i SIP:ar men även i AIP:er samt DIP:ar oberoende av informationstyp.
+3.2.8
+
+Användning av StructMap
+
+Det är obligatoriskt enligt METS-standarden att ett METS-dokument alltid måste innehålla
+elementet <StructMap>. Elementet används för att ange samband mellan de filer som ingår i
+informationspaket.
+Denna FGS Paketstruktur definierar ingen speciell modell med en avancerad användning av
+StructMap-elementet utan använder endast en enkel obligatorisk variant visad nedan. Den
+nödvändiga informationen gällande strukturen för den överförda informationen ges av de dataelement
+som definierats i tidigare avsnitt.
+Det lämnas till de informationstypsspecifika FGS:erna och till respektive egen anpassning av
+FGS:en att ange ytterligare StructMap-element med mer avancerad användning i förhållande till den
+användning av elementet som definieras i denna FGS. Det är alltså tillåtet att använda fler StructMapelement än detta som är definierat i FGS:en.
+Definierad StructMap:
+<mets:structMap LABEL=”Profilestructmap”>
+<mets:div>
+<mets:fptr FILEID=”ID till den fil som innehåller det överförda datat”/>
+..Flera id-n kan förekomma om det är fler filer som är att se som det levererade
+datat
+</mets:div>
+</mets:structMap>
+
+23
+
+

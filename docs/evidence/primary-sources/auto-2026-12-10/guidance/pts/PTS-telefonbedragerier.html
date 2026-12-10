@@ -1,0 +1,525 @@
+
+
+<!DOCTYPE html>
+<html lang="sv" data-theme="">
+<head><script>(function(){"use strict";var __webpack_modules__={348:function(e,t,r){r.d(t,{IP:function(){return i},Pz:function(){return a},Sg:function(){return l},XV:function(){return _},_9:function(){return c},e:function(){return o},qQ:function(){return s},t9:function(){return n}});const o="eudaEnableAgent",n="eudaSyncLoad",_="eudaAgentVersion",a="eudaLoaderVersion",c="eudaForce",s="eudaClearText",i="eudaFailed",l="eudaMode"},405:function(e,t,r){r.d(t,{Pt:function(){return n}});let o=!1;function n(e){o=e}}},__webpack_module_cache__={};function __webpack_require__(e){var t=__webpack_module_cache__[e];if(void 0!==t)return t.exports;var r=__webpack_module_cache__[e]={exports:{}};return __webpack_modules__[e](r,r.exports,__webpack_require__),r.exports}__webpack_require__.d=function(e,t){for(var r in t)__webpack_require__.o(t,r)&&!__webpack_require__.o(e,r)&&Object.defineProperty(e,r,{enumerable:!0,get:t[r]})},__webpack_require__.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)};var __webpack_exports__={},_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__=__webpack_require__(348),_lib_service_worker_wrapper_js__WEBPACK_IMPORTED_MODULE_1__=__webpack_require__(405);(function(){let registerSWStarted=!1;const resourceBasePath="/678c37f1-fcea-354f-853d-32b794d02404",csmBasePath="/4359d65e-dd82-3237-8c34-3c0c315503df",getVersionIntervalSeconds="60",loaderVersion="1.2";localStorage.setItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.Pz,loaderVersion);const serviceWorkerUrl=`${resourceBasePath}/eudaapi/get-script/serviceworker`;let attempt=0,enableAgent=!1,syncLoad=!1,oldAgentVersion=!1,newAgentVersion=!1,agentVersion=!1,forceAgent=getBooleanFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__._9),clearText=getBooleanFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.qQ),agentLoaded=!1;function getBooleanFromLocalStorage(e){return"true"===getFromLocalStorage(e)}function getFromLocalStorage(e){return localStorage.getItem(e)}function loader(){const e=parseInt(localStorage.getItem("eudaRefreshPolicyInterval"));let t=3e4;e>0?t=1e3*e:parseInt(getVersionIntervalSeconds)>0&&(t=1e3*getVersionIntervalSeconds),captureConfig(),init().then(()=>{"serviceWorker"in navigator&&navigator.serviceWorker.addEventListener("message",function(e){"reload"===e.data.type&&location.reload()}),setTimeout(loader,t)}).catch(e=>{if(attempt<3)setTimeout(loader,t);else{const e=Math.floor(Date.now()/1e3)+86400;localStorage.setItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.IP,e.toString())}attempt++})}function captureConfig(e){enableAgent=getBooleanFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.e),syncLoad=getBooleanFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.t9),agentVersion=getFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.XV),forceAgent=getBooleanFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__._9),oldAgentVersion=agentVersion,e&&(enableAgent=e.enableAgent,syncLoad=e.syncLoad,newAgentVersion=e.agentVersion,agentVersion=newAgentVersion,controlServiceWorker(newAgentVersion).then(()=>{}),localStorage.setItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.XV,agentVersion),localStorage.setItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.e,enableAgent),localStorage.setItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.t9,syncLoad))}function init(){const e=getFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.IP);if(!(null!==e&&Date.now()-Number(e)<=0))return localStorage.removeItem(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.IP),new Promise(async(e,t)=>{syncLoad&&enableAgent?loadAgentCode().then(()=>loadConfigFromServer().then(()=>e()).catch(e=>t(e))).catch(e=>t(e)):loadConfigFromServer().then(()=>isAgentRequired()?loadAgentCode().then(()=>e()).catch(e=>t(e)):e()).catch(e=>t(e))})}function loadConfigFromServer(){return new Promise(async(e,t)=>{try{const r=await fetch(`${csmBasePath}/eudaapi/version`,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({location:location.href})});if(r.status>=400)return t(new Error("Bad response from server"));return captureConfig(await r.json()),e()}catch(e){return t(e)}})}function isAgentRequired(){return!!forceAgent||enableAgent}function loadAgentCodeAsync(e){return new Promise((t,r)=>{let o=0,n=setInterval(()=>{o++;let _=document.getElementsByTagName("head")[0];if(_){clearInterval(n);let r=document.createElement("script");return r.src=e,_.appendChild(r),agentLoaded=!0,t()}if(o>10)return clearInterval(n),console.info("couldn't load script no Head present"),r(new Error("couldn't load script no Head present"))},10)})}function loadAgentCodeSync(url){return new Promise((resolve,reject)=>{let xhr=new XMLHttpRequest;xhr.onreadystatechange=function(){if(this.readyState)return 200===this.status?(eval(xhr.responseText),agentLoaded=!0,resolve()):reject(new Error(`request returned status ${this.status}`))},xhr.open("GET",url,!1),xhr.send()})}function getModeArg(){let e="",t=getFromLocalStorage(_lib_local_storage_js__WEBPACK_IMPORTED_MODULE_0__.Sg);return t&&(e=`&mode=${encodeURIComponent(t)}`),e}function loadAgentCode(){return new Promise((e,t)=>{if(agentLoaded)return e();let r=`${resourceBasePath}/eudaapi/get-script/euda?ver=${agentVersion}${getModeArg()}`;(syncLoad?loadAgentCodeSync:loadAgentCodeAsync)(r).then(()=>e()).catch(e=>t(e))})}function compareAgentVersions(e){if(!oldAgentVersion)return!0;if(!e)return!1;return oldAgentVersion.substring(0,oldAgentVersion.lastIndexOf("."))<e.substring(0,e.lastIndexOf("."))}function registerServiceWorker(){return new Promise((e,t)=>{const r=setTimeout(()=>{t(new Error("service worker registration time out"))},3e4),o=agentVersion.substring(0,agentVersion.lastIndexOf("."));navigator.serviceWorker.register(`${serviceWorkerUrl}?v=${o}${getModeArg()}`,{scope:"/"}).then(t=>((0,_lib_service_worker_wrapper_js__WEBPACK_IMPORTED_MODULE_1__.Pt)(t),clearTimeout(r),e())).catch(e=>(clearTimeout(r),t(new Error(`service worker register failed: ${e}`))))})}function handleRegisterSW(e,t){registerServiceWorker().then(()=>(navigator.serviceWorker.ready.then(e=>{e.active&&e.active.postMessage({type:"FORCE_AGENT_VALUE",forceAgent:forceAgent})}).catch(e=>{console.warn("Failed to send force agent value to service worker:",e)}),registerSWStarted=!1,e())).catch(e=>(registerSWStarted=!1,t(e)))}function controlServiceWorker(e){return new Promise((t,r)=>{if(registerSWStarted)return t();const o="serviceWorker"in navigator,n=window.isSecureContext||"localhost"===location.hostname||"127.0.0.1"===location.hostname;if(!o||!n)return t();let _=compareAgentVersions(e);registerSWStarted=!0,navigator.serviceWorker.getRegistration("/").then(e=>e&&e.active?(e.active.postMessage({type:"FORCE_AGENT_VALUE",forceAgent:forceAgent}),_?handleRegisterSW(t,r):(registerSWStarted=!1,t())):enableAgent||forceAgent?handleRegisterSW(t,r):(registerSWStarted=!1,t())).catch(e=>(console.log(e),registerSWStarted=!1,r()))})}loader()})()})();</script>
+    <title>Telefonbedr&#xE4;gerier | PTS</title>
+    
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="keywords" content="bluff-sms,spoofing,sms-bedr&#xE4;geri">
+
+    <meta property="og:image" content="/globalassets/some_avatar.png">
+
+<meta property="og:title" name="title" content="Telefonbedr&#xE4;gerier">
+<meta property="og:site_name" content="PTS">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="Telefonbedr&#xE4;gerier">
+
+<link href="https://pts.se/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/telefonbedragerier/" rel="canonical" />
+
+    <link href="https://www.pts.se/en/internet-and-telephony/sakerhet-och-skydd-av-uppgifter/telephone-scams-spoofing/" hreflang="en" rel="alternate" /><link href="https://pts.se/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/telefonbedragerier/" hreflang="sv" rel="alternate" />
+    <link rel="stylesheet" href="/assets/css/main.css?v=Ho8SFEyXraGFvIAdJxGg9R-KQua6KXKLoYrB45ID8tU">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    
+    
+<script>var __uzdbm_1 = "5c387860-59a4-4cc2-b35b-e347a90c89c0";var __uzdbm_2 = "YzcyMDYxZDMtY2Uzbi00OWExLWEzYWItNTZmZDZiNjhhZjhjJDE2MC43OS4xMDYuMTc=";var __uzdbm_3 = "7f90005c387860-59a4-4cc2-b35b-e347a90c89c01-17968895407360-00501872d4e578bc94310";var __uzdbm_4 = "false";var __uzdbm_5 = "uzmx";var __uzdbm_6 = "7fc000fe94a38d-1fc9-4075-bb23-d7f2bc61f7a61-17968895407360-01132efb5daeee9614010";var __uzdbm_7 = "pts.se";</script> <script>   (function (w, d, e, u, c, g, a, b) {     w["SSJSConnectorObj"] = w["SSJSConnectorObj"] || {       ss_cid: c,       domain_info: "auto",     };     w[g] = function (i, j) {       w["SSJSConnectorObj"][i] = j;     };     a = d.createElement(e);     a.async = true;     if (       navigator.userAgent.indexOf('MSIE') !== -1 ||       navigator.appVersion.indexOf('Trident/') > -1     ) {       u = u.replace("/advanced/", "/advanced/ie/");     }     a.src = u;     b = d.getElementsByTagName(e)[0];     b.parentNode.insertBefore(a, b);   })(     window, document, "script", "https://www.pts.se/18f5227b-e27b-445a-a53f-f845fbe69b40/stormcaster.js", "ce3p", "ssConf"   );   ssConf("c1", "https://www.pts.se");   ssConf("c3", "c99a4269-161c-4242-a3f0-28d44fa6ce24");   ssConf("au", "pts.se");   ssConf("cu", "validate.perfdrive.com, ssc"); </script></head>
+
+<body>
+    
+
+    
+    
+<header id="main-header" class="text-black d-print-none height-normal">
+    <a href="#mainContent" class="visually-hidden-custom" accesskey="1">Till innehållet</a>
+        <section class="dmy-branding-banner" aria-labelledby="dmy-branding-banner-title">
+            <div class="container">
+                <div class="row d-flex align-items-start">
+                    <div class="col-lg-3 dmy-branding-banner-logo">
+                            <a class="dmy-logo" href="https://digitaliseringsmyndigheten.se/" target="_blank" aria-label="Digitaliseringsmyndigheten.se, öppnas i ny flik" rel="noopener">
+                                <span aria-hidden="true">
+                                    <svg width="156" height="56" viewBox="0 0 156 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="dmy-logo-svg">
+                                        <g clip-path="url(#clip0_8080_8977)">
+                                            <path d="M37.079 28.4807V15.1764H41.6761C45.6357 15.1764 48.0381 17.6721 48.0381 21.8164C48.0381 25.9606 45.6357 28.4807 41.5844 28.4807H37.079ZM41.4669 26.3964C44.2389 26.3964 45.6471 24.8754 45.6471 21.8164C45.6471 18.7573 44.2389 17.2622 41.5371 17.2622H39.4857V26.3978H41.4655L41.4669 26.3964Z" fill="white" />
+                                            <path d="M49.6554 15.8129C49.6554 15.1047 50.2657 14.5328 51.0192 14.5328C51.7727 14.5328 52.3759 15.1047 52.3759 15.8129C52.3759 16.521 51.7656 17.0858 51.0192 17.0858C50.2729 17.0858 49.6554 16.5139 49.6554 15.8129ZM49.8374 18.5021H52.1882V28.4807H49.8374V18.5021Z" fill="white" />
+                                            <path d="M54.1107 29.9099L56.2266 29.3967C56.5131 29.9429 57.1348 30.6123 58.5502 30.6123C59.8882 30.6123 60.8623 30.0088 60.8623 28.5796V26.6888H60.7463C60.3824 27.4228 59.5845 28.3388 57.8769 28.3388C55.579 28.3388 53.7669 26.7146 53.7669 23.4592C53.7669 20.2037 55.5776 18.3717 57.8826 18.3717C59.6418 18.3717 60.3882 19.431 60.7449 20.1521H60.8752V18.5021H63.1931V28.6441C63.1931 31.1585 61.2061 32.3927 58.5115 32.3927C55.9716 32.3927 54.539 31.2674 54.1107 29.9113V29.9099ZM60.8767 23.4463C60.8767 21.5555 60.0458 20.3012 58.533 20.3012C57.0202 20.3012 56.1635 21.6329 56.1635 23.4463C56.1635 25.2596 56.9815 26.4924 58.533 26.4924C60.0844 26.4924 60.8767 25.3499 60.8767 23.4463Z" fill="white" />
+                                            <path d="M65.0325 15.8129C65.0325 15.1047 65.6428 14.5328 66.3949 14.5328C67.147 14.5328 67.7515 15.1047 67.7515 15.8129C67.7515 16.521 67.1412 17.0858 66.3949 17.0858C65.6485 17.0858 65.0325 16.5139 65.0325 15.8129ZM65.2144 18.5021H67.5653V28.4807H65.2144V18.5021Z" fill="white" />
+                                            <path d="M74.4946 20.3212H72.5277V25.479C72.5277 26.4279 73.0018 26.6358 73.5921 26.6358C73.8843 26.6358 74.1493 26.577 74.2797 26.5455L74.6751 28.3832C74.4215 28.4678 73.9602 28.5968 73.2912 28.6183C71.5249 28.6699 70.1625 27.7482 70.174 25.8703V20.3212H68.7586V18.5021H70.174V16.1111H72.5248V18.5021H74.4917V20.3212H74.4946Z" fill="white" />
+                                            <path d="M75.4787 25.6811C75.4787 23.4334 77.3282 22.8557 79.2635 22.6478C81.0227 22.4586 81.7304 22.427 81.7304 21.7504V21.7117C81.7304 20.7298 81.133 20.1721 80.0429 20.1721C78.8939 20.1721 78.2307 20.757 77.9972 21.4394L75.8025 21.1269C76.3211 19.3078 77.9327 18.3717 80.0285 18.3717C81.931 18.3717 84.0798 19.1644 84.0798 21.8006V28.4793H81.8207V27.1088H81.7433C81.315 27.9474 80.3795 28.6799 78.8152 28.6799C76.9127 28.6799 75.4773 27.6407 75.4773 25.6782L75.4787 25.6811ZM81.7361 24.8998V23.7244C81.431 23.9709 80.1976 24.1272 79.5816 24.2117C78.5301 24.3623 77.745 24.7378 77.745 25.6409C77.745 26.544 78.447 26.9526 79.4269 26.9526C80.8422 26.9526 81.739 26.0108 81.739 24.8984L81.7361 24.8998Z" fill="white" />
+                                            <path d="M88.4305 28.4807H86.0797V15.1764H88.4305V28.4807Z" fill="white" />
+                                            <path d="M90.3243 15.8129C90.3243 15.1047 90.9346 14.5328 91.6867 14.5328C92.4388 14.5328 93.0433 15.1047 93.0433 15.8129C93.0433 16.521 92.4331 17.0858 91.6867 17.0858C90.9403 17.0858 90.3243 16.5139 90.3243 15.8129ZM90.5063 18.5021H92.8571V28.4807H90.5063V18.5021Z" fill="white" />
+                                            <path d="M100.566 21.3734C100.384 20.7183 99.8122 20.1263 98.7292 20.1263C97.7493 20.1263 97.0015 20.5936 97.0087 21.2702C97.0015 21.8479 97.404 22.1991 98.4169 22.427L100.119 22.7911C102.001 23.2011 102.918 24.0713 102.924 25.4933C102.917 27.3826 101.157 28.6771 98.6647 28.6771C96.172 28.6771 94.6779 27.5934 94.3871 25.7599L96.6792 25.5392C96.8797 26.4351 97.5817 26.9024 98.659 26.9024C99.7363 26.9024 100.516 26.3892 100.516 25.7069C100.516 25.1421 100.087 24.7708 99.1704 24.5701L97.4685 24.2132C95.5532 23.8175 94.6578 22.8557 94.6636 21.4007C94.6564 19.5557 96.2924 18.3731 98.6962 18.3731C101.1 18.3731 102.385 19.4525 102.709 21.1398L100.566 21.3734Z" fill="white" />
+                                            <path d="M103.947 23.5495C103.947 20.4703 105.81 18.3717 108.665 18.3717C111.119 18.3717 113.224 19.9113 113.224 23.4133V24.1343H106.277C106.297 25.8416 107.303 26.8436 108.822 26.8436C109.834 26.8436 110.612 26.4021 110.932 25.5564L113.126 25.8029C112.711 27.5375 111.115 28.6742 108.789 28.6742C105.783 28.6742 103.947 26.6802 103.947 23.548V23.5495ZM110.972 22.5503C110.959 21.1928 110.049 20.2051 108.698 20.2051C107.347 20.2051 106.355 21.2774 106.283 22.5503H110.972Z" fill="white" />
+                                            <path d="M117.201 18.5021V20.165H117.305C117.669 19.0081 118.623 18.3588 119.765 18.3588C120.024 18.3588 120.395 18.3846 120.609 18.4247V20.5879C120.408 20.5219 119.914 20.4517 119.518 20.4517C118.226 20.4517 117.272 21.349 117.272 22.6148V28.4807H114.921V18.5021H117.201Z" fill="white" />
+                                            <path d="M121.65 15.8129C121.65 15.1047 122.26 14.5328 123.014 14.5328C123.767 14.5328 124.371 15.1047 124.371 15.8129C124.371 16.521 123.76 17.0858 123.014 17.0858C122.268 17.0858 121.65 16.5139 121.65 15.8129ZM121.832 18.5021H124.183V28.4807H121.832V18.5021Z" fill="white" />
+                                            <path d="M128.599 28.4807H126.249V18.5021H128.495V20.198H128.611C129.065 19.087 130.092 18.3717 131.585 18.3717C133.642 18.3717 135.007 19.7364 135 22.1274V28.4807H132.649V22.4901C132.649 21.1584 131.922 20.3585 130.708 20.3585C129.495 20.3585 128.598 21.1899 128.598 22.632V28.4793L128.599 28.4807Z" fill="white" />
+                                            <path d="M136.884 29.9099L139 29.3967C139.286 29.9429 139.908 30.6123 141.323 30.6123C142.661 30.6123 143.636 30.0088 143.636 28.5796V26.6888H143.52C143.156 27.4228 142.358 28.3388 140.65 28.3388C138.352 28.3388 136.54 26.7146 136.54 23.4592C136.54 20.2037 138.351 18.3717 140.656 18.3717C142.415 18.3717 143.161 19.431 143.518 20.1521H143.648V18.5021H145.966V28.6441C145.966 31.1585 143.979 32.3927 141.285 32.3927C138.745 32.3927 137.312 31.2674 136.884 29.9113V29.9099ZM143.648 23.4463C143.648 21.5555 142.818 20.3012 141.305 20.3012C139.792 20.3012 138.935 21.6329 138.935 23.4463C138.935 25.2596 139.753 26.4924 141.305 26.4924C142.856 26.4924 143.648 25.3499 143.648 23.4463Z" fill="white" />
+                                            <path d="M153.642 21.3734C153.46 20.7183 152.889 20.1263 151.805 20.1263C150.826 20.1263 150.078 20.5936 150.085 21.2702C150.078 21.8479 150.48 22.1991 151.493 22.427L153.195 22.7911C155.077 23.2011 155.994 24.0713 156 25.4933C155.993 27.3826 154.234 28.6771 151.741 28.6771C149.248 28.6771 147.754 27.5934 147.463 25.7599L149.755 25.5392C149.956 26.4351 150.658 26.9024 151.735 26.9024C152.813 26.9024 153.592 26.3892 153.592 25.7069C153.592 25.1421 153.164 24.7708 152.247 24.5701L150.545 24.2132C148.63 23.8175 147.734 22.8557 147.74 21.4007C147.733 19.5557 149.369 18.3731 151.773 18.3731C154.176 18.3731 155.461 19.4525 155.785 21.1398L153.642 21.3734Z" fill="white" />
+                                            <path d="M39.2221 37.4243V39.1201H39.3381C39.7536 37.9833 40.7535 37.2938 42.0915 37.2938C43.4295 37.2938 44.4037 37.9891 44.7862 39.1201H44.8907C45.332 38.0091 46.4365 37.2938 47.8833 37.2938C49.7142 37.2938 51.0006 38.4765 51.0006 40.7055V47.4043H48.644V41.0697C48.644 39.8354 47.8905 39.2778 46.9422 39.2778C45.8061 39.2778 45.1371 40.0576 45.1371 41.1815V47.4043H42.8321V40.9722C42.8321 39.9458 42.1502 39.2763 41.1575 39.2763C40.1647 39.2763 39.3252 40.1078 39.3252 41.3348V47.4028H36.9744V37.4243H39.2221Z" fill="white" />
+                                            <path d="M52.3844 51.0224L52.9303 49.1388C53.956 49.437 54.6364 49.3466 55.0791 48.2486L55.3126 47.6121L51.6968 37.4257H54.1909L56.4887 44.963H56.5933L58.8983 37.4257H61.3967L57.3712 48.7044C56.8139 50.2756 55.6836 51.2905 53.8643 51.2905C53.1766 51.2905 52.6495 51.1357 52.383 51.0238L52.3844 51.0224Z" fill="white" />
+                                            <path d="M64.8821 47.4043H62.5313V37.4257H64.7775V39.1215H64.8935C65.3477 38.0106 66.3748 37.2953 67.8675 37.2953C69.9247 37.2953 71.2899 38.6599 71.2828 41.051V47.4043H68.9319V41.4137C68.9319 40.082 68.2042 39.2821 66.9908 39.2821C65.7774 39.2821 64.8807 40.1135 64.8807 41.5556V47.4028L64.8821 47.4043Z" fill="white" />
+                                            <path d="M72.8228 42.4272C72.8228 39.1 74.6335 37.2953 76.9385 37.2953C78.6977 37.2953 79.4326 38.3546 79.7893 39.0757H79.8867V34.0986H82.2433V47.4028H79.9311V45.8317H79.7879C79.4168 46.5599 78.6461 47.5792 76.9313 47.5792C74.5805 47.5792 72.8213 45.7142 72.8213 42.4272H72.8242H72.8228ZM79.9311 42.4143C79.9311 40.479 79.1002 39.2247 77.5875 39.2247C76.0747 39.2247 75.218 40.5565 75.218 42.4143C75.218 44.2721 76.036 45.6497 77.5875 45.6497C79.1389 45.6497 79.9311 44.3495 79.9311 42.4143Z" fill="white" />
+                                            <path d="M84.1285 34.735C84.1285 34.0269 84.7388 33.4549 85.4923 33.4549C86.2458 33.4549 86.849 34.0269 86.849 34.735C86.849 35.4432 86.2387 36.008 85.4923 36.008C84.746 36.008 84.1285 35.436 84.1285 34.735ZM84.3105 37.4243H86.6613V47.4028H84.3105V37.4243Z" fill="white" />
+                                            <path d="M88.5852 48.8335L90.7011 48.3203C90.9876 48.8664 91.6093 49.5359 93.0247 49.5359C94.3627 49.5359 95.3369 48.9324 95.3369 47.5032V45.6124H95.2208C94.857 46.3463 94.059 47.2624 92.3514 47.2624C90.0536 47.2624 88.2414 45.6382 88.2414 42.3827C88.2414 39.1273 90.0522 37.2953 92.3571 37.2953C94.1163 37.2953 94.8627 38.3546 95.2194 39.0757H95.3498V37.4257H97.6676V47.5677C97.6676 50.082 95.6807 51.3163 92.986 51.3163C90.4461 51.3163 89.0135 50.191 88.5852 48.8349V48.8335ZM95.3512 42.3698C95.3512 40.479 94.5203 39.2247 93.0075 39.2247C91.4947 39.2247 90.6381 40.5565 90.6381 42.3698C90.6381 44.1832 91.4561 45.416 93.0075 45.416C94.559 45.416 95.3512 44.2735 95.3512 42.3698Z" fill="white" />
+                                            <path d="M102.038 47.4043H99.6875V34.1H101.985V39.1215H102.101C102.563 37.9919 103.537 37.2953 105.068 37.2953C107.14 37.2953 108.502 38.6413 108.502 41.051V47.4043H106.151V41.4137C106.151 40.0691 105.424 39.2821 104.19 39.2821C102.957 39.2821 102.036 40.1135 102.036 41.5556V47.4028L102.038 47.4043Z" fill="white" />
+                                            <path d="M110.028 42.473C110.028 39.3939 111.892 37.2953 114.747 37.2953C117.201 37.2953 119.305 38.8348 119.305 42.3369V43.0579H112.359C112.379 44.7652 113.384 45.7672 114.903 45.7672C115.916 45.7672 116.693 45.3257 117.013 44.4799L119.208 44.7265C118.792 46.461 117.196 47.5978 114.87 47.5978C111.864 47.5978 110.028 45.6038 110.028 42.4716V42.473ZM117.053 41.4725C117.04 40.1149 116.13 39.1273 114.78 39.1273C113.429 39.1273 112.436 40.1995 112.364 41.4725H117.053Z" fill="white" />
+                                            <path d="M125.65 39.2434H123.681V44.4011C123.681 45.3501 124.156 45.5579 124.746 45.5579C125.038 45.5579 125.303 45.4992 125.433 45.4676L125.829 47.3054C125.575 47.3899 125.114 47.519 124.445 47.5405C122.679 47.5921 121.316 46.6703 121.328 44.7924V39.2434H119.912V37.4243H121.328V35.0332H123.679V37.4243H125.647V39.2434H125.65Z" fill="white" />
+                                            <path d="M126.38 42.473C126.38 39.3939 128.244 37.2953 131.099 37.2953C133.553 37.2953 135.658 38.8348 135.658 42.3369V43.0579H128.711C128.731 44.7652 129.737 45.7672 131.255 45.7672C132.268 45.7672 133.046 45.3257 133.366 44.4799L135.56 44.7265C135.145 46.461 133.549 47.5978 131.222 47.5978C128.217 47.5978 126.38 45.6038 126.38 42.4716V42.473ZM133.406 41.4725C133.393 40.1149 132.483 39.1273 131.132 39.1273C129.781 39.1273 128.789 40.1995 128.717 41.4725H133.406Z" fill="white" />
+                                            <path d="M139.613 47.4043H137.262V37.4257H139.508V39.1215H139.624C140.079 38.0106 141.106 37.2953 142.598 37.2953C144.656 37.2953 146.021 38.6599 146.014 41.051V47.4043H143.663V41.4137C143.663 40.082 142.935 39.2821 141.722 39.2821C140.508 39.2821 139.612 40.1135 139.612 41.5556V47.4028L139.613 47.4043Z" fill="white" />
+                                            <path d="M1.70193 27.4428C1.265 27.4428 0.911162 27.7969 0.911162 28.2341V33.1897H6.6371V27.4428H1.70193Z" fill="white" />
+                                            <path d="M12.3817 33.1897H6.63567V38.9323H12.3817V33.1897Z" fill="white" />
+                                            <path d="M29.1856 27.4414H12.3788V33.1912H24.2375V41.266C24.2375 46.1414 20.3553 50.2297 15.4846 50.2498C10.7586 50.2698 6.85342 46.5786 6.63567 41.8609L6.63567 38.9323L0.909729 38.9323V41.9326H0.915459C1.03579 45.6855 2.58439 49.2062 5.28763 51.851C8.05247 54.5545 11.7084 56.031 15.5677 55.9995C23.5914 55.9336 29.9849 49.2248 29.9849 41.1944V28.2384C29.9849 27.7969 29.6282 27.44 29.187 27.44L29.1856 27.4414Z" fill="white" />
+                                            <path d="M29.4033 15.0818C29.3675 15.0818 29.3331 15.0847 29.2973 15.0875L30.0164 13.8103C27.7272 10.4 23.2877 7.61903 17.0202 7.17465C17.4801 6.74173 17.7695 6.12963 17.7695 5.44872C17.7695 4.30335 16.9558 3.34721 15.8756 3.12789V1.99973H16.8268V1.05935H15.8756V0H14.9359V1.05649H13.9846V1.99686H14.9359V3.12359C13.8514 3.34005 13.0349 4.29762 13.0349 5.44585C13.0349 6.1282 13.3257 6.74316 13.7869 7.17465C7.50375 7.62907 3.27626 10.3226 1.03431 13.8447L1.51851 15.0818C1.50275 15.0818 1.48843 15.0789 1.47267 15.0789C0.892484 15.0789 0.371033 15.3226 0 15.7111L1.69902 24.0899C1.82365 24.3995 2.12449 24.6088 2.4683 24.6088H28.4506C28.7601 24.6088 29.0322 24.4368 29.1755 24.1788L30.8903 15.7283C30.5192 15.3298 29.9906 15.0789 29.4018 15.0789L29.4033 15.0818ZM7.81891 19.0512C7.59829 19.8941 6.89634 20.9907 5.89641 20.9907H3.50547C2.36229 20.9907 1.9053 19.841 1.74056 19.1386C2.73905 19.0082 3.5112 18.1552 3.5112 17.1202C3.5112 16.3748 3.29918 15.853 2.70324 15.4975L4.2547 14.8883L4.51972 14.4496C5.94942 12.0399 7.68854 10.2251 10.3674 9.0769C8.86181 10.7154 8.4521 11.9052 7.43355 14.2791L8.13407 15.1119C7.16853 15.271 6.43219 16.1082 6.43219 17.1202C6.43219 18.019 7.01524 18.7817 7.82177 19.0512H7.81891ZM13.0692 20.9907H10.6783C9.56806 20.9907 9.04948 19.8683 8.86038 19.1185C9.79584 18.935 10.5021 18.1108 10.5021 17.1202C10.5021 16.2472 9.98207 15.5893 9.34315 15.2825L10.5909 14.507C11.0808 12.7538 12.6696 9.35213 14.3657 8.5121C14.1379 9.35213 13.9445 11.888 13.9445 14.2604L14.8141 15.1607C13.9245 15.3785 13.33 16.1627 13.33 17.1202C13.33 18.0778 14.0176 18.9135 14.9344 19.1114C14.7425 19.9285 14.1437 20.9907 13.0678 20.9907H13.0692ZM20.2421 20.9907H17.8511C16.7495 20.9907 16.1507 19.9012 15.9759 19.0655C16.8039 18.806 17.4042 18.0334 17.4042 17.1202C17.4042 16.2071 16.7724 15.3972 15.9129 15.1578L16.8283 14.2604C16.8283 11.888 16.6993 9.34496 16.5117 8.5035C18.205 9.34353 19.7006 12.7509 20.1919 14.5041L21.454 15.2538C20.646 15.5248 20.2335 16.22 20.2335 17.1188C20.2335 18.1767 21.0386 19.0454 22.0686 19.1458C21.8823 19.9127 21.3638 20.9892 20.2421 20.9892V20.9907ZM27.4149 20.9907H25.0239C24.0297 20.9907 23.2963 19.8338 23.09 18.9838C23.8063 18.6684 24.3062 17.9531 24.3062 17.1202C24.3062 16.144 23.6186 15.3284 22.7032 15.1291L23.6014 14.2604C22.6803 12.1188 21.709 10.3283 20.0286 8.78446C23.0699 10.0144 24.7919 12.0944 26.223 14.5041L26.4622 14.8869L28.187 15.3957C27.6298 15.7599 27.3676 16.4035 27.3676 17.1188C27.3676 18.1724 28.1655 19.0383 29.1898 19.1458C29.038 19.8468 28.5996 20.9907 27.4149 20.9907Z" fill="#FFD000" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_8080_8977">
+                                                <rect width="156" height="56" fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                </span>
+                            </a>
+                    </div>
+                    <div class="col-lg-9 dmy-branding-banner-text">
+                        <h2 class="dmy-branding-banner-title">PTS blir Digitaliseringsmyndigheten</h2>
+                        
+<p>Den 1 januari 2027 blir Post- och telestyrelsen (PTS) och Myndigheten f&ouml;r digital f&ouml;rvaltning (Digg) en gemensam myndighet: Digitaliseringsmyndigheten. Vi f&aring;r d&aring; en ny webbplats. Information om nya webbplatsen och Digitaliseringsmyndigheten hittar du p&aring; sidan: <a href="/om-oss/fran-pts-till-digitaliseringsmyndigheten--praktisk-information/">Fr&aring;n PTS till Digitaliseringsmyndigheten &ndash; praktisk information | PTS</a></p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    
+
+    <div class="container">
+
+        <div id="row-header" class="row d-flex align-items-center">
+
+            <div class="col-6">
+                <a href="/"><img id="pts-logo" class="menu-logo" src="/assets/img/pts-logo/pts-logo-light.png" alt="Till startsidan"></a>
+            </div>
+
+            <div id="col-quicksearch" class="col-4">
+                
+<div class="quicksearch" role="search">
+    
+    
+<form action="/sok/" class="" method="get">        <div class="input-group">
+            <input class="d-none d-sm-block form-control clearfield quicksearch-input" type="text" autocomplete="off" name="q" aria-label="Sök" placeholder="Sök på PTS">
+            <div class="btn-wrapper">
+                <button class="btn d-flex align-items-center" type="submit" value="Submit">Sök <span class="icon-search"></span></button>
+            </div>
+
+
+        </div>
+</form></div>
+            </div>
+
+            <div id="col-btn-menu" class="col-2">
+                <div class="d-flex justify-content-center">
+                    <button id="btn-menu" aria-haspopup="true" aria-expanded="false" aria-label="Öppna huvudmeny">
+                        Meny
+                        <svg class='icon icon-meny' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-meny'/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="row-header-mobile" class="hidden">
+            <div class="col-12">
+
+                <div id="qs-mobile" class="quicksearch" role="search">
+
+                    <form action="/sok/" method="get" role="search">
+
+
+
+                        <div class="input-group">
+
+                            <input id="qs-mobile-q" class="form-control clearfield quicksearch-input" type="search" autocomplete="off" name="q" aria-label="Sök" placeholder="Sök på PTS">
+
+                            <div id="btn-wrapper" class="btn-wrapper">
+                                <button id="btn-quicksearch" class="btn d-flex align-items-center" type="submit" value="Submit">Sök <span class="icon-search"></span></button>
+                            </div>
+
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <button id="btn-search-sm" class="btn hidden">Sök</button>
+    </div>
+</header>
+
+    
+    
+
+<div id="menu" data-react-component="Menu" data-react-props='{ "currentcontent" : "761", "closetext" : "Stäng", "closesubmenutext" : "Stäng undermeny"}'></div>
+
+    <main id="mainContent">
+        
+<div class="container-fluid g-0 level-hero__container-fluid">
+    <div class="level-hero row g-0">
+        <div class="col-lg-4 col-12 d-md-flex level-hero__header">
+                    <img src="/contentassets/703670533d914135b187149dbdcb366d/pts.se_internet_och_sakerhet_och_skydd_av_uppgifter_72ppi.jpg?height=486" alt="Tv&#xE5; personer tittar p&#xE5; datorsk&#xE4;rm." />
+        </div>
+    </div>
+    <div class="container h-100 level-hero__container">
+        <div class="row g-0 h-100">
+            <div class="col-md-8 col-12">
+                <div class="level-hero__top my-auto py-2">
+                    <div class="pb-2">
+                        <hgroup>
+                            <p class="level-hero__top__parent-text bold-text">Internet och telefoni</p>
+                            <h1>Telefonbedr&#xE4;gerier (spoofing)</h1>
+                        </hgroup>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container sticky-breadcrumb d-lg-flex">
+    <nav aria-label="Brödsmula" class="breadcrumb-container">
+        <ol class="breadcrumb px-3 m-0">
+            <li class="breadcrumb-item fs-6 d-flex align-items-center">
+                    <a href="/">Start</a>
+            </li>
+                    <li class="breadcrumb-item fs-6 d-flex"><a href="/internet-och-telefoni/">Internet och telefoni</a></li>
+                    <li class="breadcrumb-item fs-6 d-flex"><a href="/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/">S&#xE4;kerhet och skydd av uppgifter</a></li>
+                    <li aria-current="page" class ="breadcrumb-item fw-bold fs-6 active d-flex">Telefonbedr&#xE4;gerier</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="standardpage container mt-md-5 mt-2 pb-md-5 pb-2">
+    <div class="row">
+        <div class="col-lg-3 col-12">
+                    <nav class="standardpage__find-on-page" aria-label="Undersidor">
+                        <button aria-expanded="true" class="standardpage__find-on-page__toggle bg-purple p-2 text-white fw-bold">
+                            <svg class='icon icon-kikare' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-kikare'/></svg>
+                            <h2 class="ps-2">Hitta på sidan</h2>
+                        </button>
+                        <div class="bg-purple p-2 text-white fw-bold standardpage__find-on-page__hidden-on-mobile">
+                            <svg class='icon icon-kikare' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-kikare'/></svg>
+                            <h2 class="ps-2">Hitta på sidan</h2>
+                        </div>
+                        <div class="standardpage__find-on-page__hidden-on-mobile--togglable">
+                            <a href='#FactAndContact-5145'>Faktaruta</a>
+<a href='#spoofing-(kapade-nummer)'>Spoofing (kapade nummer)</a>
+<a href='#smishing-(n&auml;tfiske)'>Smishing (n&auml;tfiske)</a>
+<a href='#wangiri-(ping-samtal)'>Wangiri (ping-samtal)</a>
+<a href='#vad-kan-jag-g&ouml;ra-som-anh&ouml;rig?'>Vad kan jag g&ouml;ra som anh&ouml;rig?</a>
+<a href='#regler-om-telefonbedr&auml;gerier-f&ouml;r-operat&ouml;rer'>Regler om telefonbedr&auml;gerier f&ouml;r operat&ouml;rer</a>
+<a href='#nya-regler-f&ouml;r-att-motverka-sms-bedr&auml;gerier'>Nya regler f&ouml;r att motverka sms-bedr&auml;gerier</a>
+<a href='#regeringsuppdrag-att-motverka-bedr&auml;gerier-genom-elektroniska-kommunikationstj&auml;nster'>Regeringsuppdrag att motverka bedr&auml;gerier genom elektroniska kommunikationstj&auml;nster</a>
+<a href='#telephone-scams-&ndash;-information-in-english&nbsp;'>Telephone scams &ndash; information in english&nbsp;</a>
+
+                        </div>
+                        <div class="bg-black text-white ms-auto standardpage__find-on-page__totoplink standardpage__find-on-page__hidden-on-mobile">
+                            <a href="#" class="text-white text-end p-1 px-2 standardpage__find-on-page__totoplink">
+                                Till topp
+                                <svg class='icon icon-pil rotate-270' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-pil'/></svg>
+                            </a>
+                        </div>
+                    </nav>
+        </div>
+        <div class="col-lg-9 col mainarea">
+                <nav class="standardpage__languages" aria-label="languages">
+                    <a href="/en/internet-and-telephony/sakerhet-och-skydd-av-uppgifter/telephone-scams-spoofing/" lang="en">This page in English</a>
+                </nav>
+                <p class="h4 standardpage__intro" >
+                    Telefonbedr&#xE4;gerier blir allt vanligare. Bedr&#xE4;gerierna genomf&#xF6;rs ofta genom uppringningar eller via sms fr&#xE5;n svenska eller utl&#xE4;ndska nummer. 
+                </p>
+            <article class="standardpage__text">
+                
+
+<div class="mb-4 mt-4">
+    <h2 class="contact-title" id="FactAndContact-5145">Faktaruta</h2>
+    <div class="bg-white direction contactblock">
+            <div class="col-md-3 col-12 justify-content-center align-items-center pb-3 contactblock--desktop">
+                <span class="icon-owl"></span>
+            </div>
+        <div class="col-md-9 col-12">
+            
+<ul>
+<li>PTS &auml;r inte brottsutredande som polisen, men det &auml;r viktigt att vi som myndigheter samverkar och att vi bidrar och agerar inom myndighetens omr&aring;de.​</li>
+<li>Vi arbetar brett inom en rad olika omr&aring;den f&ouml;r att skydda n&auml;t, tj&auml;nster och anv&auml;ndare av elektroniska kommunikationer​.</li>
+<li>Det handlar bland annat om reglering f&ouml;r att motverka att elektroniska kommunikationer anv&auml;nds av kriminella &ndash; till att utbilda och informera anv&auml;ndarna s&aring; att de blir sv&aring;rare att lura.</li>
+<li>PTS avg&ouml;r d&auml;remot inte vad som &auml;r ett bedr&auml;geri, och vi kan inte heller hj&auml;lpa enskilda som drabbats.</li>
+<li>Kontakta Polisen om du blivit utsatt f&ouml;r ett bedr&auml;geri.​</li>
+</ul>
+        </div>
+    </div>
+</div>
+<p>Det finns olika former av telefonbedr&auml;gerier till exempel:</p>
+<ul>
+<li><strong>Spoofing</strong>, som inneb&auml;r att telefonnummer f&ouml;rfalskas s&aring; att det ser ut som om samtalet kommer fr&aring;n n&aring;gon annan.</li>
+<li><strong>Smishing</strong>, som inneb&auml;r att bedragaren skickar skadliga l&auml;nkar till din telefon via sms.</li>
+<li><strong>Wangiri</strong>, som inneb&auml;r att den som ringer upp l&auml;gger p&aring; efter bara en signal. Syftet &auml;r att f&aring; dig att ringa tillbaka. Numret som ringer &auml;r ofta ett h&ouml;gkostnadsnummer.</li>
+</ul>
+<p>Det finns saker du kan vara uppm&auml;rksam p&aring; och g&ouml;ra f&ouml;r att inte bli bedragen.</p>
+<h2>Spoofing (kapade nummer)</h2>
+<p>Ett exempel p&aring; telefonbedr&auml;geri &auml;r s&aring; kallad spoofing, ocks&aring; omn&auml;mnt som kapade, falska eller felaktiga nummer.</p>
+<p>Spoofing inneb&auml;r att ett telefonnummer f&ouml;rfalskas s&aring; att det ser ut som att samtalet kommer fr&aring;n n&aring;gon annan &auml;n det faktiskt g&ouml;r. Det kan allts&aring; se ut som att den som ringer dig &auml;r n&aring;gon du k&auml;nner eller att numret tillh&ouml;r en bank eller en myndighet.</p>
+<p>Du som blir uppringd kan drabbas p&aring; olika s&auml;tt. Till exempel kan du som abonnent luras tro att det &auml;r banken som ringer, och d&auml;rigenom vilseledas till att l&auml;mna ut dina kortuppgifter, logga in p&aring; din bank eller signera n&aring;got med ditt BankID.</p>
+<p>Spoofing anv&auml;nds ofta som en del i ett f&ouml;rs&ouml;k att lura av n&aring;gon v&auml;rdefull personlig information som kan anv&auml;ndas i ett bedr&auml;gligt syfte eller f&ouml;r att s&auml;ljas vidare. M&aring;nga g&aring;nger &auml;r bedragarnas syfte att komma &aring;t dina pengar.</p>
+<p>Vad ska jag g&ouml;ra om jag blir uppringd fr&aring;n ett ok&auml;nt nummer?</p>
+<ul>
+<li>Var uppm&auml;rksam p&aring; nummer du inte k&auml;nner igen. Du m&aring;ste inte svara.</li>
+<li>L&auml;gg p&aring; om du inte vet vem som ringer dig.</li>
+<li>L&auml;mna aldrig ut k&auml;nsliga uppgifter s&aring;som l&ouml;senord, kortuppgifter eller personuppgifter via sms, e-post eller telefon.</li>
+<li>Logga aldrig in via bankdosa eller e-legitimation om du uppmanas att g&ouml;ra det.</li>
+<li>Om du misst&auml;nker att du blivit utsatt f&ouml;r bedr&auml;geri d&auml;r du lurats att uppge bankuppgifter eller liknande, kontakta din bank och g&ouml;r en polisanm&auml;lan.</li>
+</ul>
+<h2>Smishing (n&auml;tfiske)</h2>
+<p>Bedr&auml;gerier kan ocks&aring; genomf&ouml;ras genom s&aring; kallad smishing ("n&auml;tfiske" via sms). D&aring; skickar bedragaren sms med skadliga l&auml;nkar till din telefon. Om du klickar p&aring; l&auml;nken kan den leda till falska webbplatser. L&auml;nken kan ocks&aring; installera skadliga appar/program i din telefon, som kan h&auml;mta lagrat inneh&aring;ll och f&ouml;rs&ouml;ka lura dig att ange bankuppgifter. Ofta uppmanar bedragaren dig att agera skyndsamt, till exempel att du m&aring;ste klicka p&aring; en l&auml;nk f&ouml;r att ditt paket inte ska returneras.</p>
+<h3>Vad ska jag g&ouml;ra om jag f&aring;r ett misst&auml;nkt sms?</h3>
+<ul>
+<li>Klicka inte p&aring; l&auml;nkar du inte &auml;r helt s&auml;ker p&aring;. Var uppm&auml;rksam p&aring; om l&auml;nken ser konstig ut.</li>
+<li>Radera misst&auml;nkta sms.</li>
+<li>Om du misst&auml;nker att du blivit utsatt f&ouml;r bedr&auml;geri d&auml;r du lurats att uppge bankuppgifter eller liknande, kontakta din bank och g&ouml;r en polisanm&auml;lan.</li>
+<li>Vidarebefordra misst&auml;nkta meddelanden till nummer 7726 (teleoperat&ouml;rerna samarbetar f&ouml;r att f&ouml;rhindra sms-bedr&auml;gerier).&nbsp;</li>
+</ul>
+<h2>Wangiri (ping-samtal)</h2>
+<p>En annan typ av bedr&auml;geri kallas wangiri. Det inneb&auml;r att den som ringer upp l&auml;gger p&aring; efter bara en signal. Syftet &auml;r att f&aring; dig att ringa tillbaka. Numret som ringer &auml;r ofta ett h&ouml;gkostnadsnummer (betalsamtal- eller utlandsnummer), vilket g&ouml;r det dyrt att ringa tillbaka. Olika r&ouml;stmeddelanden l&auml;ses ofta upp f&ouml;r att den uppringda ska vara kvar i samtalet s&aring; l&auml;nge som m&ouml;jligt. Ett exempel kan vara att den som ringer s&auml;ger att du vunnit en t&auml;vling.</p>
+<h3>Vad ska jag g&ouml;ra om jag har ett missat samtal fr&aring;n ett ok&auml;nt nummer?</h3>
+<ul>
+<li>Ring inte tillbaka p&aring; nummer du inte k&auml;nner igen. Om n&aring;gon verkligen vill f&aring; tag p&aring; dig ringer de troligen igen.</li>
+<li>Det &auml;r bara om du sj&auml;lv ringer tillbaka som kostnader normalt uppst&aring;r.</li>
+</ul>
+<h2>Vad kan jag g&ouml;ra som anh&ouml;rig?</h2>
+<p>Tyv&auml;rr &auml;r det ofta &auml;ldre som drabbas av s&aring;dana h&auml;r typer av bedr&auml;gerier. Om du har anh&ouml;riga som inte sj&auml;lva s&ouml;ker information p&aring; internet, &auml;r det bra att du uppm&auml;rksammar dem om hur de kan undvika att drabbas.</p>
+<h3>Mer information om telefonbedr&auml;gerier f&ouml;r konsumenter</h3>
+<p><a title="Bluffar och bedr&auml;gerier (Konsumentverket)" href="https://www.konsumentverket.se/omrade/bluffar-och-bedragerier/" target="_blank" rel="noopener">Bluffar och bedr&auml;gerier (Konsumentverkets webbplats)</a></p>
+<p><a title="Varning f&ouml;r bluff-sms om tullavgifter (Internetstiftelsen)" href="https://internetstiftelsen.se/om-oss/press/pressmeddelanden/varning-for-bluff-sms-om-tullavgifter-sa-undviker-du-att-bli-lurad/" target="_blank" rel="noopener">Varning f&ouml;r bluff-sms om tullavgifter &ndash; s&aring; undviker du att bli lurad (Internetstifttelsens webbplats)</a></p>
+<p><a title="Paketleverans-sms sprider Flubot (MSB)" href="https://www.cert.se/2021/04/varning-paketleverans-sms-sprider-flubot" target="_blank" rel="noopener">Varning: Paketleverans-SMS sprider 'FluBot' (Myndigheten f&ouml;r civilt f&ouml;rsvars (MCF) webbplats)</a></p>
+<p><a title="Telefonbedr&auml;geri (Polisen)" href="https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/telefonbedrageri/" target="_blank" rel="noopener">Skydda dig mot telefonbedr&auml;gerier (Polisens webbplats)</a></p>
+<p><a href="https://telekomradgivarna.se/abonnemang/press/nyheter/nyhet/2024/Varningstecken-att-vara-uppmarksam-pa-for-att-undvika-bedragerier" target="_blank" rel="noopener">Varningstecken att vara uppm&auml;rksam p&aring; f&ouml;r att uppt&auml;cka bedr&auml;gerier&nbsp; (Telekomr&aring;dgivarnas webbplats)</a></p>
+<p><a title="Sv&aring;rlurad! Ett initiativ av Sveriges banker mot bedr&auml;gerier (Sv&aring;rlurads webbplats)" href="https://svarlurad.se/" target="_blank" rel="noopener">Sv&aring;rlurad - ett initiativ av Sveriges banker (webbplatsen Sv&aring;rlurad)</a></p>
+<p>Bes&ouml;k ocks&aring; g&auml;rna din operat&ouml;rs webbplats f&ouml;r att informera dig.</p>
+<h2>Regler om telefonbedr&auml;gerier f&ouml;r operat&ouml;rer</h2>
+<p>F&ouml;r att f&ouml;rhindra att telefonnummer utnyttjas f&ouml;r bedr&auml;gerier har vi tagit fram regler i form av f&ouml;reskrifter.&nbsp;</p>
+<p>Reglerna inneb&auml;r bland annat att:</p>
+<ul>
+<li>operat&ouml;rer ska stoppa samtal fr&aring;n utlandet till Sverige som ser ut att komma fr&aring;n svenska fastn&auml;tsnummer.</li>
+<li>operat&ouml;rer ska stoppa samtal fr&aring;n utlandet som ser ut att komma fr&aring;n svenska mobilnummer efter att de har kontrollerat att mobilnumret inte anv&auml;nds i utlandet.</li>
+<li>operat&ouml;rerna ska i vissa fall blockera nummerpresentationen i st&auml;llet f&ouml;r att stoppa samtalet.</li>
+</ul>
+<p>Reglerna som r&ouml;r nummer i fasta n&auml;tet tr&auml;dde i kraft den 4 november 2024 och reglerna som r&ouml;r mobilnummer tr&auml;dde i kraft den 3 mars 2025. Reglerna ers&auml;tter den v&auml;gledning f&ouml;r operat&ouml;rer som vi publicerade under h&ouml;sten 2023.&nbsp;</p>
+<section id="section-document-2822" class="mb-4 mt-4" aria-labelledby="document-header">
+    <div class="document-container" id="DocumentContainer-2822">
+        
+<div class="document-container__blocks"><div class="block  documentblock  ">
+<a href="/regelbibliotek/foreskrifter-for-att-forhindra-samtal-med-manipulerade-anropande-telefonnummer-ptsfs-20242/" class="clickable-box">
+<div class="document" id="Document-2824">
+    
+        <div class="document__link">
+            <span class="icon-document"></span>
+            <span class="document__link__text"><p>F&#xF6;reskrifter f&#xF6;r att motverka manipulerade anropande nummer PTSFS 2024:2</p></span>
+            <span class="clickable-box__button">
+                    <svg class='icon icon-pil-hoger-svart link-arrow' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-pil-hoger-svart'/></svg>
+            </span>
+        </div>
+    
+</div>
+</a>
+</div><div class="block  documentblock  ">
+<a href="/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/telefonbedragerier/remissammanstallning-av-forslag-till-foreskrifter-och-allmanna-rad-for-att-forhindra-samtal-med-manipulerade-anropande-telefonnummer/" class="clickable-box">
+<div class="document" id="Document-2825">
+    
+        <div class="document__link">
+            <span class="icon-document"></span>
+            <span class="document__link__text"><p>Remissammanst&#xE4;llning och analys av inkomna remissvar p&#xE5; f&#xF6;reskrifter</p></span>
+            <span class="clickable-box__button">
+                    <svg class='icon icon-pil-hoger-svart link-arrow' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-pil-hoger-svart'/></svg>
+            </span>
+        </div>
+    
+</div>
+</a>
+</div></div>
+    </div>
+</section>
+<h2>Nya regler f&ouml;r att motverka sms-bedr&auml;gerier</h2>
+<p>Riksdagen har beslutat om regler som bland annat inneb&auml;r att operat&ouml;rer som tillhandah&aring;ller telefoni och sms ska vara skyldiga att stoppa samtal och meddelanden som misst&auml;nks anv&auml;ndas f&ouml;r bedr&auml;gerier, eller f&ouml;r att vilseleda en st&ouml;rre grupp mottagare.</p>
+<p>Operat&ouml;rerna f&aring;r inte filtrera inneh&aring;llet i samtal eller sms, utan ska basera bed&ouml;mningen p&aring; teknisk information som avvikande trafikm&ouml;nster och andra tekniska indikatorer. F&ouml;r att underl&auml;tta kontrollen av sms med avs&auml;ndarnamn ska PTS f&aring; f&ouml;ra ett frivilligt register &ouml;ver avs&auml;ndarnamn. Detta ska g&ouml;ra det m&ouml;jligt att verifiera att ett meddelande kommer fr&aring;n r&auml;tt avs&auml;ndare.</p>
+<p>Reglerna tr&auml;dde i kraft den 1 augusti 2026.</p>
+<p><a href="https://regeringen.se/rattsliga-dokument/proposition/2026/04/prop-202526233/" target="_blank" rel="noopener">Nya regler mot bedr&auml;gerier och annat vilseledande genom elektroniska kommunikationer (regeringen.se)</a></p>
+<h2>Regeringsuppdrag att motverka bedr&auml;gerier genom elektroniska kommunikationstj&auml;nster</h2>
+<p>Vi har under 2024 haft ett regeringsuppdrag att l&auml;mna f&ouml;rslag till &aring;tg&auml;rder f&ouml;r att f&ouml;rhindra manipulering av telefonnummer och andra tillv&auml;gag&aring;ngss&auml;tt d&auml;r elektroniska kommunikationstj&auml;nster anv&auml;nds f&ouml;r att genomf&ouml;ra bedr&auml;gerier.</p>
+<p><a title="Uppdrag till Post- och telestyrelsen att motverka tillv&auml;gag&aring;ngss&auml;tt d&auml;r elektroniska kommunikationstj&auml;nster anv&auml;nds f&ouml;r att genomf&ouml;ra bedr&auml;gerier (Regeringen.se)" href="https://regeringen.se/regeringsuppdrag/2023/12/uppdrag-till-post--och-telestyrelsen-att-motverka-tillvagagangssatt-dar-elektroniska-kommunikationstjanster-anvands-for-att-genomfora-bedragerier/" target="_blank" rel="noopener">Uppdrag till Post- och telestyrelsen att motverka tillv&auml;gag&aring;ngss&auml;tt d&auml;r elektroniska kommunikationstj&auml;nster anv&auml;nds f&ouml;r att genomf&ouml;ra bedr&auml;gerier (Regeringens webbplats)</a></p>
+<p>Vi delredovisade uppdraget den 29 maj och slutredovisade den 17 december 2024.</p>
+<section id="section-document-2215" class="mb-4 mt-4" aria-labelledby="document-header">
+    <div class="document-container" id="DocumentContainer-2215">
+        
+<div class="document-container__blocks"><div class="block  documentblock  ">
+<a href="/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/telefonbedragerier/delredovisning---att-motverka-tillvagagangssatt-dar-elektroniska-kommunikationstjanster-anvands-for-att-genomfora-bedragerier/" class="clickable-box">
+<div class="document" id="Document-2217">
+    
+        <div class="document__link">
+            <span class="icon-document"></span>
+            <span class="document__link__text"><p>Delredovisning av uppdrag att motverka tillv&#xE4;gag&#xE5;ngss&#xE4;tt d&#xE4;r elektroniska kommunikationstj&#xE4;nster anv&#xE4;nds f&#xF6;r att genomf&#xF6;ra bedr&#xE4;gerier</p></span>
+            <span class="clickable-box__button">
+                    <svg class='icon icon-pil-hoger-svart link-arrow' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-pil-hoger-svart'/></svg>
+            </span>
+        </div>
+    
+</div>
+</a>
+</div><div class="block  documentblock  ">
+<a href="/internet-och-telefoni/sakerhet-och-skydd-av-uppgifter/telefonbedragerier/att-motverka-tillvagagangssatt-dar-elektroniska-kommunikationstjanster-anvands-for-att-genomfora-bedragerier-pts-er-202431/" class="clickable-box">
+<div class="document" id="Document-3541">
+    
+        <div class="document__link">
+            <span class="icon-document"></span>
+            <span class="document__link__text"><p>Slutrapport av regeringsuppdrag att motverka bedr&#xE4;gerier PTS-ER-2024:31</p></span>
+            <span class="clickable-box__button">
+                    <svg class='icon icon-pil-hoger-svart link-arrow' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-pil-hoger-svart'/></svg>
+            </span>
+        </div>
+    
+</div>
+</a>
+</div></div>
+    </div>
+</section>
+<h2>Telephone scams &ndash; information in english&nbsp;</h2>
+<p>We have published brief information about the guidelines in english, including a translation of the guidelines.</p>
+<p><a title="Telephone scams (spoofing)" href="/en/internet-and-telephony/sakerhet-och-skydd-av-uppgifter/telephone-scams-spoofing/">Telephone scams (spoofing)</a></p>
+            </article>
+            
+
+                <div class="time"><span class="bold">Uppdaterades:</span> <span><time datetime=2026-06-15>2026-06-15</time></span></div>
+        </div>
+    </div>
+</div>
+    </main>
+
+    
+    
+<script>
+    var cookieCloseIcon = `<svg class='icon icon-close' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-close'/></svg>`;
+    var cookieBanner = `<svg class='icon icon-cookie-banner' aria-hidden='true' focusable='false'><use href='/assets/img/svg/ptsicons.svg#icon-cookie-banner'/></svg>`
+    var cookieClose = `Stäng`
+    var cookieHeader = `Vi använder kakor! `;
+    var cookieInformation = `<p>PTS skulle vilja anv&auml;nda en statistikkaka i syfte att l&ouml;pande f&ouml;rb&auml;ttra webbplatsen. Samtycker du till det?</p>
+<p>Du kan n&auml;r som helst &auml;ndra ditt val. F&ouml;r att &aring;terkalla ditt samtycke klickar du p&aring; &rdquo;Om kakor&rdquo; l&auml;ngst ned p&aring; webbplatsen.</p>`;
+    var cookieInformationPage = `/om-oss/om-pts.se/kakor-pa-webbplatsen/kakor-pa-pts.se`;
+    var cookieReadaboutourpolicy = `Läs mer om vår kakpolicy`;
+    var cookieAccept = `Ja, jag samtycker`
+    var cookieDeny = `Nej, jag samtycker inte`;
+</script>
+
+
+    <script defer="true" src="/Util/Find/epi-util/find.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){if(typeof FindApi === 'function'){var api = new FindApi();api.setApplicationUrl('/');api.setServiceApiBaseUrl('/find_v2/');api.processEventFromCurrentUri();api.bindWindowEvents();api.bindAClickEvent();api.sendBufferedEvents();}})
+</script>
+
+    
+<footer class="d-print-none">
+    <div class="footer-top container-fluid">
+        <div class="container py-2 text-center">
+            <div class="row">
+                <h2>S&#xE4;ker och tillg&#xE4;nglig kommunikation f&#xF6;r Sverige</h2>
+            </div>
+        </div>
+    </div>
+    <div class="footer-middle container-fluid">
+        <div class="container pt-md-5 py-3">
+            <div class="row">
+                <div class="col-xxl-3">
+                    <ul class="nav flex-column">
+                            <li class="bold-text">
+                                <p>Kontakta oss</p>
+                            </li>
+                        <li class="nav-item">
+                            <p><a href="tel:08-6785500">Tel: 08-678 55 00</a></p>
+                        </li>
+                        <li class="nav-item">
+                            <p><a href="mailto:pts@pts.se">pts@pts.se</a></p>
+                        </li>
+                                <li class="nav-item">
+                                    <p><a href="/kontakt/" ><span>Fler kontaktuppgifter</span></a></p>
+                                </li>
+                    </ul>
+                </div>
+                    <div class="col-xxl-3">
+                        <ul class="nav flex-column">
+                                <li class="bold-text">
+                                    <p>Hitta snabbt</p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/behandling-av-personuppgifter/" ><span>Behandling av personuppgifter</span></a></p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/" ><span>Om oss</span></a></p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/jobba-hos-oss/lediga-jobb/" ><span>Lediga jobb</span></a></p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/kontakt/alla-e-tjanster/" ><span>V&#xE5;ra e-tj&#xE4;nster</span></a></p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/media/" ><span>Press</span></a></p>
+                                </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/om-pts.se" ><span>Om webbplatsen</span></a></p>
+                                </li>
+                        </ul>
+                    </div>
+                <div class="col-xxl-3">
+                    <ul class="nav flex-column">
+                            <li class="bold-text">
+                                <p>F&#xF6;lj oss</p>
+                            </li>
+                            <li class="nav-item">
+                                <p><a class="noexternal" href="https://www.linkedin.com/company/postochtelestyrelsen/" target="_blank"><span>LinkedIn</span></a></p>
+                            </li>
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/nyhetsbrev/" ><span>Prenumerera p&#xE5; nyheter</span></a></p>
+                                </li>
+                    </ul>
+                </div>
+                <div class="col-xxl-3">
+                    <ul class="nav flex-column">
+                                <li class="nav-item">
+                                    <p><a href="/om-oss/om-pts.se/tillganglighetsredogorelse-for-webbplatsen/" ><span>Tillg&#xE4;nglighetsredog&#xF6;relse</span></a></p>
+                                </li>
+                        <li class="nav-item">
+                            <p><a id="link-lang" lang="en" class="nobr" href="/en"></a></p>
+                        </li>
+                        <li class="nav-item">
+                            <p>
+                                <button id="cookie-link" class="cookie-link">
+                                    <span>Hantera kakor</span>
+                                </button>
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom container-fluid">
+        <div class="container">
+            <div class="row d-flex">
+                <div class="col-xl-12 pt-3 pb-3">
+                    <img class="footer-logo" src="/globalassets/primar_positiv_rgb_4x-2-1.png" alt="Logotyp">
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="/assets/js/main.js?v=wBc9itXMm9TtaDUy0hNlNRH1lEPcfyLZdi7Ygvkd_Ek"></script>
+
+</body>
+</html>

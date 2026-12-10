@@ -1,0 +1,474 @@
+SPIRIT 2025 expanded checklist detailing items to address in randomized trial protocols, based on Explanation and Elaboration document*
+
+ SPIRIT 2025
+ Section / Topic         No    SPIRIT 2025 checklist item          Expanded items to report
+                               description
+ Administrative information
+ Title and structured     1a   Title stating the trial design,         •   Descriptive title stating:
+ summary                       population, and interventions,                   o Trial design (e.g., parallel group randomised trial)
+                               with identification as a protocol                o Conceptual framework (e.g., superiority, non-inferiority)
+                                                                                o Trial phase (if applicable)
+                                                                                o Population
+                                                                                o Intervention/comparator
+                                                                                o Objective or primary outcome
+                                                                                o “Protocol”
+                                                                       •   Relevant items from the WHO Trial Registration Data Set:
+                                                                                o Primary Registry and Trial Identifying Number
+                                                                                o Secondary Identifying Numbers
+                                                                                o Source(s) of Monetary or Material Support
+                                                                                o Primary Sponsor
+                                                                                o Contact for Public Queries
+                                                                                o Contact for Scientific Queries
+                                                                                o Public Title
+                               Structured summary of trial
+                                                                                o Scientific title
+                               design and methods, including
+                                                                                o Countries of Recruitment
+                         1b    items from the World Health
+                                                                                o Health Condition(s) or Problem(s) Studied
+                               Organization Trial Registration
+                                                                                o Intervention(s)
+                               Data Set
+                                                                                o Key Inclusion and Exclusion Criteria
+                                                                                o Study Type
+                                                                                o Date of First Enrollment (planned)
+                                                                                o Sample Size
+                                                                                o Primary outcome(s)
+                                                                                o Key Secondary outcome(s)
+                                                                                o Ethics Review
+                                                                                o Individual Trial Participant Data sharing statement
+ Protocol version         2    Version date and identifier             •   Version date
+                                                                       •   Version identifier (e.g., Version 2.0)
+                                                                       •   List of changes made relative to the previous protocol version, with reasons
+
+
+
+
+                                                                       Page 1 of 12
+Roles and          3a   Names, affiliations, and roles of   For each protocol contributor:
+responsibilities        protocol contributors                    • Name
+                                                                 • Affiliation
+                                                                 • Description of contributions, including use of artificial intelligence technologies, if
+                                                                     applicable
+                   3b   Name and contact information        For the trial sponsor (e.g. individual, company, institution, or organization):
+                        for the trial sponsor                    • Name
+                                                                 • Contact information
+                                                                 • Regulatory agency identifying number (if applicable)
+                   3c   Role of trial sponsor and funders   For the Sponsor and funders:
+                        in design, conduct, analysis, and        • Roles and responsibilities in trial design, conduct, data analysis and interpretation,
+                        reporting of trial; including any            manuscript writing, and results dissemination
+                        authority over these activities          • Who will make final decision regarding the above trial aspects
+                                                                 • Whether the sponsor or funder will have the right to review or comment on the
+                                                                     trial manuscript
+                                                                 • Any mechanisms used to mitigate funder influence. If the funder will have no direct
+                                                                     involvement in the trial, then this should be explicitly stated.
+                   3d   Composition, roles, and             For each trial committee:
+                        responsibilities of the                  • Roles and responsibilities
+                        coordinating site, steering              • Relationship to trial sponsor and funders
+                        committee, endpoint                      • Outline of membership (e.g., clinician, biostatistician, patient)
+                        adjudication committee, data             • Names of Chairs and members, when known
+                        management team, and other
+                        individuals or groups overseeing    Examples of committees include:
+                        the trial, if applicable                • Trial Steering Committee (executive decisions)
+                                                                • Trial Management Group (day-to-day trial conduct)
+                                                                • Data Monitoring Committee (review of accumulating data)
+                                                                • Endpoint adjudication committee
+                                                                • Data management team
+                                                                • Other individuals or groups overseeing the trial
+
+
+
+
+                                                                 Page 2 of 12
+Open science
+Trial registration      4    Name of trial registry,                •    Name of registry
+                             identifying number (with URL),         •    Trial registry identifying number
+                             and date of registration. If not       •    URL to registry record
+                             yet registered, name of intended       •    Date of registration
+                             registry
+Protocol and            5    Where the trial protocol and           •   Where the protocol will be accessible (e.g., publication, repository such as Open
+statistical analysis         statistical analysis plan can be           Science Framework, trial registry)
+plan                         accessed                               • Where the full statistical analysis plan will be accessible
+Data sharing            6    Where and how the individual           • What data and materials will be shared; for example:
+                             de-identified participant data                   o De-identified participant data, data dictionary, analytical code used to process
+                             (including data dictionary),                         the data
+                             statistical code, and any other                  o Materials associated with the intervention (e.g., handbook or video for non-
+                             materials will be accessible                         pharmacological interventions)
+                                                                    • How the data and materials will be shared with trial investigators and external parties,
+                                                                        including:
+                                                                              o Application process to access the data (if applicable)
+                                                                              o Data transfer process (e.g., via repository or direct transfer to user)
+                                                                              o Any plans to obtain consent from participants
+                                                                    • If no sharing is planned, this should be clearly stated with an explanation
+Funding and             7a   Sources of funding and other       For each funding source:
+conflicts of interest        support (e.g., supply of drugs)        • Name of funder
+                                                                    • Type of funding:
+                                                                              o Direct monetary support
+                                                                              o Indirect support (free trial drugs, equipment, or services such as statistical
+                                                                                  analysis or use of medical writers)
+                        7b   Financial and other conflicts of       • Conflicts of interests for principal trial investigators and members of key committees
+                             interest for principal                     involved in the trial (e.g. steering and data monitoring committees), including any of
+                             investigators and steering                 the following support received:
+                             committee members                                o Financial: Salary support or grants; ownership of stock or options; honoraria
+                                                                                  (e.g., for advice, authorship, or public speaking); paid consultancy or service on
+                                                                                  advisory boards; and holders of patents or patents pending
+                                                                              o Non-financial: academic commitments; personal or professional relationships;
+                                                                                  and other affiliations with special interests or advocacy positions
+                                                                    • Any procedures planned to reduce the potential influence of conflicts of interest on the
+                                                                        trial’s design, conduct, analysis, or reporting
+                                                                    • If no conflicts of interest, this should be clearly stated
+Dissemination           8    Plans to communicate trial             • Plan to disseminate trial results to participants, healthcare professionals, the public,
+policy                       results to participants,                   and other relevant groups (e.g., reporting results in trial registry, preprint, plain
+                             healthcare professionals, the              language summary, publication in open access journal)
+                                                                        Page 3 of 12
+                           public, and other relevant         •   Process and timeframe for approving and submitting reports for dissemination
+                           groups (e.g., reporting in trial   •   Authorship guidelines
+                           registry, plain language
+                           summary, publication)
+Introduction
+Background and        9a   Scientific background and          •   Importance of the research question
+rationale                  rationale, including summary of    •   Why a new trial is needed in the context of available evidence
+                           relevant studies (published and             o Explanation of how the intervention might work
+                           unpublished) examining benefits             o Pre-trial evidence of the benefits and harms of the intervention
+                           and harms for each intervention             o Reference to systematic review(s) of relevant trials; if none available, a
+                                                                            summary of relevant evidence based on a systematic search
+                      9b   Explanation for choice of          •   Why the particular comparator group was chosen
+                           comparator                         •   Whether the comparator represents standard of care
+Objectives            10   Specific objectives related to     •   Trial objectives related to benefits and harms including:
+                           benefits and harms                          o Participants
+                                                                       o Intervention
+                                                                       o Comparator
+                                                                       o Primary outcome(s)
+                                                                       o Time point of main interest
+                                                              •   Description of trial estimand(s), as appropriate
+Methods: Patient and public involvement, trial design
+Patient and public   11 Details of, or plans for, patient     •   Planned methods of patients and public involvement at different trial stages (e.g.,
+involvement               or public involvement in the            design, conduct, reporting)
+                          design, conduct, and reporting      •   Who is involved (e.g., patients, carers, members of the public)
+                          of the trial                        •   If no patient or public involvement planned, this should be stated
+Trial design         12 Description of trial design           •   Type of trial design (e.g., parallel group)
+                          including type of trial (e.g.,      •   Conceptual framework (e.g.,superiority, non-inferiority, or equivalence)
+                          parallel group, crossover),         •   Unit of randomisation (e.g., individual participant)
+                          allocation ratio, and framework     •   Allocation ratio (e.g., 1:1)
+                          (e.g., superiority, equivalence,
+                          non-inferiority, exploratory)
+
+
+
+
+                                                                  Page 4 of 12
+Methods: Participants, interventions, and outcomes
+Trial setting        13     Settings (e.g., community,               •     Setting of participant recruitment (e.g., primary or tertiary care; outpatient community
+                            hospital) and locations (e.g.,                 or hospital clinic; inpatient unit)
+                            countries, sites) where the trial         • Location(s) where the trial will be carried out (e.g., country, city)
+                            will be conducted                         • Planned number of sites
+Eligibility criteria 14a Eligibility criteria for participants        • Specific inclusion and exclusion criteria defining the trial population to be randomised
+                     14b If applicable, eligibility criteria     If applicable:
+                            for sites and for individuals who         • Eligibility criteria for sites (e.g., site volume for surgical procedure)
+                            will deliver the interventions            • Eligibility criteria for individuals delivering the interventions (e.g., surgeons,
+                            (e.g., surgeons,                               physiotherapists), such as professional qualifications, years in practice, skills, or
+                            physiotherapists)                              validation of specific training before trial initiation
+Intervention and     15a Intervention and comparator                  • Details of each intervention and comparator to allow replication, including:
+comparator                  with sufficient details to allow                    o Components of the intervention and comparator
+                            replication including how, when,                    o How they will be administered
+                            and by whom they will be                            o When and for how long they will be administered
+                            administered. If relevant, where                    o Any procedure for tailoring the intervention to individual participants
+                            additional materials describing                     o Any physical or informational materials to be used as part of the
+                            the intervention and comparator                         intervention/comparator (e.g., instruction manual) and where the materials
+                            (e.g., intervention manual) can                         will be made accessible
+                            be accessed                               • When comparator group is “usual care”:
+                                                                                o Description of usual care and any plans to track and measure it during the trial
+                                                                                o Whether the intervention group will also receive usual care
+                     15b    Criteria for discontinuing or             • Criteria to guide modifications to trial intervention/comparator (e.g., drug dose change
+                            modifying allocated                            in response to harms, participant request, or improving/worsening disease)
+                            intervention/comparator for a             • Criteria to guide discontinuation of trial intervention/comparator
+                            trial participant (e.g., drug dose
+                            change in response to harms,
+                            participant request, or
+                            improving/worsening disease)
+                      15c   Strategies to improve adherence          •    Strategies for improving fidelity of care providers and adherence of participants to
+                            to intervention/comparator                    intervention/comparator protocols, if applicable
+                            protocols, if applicable, and any        •    When and how fidelity of care providers and adherence of participants to
+                            procedures for monitoring                     intervention/comparator protocols will be assessed, if applicable
+                            adherence (e.g., drug tablet             •    Where appropriate, prespecified definition for classifying participants as being treated
+                            return, sessions attended)                    as planned or not
+                     15d    Concomitant care that is                 •    Relevant concomitant care that is allowed (e.g., rescue interventions) or prohibited
+                            permitted or prohibited during                during the trial
+                            the trial                                •    Any plans to record concomitant care received, including “usual care”
+
+
+                                                                         Page 5 of 12
+Outcomes      16   Primary and secondary                    •   Specification of which outcomes are primary and secondary
+                   outcomes, including the specific         •   Rationale for the choice of trial outcomes and whether they are part of a core outcome
+                   measurement variable (e.g.,                  set
+                   systolic blood pressure), analysis       • For each outcome:
+                   metric (e.g., change from                         o Specific variable to be measured (e.g., Beck Depression Inventory score, all-
+                   baseline, final value, time to                        cause mortality), with definition where relevant
+                   event), method of aggregation                     o Analysis metric for each participant (e.g., change from baseline, end value,
+                   (e.g., median, proportion), and                       time-to-event)
+                   time point for each outcome                       o Summary measure for each study group (e.g., mean, proportion with score > 2)
+                                                                     o Time point of interest for analysis (e.g., 3 months)
+Harms         17   How harms are defined and will       For each systematically assessed harm (active/targeted surveillance):
+                   be assessed (e.g., systematically,       • Definition and measurement (e.g., name of validated questionnaire)
+                   non-systematically)                      • Where appropriate, the metrics, method of aggregation, and time point of interest for
+                                                                analysis
+                                                            • Procedures for harms assessment, including:
+                                                                         Who will do the assessment, and whether they will be blinded to the allocated
+                                                                         trial group
+                                                                     o Assessment time points and overall time period for recording harms
+
+                                                        For each non-systematically assessed harm (passive surveillance):
+                                                            • How data will be collected
+                                                            • Assessment time points and overall time period for recording harms
+                                                            • Process for coding each adverse event and grading its severity, including:
+                                                                    o Who will do the coding and severity grading, and whether they will be blinded
+                                                                         to the allocated trial group
+                                                                    o Which coding and severity grading systems will be used, if any
+
+                                                        For grouping of harms by seriousness, severity, body system, discontinuation of intervention
+                                                        (due to harms), and causality:
+                                                             • Definitions of grouping categories
+                                                             • Who will do the grouping, and whether they will be blinded to the allocated trial group
+
+                                                        If relevant:
+                                                              • Process of reporting important adverse events to applicable groups (e.g, sponsor,
+                                                                  regulator, data monitoring committee)
+Participant   18   Time schedule of enrolment,                • Schematic diagram outlining the schedule and time commitment for trial participants,
+timeline           interventions (including any run-              including:
+                   ins and washouts), assessments,                     o Timeline of trial visits starting from eligibility screening to trial close-out
+                   and visits for participants. A                      o Timeline of interventions including any run-in and washout periods
+                   schematic diagram is highly                         o Procedures and assessments performed at each visit, referencing specific data
+                   recommended (see Figure).                               collection forms, if relevant
+
+                                                                Page 6 of 12
+Sample size          19    How sample size was                For sample size calculations:
+                           determined, including all               • Primary outcome (and any other outcome) on which the calculations are based
+                           assumptions supporting the              • Outcome values (e.g., proportion) assumed for each group, with rationale
+                           sample size calculation                 • Target difference in outcome values between trial groups (including common standard
+                                                                      deviation for continuous outcomes), with rationale
+                                                                   • Statistical significance level or α (type I) error
+                                                                   • Statistical power or β (type II) error
+                                                                   • Any upward adjustments (e.g., accounting for missing data or non-adherence)
+                                                                   • Target sample size per trial group
+                                                                   • Any software used
+Recruitment          20    Strategies for achieving                • Planned strategies to promote adequate enrolment (e.g., advertisements, pre-
+                           adequate participant enrolment             screening of health records, reducing participant burden)
+                           to reach target sample size             • Where participants will be recruited (e.g., primary care clinic, community), by whom
+                                                                      (e.g., surgeon), and when (e.g., time period after diagnosis)
+Methods: Assignment of interventions
+Randomization:
+  Sequence        21a Who will generate the random                •   Who will generate the allocation sequence
+  generation              allocation sequence and the             •   Method of sequence generation (e.g., computerized random number generator)
+                          method used                             •   Any software used
+                  21b Type of randomization (simple               •   Type of randomization: simple versus restricted (e.g., blocked); fixed versus adaptive
+                          or restricted) and details of any           (e.g., minimization); and where relevant, the reasons for such choices
+                          factors for stratification. To          •   If applicable, factors (e.g., trial site, sex, disease stage) to be used for stratification,
+                          reduce predictability of a                  including categories and relevant cut-off boundaries.
+                          random sequence, other details          •   For restricted randomization: aside from the above, all other details on restriction
+                          of any planned restriction (e.g.,           (including minimization) should be provided in a separate document in order to reduce
+                          blocking) should be provided in             predictability of the random sequence
+                          a separate document that is
+                          unavailable to those who enroll
+                          participants or assign
+                          interventions
+  Allocation       22 Mechanism used to implement                 •   How the individuals enrolling participants will be kept unaware of the next trial group
+  concealment             the random allocation sequence              assignment in the random sequence (not to be confused with blinding)
+  mechanism               (e.g., central
+                          computer/telephone;
+                          sequentially numbered, opaque,
+                          sealed containers), describing
+                          any steps to conceal the
+                          sequence until interventions are
+                          assigned
+
+                                                                      Page 7 of 12
+  Implementation   23    Whether the personnel who will          •   Who will have access to the random allocation sequence
+                         enroll and those who will assign        •   Who will enroll participants
+                         participants to the interventions       •   Who will assign participants to interventions
+                         will have access to the random          •   Whether the personnel enrolling and assigning participants will have no access to the
+                         allocation sequence                         random allocation sequence
+
+                                                             When individuals involved in sequence generation and allocation concealment are the same
+                                                             individuals involved in the implementation of assignment:
+                                                                  • How and where the random allocation list will be securely stored
+                                                                  • Any mechanisms to prevent those enrolling and assigning participants from accessing
+                                                                      the list
+Blinding           24a   Who will be blinded after                • Who will be blinded to treatment assignments:
+                         assignment to interventions                       o Trial participants
+                         (e.g., participants, care                         o Care providers (i.e., those administering the intervention)
+                         providers, outcome assessors,                     o Outcome assessors (i.e., those who determine if a participant experienced the
+                         data analysts)                                          outcome of interest). e.g., the participant (for patient-reported outcomes),
+                                                                                 care provider, or independent observer
+                                                                           o Data analysts performing the statistical analysis
+                   24b   If blinded, how blinding will be    For blinded trials:
+                         achieved and description of the          • Mechanism to establish blinding (e.g., identical placebo, double-dummy)
+                         similarity of interventions              • Any similarities or differences in characteristics (e.g. appearance, taste) of the
+                                                                      interventions being compared
+                                                                  • Any procedures intended to maintain blinding and reduce risk of accidental unblinding
+                                                                  • Any procedures intended to evaluate blinding procedures (e.g., pre-trial testing of
+                                                                      blinding procedures)
+                   24c   If blinded, circumstances under     For blinded trials:
+                         which unblinding is permissible,         • Circumstances under which unblinding is permissible during the trial (e.g., to reduce
+                         and procedure for revealing a                immediate risk for a participant)
+                         participant’s allocated                  • Procedure for revealing a participant’s allocated intervention during the trial
+                         intervention during the trial
+
+
+
+
+                                                                     Page 8 of 12
+Methods: Data collection, management, and analysis
+Data collection     25a Plans for assessment and                 •   Who will assess the outcome (e.g., participant, doctor, nurse, caregiver)
+methods                    collection of trial data, including   •   Who will collect the data (e.g., participant, doctor, nurse, caregiver)
+                           any related processes to              •   Mode of data collection (e.g., paper-based data collection, mobile devices)
+                           promote data quality (e.g.,           •   Description of data collection instruments (e.g. validated questionnaires, laboratory
+                           duplicate measurements,                   instruments), including reliability and validity
+                           training of assessors) and a          •   Processes to promote quality of data collection (e.g., duplicate measurements, training
+                           description of trial instruments          of assessors)
+                           (e.g., questionnaires, laboratory     •   Where the data collection form can be accessed (e.g., appendix, link to repository)
+                           tests) along with their reliability   •   Any pilot testing and assessment of reliability and validity of the forms, if performed
+                           and validity, if known. Reference
+                           to where data collection forms
+                           can be accessed, if not in the
+                           protocol
+                    25b Plans to promote participant             •   Retention strategies to promote complete follow-up and prevent missing data
+                           retention and complete follow-        •   List of outcome data that will be collected for participants who discontinue or deviate
+                           up, including list of any outcome         from intervention protocols
+                           data to be collected for              •   Any plans to record the reasons for:
+                           participants who discontinue or                o Non-adherence (e.g., discontinuation of intervention due to harms versus lack
+                           deviate from intervention                           of efficacy)
+                           protocols                                      o Non-retention (withdrawal from trial, lost to follow-up)
+Data management      26 Plans for data entry, coding,            •   Processes for data management, including:
+                           security, and storage, including               o Data entry and coding, including measures to reduce errors (e.g., double data
+                           any related processes to                            entry; range checks for data values):
+                           promote data quality (e.g.,                    o Data security
+                           double data entry; range checks                o Data storage, including time frame
+                           for data values). Reference to        •   Reference to where full information can be found (e.g., Data Management Plan), if not
+                           where details of data                     in the protocol
+                           management procedures can be
+                           accessed, if not in the protocol
+
+
+
+
+                                                                     Page 9 of 12
+Statistical   27a   Statistical methods used to             •    Statistical methods for each analysis
+methods             compare groups for primary and                    o Main analysis method for statistical comparison
+                    secondary outcomes, including                     o Effect measure (e.g., absolute risk) with confidence intervals
+                    harms                                             o Statistical significance level
+                                                                      o For Bayesian analysis: choices of priors, computational choices, details of any
+                                                                           modelling, and effect measure with credible intervals
+                                                            • For adjusted analyses (if applicable):
+                                                                      o Rationale for adjusted analyses
+                                                                      o List of covariates for adjustment
+                                                                      o Statistical methods
+                                                                      o If both adjusted and non-adjusted analyses are planned, which will be the
+                                                                           main analysis
+                                                            • Methods to account for multiplicity, if applicable
+                                                            • Reference to the full statistical analysis plan, if a separate document exists
+              27b   Definition of who will be               • Who will be included in the primary and other analyses (e.g. all randomized participants
+                    included in each analysis (e.g.,             with either observed or imputed outcome data)
+                    all randomized participants), and                 o Any exclusions due to missing data or other reasons
+                    in which group                          • Trial group in which participants will be analyzed (e.g., as-randomized)
+              27c   How missing data will be            For each analysis:
+                    handled in the analysis                 • Assumption about the missing data mechanism (e.g., missing at random), with
+                                                                 justification
+                                                            • How missing data will be handled (e.g., multiple imputation, model-based approaches),
+                                                                 with justification
+              27d   Methods for any additional          For any planned subgroup analyses:
+                    analyses (e.g., subgroup and            • Baseline variables to be explored
+                    sensitivity analyses)                   • Rationale
+                                                            • Statistical methods (e.g., test of interaction)
+                                                            • Cut-points and rationale for categorization of continuous baseline variables (if
+                                                                 applicable)
+                                                        For any planned sensitivity analyses:
+                                                            • Rationale
+                                                            • Statistical methods
+
+
+
+
+                                                                Page 10 of 12
+Methods: Monitoring
+Data monitoring    28a   Composition of data monitoring           •    Whether a DMC is planned, with rationale
+committee                committee (DMC); summary of
+                         its role and reporting structure;    If DMC is planned:
+                         statement of whether it is                • Composition of DMC
+                         independent from the sponsor                       o Size and characteristics of membership (e.g., type of expertise)
+                         and funder; conflicts of interest                  o Chair and member names (if known)
+                         and reference to where further            • Roles and responsibilities
+                         details about its charter can be          • Reporting structure
+                         found, if not in the protocol.            • Method of operation (e.g., meeting format and frequency)
+                         Alternatively, an explanation of          • Degree of independence from those conducting, sponsoring, or funding the trial
+                         why a DMC is not needed                   • Reference to DMC charter where further details can be found
+                   28b   Explanation of any interim           Interim analyses:
+                         analyses and stopping                     • When they will be conducted (timing and indications), and by whom
+                         guidelines, including who will            • Statistical methods
+                         have access to these interim              • Who will have access to interim results, and whether they will be blinded
+                         results and make the final
+                         decision to terminate the trial      Stopping guidelines:
+                                                                  • Any criteria (statistical or non-statistical) that will be used to inform decisions about
+                                                                      early stopping or other adaptations (e.g., sample size re-estimation)
+                                                                  • Who will make the decision to continue, stop, or modify the trial
+Trial monitoring   29    Frequency and procedures for             • Approach for monitoring (e.g., central, remote, on-site, risk-based)
+                         monitoring trial conduct. If there       • Scope of monitoring activities (e.g., type and amount of data at each site)
+                         is no monitoring, give                   • Anticipated frequency of monitoring activities
+                         explanation                              • Who will be involved in monitoring
+                                                                  • Reference where further details can be found (e.g., monitoring plan)
+                                                                  • If no monitoring is planned, this should be stated with reasons
+Ethics
+Research ethics    30    Plans for seeking research ethics        •    Plans to obtain research ethics committee/institutional review board approval
+approval                 committee/institutional review
+                         board approval
+Protocol           31    Plans for communicating                  •    Process for making protocol amendments, including:
+amendments               important protocol                                o Decision-making authority for protocol amendments
+                         modifications to relevant parties                 o How substantive changes will be communicated to relevant parties (e.g.,
+                                                                                REC/IRBs, trial registries, regulatory agencies)
+
+
+
+
+                                                                      Page 11 of 12
+ Consent or assent     32a   Who will obtain informed                •    Role, experience, and training of individuals obtaining consent
+                             consent or assent from potential        •    How consent will be obtained from potential participants
+                             trial participants or authorized        •    If applicable, how assent will be obtained from paediatric participants who are too
+                             proxies, and how                             young to consent, including:
+                                                                               o How information will be provided to potential participants
+                                                                               o How their understanding and assent will be ascertained
+                                                                     •    Any plans to obtain proxy consent from potential adult participants who lack decisional
+                                                                          capacity, including:
+                                                                               o Who will determine the individual's decisional capacity
+                                                                               o Any formal capacity instrument to be used
+                                                                               o Any plan for securing informed agreement to continue participation once
+                                                                                    decisional capacity is regained
+                       32b   Additional consent provisions           •    How consent will be obtained for using participant data and biologic specimens in
+                             for collection and use of                    specified or unspecified ancillary studies
+                             participant data and biological         •    How the data and specimens will be collected and stored for ancillary studies
+                             specimens in ancillary studies, if
+                             applicable
+ Confidentiality       33    How personal information about          •    How confidentiality will be preserved when:
+                             potential and enrolled                          o Collecting and maintaining personal information before, during, and after the
+                             participants will be collected,                     trial
+                             shared, and maintained in order                 o Transmitting data to sponsors, co-investigators, and external parties
+                             to protect confidentiality before,
+                             during, and after the trial
+ Ancillary and post-   34    Provisions, if any, for ancillary       •    Any plans to provide or pay for ancillary care during the trial
+ trial care                  and post-trial care, and for            •    Any care or benefits that will be provided to participants or host communities after trial
+                             compensation to those who                    completion
+                             suffer harm from trial                  •    Any plans to compensate participants for trial-related harms
+                             participation                           •    If no plans for ancillary and post-trial care, this should be stated with reasons
+*We strongly recommend reading this checklist in conjunction with the SPIRIT 2025 Statement and the SPIRIT 2025 Explanation and Elaboration for important
+clarifications on all the items. We also recommend reading relevant SPIRIT extensions. See www.consort-spirit.org
+
+Citation: Chan A-W, Boutron I, Hopewell S, Moher D, Schulz KF, et al. SPIRIT 2025 statement: updated guideline for protocols of randomised trials. BMJ
+2025;389:e081477. https://dx.doi.org/10.1136/bmj-2024-081477
+
+
+© 2025 Chan A-W et al. This is an Open Access article distributed under the terms of the Creative Commons Attribution License
+(https://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is
+properly cited.
+
+
+
+                                                                         Page 12 of 12
+

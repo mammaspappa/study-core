@@ -1,0 +1,203 @@
+[Source: https://www.digg.se/kunskap-och-stod/digital-tillganglighet | retrieved 2026-12-10 | plain-text extraction of the saved HTML]
+
+- Start
+
+- /
+
+- Kunskap och stöd
+
+- /
+
+- Digital tillgänglighet
+
+# Digital tillgänglighet
+
+Offentliga aktörers webbplatser och mobila applikationer ska vara tillgängliga. Kravet finns i lagen om tillgänglighet till digital offentlig service. Här hittar du vad du måste göra för att leva upp till lagen.
+
+- Rättslig vägledning
+
+- Skapa en tillgänglighetsredogörelse
+
+- Tillsynsmanual för granskning av webbsidor
+
+## Olika lagar – olika tillsynsansvar
+
+### Lagen om tillgänglighet till digital offentlig service (DOS-lagen)
+
+Tillsynsansvar: Digg
+
+DOS-lagen gäller webbplatser, mobila applikationer, dokument och digitala tjänster från offentliga aktörer samt vissa privata aktörer med offentlig finansiering i Sverige.
+
+Rättslig vägledning
+
+Observera! Offentliga aktörer som till exempel har självbetjäningsterminaler eller erbjuder e-handel behöver även följa lagen om vissa produkters och tjänsters tillgänglighet, se nedan.
+
+### Lagen om vissa produkters och tjänsters tillgänglighet (tillgänglighetslagen/LPTT)
+
+Tillsynsansvar: Post- och telestyrelsen, Mediemyndigheten, Myndigheten för tillgängliga medier, Konsumentverket och Transportstyrelsen.
+
+Tillgänglighetslagen/LPTT gäller produkter och tjänster som erbjuds konsumenter, oavsett vilken aktör som står bakom servicen. Till exempel e-handel, banktjänster och elektronisk kommunikation.
+
+Lagen om vissa produkters och tjänsters tillgänglighet (tillgänglighetslagen/LPTT) (pts.se) Länk till annan webbplats.
+
+## Webbplatsen, appen eller den digitala tjänsten ska vara tillgänglig
+
+Följ den europeiska standarden EN 301 549, som i sin tur bygger på den internationella standarden WCAG 2.1 (Web Content Accessibility Guidelines) för att säkerställa webbplatsen eller appen är tillgänglig.
+
+På Webbriktlinjer kan du söka efter de krav som du som offentlig aktör ska följa enligt DOS-lagen och Diggs tolkningar av hur kraven ska uppfyllas.
+
+Webbriktlinjer
+
+## Publicera tillgänglighetsredogörelse
+
+Publicera och uppdatera regelbundet en tillgänglighetsredogörelse för webbplatsen, appen eller den digitala tjänsten.
+
+På sidan Skapa en tillgänglighetsredogörelse finns instruktioner och information om vad en tillgänglighetsredogörelse ska innehålla.
+
+## Därför är digital tillgänglighet viktigt
+
+Enligt WHO lever uppskattningsvis 16 procent Länk till annan webbplats. (1 av 6) av den globala befolkningen med en "signifikant funktionsnedsättning", och det är en siffra som bara ökar till följd av bland annat en åldrande befolkning. Bristande digital tillgänglighet innebär även en ökad förvaltningskostnad då personer som hade kunnat klara sig själva behöver kontakta kundtjänst eller andra handläggare för att få hjälp att lösa uppgiften.
+
+I statistiken syftar man till personer som har någon form av permanent funktionsnedsättning, exempelvis nedsatt syn, hörsel eller rörelseförmåga. I statistiken saknas ofta information om den stora gruppen som har olika typer av kognitiva funktionsnedsättningar.
+
+Skulle man även räkna med personer som har en tillfällig funktionsnedsättning (exempelvis att man har brutit benet) eller har hamnat i en situation där situationen i sig skapar ett funktionshinder för individen (exempelvis att man vistas i en mycket bullrig miljö och därför inte uppfattar ljud på samma sätt som man brukar) skulle siffran vara betydligt högre. Det är svårt att ange en exakt siffra rörande hur många människor som har en funktionsnedsättning, bland annat för att många länder mäter statistik olika. Det kan också handla om hur man diagnostiserar olika funktionsnedsättningar.
+
+För personer med funktionsnedsättning kan god tillgänglighet vara helt avgörande för att kunna ta del av information eller utföra ett ärende på en offentlig webbplats. Att digital offentlig service är tillgänglig är något alla användare kan dra nytta av.
+
+Tillgängliga webbplatser och appar är ofta bättre för alla målgrupper. Dessa är vanligtvis både snabbare och enklare att använda. Tillgängliga webbplatser och appar avlastar dessutom förvaltningens handläggare och är oftast lättare att underhålla och uppdatera.
+
+## Viktiga datum
+
+Kraven börjar gälla vid olika tidpunkter beroende på om det är en befintlig eller ny webbplats eller om det rör sig om en mobil applikation. Med befintliga webbplatser avses webbplatser som offentliggjorts innan 23 september 2018. Webbplatser som offentliggjorts efter det räknas som nya.
+
+Följande datum gäller för att leva upp till kraven:
+
+- Nya webbplatser: 23 september 2019.
+
+- Befintliga webbplatser: 23 september 2020.
+
+- Mobila applikationer: 23 juni 2021.
+
+## Vanliga frågor och svar
+
+Hur kommer min organisation igång med förbättringar på våra webbplatser?
+
+### Skaffa kunskap om standarden och kraven
+
+Den europeiska standarden heter EN 301 549 V3.2.1, den bygger på den internationella standarden WCAG 2.1 (Web Content Accessibility Guidelines) Genom att följa dessa standarder lever du upp till kraven på tillgänglighet.
+
+EN 301 549 V3.2.1 (etsi.org) Länk till annan webbplats.
+
+Följ WCAG 2.1 nivå AA (webbriktlinjer.se) Länk till annan webbplats.
+
+### Hitta era webbplatser
+
+Vissa organisationer har bara en webbplats medan andra kan ha ett flertal. Hitta vilka webbplatser ni har, om de omfattas av lagen och när de måste leva upp till kraven. Tänk på att även mobila applikationer omfattas av lagen från 23 juni 2021.
+
+### Inventera för att se var bristerna finns
+
+När ni hittat era webbplatser måste ni inventera dem för att se var de brister, tänk på att
+
+- varje sida ska inventeras
+
+- inventeringen omfattar både innehåll och teknik
+
+- sidmallar kan inventeras ”en gång för alla”
+
+- kännedom om tjänsten viktigt hos den som inventerar
+
+- Bolagsverket har tagit fram en checklista och handbok (deladigitalt.se) Länk till annan webbplats. som gör det enklare att inventera
+
+- mycket går att inventera utan expertkunskaper.
+
+### Identifiera var nyttan är som störst
+
+Om ni hittar flera brister, identifiera vilken brist som ger störst nytta att åtgärda. Det kan exempelvis vara en tjänst som många av era besökare använder.
+
+### Åtgärda bristerna
+
+Åtgärda bristerna så de lever upp till kraven i lagen. Tänk på att det kan handla om både redaktionella och tekniska åtgärder. Därför måste exempelvis både redaktörer och webbutvecklare involveras i arbetet.
+
+### Testa åtgärder
+
+Testa att de åtgärder ni gjort. Det kan ni göra via olika typer av metoder. Det finns ett flertal företag som utför tester och analyser utifrån kraven i lagen. Det finns även ett flertal verktyg för att testa tillgänglighet på webbplatser, det finns dock inget heltäckande verktyg.
+
+Hur köper min organisation hjälp för att tillgängliggöra våra webbplatser?
+
+Det finns ett flertal företag som utför analyser av tillgänglighet på webbplatser med utgångspunkt i lagens krav. En sådan analys kan alla organisationer köpa.
+
+Efter analysen får du vanligtvis en rapport med vilka brister er webbplats innehåller. De här bristerna måste du åtgärda. Brister som är redaktionella är ofta enkla att åtgärda själv. Brister som är tekniska kan du behöva hjälp med att åtgärda, exempelvis av en webbutvecklare.
+
+Vilka är tillgänglighetskraven?
+
+Tillgänglighetskraven utgörs av fyra principer. Digital offentlig service ska vara
+
+- möjlig att uppfatta
+
+- hanterbar
+
+- begriplig
+
+- robust.
+
+Principerna kommer från Web Content Accessibility Guidelines (WCAG). De har antagits av EU i webbtillgänglighetsdirektivet och är rättsligt bindande i Sverige genom att de tas upp i Diggs föreskrifter.
+
+Genom att följa den europeiska standarden EN 301 549 V3.2.1 (2021-03), som i viss utsträckning bygger på WCAG 2.1, kan webbplatser och mobila applikationer leva upp till kraven.
+
+### Läs mer
+
+- Den europeiska standarden med tillgänglighetskrav, EN 301 549 V3.2.1 (etsi.org) Länk till annan webbplats.
+
+- Web Content Accessibility Guidelines (WCAG) Overview (w3.org) Länk till annan webbplats.
+
+Vad är textalternativ för bild (alt-text) på en webbsida och hur hjälper det användaren?
+
+Textalternativ (alt-text) till en bild visas istället för bilden, t.ex. om någon råkar radera bilden på servern, om webbläsaren inte har stöd för filformatet, om användaren stängt av visning av bilder (för att spara surf) eller när en sökmotor indexerar sidan. Textalternativet till en bild läses också upp när en person använder ett uppläsande hjälpmedel som till exempel en skärmläsare.
+
+På webbriktlinjer.se finns mer information om textalternativ i riktlinjen Beskriv med text allt innehåll som inte är text Länk till annan webbplats..
+
+Måste vi ha syntolkning (röst) till video, eller räcker det med en separat textbeskrivning?
+
+Om det finns inslag i filmen som inte går att uppfatta utan synförmåga måste det finnas syntolkning. Syntolkning innebär att en berättarröst förmedlar den information som bara visas synligt – vanligen under pauser i dialogen. En separat textbeskrivning räcker inte för att uppfylla lagkraven.
+
+Måste vi ha en tillgänglighetsredogörelse även om vi inte hunnit rätta alla kända brister?
+
+Ja, alla webbplatser och mobila applikationer som omfattas av lagen ska ha en tillgänglighetsredogörelse. Det är särskilt viktigt när de inte är tillgängliga.
+
+Vilka kriterier gäller för webbplatser respektive appar?
+
+I stora delar hänvisar avsnitten i EN-standarden (EN 301 549 V3.2.1) till samma framgångskriterier i WCAG 2.1 (Web Content Accessibility Guidelines) för både appar och webbsidor. De avsnitt i standarden som gäller för webbplatser hittar du i tabell A.1 i bilaga A. Avsnitten som gäller för appar finns i tabell A.2 i samma bilaga.
+
+### Hittar du inte svaret på din fråga?
+
+Du hittar fler frågor och svar på vår sida om lagen. Där kan du bland annat läsa om vilka lagen gäller för, och vad som gäller för till exempel direktsändningar, dokument och intranät.
+
+Rättslig vägledning
+
+Notera att Digg inte kan uttala sig om enskilda webbplatser, appar eller aktörer omfattas av lagen. Den bedömningen måste du själv göra baserat på texten i lagen. Vi kan inte heller ge förhandsbesked om enskilda webbplatser eller appar uppfyller lagkraven.
+
+## Läs mer
+
+### Digg.se
+
+- Skapa en tillgänglighetsredogörelse
+
+- Rättslig vägledning
+
+- Digital tillgänglighet för dig som privatperson
+
+### Webbriktlinjer
+
+På Webbriktlinjer kan du söka efter de krav som du som offentlig aktör ska följa enligt lagen om tillgänglighet till digital offentlig service (DOS-lagen) och Diggs tolkningar av hur kraven ska uppfyllas.
+
+Webbriktlinjer
+
+Hjälpte denna information dig?
+
+Nej
+
+Ja
+
+Ditt svar hjälper oss att förbättra sidan
+
+Senast uppdaterad: 8 maj 2026

@@ -1,0 +1,405 @@
+CONSORT 2025 expanded checklist of detailed information to include when reporting a randomised trial
+
+Section / Topic      No   CONSORT 2025 checklist item            Detailed item description
+                          description
+Title and abstract
+Title and            1a   Identification as a randomised trial   Use the word “randomised” in the title
+structured           1b   Structured summary of the trial           ● Specific objectives
+abstract                  design, methods, results, and             ● Trial design (e.g., parallel group, cluster) and framework (e.g., superiority, equivalence,
+                          conclusions                                    non- inferiority, exploratory)
+                                                                    ● Methods:
+                                                                            o Eligibility criteria for participants and settings where the trial was conducted
+                                                                            o Intervention(s) and comparator(s) intended for each group
+                                                                            o Primary outcome(s)
+                                                                            o How participants were allocated to interventions (e.g., centralised computer-
+                                                                                 generated randomisation)
+                                                                            o Who was blinded after assignment to interventions (e.g., participants, care
+                                                                                 providers, outcome assessors)
+                                                                    ● Results:
+                                                                            o Number of participants randomised to each group
+                                                                            o For the primary outcome, the number of participants analysed in each group
+                                                                            o For the primary outcome, a result for each group and the estimated effect size
+                                                                                 and its precision
+                                                                            o Important harms or unintended events for each group
+                                                                    ● Conclusions:
+                                                                            o General interpretation of the results
+                                                                    ● Name of trial register and identification number
+                                                                    ● Sources of funding
+                                                                 *Do not report information that does not appear in the body of the paper*
+Open science
+Trial registration   2    Name of trial registry, identifying        ●   Name of registry
+                          number (with URL) and date of              ●   Trial registry identifying number
+                          registration                               ●   URL to registry record
+
+                                                                                                                                                             1
+                                                                        ●   Date of registration
+                                                                        ●   Whether the trial results are already publicly posted to the trial registry, as a preprint
+                                                                            (with URL citation) or published articles (with citations)
+Protocol and           3    Where the trial protocol and statistical    ●   Where the protocol can be accessed with URL to its location (e.g., publication with DOI,
+statistical analysis        analysis plan can be accessed                   repository such as Open Science Framework (OSF), trial registry, supplement to the
+plan                                                                        trial report)
+                                                                        ●   Where the full statistical analysis plan can be accessed with URL to its location (e.g.,
+                                                                            publication with DOI, repository such as Open Science Framework, trial registry,
+                                                                            supplement to the trial report)
+Data sharing           4    Where and how the individual de-            ●   What data and materials are shared, for example:
+                            identified participant data (including               o De-identified participant data, data dictionary, analytical code used to process
+                            data dictionary), statistical code and                   the data
+                            any other materials can be accessed                  o Materials associated with the intervention (e.g., handbook or video for non-
+                                                                                     pharmacological interventions)
+                                                                        ●   Where the data and materials are accessible (e.g., upon request, through a data
+                                                                            sharing platform)
+                                                                        ●   How the data and materials are shared (e.g., application process to access the data)
+                                                                        ●   If no sharing is planned, this should be clearly stated with an explanation
+Funding and            5a   Sources of funding and other support        ●   Name of funder(s)
+conflicts of                (e.g., supply of drugs), and role of        ●   Type of funding:
+interest                    funders in the design, conduct,                      o Direct monetary support
+                            analysis and reporting of the trial                  o Indirect support (free trial drugs, equipment, or services such as statistical
+                                                                                     analysis or use of medical writers)
+                                                                        ●   Role of the funder(s) in the trial design, conduct, data analysis and reporting
+                       5b   Financial and other conflicts of interest   ●   Conflicts of interests of the trial manuscript authors, including:
+                            of the manuscript authors                            o Financial: salary support or grants; ownership of stock or options; honoraria
+                                                                                     (e.g., for advice, authorship, or public speaking); paid consultancy or service on
+                                                                                     advisory boards; and holders of patents or patents pending
+                                                                                 o Non-financial: academic commitments; personal or professional relationships;
+                                                                                     other affiliations with special interests or advocacy positions
+                                                                        ●   Any procedures to reduce the influence of conflicts of interest on the trial’s design,
+                                                                            conduct, analysis, or reporting
+
+
+                                                                                                                                                                  2
+                                                                  ●   If no conflicts of interest, this should be clearly stated
+Introduction
+Background and     6    Scientific background and rationale       ●   Importance of the research question
+rationale                                                             ● Why a new trial is needed in the context of available evidence
+                                                                           o Explanation of how the intervention might work
+                                                                           o Justification of the choice of comparator
+                                                                           o Evidence of the benefits and harms of the intervention
+                                                                           o Reference to systematic review(s) of relevant trials where available
+                   7    Specific objectives related to benefits   ●   Trial objective(s) related to benefits and harms including:
+                        and harms                                          o Participants
+                                                                           o Intervention(s)
+                                                                           o Comparator(s)
+Objectives
+                                                                           o Primary outcome(s)
+                                                                           o Timepoint of primary outcome
+                                                                  ●   If the trial was designed using the estimands framework, the objectives should be
+                                                                      defined in terms of this framework
+Methods
+Patient and        8    Details of patient or public              ●   How patients and the public were involved at different trial stages (e.g., design,
+public                  involvement in the design, conduct            conduct, reporting)
+involvement             and reporting of the trial                ●   Who was involved (e.g., patients, carers, or members of the public)
+                                                                  ●   If no patient or public involvement, this should be stated
+Trial design       9    Description of trial design including     ●   Type of trial design (e.g., parallel group)
+                        type of trial (e.g., parallel group,      ●   Conceptual framework (e.g., superiority, non-inferiority, or equivalence)
+                        crossover), allocation ratio, and         ●   Unit of randomisation (e.g., individual participant)
+                        framework (e.g., superiority,             ●   Allocation ratio (e.g., 1:1)
+                        equivalence, non-inferiority,
+                        exploratory)
+Changes to trial   10   Important changes to the trial after it   ●   Any changes to the original protocol after the trial commenced with timing and
+protocol                commenced including any outcomes              reasons, e.g., in randomisation ratio, eligibility criteria, interventions, outcomes
+                        or analyses that were not prespecified,       (method of assessment, timepoint, changes of outcomes), target sample size, number
+                        with reason                                   of trial groups, duration of follow-up, analysis methods, trial conduct (such as dropping
+                                                                      a site with poor data quality), any other important changes
+                                                                  ●   Any outcomes that were not prespecified
+
+                                                                                                                                                           3
+                                                                                 ●    Any analyses that were not prespecified
+Trial setting          11    Settings (e.g., community, hospital)                ●    Location(s) where the trial was carried out (e.g., country, city)
+                             and locations (e.g., countries, sites)              ●    Setting of participant recruitment (e.g., primary or tertiary care; outpatient community
+                             where the trial was conducted                            or hospital clinic, inpatient unit)
+                                                                                  ● Number of sites
+                       12a   Eligibility criteria for participants                ● All inclusion and exclusion criteria
+                                                                                  ● Methods of recruitment (e.g., referral or self-selection; advertisements)
+                       12b   If applicable, eligibility criteria for sites   If applicable:
+Eligibility criteria         and for individuals delivering the                   ● Eligibility criteria for sites, for example the sites volume for the procedure
+                             interventions (e.g., surgeons,                       ● Eligibility criteria for individuals delivering the interventions (e.g., surgeons,
+                             physiotherapists)                                        physiotherapists), such as professional qualifications, years in practice, skills, validation
+                                                                                      of specific training before trial initiation
+Intervention and       13    Intervention and comparator with                     ● Details of each intervention and comparator to allow replication including for example:
+comparator                   sufficient details to allow replication. If              o Components of the intervention and comparator
+                             relevant, where additional materials                     o How they were administered
+                             describing the intervention and                          o When and for how long they were administered
+                             comparator (e.g., intervention                           o Any procedure for tailoring the intervention/comparator to individual participants
+                             manual) can be accessed                                  o Any physical or informational materials used as part of the
+                                                                                          intervention/comparator (e.g., instruction manual) and where the materials can be
+                                                                                          accessed
+                                                                                      o Where appropriate, relevant concomitant care and interventions that are allowed
+                                                                                          (e.g., rescue interventions) or prohibited during the trial
+                                                                                      o Where appropriate, criteria used to guide modifications to the trial
+                                                                                          intervention/comparator (e.g., drug dose change in response to harms, participant
+                                                                                          request, or improving/worsening disease) and discontinuations of the trial
+                                                                                          intervention/comparator
+                                                                                  ● When the comparator group is “usual care”:
+                                                                                      o Description of usual care
+                                                                                      o Whether the intervention group(s) also received usual care
+                                                                                  ● When and how fidelity of care providers and adherence of participants to the
+                                                                                      intervention/comparator protocols were assessed, if applicable
+                                                                                  ● Any strategies for improving fidelity of care providers and adherence of participants to
+                                                                                      the intervention/comparator protocols
+
+                                                                                                                                                                               4
+                                                          ●   Where appropriate, prespecified definition for classifying participants as being treated
+                                                              as planned or not
+Outcomes   14   Pre-specified primary and secondary       ●   Which outcomes are primary and secondary as prespecified in the protocol
+                outcomes, including the specific          ●   Rationale for the choice of trial outcomes and whether they are part of a core outcome
+                measurement variable (e.g., systolic          set
+                blood pressure), analysis metric (e.g.,   ●   For each outcome:
+                change from baseline, final value, time       o Specific variable measured (e.g., Beck Depression Inventory score) with definition
+                to event), method of aggregation (e.g.,           where relevant (e.g., major bleeding was defined as fatal bleeding or symptomatic
+                median, proportion), and time point               bleeding in a critical area or organ; all-cause mortality as per hospital database)
+                for each outcome                              o Analysis metric for each participant (e.g., change from baseline, end value, time-to-
+                                                                  event)
+                                                              o Method of aggregation for each trial group (e.g., median, proportion with score >
+                                                                  2)
+                                                              o Timepoint of interest for analysis (e.g., 3 months)
+                                                              o Who assessed outcomes (patient, doctor, nurse, caregiver, other)
+Harms      15   How harms were defined and assessed       ●   For each systematically assessed harm (active/targeted surveillance):
+                (e.g., systematically, non-                       o Definition and measurement (e.g., name of a validated questionnaire)
+                systematically)                                   o Where appropriate, the metrics, method of aggregation and time point of
+                                                                      interest for analysis (see item 14)
+                                                                  o Procedures for harms assessment, including:
+                                                                          ▪ Who did the assessment, and whether they were blinded to the
+                                                                              allocated trial group
+                                                                          ▪ Assessment time points and the overall time period for recording harms
+                                                          ●   For each non-systematically assessed harm (passive surveillance):
+                                                                  o How data were collected
+                                                                  o Assessment time points and overall time period for recording harms
+                                                                  o Process for coding each harm and grading its severity, including:
+                                                                          ▪ Who did the coding and severity grading, and whether they were
+                                                                              blinded to the allocated trial group
+                                                                          ▪ Which coding and severity grading systems were used, if any
+                                                          ●   For grouping of harms by seriousness, severity, body system, withdrawals (due to
+                                                              harms), and causality:
+                                                                  o Definitions of grouping categories
+
+                                                                                                                                                  5
+                                                                            o   Who did the grouping, and whether they were blinded to the allocated trial
+                                                                                group
+Sample size      16a   How sample size was determined,              ● Primary outcome on which the calculations are based
+                       including all assumptions supporting         ● Outcome values (e.g., proportion) assumed for each group, with rationale or
+                       the sample size calculation                      supporting references
+                                                                    ● Target difference in outcome values between trial groups (including common standard
+                                                                        deviation for continuous outcomes), with rationale
+                                                                    ● Statistical significance level or α (type I) error
+                                                                    ● Statistical power or β (type II) error
+                                                                    ● Any adjustments to account for e.g., missing data or non-adherence
+                                                                    ● Target sample size per trial group
+                                                                    ● Any software used for sample size calculation
+                 16b   Explanation of any interim analyses      Interim analyses:
+                       and stopping guidelines                      ● Whether interim analyses were conducted
+                                                                    ● Whether interim analyses were pre-planned
+                                                                    ● When they were conducted (timing and indications), and by whom
+                                                                    ● Statistical methods
+                                                                    ● Who had access to interim results, and whether they were blinded
+                                                                    ● Whether an independent Data Monitoring Committee was involved
+                                                                Stopping guidelines:
+                                                                    ● Any criteria (statistical or non-statistical) used to inform decisions about early stopping
+                                                                        or other adaptations (e.g., sample size re-estimation)
+                                                                    ● Who made the decision to continue, stop, or modify the trial
+Randomisation:
+ Sequence        17a   Who generated the random allocation          ●   Who generated the allocation sequence
+ generation            sequence and the method used                 ●   Method of sequence generation (e.g., computerised random number generator)
+                                                                    ●   Any software used for random sequence generation
+                 17b   Type of randomisation and details of         ●   Type of randomisation: simple versus restricted (e.g., blocked); fixed versus adaptive
+                       any restriction (e.g., stratification,           (e.g., minimisation, urn); and where relevant, the reasons for such choices
+                       blocking and block size)                     ●   Methods used for restriction:
+                                                                            o Block randomisation:
+                                                                                    ▪ How blocks were generated (e.g., permuted block design with a
+                                                                                         computer random number generator)
+
+                                                                                                                                                             6
+                                                                                     ▪   Block size(s)
+                                                                                     ▪   Whether block size(s) was fixed or randomly varied
+                                                                                     ▪   Whether trialists were or became aware of block size(s)
+                                                                             o Stratification:
+                                                                                    ▪ Factors of stratification (e.g., site, sex, disease stage)
+                                                                             o Minimisation:
+                                                                                    ▪ Factors incorporated
+                                                                                    ▪ Whether a random element was used, and details
+ Allocation       18    Mechanism used to implement the              ●   How the individuals enrolling participants were made unaware of the next trial group
+ concealment            random allocation sequence (e.g.,                assignment in the random sequence (not to be confused with blinding)
+ mechanism              central computer/telephone;
+                        sequentially numbered, opaque,
+                        sealed containers), describing any
+                        steps to conceal the sequence until
+                        interventions were assigned
+ Implementation   19    Whether the personnel who enrolled           ●  Who had access to the random allocation sequence
+                        and those who assigned participants          ●  Who enrolled participants
+                        to the interventions had access to the       ●  Who assigned participants to interventions
+                        random allocation sequence                   ●  Whether personnel enrolling and assigning participants had access to the random
+                                                                        allocation sequence.
+                                                                    ● When individuals involved in sequence generation and allocation concealment are the
+                                                                        same individuals involved in the implementation of assignment:
+                                                                             o How and where the allocation list was stored
+                                                                             o Any mechanisms to prevent those enrolling and assigning participants from
+                                                                                 accessing the list (e.g., allocation sequence was locked in a secure location)
+Blinding          20a   Who was blinded after assignment to       Who was blinded to trial group assignments:
+                        interventions (e.g., participants, care     ● Trial participants
+                        providers, outcome assessors, data          ● Care providers (i.e., those administering the intervention)
+                        analysts)                                   ● Data collectors (those collecting data on the trial outcomes)
+                                                                    ● Outcome assessors (i.e., those who determine if a participant experienced the
+                                                                        outcome of interest), e.g., the participant for patient reported outcomes, the care
+                                                                        provider, an independent researcher
+                                                                    ● Data analysts performing the statistical analysis
+
+                                                                                                                                                            7
+              20b   If blinded, how blinding was achieved   ●   Mechanism used to establish blinding (e.g., identical placebo, double-dummy)
+                    and description of the similarity of    ●   Any similarities or differences of the characteristics (e.g., appearance, taste) of the
+                    interventions                               interventions being compared
+                                                            ●   Any procedures intended to maintain blinding and reduce risk of unblinding, when
+                                                                appropriate
+                                                            ●   Any procedures intended to evaluate blinding procedures (e.g., pre-trial testing of
+                                                                blinding procedures)
+                                                            ●   Any known compromises in blinding (e.g., unblinding of any participants or caregivers
+                                                                during the trial)
+                                                            ●   If done, any emergency unblinding with reasons and the procedure used
+Statistical   21a   Statistical methods used to compare     ●   Statistical methods for each analysis:
+methods             groups for primary and secondary                 o Main analysis methods for statistical comparison
+                    outcomes, including harms                        o Any deviation from the statistical analysis plan
+                                                                     o Distinction between prespecified and post-hoc analyses
+                                                                     o Effect measure (e.g., absolute risk) with confidence intervals
+                                                                     o Statistical significance level
+                                                            ●   For Bayesian analysis: choices of priors, computational choices, details of any
+                                                                modelling, effect measure with credible intervals
+                                                            ●   For adjusted analyses (if applicable):
+                                                                     o Rationale for adjusted analyses
+                                                                     o Whether adjusted analyses were pre-specified or post hoc
+                                                                     o Choice of covariates adjusted for
+                                                                     o Statistical methods (including how continuous covariates were handled)
+                                                            ●   Methods to account for multiplicity, if applicable
+                                                            ●   Software used for analyses
+              21b   Definition of who is included in each   ●   Who was included in the primary and other analyses (e.g., all randomised participants
+                    analysis (e.g., all randomised              with either observed or imputed outcome data):
+                    participants), and in which group                o Any exclusions due to missing data or other reasons
+                                                            ●   Trial group in which participants were analysed (e.g., as-randomised)
+
+
+
+
+                                                                                                                                                    8
+                    21c   How missing data were handled in the     For each analysis:
+                          analysis                                     ● Assumption about the missing data mechanism (e.g., missing at random) with
+                                                                           justification
+                                                                       ● How missing data were handled (e.g., multiple imputation, model-based approaches),
+                                                                           with justification
+                                                                       ● Whether sensitivity analyses were conducted
+                    21d   Methods for any additional analyses          ● Whether additional analyses were pre-specified or post hoc (i.e., suggested by the
+                          (e.g., subgroup and sensitivity                  data)
+                          analyses), distinguishing prespecified       ● Whether all additional analyses conducted are reported
+                          from post-hoc                            For sensitivity analyses:
+                                                                       ● Rationale
+                                                                       ● Statistical methods
+                                                                   For subgroup analyses:
+                                                                       ● Baseline variables explored
+                                                                       ● Rationale
+                                                                       ● Statistical methods (e.g., test of interaction)
+Results
+Participant flow,   22a   For each group, the numbers of           In a flow diagram, the number of participants:
+including flow            participants who were randomly                ● Evaluated for potential enrolment, if recorded
+diagram                   assigned, received intended                   ● Excluded before randomisation with reasons:
+                          intervention, and were analysed for                   ● Not meeting the inclusion criteria
+                          the primary outcome                                   ● Declined to participate
+                                                                                ● Other reasons
+                                                                        ● Randomly assigned to each group
+                                                                        ● Who received intervention as allocated, by trial group
+                                                                        ● Who completed intervention as allocated, by trial group
+                                                                        ● Who completed follow-up as planned, by trial group
+                                                                        ● Included in the main analysis for the primary outcome, by trial group
+                                                                   Where appropriate (e.g., nonpharmacologic interventions):
+                                                                        ● the number of care providers or centres performing the intervention in each group
+                                                                        ● the number of participants treated by each care provider or in each centre
+
+
+
+
+                                                                                                                                                              9
+                   22b   For each group, losses and exclusions     In a flow diagram, the number of participants:
+                         after randomisation, together with             ● Lost to follow up, by trial group
+                         reasons                                        ● Excluded from main analysis for the primary outcome, by trial group with reasons
+                                                                   The wording “protocol deviation” is not sufficiently explicit and exact reasons should be
+                                                                   reported
+Recruitment        23a   Dates defining the periods of                  ● Start and completion date of participant recruitment
+                         recruitment and follow-up for                  ● Date when follow up ended
+                         outcomes of benefits and harms                 ● Duration of follow-up (e.g., median, interquartile range, minimum, maximum)
+                   23b   If relevant, why the trial ended or was   If relevant,
+                         stopped                                        ● Reason for stopping the trial before completion as planned (e.g., result of an interim
+                                                                            analysis, lack of funding, difficulty in recruiting patients)
+                                                                        ● Who made the decision to stop
+                                                                        ● Role of funder in decision to stop
+Intervention and   24a   Intervention and comparator as they            ● Who actually delivered the intervention/comparator (number and expertise)
+comparator               were actually administered (e.g.,              ● How the intervention/comparator was actually administered
+delivery                 where appropriate, who delivered the           ● What intervention/comparator was actually administered
+                         intervention/comparator, whether               ● Participants’ adherence to the intervention/ comparator
+                         participants adhered, whether they             ● Whether the intervention/comparator was delivered as intended (i.e., care provider’s
+                         were delivered as intended [fidelity])             fidelity), where appropriate
+                   24b   Concomitant care received during the      In each trial group:
+                         trial for each group                           ● Number and percentage of participants receiving the different relevant concomitant
+                                                                            interventions (i.e., interventions that could have affected the outcome)
+                                                                        ● Where relevant, the cumulative or average for each concomitant intervention taken
+                                                                            over the trial period
+Baseline data      25    A table showing baseline demographic      Baseline characteristics for participants in each group in a table detailing:
+                         and clinical characteristics for each          ● For continuous variables:
+                         group                                                   o Mean with standard deviation or median with percentiles (e.g., 25th, 75th),
+                                                                                      where appropriate
+                                                                        ● For binary and categorical variables:
+                                                                                 o Numbers and percentages
+Numbers            26    For each primary and secondary            For all planned primary and secondary outcomes, in each group:
+analysed,                outcome, by group:                             ● The number of participants included in analysis
+                                                                        ● The number of participants with available data at the outcome time point
+
+                                                                                                                                                            10
+outcomes and                  ●    the number of participants           ●   Reasons for missing data
+estimation                        included in the analysis              ●   For continuous outcomes:
+                              ●    the number of participants                   o Summary of the outcome in each group (e.g., mean with standard deviation)
+                                  with available data at the                    o Effect size (e.g., difference in means) and its precision (e.g., 95% confidence
+                                  outcome time point                                interval)
+                              ●   result for each group, and the        ● For binary or time-to-event outcomes:
+                                  estimated effect size and its                 o Summary of the outcome in each group (e.g., number of participants with the
+                                  precision (such as 95%                            outcome event and denominator)
+                                  confidence interval)                          o Both absolute (e.g., risk difference, difference in median survival time,
+                              ●   for binary outcomes,                              difference of restricted mean survival time) and relative effect size (e.g., risk
+                                  presentation of both absolute                     ratio, odds ratio, hazard ratio, ratio of restricted mean survival time) and its
+                                  and relative effect size                          precision (e.g., 95% confidence interval)
+Harms                27   All harms or unintended events in         For each group preferably in a table with the number of participants at risk:
+                          each group                                    ● Number of deaths
+                                                                        ● Number of participants withdrawn due to harms
+                                                                    For the systematically assessed harms, non-systematically assessed harms, and serious harms
+                                                                    in each group preferably in a table with the number of participants at risk:
+                                                                        ● Number of participants with at least one harm event
+                                                                        ● Number of events, if appropriate
+                                                                        ● If no adverse events were identified, this should be stated.
+                                                                        ● Where appropriate
+                                                                                o The estimated effect size and its precision (95% confidence interval)
+                                                                                o For binary outcomes/time-to-event outcomes, both absolute and relative
+                                                                                    effects
+Ancillary analyses   28   Any other analyses performed,                 ● Results for all other analyses performed
+                          including subgroup and sensitivity            ● Describe which were pre-specified and which were post-hoc analyses
+                          analyses, distinguishing pre-specified
+                          from post-hoc
+Discussion
+Interpretation       29   Interpretation consistent with results,       ●   Brief summary of the trial results, balancing both benefits and harms of the
+                          balancing benefits and harms, and                 intervention(s)
+                          considering other relevant evidence           ●   How the trial results relate to existing evidence (e.g. systematic review)
+                                                                        ●   Avoid overinterpretation (‘spin’)
+
+                                                                                                                                                                 11
+Limitations         30     Trial limitations, addressing sources of    ●   Any methodological limitations and, if relevant, any methods used to minimise or
+                           potential bias, imprecision,                    mitigate them
+                           generalisability, and, if relevant,         ●   Any imprecision in the results
+                           multiplicity of analyses                    ●   Generalisability of the results
+
+
+      Citation: Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 Statement: updated guideline for reporting
+      randomised trials. BMJ. 2025; 388:e081123. https://dx.doi.org/10.1136/bmj-2024-081123
+      © 2025 Hopewell et al. This is an Open Access article distributed under the terms of the Creative Commons Attribution License
+      (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work
+      is properly cited.
+
+      *We strongly recommend reading this statement in conjunction with the CONSORT 2025 Explanation and Elaboration for important clarifications on all the
+      items. We also recommend reading relevant CONSORT extensions. See www.consort-spirit.org.
+
+
+
+
+                                                                                                                                                              12
+
