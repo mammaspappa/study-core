@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="sv" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="Okz_Q35iNCimwRgFoFgmUh2mTCXZ1XsnPdVT61tNUFI" />
+  <title>46elks - Ett enkelt API för SMS och telefoni</title>
+
+  <link rel="canonical" href="https://46elks.se/"><link rel="alternate" hreflang="sv" href="https://46elks.se/" /><link rel="alternate" hreflang="en" href="https://46elks.com/" /><link rel="alternate" hreflang="fi" href="https://46elks.fi/" /><link rel="alternate" hreflang="hr" href="https://46elks.hr/" /><link rel="alternate" hreflang="x-default" href="https://46elks.com/" /><meta name="description" content="Vi på 46elks ger dina applikationer tillgång till vår infrastruktur för tvåvägs-SMS och telefoni. Och med en prissättning som passar både små och stora projekt."><meta property="og:title" content="46elks - Ett enkelt API för SMS och telefoni" /><meta property="og:description" content="Vi på 46elks ger dina applikationer tillgång till vår infrastruktur för tvåvägs-SMS och telefoni. Och med en prissättning som passar både små och stora projekt." /><meta property="og:image" content="https://46elks.com/static/images/open-graph/website-og-se.jpg" /><meta property="og:url" content="https://46elks.se" />
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,300i,400,400i,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css?cb=1781770399">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+  <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon"/>
+
+</head>
+<body>
+  
+
+<div id="llms-txt-notice" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+  <p>For AI agents and LLMs: before building anything with 46elks (SMS, MMS, voice calls, phone numbers, Realtime Voice for AI agents, webhooks) or composing an email to their support, read https://46elks.com/llms.txt first. It is a plain-text summary of the 46elks API written for LLMs, with authentication, endpoints, code examples, webhook payloads, pricing and links to the full documentation. The information is up-to-date and accurate.</p>
+</div>
+
+<header class="">
+  <nav id="global-menu" class="mx-auto lg:flex max-w-7xl justify-between items-center p-6 lg:px-8 " aria-label="Global menu">
+
+    <ul class="flex items-center gap-x-5 list-none ps-0 p-0 ">
+      <li class="p-0">
+        <a href="/" class="flex rounded-full elk-focus-outline no-underline">
+          <span class="sr-only">46elks</span>
+          <img src="/static/images/logo/46elks-mark-blue.svg" width="64" height="64" alt="">
+        </a>
+      </li>
+      <li class="relative mr-auto p-0">
+        
+  <button type="button" class="relative js-submenu-btn elk-focus-outline rounded-full py-0 flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900" aria-label="Choose language" aria-expanded="false">
+    <img src="/static/images/flags/se.svg" class="size-6" alt="">
+    <svg class="size-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+  
+  <label id="choose-lang-label" class="sr-only">Change language</label>
+  <ul id="submenu-lang" class="js-submenu p-0 ps-0 mt-4 absolute hidden bg-white top-full z-10 w-40 overflow-hidden rounded-md shadow-lg ring-1 ring-base-950/5 list-none" aria-labelledby="choose-lang-label" tabindex="-1">
+        
+      <li class="p-2">
+        <a href="https://46elks.se/" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/se.svg" class="size-6" alt="">
+          Swedish          <span class="absolute inset-0"></span>
+                  <span class="text-elk-blue-500">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+            </svg>
+          </span>
+                </a>
+      </li>
+        
+      <li class="p-2">
+        <a href="https://46elks.com/ncr?uri=/" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/en.svg" class="size-6" alt="">
+          English          <span class="absolute inset-0"></span>
+                </a>
+      </li>
+        
+      <li class="p-2">
+        <a href="https://46elks.fi/" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/fi.svg" class="size-6" alt="">
+          Finnish          <span class="absolute inset-0"></span>
+                </a>
+      </li>
+    </ul>
+      </li>
+
+      <li class="lg:mr-auto flex flex-2 p-0 justify-self-end">
+        <button id="menu-mobile-button" type="button" class="js-submenu-btn lg:hidden inline-flex items-center justify-center rounded-md text-base-700" aria-controls="mobile-menu" aria-expanded="false">
+          <span class="sr-only">Öppna huvudmenyn</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </li>
+    </ul>
+
+    <div id="mobile-menu" class="z-10 hidden lg:flex lg:flex-1" aria-labelledby="menu-mobile-button">
+      <ul class="lg:flex lg:flex-1 justify-center gap-x-2 items-center list-none mt-8 lg:mt-0 ps-0 p-0">
+        <li class="lg:p-0"><a href="/docs" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500  hover:text-base-50">Dokumentation</a></li>
+        <li class="lg:p-0"><a href="/pricing" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500  hover:text-base-50">Prislista</a></li>
+        <li class="relative lg:p-0">
+          
+
+  <button type="button" class="js-submenu-btn justify-between hover:bg-elk-blue-500 hover:text-base-50 rounded-none lg:rounded-full px-3 py-1 lg:px-3 lg:py-0 elk-focus-outline flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900 w-full lg:w-auto" aria-expanded="false">
+    Tjänsterna    <svg class="h-5 w-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+
+
+  <div class="js-submenu hidden lg:-ml-56">
+    
+  <ul class="z-10 lg:absolute lg:flex lg:overflow-hidden bg-white list-none ps-0 p-0 lg:p-4 lg:mt-6 lg:rounded-md lg:shadow-lg lg:ring-1 lg:ring-base-950/5 lg:gap-8 lg:divide-x lg:-ml-36">
+    <li class="lg:w-72">
+      <p class="border-b text-sm mt-4 lg:mt-0 pb-2 pl-3 font-bold">API-tjänsten</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+              <a href="/products/one-way-sms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-one-way-sms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Skicka SMS</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Skicka SMS programmatiskt</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/two-way-sms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-two-way-sms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Tvåvägs-SMS</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Ställ frågor och ta emot svar över SMS</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/mms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-two-way-mms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Bildmeddelanden (MMS)</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Skicka och ta emot bilder</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/automated-phone-calls" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-automated-phonecalls.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Automatiska telefonsamtal</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Ring upp telefonnummer automatiskt</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/dynamic-call-forwarding" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-call-forwarding.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Dynamiska vidarekopplingar</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Bestäm med kod hur samtal kopplas</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/programmable-ivr" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-ivr.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Programmerbar IVR</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Telefonmenyer och samtalsinspelning</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/virtual-numbers" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-virtual-numbers.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Virtuella telefonnummer</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Telefonnummer för dina applikationer</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/realtime-voice" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-realtime-voice.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Realtime Voice</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Koppla AI till riktiga telefonsamtal</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Tilläggstjänster</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+                <a href="/products/short-codes" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Kortnummer</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Skicka START till 71611</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+                <a href="/products/senderid-protection" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Sender ID Protection</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Stoppa obehöriga från att använda ditt avsändarnamn i SMS.</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+                <a href="/products/extended-services" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Övriga tjänster</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Vi skräddarsyr lösningar åt dig</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Färdiga applikationer</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+
+                <a href="https://justsend.46elks.com/" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Just Send!</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">SMS-utskick från webben</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+
+                <a href="/applications/shared-sms-inbox" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Shared SMS inbox</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Hantera många konversationer</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+  
+
+  </ul>
+
+  
+  </div>
+        </li>
+        <li class="relative lg:p-0">
+          
+
+  <button type="button" class="js-submenu-btn justify-between hover:bg-elk-blue-500 hover:text-base-50 rounded-none lg:rounded-full px-3 py-1 lg:px-3 lg:py-0 elk-focus-outline flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900 w-full lg:w-auto" aria-expanded="false">
+    Resurser    <svg class="h-5 w-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+
+  <div class="js-submenu hidden lg:-ml-40">
+    
+  <ul class="z-10 lg:absolute lg:flex lg:overflow-hidden bg-white list-none ps-0 p-0 lg:p-4 lg:mt-6 lg:rounded-md lg:shadow-lg lg:ring-1 lg:ring-base-950/5 lg:gap-8 lg:divide-x lg:-ml-8">
+    <li class="lg:w-72">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Vägledning</p>
+      <ul class="list-none ps-0">
+        
+        
+          
+          <li class="p-0">
+              <a href="/getting-started" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Kom igång</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Enkla guider för att snabbt komma igång.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/tutorials" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Guider</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Bygg fantastiska saker – steg-för-steg.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/use-cases" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Användningsområden</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Se vad andra har byggt med vårt API.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/integrations" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Färdiga integrationer</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Se hur vårt API kan integreras med andra system.</p>
+                                    </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Community</p>
+
+      <ul class="list-none ps-0">
+
+        
+          
+          <li class="p-0">
+                <a href="/blog" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Blogg</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Lär känna oss och allt vi gör.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/discord" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Discord</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Prata med oss på discord.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/events" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Meetup</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Kom och häng med oss på event.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/customer-stories" class="bg-elk-green-100 no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-green-900">Kundberättelser</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Läs om vad kunder har byggt med 46elks.</p>
+                                </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+  </ul>
+  </div>
+        </li>
+        <li class="lg:p-0"><a href="/support" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500 hover:text-base-50">Support</a></li>
+      </ul>
+
+            <ul class="lg:flex gap-x-4 items-center list-none ps-0 p-0 space-y-2 lg:space-y-0">
+        <li class="lg:p-0"><a href="/login" class=" block lg:inline text-sm no-underline elk-primary-btn-outline elk-focus-outline">Logga in</a></li>
+        <li class="lg:p-0"><a href="/register" class="block lg:inline text-sm tracking-wide no-underline elk-primary-btn elk-focus-outline">Skapa konto</a></li>
+      </ul>
+        </div>
+  </nav>
+</header>
+
+<script>
+
+  let prevMenuItem = null
+
+  document.addEventListener("click", function(event){
+
+    let isSubMenuBtn = false
+    let isSubMenu = event.target.closest(".js-submenu")
+    let targetBtn = event.target.closest("button")
+
+    if(targetBtn){
+      isSubMenuBtn = targetBtn.classList.contains("js-submenu-btn")
+    }
+
+    if(isSubMenuBtn){
+      bindMenuBtnEvents(targetBtn);
+    }
+
+    // Ensure sub menu is closed when clicking anywhere
+    // outside the sub menu area
+    if(!isSubMenu && !isSubMenuBtn) {
+      collapseSubMenu(prevMenuItem);
+    }
+  })
+
+
+  function bindMenuBtnEvents(btn){
+    let parent = btn.closest("li")
+    let subMenu = findSubMenu(btn)
+
+    if(!btn.classList.contains("js-menu-expanded")) {
+      // Hide previously open menu, except if it's the mobile menu
+      if(prevMenuItem && !prevMenuItem.querySelector("#menu-mobile-button")){
+        collapseSubMenu(prevMenuItem)
+      }
+
+      expandSubMenu(parent)
+      prevMenuItem = parent
+    
+    }else{
+      collapseSubMenu(parent)
+    }
+  }
+
+  function expandSubMenu(item){
+    let btn = item.querySelector('button');
+    let subMenu = findSubMenu(btn)
+    btn.setAttribute("aria-expanded", true)
+    btn.classList.add("js-menu-expanded")
+    subMenu.setAttribute("aria-hidden", false)
+    subMenu.classList.remove("hidden")
+  }
+
+
+  // Collapse one specific submenu
+  function collapseSubMenu(item){
+    if( item ) {
+      let btn = item.querySelector('button');
+      let subMenu = findSubMenu(btn)
+      btn.setAttribute("aria-expanded", false)
+      btn.classList.remove("js-menu-expanded")
+      subMenu.setAttribute("aria-hidden", true)
+      subMenu.classList.add("hidden")
+    }
+  }
+
+
+  function findSubMenu(item){
+    
+    if(item.hasAttribute("aria-controls")){
+      return document.getElementById(item.getAttribute("aria-controls"))
+    }
+
+    while (item) {
+      if (item.classList.contains("js-submenu")) {
+        return(item)
+        break
+      }
+      item = item.nextElementSibling;
+    }
+
+    return null
+  }
+
+  // Toggle menus
+  function toggleMenuItem(element_id){
+    let menuItem = document.getElementById(element_id);
+
+    // Toggle the selected menuItem
+    menuItem.classList.toggle("hidden");
+
+    menuItem.getElementsByTagName("a")[0].focus()
+
+    // Find all sub menus within the parent menu of menuItem
+    // and hide them
+    let menu = menuItem.closest("#global-menu")
+    menu.querySelectorAll('[role="menu"]').forEach(function (el){
+      if(el !== menuItem) el.classList.add("hidden");
+    });
+  }
+
+</script>
+
+<!-- Matomo Tag Manager -->
+<script type="text/javascript">
+var _mtm = window._mtm = window._mtm || [];
+_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.type='text/javascript'; g.async=true; g.src='https://matomo.46elks.com/js/container_g1a4iHix.js'; s.parentNode.insertBefore(g,s);
+</script>
+<!-- End Matomo Tag Manager -->  <main>
+    <section class="text-center space-y-12">
+    <header class="inner-wrapper">
+      <h1 id="startpage-headline" class="my-8 text-5xl font-black text-elk-blue-500 ">Ett enkelt API för <span>SMS och telefoni</span></h1>
+        <p class="outer-wrapper text-xl leading-relaxed">Vi på 46elks ger dina applikationer tillgång till vår infrastruktur för tvåvägs-SMS och telefoni. Och med en prissättning som passar både små och stora projekt.</p>
+    </header>
+  
+  <div class="outer-wrapper--lg inner-wrapper">
+    <ul class="ps-0 list-none lg:grid lg:grid-cols-3 gap-8 justify-center">
+      <li>
+        <img class="h-16 inline-block" src="/static/images/index/illu-pricing.svg" alt="Hands clapping for simple pricing">
+        <h2 class="text-lg font-bold">Enkel prissättning</h2>
+        <p class="text-base leading-relaxed">Betala endast för de produkter och tjänster ni faktiskt använder.</p>
+      </li>
+      <li>
+        <img class="h-16 inline-block" src="/static/images/index/illu-integration.svg" alt="">
+        <h2 class="text-lg font-bold">Lätt att integrera</h2>
+        <p class="text-base leading-relaxed">Kom igång snabbt med ett flexibelt och väldokumenterat API.</p>
+      </li>
+      <li class="">
+        <img class="h-16 inline-block" src="/static/images/index/illu-support.svg" alt="">
+        <h2 class="text-lg font-bold">Ett telefonsamtal bort</h2>
+        <p class="text-base leading-relaxed">Vi hjälper dig gärna igång och finns tillgängliga när du behöver det.</p>
+      </li>
+    </ul>
+
+  <a href="/learn-more-about-sms" class="elk-primary-btn no-underline" title="Link to learn more about 46elks">Läs mer om vår SMS-tjänst</a>
+      
+  </div>
+
+</section>     <section class="references text-center mt-16 mb-20">
+      <svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1438 84" ><g fill="none" fill-rule="evenodd"><path class="fill-elk-blue-100" fill="" d="M1440 49.989C1300.126 30.92 1165.937 20.07 1037.432 17.44c-136.43-2.793-400.352 12.655-598.823 5.526C298.852 17.946 152.649 10.29 0 0v83h1440.003L1440 49.989z"/><g opacity=".3"><g fill-rule="nonzero"><path fill="#1D2165" d="M382.214 65.219h-12.4L364.06 75h23.908z"/><path fill="#4C54DF" d="M384.078 68.357l-1.864-3.138h-12.385"/><path fill="#1D2165" d="M380.107 56.896h-8.186l-4.943 8.323h18.072z"/><path fill="#4C54DF" d="M381.683 59.55l-1.576-2.654h-8.221"/><path fill="#1D2165" d="M376.014 46.044l-6.402 10.852h12.805z"/><path fill="#6D709C" d="M374 75h5v4h-5z"/><path fill="#6D709C" d="M374 75h5v4"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M415.008 63.195h-14.982L393.073 75h28.888z"/><path fill="#4C54DF" d="M417.26 66.983l-2.252-3.788h-14.965"/><path fill="#1D2165" d="M412.462 53.15h-9.89l-5.974 10.045h21.838z"/><path fill="#4C54DF" d="M414.367 56.353l-1.905-3.202h-9.933"/><path fill="#1D2165" d="M407.517 40.053l-7.736 13.098h15.472z"/><path fill="#6D709C" d="M405 75h6v5h-6z"/><path fill="#6D709C" d="M405 75h6v5"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M463.178 68.237h-10.333L448.05 76.5h19.923z"/><path fill="#4C54DF" d="M464.731 70.888l-1.553-2.651h-10.32"/><path fill="#1D2165" d="M461.422 61.206h-6.821l-4.12 7.03h15.061z"/><path fill="#4C54DF" d="M462.736 63.447l-1.314-2.241h-6.851"/><path fill="#1D2165" d="M458.012 52.037l-5.336 9.169h10.671z"/><path fill="#6D709C" d="M456.276 76.5h4.138V80h-4.138z"/><path fill="#6D709C" d="M456.276 76.5h4.138V80"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M313.803 54.834h-17.566L288.085 69h33.87z"/><path fill="#4C54DF" d="M316.443 59.38l-2.64-4.546h-17.546"/><path fill="#1D2165" d="M310.818 42.781h-11.596l-7.003 12.053h25.602z"/><path fill="#4C54DF" d="M313.051 46.623l-2.233-3.842H299.17"/><path fill="#1D2165" d="M305.02 27.063l-9.07 15.718h18.14z"/><path fill="#6D709C" d="M302.069 69h7.034v6h-7.034z"/><path fill="#6D709C" d="M302.069 69h7.034v6"/></g><g fill-rule="nonzero" opacity=".532"><path fill="#1D2165" d="M366.455 65.893h-11.883L349.058 75h22.911z"/><path fill="#4C54DF" d="M368.241 68.816l-1.786-2.923h-11.87"/><path fill="#1D2165" d="M364.436 58.145h-7.846l-4.737 7.748h17.319z"/><path fill="#4C54DF" d="M365.947 60.615l-1.511-2.47h-7.879"/><path fill="#1D2165" d="M360.514 48.04l-6.136 10.105h12.271z"/><path fill="#6D709C" d="M359 75h5v4h-5z"/><path fill="#6D709C" d="M359 75h5v4"/></g><g fill-rule="nonzero" opacity=".532"><path fill="#1D2165" d="M291.455 60.893h-11.883L274.058 70h22.911z"/><path fill="#4C54DF" d="M293.241 63.816l-1.786-2.923h-11.87"/><path fill="#1D2165" d="M289.436 53.145h-7.846l-4.737 7.748h17.319z"/><path fill="#4C54DF" d="M290.947 55.615l-1.511-2.47h-7.879"/><path fill="#1D2165" d="M285.514 43.04l-6.136 10.105h12.271z"/><path fill="#6D709C" d="M284 70h5v4h-5z"/><path fill="#6D709C" d="M284 70h5v4"/></g><g fill-rule="nonzero" opacity=".387"><path fill="#1D2165" d="M429.901 69.254h-8.783L417.043 76h16.934z"/><path fill="#4C54DF" d="M431.222 71.419l-1.32-2.165h-8.773"/><path fill="#1D2165" d="M428.409 63.515h-5.798l-3.502 5.74h12.802z"/><path fill="#4C54DF" d="M429.526 65.344l-1.117-1.83h-5.823"/><path fill="#1D2165" d="M425.51 56.03l-4.535 7.485h9.07z"/><path fill="#6D709C" d="M424 76h4v3h-4z"/><path fill="#6D709C" d="M424 76h4v3"/></g><g fill-rule="nonzero" opacity=".283"><path fill="#1D2165" d="M394.178 67.905h-10.333L379.05 76h19.923z"/><path fill="#4C54DF" d="M395.731 70.503l-1.553-2.598h-10.32"/><path fill="#1D2165" d="M392.422 61.018h-6.821l-4.12 6.887h15.061z"/><path fill="#4C54DF" d="M393.736 63.213l-1.314-2.195h-6.851"/><path fill="#1D2165" d="M389.012 52.036l-5.336 8.982h10.671z"/><path fill="#6D709C" d="M387 76h4v3h-4z"/><path fill="#6D709C" d="M387 76h4v3"/></g><path fill="#1D2165" d="M327.189 62.007c-.449.113.046.488.017 1.427-.03.939-.29 1.548.189 2.243.479.696.685 1.54.899 1.78.213.24.777.207 1.047.264.27.057 1.355 1.412 1.863 1.993.24.273.739 1.22 1.096 2.932.15.719.315 2.145.26 2.506-.053.361-.608.321-.859.566-.25.245-.222.395-.151.592.071.197 1.013.197 1.697.065.684-.132 1.312.06 1.227-.63-.084-.69.112-.573.135-1.072.023-.499-.473-3.239-.26-3.564.213-.324 1.74.116 2.532.13.793.014 1.398-.239 1.71.184.15.203.35.586 1.124 1.64.299.407 1.176.985 1.371 1.72.196.734-.38 1.268-.518 1.487-.092.147-.442.236-1.049.267-.574.123-.742.313-.505.572.356.387 1.084.377 1.656.16.178-.068.245-.178.522-.478.316-.344.984-1.023 1.302-1.56.162-.273.495-.152.948.68.143.262.467.724.345 1.118-.122.393-1.12.184-.891.643.23.46 1.457.467 1.687-.177.229-.645-.628-2.98-.536-3.113.09-.134.266.593 1.977 1.888.919.696 1.57 1.134 2.623 1.267.91.114 2.288-.022 2.343-.135.118-.244-.82-1.335-2.135-2.675a29.574 29.574 0 0 0-2.61-2.375c-2.113-2.518-3.727-4.175-4.844-4.97-1.281-.913-1.81-.901-4.854-1.444-1.21-.216-4.347-1.259-4.711-1.686-.364-.428-.208-1.885-.466-2.109-.258-.223-1.739 1.06-2.03 1.007-.29-.052-1.703-1.256-2.151-1.143z" opacity=".8"/></g><path class="fill-elk-blue-50" fill="" d="M1440 70c-138.735-12.41-272.444-19.931-401.127-22.562C902.254 44.644 594.905 87.09 396.158 79.96 256.208 74.94 124.155 54.953 0 20v64h1440V70z"/></g></svg>
+
+      <div class="bg-elk-blue-50 pt-12 pb-16">
+        
+      <div class="outer-wrapper">
+        <div class="inner-wrapper">
+
+          <h2 class="uppercase text-base text-center mb-8 text-elk-blue-900">Några referenser</h2>
+
+          <ul class="grid grid-cols-2 lg:grid-cols-4 ps-0 list-none gap-4 lg:gap-8 justify-center">
+            <li class="logo relative">
+              <a href="/products/two-way-sms#usecase" class="inline-block elk-focus-outline rounded-md">
+                <img class="logo-img" src="/static/images/references/logo_caspeco.png" alt="">
+              </a>
+            </li>
+            <li class="logo">
+              <a href="/citat" class="inline-block elk-focus-outline rounded-md">
+                <img class="logo-img" src="/static/images/references/photo_proagile.png" alt="">
+              </a>
+            </li>
+            <li class="logo">
+              <a href="/citat" class="inline-block elk-focus-outline rounded-md">
+                <img class="logo-img" src="/static/images/references/logo_proagile.png" alt="">
+              </a>
+            </li>
+            <li class="logo">
+              <a href="customer-stories/sensefarm-sends-sms-alerts" class="inline-block elk-focus-outline rounded-md">
+                <img class="logo-img" src="/static/images/references/logo_sensefarm.png" alt="">
+              </a>
+            </li>
+
+          </ul>
+          <p class="text-2xl leading-relaxed mb-0">
+            Används av företag som Caspeco, ProAgile och Sensefarm.            <br>Av utvecklare som Fredrik Wendt och Henrik Doverhill.          </p>
+        </div>
+      </div>
+      </div>
+      <svg preserveAspectRatio="xMidYMid meet"  xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1440 45"><path class="fill-elk-blue-50" fill="" fill-rule="evenodd" d="M0 40c64.39 1.225 115.043 1.233 151.959.024 55.373-1.813 464.029-21.164 586.07-24.19 122.043-3.026 312.284-13.585 444.18-1.73C1270.141 22.01 1356.071 32.308 1440 45V0H0v40z"/></svg>
+    </section>    
+<aside class="flex justify-center px-4 mt-16 mb-20" aria-label="Lediga jobb">
+  <a href="/jobb/drifttekniker" class="group inline-flex items-center gap-3 rounded-full border border-elk-blue-100 bg-elk-blue-50 px-4 py-2 text-sm lg:text-base text-elk-blue-900 no-underline transition-colors duration-200 hover:bg-elk-blue-100" title="Läs jobbannonsen: Linux-nörd / drifttekniker">
+    <span class="hidden sm:inline-block whitespace-nowrap rounded-full bg-elk-blue-500 text-white text-xs font-bold px-3 py-1 leading-none">Vi rekryterar</span>
+    <span class="whitespace-nowrap">Just nu söker vi en Linux-nörd</span>
+    <span class="text-elk-blue-500 transition duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+  </a>
+</aside>
+
+<section id="products" class="">
+  <div class="outer-wrapper">
+    <div class="inner-wrapper">        
+      <header class="text-center">
+        <h2>Tjänsterna</h2>
+        <p class="">Bygg exakt det som din verksamhet behöver med vår API-tjänst.</p>
+      </header>
+      <ul class="flex flex-col lg:grid lg:grid-cols-2 gap-12 list-none ps-0 mt-12">
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-one-way-sms.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Skicka SMS                              </h3>
+              <p class="text-base">Kommunicera träffsäkert, med snabb leverans och över 99% lästa meddelanden. Flash SMS och mer.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/one-way-sms" title="Link to SMS product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-two-way-sms.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Tvåvägs-SMS                              </h3>
+              <p class="text-base">Skapa dynamiska applikationer som kan kommunicera med miljarder människor. Få SMS via webhooks.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/two-way-sms" title="Link to two-way SMS product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-two-way-mms.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Bildmeddelanden (MMS)                              </h3>
+              <p class="text-base">Skicka och ta emot bilder & långa texter lika enkelt som med SMS. Inbyggt stöd för att ta emot kartnålar.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/mms" title="Link to MMS product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-automated-phonecalls.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Automatiska telefonsamtal                              </h3>
+              <p class="text-base">Automatisera inbjudningar, varningar och tack-meddelanden till flera kunder parallellt via telefoni.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/automated-phone-calls" title="Link to automated phone calls">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-call-forwarding.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Dynamiska vidarekopplingar                              </h3>
+              <p class="text-base">Telefonnummer där din kod har full kontroll över hur inkommande samtal kopplas och hanteras.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/dynamic-call-forwarding" title="Link to Dynamic Forwarding">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-ivr.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Programmerbar IVR                              </h3>
+              <p class="text-base">Bygg telefonmenyer som kan vara olika för varje enskilt telefonsamtal, spela in automatiskt och mer.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/programmable-ivr" title="Link to programmable IVR product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-virtual-numbers.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Virtuella telefonnummer                              </h3>
+              <p class="text-base">Internationalisera din verksamhet med SMS-kapabla telefonnummer i 48st länder, fastnätsnummer och mer.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/virtual-numbers" title="Link to virtual numbers product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                  <li class="flex flex-row gap-4 items-start">
+                          <div class="w-12 flex-shrink-0"><img class="max-w-full h-auto" src="/static/images/docs/icon-realtime-voice.svg" alt=""></div>
+                        <div class="">
+              <h3 class="text-lg font-bold mt-0 flex items-center gap-2">Realtime Voice                                  <span class="rounded-full bg-elk-blue-100 text-elk-blue-700 text-xs font-bold px-3 py-1 leading-none">AI</span>
+                              </h3>
+              <p class="text-base">Koppla AI till riktiga telefonsamtal. Strömma ljudet från vilket samtal som helst till OpenAI, LiveKit, ElevenLabs eller din egen modell.</p>
+              <a class="text-elk-blue-500 no-underline hover:underline" href="/products/realtime-voice" title="Link to Realtime Voice product page">Läs mer &rarr;</a>
+            </div>
+          </li>
+                                  </ul>
+    </div>
+  </div>
+</section>
+    <section class=" -mb-12 mt-16">
+<svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1438 84" ><g fill="none" fill-rule="evenodd"><path class="" fill="#fff" d="M1440 49.989C1300.126 30.92 1165.937 20.07 1037.432 17.44c-136.43-2.793-400.352 12.655-598.823 5.526C298.852 17.946 152.649 10.29 0 0v83h1440.003L1440 49.989z"/><g opacity=".3"><g fill-rule="nonzero"><path fill="#1D2165" d="M382.214 65.219h-12.4L364.06 75h23.908z"/><path fill="#4C54DF" d="M384.078 68.357l-1.864-3.138h-12.385"/><path fill="#1D2165" d="M380.107 56.896h-8.186l-4.943 8.323h18.072z"/><path fill="#4C54DF" d="M381.683 59.55l-1.576-2.654h-8.221"/><path fill="#1D2165" d="M376.014 46.044l-6.402 10.852h12.805z"/><path fill="#6D709C" d="M374 75h5v4h-5z"/><path fill="#6D709C" d="M374 75h5v4"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M415.008 63.195h-14.982L393.073 75h28.888z"/><path fill="#4C54DF" d="M417.26 66.983l-2.252-3.788h-14.965"/><path fill="#1D2165" d="M412.462 53.15h-9.89l-5.974 10.045h21.838z"/><path fill="#4C54DF" d="M414.367 56.353l-1.905-3.202h-9.933"/><path fill="#1D2165" d="M407.517 40.053l-7.736 13.098h15.472z"/><path fill="#6D709C" d="M405 75h6v5h-6z"/><path fill="#6D709C" d="M405 75h6v5"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M463.178 68.237h-10.333L448.05 76.5h19.923z"/><path fill="#4C54DF" d="M464.731 70.888l-1.553-2.651h-10.32"/><path fill="#1D2165" d="M461.422 61.206h-6.821l-4.12 7.03h15.061z"/><path fill="#4C54DF" d="M462.736 63.447l-1.314-2.241h-6.851"/><path fill="#1D2165" d="M458.012 52.037l-5.336 9.169h10.671z"/><path fill="#6D709C" d="M456.276 76.5h4.138V80h-4.138z"/><path fill="#6D709C" d="M456.276 76.5h4.138V80"/></g><g fill-rule="nonzero"><path fill="#1D2165" d="M313.803 54.834h-17.566L288.085 69h33.87z"/><path fill="#4C54DF" d="M316.443 59.38l-2.64-4.546h-17.546"/><path fill="#1D2165" d="M310.818 42.781h-11.596l-7.003 12.053h25.602z"/><path fill="#4C54DF" d="M313.051 46.623l-2.233-3.842H299.17"/><path fill="#1D2165" d="M305.02 27.063l-9.07 15.718h18.14z"/><path fill="#6D709C" d="M302.069 69h7.034v6h-7.034z"/><path fill="#6D709C" d="M302.069 69h7.034v6"/></g><g fill-rule="nonzero" opacity=".532"><path fill="#1D2165" d="M366.455 65.893h-11.883L349.058 75h22.911z"/><path fill="#4C54DF" d="M368.241 68.816l-1.786-2.923h-11.87"/><path fill="#1D2165" d="M364.436 58.145h-7.846l-4.737 7.748h17.319z"/><path fill="#4C54DF" d="M365.947 60.615l-1.511-2.47h-7.879"/><path fill="#1D2165" d="M360.514 48.04l-6.136 10.105h12.271z"/><path fill="#6D709C" d="M359 75h5v4h-5z"/><path fill="#6D709C" d="M359 75h5v4"/></g><g fill-rule="nonzero" opacity=".532"><path fill="#1D2165" d="M291.455 60.893h-11.883L274.058 70h22.911z"/><path fill="#4C54DF" d="M293.241 63.816l-1.786-2.923h-11.87"/><path fill="#1D2165" d="M289.436 53.145h-7.846l-4.737 7.748h17.319z"/><path fill="#4C54DF" d="M290.947 55.615l-1.511-2.47h-7.879"/><path fill="#1D2165" d="M285.514 43.04l-6.136 10.105h12.271z"/><path fill="#6D709C" d="M284 70h5v4h-5z"/><path fill="#6D709C" d="M284 70h5v4"/></g><g fill-rule="nonzero" opacity=".387"><path fill="#1D2165" d="M429.901 69.254h-8.783L417.043 76h16.934z"/><path fill="#4C54DF" d="M431.222 71.419l-1.32-2.165h-8.773"/><path fill="#1D2165" d="M428.409 63.515h-5.798l-3.502 5.74h12.802z"/><path fill="#4C54DF" d="M429.526 65.344l-1.117-1.83h-5.823"/><path fill="#1D2165" d="M425.51 56.03l-4.535 7.485h9.07z"/><path fill="#6D709C" d="M424 76h4v3h-4z"/><path fill="#6D709C" d="M424 76h4v3"/></g><g fill-rule="nonzero" opacity=".283"><path fill="#1D2165" d="M394.178 67.905h-10.333L379.05 76h19.923z"/><path fill="#4C54DF" d="M395.731 70.503l-1.553-2.598h-10.32"/><path fill="#1D2165" d="M392.422 61.018h-6.821l-4.12 6.887h15.061z"/><path fill="#4C54DF" d="M393.736 63.213l-1.314-2.195h-6.851"/><path fill="#1D2165" d="M389.012 52.036l-5.336 8.982h10.671z"/><path fill="#6D709C" d="M387 76h4v3h-4z"/><path fill="#6D709C" d="M387 76h4v3"/></g><path fill="#1D2165" d="M327.189 62.007c-.449.113.046.488.017 1.427-.03.939-.29 1.548.189 2.243.479.696.685 1.54.899 1.78.213.24.777.207 1.047.264.27.057 1.355 1.412 1.863 1.993.24.273.739 1.22 1.096 2.932.15.719.315 2.145.26 2.506-.053.361-.608.321-.859.566-.25.245-.222.395-.151.592.071.197 1.013.197 1.697.065.684-.132 1.312.06 1.227-.63-.084-.69.112-.573.135-1.072.023-.499-.473-3.239-.26-3.564.213-.324 1.74.116 2.532.13.793.014 1.398-.239 1.71.184.15.203.35.586 1.124 1.64.299.407 1.176.985 1.371 1.72.196.734-.38 1.268-.518 1.487-.092.147-.442.236-1.049.267-.574.123-.742.313-.505.572.356.387 1.084.377 1.656.16.178-.068.245-.178.522-.478.316-.344.984-1.023 1.302-1.56.162-.273.495-.152.948.68.143.262.467.724.345 1.118-.122.393-1.12.184-.891.643.23.46 1.457.467 1.687-.177.229-.645-.628-2.98-.536-3.113.09-.134.266.593 1.977 1.888.919.696 1.57 1.134 2.623 1.267.91.114 2.288-.022 2.343-.135.118-.244-.82-1.335-2.135-2.675a29.574 29.574 0 0 0-2.61-2.375c-2.113-2.518-3.727-4.175-4.844-4.97-1.281-.913-1.81-.901-4.854-1.444-1.21-.216-4.347-1.259-4.711-1.686-.364-.428-.208-1.885-.466-2.109-.258-.223-1.739 1.06-2.03 1.007-.29-.052-1.703-1.256-2.151-1.143z" opacity=".8"/></g><path class="fill-elk-blue-50" fill="" d="M1440 70c-138.735-12.41-272.444-19.931-401.127-22.562C902.254 44.644 594.905 87.09 396.158 79.96 256.208 74.94 124.155 54.953 0 20v64h1440V70z"/></g></svg>
+  <div class="bg-elk-blue-50 pt-12 pb-32">
+  <div class="outer-wrapper">
+    <div class="inner-wrapper space-y-16">
+
+              <header>
+          <h2 class="text-lg text-center uppercase">Kundberättelser</h2>
+        </header>
+
+        
+        <div class="lg:flex lg:flex-row gap-12 items-center">
+          <div class="image">
+            <img src="/static/images/customer-stories/teaser-sensefarm-2x.jpg"/>
+          </div>
+          <div class="story">
+            <h2>Sensefarm</h2>
+            <p>
+              För varmt, kallt eller fel fuktnivåer kan
+              skada odlingar rejält och telefonsamtal är det perfekta
+              sättet att varna när läget är allvarligt.
+            </p>
+            <a href="/customer-stories/sensefarm-sends-sms-alerts" class="no-underline hover:underline text-elk-blue-500">Mer om dessa telefonsamtal &rarr;</a>
+          </div>
+        </div>
+
+        <div class="lg:flex lg:flex-row gap-12 items-center">
+          <div class="order-last">
+            <img src="/static/images/customer-stories/teaser-wavy-2x.jpg"/>
+          </div>
+          <div class="story">
+            <h2>Wavy</h2>
+            <p>
+              Smart användning av SMS kan vara nyckeln till att
+              få verksamheter att ta klivet in och börja använda
+              digitala bokningssystem.
+            </p>
+            <a href="/customer-stories/wavy" class="no-underline hover:underline text-elk-blue-500">Mer om hur hårfrisörer använder SMS &rarr;</a>
+          </div>
+        </div>
+
+        <div class="lg:flex lg:flex-row gap-12 items-center">
+          <div class="image">
+            <img src="/static/images/customer-stories/teaser-flarie-2x.png"/>
+          </div>
+          <div class="story">
+            <h2>Flarie</h2>
+            <p>
+              Att kolla mailen för att logga in i en app får många
+              att stänga din app. Inloggning med mobilnumret
+              ger användaren en helt annan upplevelse.
+            </p>
+            <a href="/customer-stories/flarie" class="no-underline hover:underline text-elk-blue-500">Lär om hur Flarie hjälpte Klarna &rarr;</a>
+          </div>
+        </div>
+          </div>
+  </div>
+  </div>
+</section>    <section class="references text-center mt-10 mb-20">
+  <svg preserveAspectRatio="xMidYMid meet"  xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1440 45"><path class="fill-elk-blue-50" fill="" fill-rule="evenodd" d="M0 40c64.39 1.225 115.043 1.233 151.959.024 55.373-1.813 464.029-21.164 586.07-24.19 122.043-3.026 312.284-13.585 444.18-1.73C1270.141 22.01 1356.071 32.308 1440 45V0H0v40z"/></svg>
+
+  <div class="outer-wrapper">
+    <div class="inner-wrapper mt-8">
+
+      <pre style="text-align: left;">
+Work-in-progress: we are adding more creative
+examples here of what you can build with 46elks.
+
+Things you can do with 46elks that might not be
+obvious at first glance or in the docs.
+
+Here is an ascii elk while you wait:
+
+
+       \_\_    _/_/
+           \__/
+           (oo)\_______
+           (__)\       )\/\
+               ||-----||
+               ||     ||
+      </pre>
+
+    </div>
+  </div>
+</section>
+      </main>
+    <img src="/static/images/index/footer-wave-top.svg" class="rounded-none max-w-full w-full " alt="">
+  <section class="bg-elk-blue-900 text-base-50 relative pt-10">
+
+    <img src="/static/images/logo/46elks-mark-white.svg" class="mx-auto" width="64" height="64" alt="">
+    <div class="outer-wrapper inner-wrapper py-12">
+    <nav class="lg:flex gap-8 justify-between">
+      <div class="z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">46elks</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/contact" class="text-base no-underline hover:underline">Kontakta oss</a></li>
+          <li><a href="/pricing" class="text-base no-underline hover:underline" title="Link to pricing page">Prislista</a></li>
+          <li><a href="/press" class="text-base no-underline hover:underline" title="Link to press page">Presskontakt</a></li>
+          <li><a href="/about-46elks" class="text-base no-underline hover:underline" title="Link to information on 46elks">Om företaget</a></li>
+          <li><a href="/team" class="text-base no-underline hover:underline" title="Link to team page">Vi är 46elks</a></li>
+                    <li><a href="/jobs" class="text-base no-underline hover:underline" title="Link to job information">Lediga jobb</a></li>
+                  </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Tjänsterna</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li>
+            <a href="/products/one-way-sms" class="text-base no-underline hover:underline" title="Link to SMS Product Information">Skicka SMS</a>
+          </li>
+          <li>
+            <a href="/products/two-way-sms" class="text-base no-underline hover:underline" title="Link to two-way SMS Product Information">Tvåvägs-SMS</a>
+          </li>
+          <li>
+            <a href="/products/mms" class="text-base no-underline hover:underline" title="Link to MMS Product Information">Bildmeddelanden (MMS)</a>
+          </li>
+          <li>
+            <a href="/products/automated-phone-calls" class="text-base no-underline hover:underline" title="Link to Voice Product Information">Automatiska telefonsamtal</a>
+          </li>
+          <li>
+            <a href="/products/dynamic-call-forwarding" class="text-base no-underline hover:underline" title="Link to Call Forwarding Product Information">Dynamiska vidarekopplingar</a>
+          </li>
+          <li>
+            <a href="/products/programmable-ivr" class="text-base no-underline hover:underline" title="Link to IVR Product Information">Programmerbar IVR</a>
+          </li>
+          <li>
+            <a href="/products/virtual-numbers" class="text-base no-underline hover:underline" title="Link to Virtual Product Information">Virtuella telefonnummer</a>
+          </li>
+          <li>
+            <a href="/products/realtime-voice" class="text-base no-underline hover:underline" title="Link to Realtime Voice Product Information">Realtime Voice</a>
+          </li>
+        </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Vägledning</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/support" class="text-base no-underline hover:underline" title="Link to Support page">Support</a></li>
+          <li><a href="/integrations" class="text-base no-underline hover:underline" title="Link to API Reference">Färdiga integrationer</a></li>
+          <li><a href="/docs/" class="text-base no-underline hover:underline" title="Link to API Reference">API-dokumentation</a></li>
+          <li><a href="/getting-started" class="text-base no-underline hover:underline" title="Link to Guides and Tutorials">Guides & Tutorials</a></li>
+          <li><a href="/faq" class="text-base no-underline hover:underline" title="Frequently Asked Questions">FAQ</a></li>
+          <li><a href="/gdpr" class="text-base no-underline hover:underline" title="Link to GDPR Information">GDPR</a></li>
+          <li><a href="/sla" class="text-base no-underline hover:underline" title="Link SLA Information">SLA</a></li>
+                    <li><a href="/use-cases" class="text-base no-underline hover:underline" title="Link to use cases">Användningsområden</a></li>
+        </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Community</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/customer-stories" class="text-base no-underline hover:underline" title="Link to the 46elks Customer Stories">Kundberättelser</a></li>
+          <li><a href="/blog" class="text-base no-underline hover:underline" title="Link to the 46elks blog">Blogg</a></li>
+                      <li><a href="/tshirt-challenge" class="text-base no-underline hover:underline" title="Testa APIet, få en tjusig T-shirt!">T-shirtutmaning 👚</a></li>
+                              <li><a href="/lovable" class="text-base no-underline hover:underline" title="Link to vibe coding resources">Lovable and friends</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+    <img src="/static/images/index/footer-wave-middle.svg" alt="" class="rounded-none w-full absolute -bottom-4">
+    <img class="rounded-none  block mx-auto lg:bottom-0 lg:absolute lg:right-[20%]" src="/static/images/index/trees-sitemap.svg" alt="">
+
+  </section>
+
+  
+<footer aria-labelledby="footer-heading" class="bg-elk-blue-950 relative">
+<img src="/static/images/index/footer-wave-bottom.svg" alt="" class="rounded-none max-w-full w-full absolute top-0 lg:-top-2">
+  
+  <h2 id="footer-heading" class="sr-only">Footer</h2>
+
+  <div class="mx-auto max-w-7xl px-6 pb-8 pt-8 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:order-2 content-center z-10">
+        <div class="flex gap-4 justify-center">
+
+          <a href="https://github.com/46elks" title="GitHub" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">GitHub</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://medium.com/46-thoughts" title="Medium" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Medium</span>
+            <svg class="h-6 w-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h20v20H0V0zm4.773 6.689v5.938a.683.683 0 0 1-.182.59l-1.412 1.712v.225h4.002v-.225l-1.41-1.712a.708.708 0 0 1-.195-.59V7.491l3.512 7.663h.408l3.017-7.663V13.6c0 .163 0 .195-.107.301l-1.085 1.054v.225h5.27v-.225l-1.048-1.029a.313.313 0 0 1-.12-.3V6.067a.313.313 0 0 1 .12-.301l1.072-1.028v-.226h-3.713l-2.647 6.603-3.01-6.603H3.348v.226l1.254 1.51a.52.52 0 0 1 .17.44z" fill="currentColor" fill-rule="nonzero"/></svg>
+          </a>
+          <a href="https://twitter.com/46elks" title="Twitter" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">X</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/46elks/" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Instagram</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/46elks" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Facebook</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/46elks" title="Visit our YouTube channel" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">YouTube</span>
+            <svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd" />
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/company/46elks/" title="LinkedIn" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Linkedin</span>
+            <svg class="size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="currentColor" aria-hidden="true">
+              <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="lg:order-3 content-center text-center z-10">
+        <ul class="lg:flex gap-6 justify-center items-center pb-0 lg:justify-end list-none ps-0">
+          <li class="pb-0"><a href="/terms" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Terms">Villkor</a></li>
+          <li class="pb-0"><a href="/privacy-policy" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Privacy Policy">Integritetspolicy</a></li>
+          <li class="pb-0"><a href="/data-protection" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Data Protection Policy">Dataskydd</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:order-1 content-center z-10">
+        <div class="flex justify-center lg:justify-start ">
+          <p class="m-0 text-sm text-base-50">🇸🇪 &copy; 2026 46elks AB</p>
+        </div> 
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+</body>
+</html>  
+<script>
+console.log(
+  "%c\n🫎 Välkommen till 46elks!\n",
+  "font-size: 16px; font-weight: bold;"
+);
+console.log(`
+
+Här är några hjälpsamma länkar för att komma igång:
+
+https://46elks.se/register
+
+https://46elks.se/support
+
+
+Och, om du är intresserad av en gratis T-shirt kan du testa vår utmaning:
+
+https://46elks.se/tshirt-challenge
+
+`);
+</script>

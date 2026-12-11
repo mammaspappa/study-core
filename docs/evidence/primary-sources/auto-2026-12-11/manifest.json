@@ -3138,6 +3138,66 @@
     }
    ],
    "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-se-start.html",
+   "url": "https://46elks.se/",
+   "title": "46elks start page (Swedish site)",
+   "language": "sv",
+   "versionOrDate": "No date printed",
+   "sha256": "3ec526deee1f0c723e84bc6d472f768eb3338a58daaf554c44a6f7ec6b7eb442",
+   "summary": "Fetched 2026-12-11 by Claude Code with curl after 46elks.se was added to the environment (owner request).",
+   "quotes": [],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-se-privacy-policy.html",
+   "url": "https://46elks.se/privacy-policy",
+   "title": "Integritetspolicy (Swedish original of the privacy policy)",
+   "language": "sv",
+   "versionOrDate": "\"Gäller från och med 2018-05-20. Publicerad 2018-05-10.\"",
+   "sha256": "7879b23ad8a3b76eab44b7178e882611f99e1a1e599e7562d976d6a289c50895",
+   "summary": "Fetched 2026-12-11 by Claude Code with curl after 46elks.se was added to the environment (owner request).",
+   "quotes": [],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-se-gdpr.html",
+   "url": "https://46elks.se/gdpr",
+   "title": "GDPR page on the Swedish site (content in English)",
+   "language": "en",
+   "versionOrDate": "No date printed",
+   "sha256": "6e709398421b3fa92d00f1c1fce4f7f23d273f587acf9baeeea8747fe957c211",
+   "summary": "Fetched 2026-12-11 by Claude Code with curl after 46elks.se was added to the environment (owner request).",
+   "quotes": [],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-se-terms.html",
+   "url": "https://46elks.se/terms",
+   "title": "Terms on the Swedish site (English text; the terms say the English version prevails)",
+   "language": "en",
+   "versionOrDate": "No date printed",
+   "sha256": "d94e8de9640af7e9309aee23c773e0e6312d9404fb206d295793edbbf158df67",
+   "summary": "Fetched 2026-12-11 by Claude Code with curl after 46elks.se was added to the environment (owner request).",
+   "quotes": [],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-se-data-protection.html",
+   "url": "https://46elks.se/data-protection",
+   "title": "Data protection policy on the Swedish site (English text)",
+   "language": "en",
+   "versionOrDate": "No date printed",
+   "sha256": "1c6c74f9abe2968bb4b1b83f2685d83a1d42695b1ec2bbf375ba841a6f81e107",
+   "summary": "Fetched 2026-12-11 by Claude Code with curl after 46elks.se was added to the environment (owner request).",
+   "quotes": [],
+   "alsoFetchedFrom": []
   }
  ],
  "failed": [
@@ -3150,26 +3210,6 @@
    "group": "ki-gdpr",
    "url": "https://portalbas.ki.se/interna-sidor/anmalan-personuppgiftsregister",
    "reason": "Blocked by the agent proxy: CONNECT 403, host portalbas.ki.se is not in this session's allowlist. Not retried; nothing submitted. The English form link https://portalbas.ki.se/interna-sidor/processing-of-personal-data, on the same host, was not attempted. The form's questions are recorded instead from the linked Word guide (media/485, 2018)."
-  },
-  {
-   "group": "46elks",
-   "url": "https://46elks.se/privacy-policy",
-   "reason": "Proxy refused CONNECT with HTTP 403: host 46elks.se is not allowed for this session. This is the Swedish original of the privacy policy, which the English version says takes precedence. Not retried, per the proxy's instruction."
-  },
-  {
-   "group": "46elks",
-   "url": "https://46elks.se/gdpr",
-   "reason": "Proxy 403: host 46elks.se not allowed (Swedish version of the GDPR statement)."
-  },
-  {
-   "group": "46elks",
-   "url": "https://46elks.se/villkor",
-   "reason": "Proxy 403: host 46elks.se not allowed. This was a guessed URL for the Swedish terms; the English terms say the English version prevails."
-  },
-  {
-   "group": "46elks",
-   "url": "https://46elks.se/",
-   "reason": "Proxy 403: host 46elks.se not allowed. Swedish-language pages (hreflang sv) exist only on 46elks.se."
   },
   {
    "group": "46elks",
