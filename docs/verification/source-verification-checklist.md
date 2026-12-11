@@ -1,9 +1,9 @@
 # Source verification checklist — Afa Dnr 20260248 study system
 
-**Version:** 0.3 (DRAFT — prepared by Claude Code; not verified by any human)
-**Date:** 2026-12-10
+**Version:** 0.4 (DRAFT — prepared by Claude Code; not verified by any human)
+**Date:** 2026-12-11
 **Owner:** the named human verifier(s) that the forskningshuvudman appoints (WP19-T01; G0 FH-09). None is appointed yet.
-**Binds to:** `traceability-matrix.md` v0.8 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
+**Binds to:** `traceability-matrix.md` v0.9 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
 
 ## 1. What this checklist is
 
@@ -1202,6 +1202,39 @@ Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 
 Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 
+### SRC-GUIDE-24 — KI Guidelines for research documentation and data management (1-20/2021)
+
+**Status:** EXT. The English translation is on file, but the Swedish version, which prevails, is not. KI's document management plan and list of approved systems, which the guidelines point to, are not on file. No plan document cites the row yet; the KI re-base (owner direction 2026-12-11) will.
+
+**Primary texts** (relative to `docs/evidence/primary-sources/`):
+
+- `manual/ki-riktlinjer-forskningsdokumentation-datahantering-dnr-1-20-2021-en.pdf` — SHA-256 `16bd3db98879a9814c5af2f95b0795ba7273dd2319653f9f45df536d72ec8224`
+
+| Location | What the plan says | Pinpoint | Verbatim quote | Check result |
+|---|---|---|---|---|
+| M SRC-GUIDE-24 | KI is responsible for research data even when funding is external | §3, p. 3 | KI is responsible for the processing of the research data that researchers at KI collect, the data that is generated and all associated documentation within a research project, even if the project funding is external. | Located (English translation) |
+| M SRC-GUIDE-24 | The head of department has the ultimate responsibility | §3, p. 3 | At each department, the head of department has the ultimate responsibility for ensuring that the research, which includes documentation, data management, data storage, publication and archiving, takes place in accordance with current regulations. | Located (English translation) |
+| M SRC-GUIDE-24 | Processing of personal data is notified to KI's DPO | §4.1, p. 4 | Research projects that collect and process personal data must comply with the requirements of the General Data Protection Regulation (GDPR) and be notified to KI's data protection officer via a web form (registeranmalan.ki.se). | Located (English translation) |
+| M SRC-GUIDE-24 | Data stored only in approved systems | §6.2, p. 6 | It is important to use approved systems to store data. A current list of approved systems can be found on the employee portal. | Located; the list itself is not on file |
+| M SRC-GUIDE-24 | Original data kept at least ten years; what is kept follows KI's document management plan | §6.2, p. 7 | Original data from the implementation of the research project must be saved for at least ten years or longer after publication or completion of the project. | Located; the document management plan is not on file |
+
+Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
+
+### SRC-GUIDE-25 — SND Checklist for Data Management Plans, version 13
+
+**Status:** EXT. The checklist is on file, but no plan document cites it yet. Whether KI's web-based DMP system follows it is not on file.
+
+**Primary texts** (relative to `docs/evidence/primary-sources/`):
+
+- `manual/snd-checklist-data-management-plans-v13-2026-05-13.pdf` — SHA-256 `08c790fa4aabb0aff2e4c075c03e0fbfb86e129639198ce262ea0effaf2ed877`
+
+| Location | What the plan says | Pinpoint | Verbatim quote | Check result |
+|---|---|---|---|---|
+| M SRC-GUIDE-25 | Version 13, 2026-05-13, CC BY 4.0 | p. 3 | Date: 2026-05-13 Version: 13 Creative Commons Attribution 4.0 International (CC-BY 4.0) | Located |
+| M SRC-GUIDE-25 | Section 1.4 names the research principal | §1.4, p. 6 | Who or what organization is responsible for the research, and for making sure that an application for ethical review is submitted. | Located |
+
+Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
+
 ## 5. History
 
 | Date | Version | Change |
@@ -1209,3 +1242,4 @@ Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 | 2026-12-10 | 0.1 | First version, prepared by Claude Code in citation check round 4 from the primary texts in `docs/evidence/primary-sources/` (`manual/`, `auto-2026-12-10/` and `auto-2026-12-10b/`): one section per SRC-LAW and SRC-GUIDE row, with files, SHA-256, located citations, verbatim quotes and check results; blank sign-off fields. No source verified by a human |
 | 2026-12-10 | 0.2 | SRC-GUIDE-06 section rewritten against the CONSORT-EHEALTH article (PMC print, 26 pages) and the V1.6.1 checklist (13 pages) that the owner supplied on 2026-12-10 (`manual/`, commit bb23376; SHA-256 rechecked): one row per cited claim with its locations, PDF page, verbatim quote and result; §3 status EXT → PRIM; the SRC-GUIDE-05 item 20a row also names REQ-DAT-004. Sign-off fields left blank; no source verified by a human |
 | 2026-12-10 | 0.3 | GDPR section: rows for Art. 5(2), 25(1), 5(1)(e), 17(3)(b) and 89(1), cited by the design basis method v0.2, quoted from the on-file text; Art. 38(6) row also cites the method. No status changed. Binds to matrix v0.8. |
+| 2026-12-11 | 0.4 | Sections for SRC-GUIDE-24 (KI guidelines for research documentation and data management, 1-20/2021, English translation) and SRC-GUIDE-25 (SND checklist for data management plans, v13), supplied by the owner on 2026-12-11; both EXT. Binds to matrix v0.9. |

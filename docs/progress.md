@@ -156,6 +156,17 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **KI sources filed (input to the KI re-base).** The owner supplied two documents. They are filed in `evidence/primary-sources/manual/` with SHA-256 and registered as SRC-GUIDE-24 and SRC-GUIDE-25 (EXT; matrix v0.9, checklist v0.4):
+  - KI's *Guidelines for research documentation and data management* (1-20/2021, English translation; the Swedish version prevails);
+  - SND's *Checklist for Data Management Plans* v13, to which KI's Research Data Office refers.
+
+  The guidelines add these points for the re-base:
+  - **KI responsibility.** KI is responsible for the research data and documentation even when the funding is external (§3). The head of department has the ultimate responsibility for documentation, data management, storage and archiving (§3).
+  - **Registration with KI's DPO.** Research that processes personal data must be notified to KI's DPO through registeranmalan.ki.se (§4.1).
+  - **Approved systems.** Data may be stored only in KI-approved systems (§6.2). The study system, hosted by Klara, therefore needs KI's approval or a place on KI's list of approved systems. That list is not on file; this is a new question for KI.
+  - **Retention.** Original data and documentation are kept at least ten years after publication or completion, and what is kept or discarded follows KI's document management plan (§5.1, §6.2). The plan is not on file.
+  - **Data management plan.** KI recommends one and offers a web-based DMP system (§6). SRC-GUIDE-25 is the template.
+
 - 2026-12-11 — **Owner direction (decision 14 of the walk-through, OD-13).** After a fuller explanation, the owner chose "Keep the audit row". Token-page opens keep one hash-chained audit row per token per day (REQ-AUD-002, do-not-repeat BL-09). Cut 61 is not made, and T12 is not triggered. All owner decisions in report §(f) are now taken; OD-6 and OD-7 were withdrawn earlier.
 
 - 2026-12-11 — **Owner direction (decision 13 of the walk-through, OD-12).** The owner ticked all seven robust designs in the decision dialog, so each is built rather than put to the controller:
