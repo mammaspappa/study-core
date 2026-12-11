@@ -156,6 +156,17 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Owner direction (decisions 1–4 of the walk-through).** The owner answered in the decision dialog, choosing these options:
+  - **Archive formats:** "Yes, point it at KI". The CLAUDE.md archive-format rule now names KI's and Riksarkivet's approved formats, and stays as strict until KI's archive officer confirms the list. The plan's own ARK 2026/92 references change in the KI re-base.
+  - **KI re-base:** "Let the new model do it" (resume step 5).
+  - **Method:** "Adopt v0.2 as written". Adopts: design-basis-method §2, §4, §6 and §7 (v0.2), with the threshold of about 3 person-days and negligible recurring effort (about one hour a year, no fee). Entries are adopted for development and CI only, and KI's controller-side roles confirm them before production.
+  - **Cut list:** "Approve all 77". The cuts in report §(f) are approved. When they are applied, cuts that rest only on Region archive rules are moot under KI. Three cuts depend on others and are flagged, not applied as decided:
+    - cut 1 needs KI to accept the amendment of G0 criteria 3 and 16;
+    - reminder option B (cut 40) needs a revised RDR-09 and a new IPS row;
+    - cut 61 follows OD-13.
+
+  The proposals in the report become `proposed` register entries when their PRs are drafted. Each is adopted by an "Adopts: DBR-nnn" clause in a later owner direction, as method §6 requires.
+
 - 2026-12-11 — **Owner direction (forskningshuvudman).** The owner's words: "Karolinska Institutet is forskningshuvudman". This is the build basis from now on and replaces the plan's working assumption of Region Stockholm/SLSO in Q-02. KI answers Q-02 formally (G0 pack §7) and confirms it in writing at G0, through its authorised representative, in the roles memo (P-01, P-02).
   - **Consequences to apply in a re-base of the plan set (not started):**
     - Region Stockholm's archive rules no longer apply (plan §13; roles memo §3.6). That covers the samråd with Regionarkivet and its tillstyrkan before G3, the gallringsframställan, the informationsredovisning, BG-plan 3.0, ARK 2026/112, ARK 2026/92, RS 2019-0549, and JF-17 to JF-22 as Region questions.
@@ -180,6 +191,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
      - the owner adopts an entry for development and CI only;
      - the controller-side role for each framework confirms an entry before production: the authorised representative for GDPR, secrecy and any other framework; the arkivansvarig for archives; the registrator for OSL 5 kap. registration; the PI for the scope of the ethics approval; the IPS issuer with the PI for MDR. A plan §15 Q row is closed by the role in the G0 pack §7 "Svarar" column (method v0.2 §6). The DPO is consulted and never confirms;
      - no REQ row citing an entry is set to `implemented`, and no function shaped by it is enabled outside dev and CI, before confirmation.
+
+  Decided 2026-12-11: the owner adopted the method as written (owner direction, decisions 1–4).
 
   Recommended: adopt both as written (method v0.2). The adoption is recorded here as an owner direction with the clause "Adopts: design-basis-method §2, §4, §6 and §7 (v0.2)"; the guard refuses any adopted entry before it. Until then, an entry may be proposed but not adopted.
 
