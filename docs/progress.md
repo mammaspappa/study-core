@@ -156,6 +156,12 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Owner direction (decisions 5–8 of the walk-through).** The owner answered in the decision dialog, choosing these options (report §f):
+  - **OD-1:** "Derive it automatically". REQ status is derived from evidence rather than set by hand, and checkReqDbrGate reads the derived status.
+  - **OD-2 and OD-3:** "Drop both". They are moot because KI is forskningshuvudman, and letter F (the samråd request to Regionarkivet) is not sent.
+  - **OD-4:** "One key, erase by overwrite". This means a single KEK and erasure by overwrite, with a completeness test (C2). Erased data stay in the locked backups until they expire, and the privacy notice says so. It is confirmed in the key-custody ADR by 2027-02-19.
+  - **OD-5:** "Use the permission checks". I-05 is proved through catalogue privileges (views, triggers, rules, readable-column allowlist) instead of a pg_depend closure. The invariant does not change.
+
 - 2026-12-11 — **Owner direction (decisions 1–4 of the walk-through).** The owner answered in the decision dialog, choosing these options:
   - **Archive formats:** "Yes, point it at KI". The CLAUDE.md archive-format rule now names KI's and Riksarkivet's approved formats, and stays as strict until KI's archive officer confirms the list. The plan's own ARK 2026/92 references change in the KI re-base.
   - **KI re-base:** "Let the new model do it" (resume step 5).
