@@ -22,7 +22,7 @@
 | `progress.md` | Living status; a new session reads this first | living |
 | `governance/` | G0 and G2 drafts in Swedish: roles and data flows, legal-opinion questions, G0 decision pack, samrådsunderlag for Regionarkivet, gallringsframställan, informationsredovisning input | drafts |
 | `regulatory/` | Sponsor MDR memo template; `rdr-01-status.json` (machine-readable RDR-01 status, set by a named human only); `design-basis-method.md` (how the developer proposes to settle a regulatory question by practice, robust design, the stricter reading or a lenient practice put to the controller, who decides, and how each choice is recorded so that a later inquiry can be answered); `design-basis-register.md` (one entry per choice, DBR-nnn; the owner adopts an entry for development and CI, and the controller-side role confirms it before production) | draft template; status file; method draft v0.2; register v0.2 (no entry yet) |
-| `system-description/` | System description v1.0 draft (`v1.0-utkast.md`) | draft |
+| `system-description/` | System description v1.0 draft (`v1.0-utkast.md`); short summary for researchers (`summary-for-researchers.md`) | draft |
 | `correspondence/` | Draft letters | drafts |
 | `verification/source-verification-checklist.md` | Every SRC-LAW/SRC-GUIDE citation located and quoted against the primary texts, with blank sign-off fields for the named human who sets VER | draft v0.3 (prepared by Claude Code; nothing verified) |
 | `evidence/` | Source PDFs (with hashes), codebase and regulatory mapping, design panel, architecture review; primary texts in `evidence/primary-sources/` (`manual/`, `auto-2026-12-10/`, `auto-2026-12-10b/`) | snapshots |

@@ -149,6 +149,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
     - Estimated saving against the plan: about 215–355 PD.
   - **Not yet adopted.** No proposal is adopted. The register stays empty until the owner adopts the method and then individual entries. No VER, approval or sign-off field was filled in, and `docs/gates.json` and `docs/regulatory/rdr-01-status.json` are unchanged.
 
+- **2026-12-11** — A short summary of the study system for nontechnical researchers was written: `system-description/summary-for-researchers.md`, also kept as a shared doc. It describes the product only and makes no therapeutic claim. Against the plan and the intended-purpose statement, it was checked for accuracy, plain language and claims, and the corrections were applied. It states the age range as 16–25, which rests on the PI confirming 16–17-year-olds at G0 (Q-09).
+
 ## Issues / decisions
 
 - 2026-12-10 — **Owner decision needed (design basis).** Two things in `regulatory/design-basis-method.md` were drafted by Claude Code and still need the owner's adoption before any register entry can rest on them:
