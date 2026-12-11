@@ -12,6 +12,7 @@
 2. Planning: the first Planning-status row that is not ✅ (now P10: a named human works through `verification/source-verification-checklist.md`, WP19-T01; Claude Code never sets VER).
 3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
 4. Results from background workflows are kept under `evidence/` once they arrive.
+5. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11). Its corrected report, `evidence/2026-12-10-design-simplification-analysis/report.md`, lists 119 proposed register entries, 36 huvudman decisions and twelve owner decisions (§f: OD-0 to OD-5 and OD-8 to OD-13). Nothing may be drafted as a register entry or cut from the plan until the owner adopts the method (OD-0, "Owner decision needed (design basis)" below) and then the individual proposals. The next step after OD-0 is the baseline change set before G0 (report §j step 3). The question sheet for the PI meeting is `frågor-till-PI.md` in the same folder.
 
 ## Planning status
 
@@ -31,6 +32,7 @@
 | P8 | Apply review fixes; final commit | ✅ done 2026-12-10 — batch 1 RDRs in 500a697; remaining fixes in 1b05725 | 1b05725 |
 | P9 | Round 3: owner direction on the age range, SFS 2026:1229 primary text, Region Stockholm archive rules, regulatory horizon scan, primary-source fetch notes, G0 consistency | ✅ done 2026-12-10 — guards green | 74f7b69 |
 | P10 | Citation check round 4: every SRC-LAW/SRC-GUIDE citation located and quoted against the primary texts (`verification/source-verification-checklist.md`); status code PRIM; confirmed corrections applied to the plan set and the Swedish G0 drafts; texts fetched in this round filed under `evidence/primary-sources/auto-2026-12-10b/`; guards treat PRIM like EXT; SRC-GUIDE-06 (CONSORT-EHEALTH) checked on 2026-12-10 against the owner-supplied article and V1.6.1 checklist and moved from EXT to PRIM | ◐ applied and committed 2026-12-10, guards green; VER by a named human pending (WP19-T01) | this commit |
+| P11 | Design simplification analysis (owner request 2026-12-10): run 1, the owner's stricter-reading direction, run 2, and a four-lens review of the final documents; design basis method and register v0.2 | ✅ done 2026-12-11 — `evidence/2026-12-10-design-simplification-analysis/` (README, ARCHIVE.md, review-of-final/); awaiting owner decisions (OD-0 first) | bd6c2e3, 32a475d, d638f33 |
 
 ## Implementation status
 
@@ -153,12 +155,18 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Open follow-ups (not started).**
+  - The combined citation check of SRC-LAW-19, SRC-LAW-13, SRC-LAW-06, SRC-GUIDE-01, SRC-GUIDE-12 and SRC-GUIDE-15 against the texts filed in round 4.
+  - RDR-03 still says "TREND checklist not on file". The checklist and statement are filed in `evidence/primary-sources/manual/` (`trend-checklist-cdc-stacks-149677.pdf`, `trend-statement-des-jarlais-ajph-2004-94-3-361.pdf`), so the line needs correcting in a citation pass.
+  - `system-description/summary-for-researchers.md` is a copy of a shared doc. If the shared doc is edited, bring the repo copy into line.
+  - No pull request to `main` has been opened; the owner has not asked for one.
+
 - 2026-12-10 — **Owner decision needed (design basis).** Two things in `regulatory/design-basis-method.md` were drafted by Claude Code and still need the owner's adoption before any register entry can rest on them:
   1. **The five working criteria and the threshold of about 3 person-days** for the stricter reading (method §4).
   2. **Who decides** (method §2, §6, §7):
      - the developer proposes;
      - the owner adopts an entry for development and CI only;
-     - the controller-side role for each framework confirms an entry before production: the authorised representative for GDPR, the arkivansvarig for archives, the registrator or the authorised representative for OSL and TF, and the PI for the scope of the ethics approval and plan §15 Q rows. The DPO is consulted and never confirms;
+     - the controller-side role for each framework confirms an entry before production: the authorised representative for GDPR, secrecy and any other framework; the arkivansvarig for archives; the registrator for OSL 5 kap. registration; the PI for the scope of the ethics approval; the IPS issuer with the PI for MDR. A plan §15 Q row is closed by the role in the G0 pack §7 "Svarar" column (method v0.2 §6). The DPO is consulted and never confirms;
      - no REQ row citing an entry is set to `implemented`, and no function shaped by it is enabled outside dev and CI, before confirmation.
 
   Recommended: adopt both as written (method v0.2). The adoption is recorded here as an owner direction with the clause "Adopts: design-basis-method §2, §4, §6 and §7 (v0.2)"; the guard refuses any adopted entry before it. Until then, an entry may be proposed but not adopted.
