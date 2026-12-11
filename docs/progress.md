@@ -167,6 +167,12 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - **Retention.** Original data and documentation are kept at least ten years after publication or completion, and what is kept or discarded follows KI's document management plan (§5.1, §6.2). The plan is not on file.
   - **Data management plan.** KI recommends one and offers a web-based DMP system (§6). SRC-GUIDE-25 is the template.
 
+  A third document followed: KI's *Data protection policy* page from the staff portal, registered as SRC-GUIDE-26 (EXT; matrix v0.10, checklist v0.5). For the re-base it confirms these points:
+  - **Controller.** KI (202100-2973) is controller for research processing, research participants included.
+  - **Retention.** Research personal data are kept after completion to comply with the Archive Act (relevant to Q-36, erasure versus archive).
+  - **Data-subject requests.** Requests go to KI's registrar (RDR-18 pt 9).
+  - **KI's own instructions.** KI has instructions for impact assessments and for information to the data subject, and a form to register a processing (cut 4, controller templates).
+
 - 2026-12-11 — **Owner direction (decision 14 of the walk-through, OD-13).** After a fuller explanation, the owner chose "Keep the audit row". Token-page opens keep one hash-chained audit row per token per day (REQ-AUD-002, do-not-repeat BL-09). Cut 61 is not made, and T12 is not triggered. All owner decisions in report §(f) are now taken; OD-6 and OD-7 were withdrawn earlier.
 
 - 2026-12-11 — **Owner direction (decision 13 of the walk-through, OD-12).** The owner ticked all seven robust designs in the decision dialog, so each is built rather than put to the controller:

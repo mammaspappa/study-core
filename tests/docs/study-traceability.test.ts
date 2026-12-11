@@ -145,8 +145,8 @@ describe("REQ-DOC-005: source verification status (traceability-matrix §2 legen
     const ids = parseSourceRows(matrix)
       .map((r) => r.id)
       .filter((id) => /^SRC-(?:LAW|GUIDE)-/.test(id));
-    // 51 rows after round 4; SRC-GUIDE-24 and -25 (KI guidelines, SND DMP checklist) added 2026-12-11.
-    expect(ids.length).toBe(53);
+    // 51 rows after round 4; SRC-GUIDE-24, -25 and -26 (KI guidelines, SND DMP checklist, KI data protection policy) added 2026-12-11.
+    expect(ids.length).toBe(54);
     const sections = checklistSections(checklist);
     const missing = ids.filter((id) => parseSignOff(sections.get(id) ?? "") === null);
     expect(missing).toEqual([]);

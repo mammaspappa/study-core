@@ -1,9 +1,9 @@
 # Source verification checklist — Afa Dnr 20260248 study system
 
-**Version:** 0.4 (DRAFT — prepared by Claude Code; not verified by any human)
+**Version:** 0.5 (DRAFT — prepared by Claude Code; not verified by any human)
 **Date:** 2026-12-11
 **Owner:** the named human verifier(s) that the forskningshuvudman appoints (WP19-T01; G0 FH-09). None is appointed yet.
-**Binds to:** `traceability-matrix.md` v0.9 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
+**Binds to:** `traceability-matrix.md` v0.10 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)
 
 ## 1. What this checklist is
 
@@ -1235,6 +1235,22 @@ Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 
 Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 
+### SRC-GUIDE-26 — KI Data protection policy (Staff Portal page)
+
+**Status:** EXT. A web print of the English page is on file. The Swedish page and the KI instructions it links to (impact assessments, information to the data subject, registration form) are not on file, and no plan document cites the row yet.
+
+**Primary texts** (relative to `docs/evidence/primary-sources/`):
+
+- `manual/ki-staff-portal-gdpr-data-protection-policy-page-updated-2026-09-04.pdf` — SHA-256 `6e783fb656024ec0a9c1cd11d8b074b0a5367be379fd90bd356c58e2e1e3eb33`
+
+| Location | What the plan says | Pinpoint | Verbatim quote | Check result |
+|---|---|---|---|---|
+| M SRC-GUIDE-26 | KI is controller for processing within its business, research participants included | p. 1, introduction and "Why we process your personal data" | Karolinska Institutet, 202100-2973, (KI) is the controller for the processing of personal data that takes place within Karolinska Institute business. | Located (web print) |
+| M SRC-GUIDE-26 | Research personal data are kept after completion under the Archive Act | p. 1, "How long do we keep your personal data at Karolinska Institutet?" | Within research projects at Karolinska Institutet, personal data are saved after the completion of research projects in order to comply with the Archive Act and ensure the quality of research. | Located (web print) |
+| M SRC-GUIDE-26 | Data-subject requests go to KI's registrar | p. 2, "Your rights as data subject" | please contact KI through e-mail to registrator@ki.se or a letter to KI's Registrar, Karolinska Institutet, 171 77 Stockholm. | Located (web print) |
+
+Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
+
 ## 5. History
 
 | Date | Version | Change |
@@ -1243,3 +1259,4 @@ Verified by (name, role): ______ Date: ______ Result: VER / corrections needed
 | 2026-12-10 | 0.2 | SRC-GUIDE-06 section rewritten against the CONSORT-EHEALTH article (PMC print, 26 pages) and the V1.6.1 checklist (13 pages) that the owner supplied on 2026-12-10 (`manual/`, commit bb23376; SHA-256 rechecked): one row per cited claim with its locations, PDF page, verbatim quote and result; §3 status EXT → PRIM; the SRC-GUIDE-05 item 20a row also names REQ-DAT-004. Sign-off fields left blank; no source verified by a human |
 | 2026-12-10 | 0.3 | GDPR section: rows for Art. 5(2), 25(1), 5(1)(e), 17(3)(b) and 89(1), cited by the design basis method v0.2, quoted from the on-file text; Art. 38(6) row also cites the method. No status changed. Binds to matrix v0.8. |
 | 2026-12-11 | 0.4 | Sections for SRC-GUIDE-24 (KI guidelines for research documentation and data management, 1-20/2021, English translation) and SRC-GUIDE-25 (SND checklist for data management plans, v13), supplied by the owner on 2026-12-11; both EXT. Binds to matrix v0.9. |
+| 2026-12-11 | 0.5 | Section for SRC-GUIDE-26 (KI data protection policy, staff portal page), supplied by the owner on 2026-12-11; EXT. Binds to matrix v0.10. |
