@@ -1,8 +1,8 @@
 # Design basis register — Afa Dnr 20260248 study system
 
-**Version:** 0.2 (DRAFT: no entry yet)
-**Date:** 2026-12-10
-**Binds to:** `design-basis-method.md` v0.2; `../traceability-matrix.md` v0.8 (REQ-DOC-010); `../progress.md` (owner directions)
+**Version:** 0.3 (DRAFT: no entry yet)
+**Date:** 2026-12-11
+**Binds to:** `design-basis-method.md` v0.4; `../traceability-matrix.md` v0.12 (REQ-DOC-010); `../progress.md` (owner directions)
 
 ---
 
@@ -99,3 +99,4 @@ Copy the block below for a new entry. It sits in a code fence, which the guard i
 | 2026-12-10 | 0.1 | Register created on the owner's direction of 2026-12-10 (document the design basis). Field list, basis and status values, index, template. No entry yet. |
 | 2026-12-10 | 0.1 | Review before first use, still without entries. New fields: Change control and Confirmation needed from. The `relaxed` status is removed: a relaxation is a superseding entry. Entries are frozen after adoption, and confirmed entries are never withdrawn. The owner's adoption covers development and CI only, and confirmation by controller-side role is needed before production. The template asks for the route not taken and its cost, the evidence checker and date, and the point of no return. |
 | 2026-12-10 | 0.2 | After fix verification: a delivery table filled from the registrator's receipt; "Adopts:" and "Withdraws:" clauses; supersession only once the replacement reaches the same status; IDs without gaps; completion exception to the freeze; template formats for Evidence (SHA-256, retrieval date, level and strength, checker and date), Cost (one-off and recurring), Change control (RDR-18 pt 11 row), Revisit if (a checkable trigger), Confirmation needed from and Confirmed by (one per role), and History (method version). |
+| 2026-12-11 | 0.3 | KI re-base review: Binds-to corrected (method v0.4, matrix v0.12); no content change, still no entry. |

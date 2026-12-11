@@ -1,0 +1,464 @@
+{
+ "edits": [
+  {
+   "file": "docs/governance/samrådsunderlag-regionarkivet.md",
+   "oldText": "Afa Dnr 20260248\n\n**Titel:**",
+   "newText": "Afa Dnr 20260248\n\n> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02); samrådet begärs inte (OD-2, OD-3). Region Stockholm är medelsförvaltare enligt ansökan men inte huvudman för studiens handlingar, så Regionarkivets regler, samrådet och tillstyrkan gäller inte. Ersätts av frågelistan till KI:s arkivansvarig ([`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)), där motsvarande frågor till KI finns, och av arkivkontrollen i varje ändringspost (genomförandeplanen §13; OD-9). Behålls som arkivexemplar och för det fall att KI inte bekräftar sin roll; texten nedan är oförändrad.\n\n**Titel:**",
+   "why": "Status line under the title: not applicable under KI (owner direction 2026-12-11, OD-2/OD-3), says what replaces it; body kept as a record."
+  },
+  {
+   "file": "docs/governance/samrådsunderlag-regionarkivet.md",
+   "oldText": "**Version:** 0.4 (UTKAST)\n**Datum:** 2026-12-10\n**Status:** utkast. Inget beslut är fattat och inget samråd är begärt.",
+   "newText": "**Version:** 0.5 (UTKAST; utgår)\n**Datum:** 2026-12-11\n**Status:** utgår – används inte (se ovan). Inget beslut är fattat och inget samråd är begärt.",
+   "why": "Version bump 0.4 → 0.5 and status field (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/samrådsunderlag-regionarkivet.md",
+   "oldText": "SQ-06 omfattar även incident- och avbrottsloggen |",
+   "newText": "SQ-06 omfattar även incident- och avbrottsloggen |\n| 2026-12-11 | 0.5 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11), och samrådet med Regionarkivet begärs inte (OD-2, OD-3). Statusrad under titeln; ersätts av `frågor-till-KI-arkivansvarig.md` och arkivkontrollen (planen §13, OD-9). Övrig text oförändrad och behållen som arkivexemplar. |",
+   "why": "History row for 0.5 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/gallringsframställan.md",
+   "oldText": "Afa Dnr 20260248\n\n**Titel:**",
+   "newText": "Afa Dnr 20260248\n\n> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02). Framställan lämnas inte in, eftersom Regionarkivets regler inte gäller för KI:s handlingar (OD-2, OD-3). Den ersätts av KI:s egna instrument: KI:s dokumenthanteringsplan v1.11, process 4.4, vars utgångspunkt är att en handling bevaras om inte ett gallringsbeslut omfattar den, och den ansvariga forskarens blankett \"Bevarande eller gallring av forskningsdata\" (SRC-LAW-29), samt ett särskilt gallringsbeslut av KI för informationstyper som ingen rad i planen täcker (RA-FS 1999:1 5 och 8 §§; SRC-LAW-25). Raderna A–N nedan används bara som förslag till sådana beslut av KI (fråga KA-02 i [`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)). Rad M täcks nu av planens rad Kodnyckel, och RA-FS 2021:6 prövas som möjlig grund för raderna C, F och G. Fälten G-01–G-13 utgår; G-06 förs till J-30, G-09 till Q-17 a och G-10 och G-12 till biträdesavtalets bilaga. Behålls som arkivexemplar; texten nedan är oförändrad.\n\n**Titel:**",
+   "why": "Status line: not applicable under KI, not filed; rows A–N only as proposals for KI decisions on types no DHP row covers; field dispositions per the brief's idMap."
+  },
+  {
+   "file": "docs/governance/gallringsframställan.md",
+   "oldText": "**Version:** 0.3 (UTKAST)\n**Datum:** 2026-12-10\n**Status:** utkast. Inget beslut är fattat och ingen framställan är inlämnad.",
+   "newText": "**Version:** 0.4 (UTKAST; utgår)\n**Datum:** 2026-12-11\n**Status:** utgår – används inte (se ovan). Inget beslut är fattat och ingen framställan är inlämnad.",
+   "why": "Version bump 0.3 → 0.4 and status field (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/gallringsframställan.md",
+   "oldText": "hänvisningar till planen v0.5 |",
+   "newText": "hänvisningar till planen v0.5 |\n| 2026-12-11 | 0.4 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11), och framställan lämnas inte in (OD-2, OD-3). Statusrad under titeln: raderna A–N är bara förslag till KI:s särskilda gallringsbeslut för typer som ingen rad i KI:s dokumenthanteringsplan täcker (SRC-LAW-29; KA-02); fälten G-01–G-13 utgår. Övrig text oförändrad och behållen som arkivexemplar. |",
+   "why": "History row for 0.4 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/informationsredovisning-underlag.md",
+   "oldText": "och studiesystemet\n\n**Titel:**",
+   "newText": "och studiesystemet\n\n> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02), så Regionarkivets mall och anvisningar för informationsredovisning gäller inte för studiens handlingar (OD-2, OD-3). WP19-T16 är återkallad. KI:s arkivarie för in bevarade forskningsdata i KI:s arkivredovisning (KI:s dokumenthanteringsplan v1.11, rad 2.7.1 Arkivredovisning, SRC-LAW-29; arkivlagen 6 § 2, SRC-LAW-05; RA-FS 1991:1 6 kap., SRC-LAW-25). Om KI begär det lämnar projektet PI:s blankett om bevarande eller gallring, bevarandekartan (RDR-18 p. 11) och schemadokumentet (REQ-DOC-009) som underlag (fråga KA-11 i [`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)). Fälten IR-01–IR-14 utgår: arkivbildare är KI (IR-01), arkivansvarig följer roll-PM:ets P-36 (IR-02), ärendenummer hör till KI:s registrator (IR-12; Q-38) och KI:s plan finns i underlaget (IR-14; SRC-LAW-29). Behålls som arkivexemplar; texten nedan är oförändrad.\n\n**Titel:**",
+   "why": "Status line: not applicable under KI; KI's archivist uses KI's arkivredovisning; WP19-T16 withdrawn; IR field dispositions per the idMap."
+  },
+  {
+   "file": "docs/governance/informationsredovisning-underlag.md",
+   "oldText": "**Version:** 0.4 (UTKAST)\n**Datum:** 2026-12-10\n**Status:** utkast. Inte infört i myndighetens informationsredovisning.",
+   "newText": "**Version:** 0.5 (UTKAST; utgår)\n**Datum:** 2026-12-11\n**Status:** utgår – används inte (se ovan). Inte infört i myndighetens informationsredovisning.",
+   "why": "Version bump 0.4 → 0.5 and status field (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/informationsredovisning-underlag.md",
+   "oldText": "(REQ-OPS-014; RDR-18 p. 11 rad 31) |",
+   "newText": "(REQ-OPS-014; RDR-18 p. 11 rad 31) |\n| 2026-12-11 | 0.5 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11). Statusrad under titeln: KI:s arkivarie för in bevarade forskningsdata i KI:s arkivredovisning (SRC-LAW-29; arkivlagen 6 § 2; RA-FS 1991:1 6 kap.), WP19-T16 är återkallad och fälten IR-01–IR-14 utgår. Övrig text oförändrad och behållen som arkivexemplar. |",
+   "why": "History row for 0.5 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Regionarkivet\n\n**Titel:**",
+   "newText": "Regionarkivet\n\n> **Status 2026-12-11.** Karolinska Institutet är forskningshuvudman enligt ägarens inriktning 2026-12-11 (KI bekräftar vid G0, Q-02); Region Stockholm, Centrum för psykiatriforskning, är kvar som medelsförvaltare enligt ansökan (s. 3). Brev F skickas inte (OD-2, OD-3), och brev C skickas inte som standard (Q-28); båda behålls som arkivexemplar. Brev A är omskrivet efter 46elks offentliga uppgift att bolaget är personuppgiftsansvarigt som teleoperatör (SRC-GUIDE-29). Brev E har ett nytt fält, K-30.\n\n**Titel:**",
+   "why": "Status line under the unchanged title."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**Version:** 0.3 (UTKAST)\n**Datum:** 2026-12-10",
+   "newText": "**Version:** 0.4 (UTKAST)\n**Datum:** 2026-12-11",
+   "why": "Version bump 0.3 → 0.4 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Brev F: forskningshuvudmannens arkivansvarig, och endast om en myndighet inom Region Stockholm är forskningshuvudman (Q-02, Q-37) [ATT FYLLA I: K-27].",
+   "newText": "Brev F skickas inte (ägarens beslut 2026-12-11, OD-2/OD-3; KI är forskningshuvudman).",
+   "why": "Letter F is not sent; K-27 retired."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "SRC-GUIDE-05, SRC-GUIDE-06, SRC-EGV-05",
+   "newText": "SRC-GUIDE-05, SRC-GUIDE-06, SRC-GUIDE-29, SRC-GUIDE-31, SRC-EGV-05",
+   "why": "Traceability: new sources cited in letters A and E."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| A | 46elks AB | Avtalsparten mot 46elks [K-01] | Påminnelse om personuppgiftsbiträdesavtal; sakuppgifter om lagring, återanrop, dubbletter, spärrar och lagstadgad lagring; ett eget konto för studien | Ja. Ett avtal som uppfyller artikel 28.3 krävs före G3. Enda alternativet är en analys från den personuppgiftsansvarige, godkänd i en RDR, om att 46elks är självständigt personuppgiftsansvarig för namngivna uppgifter, uttryckligen även lagrade inkommande SMS (RDR-21 p. 2; BL-39; genomförandeplanen §6 G3) | Snarast |",
+   "newText": "| A | 46elks AB | Avtalsparten mot 46elks [K-01] | Begäran om det undertecknade personuppgiftsbiträdesavtal som 46elks enligt egen uppgift lämnar på begäran; 46elks syn på sin roll som personuppgiftsansvarig operatör; lagringstider och inställningar, återanrop, dubbletter, spärrar och lagstadgad lagring; ett eget konto för studien | Ja. Före G3 krävs ett avtal som uppfyller artikel 28.3 eller en analys från den personuppgiftsansvarige, godkänd i en RDR, om att 46elks är självständigt personuppgiftsansvarig för namngivna uppgifter, uttryckligen även lagrade inkommande SMS (RDR-21 p. 2; BL-39; genomförandeplanen §6 G3). KI:s behöriga företrädare avgör vilken väg som gäller (SRC-GUIDE-29) | Snarast |",
+   "why": "Overview row A: 46elks role no longer asserted; KI's authorised representative decides."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| Samma som B | Nej (Q-28) | Nu; svar behövs senast G4 |\n| D |",
+   "newText": "| Samma som B | Nej (Q-28) | Skickas inte som standard; PI avgör (Q-28) |\n| D |",
+   "why": "Overview row C: not sent by default."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| F | Regionarkivet, Region Stockholm | Forskningshuvudmannens arkivansvarig [K-27] | Begäran om samråd om införande av studiesystemet; leveransspecifikationer och vägledningar | Ja. Samråd begärs vid G0 innan driftavtalet undertecknas, och tillstyrkan krävs före G3 (Q-37; RSK-25) | G0, bara om en myndighet inom Region Stockholm är forskningshuvudman |",
+   "newText": "| F | Regionarkivet, Region Stockholm | – (K-27 utgår) | Begäran om samråd om införande av studiesystemet; leveransspecifikationer och vägledningar | Nej. Regionarkivets regler gäller inte när KI är forskningshuvudman; arkivfrågorna går till KI:s arkivansvarig (`governance/frågor-till-KI-arkivansvarig.md`) | **Skickas inte** (ägarens beslut 2026-12-11, OD-2/OD-3; KI är forskningshuvudman) |",
+   "why": "Overview row F: \"Skickas inte\"."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "B och C skickas båda, eftersom det ännu inte är bestämt vem som blir forskningshuvudman (Q-02) och därmed vilken REDCap-instans som över huvud taget kan bli aktuell.",
+   "newText": "Med Karolinska Institutet som forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02) är KI:s REDCap-instans den som kan bli aktuell. B skickas, och C skickas inte som standard; PI avgör (Q-28). F skickas inte (OD-2, OD-3).",
+   "why": "Overview note on B/C/F under KI."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- **Inga öppna frågor som om de vore avgjorda.** Forskningshuvudman och personuppgiftsansvarig (Q-02), operatör och personuppgiftsbiträde (Q-03), driftleverantör och SMS-konto (Q-04, Q-24) är inte beslutade.",
+   "newText": "- **Inga öppna frågor som om de vore avgjorda.** Enligt ägarens inriktning 2026-12-11 är Karolinska Institutet forskningshuvudman och personuppgiftsansvarig, men KI bekräftar det skriftligt först vid G0 (Q-02); Region Stockholm är medelsförvaltare enligt ansökan. Operatör och personuppgiftsbiträde (Q-03), driftleverantör och SMS-konto (Q-04, Q-24) och 46elks roll (RDR-21 p. 2) är inte beslutade.",
+   "why": "Common rules: KI pending written confirmation; Region as medelsförvaltare; 46elks role open."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "## A. 46elks AB — uppföljning av begäran om personuppgiftsbiträdesavtal\n\n**Mottagare:** 46elks AB, `help@46elks.com` (adressen som användes 2026-03-09) [ATT FYLLA I: K-03]",
+   "newText": "## A. 46elks AB — begäran om undertecknat personuppgiftsbiträdesavtal och uppgifter om lagring\n\n**Mottagare:** 46elks AB, `help@46elks.com` (adressen som 46elks anger för undertecknade personuppgiftsbiträdesavtal och som användes 2026-03-09) [ATT FYLLA I: K-03]",
+   "why": "Letter A heading and recipient: a direct DPA request to the address 46elks names (SRC-GUIDE-29)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**Ämnesrad:** Uppföljning av vår förfrågan 2026-03-09: personuppgiftsbiträdesavtal (GDPR art. 28) och frågor om lagring av SMS",
+   "newText": "**Ämnesrad:** Begäran om ert undertecknade personuppgiftsbiträdesavtal (GDPR art. 28) och frågor om lagring av SMS",
+   "why": "Letter A subject line."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Den 9 mars 2026 skickade [ATT FYLLA I: K-04 — \"vi\" eller den organisation som skickade förfrågan] en förfrågan till er om personuppgiftsbiträdesavtal enligt artikel 28 i dataskyddsförordningen (GDPR) och om hur ni hanterar personuppgifter. Vi har inte fått något svar [ATT FYLLA I: K-05] och följer därför upp förfrågan, med några kompletterande frågor. [ATT FYLLA I: K-06 — vilket konto hos er frågan gäller, om ett befintligt konto avses.] Vi avser att använda ett separat konto enbart för detta projekt.",
+   "newText": "[ATT FYLLA I: K-04 — om förfrågan 2026-03-09 faktiskt skickades, inled med: \"Den 9 mars 2026 skickade vi en förfrågan till er om personuppgiftsbiträdesavtal enligt artikel 28 i dataskyddsförordningen (GDPR) men har inte fått något svar (K-05).\" Stryk annars.] Vi planerar att använda ert SMS-API i ett forskningsprojekt där en offentlig forskningshuvudman är personuppgiftsansvarig, och avser att använda ett separat konto eller underkonto enbart för projektet. [ATT FYLLA I: K-06 — vilket konto hos er frågan gäller, om ett befintligt konto avses.]",
+   "why": "Letter A opening: the 2026-03-09 reference becomes conditional (K-04 unverified)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Vi planerar att använda ert SMS-API i ett forskningsprojekt där en offentlig forskningshuvudman är personuppgiftsansvarig. Utgående SMS innehåller i regel en neutral text och en personlig länk; några är korta fasta meddelanden utan länk, till exempel en bekräftelse. Mottagarna kan svara till ett virtuellt nummer hos er, och svaren kan innehålla känsliga personuppgifter, till exempel om hälsa. Vi behöver därför ett avtal och skriftliga svar på frågorna nedan, som underlag för den personuppgiftsansvariges konsekvensbedömning enligt artikel 35 (EXT — verifieras mot primärkälla).",
+   "newText": "Utgående SMS innehåller i regel en neutral text och en personlig länk; några är korta fasta meddelanden utan länk, till exempel en bekräftelse. Mottagarna kan svara till ett virtuellt nummer hos er, och svaren kan innehålla känsliga personuppgifter, till exempel om hälsa. Vi avser därför att begränsa lagringen hos er så långt tjänsten medger: dontlog=message på utgående SMS med länk (fråga 3), trafikhistoriken avstängd eller satt till kortast möjliga tid (fråga 8) och radering av inkommande meddelanden hos er när de har lagrats i vårt system (fråga 2). Vi behöver skriftliga svar på frågorna nedan, som underlag för den personuppgiftsansvariges bedömning av er roll och för konsekvensbedömningen enligt artikel 35 i dataskyddsförordningen (GDPR) (EXT — verifieras mot primärkälla).",
+   "why": "Letter A keeps the plan's protections (dontlog, history off or shortest, deletion after storage) as the default."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**1. Roll och avtal**\n\n- a) Anser ni er vara personuppgiftsbiträde enligt artikel 28 för innehållet i de SMS som kunder skickar och tar emot via ert API? Om ja: skicka gärna ert personuppgiftsbiträdesavtal, eller ange var i era villkor kraven i artikel 28.3 uppfylls (EXT — verifieras mot primärkälla).",
+   "newText": "**1. Roll och avtal**\n\nPå er webbplats anger ni att ni som teleoperatör är personuppgiftsansvariga och att era allmänna villkor tillsammans med lagen (2022:482) om elektronisk kommunikation (EXT — verifieras mot primärkälla) och Post- och telestyrelsens regler ersätter ett separat avtal. Ni anger också att ni kan lämna ett undertecknat personuppgiftsbiträdesavtal på begäran. Den personuppgiftsansvarige har ännu inte tagit ställning till er roll och behöver era svar för det.\n\n- a) Vi ber att få ert undertecknade personuppgiftsbiträdesavtal enligt artikel 28.3 för projektets konto, eller ett utkast att granska. Kan det tecknas för ett underkonto?",
+   "why": "Letter A Q1: records 46elks's public controller position and asks for the DPA it offers on request; no processor role asserted."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- b) Om ni för vissa uppgifter anser er vara självständigt personuppgiftsansvariga, till exempel som tillhandahållare av elektronisk kommunikation enligt lagen (2022:482) om elektronisk kommunikation (EXT — verifieras mot primärkälla): vilka uppgifter gäller det, och på vilken grund? Vi ber särskilt om ert svar för lagrade inkommande SMS.",
+   "newText": "- b) Vilka uppgifter behandlar ni som personuppgiftsansvarig i egenskap av operatör, och på vilken grund, och vilka behandlar ni för kundens räkning? Vi ber särskilt om ert svar för kontots trafikhistorik, lagrade inkommande SMS, uppgifter från återanrop som inte kunnat levereras, felsökningsloggar, säkerhetskopior och de uppgifter som ni i enskilda fall sparar för att förhindra missbruk. Om ni anser att rollen är delad, ange gärna var gränsen går.",
+   "why": "Letter A Q1 b: the role boundary per data category, from 46elks's privacy-policy categories."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- c) Hur och inom vilken tid meddelar ni kunden vid en personuppgiftsincident? Hur meddelar ni i förväg om nya eller ändrade underbiträden?",
+   "newText": "- c) Omfattar avtalet att behandlingen sker i Sverige eller inom EU, vilka underbiträden ni anlitar (eller att ni inte anlitar några) och hur ni meddelar ändringar i förväg, inom hur många timmar ni meddelar kunden vid en personuppgiftsincident, radering när avtalet upphör och att villkoren inte ändras ensidigt?",
+   "why": "Letter A Q1 c: the DPA contents the plan needs."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- e) En rättelse: i förfrågan 2026-03-09 hänvisade vi till \"e-dataskyddsdirektivet (2002/58/EG) artikel 95\". Hänvisningen var felaktig. Artikel 95 finns i dataskyddsförordningen och gäller förordningens förhållande till direktiv 2002/58/EG (EXT — verifieras mot primärkälla). Om ni anser att artikel 95 eller direktiv 2002/58/EG påverkar er roll, ange gärna hur.\n- f) Om ni anser er undantagna från att teckna ett avtal enligt artikel 28: på vilken grund?",
+   "newText": "- e) [Ta med endast om förfrågan 2026-03-09 skickades (K-04):] En rättelse: i förfrågan 2026-03-09 hänvisade vi till \"e-dataskyddsdirektivet (2002/58/EG) artikel 95\". Hänvisningen var felaktig. Artikel 95 finns i dataskyddsförordningen och gäller förordningens förhållande till direktiv 2002/58/EG (EXT — verifieras mot primärkälla).",
+   "why": "Letter A Q1 e conditional on K-04; old f) folded into b)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**2. Inkommande SMS.** Sparas texten i inkommande SMS i kontots historik, i webbgränssnittet eller via API:t, även när ni har vidarebefordrat meddelandet till vår server? Om ja: hur länge? Kan lagringen stängas av eller kortas för ett nummer eller ett konto? Kan vi radera enskilda inkommande meddelanden via API:t eller webbgränssnittet?",
+   "newText": "**2. Inkommande SMS.** Sparas texten i inkommande SMS i kontots historik även när ni har vidarebefordrat meddelandet till vår server? Om historiken stängs av för kontot eller underkontot (fråga 8): sparas texten då någon annanstans än vad som behövs för att leverera den till oss? Kan vi radera enskilda inkommande meddelanden via API:t eller webbgränssnittet, och försvinner de då också ur felsökningsloggar och säkerhetskopior?",
+   "why": "Letter A Q2: deletion after storage and history switched off."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**3. Parametern dontlog=message.** Vi avser att skicka alla utgående SMS som innehåller en länk med dontlog=message.",
+   "newText": "**3. Parametern dontlog=message.** Vi avser att skicka alla utgående SMS som innehåller en länk med dontlog=message. Enligt er API-dokumentation sparas meddelandetexten då inte i historiken, medan övriga parametrar sparas.",
+   "why": "Letter A Q3: states what 46elks's API documentation already says (SRC-GUIDE-29)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- a) Vilka uppgifter sparas då inte, och i vilka system: kontohistorik, API, interna loggar, säkerhetskopior eller supportverktyg?",
+   "newText": "- a) Gäller det också API:t, interna loggar, felsökningsloggar, säkerhetskopior och supportverktyg?",
+   "why": "Letter A Q3 a narrowed to what the documentation leaves open."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**6. Behandlingsplats.** I vilka länder och datacenter behandlas och lagras meddelandetext, telefonnummer och metadata, inklusive säkerhetskopior och support? Förs uppgifter i något led över till ett land utanför EU/EES?",
+   "newText": "**6. Behandlingsplats.** Ni anger att era servrar finns i Sverige och ägs av er, och att data lagras inom EU. Gäller det även säkerhetskopior och support? Förs uppgifter i något led över till ett land utanför EU/EES?",
+   "why": "Letter A Q6: states 46elks's public statement and asks only what is open."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**7. Underbiträden.** Vilka underbiträden anlitar ni, utöver de mobiloperatörer som förmedlar SMS, och för vilka uppgifter?",
+   "newText": "**7. Underbiträden och andra leverantörer.** Vilka underbiträden eller andra leverantörer anlitar ni, utöver de mobiloperatörer som förmedlar SMS, och för vilka uppgifter?",
+   "why": "Letter A Q7: neutral wording that does not presuppose a processor role."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "**8. Lagringstider.** Hur länge sparas utgående och inkommande meddelandetext, telefonnummer, leveransrapporter och trafikuppgifter? Vilka tider kan vi som kund ändra, och vilka styrs av lag?",
+   "newText": "**8. Lagringstider och inställningar.** Enligt er integritetspolicy lagrar ni trafikuppgifter i 60 dagar, felsökningsdata i 14 dagar och, som standard, kundens trafikhistorik i 90 dagar, och kunden kan välja antal dagar eller stänga av historiken. Kan inställningen göras per underkonto, och vilken är den kortaste tid som kan väljas? Påverkar en kort eller avstängd historik uppslagen i fråga 5? Hur länge sparas leveransrapporter? När raderas kontots uppgifter om kontot avslutas?",
+   "why": "Letter A Q8: the retention settings, using 46elks's published figures (SRC-GUIDE-29)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- b) Anser ni att trafiken på vårt konto omfattas av skyldigheten att lagra trafikuppgifter (9 kap. 19 §; EXT — verifieras mot primärkälla)? Om ja: var lagras uppgifterna, och hur länge?",
+   "newText": "- b) Er integritetspolicy anger 60 dagar för trafikuppgifter. Lagen anger sex månader i 9 kap. 22 § för de uppgifter som omfattas av skyldigheten i 9 kap. 19 § (EXT — verifieras mot primärkälla). Anser ni att trafiken på vårt konto omfattas av den skyldigheten? Om ja: vilka uppgifter, var lagras de, och hur länge?",
+   "why": "Letter A Q11 b: asks about 60 days versus six months."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- Att 46elks är godkänt som underbiträde. Den personuppgiftsansvarige har inte godkänt det.",
+   "newText": "- Någon ståndpunkt om 46elks roll, eller att 46elks är godkänt som underbiträde. Den personuppgiftsansvariges behöriga företrädare avgör rollen efter svaret (RDR-21 p. 2), och 46elks är inte godkänt som underbiträde.",
+   "why": "A.2: no role asserted to 46elks."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Skickades förfrågan aldrig skrivs första stycket om till en ny förfrågan.",
+   "newText": "Skickades förfrågan aldrig stryks hänvisningen till den i första stycket och fråga 1 e.",
+   "why": "A.3 matches the conditional opening."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- Egenvårds DPIA (SRC-EGV-05) uppger i R10 att 46elks hävdar att telekomdirektivet (\"2002/58/EG Art. 95\") befriar dem från att lämna ett avtal enligt artikel 28. R13 uppger att skickade SMS visas i webbgränssnittets trafikhistorik upp till 90 dagar, och den tillhörande åtgärden i DPIA:ns §5.1 att trafikdata sparas 60 dagar enligt lagen om elektronisk kommunikation. Uppgiften om 60 dagar enligt lag är fel: 9 kap. 22 § anger sex månader, och två månader för lokaliseringsuppgifter. De 90 dagarna är en kommersiell funktion i kontrollpanelen, inte en skyldighet enligt lag (SRC-LAW-12; konsoliderad text finns i evidence; EXT tills en namngiven person verifierat). Egenvårds siffror förs inte vidare. Brevet frågar därför i stället för att påstå.",
+   "newText": "- **46elks offentliga ståndpunkt (SRC-GUIDE-29; sidorna finns i evidence; EXT tills en namngiven person verifierat).** På sin GDPR-sida anger 46elks att bolaget som teleoperatör är personuppgiftsansvarigt enligt direktiv 2002/58/EG, lagen om elektronisk kommunikation och PTS regler, med hänvisning till GDPR art. 95, att villkoren ersätter ett separat avtal och att 46elks ska anges som personuppgiftsansvarig. Bolagets llms.txt anger att ett undertecknat personuppgiftsbiträdesavtal kan lämnas på begäran (help@46elks.com); filen är en sammanfattning i marknadsföringsstil och väger lägre än villkoren och policyerna. Integritetspolicyn anger 60 dagar för trafikuppgifter enligt LEK och PTS, 14 dagar för felsökningsdata, 90 dagar som standard för kundens trafikhistorik, som kunden kan korta eller stänga av, och högst 72 timmar för uppgifter från återanrop som inte kunnat levereras. Villkoren (§14) talar om behandling \"on your behalf\". Brevet tar därför inte ställning till rollen.\n- **Vem som avgör, och standardvalet.** Om 46elks är personuppgiftsansvarigt som operatör, med en RDR-godkänd analys, eller ska teckna ett avtal enligt artikel 28.3 avgör KI:s behöriga företrädare efter svaret (RDR-21 p. 2; JF-16). Tills dess gäller planens skydd: dontlog=message på länk- och återkopplings-SMS (REQ-SCH-016), trafikhistoriken avstängd eller satt till kortast möjliga tid, och radering hos 46elks när meddelandet har lagrats i studiesystemet, om tjänsten medger det (RDR-21 p. 8).\n- Egenvårds DPIA (SRC-EGV-05) uppger i R10 att 46elks hävdar att telekomdirektivet (\"2002/58/EG Art. 95\") befriar dem från att lämna ett avtal enligt artikel 28, och i R13 och §5.1 att trafikhistoriken visas upp till 90 dagar och att trafikdata sparas 60 dagar enligt lagen om elektronisk kommunikation. 46elks egna sidor bekräftar nu att det är bolagets egna uppgifter (se ovan). Lagen anger sex månader i 9 kap. 22 §, och två månader för lokaliseringsuppgifter, för de uppgifter som omfattas av 9 kap. 19 § (SRC-LAW-12; konsoliderad text finns i evidence; EXT tills en namngiven person verifierat). Om 46elks omfattas av 19 § och varför bolaget anger 60 dagar frågar brevet (fråga 11).",
+   "why": "A.3: records 46elks's public controller position (SRC-GUIDE-29), puts the role to KI's authorised representative and keeps the plan's protections as the default."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- Om avsändaren är personuppgiftsbiträde krävs den personuppgiftsansvariges förhandsgodkännande innan 46elks anlitas som underbiträde",
+   "newText": "- Om 46elks tecknar ett biträdesavtal och avsändaren är personuppgiftsbiträde, krävs KI:s förhandsgodkännande som personuppgiftsansvarig innan 46elks anlitas som underbiträde",
+   "why": "A.3: sub-processor approval only if 46elks signs a DPA."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| Avtal enligt artikel 28.3, eller, som enda alternativ, en RDR-godkänd analys från den personuppgiftsansvarige om att 46elks är självständigt personuppgiftsansvarig för namngivna uppgifter, inklusive lagrade inkommande SMS (RDR-21 p. 2); underbiträdeslistan; G3 |",
+   "newText": "| Underlag för KI:s behöriga företrädare, som avgör 46elks roll: ett avtal enligt artikel 28.3 som 46elks lämnar på begäran, eller en RDR-godkänd analys från den personuppgiftsansvarige om att 46elks är självständigt personuppgiftsansvarig för namngivna uppgifter, inklusive lagrade inkommande SMS (RDR-21 p. 2; SRC-GUIDE-29); underbiträdeslistan; G3 |",
+   "why": "A.4 row 1: the answer feeds KI's role decision."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| 2 | RDR-04; RDR-21 p. 8; REQ-SAF-006 | Underlag till konsekvensbedömningen; deltagarinformationens råd",
+   "newText": "| 2 | RDR-04; RDR-21 p. 8; REQ-SAF-006 | Underlag till konsekvensbedömningen; rutinen för radering av inkommande SMS hos 46elks; deltagarinformationens råd",
+   "why": "A.4 row 2: deletion after storage."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| 6–8 | RDR-21 p. 1, 2 och 8; RC-25; SRC-APP-07 | Registerförteckning (artikel 30), konsekvensbedömning, underbiträdeslista |",
+   "newText": "| 6–8 | RDR-21 p. 1, 2 och 8; RC-25; SRC-APP-07 | Underlag till KI:s registeranmälan och konsekvensbedömning; underbiträdeslista; inställningen för trafikhistoriken på studiens konto |",
+   "why": "A.4 rows 6–8: KI's registeranmälan replaces the plan's own Art. 30 format (brief)."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- Vem som blir forskningshuvudman (Q-02) eller personuppgiftsbiträde (Q-03). Skriv inte att KI är eller blir forskningshuvudman.",
+   "newText": "- Vem som blir personuppgiftsbiträde (Q-03). Skriv inte att KI är forskningshuvudman förrän KI har bekräftat det skriftligt vid G0 (Q-02).",
+   "why": "B.2 under KI as forskningshuvudman, pending confirmation."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- **Q-02:** vilken instans som är relevant beror på vem som blir forskningshuvudman.",
+   "newText": "- **Q-02:** med KI som forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0) är KI:s instans den relevanta. Region Stockholms instans (brev C) frågas bara om PI begär det (Q-28).",
+   "why": "B.3 Q-02 under KI."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "## C. REDCap-teamet vid Region Stockholm/Karolinska\n\n**Mottagare:**",
+   "newText": "## C. REDCap-teamet vid Region Stockholm/Karolinska\n\n> **Skickas inte som standard; PI avgör (Q-28).** Med KI som forskningshuvudman (ägarens inriktning 2026-12-11) är KI:s REDCap-instans den relevanta (brev B). Texten behålls.\n\n**Mottagare:**",
+   "why": "Letter C status note."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Samma som B.2. Skriv inte heller att Region Stockholm är eller blir forskningshuvudman (Q-02), trots att det är planens antagande.",
+   "newText": "Samma som B.2. Skriv inte heller att Region Stockholm är eller blir forskningshuvudman (Q-02); enligt ägarens inriktning 2026-12-11 är KI forskningshuvudman, och Region Stockholm är medelsförvaltare.",
+   "why": "C.2: the plan's assumption is no longer Region."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "[ATT FYLLA I: K-21 — Klara Psykiatris roll under och efter projektet, när den är fastställd; stryk annars meningen.]",
+   "newText": "[ATT FYLLA I: K-21 — Klara Psykiatris roll under och efter projektet, när den är fastställd; stryk annars meningen.]\n\n[ATT FYLLA I: K-30 — valfritt stycke, om PI beslutar det och när KI har bekräftat sin roll vid G0:] Forskningshuvudman för studien är Karolinska Institutet, som också är personuppgiftsansvarig. Region Stockholm, Centrum för psykiatriforskning, är som tidigare medelsförvaltare för anslaget.",
+   "why": "Letter E: new optional field K-30; medelsförvaltare fact kept."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "- Öppna frågor som om de vore avgjorda: forskningshuvudman (Q-02), operatör (Q-03),",
+   "newText": "- Öppna frågor som om de vore avgjorda: forskningshuvudman (Q-02) innan KI har bekräftat sin roll vid G0 (se K-30), operatör (Q-03),",
+   "why": "E.2 consistent with K-30."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "Brevet förutsätter PI; ändra avsändaren om svaret blir ett annat (K-18).",
+   "newText": "Brevet förutsätter PI; ändra avsändaren om svaret blir ett annat (K-18).\n- K-30: om brevet ska säga att KI är forskningshuvudman medan Region Stockholm är kvar som medelsförvaltare beslutar PI (JF-13; Q-25). Afas sidor för den som beviljats finansiering anger att delrapporten beskriver om projektet fortlöper enligt plan (SRC-GUIDE-31); vad avtalet och villkoren kräver vid en sådan ändring hör till JF-13.",
+   "why": "E.3: K-30 decided by the PI."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "## F. Regionarkivet — begäran om samråd om studiesystemet\n\n**Förutsättning.**",
+   "newText": "## F. Regionarkivet — begäran om samråd om studiesystemet\n\n> **Skickas inte (ägarens beslut 2026-12-11, OD-2/OD-3; KI är forskningshuvudman).** Regionarkivets regler gäller inte för KI:s handlingar. Arkivfrågorna går i stället till KI:s arkivansvarig (`governance/frågor-till-KI-arkivansvarig.md`; WP19-T15). Texten nedan behålls som arkivexemplar, och fälten K-27, K-28 och K-29 utgår.\n\n**Förutsättning.**",
+   "why": "Letter F status header; text kept as a record."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| K-10 | Avsändarens anknytning till KI respektive Region Stockholm, om tjänsten kräver det | B, C | PI | Före utskick |",
+   "newText": "| K-10 | Avsändarens anknytning till KI, om tjänsten kräver det (brev C skickas inte som standard, Q-28) | B | PI | Före utskick |",
+   "why": "K-10: KI affiliation only."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "| K-27 | Avsändare av brev F: forskningshuvudmannens arkivansvarig (namn, befattning, myndighet, e-post) | F | Forskningshuvudmannen | G0 |\n| K-28 | Regionarkivets kontaktväg för samråd | F | Avsändaren | Före utskick |\n| K-29 | Myndighetens namn och diarienummer för ärendet | F | Forskningshuvudmannens registrator | Före utskick |",
+   "newText": "| K-27 | Utgår: brev F skickas inte (ägarens beslut 2026-12-11, OD-2/OD-3; KI är forskningshuvudman) | F | – | – |\n| K-28 | Utgår (som K-27) | F | – | – |\n| K-29 | Utgår (som K-27) | F | – | – |\n| K-30 | Om brev E ska säga att Karolinska Institutet är forskningshuvudman medan Region Stockholm, Centrum för psykiatriforskning, är kvar som medelsförvaltare (JF-13; Q-25) | E | PI | Före utskick |",
+   "why": "K-27, K-28, K-29 retired; new K-30."
+  },
+  {
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "oldText": "punkt 17a–19 som rapporteringspunkter i D.3. Inget fält för underskrift ifyllt |",
+   "newText": "punkt 17a–19 som rapporteringspunkter i D.3. Inget fält för underskrift ifyllt |\n| 2026-12-11 | 0.4 | Ombaserat på ägarens inriktning 2026-12-11 (Karolinska Institutet är forskningshuvudman; Region Stockholm är kvar som medelsförvaltare): statusrad under titeln; brev F skickas inte (OD-2, OD-3) och har en statusrad, och fälten K-27–K-29 utgår; brev C skickas inte som standard (Q-28), och K-10 gäller bara KI; brev E har ett nytt fält K-30 (om Afa ska få veta att KI är forskningshuvudman; PI beslutar). Brev A omskrivet efter 46elks offentliga uppgift att bolaget är personuppgiftsansvarigt som operatör (SRC-GUIDE-29): begäran om det undertecknade biträdesavtal som 46elks lämnar på begäran och om lagringstider och inställningar, med planens skydd (dontlog, avstängd eller kortast möjliga historik, radering efter lagring) som standard; rollen avgörs av KI:s behöriga företrädare (RDR-21 p. 2). Inget fält för underskrift ifyllt |",
+   "why": "History row for 0.4 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "**Version:** 0.3 (UTKAST)\n**Datum:** 2026-12-10",
+   "newText": "**Version:** 0.4 (UTKAST)\n**Datum:** 2026-12-11",
+   "why": "Version bump 0.3 → 0.4 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "SRC-LAW-19, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-GUIDE-01, SRC-GUIDE-03",
+   "newText": "SRC-LAW-19, SRC-LAW-20, SRC-LAW-25, SRC-LAW-29, SRC-GUIDE-01, SRC-GUIDE-03",
+   "why": "Traceability: Region archive sources no longer cited; KI sources added."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "SRC-GUIDE-18, SRC-SC-01",
+   "newText": "SRC-GUIDE-18, SRC-GUIDE-24, SRC-GUIDE-29, SRC-SC-01",
+   "why": "Traceability: KI approved-storage guideline and 46elks public pages cited."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "Q-26, Q-37, Q-38",
+   "newText": "Q-26, Q-38",
+   "why": "Traceability: Q-37 (samråd) not applicable and no longer cited."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "RSK-17, RSK-24, RSK-25",
+   "newText": "RSK-17",
+   "why": "Traceability: the samråd and utlån risk rows are deleted."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "> **Läsanvisning.** Version 0.3 är ett utkast",
+   "newText": "> **Läsanvisning.** Version 0.4 är ett utkast",
+   "why": "Reading note matches the version."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "(PI Martin Kraepelien; medelsförvaltare Region Stockholm, Centrum för psykiatriforskning; 2027-01-01–2030-01-01)",
+   "newText": "(PI Martin Kraepelien; forskningshuvudman: Karolinska Institutet (bekräftas vid G0); medelsförvaltare Region Stockholm, Centrum för psykiatriforskning; 2027-01-01–2030-01-01)",
+   "why": "l.17: KI as forskningshuvudman, Region kept as medelsförvaltare (existing PI name untouched)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "Planen utgår från att den personuppgiftsansvarige [ATT FYLLA I: SB-01] är en offentlig aktör som behandlar uppgifterna med stöd av GDPR art. 6.1 e, 9.2 j och 89.1 (EXT — verifieras mot primärkälla). Den personuppgiftsansvarige fastställer den rättsliga grunden.",
+   "newText": "Planen utgår från att Karolinska Institutet, som forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0), är personuppgiftsansvarig för varje delstudie [ATT FYLLA I: SB-01] och behandlar uppgifterna med stöd av GDPR art. 6.1 e, 9.2 j och 89.1 (EXT — verifieras mot primärkälla). Föreslagen grund enligt art. 6.3 är KI:s uppgift att bedriva forskning enligt högskolelagen 1 kap. 2 § första stycket 2, med etikgodkännandet som stöd (SRC-LAW-20; primärtext finns i evidence; inte verifierad av en namngiven person). Den personuppgiftsansvarige fastställer den rättsliga grunden.",
+   "why": "§7: KI as controller with the recommended Art. 6(3) basis, for KI to confirm."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| 46elks AB | Biträde eller underbiträde för SMS ut och in och leveransrapporter | Mobilnummer, utgående neutral text och länk, inkommande SMS-text, trafikdata. Om lagen om elektronisk kommunikation omfattar 46elks lagrar bolaget trafikuppgifter, men inget innehåll, i sex månader (9 kap. 19 och 22 §§; utredarens läsning; SRC-LAW-12, EXT) | Avtal enligt art. 28 krävs före start; ej på plats [ATT FYLLA I: SB-34] |",
+   "newText": "| 46elks AB | SMS ut och in och leveransrapporter. Rollen är inte avgjord: 46elks anger offentligt att bolaget som teleoperatör är personuppgiftsansvarigt och att ett undertecknat personuppgiftsbiträdesavtal kan fås på begäran (SRC-GUIDE-29, EXT). KI:s behöriga företrädare avgör rollen (RDR-21 p. 2) | Mobilnummer, utgående neutral text och länk, inkommande SMS-text, trafikdata. Om lagen om elektronisk kommunikation omfattar 46elks lagrar bolaget trafikuppgifter, men inget innehåll, i sex månader (9 kap. 19 och 22 §§; utredarens läsning; SRC-LAW-12, EXT); 46elks anger själv 60 dagar för trafikuppgifter och 90 dagar som standard för kundens trafikhistorik, som kunden kan korta eller stänga av (SRC-GUIDE-29, EXT) | Före start krävs ett avtal enligt art. 28.3 eller en RDR-godkänd analys av 46elks roll; inget på plats [ATT FYLLA I: SB-34] |",
+   "why": "§8: 46elks's public controller position recorded; role put to KI's authorised representative; no processor role asserted."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "Hos en offentlig personuppgiftsansvarig är studiens handlingar allmänna handlingar som bara får gallras med stöd av en bevarande- och gallringsplan, ett tillstyrkt gallringsbeslut eller lag eller förordning (BG-plan Forskningsverksamhet 3.0 avsnitt 1; RS 2019-0549 §2.7; arkivlagen 6 § 5 och 10 §; för statliga myndigheter arkivförordningen 14 §; SRC-LAW-05, SRC-LAW-24; primärtext finns i evidence; EXT tills en namngiven person verifierat). Gallring körs bara med hänvisning till ett gallringsbeslut och först som provkörning",
+   "newText": "Studiens handlingar är allmänna handlingar i Karolinska Institutets arkiv (arkivlagen 3 och 4 §§). KI får gallra dem bara enligt Riksarkivets föreskrifter eller beslut, om inte lag eller förordning har särskilda gallringsföreskrifter (arkivförordningen 14 §; SRC-LAW-05). För forskningshandlingar gäller RA-FS 1999:1: KI bestämmer själv tid eller frist för gallring, men handlingar med grundläggande uppgifter om projektets syfte, metod och resultat bevaras alltid (5–8 §§; SRC-LAW-25). KI tillämpar reglerna genom sin dokumenthanteringsplan v1.11, där utgångspunkten är att en handling bevaras om inte ett gallringsbeslut omfattar den (SRC-LAW-29; primärtext finns i evidence; EXT tills en namngiven person verifierat). Gallring körs bara med hänvisning till ett registrerat beslut av KI och först som provkörning",
+   "why": "§9 storage: gallring only under Riksarkivet's föreskrifter or a KI decision (arkivförordningen 14 §; RA-FS 1999:1; KI DHP)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "- **Arkivering.** Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25).\n  - Innan systemet tas i bruk samråder forskningshuvudmannen med Regionarkivet (ARK 2026/112 avsnitt 1; RS 2019-0549 avsnitt 2.1; SRC-LAW-22, SRC-LAW-24; primärtext finns i evidence; EXT tills en namngiven person verifierat).\n  - Bevarande och gallring följer BG-plan Forskningsverksamhet 3.0 och en gallringsframställan för de informationstyper som planen saknar (Q-17).\n  - Vid studiens slut (planens mål: senast 2029-12-15) levereras ett arkivpaket över en säker kanal, i två steg: först till forskningshuvudmannens eget arkiv och därefter, för handlingar som ska bevaras, till Regionarkivet (Q-39).\n  - Paketet är dekrypterat, har kontrollsummor och kan läsas utan biträdets nycklar. Det använder bara format som är godkända enligt ARK 2026/92: XML med ett godkänt schema eller CSV med lodstreck som avgränsare, PDF/A och UTF-8-text (SRC-LAW-23; primärtext finns i evidence; EXT tills en namngiven person verifierat). Koder anges i klartext, och ursprungliga tidsstämplar behålls.",
+   "newText": "- **Arkivering.** Studiens handlingar arkiveras enligt KI:s regler och Riksarkivets föreskrifter (SRC-LAW-25, SRC-LAW-29; primärtext finns i evidence; EXT tills en namngiven person verifierat). Region Stockholm är medelsförvaltare men inte huvudman för handlingarna, så regionens arkivregler gäller inte. Det som KI:s regler inte avgör besvaras av KI:s arkivansvarig; tills dess gäller planens strikta standardval (`docs/governance/frågor-till-KI-arkivansvarig.md`).\n  - Innan KI upphandlar eller tar systemet i drift försäkrar sig KI om att handlingar och uppgifter kan överföras till andra system och gallras (arkivförordningen 19 a §), och KI:s bevarandestrategi anger formaten före drift (RA-FS 2009:1 3 kap. 2 §). En provexport på syntetiska data före pilotstart visar överföringen och formaten.\n  - Bevarande och gallring följer KI:s dokumenthanteringsplan v1.11, process 4.4. Informationstyper som ingen rad i planen täcker bevaras tills KI har fattat ett särskilt gallringsbeslut, och den ansvariga forskaren beslutar på KI:s blankett, senast vid projektslut, om forskningsdata ska bevaras eller gallras (Q-17, Q-40).\n  - Vid studiens slut (planens mål: senast 2029-12-15) levereras ett arkivpaket över en säker kanal, i ett steg, till den lagring hos KI som KI:s arkivansvarig anvisar, mot KI:s kvittens. KI har i dag inget elektroniskt system för arkivering av digitala forskningsdata, så platsen är en öppen fråga (Q-39).\n  - Paketet är dekrypterat, har kontrollsummor och kan läsas utan biträdets nycklar. Det använder bara format som KI:s arkivansvarig bekräftar. Tills dess gäller ett strikt standardval: XML med ett schema som KI godtar eller CSV med lodstreck som avgränsare, PDF/A och UTF-8-text, men ingen JSON eller Markdown (Q-17). Koder anges i klartext, och ursprungliga tidsstämplar behålls.",
+   "why": "§9 archive bullets: KI's archive, one-step handover, formats per KI with the strict default; samråd dropped."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "  - Därefter följer kvittens, radering på skriftlig instruktion, säkerhetskopior som löper ut efter låsperioden och ett destruktionsprotokoll [ATT FYLLA I: SB-41].",
+   "newText": "  - Därefter följer KI:s kvittens, radering hos biträdet på skriftlig instruktion först efter ett registrerat beslut av KI (förslag: ett ärende om avveckling av system enligt KI:s dokumenthanteringsplan 2.6 och 2.7.1), säkerhetskopior som löper ut efter låsperioden och ett destruktionsprotokoll [ATT FYLLA I: SB-41].",
+   "why": "§9: deletion after handover follows KI's decommissioning route (KA-08)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| **Inkommande SMS lagras hos 46elks** sannolikt i kontohistoriken (ej verifierat). | Utgående länk- och återkopplings-SMS skickas med en inställning som ska hindra att texten sparas i 46elks historik; deltagare ombeds att inte skicka känsliga uppgifter per SMS. | Deltagarens egen text hos 46elks; redovisas i konsekvensbedömningen. |",
+   "newText": "| **Inkommande SMS lagras hos 46elks** i kontots trafikhistorik, som standard i 90 dagar; kunden kan välja antal dagar eller stänga av historiken (46elks integritetspolicy, SRC-GUIDE-29, EXT). | Utgående länk- och återkopplings-SMS skickas med en inställning som ska hindra att texten sparas i 46elks historik; historiken stängs av eller sätts till den kortaste tid som efterkontrollen av osäkra utskick kräver, och inkommande meddelanden raderas hos 46elks när de har lagrats i studiesystemet, om tjänsten medger det; deltagare ombeds att inte skicka känsliga uppgifter per SMS. | Deltagarens egen text hos 46elks under den tid som återstår; redovisas i konsekvensbedömningen. |",
+   "why": "§11: 46elks's published history setting; the plan's protections kept as the default."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "orosanmälan, utlån, registrering och dataskyddslagen 4 kap. 3 §. Samtyckesvägen",
+   "newText": "orosanmälan, registrering och dataskyddslagen 4 kap. 3 §. Samtyckesvägen",
+   "why": "l.209: drop utlån (Region rule)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| **Samråd med Regionarkivet** (om en myndighet inom Region Stockholm är forskningshuvudman). | Samråd begärs vid G0 med samrådsunderlag och gallringsframställan; provexport i arkivformat på syntetiska data före pilotstart. | Utan tillstyrkan före pilotstart får produktionsmiljön inte innehålla studiehandlingar, och pilotstarten flyttas (RSK-25). |\n| **Utlån till privat aktör.** Om biträdets drift och lagring bedöms som utlån krävs beslut av regionfullmäktige (RS 2019-0549 avsnitt 2.8; SRC-LAW-24, EXT). | Frågan ställs till juristen vid G0 (JF-17). | Driften kan behöva flyttas till forskningshuvudmannen (RSK-24). |\n",
+   "newText": "",
+   "why": "§11: delete the samråd and utlån risk rows (Region only)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| Arkivlagen (1990:782) 6 § 5 och 10 §; arkivförordningen (1991:446) 14 §; BG-plan Forskningsverksamhet 3.0, ARK 2026/179 (SRC-LAW-05); RS 2019-0549 §2.7 (SRC-LAW-24) | Gallring och arkivering | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| ARK 2026/112, ARK 2026/92 och RS 2019-0549 (SRC-LAW-22, SRC-LAW-23, SRC-LAW-24) | Samråd, arkivformat och leverans; gäller bara om en myndighet inom Region Stockholm är forskningshuvudman. Annars gäller Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25) | primärtext finns i evidence; EXT tills en namngiven person verifierat |",
+   "newText": "| Arkivlagen (1990:782) 3, 4, 6 och 10 §§; arkivförordningen (1991:446) 14 och 19 a §§ (SRC-LAW-05) | Allmänna handlingar i KI:s arkiv; gallring och arkivering | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Riksarkivets föreskrifter RA-FS 1999:1 5–8 §§ och RA-FS 2009:1 3 kap. 2 § (SRC-LAW-25); KI:s dokumenthanteringsplan v1.11, Dnr 1-1132/2024, process 4.4 och raderna 2.6 och 2.7.1, med KI:s blankett och sidor om arkivering av forskningsdata (SRC-LAW-29) | Gallring och bevarande av forskningshandlingar hos KI, arkivformat och överlämnande | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Högskolelagen (1992:1434) 1 kap. 2 § första stycket 2 (SRC-LAW-20) | Föreslagen grund enligt GDPR art. 6.3 för KI:s forskning; KI bekräftar | primärtext finns i evidence; inte verifierad av en namngiven person |\n| KI:s riktlinjer för forskningsdokumentation och datahantering, Dnr 1-20/2021 (SRC-GUIDE-24) | Forskningsdata lagras i system som KI har godkänt (SB-29) | EXT — verifieras mot primärkälla |\n| 46elks villkor, integritetspolicy, dataskyddspolicy, GDPR-sida och API-dokumentation (SRC-GUIDE-29) | 46elks offentliga uppgift om sin roll, lagringstider och inställningar | sidorna finns i evidence; EXT tills en namngiven person verifierat |",
+   "why": "Sources table: Region archive rows replaced by the KI sources, plus SRC-LAW-20, SRC-GUIDE-24 and SRC-GUIDE-29."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| SB-01 | Forskningshuvudman och personuppgiftsansvarig för piloten (antaget Region Stockholm/SLSO) | Q-02 | Region Stockholm/SLSO, KI | G0 |",
+   "newText": "| SB-01 | Skriftlig bekräftelse att Karolinska Institutet är forskningshuvudman och personuppgiftsansvarig för varje delstudie (ägarens inriktning 2026-12-11), med behörig företrädare och delegation | Q-02 | KI:s behöriga företrädare | G0 |",
+   "why": "SB-01: KI."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| SB-29 | Driftleverantör: svensk IaaS, hanterad EU-tjänst eller forskningshuvudmannens egen infrastruktur | Q-04, Q-26 |",
+   "newText": "| SB-29 | Driftleverantör: svensk IaaS, hanterad EU-tjänst eller forskningshuvudmannens egen infrastruktur; KI:s godkännande av studiesystemet som lagring för forskningsdata (SRC-GUIDE-24 §6.2) | Q-04, Q-26 |",
+   "why": "SB-29: KI requires KI-approved storage for research data (filed KI guideline)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| SB-34 | Avtal enligt art. 28.3 med 46elks, direkt eller genom biträdet med vidareförda villkor (art. 28.4) | Q-04, RDR-21 p. 2 | Personuppgiftsansvarig, biträdet | G3 |",
+   "newText": "| SB-34 | 46elks roll: ett avtal enligt art. 28.3 som 46elks lämnar på begäran, direkt eller genom biträdet med vidareförda villkor (art. 28.4), eller en RDR-godkänd analys om att 46elks är personuppgiftsansvarigt som operatör för namngivna uppgifter (SRC-GUIDE-29); planens skydd gäller under tiden | Q-04, RDR-21 p. 2 | KI:s behöriga företrädare; biträdet | G3 |",
+   "why": "SB-34: 46elks role is KI's decision; protections kept meanwhile."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "orosanmälan, radering av allmänna handlingar, utlån, registrering och dataskyddslagen 4 kap. 3 § | RDR-10, RDR-15, RDR-18, RDR-21; JF-17, JF-18, JF-23 |",
+   "newText": "orosanmälan, radering av allmänna handlingar, registrering och dataskyddslagen 4 kap. 3 § | RDR-10, RDR-15, RDR-18, RDR-21; JF-18, JF-23 |",
+   "why": "SB-37: drop utlån and JF-17 (Region rule)."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| SB-39 | Gallringsbeslut efter gallringsframställan; bevarandetider enligt BG-plan Forskningsverksamhet 3.0 | Q-17, Q-40, RDR-18 | Personuppgiftsansvarig | G3 (personer som inte deltar); G4 (övrigt) |",
+   "newText": "| SB-39 | KI:s beslut om bevarande och gallring: bekräftad tillämpning av KI:s dokumenthanteringsplan på studiens informationstyper (RDR-18 p. 11), särskilda gallringsbeslut för typer som ingen rad täcker och PI:s blankett vid projektslut | Q-17, Q-40, RDR-18 | KI:s arkivansvarig; PI för blanketten | G3 (personer som inte deltar); G4 (övrigt); blanketten senast vid projektslut |",
+   "why": "SB-39: KI decisions under the DHP."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "| SB-41 | Arkivmyndighet, arkivformat enligt ARK 2026/92 och säker kanal; samråd med Regionarkivet | Q-17, Q-37, Q-39 | Personuppgiftsansvarig | Samråd begärt G0; tillstyrkt G3; format G4 |",
+   "newText": "| SB-41 | Lagring hos KI för arkivpaketet, arkivformat som KI:s arkivansvarig bekräftar (strikt standardval tills dess) och säker kanal | Q-17, Q-39 | KI:s arkivansvarig | Frågelistan skickas G0; format för pilotens typer G3; slutligt G4 |",
+   "why": "SB-41: KI's archive, formats per KI (strict default); samråd dropped."
+  },
+  {
+   "file": "docs/system-description/v1.0-utkast.md",
+   "oldText": "lag (2021:600) med \"förordningar\" i rubriken; källtabellen uppdaterad. Inget fält för underskrift eller verifiering ifyllt |",
+   "newText": "lag (2021:600) med \"förordningar\" i rubriken; källtabellen uppdaterad. Inget fält för underskrift eller verifiering ifyllt |\n| 2026-12-11 | 0.4 | Ombaserat på ägarens inriktning 2026-12-11 att Karolinska Institutet är forskningshuvudman (KI bekräftar vid G0; Region Stockholm är kvar som medelsförvaltare): KI som personuppgiftsansvarig med högskolelagen som föreslagen grund (§7; SB-01); arkivering och gallring enligt KI:s regler och Riksarkivets föreskrifter, med KI:s dokumenthanteringsplan v1.11 (SRC-LAW-29), överlämnande i ett steg och strikta format tills KI:s arkivansvarig har bekräftat dem (§9; SB-39, SB-41); riskraderna om samråd med Regionarkivet och utlån borttagna, liksom utlån i SB-37 och i raden om ej avgjorda rättsfrågor; 46elks roll beskriven som en öppen fråga för KI:s behöriga företrädare utifrån bolagets offentliga uppgift att vara personuppgiftsansvarigt som operatör (SRC-GUIDE-29), med planens skydd kvar (§8, §11, SB-34); KI:s godkännande av systemet som lagring för forskningsdata (SB-29); källtabellen uppdaterad. Inget fält för underskrift eller verifiering ifyllt |",
+   "why": "History row for 0.4 (REQ-DOC-002)."
+  }
+ ],
+ "newFiles": [
+  {
+   "path": "docs/governance/frågor-till-KI-arkivansvarig.md",
+   "content": "# Frågor till KI:s arkivansvarig — studiesystemet för Afa Dnr 20260248\n\n**Titel:** Frågor till KI:s arkivansvarig — studiesystemet för Afa Dnr 20260248\n**Version:** 0.1 (UTKAST)\n**Datum:** 2026-12-11\n**Status:** utkast — ej skickat. Inga svar har kommit in.\n**Ägare/undertecknare:** frågeställare: PI, eller den PI utser, för Karolinska Institutets räkning [ATT FYLLA I: KAF-01]; mottagare: KI:s arkivansvarig [ATT FYLLA I: KAF-02]. Utkastet är skrivet av en Claude Code-session under ägarens tillsyn. Claude Code skickar det inte och fyller aldrig i svarsregistret (avsnitt 4).\n**KI:s diarienummer:** [ATT FYLLA I: KAF-04]\n**Hör till:** Afa Dnr 20260248; genomförandeplanen §6 (G0, G3, G4, G7), §13 (arkivkontrollen) och WP19-T15. Ersätter `samrådsunderlag-regionarkivet.md`, `gallringsframställan.md` och `informationsredovisning-underlag.md`, som utgår.\n**Spårbarhet:** Q-02, Q-17, Q-22, Q-38, Q-39, Q-40 · RDR-18, RDR-21 · REQ-DAT-014, REQ-DAT-016, REQ-DOC-009 · JF-02, JF-18, JF-19, JF-21 · SRC-LAW-05, SRC-LAW-17, SRC-LAW-25, SRC-LAW-29, SRC-GUIDE-24, SRC-GUIDE-28 · WP16-T07, WP19-T12, WP19-T15, WP20-T04\n\n---\n\n## 1. Syfte\n\nKarolinska Institutet (KI) är forskningshuvudman för studien enligt ägarens inriktning 2026-12-11, och KI bekräftar det skriftligt vid G0 (Q-02). Studiens handlingar blir därmed allmänna handlingar i KI:s arkiv (arkivlagen 3 och 4 §§; SRC-LAW-05). Region Stockholm är medelsförvaltare enligt ansökan men inte huvudman för handlingarna, så regionens arkivregler gäller inte.\n\nListan samlar de bekräftelser som planen behöver från KI:s arkivansvarig: svaret på arkivkontrollen i varje ändringspost (genomförandeplanen §13; ägarens beslut OD-9) och de arkivfrågor som metoden för regulatoriska bedömningar lägger på arkivansvarig (`regulatory/design-basis-method.md` §6). KI:s dokumenthanteringsplan v1.11 (Dnr 1-1132/2024, process 4.4) finns i underlaget (SRC-LAW-29), så listan ber KI att bekräfta projektets läsning av planen och att besvara det som planen inte avgör. Den föreslår inga rutiner utöver dem som KI:s regler och Riksarkivets föreskrifter redan anger.\n\nVarje fråga har ett rekommenderat standardval, som gäller i utvecklingen tills KI har svarat och kan ändras utan att något går förlorat. KI:s dataskyddsombud konsulteras men bekräftar inget. Frågor om avtal, sekretess och godkända system går till KI:s behöriga företrädare.\n\n## 2. Standardval tills KI har svarat\n\n- **Ingen gallring utan ett registrerat beslut av KI.** Utgångspunkten i KI:s dokumenthanteringsplan är att en handling bevaras; annars krävs ett särskilt gallringsbeslut (SRC-LAW-29). Statliga myndigheter får gallra bara enligt Riksarkivets föreskrifter eller beslut, om inte lag eller förordning har särskilda gallringsföreskrifter (arkivförordningen 14 §). Handlingar med grundläggande uppgifter om projektets syfte, metod och resultat bevaras alltid. Ingen gallring verkställs innan KI har prövat om handlingarna ska bevaras för sitt bestående värde, och när KI bestämmer en frist beaktas att handlingarna inte gallras förrän resultaten har redovisats och publicerats eller på annat sätt offentliggjorts, en skälig tid för att verifiera dem har gått och den ekonomiska redovisningen är klar (RA-FS 1999:1 6–8 §§; SRC-LAW-25).\n- **Strikta arkivformat.** Arkivuttag innehåller bara XML eller CSV med lodstreck som avgränsare och kolumnbeskrivning, PDF/A, UTF-8-text och webbarkiv i WARC eller WACZ. Ingen JSON och ingen Markdown, tills KI:s arkivansvarig har bekräftat listan (RDR-18 p. 8).\n- **Överlämnande i ett steg.** Vid G7 går arkivpaketet, dekrypterat och med kontrollsummor, till den lagring hos KI som arkivansvarig anvisar, mot KI:s kvittens. En eventuell senare leverans till Riksarkivet är KI:s sak (arkivförordningen 16 a och 17 §§).\n- **Arkivkontroll före ändring.** En ändring av lagringssätt (drift, säkerhetskopior eller SMS-leverantör, byte av databasens huvudversion eller arkivuttagets format), av rutinerna för handlingar, av bevarande, av huvudman eller av driftformen genomförs inte förrän ändringsposten har KI:s arkivansvariges svar (genomförandeplanen §13).\n\n## 3. Frågor\n\n| ID | Fråga | Rekommenderat standardval | Senast | Svarar | Underlag |\n|---|---|---|---|---|---|\n| KA-01 | Bekräftar KI projektets koppling av studiens 31 informationstyper (bilaga 1; RDR-18 p. 11) till raderna i KI:s dokumenthanteringsplan v1.11, process 4.4 och de allmänna raderna 2.6 och 2.7, även de rader som är markerade som projektets egen läsning? Särskilt: meddelanden (inkommande SMS och återkoppling, rad 16 och 19), protokollversioner (rad 1), källkod (rad 28) och anteckningar om personer som aldrig gick med (rad 5). | Kopplingen som föreslagen. Varje typ bevaras tills kopplingen är bekräftad, och standardvalen i avsnitt 2 gäller. | G3 för pilotens typer; G4 för övriga | Arkivansvarig; med PI för rad 5 | SRC-LAW-29; SRC-LAW-25 |\n| KA-02 | Vem fattar det särskilda gallringsbeslutet för informationstyper som ingen rad i planen täcker, och på vilket förslag? Typerna är uppgifter om personer som aldrig gick med, inloggningsuppgifter och sessioner, hashvärden för länkar, okända avsändare, granskningsposter och meddelanden om granskningskön, revisionsloggen, driftmätningar, tekniska loggar, låsningsdumpar, kopior hos SMS-leverantören, WAL och nyckelmaterial, källkod och andra begäranden från registrerade. Är RA-FS 2021:6 tillämplig på loggarna? | Ett beslut av KI per typ, med raderna A–N i `gallringsframställan.md` som förslag: uppgifter om personer som aldrig gick med gallras tre månader efter avslut, beslutat före det första prospektet; tekniska loggar efter 12 månader, utom poster som behövs för handlingarnas äkthet; allt annat bevaras tills beslut finns. | Före det första prospektet (G3) för personer som aldrig gick med; G4 för övriga | Arkivansvarig | RA-FS 1999:1 5 och 8 §§, RA-FS 2021:6 (SRC-LAW-25); SRC-LAW-29; Q-17 b |\n| KA-03 | Vilka bevarandeformat anger KI i sin bevarandestrategi för systemet (RA-FS 2009:1 3 kap. 1–2 §§): XML eller CSV med lodstreck, nivå av PDF/A, UTF-8-text, WARC eller WACZ med metadata, källkod och inkommande PDF-filer med elektronisk underskrift? Gäller någon leveransinstruktion hos KI? (KI:s arkivsida hänvisar till RA-FS 2009:2, som upphävs 2027-02-01.) | Den strikta listan i avsnitt 2 och RDR-18 p. 8. Provexporten på syntetiska data (WP16-T07) är underlag för KI:s test före drift (RA-FS 2009:1 3 kap. 5 §). | G3 för pilotens typer; G4 slutligt | Arkivansvarig | SRC-LAW-25; SRC-LAW-29; Q-17 c |\n| KA-04 | Måste varje deltagares samtyckeshandling återges som PDF/A när samtycket lämnas, eller räcker det att den återges vid arkivuttaget ur den oföränderliga samtyckesloggen? | Vid arkivuttaget. Funktionen för återgivning vid samtyckestillfället finns men är avstängd, om inte KI kräver den (REQ-DAT-016). | Före det första samtycket (G3) | Arkivansvarig | Q-17 d; JF-21 |\n| KA-05 | Ser KI biträdets drift och lagring som teknisk bearbetning och lagring för KI:s räkning, med villkoren i RA-FS 2009:1 1 kap. 9–10 §§ i biträdesavtalet (åtkomst till program och dokumentation, skyldighet att följa föreskrifterna, KI:s och Riksarkivets rätt till kontroll)? Eller är lag (2015:602) om överlämnande av allmänna handlingar för förvaring (inte i underlaget) eller arkivförordningen 6 § andra stycket tillämplig? | Teknisk lagring för KI med villkoren i 1 kap. 9–10 §§; inget överlämnande för förvaring och inget samråd. Sekretessfrågan (OSL 10 kap. 2 a §) besvaras av KI:s behöriga företrädare (JF-02). | Innan biträdesavtalet undertecknas (G0, senast G3) | Arkivansvarig; behörig företrädare för sekretessen | SRC-LAW-25; SRC-LAW-05; RDR-21 |\n| KA-06 | Svarar KI:s arkivansvarig på arkivkontrollen i varje ändringspost innan ändringen genomförs, och inom vilken tid? När samråder KI med Riksarkivet (arkivförordningen 6 §; RA-FS 2009:1 3 kap. 1 § allmänna råd)? | Svar i ändringsposten inom en tid som avtalas med KI (förslag: fem arbetsdagar). Samråd med Riksarkivet bara om arkivansvarig beslutar det, eller om verksamhet ska överföras till ett enskilt organ; då ska KI samråda i god tid. | G0 | Arkivansvarig | SRC-LAW-05; SRC-LAW-25 |\n| KA-07 | Vad är projektslut när fristerna räknas? Registrerar KI:s blankett \"Bevarande eller gallring av forskningsdata\", som PI undertecknar, även beslutet om unika rådata vid projektslut (RA-FS 1999:1 7 § och bilaga 1 B)? | Projektslut 2030-01-01. PI undertecknar blanketten senast vid projektslut. Informationstexterna håller frågan om bevarande öppen. | G2 (informationstexternas lydelse); G7 (blanketten) | Arkivansvarig med PI | SRC-LAW-29; SRC-LAW-25; Q-40 |\n| KA-08 | Sker raderingen hos biträdet efter KI:s kvittens (den levande databasen, låsningsdumpar, säkerhetskopior och kopior hos SMS-leverantören) i ett ärende om avveckling av system med ett särskilt beslut enligt gallringsutredning (planens rader 2.6 och 2.7.1)? Eller täcks den av planens allmänna rader om handlingar som överförts eller konverterats för arkivering, på villkoren i RA-FS 2021:6? Ska tekniska fält som inte följer med dokumenteras? | Ett särskilt beslut efter att paketet har kontrollerats. Dokumentationen av de ursprungliga handlingarna bevaras, och det som utelämnats dokumenteras (RA-FS 2009:1 5 kap. 4 §). | Principen vid G4; beslutet före radering vid G7 | Arkivansvarig | SRC-LAW-29; SRC-LAW-25; JF-19; WP20-T04 |\n| KA-09 | KI anger att det i dag saknar ett elektroniskt system för arkivering av digitala forskningsdata. Vart går arkivpaketet vid G7, och hur skyddas det? Hur söker man i det utan studiesystemets verktyg, vem verkställer gallring vid varje frist, och vad kostar förvaringen från 2030 till omkring 2040? | En lagring som KI har godkänt och som arkivansvarig anvisar, mot KI:s kvittens; KI:s arkivarie för in paketet i arkivredovisningen (KA-11). Kostnaden bestäms med PI (Q-22). | G4 | Arkivansvarig; PI för kostnaden | SRC-LAW-29; SRC-GUIDE-24 §6.2; SRC-GUIDE-28; Q-39 |\n| KA-10 | Vill KI att den avslutade pilotstudiens data levereras separat innan RCT:n startar? | Nej. Pilotens data ingår i det slutliga paketet. | G4 | Arkivansvarig | RDR-18 p. 8 |\n| KA-11 | Vilket underlag vill KI:s arkivarie ha för att föra in studiens bevarade forskningsdata i KI:s arkivredovisning (planens rad 2.7.1; arkivlagen 6 § 2; RA-FS 1991:1 6 kap.)? | PI:s blankett, bevarandekartan (RDR-18 p. 11) och schemadokumentet (REQ-DOC-009), om KI begär dem. Projektet för ingen egen informationsredovisning. | G4 | Arkivansvarig | SRC-LAW-29; SRC-LAW-05; SRC-LAW-25 |\n\n**Registrering ingår inte i listan.** Frågan om vilka handlingar som diarieförs, och om systemets register med registerutdraget enligt REQ-DAT-014 räcker för de typer som KI:s dokumenthanteringsplan markerar för diarieföring (till exempel tillbakadragande av samtycke och begäran om radering eller registerutdrag), går till KI:s registrator (Q-38; JF-18; OSL 5 kap., SRC-LAW-17).\n\n## 4. Svarsregister\n\nFylls i endast av KI:s roller (arkivansvarig, registrator eller behörig företrädare). Claude Code fyller aldrig i det. Svaren förs sedan in i G0-beslutsunderlaget §7 (WP19-T15).\n\n| ID | Svar i korthet | Datum | Roll | Dokumentreferens (diarienummer) |\n|---|---|---|---|---|\n| KA-01 | | | | |\n| KA-02 | | | | |\n| KA-03 | | | | |\n| KA-04 | | | | |\n| KA-05 | | | | |\n| KA-06 | | | | |\n| KA-07 | | | | |\n| KA-08 | | | | |\n| KA-09 | | | | |\n| KA-10 | | | | |\n| KA-11 | | | | |\n\n## 5. Bilagor\n\n1. Tabellen över bevarande och arkivformat i RDR-18 p. 11 (`regulatory-decision-records.md`), svensk version [ATT FYLLA I: KAF-03].\n2. Provexporten på syntetiska data enligt WP16-T07, när den finns.\n3. Utkastet till arkivplan (WP19-T12), när det finns.\n\n## Att fylla i\n\n| ID | Vad som saknas | Vem | Senast |\n|---|---|---|---|\n| KAF-01 | Frågeställare: namn, befattning och e-post | PI | Före utskick |\n| KAF-02 | Mottagare: KI:s arkivansvarig, namn och kontaktväg | KI | Före utskick |\n| KAF-03 | Svensk version av bilaga 1 | Utredaren (utkast); PI godkänner | Före utskick |\n| KAF-04 | KI:s diarienummer för ärendet | KI:s registrator | När listan skickas |\n\n## Versionshistorik\n\n| Datum | Version | Ändring |\n|---|---|---|\n| 2026-12-11 | 0.1 | Första utkast efter ägarens inriktning 2026-12-11 (Karolinska Institutet är forskningshuvudman). Ersätter samrådsunderlaget för Regionarkivet, gallringsframställan och underlaget till informationsredovisningen, som utgår. Bygger på KI:s dokumenthanteringsplan v1.11 (SRC-LAW-29), Riksarkivets föreskrifter (SRC-LAW-25) och arkivlagen och arkivförordningen (SRC-LAW-05). Elva frågor (KA-01–KA-11) med rekommenderade standardval; svarsregistret fylls i bara av KI:s roller. |\n"
+  }
+ ],
+ "selfCheck": "All edits are in a script under /tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-archive-drafts/ (edits_gov.py, edits_corr.py, edits_sd.py, new_ka.md). verify.py ran them with python3 -I. It applied the 74 edits in order to in-memory copies of the current files and asserted that each oldText occurred exactly once at its turn and exactly once in the original file. Result: 74 OK, none overlapping. The same script also checked these, all passing: every touched file and the new file has a version header in its first 40 lines and a history table with a data row (the REQ-DOC-002 regex from tests/lib/docs.ts); every relative Markdown link resolves, the new file counted as present; every Q, SRC, REQ, RDR, JF and WP ID cited in the new text exists in the plan, matrix, RDRs or JF list, or is one of the new SRC IDs the matrix agent adds (SRC-LAW-29, SRC-GUIDE-28, -29, -31); WP20-T04 was checked by hand as task T04 of WP20; no personal name and no VER was added. The results were then copied into a scratch copy of the repository (node_modules symlinked) and the full tests/docs suite was run with vitest: 8 files, 118 tests passed. None of my five files carried SAMRAD_POINTS. They are Swedish and ARCHIVE_POINTS is English, so I did not insert it anywhere; the shared-wording test still passes.",
+ "unresolved": [
+  "RDR-21 pt 2, P-15 in roller-och-dataflöden.md and JF-16 still say 46elks is a processor or sub-processor and that an Art. 28(3) contract is mandatory. These edits make 46elks' role a question for KI's authorised representative: a DPA requested from 46elks, or an RDR-approved controller analysis, which are the two paths RDR-21 pt 2 already allows. Whoever owns those files should align their wording (the brief calls the 46elks finding a separate follow-up).",
+  "New source IDs cited here need their rows from the matrix agent: SRC-LAW-29 (system description, governance drafts, new KI list), SRC-GUIDE-28 (new KI list), SRC-GUIDE-29 (letter A, system description), SRC-GUIDE-31 (letter E.3).",
+  "The new KI list numbers its questions KA-01 to KA-11 in the brief's order: DHP mapping; types with no row; formats; consent trigger; processor storage and lag (2015:602); archive-check routine; projektslut and the PI form; decommissioning; custody and cost; pilot delivery; arkivredovisning. The plan (WP19-T15) and the G0 pack should cite these IDs. KA-02 and KA-11 are already cited from the gallringsframställan and informationsredovisning status lines.",
+  "Letter A still depends on human checks K-04 and K-05: was the 2026-03-09 request sent, and did a reply come? The opening sentence and question 1 e are now conditional on K-04.",
+  "Letter A.2 still says not to disclose the name of the forskningshuvudman, while K-01 (the sender who signs with 46elks) may be KI. This contradiction was already there and is left for the sender to resolve.",
+  "SB-42 and the §8 Klara row in the system description were not changed. With KI as controller of every sub-study, RDR-21 pt 11 points to one instance, but the brief gave no instruction for SB-42."
+ ],
+ "notes": "Files: /home/user/study-core/docs/governance/samrådsunderlag-regionarkivet.md (0.4→0.5), /home/user/study-core/docs/governance/gallringsframställan.md (0.3→0.4), /home/user/study-core/docs/governance/informationsredovisning-underlag.md (0.4→0.5), /home/user/study-core/docs/correspondence/utkast-2026-12-10.md (0.3→0.4), /home/user/study-core/docs/system-description/v1.0-utkast.md (0.3→0.4), plus a new file /home/user/study-core/docs/governance/frågor-till-KI-arkivansvarig.md (v0.1 UTKAST).\n\nThree Region drafts: each gets a Swedish \"Utgår – används inte\" block under the H1, an updated Status field, a version bump and a history row. The body is untouched. Each block says what replaces the draft:\n- samrådsunderlag → the KI question list and the archive check (OD-9);\n- gallringsframställan → KI's DHP 4.4, the PI form and KI's särskilt gallringsbeslut. Rows A–N survive only as proposals (KA-02). Row M is now covered by DHP Kodnyckel, and RA-FS 2021:6 is a candidate for rows C, F and G;\n- informationsredovisning → KI's arkivredovisning (DHP 2.7.1, arkivlagen 6 § 2, RA-FS 1991:1 6 kap.); WP19-T16 is withdrawn.\n\nCorrespondence:\n- Title kept, with a status line.\n- Letter F: header \"Skickas inte\"; overview row marked; K-27, K-28 and K-29 retired.\n- Letter C: not sent by default (Q-28). K-10 is KI only. B.2, B.3 and C.2 are aligned with KI.\n- Letter E: optional paragraph and new field K-30 (the PI decides whether Afa is told). K-17, K-18 and the medelsförvaltare fact are kept.\n- Letter A is rewritten. It records 46elks' published controller position (GDPR page, llms.txt, terms §14, privacy policy: 60 days for traffic data, 14 days for hot logs, 90-day history that can be changed or switched off, 72 h for failed callbacks). It asks for the signed DPA on request and for the retention settings, and it asserts no processor role. KI's authorised representative decides the role under RDR-21 pt 2. The plan's protections stay the default: dontlog, history off or at the shortest period reconciliation allows, and deletion at 46elks after storage.\n\nSystem description:\n- KI named as forskningshuvudman (to be confirmed at G0); the Region stays medelsförvaltare.\n- §7 states KI as controller, with högskolelagen as the proposed Art. 6(3) basis.\n- §9 storage and archive bullets: arkivlagen 3–4 §§, arkivförordningen 14 and 19 a §§, RA-FS 1999:1, KI's DHP, one-step handover, strict formats until KI confirms, deletion via KI's decommissioning route.\n- §8, §11 and SB-34 updated for 46elks. The samråd and utlån risk rows are deleted, and utlån is dropped from l.209 and SB-37.\n- SB-01, SB-29 (KI-approved storage, SRC-GUIDE-24 §6.2), SB-39 and SB-41 rewritten; the sources table and traceability line updated (Region SRC-LAW-22–24, Q-37 and RSK-24/25 no longer cited).\n\nGeneral: no VER, approval, signature, ethics or registry field was filled, and new text names roles only. The verifier's word list found no missing diacritics. No therapeutic or efficacy claims."
+}

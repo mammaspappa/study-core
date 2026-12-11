@@ -1,0 +1,864 @@
+{
+ "edits": [
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "**Version:** 0.5 (UTKAST)",
+   "newText": "**Version:** 0.6 (UTKAST)",
+   "why": "Version bump 0.5 -> 0.6 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "**Datum:** 2026-12-10",
+   "newText": "**Datum:** 2026-12-11",
+   "why": "Date of the KI re-base."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "GB-01] av forskningshuvudmannen genom behörig företrädare [ATT",
+   "newText": "GB-01] av forskningshuvudmannen, Karolinska Institutet (KI; ägarens inriktning 2026-12-11, som KI bekräftar skriftligt vid G0), genom behörig företrädare [ATT",
+   "why": "Owner/signatory line names KI as forskningshuvudman per the owner direction 2026-12-11."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "SRC-LAW-11, SRC-LAW-12, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-LAW-26, SRC-LAW-28, SRC-GUIDE-02, SRC-GUIDE-03, SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-08, SRC-GUIDE-14, SRC-GUIDE-17, SRC-GUIDE-20, SRC-GUIDE-21, SRC-GUIDE-22 · RC-13, RC-14, RC-18, RC-19, RC-23, RC-25, RC-26, RC-27 · RSK-01, RSK-02, RSK-08, RSK-09, RSK-10, RSK-15, RSK-16, RSK-17, RSK-20, RSK-24, RSK-25 · W-01, W-07, W-08, W-09, W-13,",
+   "newText": "SRC-LAW-11, SRC-LAW-12, SRC-LAW-20, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-LAW-26, SRC-LAW-28, SRC-LAW-29, SRC-LAW-31, SRC-LAW-32, SRC-GUIDE-02, SRC-GUIDE-03, SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-08, SRC-GUIDE-14, SRC-GUIDE-17, SRC-GUIDE-20, SRC-GUIDE-21, SRC-GUIDE-22, SRC-GUIDE-24, SRC-GUIDE-26, SRC-GUIDE-27, SRC-GUIDE-28, SRC-GUIDE-29, SRC-GUIDE-30, SRC-GUIDE-31 · RC-13, RC-14, RC-18, RC-19, RC-23, RC-25, RC-26, RC-27 · RSK-01, RSK-02, RSK-08, RSK-09, RSK-10, RSK-15, RSK-16, RSK-17, RSK-20 · W-01, W-07, W-08, W-09, W-13,",
+   "why": "Traceability line: new KI-side sources cited in this version; RSK-24 and RSK-25 rows are deleted from §5."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "## 1. Läget 2026-12-10",
+   "newText": "## 1. Läget 2026-12-11",
+   "why": "§1 is the state as of 2026-12-11."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "konsoliderade texter sparades 2026-12-10 i `evidence/primary-sources/`, bland annat SFS 2026:1229 och Region Stockholms arkivregler (BG-plan Forskningsverksamhet 3.0, ARK 2026/112, ARK 2026/92 och RS 2019-0549). Enligt REQ-DOC-005 kan ingen",
+   "newText": "konsoliderade texter sparades 2026-12-10 och 2026-12-11 i `evidence/primary-sources/`, bland annat SFS 2026:1229, Riksarkivets föreskrifter (SRC-LAW-25) och KI:s styrdokument (nedan). Region Stockholms arkivregler (BG-plan Forskningsverksamhet 3.0, ARK 2026/112, ARK 2026/92 och RS 2019-0549) finns kvar i evidence men gäller inte, eftersom KI är forskningshuvudman. Enligt REQ-DOC-005 kan ingen",
+   "why": "Sources bullet: KI sources filed; Region archive rules kept as records but not applicable."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- **G0-utkast som finns:**\n  - `governance/roller-och-dataflöden.md` v0.2 (roll- och dataflödes-PM; fält",
+   "newText": "- **Forskningshuvudman.** Ägarens inriktning 2026-12-11 är \"Karolinska Institutet is forskningshuvudman\". Den är planens grund från och med nu och ersätter arbetsantagandet Region Stockholm/SLSO i Q-02. KI besvarar Q-02 och bekräftar inriktningen skriftligt vid G0, genom sin behöriga företrädare, i roll-PM:et (P-01, P-02). Region Stockholm, Centrum för psykiatriforskning, är fortfarande medelsförvaltare enligt ansökan (s. 3). Öppna frågor för KI:s behöriga företrädare och PI är vem som betalar och avtalar med Klara Psykiatri och driften, vem som undertecknar biträdesavtalet och avtalet med 46elks, om KI:s intyg om ansvarsfördelning eller ett annat avtal med regionen behövs, och om Afa ska informeras (Q-03, Q-22, Q-25; JF-13, JF-15). Underlaget avgör inte dessa frågor. När KI har tagit emot studiehandlingar får KI avhända sig dem bara i de fall som arkivlagen 12 § anger (SRC-LAW-05). KI:s skriftliga bekräftelse behövs därför innan den första studiehandlingen finns, även fokusgruppens material.\n- **KI:s källor i underlaget** (inlagda 2026-12-11; status EXT tills en namngiven person verifierat):\n  - KI:s dokumenthanteringsplan v1.11 (Dnr 1-1132/2024; forskning är process 4.4) med blanketten \"Bevarande eller gallring av forskningsdata\" och KI:s sidor om arkivering och diarieföring av forskningshandlingar (SRC-LAW-29);\n  - KI:s riktlinjer för forskningsdokumentation och datahantering, Dnr 1-20/2021, nu även i den svenska originalversionen (SRC-GUIDE-24);\n  - KI:s dataskyddspolicy och anvisningar om konsekvensbedömning avseende dataskydd (Dnr 1-282/2022), information till den registrerade och registeranmälan (SRC-GUIDE-26, SRC-GUIDE-27);\n  - KI:s informationssäkerhetspolicy (Dnr 1-227/2021), anvisningar om informationssäkerhet (Dnr 1-143/2025) och sidan \"Lagra och dela filer\" med KI:s godkända lagringssystem (SRC-GUIDE-28);\n  - 46elks publika villkor och dokumentation (SRC-GUIDE-29). Bolaget anger att det som teleoperatör är personuppgiftsansvarigt, och det publicerar inget biträdesavtal (PU-03);\n  - Kammarkollegiets villkor för Särskilt personskadeskydd 2025 (SRC-GUIDE-30) och Afas sidor för anslagsmottagare (SRC-GUIDE-31).\n\n  KI:s bevarandestrategi och Riksarkivets instruktion vid överlämnande finns inte i underlaget.\n- **G0-utkast som finns:**\n  - `governance/roller-och-dataflöden.md` v0.6 (roll- och dataflödes-PM; fält",
+   "why": "§1: the owner direction (KI as forskningshuvudman, Region as medelsförvaltare, open questions, arkivlagen 12 §) and the KI sources filed 2026-12-11; roles memo version."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - `governance/samrådsunderlag-regionarkivet.md`, `governance/gallringsframställan.md` och `governance/informationsredovisning-underlag.md` v0.3 (arkivutkast; gäller bara om en myndighet inom Region Stockholm är forskningshuvudman);",
+   "newText": "  - `governance/frågor-till-KI-arkivansvarig.md` (frågelistan till KI:s arkivansvarig; WP19-T15; PU-08);\n  - `governance/samrådsunderlag-regionarkivet.md`, `governance/gallringsframställan.md` och `governance/informationsredovisning-underlag.md` (arkivutkast för en forskningshuvudman inom Region Stockholm; ej tillämpliga eftersom KI är forskningshuvudman, och behålls som arkivexemplar; raderna A–N i gallringsframställan används bara som förslag till KI:s beslut);",
+   "why": "§1: the three Region archive drafts are not applicable; the KI question list is added."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "kommer först. Forskningshuvudmannen ansöker hos Etikprövningsmyndigheten, undertecknar MDR-PM:et som sponsor och beställer rättsutlåtandena. Som personuppgiftsansvarig (PUA) väljer den också biträde och driftleverantör (FH-01, FH-02, PU-01, KP-01). Därefter kommer MDR-PM:et.",
+   "newText": "kommer först. Forskningshuvudmannen, KI enligt ägarens inriktning 2026-12-11, ansöker hos Etikprövningsmyndigheten, undertecknar MDR-PM:et som sponsor och beställer rättsutlåtandena. Som personuppgiftsansvarig (PUA) väljer KI också biträde och driftleverantör och godkänner studiesystemet som lagring för forskningsdata (FH-01, FH-02, PU-01, PU-02, KP-01). Därefter kommer MDR-PM:et.",
+   "why": "Critical path: KI as forskningshuvudman and PUA; KI-approved storage (SRC-GUIDE-24 §6.2)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| 2027-01-31 | **G0.** Klaras besked om förvaltare och TypeScript (kill-kriterium). WP01 klart. Samråd med Regionarkivet begärt innan driftavtalet undertecknas. PI bekräftar åldersspannet. | Planen §6, §11; ADR | §3, KP-02, PU-08, FH-14 |",
+   "newText": "| 2027-01-31 | **G0.** KI:s skriftliga bekräftelse som forskningshuvudman och PUA i roll-PM:et, med KI:s godkännande av studiesystemet som lagring för forskningsdata. Klaras besked om förvaltare och TypeScript (kill-kriterium). WP01 klart. Frågelistan skickad till KI:s arkivansvarig. PI bekräftar åldersspannet. | Planen §6, §11; ADR | §3, FH-01, PU-02, KP-02, PU-08, FH-14 |",
+   "why": "Critical-path G0 row: drop the Regionarkivet samråd; add KI's confirmation, KI's storage approval and the KI question list."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| 2027-05-10 | **M-DPIA.** PUA:s DPIA har en slutsats om huruvida hög",
+   "newText": "| 2027-05-10 | **M-DPIA.** KI:s DPIA, gjord enligt KI:s anvisningar för konsekvensbedömning (Dnr 1-282/2022; SRC-GUIDE-27), har en slutsats om huruvida hög",
+   "why": "M-DPIA: the controller DPIA follows KI's DPIA instructions."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "2027-08-16 … 09-01 | **G3** pilotstart. Regionarkivets tillstyrkan av samrådet krävs innan produktionsinstansen får innehålla studiehandlingar (RSK-25); utlåtandet om utlån har kommit in (RSK-24); registreringen är beslutad | Planen §6 | PU-08, PU-10 |",
+   "newText": "2027-08-16 … 09-01 | **G3** pilotstart. Innan den första handlingen finns i produktion har KI:s arkivansvarig angett formaten för pilotens handlingstyper, eller registrerat de strikta standardformaten som KI:s tillfälliga val (RA-FS 2009:1 3 kap. 2 §; arkivförordningen 19 a §); arkivexporten har visats på syntetiska data (WP16-T07); KI:s beslut om prospekt som aldrig deltar, eller ett kriterium kopplat till en milstolpe i informationstexterna, finns innan det första prospektet registreras (Q-17 b); registreringen är beslutad; PI har gjort KI:s registeranmälan för piloten; 46elks roll är beslutad och avtalet undertecknat | Planen §6 | PU-03, PU-08, PU-10, §4.1 tabell |",
+   "why": "Critical-path G3 row: drop Regionarkivet's tillstyrkan (RSK-25) and the utlån opinion (RSK-24); add the KI format statement, the proof export, the prospect decision, registeranmälan and the 46elks role, as in plan §6 G3."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "försäkring bekräftad skriftligt för deltagare som inte är patienter, även 16–17-åringar (Q-19; FH-18);\n- Regionarkivets leveransspecifikationer hämtade (Q-17 c; PU-08).",
+   "newText": "försäkring bekräftad skriftligt av KI för deltagare som inte är patienter, även 16–17-åringar och deltagande på distans (Q-19; FH-18; SRC-GUIDE-30).",
+   "why": "G2 list: insurance confirmed by KI under the SPS terms; the Regionarkivet delivery-specification item is removed."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Kriterierna 1–6 och 11–19 står i planen §6. Kriterierna 7–8 gäller varje",
+   "newText": "Kriterierna 1–6, 11–14 och 16–19 står i planen §6; kriterium 15 utgår. Kriterierna 7–8 gäller varje",
+   "why": "Criterion 15 no longer stands in plan §6."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "när | Punkter | Läge 2026-12-10 |",
+   "newText": "när | Punkter | Läge 2026-12-11 |",
+   "why": "State column as of 2026-12-11."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| 1 | Roll-PM undertecknat: forskningshuvudman, PUA, ett enda biträde, underbiträden, driftleverantör vald. Roll-PM:et anger också PUA:s delegationsreferens (som täcker underskrift av biträdesavtalet och frågor om bevarande och gallring) och vem som utfärdar avsiktsförklaringen (Q-02). | `governance/roller-och-dataflöden.md` undertecknat enligt dess §14 | FH-01, FH-02, FH-08, KP-01, PU-01, PU-03, PU-04, ÄG-01 | Utkast v0.2; ingen roll beslutad; fält för utfärdaren av avsiktsförklaringen",
+   "newText": "| 1 | Roll-PM undertecknat: KI som forskningshuvudman och PUA (ägarens inriktning 2026-12-11; KI bekräftar skriftligt, Q-02), Region Stockholm (Centrum för psykiatriforskning) som medelsförvaltare, KI:s arkivansvarig och registrator, ett enda biträde, underbiträden, driftleverantör vald. Roll-PM:et anger också KI:s delegationsreferens (som täcker underskrift av biträdesavtalet och frågor om bevarande och gallring), vem som utfärdar avsiktsförklaringen (Q-02) och KI:s skriftliga godkännande av studiesystemet som lagring för forskningsdata (SRC-GUIDE-24 §6.2; SRC-GUIDE-28). KI:s bekräftelse kommer före den första studiehandlingen, även fokusgruppens material, eftersom KI senare får avhända sig handlingarna bara enligt arkivlagen 12 § (SRC-LAW-05) | `governance/roller-och-dataflöden.md` undertecknat enligt dess §14 | FH-01, FH-02, FH-08, KP-01, PU-01, PU-02, PU-03, PU-04, PU-09, PU-10, ÄG-01 | Utkast v0.6; KI är forskningshuvudman enligt ägarens inriktning, KI:s bekräftelse saknas; fält för utfärdaren av avsiktsförklaringen",
+   "why": "Criterion 1 per the brief idMap: KI as forskningshuvudman and controller, the Region as medelsförvaltare, KI's arkivansvarig and registrator, KI's written storage approval; confirmation before the first study record (arkivlagen 12 §)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Frågelista v0.2; inget beställt |",
+   "newText": "Frågelista v0.2; inget beställt. Frågan om biträdets lagring är teknisk lagring för KI:s räkning, som tidigare låg i JF-17, ingår i (iv). Nedskärning 1 i designanalysens rapport (färre JF-delfrågor i beställningen) kräver att KI godtar en ändring av kriterierna 3 och 16; den är flaggad, inte tillämpad |",
+   "why": "Criterion 3 unchanged, with a note: (iv) now carries the residue of JF-17; cut 1 stays flagged."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "som undertecknar biträdesavtalet; om ägarens bolag är underbiträde);",
+   "newText": "som undertecknar biträdesavtalet, och vem som betalar och avtalar med Klara Psykiatri och driften, Q-22; om ägarens bolag är underbiträde);",
+   "why": "Criterion 11: who pays and contracts Klara stays an open question recorded at G0 (Q-22), as in the plan G0 row."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| 14 | Arkivansvaret reglerat i ett undertecknat avtal innan projektet startar (BG-plan Forskningsverksamhet 3.0 avsnitt 5; SRC-LAW-05, EXT). Om avtalet undertecknas efter 2027-01-01 anger roll-PM:et att ingen studiehandling fanns före undertecknandet. Roll-PM:et namnger arkivansvarig och arkivredogörare. | Undertecknat avtal; namn i roll-PM:et §3.1 (P-36, P-37) | PU-09 | Öppen |",
+   "newText": "| 14 | Roll-PM:et namnger KI:s arkivansvarig och anger att studiehandlingarna ingår i KI:s arkiv (arkivlagen 3–4 §§; SRC-LAW-05, EXT). Det anger också om KI:s intyg om ansvarsfördelning eller ett annat avtal med Region Stockholm som medelsförvaltare behövs (SRC-GUIDE-24 §3; KI:s dokumenthanteringsplan v1.11, process 4.4, SRC-LAW-29). Om roll-PM:et undertecknas efter 2027-01-01 anger det att ingen studiehandling fanns före undertecknandet | KI:s arkivansvarig namngiven och beskedet om intyg eller avtal infört i roll-PM:et §3.1 (P-36, P-43) | PU-09 | Öppen |",
+   "why": "Criterion 14 per the brief: KI's arkivansvarig, KI's archive by law, the intyg om ansvarsfördelning as a recorded question; BG §5 and the arkivredogörare dropped; the no-record-before-signature clause kept."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| 15 | Om en myndighet inom Region Stockholm är forskningshuvudman: samråd med Regionarkivet begärt innan avtalet med driftleverantören undertecknas, och Regionarkivets diarienummer infört i roll-PM:et (Q-37) | Begäran skickad med samrådsunderlaget och gallringsframställan (brev F i `correspondence/utkast-2026-12-10.md`); diarienummer i roll-PM:et (P-41) | PU-08 | Samrådsunderlag v0.3 finns som utkast; inget begärt |",
+   "newText": "| 15 | Utgår (ägarens inriktning 2026-12-11; OD-2, OD-3 strukna; brev F skickas inte). Samrådet med Regionarkivet gällde bara en forskningshuvudman inom Region Stockholm. Numret behålls så att hänvisningarna till kriterierna 16–19 står sig | — | — | Utgår |",
+   "why": "Criterion 15 is 'Utgår' with the reason; the number is kept."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Rättsutlåtanden också beställda om utlån till privat aktör (JF-17; RS 2019-0549 §2.8, SRC-LAW-24, EXT), registrering enligt OSL 5 kap. (JF-18; Q-38; SRC-LAW-17, EXT) och dataskyddslagen 4 kap. 3 § för återkoppling, säkerhetskontakter, hänvisningar och råd (JF-23; Q-41; SRC-LAW-03, EXT) | Beställning med datum i svarsregistret, med samma undantag som kriterium 3 för delfrågor som en bekräftad post i registret för designunderlag stänger | FH-04, PU-10, PU-12 | Frågorna finns i frågelistan v0.2; inget beställt |",
+   "newText": "Rättsutlåtanden också beställda om registrering enligt OSL 5 kap. (JF-18; Q-38; SRC-LAW-17, EXT) och dataskyddslagen 4 kap. 3 § för återkoppling, säkerhetskontakter, hänvisningar och råd (JF-23; Q-41; SRC-LAW-03, EXT). Frågan om utlån till privat aktör (JF-17) byggde på Region Stockholms regler och utgår; om biträdets lagring är teknisk lagring för KI:s räkning ingår i kriterium 3 (iv) | Beställning med datum i svarsregistret, med samma undantag som kriterium 3 för delfrågor som en bekräftad post i registret för designunderlag stänger | FH-04, PU-10, PU-12 | Frågorna finns i frågelistan v0.2; inget beställt. Nedskärning 1 är flaggad (kriterium 3) |",
+   "why": "Criterion 16: drop JF-17 and RS 2019-0549 §2.8; keep JF-18 and JF-23; cut 1 stays flagged."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Delegationsreferensen omfattar också samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet samt bekräftelse av poster i registret för designunderlag (PU-13; GB-41) | Delegationsreferensen i roll-PM:et",
+   "newText": "Delegationsreferensen omfattar också de särskilda gallringsbeslut som KI:s rutin lägger hos PUA, svaren i arkivkontrollen (planen §13) och bekräftelse av poster i registret för designunderlag (PU-13; GB-41). PI:s blankett om bevarande eller gallring följer KI:s dokumenthanteringsplan (SRC-LAW-29) | Delegationsreferensen i roll-PM:et",
+   "why": "Criterion 18 per the brief: KI's särskilda gallringsbeslut, archive-check answers and design-basis confirmations; the PI's form follows KI's DHP."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "enligt Q-03 registrerad | Beslut av PUA | PU-04 | Öppen |",
+   "newText": "enligt Q-03 registrerad | Beslut av den part som avtalar (KI eller Region Stockholm som medelsförvaltare; Q-22) | PU-04 | Öppen |",
+   "why": "Criterion 12: the contracting party decides the LOU route (JF-08)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - **Vad:**\n    - Bestäm vem som är forskningshuvudman och PUA för fokusgruppen, piloten och RCT:n. Om både Region Stockholm och KI bestämmer ändamål och medel behövs enligt uppgift ett arrangemang enligt GDPR art. 26 (EXT — verifieras mot primärkälla).\n    - Svaret avgör också om piloten och RCT:n körs i en eller två instanser. Får de olika PUA väljs metoden för att utesluta pilotdeltagare från RCT:n senast G2 (RDR-21 p. 11; JF-15 d; SB-42).\n    - Bestäm vilken juridisk person som utfärdar studiesystemets avsiktsförklaring. Beslutet fattas vid G0 tillsammans med Q-02, Q-03 och Q-21 och förs in i roll-PM:et (planen §3 och §6) [ATT FYLLA I: GB-33].\n  - **Vem:** Region Stockholm/SLSO och KI genom behöriga företrädare; PI förbereder [ATT FYLLA I: GB-03].\n  - **Standardantagande:** Region Stockholm/SLSO. Utfärdare av avsiktsförklaringen: forskningshuvudmannen (planen §3).\n  - **Om det dröjer:** G0 kan inte passeras. Ingen kan underteckna MDR-PM:et, beställa rättsutlåtandena, välja biträde och drift eller stå som forskningshuvudman i pilotansökan.",
+   "newText": "  - **Vad:**\n    - Bekräfta skriftligt ägarens inriktning 2026-12-11 att KI är forskningshuvudman och PUA för fokusgruppen, piloten och RCT:n, och ange KI:s behöriga företrädare och delegationsreferens. Enligt KI:s dataskyddspolicy är KI personuppgiftsansvarigt för forskningspersoner (SRC-GUIDE-26). Grunden enligt art. 6.3 är enligt standardantagandet högskolelagen 1 kap. 2 § första stycket 2, med etikgodkännandet registrerat vid sidan av uppgiften (SRC-LAW-20; prop. 2017/18:298 s. 48 och 54–55); dataskyddsombudet konsulteras.\n    - Ange om Region Stockholm som medelsförvaltare har någon roll som PUA, gemensamt PUA eller biträde. Ett arrangemang enligt GDPR art. 26 behövs bara om KI utser ytterligare en PUA (roll-PM:et §3.4). Med en enda PUA körs piloten och RCT:n i en instans (RDR-21 p. 11; JF-15 d; SB-42).\n    - Bestäm vilken juridisk person som utfärdar studiesystemets avsiktsförklaring. Beslutet fattas vid G0 tillsammans med Q-02, Q-03 och Q-21 och förs in i roll-PM:et (planen §3 och §6) [ATT FYLLA I: GB-33].\n  - **Vem:** KI genom behörig företrädare; PI förbereder [ATT FYLLA I: GB-03].\n  - **Standardantagande:** KI för varje delstudie (ägarens inriktning 2026-12-11), en instans och inget arrangemang enligt art. 26. Region Stockholm, Centrum för psykiatriforskning, förvaltar medlen, har ingen roll i behandlingen och får inga deltagardata. Afas finansiering gör inte Afa till PUA. Utfärdare av avsiktsförklaringen: KI (planen §3).\n  - **Om det dröjer:** G0 kan inte passeras. Ingen kan underteckna MDR-PM:et, beställa rättsutlåtandena, välja biträde och drift eller stå som forskningshuvudman i pilotansökan. KI:s skriftliga bekräftelse behövs innan den första studiehandlingen finns, även fokusgruppens material, eftersom handlingar som KI har tagit emot i praktiken inte kan flyttas till en annan huvudman (arkivlagen 12 §; SRC-LAW-05).",
+   "why": "FH-01 per the brief idMap: default KI for every sub-study; Vem is KI's authorised representative; the Region is medelsförvaltare; the Region/Art. 26 default is dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "(radering av allmänna handlingar), JF-17 (utlån), JF-18 (registrering) och JF-23 (dataskyddslagen 4 kap. 3 §) (G0-kriterium 16). JF-08 (upphandling) och JF-15 (PUA och delegation) behöver svar redan vid G0, JF-02 och JF-17 ett preliminärt svar innan driftleverantören väljs respektive biträdesavtalet undertecknas, och JF-09 a–c (leverantörskedjan) en bedömning före valet av leverantörer.",
+   "newText": "(radering av allmänna handlingar), JF-18 (registrering) och JF-23 (dataskyddslagen 4 kap. 3 §) (G0-kriterium 16). JF-08 (upphandling) och JF-15 (PUA och delegation) behöver svar redan vid G0, JF-02 ett preliminärt svar innan driftleverantören väljs, och JF-09 a–c (leverantörskedjan) en bedömning före valet av leverantörer. JF-17 (utlån till en privat aktör) byggde på Region Stockholms regler och utgår; frågan om biträdets lagring är teknisk lagring för KI:s räkning ingår i JF-02 (iv).",
+   "why": "FH-04: drop JF-17 (Region utlån rule); its residue sits in JF-02 (iv)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - **Vem:** Sponsorn, dvs. forskningshuvudmannen och PI. Operatören har bara tagit fram",
+   "newText": "  - **Vem:** Sponsorn, dvs. PI och KI som forskningshuvudman. Operatören har bara tagit fram",
+   "why": "FH-06: the sponsor is PI + KI."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "parter som anges i roll-PM:ets §14: forskningshuvudman per delstudie, PUA om annan, PI, Klara Psykiatri AB och ägaren.",
+   "newText": "parter som anges i roll-PM:ets §14: KI som forskningshuvudman och PUA, PI, Klara Psykiatri AB och ägaren.",
+   "why": "FH-08: signatories follow the roles memo §14 as re-based on KI."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - **Vad:** Ta reda på hur deltagarna, som inte är patienter, är försäkrade.\n  - **Vem:** Forskningshuvudmannen; PI driver frågan.\n  - **Standardantagande:** Sponsorn löser frågan per ansökan.",
+   "newText": "  - **Vad:** Bekräfta skriftligt vilket försäkringsskydd hos Kammarkollegiet som gäller för deltagarna 2027–2030. De är varken anställda vid KI eller patienter. Bekräftelsen ska omfatta 16–17-åringar och deltagande på distans. Enligt villkoren för Särskilt personskadeskydd 2025 omfattas försökspersoner av en samlingsförsäkring bara om avtalet uttryckligen anger den personkategorin; annars tecknar KI en enskild försäkring för studien. Försäkringen gäller bara personer som är varaktigt bosatta i Sverige och har svenskt personnummer, och aldrig i den försäkrades hem, vilket KI väger för deltagande hemifrån (SRC-GUIDE-30). Patientskadelagen jämställer den som frivilligt deltar som försöksperson i medicinsk forskning med patient, och försäkringsplikten ligger på vårdgivare (2 och 12 §§; SRC-LAW-32); vad det betyder för denna studie utreds i JF-11.\n  - **Vem:** KI genom behörig företrädare; PI driver frågan.\n  - **Standardantagande:** KI bekräftar skriftligt vilket skydd enligt villkoren för Särskilt personskadeskydd som gäller; annars en enskild försäkring för studien före G2.",
+   "why": "FH-18: the KI/SPS branch only (Q-19), from the filed SPS terms 2025 and patientskadelagen."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "annonser bara riktas till 18–25 år.\n  - **Vem:** PI.\n  - **Standardantagande:** PI informerar Afa. Systembeskrivningarna redovisar",
+   "newText": "annonser bara riktas till 18–25 år.\n    - Avgör om Afa ska informeras om att KI är forskningshuvudman medan Region Stockholm är kvar som medelsförvaltare (JF-13). Afas sidor för anslagsmottagare anger att varje delrapport beskriver om projektet fortlöper enligt plan och om frågeställningarna har ändrats (SRC-GUIDE-31).\n  - **Vem:** PI.\n  - **Standardantagande:** PI informerar Afa, och brev E anger KI-arrangemanget (rekommenderat). Systembeskrivningarna redovisar",
+   "why": "FH-19: add the Afa notice of KI as huvudman (Q-25), recommended in letter E."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "**Vad:** Bestäm (a) vad projektavslut betyder när gallringsfristerna räknas: 2030-01-01, den slutliga datalåsningen eller Afas godkännande av slutrapporten; (b) om RCT:ns data är unika eller har värde för framtida forskning, så att rådata bevaras med en skriftlig motivering (BG-plan Forskningsverksamhet 3.0 s. 9; SRC-LAW-05, EXT); (c) om anslagsvillkoren eller etikbeslutet ställer krav på lagringen (W-25). Formuleringen i informationstexterna följer beslutet (WP19-T07).\n  - **Vem:** PI och PUA; Regionarkivet tillfrågas i samrådet (samrådsunderlaget SQ-17 och SQ-18).\n  - **Standardantagande:** (a) 2030-01-01; (b) inte beslutat, så informationstexterna håller möjligheten att bevara öppen; (c) inga kända krav, eftersom Afas villkor inte finns i underlaget (Q-40).\n  - **Om det dröjer:** G2 passeras inte (planen §6). Efter godkännandet styr formuleringen fristen för både samtycken och databas.\n  - *Varför människa: bevarande är PUA:s beslut, och vetenskapligt värde bedöms av PI.*\n  - Underlag: JF-20, J-30, `governance/gallringsframställan.md` (rad M).",
+   "newText": "**Vad:** Bestäm (a) vad projektslut betyder när gallringsfristerna räknas: 2030-01-01, den slutliga datalåsningen eller Afas godkännande av slutrapporten; (b) om RCT:ns data är unika eller har bestående värde, så att rådata bevaras. Enligt KI:s dokumenthanteringsplan v1.11, process 4.4, är gallringsfristen för primärdata och rådata tio år efter att forskningsresultaten har redovisats, och rådata som är unika eller har ett värde för framtiden ska bevaras; PI beslutar senast när projektet är avslutat, på KI:s blankett \"Bevarande eller gallring av forskningsdata\" (SRC-LAW-29). RA-FS 1999:1 7 § undantar från gallring handlingar som bedöms ha bestående vetenskapligt värde, stort historiskt värde eller stort allmänintresse, och bilaga 1 B ger exempel (SRC-LAW-25); (c) om anslagsvillkoren eller etikbeslutet ställer krav på lagringen (W-25). Formuleringen i informationstexterna följer beslutet (WP19-T07).\n  - **Vem:** PI och KI:s arkivansvarig; KI:s behöriga företrädare för informationstexterna.\n  - **Standardantagande:** (a) 2030-01-01; (b) inte beslutat, så informationstexterna håller möjligheten att bevara öppen, och PI undertecknar KI:s blankett senast vid projektets slut; (c) inga kända krav, eftersom beslutsbrevet och dess villkor inte finns i underlaget (Q-40).\n  - **Om det dröjer:** G2 passeras inte (planen §6). Efter godkännandet styr formuleringen fristen för både samtycken och databas.\n  - *Varför människa: bevarande beslutas av KI, enligt KI:s rutin av PI på KI:s blankett, och vetenskapligt värde bedöms av PI.*\n  - Underlag: JF-20, J-30, RDR-18 p. 11.",
+   "why": "FH-21: KI DHP 4.4 and RA-FS 1999:1; the PI decides on KI's form; SQ-17/18 and framställan row M dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "(REQ-GOV-001) | WP07, mänsklig åtgärd |",
+   "newText": "(REQ-GOV-001) | WP07, mänsklig åtgärd |\n| Registeranmälan | Anmäla studiens behandling av personuppgifter i KI:s registeranmälan (registeranmalan.ki.se). Enligt KI:s instruktioner ansvarar forskargruppsledaren för anmälan, som kan delegeras inom forskargruppen; etikansökan och etikbeslutet med informations- och samtyckestexterna samt biträdesavtalet behövs som underlag (SRC-GUIDE-24 §4.1; SRC-GUIDE-27) | En anmälan per delstudie före dess första behandling av personuppgifter; planens underlag till registerförteckningen ger svaren | Före varje delstudies första behandling; piloten senast G3 | KI:s register över behandlingar saknar studien, och G3 passeras inte (planen §6) | KI:s instruktioner lägger anmälan hos forskargruppsledaren |",
+   "why": "Adds KI's registeranmälan as a PI action (SRC-GUIDE-24 §4.1; KI instructions)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "undertecknar biträdesavtalet, och om ägarens bolag blir underbiträde.\n    - Lämna jävsdeklarationer: ägaren, Klara Psykiatri och varje sökande med koppling till Klara.",
+   "newText": "undertecknar biträdesavtalet, vem som betalar och avtalar med Klara Psykiatri och driften, KI eller Region Stockholm som medelsförvaltare (Q-22), och om ägarens bolag blir underbiträde.\n    - Lämna jävsdeklarationer: ägaren, Klara Psykiatri och varje sökande med koppling till Klara. Hos KI gäller förvaltningslagen 16 § om jäv för den som för myndighetens räkning tar del i handläggningen av ett ärende; kommunallagen 6 kap. 28 § gäller inte KI (SRC-LAW-31).",
+   "why": "ÄG-01: who pays and contracts Klara stays open (Q-22); jäv at KI follows förvaltningslagen 16 §, not kommunallagen."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "tillgänglighetsgranskning och driften finansieras. Ansökans budget (s. 9–11) har ingen",
+   "newText": "tillgänglighetsgranskning och driften finansieras. Bestäm med KI:s behöriga företrädare vem som betalar och avtalar med Klara Psykiatri och driften när Region Stockholm är medelsförvaltare (JF-15), och vad lagringen av arkivpaketet hos KI kostar 2030 till omkring 2040 (KI:s centrala lagring kostar 800 kr per TB och år från 2027-01-01; SRC-GUIDE-28; Q-39). Ansökans budget (s. 9–11) har ingen",
+   "why": "ÄG-02 (Q-22): who pays Klara given the Region as medelsförvaltare; KI storage cost replaces Regionarkivet's charges."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - **Vem:** Ägaren och PI [ATT FYLLA I: GB-16].",
+   "newText": "  - **Vem:** Ägaren och PI; KI:s behöriga företrädare för avtalen [ATT FYLLA I: GB-16].",
+   "why": "ÄG-02: KI's authorised representative for the contracts."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "    - Upphandlingsvägen beslutas av PUA (PU-04).",
+   "newText": "    - Upphandlingsvägen bedöms av den part som avtalar (PU-04).",
+   "why": "KP-01: the contracting party decides the LOU route (JF-08)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Delegationen ska också omfatta samrådsbegäranden, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet (G0-kriterium 18).\n  - **Vem:** PUA [ATT FYLLA I: GB-05, GB-06].",
+   "newText": "Delegationen ska också omfatta de särskilda gallringsbeslut som KI:s rutin lägger hos PUA, svaren i arkivkontrollen (planen §13) och bekräftelse av poster i registret för designunderlag (G0-kriterium 18).\n  - **Vem:** KI som PUA [ATT FYLLA I: GB-05, GB-06].",
+   "why": "PU-01 and criterion 18: the delegation covers KI's särskilda gallringsbeslut, archive-check answers and DBR confirmation."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] **PU-02 · Kräver PUA egen drift eller en anvisad plattform?** · *senast G0 (ADR-utlösare)*\n  - **Vad:** Ange om Region Stockholm eller KI kräver drift i den egna infrastrukturen, eller anvisar en plattform.\n  - **Vem:** PUA [ATT FYLLA I: GB-24].\n  - **Standardantagande:** Nej, svensk IaaS via biträdet. Om ja: driften planeras om, och REDCap används i så fall endast på personalsidan (ADR). Upphandlingsfrågan för biträdet kan då falla bort.\n  - **Om det dröjer:** PU-03, KP-03 och staging står still.\n  - *Varför människa: organisationens it-styrning.*\n  - Underlag: J-24.",
+   "newText": "- [ ] **PU-02 · Godkänner KI studiesystemet som lagring för forskningsdata, eller kräver KI egen drift?** · *senast G0 (ADR-utlösare)*\n  - **Vad:** KI:s riktlinjer kräver att forskningsdata lagras i system som KI har godkänt (SRC-GUIDE-24 §5, §6.2), och KI:s godkända lagringssystem anges på sidan \"Lagra och dela filer\" (SRC-GUIDE-28). Ange om det biträdesdrivna studiesystemet kan godkännas för denna studie och vem hos KI som godkänner, eller om KI i stället kräver drift i den egna infrastrukturen eller anvisar en plattform.\n  - **Vem:** KI:s behöriga företrädare tillsammans med PI [ATT FYLLA I: GB-24].\n  - **Standardantagande:** KI godkänner studiesystemet skriftligt för denna studie vid G0, och godkännandet förs in i roll-PM:et; inget krav på drift hos KI. Svensk IaaS via biträdet. Om KI kräver egen drift eller en anvisad plattform planeras driften om, och REDCap används i så fall endast på personalsidan (ADR). Upphandlingsfrågan för biträdet kan då falla bort.\n  - **Om det dröjer:** PU-03, KP-03 och staging står still. Godkänner KI inte ett biträdesdrivet system planeras driften om vid G0 (ADR-utlösare).\n  - *Varför människa: KI:s regler för lagring av forskningsdata och organisationens it-styrning.*\n  - Underlag: J-24, P-13.",
+   "why": "PU-02: KI-hosted or KI-approved storage (SRC-GUIDE-24 §6.2; KI page 'Lagra och dela filer'); default KI approves in writing at G0."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "SRC-LAW-13, EXT; G0-kriterium 17). Region Stockholm omfattas som väsentlig verksamhetsutövare; KI bekräftar sin egen ställning.\n    - Senast G3 behövs backupleverantör med Object Lock, ett avtal med 46elks som uppfyller art. 28.3 och ett beslut om en andra SMS-leverantör [ATT FYLLA I: GB-32]. Avtalet tecknas antingen direkt av PUA, eller av biträdet med vidareförda villkor enligt art. 28.4 och PUA:s skriftliga förhandsgodkännande. Ett alternativ är bara en RDR-godkänd analys av PUA att 46elks är självständigt personuppgiftsansvarig för namngivna uppgiftskategorier, och den måste uttryckligen omfatta lagrade inkommande SMS (RDR-21 p. 2; EXT — verifieras mot primärkälla). Begäran till 46elks är daterad 2026-03-09 och obesvarad (BL-39).\n  - **Vem:** PUA och biträdet.\n  - **Standardantagande:** Svensk IaaS plus Object Lock hos en andra svensk eller EU-baserad leverantör. Avtalet med 46elks enligt art. 28.3 är obligatoriskt senast G3 (Q-04; RDR-21 p. 2), med ett eget studiekonto (Q-24). Ingen leverantör med huvudkontor i USA i något dataflöde.\n  - **Om det dröjer:** G0-kriterium 1 och 9 uppfylls inte, staging 2027-03-15 och M1 hamnar i fara, och utan 46elks-avtal passeras inte G3 (RSK-10).\n  - *Varför människa: val av underbiträde är PUA:s beslut.*",
+   "newText": "SRC-LAW-13, EXT; G0-kriterium 17). KI bekräftar sin egen ställning enligt lagen (Q-27). Region Stockholms ställning har betydelse bara om regionen avtalar.\n    - Senast G3 behövs backupleverantör med Object Lock, ett beslut om 46elks roll med ett undertecknat avtal och ett beslut om en andra SMS-leverantör [ATT FYLLA I: GB-32]. 46elks anger offentligt att bolaget som registrerad teleoperatör är personuppgiftsansvarigt, att dess allmänna villkor tillsammans med LEK och PTS regler ersätter ett separat avtal, och att bolaget ska anges som personuppgiftsansvarigt. Det publicerar inget biträdesavtal, men enligt bolagets llms.txt kan ett undertecknat biträdesavtal lämnas på begäran (SRC-GUIDE-29). KI:s behöriga företrädare väljer, med dataskyddsombudet konsulterat:\n      - (a) 46elks som självständigt personuppgiftsansvarig i operatörsrollen, med en analys som uttryckligen omfattar kontohistoriken och lagrade inkommande SMS; eller\n      - (b) ett biträdesavtal som begärs från 46elks, så att ett avtal enligt art. 28.3 täcker lagringen utöver själva överföringen. Tecknar biträdet avtalet krävs vidareförda villkor enligt art. 28.4 och PUA:s skriftliga förhandsgodkännande (RDR-21 p. 2; JF-16).\n\n      Vem som undertecknar avtalet med 46elks är öppet (Q-22). Oavsett roll gäller planens skydd: ett eget studiekonto, `dontlog=message`, kontohistoriken avslagen eller inställd på kortast möjliga tid, och kopior hos 46elks raderade när studiesystemet har lagrat dem, i den mån tjänsten tillåter det (RDR-21 p. 8). Donatorsystemets begäran till 46elks från 2026-03-09 besvarades aldrig (BL-39).\n  - **Vem:** KI som PUA, med biträdet.\n  - **Standardantagande:** Svensk IaaS plus Object Lock hos en andra svensk eller EU-baserad leverantör, godkänd av KI (PU-02). 46elks roll beslutad och avtalet undertecknat senast G3 (Q-04; RDR-21 p. 2), med ett eget studiekonto (Q-24) och skydden ovan. Ingen leverantör med huvudkontor i USA i något dataflöde.\n  - **Om det dröjer:** G0-kriterium 1 och 9 uppfylls inte, staging 2027-03-15 och M1 hamnar i fara, och utan beslut om 46elks roll och avtal passeras inte G3 (RSK-10).\n  - *Varför människa: val av leverantörer och 46elks roll är PUA:s beslut.*",
+   "why": "PU-03: KI's own NIS2 position; 46elks's public controller position recorded (SRC-GUIDE-29) and its role made a question for KI's authorised representative; the plan's 46elks protections kept as default."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "  - **Vem:** PUA, med juristens svar på JF-08 [ATT FYLLA I: GB-12].\n  - **Standardantagande:** Planen anger ingen väg. Frågan är PUA:s (RDR-21 p. 5).",
+   "newText": "  - **Vem:** Den part som avtalar, med juristens svar på JF-08 [ATT FYLLA I: GB-12].\n  - **Standardantagande:** Planen anger ingen väg. Vem som är upphandlande myndighet beror på vem som betalar och avtalar med Klara Psykiatri och driften, KI eller Region Stockholm som medelsförvaltare (Q-22; JF-15), och den parten bedömer vägen (RDR-21 p. 5).",
+   "why": "PU-04: the contracting party decides the LOU route; who contracts stays open (Q-22)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "studiens konsekvensbedömning (DPIA), underlaget till registerförteckningen och integritetsinformationen för vuxna och unga. Konsekvensbedömningen krävs innan behandlingen påbörjas, dvs. före den första prospektposten (RC-18; GDPR art. 35.1; EXT — verifieras mot primärkälla). Planen kräver att DPIA:n senast 2027-05-10 har en slutsats om huruvida hög kvarstående risk finns. Det ger enligt planen tid för ett förhandssamråd med IMY före G3, som kan ta upp till 8 + 6 veckor (GDPR art. 36.2; EXT — verifieras mot primärkälla; planen §6, M-DPIA; RSK-15).\n  - **Vem:** PUA; dataskyddsombudet ger råd [ATT FYLLA I: GB-31].\n  - **Standardantagande:** PUA äger konsekvensbedömningen. Operatören levererar ett underlagspaket (WP19-T06).",
+   "newText": "studiens konsekvensbedömning (DPIA), KI:s registeranmälan och integritetsinformationen för vuxna och unga. Konsekvensbedömningen görs enligt KI:s anvisningar för konsekvensbedömning avseende dataskydd (Dnr 1-282/2022): den som ansvarar för projektet svarar för att den görs, dokumentationen sparas i projektet, och KI:s dataskyddsombud kan bistå med råd. Integritetsinformationen följer KI:s anvisningar om information till den registrerade, och underlaget till registerförteckningen blir svaren i KI:s registeranmälan (SRC-GUIDE-27). Konsekvensbedömningen krävs innan behandlingen påbörjas, dvs. före den första prospektposten (RC-18; GDPR art. 35.1; EXT — verifieras mot primärkälla). Planen kräver att DPIA:n senast 2027-05-10 har en slutsats om huruvida hög kvarstående risk finns. Det ger enligt planen tid för ett förhandssamråd med IMY före G3, som kan ta upp till 8 + 6 veckor (GDPR art. 36.2; EXT — verifieras mot primärkälla; planen §6, M-DPIA; RSK-15).\n  - **Vem:** KI som PUA genom behörig företrädare; PI svarar enligt KI:s anvisningar för att konsekvensbedömningen görs och för registeranmälan; dataskyddsombudet ger råd. Vem som undertecknar DPIA:n, och när dataskyddsombudets råd inhämtas (art. 35.2), bestäms [ATT FYLLA I: GB-31].\n  - **Standardantagande:** KI äger konsekvensbedömningen. Operatören levererar ett underlagspaket (WP19-T06), som ordnas efter avsnitten i KI:s mall.",
+   "why": "PU-06: the controller DPIA follows KI's DPIA instructions 1-282/2022; Art. 30 input becomes answers to KI's registeranmälan; DPO consulted only."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "säkerhetskopian löper ut (RDR-21 p. 4).",
+   "newText": "säkerhetskopian löper ut (RDR-21 p. 4). Kriterierna följer raderna i KI:s dokumenthanteringsplan v1.11 enligt tabellen i RDR-18 p. 11 (SRC-LAW-29); tills KI:s arkivansvarig har bekräftat kartläggningen används kriteriebaserade formuleringar.",
+   "why": "PU-07 (Q-17 a): retention criteria follow KI DHP rows per the RDR-18 table; criteria-based wording until confirmed."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] **PU-08 · Begär samråd med Regionarkivet (Q-37)** · *begäran senast G0 (G0-kriterium 15); tillstyrkan senast G3*\n  - **Vad:** Om en myndighet inom Region Stockholm är forskningshuvudman: begär samråd med Regionarkivet innan avtalet med driftleverantören undertecknas. Bifoga samrådsunderlaget (`governance/samrådsunderlag-regionarkivet.md`) och gallringsframställan (`governance/gallringsframställan.md`) (WP19-T15). Begär samtidigt leveransspecifikationerna (Q-17 c). Brevet finns som utkast F i `correspondence/utkast-2026-12-10.md`. För in Regionarkivets diarienummer i roll-PM:et [ATT FYLLA I: GB-37].\n  - **Vem:** PUA:s arkivansvarig, med delegation (PU-01, PU-09).\n  - **Standardantagande:** Ett samråd om införandet, tillstyrkt senast G3, och ett om avvecklingen, med arkivplanen vid G4 (Q-37). Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25).\n  - **Om det dröjer:** G0-kriterium 15 uppfylls inte. Utan tillstyrkan vid G3 får produktionsinstansen inte innehålla några studiehandlingar, och pilotstarten flyttas (RSK-25).\n  - *Varför människa: samrådet är myndighetens, och bara den kan begära det.*\n  - Underlag: P-38, P-41, K-27.",
+   "newText": "- [ ] **PU-08 · Skicka frågelistan till KI:s arkivansvarig (WP19-T15)** · *senast G0; svar per fråga enligt listan*\n  - **Vad:** Skicka frågelistan (`frågor-till-KI-arkivansvarig.md`) till KI:s arkivansvarig och för in svaren i §7. Listan ber KI bekräfta kartläggningen av studiens handlingstyper mot KI:s dokumenthanteringsplan v1.11 (RDR-18 p. 11; SRC-LAW-29), besluta om de typer som ingen rad täcker, ange formaten i KI:s bevarandestrategi, svara i arkivkontrollen vid ändringar och ange var arkivpaketet förvaras (Q-17, Q-39). Samrådet med Regionarkivet och brev F utgår (ägarens inriktning 2026-12-11; OD-2, OD-3).\n  - **Vem:** PI skickar; KI:s arkivansvarig svarar.\n  - **Standardantagande:** Tills KI har svarat gäller de strikta standardantagandena: ingen handling gallras utan ett registrerat KI-beslut, och arkivexporter innehåller ingen JSON eller Markdown. Innan KI upphandlar eller tar systemet i drift ser KI till att systemet medger att handlingar kan överföras till andra system och gallras (arkivförordningen 19 a §; SRC-LAW-05), och KI:s bevarandestrategi anger formaten före drift (RA-FS 2009:1 3 kap. 2 §; SRC-LAW-25).\n  - **Om det dröjer:** Kartläggningen och formaten kan inte bekräftas till G3 för pilotens handlingstyper och till G4 för övriga. Ett obesvarat ärende i arkivkontrollen stoppar ändringar av lagringen.\n  - *Varför människa: arkivfrågorna besvaras av KI:s arkivansvarig.*\n  - Underlag: P-25, P-26, P-36, `frågor-till-KI-arkivansvarig.md`.",
+   "why": "PU-08 repurposed, ID kept: send the question list to KI's arkivansvarig (WP19-T15); the Regionarkivet samråd and letter F are dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] **PU-09 · Arkivansvar i avtal; arkivansvarig och arkivredogörare** · *senast G0 (G0-kriterium 14)*\n  - **Vad:** Reglera arkivansvaret i ett avtal innan projektet startar (BG-plan Forskningsverksamhet 3.0 avsnitt 5; SRC-LAW-05, EXT). Namnge arkivansvarig och arkivredogörare (RS 2019-0549 §1.4; SRC-LAW-24, EXT). Om avtalet undertecknas efter 2027-01-01 anger roll-PM:et att ingen studiehandling fanns före undertecknandet.\n  - **Vem:** Forskningshuvudmannen [ATT FYLLA I: GB-38].\n  - **Standardantagande:** Den huvudman som anges i etikansökan har arkivansvaret (BG-plan 3.0 avsnitt 5). Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25).\n  - **Om det dröjer:** G0-kriterium 14 uppfylls inte. Ingen kan begära samråd eller underteckna arkivbesluten.\n  - *Varför människa: arkivansvaret är myndighetens.*\n  - Underlag: P-36, P-37, P-38.",
+   "newText": "- [ ] **PU-09 · KI:s arkivansvarig; intyg om ansvarsfördelning med medelsförvaltaren** · *senast G0 (G0-kriterium 14)*\n  - **Vad:** Namnge KI:s arkivansvarig (roll). Studiehandlingarna ingår enligt lag i KI:s arkiv (arkivlagen 3 och 4 §§; SRC-LAW-05). Ange om KI kräver sitt intyg om ansvarsfördelning, eller ett annat skriftligt avtal om ansvaret för forskningsdata, med Region Stockholm som medelsförvaltare. Enligt KI:s riktlinjer är det viktigt att avtal som reglerar samverkan och ansvar för forskningsdata upprättas när forskningen bedrivs i samarbete med andra lärosäten eller aktörer (SRC-GUIDE-24 §3). KI:s dokumenthanteringsplan har raden \"Intyg om ansvarsfördelning\" i process 4.4, och KI:s sida om diarieföring anger att ett sådant intyg ska upprättas mellan KI och Karolinska Universitetssjukhuset vid forskningsstudier som kräver etikansökan (SRC-LAW-29); om det gäller även med Region Stockholm som medelsförvaltare är frågan. Om roll-PM:et undertecknas efter 2027-01-01 anger det att ingen studiehandling fanns före undertecknandet.\n  - **Vem:** KI:s behöriga företrädare; KI:s arkivansvarig konsulteras [ATT FYLLA I: GB-38].\n  - **Standardantagande:** Roll-PM:et anger KI:s arkivansvar, och KI:s intyg används om KI:s rutin kräver det. En arkivredogörare anges bara om KI har en motsvarande roll.\n  - **Om det dröjer:** G0-kriterium 14 uppfylls inte, och frågelistan (PU-08) saknar mottagare.\n  - *Varför människa: arkivansvaret och avtal med andra parter är KI:s.*\n  - Underlag: P-36, P-37, P-43.",
+   "why": "PU-09: KI's arkivansvarig named; records in KI's archive by law; the intyg om ansvarsfördelning is a question (SRC-GUIDE-24 §3; DHP 4.4; KI diarieföring page); arkivredogörare and BG §5 dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "beslut senast G3*\n  - **Vad:** Låt registratorn bedöma om forskningsprojektet är ett ärende i diariet, och om systemets liggare kan vara register för de handlingstyper som finns i kartan över bevarande: inkomna (formulärsvar, inkommande SMS, samtycken, avbrott, intresseanmälningar) och upprättade (programmets SMS, klinikernas meddelanden). Bestäm när ett SMS anses ha kommit in (JF-18 b).\n  - **Vem:** PUA:s registrator [ATT FYLLA I: GB-39].\n  - **Standardantagande:** Ja, om registratorn godtar det, med ett utdrag ur registret utan innehåll och identitet (REQ-DAT-014; IPS-rad F-31). Godtar registratorn inte liggarna",
+   "newText": "beslut senast G3*\n  - **Vad:** Låt KI:s registrator bedöma om systemets liggare kan vara register för de handlingstyper som finns i kartan över bevarande: inkomna (formulärsvar, inkommande SMS, samtycken, avbrott, intresseanmälningar) och upprättade (programmets SMS, klinikernas meddelanden). Projektet diarieförs, och KI:s dokumenthanteringsplan markerar bland annat Tillbakadragande av samtycke och begäranden om radering och registerutdrag för diarieföring (SRC-LAW-29). Enligt KI:s sida om diarieföring av forskningshandlingar ligger huvudansvaret för att lämna handlingarna till registratorn på forskaren. Bestäm när ett SMS anses ha kommit in (JF-18 b).\n  - **Vem:** KI:s registrator [ATT FYLLA I: GB-39].\n  - **Standardantagande:** Ett ärende per delstudie, kopplat till etikansökan. Liggarna är register om registratorn godtar det, med ett utdrag ur registret utan innehåll och identitet (REQ-DAT-014; IPS-rad F-31); annars diarieförs de handlingar som planen markerar en och en. Godtar registratorn inte liggarna",
+   "why": "PU-10: KI's registrator with the DHP Diarieföring rows; RS §2.6 dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "(Q-39)** · *senast G4*\n  - **Vad:** Bestäm system och plats, åtkomst och skydd (RS 2019-0549 §2.3–2.4), hur sökningar enligt OSL och art. 15 görs utan `studyctl`, vem som gallrar och dokumenterar vid varje frist, när handlingar som ska bevaras lämnas till Regionarkivet, och vad det kostar (RS §1.4; Q-22).\n  - **Vem:** PUA:s arkivansvarig [ATT FYLLA I: GB-40].\n  - **Standardantagande:** Två steg (RDR-18 p. 8): vid G7 går hela paketet till myndighetens eget arkiv; handlingar som ska bevaras lämnas till Regionarkivet enligt en leveransöverenskommelse när de inte längre behövs; handlingar med frist stannar hos myndigheten tills de gallras.\n  - **Om det dröjer:** Arkivplanen kan inte lämnas med samrådet om avvecklingen vid G4.\n  - *Varför människa: förvaring och kostnad är myndighetens beslut.*",
+   "newText": "(Q-39)** · *senast G4*\n  - **Vad:** KI anger att KI i dag inte har något elektroniskt system för arkivering av digitala forskningsdata (SRC-LAW-29). Bestäm vilken lagring hos KI som tar emot paketet vid G7, åtkomst och skydd, hur sökningar enligt OSL och art. 15 görs utan `studyctl`, vem som gallrar och dokumenterar vid varje frist, och vad det kostar (Q-22).\n  - **Vem:** KI:s arkivansvarig; kostnaden med PI [ATT FYLLA I: GB-40].\n  - **Standardantagande:** Ett steg (RDR-18 p. 8): vid G7 går hela paketet till den lagring hos KI som KI:s arkivansvarig anvisar, med KI:s kvittens. KI:s arkivarie för in det i KI:s arkivredovisning. Handlingar med frist stannar hos KI tills de gallras enligt KI:s beslut. En eventuell senare leverans till Riksarkivet är KI:s sak (arkivförordningen 16 a och 17 §§; SRC-LAW-05).\n  - **Om det dröjer:** Arkivplanen kan inte bli slutlig vid G4, och G7 saknar mottagare.\n  - *Varför människa: förvaring och kostnad är KI:s beslut.*",
+   "why": "PU-11: one step to KI storage; KI has no electronic archive for digital research data (Q-39); Regionarkivet and RS dropped; cost to Q-22."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| Q-17 b | Gallringsbeslut för personer som aldrig deltar, och för övriga typer som saknas i BG-plan Forskningsverksamhet 3.0 | Gallringsframställan, rad A för prospekt (`governance/gallringsframställan.md`; RDR-12 p. 8; JF-07) | G3 för prospekt: ett tillstyrkt beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe i informationstexterna; bara i sista hand att uppgifterna sparas tills gallring har beslutats (planen §6). Övrigt G4 | Uppgifterna samlas från pilotstarten utan beslut om gallring | Arkivrättsligt beslut (SRC-LAW-05; EXT — verifieras mot primärkälla) |\n| Q-17 c | Arkivmyndighet och format för e-arkiv | Format enligt ARK 2026/92: XML med godkänt schema eller CSV med lodstreck som avgränsare, PDF/A, UTF-8-text och WARC eller WACZ för webbsidor; inte JSON eller Markdown. Frågan ställs i samrådsbegäran vid G0, leveransspecifikationerna hämtas vid G2, vägen bestäms vid G3 | G4 | Arkivpaketet saknar format (RDR-18 p. 8) | Arkivansvar enligt arkivlagen (SRC-LAW-05, SRC-LAW-23; EXT — verifieras mot primärkälla) |\n| Q-17 d | Arkivform för elektroniska samtycken | En PDF/A-återgivning per deltagare vid varje arkivexport, ur den oföränderliga liggaren (REQ-DAT-016; JF-21) | G4 | Samtyckeshandlingen saknar arkivform | Arkivrättslig bedömning (SRC-LAW-23; EXT) |\n| Q-17 e | Vem som verkställer gallring av en informationstyp, och vilka kodade fält som finns kvar | Operatören inom en tid som anges i bilagan till biträdesavtalet; resultatet visas för PUA; avvikelsen från ARK 2026/112 regel 6 redovisas i samrådet | G4 | Gallringsbeslut kan inte verkställas | PUA:s beslut (SRC-LAW-22; EXT) |\n| Informationsredovisning | Studiesystemet förs in i PUA:s informationsredovisning (RS 2019-0549 §2.2; SRC-LAW-24, EXT; WP19-T16) | Underlaget (`governance/informationsredovisning-underlag.md`) uppdateras vid varje Kritisk-Studie-ändring som rör informationstyper, system, lagring eller gallring | G3 | G3 passeras inte (planen §6) | Myndighetens arkivredovisning |",
+   "newText": "| Q-17 b | KI:s beslut för typer som ingen rad i KI:s dokumenthanteringsplan täcker (särskilt gallringsbeslut; RA-FS 1999:1 5 och 8 §§), bland annat uppgifter om prospekt som aldrig deltar; PI:s KI-blankett \"Bevarande eller gallring av forskningsdata\" vid projektets slut (process 4.4) | Ett KI-beslut per typ, med de tidigare raderna A–N som förslag: för prospekt som aldrig deltar tre månader (RDR-12 p. 8; JF-07); övriga typer bevaras tills KI har beslutat | G3 för prospekt: ett registrerat KI-beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe i informationstexterna; bara i sista hand att uppgifterna sparas tills KI har beslutat (planen §6). Övrigt G4 | Uppgifterna samlas från pilotstarten utan beslut om gallring | Arkivrättsligt beslut av KI; PI för blanketten (SRC-LAW-25, SRC-LAW-29; EXT) |\n| Q-17 c | Format som KI anger i sin bevarandestrategi före drift (RA-FS 2009:1 3 kap. 1–2 §§), och eventuella leveransinstruktioner från KI | Den strikta listan i `CLAUDE.md` och RDR-18 p. 8: XML med schema eller CSV med lodstreck som avgränsare, PDF/A, UTF-8-text och WARC eller WACZ för webbsidor; inte JSON eller Markdown. Frågan ställs i frågelistan vid G0 (PU-08) | G3 för pilotens typer; slutligt G4 | Arkivpaketet saknar format (RDR-18 p. 8) | KI:s arkivansvar (SRC-LAW-05, SRC-LAW-25; EXT) |\n| Q-17 d | Arkivform för elektroniska samtycken: PDF/A vid samtycket, eller vid arkivexporten ur den oföränderliga liggaren | En PDF/A-återgivning per deltagare vid varje arkivexport (REQ-DAT-016; JF-21). Återgivaren byggs (OD-12) med utlösaren vid samtycket avslagen, om inte KI:s arkiv kräver den | G3 (före första samtycket) | Samtyckeshandlingen saknar arkivform | Arkivrättslig bedömning av KI (SRC-LAW-25; EXT) |\n| Q-17 e | Vem som verkställer gallring av en informationstyp, och vilka kodade fält som finns kvar | Operatören inom den tid som bilagan till biträdesavtalet anger, på KI:s registrerade beslut; resultatet visas för KI i personalwebben; ansvaret för innehållet stannar hos KI (RA-FS 2009:1 1 kap. 10 §) | G4 | Gallringsbeslut kan inte verkställas | KI:s beslut (SRC-LAW-25; EXT) |",
+   "why": "§4.4 table: Q-17 b–e re-sourced to KI's DHP and RA-FS; the Informationsredovisning row deleted (WP19-T16 withdrawn)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "dröjsmål och högst 8 timmar tills PUA:s rutin finns, så att PUA hinner lämna sin upplysning till FRA:s CSIRT inom 24 timmar | G3 | Bilagan kan inte undertecknas",
+   "newText": "dröjsmål och högst 8 timmar tills KI:s incidentrutin finns, så att KI, om lagen omfattar KI, hinner lämna sin upplysning till FRA:s CSIRT inom 24 timmar; KI anger sin ställning enligt lagen | G3 | Bilagan kan inte undertecknas",
+   "why": "Q-27 b: KI confirms its own NIS2 position and incident procedure; default at most 8 h."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "säker kanal för arkivpaketet | Hos PUA, aldrig via e-post (RDR-18) |",
+   "newText": "säker kanal för arkivpaketet | Hos KI, i lagring som KI har godkänt (PU-02), aldrig via e-post (RDR-18) |",
+   "why": "Export storage at KI in KI-approved storage."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| G0 | PUA kräver drift i regionens eller KI:s infrastruktur, eller en anvisad plattform | Planera om driften; REDCap endast på personalsidan om det anvisas | PUA | PU-02 |",
+   "newText": "| G0 | KI godkänner inte studiesystemet som lagring för forskningsdata, eller kräver drift i KI:s infrastruktur eller en anvisad plattform | Planera om driften; REDCap endast på personalsidan om det anvisas | KI:s behöriga företrädare | PU-02 |",
+   "why": "Kill table G0 row: KI storage approval (SRC-GUIDE-24 §6.2)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "overifierat; W-01) | Sponsorn | FH-06 |\n| G0–G3 | Biträdets drift och lagring visar sig vara utlån till en privat aktör, så att ett beslut av regionfullmäktige krävs (RSK-24; JF-17; RS 2019-0549 §2.8, SRC-LAW-24, EXT) | Planera om driften: drift hos myndigheten själv, med Klara Psykiatri bara som utvecklare (JF-02 f), enligt ADR:ens utlösare vid G0 | PUA | PU-08, KP-01 |\n| G3 | Regionarkivet har inte tillstyrkt samrådet om införandet (RSK-25; Q-37) | Pilotstarten flyttas; produktionsinstansen får inte innehålla studiehandlingar dessförinnan | PUA | PU-08 |",
+   "newText": "overifierat; W-01) | Sponsorn | FH-06 |",
+   "why": "§5: delete the RSK-24 (utlån) and RSK-25 (tillstyrkan) rows; both rested only on Region rules."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "MDR-PM (RDR-01) | Sponsorn (PI + Region Stockholm/KI) | Utkast G0; eventuellt preliminärt",
+   "newText": "MDR-PM (RDR-01) | Sponsorn (PI + KI) | Utkast G0; eventuellt preliminärt",
+   "why": "§6: the sponsor is PI + KI."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "studiebilaga; namnge driftleverantören; skaffa avtal med 46elks | PUA + operatören | Drift namngiven G0; avtal och 46elks G3 | PU-03, PU-04, KP-01 |\n| Godkänna studiens DPIA | PUA / dataskyddsombud (ger råd) | G3 | PU-06 |",
+   "newText": "studiebilaga; namnge driftleverantören; besluta 46elks roll och skaffa avtal med 46elks | KI som PUA + operatören; vem som undertecknar är öppet (Q-22) | Drift namngiven G0; avtal och 46elks G3 | PU-03, PU-04, KP-01 |\n| Godkänna studiesystemet som lagring för forskningsdata | KI:s behöriga företrädare med PI | G0 | PU-02 |\n| Göra och godkänna studiens DPIA enligt KI:s anvisningar (Dnr 1-282/2022) | KI som PUA; PI svarar för att den görs; dataskyddsombudet ger råd | Slutsats M-DPIA; undertecknad G3 | PU-06 |",
+   "why": "§6: 46elks role decision; KI's storage approval; DPIA under KI's instructions."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "RCT enligt Q-18 (G4) | FH-22 |\n| Begära samråd med Regionarkivet; arkivbeslut; registrering | PUA:s arkivansvarig och registrator | Begäran G0; tillstyrkan G3; avveckling G4–G7 | PU-08 … PU-11 |",
+   "newText": "RCT enligt Q-18 (G4) | FH-22 |\n| Anmäla behandlingen i KI:s registeranmälan | PI (forskargruppsledaren; kan delegeras inom forskargruppen) | Före varje delstudies första behandling av personuppgifter; piloten senast G3 | §4.1 tabell |\n| Skicka KI-frågelistan; arkivbeslut, svar i arkivkontrollen och registrering | KI:s arkivansvarig och registrator; PI för KI:s blankett om bevarande eller gallring | Frågelistan G0; format och kartläggning G3 (pilotens typer) och G4; avveckling enligt KI:s väg (dokumenthanteringsplanen 2.6 och 2.7.1) G7 | PU-08 … PU-11 |",
+   "why": "§6: add registeranmälan (PI); 'Skicka KI-frågelistan' replaces the samråd row."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "olämplighetsprövning dokumenterad | G0 | Klara; PUA (LOU) | KP-01, PU-04 |",
+   "newText": "olämplighetsprövning dokumenterad | G0 | Klara; den part som avtalar (LOU) | KP-01, PU-04 |",
+   "why": "Q-03: the contracting party decides the LOU route (JF-08)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Forskningshuvudman och PUA per ansökan; art. 26; grund enligt art. 6.3; nämnd eller styrelse och dess reglemente (SRC-LAW-28); behörig företrädare; utfärdare av avsiktsförklaringen | Region Stockholm/SLSO; grund hälso- och sjukvårdslagen 18 kap. 2 § (folkhälsovetenskapligt forskningsarbete), jfr dataskyddslagen 2 kap. 2 § 1, eller högskolelagen 1 kap. 2 § första stycket 2 om KI; varje gemensamt PUA anger sin egen grund; etikgodkännandet registreras vid sidan av uppgiften (prop. 2017/18:298 s. 54–55); Afas finansiering gör inte Afa till PUA; utfärdare: forskningshuvudmannen | G0 | Region Stockholm/SLSO, KI | FH-01 |",
+   "newText": "Forskningshuvudman och PUA per ansökan; har Region Stockholm som medelsförvaltare någon roll som PUA eller biträde; grund enligt art. 6.3; KI:s behöriga företrädare; utfärdare av avsiktsförklaringen | KI (ägarens inriktning 2026-12-11), bekräftat skriftligt vid G0, för varje delstudie; grund högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20), med etikgodkännandet registrerat vid sidan av uppgiften (prop. 2017/18:298 s. 48 och 54–55); en instans och inget arrangemang enligt art. 26; Region Stockholm har ingen roll i behandlingen; Afas finansiering gör inte Afa till PUA; utfärdare: KI | G0 | KI:s behöriga företrädare (PUA) | FH-01 |",
+   "why": "Q-02 per the brief: KI by owner direction, confirmed at G0; the Region question; nämnd/reglemente limb dropped; Svarar 'KI:s behöriga företrädare (PUA)'."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| Drift- och backupleverantör; 46elks-avtal; andra SMS-leverantör | Svensk IaaS + Object Lock i Sverige/EU; avtal med 46elks enligt art. 28.3, direkt eller med vidareförda villkor, senast G3 (RDR-21 p. 2) | G0 / G3 | PUA, biträdet | PU-03 |",
+   "newText": "| Drift- och backupleverantör; KI:s godkännande som lagring för forskningsdata; 46elks roll och avtal, och vem som undertecknar; andra SMS-leverantör | Svensk IaaS + Object Lock i Sverige/EU, godkänd av KI skriftligt vid G0; 46elks roll (personuppgiftsansvarig som operatör, som bolaget själv anger, eller biträde under ett biträdesavtal som begärs från 46elks) beslutad av KI:s behöriga företrädare och avtalet undertecknat senast G3; oavsett roll eget studiekonto, `dontlog=message`, historiken avslagen eller kortast möjliga och radering hos 46elks efter lagring (RDR-21 p. 2 och 8; SRC-GUIDE-29) | G0 / G3 | KI:s behöriga företrädare (PUA), biträdet | PU-02, PU-03 |",
+   "why": "Q-04: KI storage approval; 46elks's role a question for KI's authorised representative, protections kept as default (SRC-GUIDE-29)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "låsperiod och lagringskriterier; (b) gallringsframställan för typer som saknas i BG-plan Forskningsverksamhet 3.0, bland annat personer som aldrig deltar; (c) format enligt ARK 2026/92 och leveransspecifikationer; (d) arkivform för elektroniska samtycken; (e) vem som verkställer gallring av en informationstyp | Regionens arkiv. (a) G2; (b) för prospekt tillstyrkt innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe, G3; övrigt G4; (c) frågas i samrådsbegäran G0, specifikationerna G2, vägen G3, slutligt G4; (d) vid varje arkivexport; (e) operatören inom avtalad tid, avvikelsen från ARK 2026/112 regel 6 redovisad i samrådet | G0 (format frågas) / G2 / G3 / G4 | PUA | PU-07, PU-08, §4.4 tabell |",
+   "newText": "låsperiod och lagringskriterier (raderna i KI:s dokumenthanteringsplan v1.11 enligt tabellen i RDR-18 p. 11; SRC-LAW-29); (b) KI:s beslut för typer som ingen rad täcker (särskilt gallringsbeslut; RA-FS 1999:1 5 och 8 §§), bland annat prospekt som aldrig deltar, och PI:s KI-blankett vid projektets slut; (c) format som KI anger i sin bevarandestrategi före drift; (d) arkivform för elektroniska samtycken; (e) vem som verkställer gallring av en informationstyp | KI:s arkiv. (a) G2, med kriteriebaserade formuleringar tills KI:s arkivansvarig har bekräftat kartläggningen; (b) för prospekt ett registrerat KI-beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe, G3; övrigt G4; (c) frågas i frågelistan G0, pilotens typer G3, slutligt G4, den strikta listan i `CLAUDE.md` tills dess; (d) vid varje arkivexport, med återgivarens utlösare vid samtycket avslagen om inte KI:s arkiv kräver den; (e) operatören inom avtalad tid på KI:s registrerade beslut (RA-FS 2009:1 1 kap. 10 §) | G0 (format frågas) / G2 / G3 / G4 | KI:s arkivansvarig; PUA för (a) | PU-07, PU-08, §4.4 tabell |",
+   "why": "Q-17 per the brief: re-sourced to KI DHP v1.11 and RA-FS; Svarar 'KI:s arkivansvarig; PUA för (a)'."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Försäkring för forskningspersoner | Sponsorn löser per ansökan före G2: om KI, skriftlig bekräftelse att avtalet anger försökspersoner 2027–2030, även 16–17-åringar och deltagande på distans, annars en särskild försäkring; om Region Stockholm, skriftlig fråga till Löf; informationstexterna anger skyddet | G2 | Forskningshuvudman | FH-18 |",
+   "newText": "Försäkring för forskningspersoner under KI:s skydd hos Kammarkollegiet | Före G2 bekräftar KI skriftligt vilket skydd som gäller 2027–2030, även 16–17-åringar och deltagande på distans. Enligt villkoren för Särskilt personskadeskydd 2025 omfattas försökspersoner av en samlingsförsäkring bara om avtalet anger dem; annars tecknar KI en enskild försäkring för studien (SRC-GUIDE-30). Informationstexterna anger skyddet | G2 | KI:s behöriga företrädare | FH-18 |",
+   "why": "Q-19: the KI/SPS branch only; the Löf branch is removed."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "tillgänglighetsgranskning, drift; Regionarkivets avgifter, arkivlagring 2030 till omkring 2040, verktyg för PDF/A och webbarkivering | Cirka 0,8 heltid; kostnader i projektbudgeten eller hos Klara | G0 | Ägaren, PI | ÄG-02 |",
+   "newText": "tillgänglighetsgranskning, drift; vem som betalar och avtalar med Klara Psykiatri och driften, med Region Stockholm som medelsförvaltare (JF-15); kostnaden för lagring av arkivpaketet hos KI 2030 till omkring 2040 (KI:s centrala lagring kostar 800 kr per TB och år från 2027-01-01, SRC-GUIDE-28; Q-39), verktyg för PDF/A och webbarkivering | Cirka 0,8 heltid; kostnader i projektbudgeten eller hos Klara | G0 | Ägaren (kapacitet); PI med KI:s behöriga företrädare | ÄG-02 |",
+   "why": "Q-22: Regionarkivet's charges replaced by the KI storage cost; who pays and contracts Klara added."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "informeras om det nya systemet? Hur beskrivs det i etikansökan? | PI informerar Afa; systembeskrivningarna redovisar",
+   "newText": "informeras om det nya systemet, och om att KI är forskningshuvudman medan Region Stockholm är medelsförvaltare (JF-13)? Hur beskrivs det i etikansökan? | PI informerar Afa, och brev E anger KI-arrangemanget (rekommenderat); systembeskrivningarna redovisar",
+   "why": "Q-25: add the Afa notice of KI as huvudman; the PI decides."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "dröjsmål och högst 8 timmar tills PUA:s rutin finns; Region Stockholm omfattas, KI bekräftar sin ställning | G0 (a) / G3 (b) | PUA | PU-03, KP-07, §4.4 tabell |",
+   "newText": "dröjsmål och högst 8 timmar tills KI:s incidentrutin finns; KI bekräftar sin ställning enligt lagen och sin incidentrutin | G0 (a) / G3 (b) | KI:s behöriga företrädare (PUA) | PU-03, KP-07, §4.4 tabell |",
+   "why": "Q-27: drop 'Region Stockholm is in scope'; KI confirms its own position."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| Q-37 | Samråd med Regionarkivet (bara om en myndighet inom Region Stockholm är forskningshuvudman): kontakt och ledtid; vilka beslut som samlas; om uppsättningen av produktionsinstansen räknas som att systemet tas i bruk; om ett samråd täcker piloten och RCT:n | Ett samråd om införandet, begärt vid G0 innan driftavtalet undertecknas och tillstyrkt senast G3, med gallringsframställan; ett om avvecklingen, med arkivplanen vid G4 och tillstyrkt före radering vid G7; separat samråd före byte av drift-, backup- eller SMS-leverantör, byte av databasens huvudversion, myndighetsspecifikt gallringsbeslut, utlån till annan myndighet eller byte av huvudman eller driftform | G0 (begäran) / G3 (tillstyrkan) | PUA | PU-08 |\n| Q-38 | Registrering av studiesystemets handlingar: projektet som ett ärende i diariet; liggarna som register; när ett SMS anses ha kommit in | Ja, om registratorn godtar det, med utdrag ur registret (REQ-DAT-014; IPS-rad F-31); tidpunkten enligt utlåtandet om JF-18 | G3 | PUA (registrator) | PU-10 |\n| Q-39 | Förvaring av arkivpaketet 2030 till omkring 2040: system, plats, åtkomst, sökning utan `studyctl`, gallring vid varje frist, leverans till Regionarkivet, kostnad | Två steg: hela paketet till myndighetens eget arkiv vid G7; handlingar som ska bevaras till Regionarkivet enligt en leveransöverenskommelse; handlingar med frist stannar tills de gallras | G4 | PUA | PU-11 |\n| Q-40 | Lagringstid och fristens start enligt BG-plan Forskningsverksamhet 3.0: (a) projektavslut; (b) unika data eller databas av stort värde; (c) krav i anslagsvillkor och etikbeslut | (a) 2030-01-01; (b) inte beslutat, informationstexterna håller bevarande öppet; (c) inga kända krav | G2 | PI och PUA | FH-21 |",
+   "newText": "| Q-37 | Ej tillämplig (ägarens inriktning 2026-12-11; OD-2, OD-3 strukna): samrådet med Regionarkivet gällde bara en forskningshuvudman inom Region Stockholm. Under KI går en ändring av lagring, rutiner för informationshantering, gallring, arkivformat, huvudman eller driftform genom arkivkontrollen (planen §13), och arkivfrågorna går till KI:s arkivansvarig (`frågor-till-KI-arkivansvarig.md`) | — | — | — | PU-08 |\n| Q-38 | Registrering av studiesystemets handlingar enligt OSL 5 kap. (SRC-LAW-17): projektet diarieförs, och KI:s dokumenthanteringsplan markerar Tillbakadragande av samtycke och begäranden om radering och registerutdrag för diarieföring (SRC-LAW-29); kan liggarna vara register för dessa och för övriga typer; när ett SMS anses ha kommit in | Ja, om KI:s registrator godtar det, med utdrag ur registret (REQ-DAT-014; IPS-rad F-31); annars diarieförs de handlingar som planen markerar en och en; tidpunkten enligt utlåtandet om JF-18 | G3 | KI:s registrator | PU-10 |\n| Q-39 | Förvaring av arkivpaketet 2030 till omkring 2040: KI har i dag inget elektroniskt system för arkivering av digitala forskningsdata (SRC-LAW-29), så vilken lagring hos KI tar emot paketet; åtkomst och skydd; sökning utan `studyctl`; vem som gallrar vid varje frist; kostnad (Q-22) | Ett steg: hela paketet vid G7 till den lagring hos KI som KI:s arkivansvarig anvisar, med KI:s kvittens; handlingar med frist stannar hos KI tills de gallras enligt KI:s beslut; en eventuell senare leverans till Riksarkivet är KI:s sak | G4 | KI:s arkivansvarig | PU-11 |\n| Q-40 | Lagringstid och fristens start enligt KI:s dokumenthanteringsplan v1.11, process 4.4, och RA-FS 1999:1 6–8 §§ med bilaga 1 B (SRC-LAW-29, SRC-LAW-25): (a) projektslut; (b) unika data eller data med bestående värde, som PI beslutar om på KI:s blankett senast vid projektets slut; (c) krav i anslagsvillkor och etikbeslut | (a) 2030-01-01; (b) inte beslutat, informationstexterna håller bevarande öppet; (c) inga kända krav | G2 | PI och KI:s arkivansvarig; PUA för informationstexterna | FH-21 |",
+   "why": "Q-37 not applicable; Q-38 'KI:s registrator'; Q-39 'KI:s arkivansvarig'; Q-40 'PI och KI:s arkivansvarig; PUA för informationstexterna', re-sourced to DHP 4.4 and RA-FS 1999:1."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] Forskningshuvudman och PUA per delstudie fastställda; art. 26-arrangemang om två PUA (FH-01).",
+   "newText": "- [ ] KI:s skriftliga bekräftelse som forskningshuvudman och PUA för varje delstudie; Region Stockholm som medelsförvaltare utan roll i behandlingen, eller dess roll angiven; arrangemang enligt art. 26 bara om KI utser ytterligare en PUA (FH-01).",
+   "why": "Checklist: KI's confirmation; the Region as medelsförvaltare."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "projektet; avtalskedja registrerad; jävsdeklarationer arkiverade",
+   "newText": "projektet; avtalskedja registrerad, inklusive vem som betalar och avtalar med Klara Psykiatri och driften (Q-22); jävsdeklarationer arkiverade",
+   "why": "Checklist: who pays and contracts Klara recorded (open question)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] Arkivansvaret reglerat i avtal; arkivansvarig och arkivredogörare namngivna (PU-09; G0-kriterium 14).\n- [ ] Delegationen omfattar samråd, gallringsframställan, gallringsbeslut och leveransöverenskommelse (PU-01; G0-kriterium 18).",
+   "newText": "- [ ] KI:s arkivansvarig namngiven; beslut om KI:s intyg om ansvarsfördelning eller annat avtal med medelsförvaltaren infört i roll-PM:et (PU-09; G0-kriterium 14).\n- [ ] Delegationen omfattar de särskilda gallringsbeslut som KI:s rutin lägger hos PUA, svaren i arkivkontrollen och bekräftelse av poster i registret för designunderlag (PU-01; G0-kriterium 18).",
+   "why": "Checklist: criteria 14 and 18 as re-based."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- [ ] Besked om PUA kräver egen drift eller en anvisad",
+   "newText": "- [ ] KI:s skriftliga godkännande av studiesystemet som lagring för forskningsdata, eller besked om KI kräver egen drift eller en anvisad",
+   "why": "Checklist: KI storage approval."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "datum i svarsregistret, också om utlån (JF-17), registrering (JF-18) och dataskyddslagen 4 kap. 3 § (JF-23) (FH-04; G0-kriterium 3 och 16).\n- [ ] Samråd med Regionarkivet begärt, med samrådsunderlag och gallringsframställan, innan driftavtalet undertecknades; diarienummer infört i roll-PM:et (PU-08; G0-kriterium 15).",
+   "newText": "datum i svarsregistret, också om registrering (JF-18) och dataskyddslagen 4 kap. 3 § (JF-23) (FH-04; G0-kriterium 3 och 16).\n- [ ] Frågelistan skickad till KI:s arkivansvarig (PU-08; WP19-T15).",
+   "why": "Checklist: JF-17 dropped; 'frågelistan skickad' replaces the samråd line."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "] Ansvarig och tidplan för DPIA, registerförteckning och integritetsinformation (PU-06).",
+   "newText": "] Ansvarig och tidplan för DPIA enligt KI:s anvisningar, KI:s registeranmälan och integritetsinformation (PU-06).",
+   "why": "Checklist: DPIA under KI's instructions and registeranmälan."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "M-DPIA 2027-05-10 (PU-06), G3 (tillstyrkan av samrådet, PU-08; registrering, PU-10).",
+   "newText": "M-DPIA 2027-05-10 (PU-06), G3 (format och kartläggning för pilotens handlingstyper, PU-08; registrering, PU-10; registeranmälan för piloten).",
+   "why": "Checklist: G3 items under KI."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| Arkivlagen (1990:782) 6 § 5 och 10 §; arkivförordningen (1991:446) 14 §; BG-plan Forskningsverksamhet 3.0, ARK 2026/179 (SRC-LAW-05); RS 2019-0549 §2.7 (SRC-LAW-24) | Gallring, arkivansvar och lagringstid | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| ARK 2026/112 (SRC-LAW-22), ARK 2026/92 (SRC-LAW-23) och RS 2019-0549 (SRC-LAW-24) | Samråd, format, registrering, utlån, informationsredovisning; gäller bara om en myndighet inom Region Stockholm är forskningshuvudman | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| RA-FS 1999:1 (6 och 8 §§), 2009:1 (ändrad genom RA-FS 2026:3 från 2027-02-01) och 2009:2 (upphävs genom RA-FS 2026:2, beslutad 2026-11-09, och upphör att gälla 2027-02-01); KI:s dokumenthanteringsplan (SRC-LAW-25) | Arkivregler om KI är forskningshuvudman | RA-FS-texterna finns i evidence; KI:s plan finns inte i underlaget; EXT (W-14) |",
+   "newText": "| Arkivlagen (1990:782) 3, 4, 6, 10 och 12 §§; arkivförordningen (1991:446) 6, 7, 8, 14, 16 a, 17 och 19 a §§ (SRC-LAW-05) | KI:s arkiv, gallring, arkivkontrollen, överföring och avhändande; Riksarkivet som arkivmyndighet | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Region Stockholms arkivregler: BG-plan Forskningsverksamhet 3.0 (i SRC-LAW-05), ARK 2026/112 (SRC-LAW-22), ARK 2026/92 (SRC-LAW-23) och RS 2019-0549 (SRC-LAW-24); reglementet för en regional nämnd eller styrelse (SRC-LAW-28) | Gäller inte: KI är forskningshuvudman (ägarens inriktning 2026-12-11). Raderna finns kvar i källregistret ifall en myndighet inom Region Stockholm ändå blir huvudman | primärtext finns i evidence (utom SRC-LAW-28); ej tillämpliga under KI |\n| RA-FS 1999:1 (5–8 §§ och bilaga 1 B), RA-FS 2009:1 (1 kap. 9–10 §§, 3 kap. 1, 2 och 5 §§; ändrad genom RA-FS 2026:3 från 2027-02-01) och RA-FS 2009:2 (upphävs genom RA-FS 2026:2, beslutad 2026-11-09, och upphör att gälla 2027-02-01) (SRC-LAW-25) | Gallring av forskningshandlingar; format och bevarandestrategi före drift; avtal med biträdet | RA-FS-texterna finns i evidence; EXT (W-14) |\n| KI:s dokumenthanteringsplan v1.11, Dnr 1-1132/2024 (process 4.4 och raderna 2.6 och 2.7), med blanketten \"Bevarande eller gallring av forskningsdata\" och KI:s sidor om arkivering och diarieföring av forskningshandlingar (SRC-LAW-29) | Kartläggningen av handlingstyperna, PI:s blankett, diarieföring, intyg om ansvarsfördelning, avveckling, förvaring | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Högskolelagen (1992:1434) 1 kap. 2 § första stycket 2 (SRC-LAW-20); prop. 2017/18:298 s. 48 och 54–55 | Grund enligt art. 6.3 för KI (Q-02) | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |\n| KI:s riktlinjer för forskningsdokumentation och datahantering, Dnr 1-20/2021 (SRC-GUIDE-24) | KI:s ansvar för forskningsdata och avtal om ansvar vid samarbete (§3); registeranmälan (§4.1); godkända lagringssystem (§5, §6.2) | finns i evidence, även i svensk version; EXT |\n| KI:s dataskyddspolicy (SRC-GUIDE-26); KI:s anvisningar för konsekvensbedömning avseende dataskydd, Dnr 1-282/2022, om information till den registrerade och om registeranmälan (SRC-GUIDE-27) | KI som PUA; DPIA; integritetsinformation; registeranmälan | finns i evidence; EXT |\n| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidan \"Lagra och dela filer\" (SRC-GUIDE-28) | KI:s godkända lagringssystem (PU-02); kostnad för lagring (Q-22) | finns i evidence; EXT |\n| 46elks villkor, integritetspolicy, dataskyddspolicy, GDPR-uttalande, vanliga frågor, SLA och API-dokumentation (SRC-GUIDE-29) | 46elks egen uppgift om sin roll, lagringstider och serverplats (PU-03) | finns i evidence; EXT |\n| Kammarkollegiet, Särskilt personskadeskydd, villkor 2025 och sidor (SRC-GUIDE-30); patientskadelagen (1996:799) 2 och 12 §§ (SRC-LAW-32) | Försäkring för forskningspersoner (Q-19; FH-18) | finns i evidence; EXT (W-27) |\n| Afa Försäkrings sidor för anslagsmottagare (SRC-GUIDE-31) | Delrapporter och uppföljning (Q-25; FH-19) | finns i evidence; EXT |\n| Förvaltningslagen (2017:900) 16 § (SRC-LAW-31) | Jäv hos KI; kommunallagen 6 kap. 28 § gäller inte KI (ÄG-01) | konsoliderad text finns i evidence; EXT |",
+   "why": "§9: archive statutes under KI; Region rules marked not applicable (rows kept as records); SRC-LAW-29 and the new KI, 46elks, Kammarkollegiet and Afa sources; FL 16 §."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "verifieras mot primärkälla |\n| Reglementet för den personuppgiftsansvariga nämnden eller styrelsen (SRC-LAW-28) | Grund enligt art. 6.3 | inte i underlaget |\n| Etikprövningsmyndighetens vägledning",
+   "newText": "verifieras mot primärkälla |\n| Etikprövningsmyndighetens vägledning",
+   "why": "§9: the reglemente row (SRC-LAW-28) is folded into the not-applicable Region row."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| GB-03 | Forskningshuvudman och PUA per delstudie | FH-01 | P-01, P-02, SB-01, MK-01, J-01 | Region Stockholm/SLSO, KI | G0 |",
+   "newText": "| GB-03 | KI:s skriftliga bekräftelse som forskningshuvudman och PUA per delstudie (ägarens inriktning 2026-12-11); om Region Stockholm som medelsförvaltare har någon roll i behandlingen | FH-01 | P-01, P-02, SB-01, MK-01, J-01 | KI:s behöriga företrädare | G0 |",
+   "why": "GB-03: KI for every sub-study; the Region is medelsförvaltare."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "Upphandlingsväg enligt LOU | PU-04 | P-06 | PUA | G0 |",
+   "newText": "Upphandlingsväg enligt LOU | PU-04 | P-06 | Den part som avtalar | G0 |",
+   "why": "GB-12: the contracting party decides the LOU route."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "tillgänglighetsgranskning och drift | ÄG-02 | P-12 | Ägaren och PI | G0 |",
+   "newText": "tillgänglighetsgranskning och drift; vem som betalar och avtalar med Klara Psykiatri och driften; kostnaden för lagring av arkivpaketet hos KI | ÄG-02 | P-12, P-43 | Ägaren och PI; KI:s behöriga företrädare | G0 |",
+   "why": "GB-16 (Q-22): who pays Klara; KI storage cost."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| GB-24 | Om PUA kräver drift i den egna infrastrukturen eller en anvisad plattform | PU-02 | J-24 | PUA | G0 |",
+   "newText": "| GB-24 | KI:s skriftliga godkännande av studiesystemet som lagring för forskningsdata, och vem hos KI som godkänner; eller besked om KI kräver drift i den egna infrastrukturen eller en anvisad plattform | PU-02 | J-24, P-13 | KI:s behöriga företrädare med PI | G0 |",
+   "why": "GB-24: KI-approved storage (SRC-GUIDE-24 §6.2)."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| Ansvarig och tidplan för DPIA, registerförteckning och integritetsinformation | PU-06 | — | PUA | Plan G0; undertecknat G3 |",
+   "newText": "| Ansvarig och tidplan för DPIA enligt KI:s anvisningar, KI:s registeranmälan och integritetsinformation; vem som undertecknar DPIA:n | PU-06 | — | KI:s behöriga företrädare; PI för registeranmälan | Plan G0; slutsats M-DPIA; undertecknat G3 |",
+   "why": "GB-31: DPIA under KI's instructions; registeranmälan."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "lagringstid (G2); backupleverantör (G3); avtal med 46elks enligt art. 28.3, direkt eller med vidareförda villkor och PUA:s förhandsgodkännande, eller en RDR-godkänd analys av PUA (G3); eventuell andra SMS-leverantör",
+   "newText": "lagringstid (G2); backupleverantör (G3); 46elks roll (personuppgiftsansvarig som operatör, som bolaget anger, eller biträde under ett biträdesavtal som begärs från 46elks) och avtalet, med vem som undertecknar (G3); eventuell andra SMS-leverantör",
+   "why": "GB-32: 46elks's role is a question for KI, not a processor role asserted."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "| GB-37 | Datum för samrådsbegäran och Regionarkivets diarienummer | PU-08 | P-41, K-27 | PUA:s arkivansvarig | G0 (begäran); G3 (tillstyrkan) |\n| GB-38 | Avtal om arkivansvar; namn på arkivansvarig och arkivredogörare | PU-09 | P-36, P-37 | Forskningshuvudmannen | G0 |\n| GB-39 | Registratorns namn och besked om registreringen (Q-38) | PU-10 | J-29 | PUA | G3 |\n| GB-40 | System, plats och ansvarig för förvaringen av arkivpaketet 2030 till omkring 2040 (Q-39) | PU-11 | — | PUA | G4 |\n| GB-41 | Vem som bekräftar poster i registret för designunderlag, per regelverk, med delegationsreferens | PU-13 | P-42 | PUA | G0 |",
+   "newText": "| GB-37 | Utgår (ägarens inriktning 2026-12-11; OD-2, OD-3): samrådet med Regionarkivet begärs inte. Inget att fylla i | PU-08 | — | — | — |\n| GB-38 | KI:s arkivansvarig (roll); besked om KI kräver sitt intyg om ansvarsfördelning eller ett annat avtal med Region Stockholm som medelsförvaltare; KI:s motsvarighet till arkivredogörare, om någon | PU-09 | P-36, P-37, P-43 | KI:s behöriga företrädare; KI:s arkivansvarig konsulteras | G0 |\n| GB-39 | KI:s registrator och besked om registreringen (Q-38) | PU-10 | J-29 | KI:s registrator | G3 |\n| GB-40 | Den lagring hos KI som tar emot arkivpaketet, med åtkomst, sökning, gallring vid varje frist och kostnad 2030 till omkring 2040 (Q-39) | PU-11 | — | KI:s arkivansvarig | G4 |\n| GB-41 | Vem som bekräftar poster i registret för designunderlag per regelverk, med delegationsreferens; delegationen omfattar också de särskilda gallringsbeslut som KI:s rutin lägger hos PUA och svaren i arkivkontrollen | PU-13, PU-01 | P-42, P-35 | KI:s behöriga företrädare | G0 |",
+   "why": "GB-37 retired; GB-38 to GB-41 re-based on KI."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "RDR-21), PU-06 (tidplan), PU-08 (begäran), PU-09, PU-10, PU-12 (utlåtanden beställda) och PU-13 (genomgång och leverans). Q-01, Q-02 (inklusive utfärdaren av avsiktsförklaringen), Q-03, Q-04 (drift), Q-09 (åldersspannet), Q-21, Q-22, Q-23 (principer), Q-24 (domäner registrerade och nummer beställt), Q-26, Q-27 a, Q-37 (begäran), Q-41 (utlåtande beställt).",
+   "newText": "RDR-21), PU-06 (tidplan), PU-08 (frågelistan skickad), PU-09, PU-10, PU-12 (utlåtanden beställda) och PU-13 (genomgång och leverans). Q-01, Q-02 (inklusive utfärdaren av avsiktsförklaringen), Q-03, Q-04 (drift och KI:s godkännande som lagring), Q-09 (åldersspannet), Q-21, Q-22, Q-23 (principer), Q-24 (domäner registrerade och nummer beställt), Q-26, Q-27 a, Q-41 (utlåtande beställt).",
+   "why": "§B G0: the question list replaces the samråd request; Q-37 not applicable."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "- **G3:** PU-08 (tillstyrkan), PU-10, PU-13 (de poster som pilotens funktioner vilar på är bekräftade). Q-08 (fastställt), Q-13, Q-14, Q-17 b (prospekt), Q-23 (namn), Q-27 b, Q-37 (tillstyrkan), Q-38.\n- **G4 och senare:** PU-11, PU-13 (poster för RCT:n bekräftade före G5). Q-11, Q-12, Q-16, Q-17 b (övrigt), c, d och e, Q-18 (RCT), Q-20, Q-28,",
+   "newText": "- **G3:** PU-03 (46elks roll och avtal), PU-08 (KI:s format i bevarandestrategin och kartläggningen för pilotens handlingstyper; arkivexporten visad på syntetiska data, WP16-T07), PU-10, registeranmälan för piloten (§4.1 tabell), PU-13 (de poster som pilotens funktioner vilar på är bekräftade). Q-04 (46elks), Q-08 (fastställt), Q-13, Q-14, Q-17 b (prospekt), Q-17 c (pilotens typer), Q-17 d, Q-23 (namn), Q-27 b, Q-38.\n- **G4 och senare:** PU-11, PU-13 (poster för RCT:n bekräftade före G5). Q-11, Q-12, Q-16, Q-17 b (övrigt), c (slutligt) och e, Q-18 (RCT), Q-20, Q-28,",
+   "why": "§B G3: format statement, registration and registeranmälan; tillstyrkan and Q-37 dropped."
+  },
+  {
+   "file": "docs/governance/g0-beslutsunderlag.md",
+   "oldText": "anpassade, och \"postnummer\" ersatt. |",
+   "newText": "anpassade, och \"postnummer\" ersatt. |\n| 2026-12-11 | 0.6 | KI-ombasering efter ägarens inriktning 2026-12-11 (\"Karolinska Institutet is forskningshuvudman\"; KI bekräftar vid G0, Q-02) och källorna som lades in 2026-12-11. §1: läget 2026-12-11 med KI:s källor; Region Stockholms tre arkivutkast ej tillämpliga; frågelistan till KI:s arkivansvarig. §2: G0-, M-DPIA- och G3-raderna samt listan för G2. §3: kriterierna 1, 3 (not), 11, 12, 14, 16 och 18; kriterium 15 utgår med numret kvar. §4: FH-01, FH-04, FH-06, FH-08, FH-18, FH-19 och FH-21; ÄG-01, ÄG-02 och KP-01; PU-01–PU-04, PU-06, PU-07, PU-08 (ny inriktning, ID kvar) och PU-09–PU-11; registeranmälan (PI) i tabellen i §4.1; i tabellen i §4.4 Q-17 b–e omformulerade och raden Informationsredovisning struken. §5: raderna RSK-24 och RSK-25 strukna. §6: sponsorn PI + KI, KI:s godkännande av lagringen, DPIA enligt KI:s anvisningar, registeranmälan och KI-frågelistan. §7: Q-02, Q-03, Q-04, Q-17, Q-19, Q-22, Q-25, Q-27, Q-37 (ej tillämplig), Q-38, Q-39 och Q-40. §8, §9 (SRC-LAW-29, SRC-LAW-31, SRC-LAW-32 och SRC-GUIDE-24, -26…-31; Region Stockholms regler ej tillämpliga), GB-03, GB-12, GB-16, GB-24, GB-31, GB-32, GB-37 (utgår), GB-38–GB-41 och §B. 46elks roll är en fråga för KI:s behöriga företrädare. Region Stockholm är kvar som medelsförvaltare; vem som betalar och avtalar med Klara Psykiatri, vem som undertecknar biträdesavtalet, om ett intyg om ansvarsfördelning behövs och om Afa ska informeras är öppna frågor. Inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+   "why": "History row for v0.6 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "**Version:** 0.5 (UTKAST)",
+   "newText": "**Version:** 0.6 (UTKAST)",
+   "why": "Version bump 0.5 -> 0.6 (REQ-DOC-002)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "**Datum:** 2026-12-10",
+   "newText": "**Datum:** 2026-12-11",
+   "why": "Date of the KI re-base."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "och den personuppgiftsansvarige genom behörig företrädare enligt respektive delegationsordning [ATT FYLLA",
+   "newText": "och den personuppgiftsansvarige, Karolinska Institutet (ägarens inriktning 2026-12-11; KI bekräftar vid G0), genom behörig företrädare enligt KI:s delegationsordning [ATT FYLLA",
+   "why": "Signatories: KI as forskningshuvudman and controller."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Q-23, Q-24, Q-25, Q-26, Q-27, Q-37, Q-38, Q-39, Q-41 · SRC-APP-03, SRC-APP-06, SRC-APP-07, SRC-APP-15, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-26, SRC-LAW-01, SRC-LAW-02, SRC-LAW-04, SRC-LAW-05, SRC-LAW-07, SRC-LAW-12, SRC-LAW-13, SRC-LAW-15, SRC-LAW-03, SRC-LAW-11, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20, SRC-LAW-21, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-LAW-28, SRC-GUIDE-03, SRC-GUIDE-09, SRC-GUIDE-12, SRC-GUIDE-17 · RC-10, RC-17, RC-18, RC-19, RC-20, RC-22, RC-25, RC-26 · BL-39, BL-40 · RSK-09, RSK-10, RSK-16, RSK-24, RSK-25 · W-17, W-19 · genomförandeplanen §3, §6 (G0), §7, §14 fas A · `adr/2026-12-10-study-system-architecture.md` · `governance/frågor-till-juridisk-bedömning.md` (JF-01 … JF-23) · `governance/samrådsunderlag-regionarkivet.md`,",
+   "newText": "Q-23, Q-24, Q-25, Q-26, Q-27, Q-38, Q-39, Q-41 · SRC-APP-03, SRC-APP-06, SRC-APP-07, SRC-APP-15, SRC-APP-22, SRC-APP-23, SRC-APP-24, SRC-APP-26, SRC-LAW-01, SRC-LAW-02, SRC-LAW-04, SRC-LAW-05, SRC-LAW-07, SRC-LAW-12, SRC-LAW-13, SRC-LAW-15, SRC-LAW-03, SRC-LAW-11, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20, SRC-LAW-21, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25, SRC-LAW-28, SRC-LAW-29, SRC-LAW-31, SRC-LAW-33, SRC-GUIDE-03, SRC-GUIDE-09, SRC-GUIDE-12, SRC-GUIDE-17, SRC-GUIDE-24, SRC-GUIDE-26, SRC-GUIDE-27, SRC-GUIDE-28, SRC-GUIDE-29, SRC-GUIDE-30 · RC-10, RC-17, RC-18, RC-19, RC-20, RC-22, RC-25, RC-26 · BL-39, BL-40 · RSK-09, RSK-10, RSK-16 · W-17, W-19 · genomförandeplanen §3, §6 (G0), §7, §14 fas A · `adr/2026-12-10-study-system-architecture.md` · `governance/frågor-till-juridisk-bedömning.md` (JF-01 … JF-23) · `governance/frågor-till-KI-arkivansvarig.md` · ej tillämpliga under KI: `governance/samrådsunderlag-regionarkivet.md`,",
+   "why": "Traceability line: KI-side sources cited; Q-37, RSK-24 and RSK-25 no longer cited; the Region archive drafts marked not applicable; the KI question list added."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "personuppgiftsansvarig för varje delstudie;",
+   "newText": "personuppgiftsansvarig för varje delstudie (KI, enligt ägarens inriktning 2026-12-11), och att Region Stockholm, Centrum för psykiatriforskning, är medelsförvaltare (§3.1);\n- att KI godkänner studiesystemet som lagring för forskningsdata (§5.1);",
+   "why": "§1 scope: KI, the Region as medelsförvaltare, KI-approved storage."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- vem som har arkivansvaret, och hur samråd, registrering och förvaring hanteras",
+   "newText": "- att studiehandlingarna ingår i KI:s arkiv, vem som är KI:s arkivansvarig och registrator, och hur arkivkontrollen, gallring, registrering och förvaring hanteras",
+   "why": "§1 scope: archive under KI (§3.6)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "registerförteckningen (artikel 30), etikansökningarna, sponsorns MDR-kvalificerings-PM",
+   "newText": "registerförteckningen (artikel 30), som KI för genom registeranmälan, etikansökningarna, sponsorns MDR-kvalificerings-PM",
+   "why": "§1: the Art. 30 record is kept through KI's registeranmälan (SRC-GUIDE-27)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Innehavare | Status 2026-12-10 | Avsnitt |",
+   "newText": "| Innehavare | Status 2026-12-11 | Avsnitt |",
+   "why": "Status column as of 2026-12-11."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Forskningshuvudman | Antaget: Region Stockholm (SLSO). KI om forskningen bedrivs i KI:s verksamhet. | Öppen fråga (Q-02) | §3 |\n| Personuppgiftsansvarig | Antaget: samma juridiska person som forskningshuvudmannen. Gemensamt personuppgiftsansvar (artikel 26) om både Region Stockholm och KI bestämmer ändamål och medel. | Öppen fråga (Q-02) | §3 |",
+   "newText": "| Forskningshuvudman | Karolinska Institutet (ägarens inriktning 2026-12-11) | KI bekräftar skriftligt vid G0 (Q-02; P-01) | §3 |\n| Personuppgiftsansvarig | Karolinska Institutet för varje delstudie (standardantagande). Enligt KI:s dataskyddspolicy är KI personuppgiftsansvarigt för forskningspersoner (SRC-GUIDE-26). Ett arrangemang enligt artikel 26 behövs bara om KI utser ytterligare en personuppgiftsansvarig; standard: ingen | KI bekräftar skriftligt vid G0 (Q-02; P-02, P-03) | §3 |\n| Medelsförvaltare | Region Stockholm, Centrum för psykiatriforskning (ansökan s. 3) | Fastställd i ansökan; ingen roll i behandlingen enligt standardantagandet (Q-02); öppna följdfrågor i §3.1 (P-43) | §3.1 |",
+   "why": "§2 table: forskningshuvudman and PUA rows on KI; medelsförvaltare row added (keep-as-fact)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Underbiträden | Drift, backuplagring, 46elks, Idura (om det används), extern driftsövervakare | Ingen leverantör vald eller",
+   "newText": "Underbiträden | Drift, backuplagring, Idura (om det används), extern driftsövervakare. 46elks roll är en fråga för KI (§7) | Ingen leverantör vald eller",
+   "why": "46elks is not asserted to be a sub-processor."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Dataskyddsombud | PUA:s dataskyddsombud | Konsulteras;",
+   "newText": "| Dataskyddsombud | KI:s dataskyddsombud | Konsulteras;",
+   "why": "DPO is KI's."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Arkivansvarig och arkivredogörare | PUA:s (RS 2019-0549 §1.4) | Ej utsedda (P-36, P-37) | §3.1, §3.6 |\n| Registrator | PUA:s | Registrering är en öppen fråga (Q-38) | §3.6,",
+   "newText": "| Arkivansvarig | KI:s arkivansvarig; KI:s motsvarighet till arkivredogörare bara om KI har en sådan roll. KI:s dokumenthanteringsplan handläggs av Juridiska avdelningen, Enheten arkiv och registratur (SRC-LAW-29) | Ej angiven (P-36, P-37) | §3.1, §3.6 |\n| Registrator | KI:s registrator | Registrering av studiesystemets handlingar är en öppen fråga (Q-38) | §3.6,",
+   "why": "§2 table: arkivansvarig row on KI (arkivredogörare optional); registrator is KI's."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "namngiven person verifierat). Om forskningshuvudmannen för SLSO är Region Stockholm som juridisk person är en fråga för J-01 och Q-02; lagtexten besvarar den inte. Designpanelen påpekade att tidigare",
+   "newText": "namngiven person verifierat). Ägarens inriktning 2026-12-11 är att Karolinska Institutet är forskningshuvudman; KI bekräftar det skriftligt vid G0 genom sin behöriga företrädare (Q-02; P-01). Lag (2019:504) om ansvar för god forskningssed använder samma definition och ger forskningshuvudmannen det övergripande ansvaret för att forskningen utförs i enlighet med god forskningssed (2 och 5 §§; SRC-LAW-33). Designpanelen påpekade att tidigare",
+   "why": "§3.1: KI as forskningshuvudman; lag (2019:504) 5 § (filed 2026-12-11)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **Medelsförvaltare är inte automatiskt forskningshuvudman.** Ansökan anger Region Stockholm, Centrum för psykiatriforskning, som medelsförvaltare (s. 3). Centrum för psykiatriforskning drivs enligt uppgift med delat huvudmannaskap mellan Karolinska Institutet (KI) och Stockholms läns sjukvårdsområde (SLSO) (EXT — verifieras mot primärkälla). Vem som är forskningshuvudman beror därför bland annat på PI:s anställning och i vilken verksamhet forskningen bedrivs [ATT FYLLA I: P-04].",
+   "newText": "- **Medelsförvaltaren är inte forskningshuvudman.** Ansökan anger Region Stockholm, Centrum för psykiatriforskning, som medelsförvaltare (s. 3), och det ändras inte. Centrum för psykiatriforskning drivs enligt uppgift med delat huvudmannaskap mellan Karolinska Institutet (KI) och Stockholms läns sjukvårdsområde (SLSO) (EXT — verifieras mot primärkälla). Standardantagandet är att regionen förvaltar medlen, inte har någon roll som personuppgiftsansvarig eller biträde och inte får några deltagardata (Q-02). KI ansvarar för behandlingen av forskningsdata även när projektfinansieringen är extern (SRC-GUIDE-24 §3). Öppna frågor för KI:s behöriga företrädare och PI är vem som betalar och avtalar med Klara Psykiatri och driften, vem som undertecknar biträdesavtalet och avtalet med 46elks, om KI:s intyg om ansvarsfördelning eller ett annat avtal med regionen om ansvaret för forskningsdata behövs (SRC-GUIDE-24 §3; KI:s dokumenthanteringsplan v1.11, process 4.4, SRC-LAW-29), och om Afa ska informeras (Q-03, Q-22, Q-25; JF-13, JF-15) [ATT FYLLA I: P-43]. PI:s anställning och huvudman [ATT FYLLA I: P-04].",
+   "why": "§3.1: the Region stays medelsförvaltare (application p. 3); the open questions are recorded, not decided (Q-03, Q-22, Q-25, JF-13, JF-15)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **Arkivansvar.** Enligt BG-plan Forskningsverksamhet 3.0 (ARK 2026/179) har den forskningshuvudman som anges i etikansökan som regel arkivansvaret, och inga allmänna handlingar får gallras utan stöd i en bevarande- och gallringsplan, ett tillstyrkt gallringsbeslut eller lag eller förordning (SRC-LAW-05; primärtext finns i evidence; EXT tills en namngiven person verifierat). Region Stockholms arkivregler gäller bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02). Om KI är forskningshuvudman gäller i stället Riksarkivets föreskrifter och KI:s egna beslut (SRC-LAW-25). Arkivansvaret regleras i avtal innan forskningsprojektet startar. Arkivansvarig: [ATT FYLLA I: P-36]. Arkivredogörare: [ATT FYLLA I: P-37]. Arkivmyndighet: [Regionarkivet / KI] [ATT FYLLA I: P-38].",
+   "newText": "- **Arkivansvar.** Studiehandlingarna är allmänna handlingar hos KI och ingår i KI:s arkiv (arkivlagen 3 och 4 §§; SRC-LAW-05; primärtext finns i evidence; EXT tills en namngiven person verifierat). KI får gallra dem bara enligt Riksarkivets föreskrifter eller beslut, om inte lag eller förordning har särskilda gallringsföreskrifter (arkivförordningen 14 §); för forskningshandlingar är det RA-FS 1999:1 (SRC-LAW-25). KI tillämpar reglerna genom sin dokumenthanteringsplan v1.11, process 4.4, där utgångspunkten är att en handling bevaras om inget gallringsbeslut omfattar den (SRC-LAW-29). Region Stockholms arkivregler (BG-plan Forskningsverksamhet 3.0, ARK 2026/112, ARK 2026/92 och RS 2019-0549) gäller inte. KI:s arkivansvarig: [ATT FYLLA I: P-36]. KI:s motsvarighet till arkivredogörare, om någon: [ATT FYLLA I: P-37]. Arkivmyndighet är Riksarkivet; KI är den myndighet vars arkiv handlingarna ingår i (arkivförordningen 8 §; arkivlagen 4 §) [ATT FYLLA I: P-38].",
+   "why": "§3.1: archive responsibility under arkivlagen 3–4 §§ and KI DHP v1.11; BG and reglemente lines dropped; Riksarkivet is the arkivmyndighet (P-38 correction)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "  - Varje personuppgiftsansvarig har en egen rad i `study.controller` med roll, grund för uppgiften enligt artikel 6.3, reglemente och eventuellt arrangemang enligt artikel 26 (Q-02).",
+   "newText": "  - KI har en egen rad i `study.controller` med roll och grund för uppgiften enligt artikel 6.3. Fälten för reglemente och arrangemang enligt artikel 26 används bara om en regional nämnd blir personuppgiftsansvarig respektive om KI utser ytterligare en personuppgiftsansvarig (Q-02).",
+   "why": "§3.1: one controller row for KI; reglemente and Art. 26 references nullable."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "  - För regionen är grunden hälso- och sjukvårdslagen 18 kap. 2 § (folkhälsovetenskapligt forskningsarbete, lagtextens egen formulering), jfr 2 kap. 2 § 1 dataskyddslagen (SRC-LAW-21, SRC-LAW-03; primärtext finns i evidence; EXT tills en namngiven person verifierat). För KI är den högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20; primärtext finns i evidence; EXT tills en namngiven person verifierat). Etikgodkännandet registreras vid sidan av uppgiften (prop. 2017/18:298 s. 54–55).\n  - Den nämnd eller styrelse inom regionen som är PUA, och den paragraf i dess reglemente som anger forskningsuppdraget (SRC-LAW-28): [ATT FYLLA I: P-40].",
+   "newText": "  - För KI är grunden enligt standardantagandet högskolelagen 1 kap. 2 § första stycket 2, jfr 2 kap. 2 § 1 dataskyddslagen (SRC-LAW-20, SRC-LAW-03; primärtext finns i evidence; EXT tills en namngiven person verifierat). Etikgodkännandet registreras vid sidan av uppgiften (prop. 2017/18:298 s. 48 och 54–55). KI:s behöriga företrädare bekräftar grunden, och dataskyddsombudet konsulteras. Hälso- och sjukvårdslagen 18 kap. 2 § (SRC-LAW-21) åberopas bara om regionen någon gång blir personuppgiftsansvarig.",
+   "why": "§3.1: the Art. 6(3) basis for KI (SRC-LAW-20); HSL noted as not relied on; the nämnd/reglemente line (P-40) retired."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "(`intended-purpose-statement.md`); standardantagande: forskningshuvudmannen (planen §3; GB-33): [ATT FYLLA",
+   "newText": "(`intended-purpose-statement.md`); standardantagande: KI (planen §3; GB-33): [ATT FYLLA",
+   "why": "Issuer of the intended-purpose statement: KI by default."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Personuppgiftsansvarig | Arkivmyndighet och plan (BG-plan Forskningsverksamhet 3.0, ARK 2026/179, om Region Stockholm; annars KI:s regler) |\n|---|---|---|---|---|---|\n| Fokusgrupp | Ansökan 1 | Inga deltagardata. Fokusgruppen ser endast statiska prototyper med syntetiskt innehåll i staging (planen §7.7 och G2b). | [ATT FYLLA I: P-01a] | [ATT FYLLA I: P-02a], för fokusgruppsdata som hanteras utanför systemet | [ATT FYLLA I: P-25] |\n| Pilot (cirka 20 deltagare) | Ansökan 2 | Ja, i produktion | [ATT FYLLA I: P-01b] (antaget Region Stockholm/SLSO) | [ATT FYLLA I: P-02b] | [ATT FYLLA I: P-25] |\n| RCT (160 deltagare) och intervjuer efter RCT | Ansökan 3 | Ja, i produktion. Intervjuerna ger inga data i systemet. | [ATT FYLLA I: P-01c] | [ATT FYLLA I: P-02c] | [ATT FYLLA I: P-25] |",
+   "newText": "Personuppgiftsansvarig | Arkiv och plan (KI:s dokumenthanteringsplan v1.11; Riksarkivet) |\n|---|---|---|---|---|---|\n| Fokusgrupp | Ansökan 1 | Inga deltagardata. Fokusgruppen ser endast statiska prototyper med syntetiskt innehåll i staging (planen §7.7 och G2b). | KI (ägarens inriktning) [ATT FYLLA I: P-01a] | KI (standardantagande) [ATT FYLLA I: P-02a], för fokusgruppsdata som hanteras utanför systemet, i lagring som KI har godkänt | KI:s arkiv, process 4.4 [ATT FYLLA I: P-25] |\n| Pilot (cirka 20 deltagare) | Ansökan 2 | Ja, i produktion | KI (ägarens inriktning) [ATT FYLLA I: P-01b] | KI (standardantagande) [ATT FYLLA I: P-02b] | KI:s arkiv, process 4.4 [ATT FYLLA I: P-25] |\n| RCT (160 deltagare) och intervjuer efter RCT | Ansökan 3 | Ja, i produktion. Intervjuerna ger inga data i systemet. | KI (ägarens inriktning) [ATT FYLLA I: P-01c] | KI (standardantagande) [ATT FYLLA I: P-02c] | KI:s arkiv, process 4.4 [ATT FYLLA I: P-25] |",
+   "why": "§3.2 table: header 'KI:s dokumenthanteringsplan v1.11; Riksarkivet'; rows on KI."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Konsekvensbedömning för studien med dataskyddsombudet konsulterat (RC-18; GDPR artikel 35; EXT — verifieras mot primärkälla). Registerförteckning (artikel 30). Information till deltagare i vuxen- och ungdomsversion (artikel 13–14). Anmälan av personuppgiftsincidenter",
+   "newText": "Konsekvensbedömning för studien enligt KI:s anvisningar för konsekvensbedömning avseende dataskydd (Dnr 1-282/2022; SRC-GUIDE-27): den som ansvarar för projektet svarar för att den görs, och dataskyddsombudet konsulteras (RC-18; GDPR artikel 35; EXT — verifieras mot primärkälla). Registerförteckning (artikel 30), som KI för genom att forskargruppsledaren anmäler behandlingen i KI:s registeranmälan (SRC-GUIDE-24 §4.1; SRC-GUIDE-27). Information till deltagare i vuxen- och ungdomsversion (artikel 13–14), enligt KI:s anvisningar om information till den registrerade (SRC-GUIDE-27). Anmälan av personuppgiftsincidenter",
+   "why": "§3.3 pt 3: KI's DPIA instructions, registeranmälan and information instructions (SRC-GUIDE-27)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "förhandsgodkännande av underbiträden (§7).",
+   "newText": "förhandsgodkännande av underbiträden (§7). Biträdesavtalet bevaras och diarieförs enligt KI:s dokumenthanteringsplan (process 4.4; SRC-LAW-29). Vem som undertecknar det är en öppen fråga för KI:s behöriga företrädare och PI (Q-22; JF-15); standard: KI som PUA.",
+   "why": "§3.3 pt 4: who signs the DPA stays open (Q-22, JF-15)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "**Sekretess vid utkontraktering.** Om PUA är en myndighet, vilket planen förutsätter för både Region Stockholm och KI, omfattas studiens uppgifter enligt uppgift av forskningssekretess (OSL 24 kap. 8 §; SRC-LAW-04; EXT — verifieras mot primärkälla). OSL 10 kap. 2 a § reglerar utlämnandet (endast teknisk bearbetning eller lagring för myndighetens räkning, och inte olämpligt med hänsyn till omständigheterna); lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter 4 § ger tystnadsplikt för den som deltar i tjänsteleverantörens verksamhet, och 3 § jämställer underleverantörer med tjänsteleverantören (SRC-LAW-17, SRC-LAW-18; konsoliderad text finns i evidence; EXT tills en namngiven person verifierat). Prövningen enligt OSL 10 kap. 2 a § gäller om driftuppdraget endast avser teknisk bearbetning eller teknisk lagring för myndighetens räkning och om utlämnandet inte är olämpligt. Att biträdets personal tar del av uppgifter i läsbar form som en del av det arbetet gör inte att uppdraget faller utanför bestämmelsen (prop. 2022/23:97); ett uppdrag som innehåller något utöver tekniska moment gör det (prop. 2019/20:201), och åtkomst till klartext bör bara ges i den utsträckning som är absolut nödvändig. Den verkliga risken är personal hos Klara Psykiatri som också har en roll i studien eller i vården. Klaras roll som operatör hålls därför avtalsmässigt och organisatoriskt skild från varje roll i studien eller i vården, åtkomsten till klartext begränsas till det nödvändiga, och PUA dokumenterar sin olämplighetsprövning (Q-03; RDR-21 p. 3). PUA dokumenterar en bedömning för var och en av de fyra mottagarna (driftleverantören, backupleverantören, 46elks och biträdets driftuppdrag), med stöd av ett rättsutlåtande som beställs vid G0 och ska ha kommit in före G3 (RSK-09; JF-02). Att flytta de dekrypterande kommandona (export, nyckelfil, radering, utdrag per deltagare) till PUA:s egen personal är bara en reservlösning, om utlåtandet ändå kräver det (§10). Bedömningen stöds av avtalad tystnadsplikt och tekniska åtgärder [ATT FYLLA I: P-21].",
+   "newText": "**Sekretess vid utkontraktering.** PUA är en myndighet, KI, och studiens uppgifter omfattas enligt uppgift av forskningssekretess (OSL 24 kap. 8 §; SRC-LAW-04; EXT — verifieras mot primärkälla). OSL 10 kap. 2 a § reglerar utlämnandet (endast teknisk bearbetning eller lagring för myndighetens räkning, och inte olämpligt med hänsyn till omständigheterna); lag (2020:914) om tystnadsplikt vid utkontraktering av teknisk bearbetning eller lagring av uppgifter 4 § ger tystnadsplikt för den som deltar i tjänsteleverantörens verksamhet, och 3 § jämställer underleverantörer med tjänsteleverantören (SRC-LAW-17, SRC-LAW-18; konsoliderad text finns i evidence; EXT tills en namngiven person verifierat). Prövningen enligt OSL 10 kap. 2 a § gäller om driftuppdraget endast avser teknisk bearbetning eller teknisk lagring för myndighetens räkning och om utlämnandet inte är olämpligt. Att biträdets personal tar del av uppgifter i läsbar form som en del av det arbetet gör inte att uppdraget faller utanför bestämmelsen (prop. 2022/23:97); ett uppdrag som innehåller något utöver tekniska moment gör det (prop. 2019/20:201), och åtkomst till klartext bör bara ges i den utsträckning som är absolut nödvändig. Den verkliga risken är personal hos Klara Psykiatri som också har en roll i studien eller i vården. Klaras roll som operatör hålls därför avtalsmässigt och organisatoriskt skild från varje roll i studien eller i vården, åtkomsten till klartext begränsas till det nödvändiga, och PUA dokumenterar sin olämplighetsprövning (Q-03; RDR-21 p. 3). PUA dokumenterar en bedömning för var och en av de fyra mottagarna (driftleverantören, backupleverantören, 46elks och biträdets driftuppdrag), med stöd av ett rättsutlåtande som beställs vid G0 och ska ha kommit in före G3 (RSK-09; JF-02). Att flytta de dekrypterande kommandona (export, nyckelfil, radering, utdrag per deltagare) till PUA:s egen personal är bara en reservlösning, om utlåtandet ändå kräver det (§10). Bedömningen stöds av avtalad tystnadsplikt och tekniska åtgärder [ATT FYLLA I: P-21]. Inom KI är en export till en statistiker som är anställd vid KI inte ett utlämnande mellan myndigheter, men OSL 8 kap. 2 § kan gälla mellan självständiga verksamhetsgrenar inom KI; standard: exporten behandlas som ett utlämnande efter sekretessprövning och är pseudonymiserad (JF-22 a).",
+   "why": "§3.3 pt 5: KI is the PUA authority; secrecy inside KI (JF-22 a) as a question with a default."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "verifieras mot primärkälla; JF-08) [ATT FYLLA I: P-06].",
+   "newText": "verifieras mot primärkälla; JF-08). Vem som är upphandlande myndighet beror på vem som betalar och avtalar med Klara Psykiatri och driften, KI eller Region Stockholm som medelsförvaltare (Q-22) [ATT FYLLA I: P-06].",
+   "why": "§3.3 pt 6: the contracting party decides the LOU route."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "7. **Cybersäkerhet.** Region Stockholm omfattas av cybersäkerhetslagen (2025:1506) som väsentlig verksamhetsutövare; KI bekräftar sin egen ställning, och Klara Psykiatri anger om bolaget omfattas. Säkerheten i leverantörskedjan (2 kap. 3 § p. 4) bedöms innan biträde, drift, backup och 46elks väljs (G0; Q-27 a). Lagens krav på leveranskedjan och incidentrapportering förs vidare till biträdet i studiebilagan. Biträdet underrättar PUA utan onödigt dröjsmål och högst inom 8 timmar, tills PUA:s incidentrutin anger annat, så att PUA hinner lämna sin upplysning till",
+   "newText": "7. **Cybersäkerhet.** KI bekräftar sin ställning enligt cybersäkerhetslagen (2025:1506) och sin incidentrutin (Q-27), och Klara Psykiatri anger om bolaget omfattas. Region Stockholms ställning som väsentlig verksamhetsutövare har betydelse bara om regionen avtalar med biträdet eller driften. Säkerheten i leverantörskedjan (2 kap. 3 § p. 4) bedöms innan biträde, drift, backup och 46elks väljs (G0; Q-27 a). Lagens krav på leveranskedjan och incidentrapportering förs vidare till biträdet i studiebilagan. Biträdet underrättar PUA utan onödigt dröjsmål och högst inom 8 timmar, tills PUA:s incidentrutin anger annat, så att KI, om lagen omfattar KI, hinner lämna sin upplysning till",
+   "why": "§3.3 pt 7: KI states its own NIS2 position; the Region's status only matters if it contracts."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "**Arkiv och gallring.** Gallringsbeslut, mottagande av arkivpaketet och skriftlig instruktion om radering (RDR-18; RC-19). Om en myndighet inom Region Stockholm är forskningshuvudman också samråd med Regionarkivet, gallringsframställan, registrering och informationsredovisning (§3.6; WP19-T15, WP19-T16).",
+   "newText": "**Arkiv och gallring.** Gallring enligt KI:s dokumenthanteringsplan och KI:s beslut, särskilda gallringsbeslut för typer som ingen rad i planen täcker, svaren i arkivkontrollen, mottagande av arkivpaketet, skriftlig instruktion om radering och registrering (RDR-18; RC-19; §3.6).",
+   "why": "§3.3 pt 8: KI decisions under the DHP; samråd, framställan and informationsredovisning dropped."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "andra rättigheter handläggs av PUA:s registrator (RDR-18 p. 9; SRC-LAW-19, SRC-LAW-04; EXT — verifieras mot primärkälla). Beslut om radering fattas av",
+   "newText": "andra rättigheter handläggs av KI:s registrator (RDR-18 p. 9; SRC-LAW-19, SRC-LAW-04; EXT — verifieras mot primärkälla; SRC-GUIDE-26). Beslut om radering fattas av",
+   "why": "§3.3 pt 9: data-subject requests go to KI's registrar (SRC-GUIDE-26)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Exporter och nyckelfilen tas emot på PUA:s lagringsplats (RDR-18) [ATT FYLLA I: P-25].",
+   "newText": "Exporter och nyckelfilen tas emot på KI:s lagringsplats, i lagring som KI har godkänt för forskningsdata (RDR-18; SRC-GUIDE-24 §6.2) [ATT FYLLA I: P-25].",
+   "why": "§3.3 pt 10: KI-approved storage for exports."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Delegationen ska också omfatta samråd med Regionarkivet, gallringsframställan, gallringsbeslut och leveransöverenskommelse med Regionarkivet (planen §6, G0). För dessa RDR är kolumnen för PUA:s undertecknare i RDR:ernas godkännandetabell obligatorisk, eftersom en PI:s delegation som forskningsledare normalt inte täcker sådana beslut (`regulatory-decision-records.md`, godkännandetabellen). Vem som är behörig företrädare för PUA, och referensen till delegationen, ska anges i detta PM [ATT FYLLA I: P-35]. Dataskyddsombudet konsulteras men beslutar inte (GDPR artikel 38.6 och 39; SRC-LAW-02; EXT — verifieras mot primärkälla). Bekräftelse av poster i registret för designunderlag (`../regulatory/design-basis-method.md` §6) görs av den roll som svarar för respektive regelverk; vem det är, med delegationsreferens, anges här [ATT FYLLA I: P-42].",
+   "newText": "Delegationen ska också omfatta de särskilda gallringsbeslut som KI:s rutin lägger hos PUA och svaren i arkivkontrollen (planen §6, G0, och §13). PI:s blankett \"Bevarande eller gallring av forskningsdata\" följer KI:s dokumenthanteringsplan (SRC-LAW-29). För dessa RDR är kolumnen för PUA:s undertecknare i RDR:ernas godkännandetabell obligatorisk, eftersom en PI:s delegation som forskningsledare normalt inte täcker sådana beslut (`regulatory-decision-records.md`, godkännandetabellen). Vem som är behörig företrädare för PUA, och referensen till delegationen, ska anges i detta PM [ATT FYLLA I: P-35]. Dataskyddsombudet konsulteras men beslutar inte (GDPR artikel 38.6 och 39; SRC-LAW-02; EXT — verifieras mot primärkälla). Bekräftelse av poster i registret för designunderlag (`../regulatory/design-basis-method.md` §6) görs av den roll som svarar för respektive regelverk; vem det är, med delegationsreferens, anges här [ATT FYLLA I: P-42].\n13. **Försäkring för forskningspersoner.** KI bekräftar skriftligt före G2 vilket skydd hos Kammarkollegiet som gäller för deltagarna. Enligt villkoren för Särskilt personskadeskydd 2025 omfattas försökspersoner av en samlingsförsäkring bara om avtalet anger dem; annars tecknar KI en enskild försäkring för studien (SRC-GUIDE-30; Q-19).",
+   "why": "§3.3 pt 12: delegation without samråd or leveransöverenskommelse; pt 13 records the SPS insurance confirmation (Q-19)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "### 3.4 Om både Region Stockholm och KI blir personuppgiftsansvariga\n\nArrangemanget enligt artikel 26 ska minst ange [ATT FYLLA I: P-03]:",
+   "newText": "### 3.4 Om KI utser ytterligare en personuppgiftsansvarig\n\nStandardantagandet är att KI är ensam personuppgiftsansvarig och att inget arrangemang enligt artikel 26 behövs (Q-02). Om KI ändå utser ytterligare en personuppgiftsansvarig, till exempel om regionen skulle bestämma ändamål och medel för någon del av behandlingen, ska arrangemanget enligt artikel 26 minst ange [ATT FYLLA I: P-03]:",
+   "why": "§3.4 re-scoped to 'if KI names another controller' (default none)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **Samma PUA för pilot och RCT:** en produktionsinstans, där",
+   "newText": "- **KI som PUA för både pilot och RCT (standardantagande):** en produktionsinstans, där",
+   "why": "§3.5: one instance by default."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **Olika PUA:** separata instanser, var och",
+   "newText": "- **Om piloten och RCT:n ändå får olika personuppgiftsansvariga:** separata instanser, var och",
+   "why": "§3.5: separate instances only if KI names another controller."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "### 3.6 Arkiv: samråd, registrering och förvaring\n\n- **Samråd.** Samråd med Regionarkivet krävs bara om en myndighet inom Region Stockholm är forskningshuvudman (Q-02; RS 2019-0549 avsnitt 2.1 och ARK 2026/112 avsnitt 1, SRC-LAW-24 och SRC-LAW-22, EXT). Samråd begärs vid G0, innan avtalet med driftleverantören undertecknas, och måste vara tillstyrkt innan systemet tas i bruk vid G3; produktionsinstansen innehåller inga studiehandlingar dessförinnan. Nytt samråd behövs före en ändring av lagringssätt (drift-, säkerhetskopierings- eller SMS-leverantör, byte av databasens huvudversion eller arkivexportens format), före ett myndighetsspecifikt gallringsbeslut, innan handlingar lånas ut till en annan myndighet, före byte av huvudman eller driftform och före avvecklingen vid G7, med arkivplanen inlämnad vid G4. Om KI blir forskningshuvudman gäller i stället KI:s egna regler och Riksarkivets föreskrifter (SRC-LAW-25). Underlaget finns i `governance/samrådsunderlag-regionarkivet.md`, med gallringsframställan (`governance/gallringsframställan.md`) och underlaget till informationsredovisningen (`governance/informationsredovisning-underlag.md`) (WP19-T15, WP19-T16). Regionarkivets diarienummer för samrådet: [ATT FYLLA I: P-41].\n- **Registrering.** Om studiesystemets handlingar ska registreras enligt OSL 5 kap., och om systemets liggare kan vara register, är en öppen fråga (Q-38; JF-18; RS 2019-0549 §2.6, SRC-LAW-24; primärtext finns i evidence; EXT tills en namngiven person verifierat). Standardantagandet är att forskningsprojektet är ett ärende i PUA:s diarium och att liggarna är register för de handlingstyper som registratorn godtar. Utdraget ur registret (REQ-DAT-014; IPS-rad F-31) byggs bara om registratorn godtar det.\n- **Utlån.** Om biträdets drift och lagring är ett utlån till en privat aktör enligt RS 2019-0549 §2.8, som då kräver beslut av regionfullmäktige, är en fråga till juristen (JF-17), inte en slutsats. Planens arbetsantagande är att det är teknisk bearbetning och lagring för myndighetens räkning. Blir svaret utlån planeras driften om (RSK-24).\n- **Arkiven hålls isär.**\n  - Kodförrådet `study-core` är utvecklarens arbetskopia, inte PUA:s arkiv.\n  - Undertecknade eller slutliga dokument som tillhör PUA, till exempel detta PM, RDR med underskrifter och systembeskrivningen, levereras som PDF/A vid sin grind och registreras av PUA.\n  - Klara Psykiatris driftmaterial (runbooks, driftloggar, supportärenden) hör inte till studiens arkiv.\n  - En instans per personuppgiftsansvarig håller de personuppgiftsansvarigas arkiv isär (§3.5).\n- **Förvaring 2030 till omkring 2040.** Vid G7 levereras hela arkivpaketet till myndighetens eget arkiv. Handlingar som ska bevaras lämnas därefter till Regionarkivet enligt en leveransöverenskommelse; handlingar med frist stannar hos myndigheten tills de gallras (Q-39; RDR-18 p. 8).",
+   "newText": "### 3.6 Arkiv under KI\n\n- **Arkivkontroll (OD-9).** En ändring av lagringssätt (drift-, säkerhetskopierings- eller SMS-leverantör, byte av databasens huvudversion eller arkivexportens format), av rutiner för informationshantering, av gallring, av huvudman eller av driftform tillämpas inte förrän ändringsposten (CHG) har KI:s arkivansvariges svar. Den arkivansvarige avgör om KI först samråder med Riksarkivet: innan en myndighets organisation eller arbetssätt ändras bör myndigheten samråda med arkivmyndigheten, och om verksamheten avses bli överförd till ett enskilt organ ska den samråda i god tid (arkivförordningen 6 §; SRC-LAW-05; planen §13). Innan KI upphandlar eller tar systemet i drift ser KI till att systemet medger att handlingar kan överföras till andra system och gallras (arkivförordningen 19 a §), och KI:s bevarandestrategi anger formaten före drift (RA-FS 2009:1 3 kap. 2 §; SRC-LAW-25). Arkivexporten visar överföringen och formaten på syntetiska data före G3 (WP16-T07). Samrådet med Regionarkivet och dess tillstyrkan utgår (ägarens inriktning 2026-12-11; OD-2, OD-3). Frågorna till KI:s arkivansvarig finns i `frågor-till-KI-arkivansvarig.md` (WP19-T15).\n- **Gallring.** Ingen handling gallras utan ett registrerat KI-beslut. Typer som en rad i KI:s dokumenthanteringsplan täcker följer raden; kartläggningen av studiens handlingstyper finns i RDR-18 p. 11 och bekräftas av KI:s arkivansvarig. Enligt KI:s rutin beslutar PI senast när projektet är avslutat, på KI:s blankett \"Bevarande eller gallring av forskningsdata\", om forskningsdata ska bevaras eller gallras (process 4.4). Typer som ingen rad täcker kräver ett särskilt gallringsbeslut; vem som fattar det frågas KI:s arkivansvarig. RA-FS 1999:1 undantar alltid handlingar med grundläggande uppgifter om projektets syfte, metod och resultat, och ingen gallring verkställs innan KI har prövat om handlingarna har bestående värde (6–8 §§; SRC-LAW-25). Någon gallringsframställan görs inte (SRC-LAW-29) [ATT FYLLA I: P-26].\n- **Registrering.** OSL 5 kap. gäller KI (SRC-LAW-17). Projektet diarieförs, och KI:s dokumenthanteringsplan markerar bland annat projektplaner, etikansökan och beslut, biträdesavtalet, Tillbakadragande av samtycke och begäranden om radering och registerutdrag för diarieföring (SRC-LAW-29). Enligt KI:s sida om diarieföring av forskningshandlingar ligger huvudansvaret för att lämna handlingarna till registratorn på forskaren. Om systemets liggare kan vara register för övriga typer, och när ett SMS anses ha kommit in, är en fråga för KI:s registrator (Q-38; JF-18). Standardantagandet är ett ärende per delstudie, kopplat till etikansökan, och att liggarna är register för de handlingstyper som registratorn godtar. Utdraget ur registret (REQ-DAT-014; IPS-rad F-31) byggs bara om registratorn godtar det.\n- **Biträdets lagring.** Om biträdets drift och lagring endast är teknisk bearbetning och lagring för KI:s räkning prövas inom JF-02 (iv) (§3.3 p. 5). Avtalet med biträdet ger KI tillgång till program och dokumentation, binder biträdet till de bestämmelser som gäller och ger KI och Riksarkivet rätt till kontroll (RA-FS 2009:1 1 kap. 9–10 §§; SRC-LAW-25). Om lag (2015:602) om överlämnande av allmänna handlingar för förvaring (finns inte i underlaget) eller arkivförordningen 6 § andra stycket gäller frågas KI:s arkivansvarig; standard: nej. Frågan om utlån till en privat aktör (JF-17) byggde på Region Stockholms regler och utgår.\n- **Avveckling.** Vid G7 raderas biträdets databas, låsdumpar, säkerhetskopior och kopior hos 46elks först efter KI:s kvittens och genom KI:s egen väg: ett ärende om avveckling av system med ett särskilt beslut enligt gallringsutredning (KI:s dokumenthanteringsplan 2.6 och 2.7.1; SRC-LAW-29), eller ett skriftligt besked från KI:s arkivansvarig att planens rader täcker raderingen (JF-19).\n- **Arkiven hålls isär.**\n  - Kodförrådet `study-core` är utvecklarens arbetskopia, inte KI:s arkiv.\n  - Undertecknade eller slutliga dokument som tillhör KI, till exempel detta PM, RDR med underskrifter och systembeskrivningen, levereras som PDF/A vid sin grind och registreras av KI.\n  - Klara Psykiatris driftmaterial (runbooks, driftloggar, supportärenden) hör inte till studiens arkiv.\n  - En instans per personuppgiftsansvarig håller de personuppgiftsansvarigas arkiv isär (§3.5).\n- **Förvaring 2030 till omkring 2040.** Vid G7 går hela arkivpaketet i ett steg till den lagring hos KI som KI:s arkivansvarig anvisar, med KI:s kvittens. Handlingar med frist stannar hos KI tills de gallras enligt KI:s beslut. KI anger att KI i dag inte har något elektroniskt system för arkivering av digitala forskningsdata, så mottagande lagring, åtkomst, sökning och kostnad är öppna (Q-39; RDR-18 p. 8). En eventuell senare leverans till Riksarkivet är KI:s sak (arkivförordningen 16 a och 17 §§).\n- **I praktiken slutligt.** När KI har tagit emot studiehandlingar får KI, utöver arkivmyndighetens övertagande, gallring och de fall som arkivlagen 11 § anger, avhända sig dem bara genom återlämnande eller överlämnande med stöd av lag, föreskrift från regeringen eller den myndighet som regeringen bestämmer, eller ett särskilt beslut av regeringen (arkivlagen 12 §). Lån till andra myndigheter för tjänsteändamål är tillåtna (arkivförordningen 7 §; SRC-LAW-05). KI:s skriftliga bekräftelse behövs därför innan den första studiehandlingen finns, även fokusgruppens material (JF-22 b).",
+   "why": "§3.6 rewritten as 'Arkiv under KI': the archive check (OD-9), gallring with the PI's form and särskilt beslut, registration with KI's registrator and the DHP Diarieföring rows, processor storage (JF-02 (iv); RA-FS 2009:1 1 kap. 9–10 §§), decommissioning (DHP 2.6, 2.7.1), one-step handover (Q-39), arkivlagen 12 §."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "ska informeras om systembytet (Q-25, RDR-22 p. 3).",
+   "newText": "ska informeras om systembytet och om att KI är forskningshuvudman medan Region Stockholm är medelsförvaltare (Q-25, RDR-22 p. 3; JF-13);\n  - anmälan av behandlingen i KI:s registeranmälan före varje delstudies första behandling av personuppgifter, som forskargruppsledare enligt KI:s instruktioner (SRC-GUIDE-24 §4.1; SRC-GUIDE-27);\n  - KI:s blankett \"Bevarande eller gallring av forskningsdata\", undertecknad senast när projektet är avslutat (KI:s dokumenthanteringsplan, process 4.4; SRC-LAW-29).",
+   "why": "§4: the PI's KI items (Afa notice question, registeranmälan, KI's gallring form)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **Alternativ som hålls öppet.** Drift i Region Stockholms eller KI:s egen infrastruktur. Då ändras biträdeskedjan, och",
+   "newText": "- **Lagring som KI har godkänt.** KI:s riktlinjer kräver att forskningsdata lagras i system som KI har godkänt (SRC-GUIDE-24 §5, §6.2), och KI:s godkända lagringssystem anges på sidan \"Lagra och dela filer\" (SRC-GUIDE-28). Standardantagandet är att KI godkänner det biträdesdrivna studiesystemet skriftligt för denna studie vid G0 och att godkännandet förs in här; inget krav på drift hos KI (G0-underlaget PU-02) [ATT FYLLA I: P-13].\n- **Alternativ som hålls öppet.** Drift i KI:s egen infrastruktur eller på en plattform som KI anvisar. Då ändras biträdeskedjan, och",
+   "why": "§5.1: KI-hosted or KI-approved storage (SRC-GUIDE-24 §6.2; KI page 'Lagra och dela filer')."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- levererar arkivpaketet i format som är godkända enligt ARK 2026/92, raderar data på PUA:s skriftliga instruktion och upprättar ett destruktionsprotokoll (RDR-18 p. 8; JF-19);",
+   "newText": "- levererar arkivpaketet i de format som KI anger i sin bevarandestrategi, och tills KI:s arkivansvarig har bekräftat dem i de strikta standardformaten utan JSON eller Markdown (RDR-18 p. 8); raderar data först efter KI:s kvittens och på KI:s beslut, och upprättar ett destruktionsprotokoll (JF-19);",
+   "why": "§5.2: formats per KI; deletion only on KI's decision."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "sin upplysning till FRA:s CSIRT. Fristen är ett avtalsvillkor",
+   "newText": "sin upplysning till FRA:s CSIRT, om cybersäkerhetslagen omfattar KI (Q-27). Fristen är ett avtalsvillkor",
+   "why": "§5.2: the CSIRT notice applies only if KI is in scope (Q-27)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "ägaren och Klara Psykiatri, enligt forskningshuvudmannens rutiner och de krav som gäller för publicering (ICMJE) [ATT FYLLA I: P-10].",
+   "newText": "ägaren och Klara Psykiatri, enligt KI:s rutiner och de krav som gäller för publicering (ICMJE); för den som för KI:s räkning tar del i handläggningen av ett ärende gäller förvaltningslagen 16 § om jäv (SRC-LAW-31) [ATT FYLLA I: P-10].",
+   "why": "§6.2: jäv at KI under förvaltningslagen 16 § (filed 2026-12-11)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Plats och krav | Status 2026-12-10 | Behövs senast |",
+   "newText": "Plats och krav | Status 2026-12-11 | Behövs senast |",
+   "why": "§7 table status column as of 2026-12-11."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "drift-, backup- eller SMS-leverantör kräver nytt samråd med Regionarkivet, om en myndighet inom Region Stockholm är forskningshuvudman (§3.6).",
+   "newText": "drift-, backup- eller SMS-leverantör går genom arkivkontrollen: KI:s arkivansvarig svarar i ändringsposten innan bytet tillämpas (§3.6).",
+   "why": "§7: provider change goes through the archive check under KI."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "(utredarens läsning; SRC-LAW-12) | Behandlingsplats bekräftas i avtalet [ATT FYLLA I: P-15] | Avtal enligt artikel 28.3 krävs (RDR-21 p. 2; se nedan). Begärt 2026-03-09, inget svar (BL-39). Utgående länk- och feedbackmeddelanden skickas med `dontlog=message`. Inkommande SMS lagras sannolikt i kontohistoriken (ej verifierat, RDR-21 p. 8). Ett eget studiekonto (Q-24). | Undertecknat avtal före G3 |",
+   "newText": "(utredarens läsning; SRC-LAW-12). 46elks anger själv att trafikuppgifter sparas 60 dagar för bolagets åtaganden som registrerad operatör enligt LEK och PTS riktlinjer, att kontohistoriken sparas 90 dagar som standard och kan kortas eller stängas av, och att felsökningsloggar raderas efter 14 dagar (SRC-GUIDE-29) | 46elks anger att servrarna är bolagets egna och står i Sverige (SRC-GUIDE-29); bekräftas i avtalet [ATT FYLLA I: P-15] | Rollen är en fråga för KI:s behöriga företrädare (se nedan; RDR-21 p. 2). Donatorsystemets begäran om biträdesavtal 2026-03-09 besvarades aldrig (BL-39). Utgående länk- och feedbackmeddelanden skickas med `dontlog=message`. Inkommande SMS ligger i kontohistoriken så länge historikinställningen tillåter; standard är ett eget studiekonto (Q-24) med historiken avslagen eller inställd på kortast möjliga tid (RDR-21 p. 8). | Rollen beslutad och avtalet undertecknat före G3 |",
+   "why": "§7 table, 46elks row: its own retention and location statements (SRC-GUIDE-29); the role is a question for KI; protections kept."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "**46elks.** Eftersom 46elks behandlar meddelandeinnehåll och lagrar inkommande SMS för studiens räkning är 46elks biträde eller underbiträde, och ett avtal som uppfyller artikel 28.3 är obligatoriskt; 46elks standardvillkor duger bara om de innehåller de klausulerna (RDR-21 p. 2; SRC-LAW-02; EXT — verifieras mot primärkälla). Tecknar Klara Psykiatri avtalet krävs vidareförda villkor enligt artikel 28.4 och PUA:s skriftliga förhandsgodkännande enligt artikel 28.2; tecknar PUA avtalet krävs ett direkt avtal enligt artikel 28. Ett alternativ tillåts bara i form av en RDR-godkänd analys från PUA om att 46elks är självständigt personuppgiftsansvarig, till exempel som operatör enligt lagen (2022:482) om elektronisk kommunikation, för namngivna kategorier av uppgifter. Analysen måste uttryckligen omfatta lagrade inkommande SMS. Ett adaptergränssnitt gör det",
+   "newText": "**46elks.** 46elks överför studiens SMS och lämnar inkommande SMS till studiesystemet. Vilken roll bolaget har enligt GDPR är en fråga för KI:s behöriga företrädare, inte en slutsats i detta PM (Q-04; RDR-21 p. 2). 46elks anger offentligt att bolaget som registrerad teleoperatör är personuppgiftsansvarigt, att ePrivacy-direktivet, LEK och PTS regler i stället för GDPR är grunden för skyddet av personuppgifter i tjänsten (med hänvisning till GDPR artikel 95), att de allmänna villkoren tillsammans med LEK och PTS regler ersätter ett separat avtal, och att bolaget ska anges som personuppgiftsansvarigt. Villkoren talar samtidigt om behandling av personuppgifter för kundens räkning. Bolaget publicerar inget biträdesavtal, men enligt dess llms.txt kan ett undertecknat biträdesavtal lämnas på begäran (SRC-GUIDE-29; EXT). KI:s behöriga företrädare väljer senast G3, med dataskyddsombudet konsulterat, och för in valet här och i underlaget till registerförteckningen:\n\n- (a) 46elks som självständigt personuppgiftsansvarig i operatörsrollen, med en analys som uttryckligen omfattar kontohistoriken och lagrade inkommande SMS; eller\n- (b) ett biträdesavtal som begärs från 46elks, så att ett avtal enligt artikel 28.3 täcker lagringen utöver själva överföringen. Tecknar Klara Psykiatri avtalet krävs vidareförda villkor enligt artikel 28.4 och PUA:s skriftliga förhandsgodkännande enligt artikel 28.2; tecknar KI avtalet krävs ett direkt avtal enligt artikel 28.\n\nVem som undertecknar avtalet med 46elks är öppet (Q-22). Oavsett roll gäller planens skydd: ett eget studiekonto, `dontlog=message` för länk- och feedbackmeddelanden, kontohistoriken avslagen eller inställd på den kortaste tid som avstämningen behöver (RDR-03) före det första SMS:et till en deltagare, och kopior hos 46elks raderade när studiesystemet har lagrat dem, i den mån tjänsten tillåter det (RDR-21 p. 8). Ett adaptergränssnitt gör det",
+   "why": "§7: 46elks's public controller position recorded (SRC-GUIDE-29); its role is a question for KI's authorised representative (controller as operator, or a DPA requested from 46elks); dontlog, history off or shortest, deletion after storage kept as default."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "(`registrator`)** finns bara om PUA:s registrator godtar systemets",
+   "newText": "(`registrator`)** finns bara om KI:s registrator godtar systemets",
+   "why": "§9: registrator is KI's."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "- **PUA:s arkivansvarig och arkivredogörare** har ingen roll i systemet. De begär samråd, tar emot arkivpaketet och för PUA:s informationsredovisning (§3.1, §3.6) [ATT FYLLA",
+   "newText": "- **KI:s arkivansvarig** har ingen roll i systemet. Den arkivansvarige svarar i arkivkontrollen i varje ändringspost som rör lagring, rutiner, gallring, format, huvudman eller driftform, bekräftar kartläggningen mot KI:s dokumenthanteringsplan och formaten, och anvisar den lagring hos KI som tar emot arkivpaketet. KI:s arkivarie för in bevarade forskningsdata i KI:s arkivredovisning (§3.1, §3.6) [ATT FYLLA",
+   "why": "§9: arkivansvarig duties under KI; no samråd, no informationsredovisning."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Operatör | Endast med hänvisning till PUA:s gallringsbeslut, tillstyrkt efter samråd med Regionarkivet där det krävs, och till kartan över bevarande (REQ-DAT-015); torrkörning först (RDR-18 p. 7). Operatören verkställer inom den tid som bilagan till biträdesavtalet anger, och resultatet visas för PUA (Q-17 e). |",
+   "newText": "Operatör | Endast med hänvisning till ett registrerat KI-beslut (en rad i KI:s dokumenthanteringsplan, PI:s undertecknade KI-blankett eller ett särskilt gallringsbeslut) och till kartan över bevarande (REQ-DAT-015); torrkörning först (RDR-18 p. 7). Operatören verkställer inom den tid som bilagan till biträdesavtalet anger, och resultatet visas för KI (Q-17 e). |",
+   "why": "§10 `retention apply`: KI decision instead of tillstyrkt samråd."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| F6 | `studyctl` → forskningshuvudmannens arkiv (vid avslut, G7) | Arkivpaket: ett fullständigt, dekrypterat utdrag av databasen med SHA-256, kodbok, export av revisionsloggen, samtyckesdokument i PDF/A med de godkända texterna (REQ-DAT-016), godkännanden, protokollversioner, releasemanifest, innehåll, källkodstagg, avvikelse- och skadeposter, valideringsrapporter, regulatoriska dokument vid taggen, schemadokument (REQ-DOC-009), kartan över bevarande (REQ-DAT-015), webbarkiveringar av de publika sidorna (REQ-OPS-013) och incident- och avbrottsloggen (REQ-OPS-014) (RDR-18 p. 8). Ingen fältkrypterad dump ingår; vill PUA bevara en dump måste biträdesavtalet reglera deposition av huvudnyckeln och datanycklarna hos PUA:s arkiv. Låsdumparna (RDR-18 p. 6) är enbart biträdets integritetsbevis och arkiveras inte. | Levereras dekrypterat i format som är godkända enligt ARK 2026/92 (SRC-LAW-23; primärtext finns i evidence; EXT tills en namngiven person verifierat): XML med ett schema som Regionarkivet eller samrådet godkänt, eller CSV i UTF-8 med lodstreck som avgränsare; PDF/A; UTF-8-text; WARC eller WACZ för webbarkivering. Inte JSON eller Markdown. Koder anges i klartext, och ursprungliga tidsstämplar behålls. Leveransen sker i två steg: först till myndighetens eget arkiv, därefter handlingar som ska bevaras till Regionarkivet (Q-39). Checksummemanifest och säker kanal. Därefter PUA:s kvittens, radering på skriftlig instruktion och destruktionsprotokoll (JF-19).",
+   "newText": "| F6 | `studyctl` → KI:s arkiv (vid avslut, G7) | Arkivpaket: ett fullständigt, dekrypterat utdrag av databasen med SHA-256, kodbok, export av revisionsloggen, samtyckesdokument i PDF/A med de godkända texterna (REQ-DAT-016), godkännanden, protokollversioner, releasemanifest, innehåll, källkodstagg, avvikelse- och skadeposter, valideringsrapporter, regulatoriska dokument vid taggen, schemadokument (REQ-DOC-009), kartan över bevarande (REQ-DAT-015), webbarkiveringar av de publika sidorna (REQ-OPS-013) och incident- och avbrottsloggen (REQ-OPS-014) (RDR-18 p. 8). Ingen fältkrypterad dump ingår; vill PUA bevara en dump måste biträdesavtalet reglera deposition av huvudnyckeln och datanycklarna hos PUA:s arkiv. Låsdumparna (RDR-18 p. 6) är enbart biträdets integritetsbevis och arkiveras inte. | Levereras dekrypterat i de format som KI anger i sin bevarandestrategi (RA-FS 2009:1 3 kap. 2 §; SRC-LAW-25). Tills KI:s arkivansvarig har bekräftat dem gäller de strikta standardformaten: XML med schema eller CSV i UTF-8 med lodstreck som avgränsare; PDF/A; UTF-8-text; WARC eller WACZ för webbarkivering. Inte JSON eller Markdown. Koder anges i klartext, och ursprungliga tidsstämplar behålls. Leveransen sker i ett steg, till den lagring hos KI som KI:s arkivansvarig anvisar (Q-39). Checksummemanifest och säker kanal. PI:s undertecknade KI-blankett \"Bevarande eller gallring av forskningsdata\" följer med paketet. Därefter KI:s kvittens, radering hos biträdet först genom KI:s väg för avveckling (KI:s dokumenthanteringsplan 2.6 och 2.7.1; SRC-LAW-29) och destruktionsprotokoll (JF-19).",
+   "why": "§11.2 F6: KI's formats (strict defaults until confirmed), one-step handover to KI storage, KI's decommissioning route."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": " | 46elks AB (underbiträde)   |   SMS   | Deltagarens telefon",
+   "newText": " | 46elks AB (roll: Q-04)     |   SMS   | Deltagarens telefon",
+   "why": "Diagram: 46elks is no longer labelled a sub-processor; its role is Q-04."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Arkivlagen (1990:782) 6 § 5 och 10 §; arkivförordningen (1991:446) 14 §; BG-plan Forskningsverksamhet 3.0, ARK 2026/179; RS 2019-0549 §2.7 (SRC-LAW-05, SRC-LAW-24) | Arkivansvar, gallring och bevarande | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Regionarkivet: Regler för informationshantering och arkivering i IT-system/applikationer, ARK 2026/112 (SRC-LAW-22) | Samråd innan systemet tas i bruk; regler för it-system | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Regionarkivet: Framställning och överlämnande av elektroniska handlingar till Regionarkivet, ARK 2026/92 (SRC-LAW-23) | Arkivformat och leverans | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Region Stockholm: Riktlinje informationshantering och arkiv, RS 2019-0549 (SRC-LAW-24) | Samråd, registrering, utlån, arkivansvarig och arkivredogörare | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| RA-FS 1999:1 (6 §: handlingar med grundläggande uppgifter om syfte, metod och resultat undantas alltid från gallring; 8 §: myndighetens tillämpningsbeslut), RA-FS 2009:1 (ändrad genom RA-FS 2026:3 från 2027-02-01) och RA-FS 2009:2 (upphävs genom RA-FS 2026:2, beslutad 2026-11-09, och upphör att gälla 2027-02-01); KI:s dokumenthanteringsplan (SRC-LAW-25) | Arkivregler om KI är forskningshuvudman | RA-FS-texterna finns i evidence (RA-FS 1999:1 och 2002:1 är bildskannade); KI:s dokumenthanteringsplan finns inte i underlaget; EXT (W-14) |",
+   "newText": "| Arkivlagen (1990:782) 3, 4, 6, 10 och 12 §§; arkivförordningen (1991:446) 6, 7, 8, 14, 16 a, 17 och 19 a §§ (SRC-LAW-05) | KI:s arkiv, gallring, arkivkontrollen, överföring och avhändande; Riksarkivet som arkivmyndighet | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| Region Stockholms arkivregler: BG-plan Forskningsverksamhet 3.0 (i SRC-LAW-05), ARK 2026/112 (SRC-LAW-22), ARK 2026/92 (SRC-LAW-23) och RS 2019-0549 (SRC-LAW-24); reglementet för en regional nämnd eller styrelse (SRC-LAW-28) | Gäller inte: KI är forskningshuvudman (ägarens inriktning 2026-12-11). Raderna finns kvar i källregistret ifall en myndighet inom Region Stockholm ändå blir huvudman | primärtext finns i evidence (utom SRC-LAW-28); ej tillämpliga under KI |\n| RA-FS 1999:1 (5–8 §§ och bilaga 1 B: KI bestämmer fristerna, handlingar med grundläggande uppgifter om syfte, metod och resultat undantas alltid från gallring, och ingen gallring verkställs innan bestående värde har prövats), RA-FS 2009:1 (1 kap. 9–10 §§, 3 kap. 1, 2 och 5 §§; ändrad genom RA-FS 2026:3 från 2027-02-01) och RA-FS 2009:2 (upphävs genom RA-FS 2026:2, beslutad 2026-11-09, och upphör att gälla 2027-02-01) (SRC-LAW-25) | Gallring av forskningshandlingar; format och bevarandestrategi före drift; avtal med biträdet | RA-FS-texterna finns i evidence (RA-FS 1999:1 och 2002:1 är bildskannade); EXT (W-14) |\n| KI:s dokumenthanteringsplan v1.11, Dnr 1-1132/2024 (process 4.4 och raderna 2.6 och 2.7), med blanketten \"Bevarande eller gallring av forskningsdata\" och KI:s sidor om arkivering och diarieföring av forskningshandlingar (SRC-LAW-29) | Gallring och bevarande per handlingstyp, PI:s blankett, diarieföring, intyg om ansvarsfördelning, avveckling, förvaring | primärtext finns i evidence; EXT tills en namngiven person verifierat |\n| KI:s riktlinjer för forskningsdokumentation och datahantering, Dnr 1-20/2021 (SRC-GUIDE-24) | KI:s ansvar för forskningsdata och avtal om ansvar vid samarbete (§3); registeranmälan (§4.1); godkända lagringssystem (§5, §6.2) | finns i evidence, även i svensk version; EXT |\n| KI:s dataskyddspolicy (SRC-GUIDE-26); KI:s anvisningar för konsekvensbedömning avseende dataskydd, Dnr 1-282/2022, om information till den registrerade och om registeranmälan (SRC-GUIDE-27) | KI som personuppgiftsansvarig; registrator för begäranden; DPIA; information; registeranmälan | finns i evidence; EXT |\n| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidan \"Lagra och dela filer\" (SRC-GUIDE-28) | KI:s godkända lagringssystem (§5.1) | finns i evidence; EXT |\n| 46elks villkor, integritetspolicy, dataskyddspolicy, GDPR-uttalande, vanliga frågor, SLA och API-dokumentation (SRC-GUIDE-29) | 46elks egen uppgift om sin roll, lagringstider och serverplats (§7) | finns i evidence; EXT |\n| Kammarkollegiet, Särskilt personskadeskydd, villkor 2025 och sidor (SRC-GUIDE-30) | Försäkring för forskningspersoner (§3.3 p. 13) | finns i evidence; EXT (W-27) |\n| Lag (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning, 2 och 5 §§ (SRC-LAW-33) | Forskningshuvudmannens övergripande ansvar för god forskningssed | konsoliderad text finns i evidence; EXT |\n| Förvaltningslagen (2017:900) 16 § (SRC-LAW-31) | Jäv hos KI; kommunallagen 6 kap. 28 § gäller inte KI (§6.2) | konsoliderad text finns i evidence; EXT |",
+   "why": "§13: archive statutes under KI; Region rules marked not applicable (rows kept as records); SRC-LAW-29, -31, -33 and SRC-GUIDE-24, -26…-30 added."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (SRC-LAW-21); högskolelagen (1992:1434) 1 kap. 2 § första stycket 2 (SRC-LAW-20); prop. 2017/18:298 s. 43, 47–49 och 54–55 | Grund enligt artikel 6.3 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |\n| Reglementet för den personuppgiftsansvariga nämnden eller styrelsen (SRC-LAW-28) | Forskningsuppdraget som stöd för grunden | inte i underlaget |",
+   "newText": "| Högskolelagen (1992:1434) 1 kap. 2 § första stycket 2 (SRC-LAW-20); prop. 2017/18:298 s. 43, 47–49 och 54–55; hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (SRC-LAW-21), som åberopas bara om regionen blir personuppgiftsansvarig | Grund enligt artikel 6.3 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |",
+   "why": "§13: the Art. 6(3) basis is högskolelagen for KI; HSL noted as not relied on; the reglemente row is folded into the not-applicable Region row."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "Utvecklingsverktyget fyller aldrig i dem. Om pilot och RCT har samma forskningshuvudman och personuppgiftsansvarig räcker en rad för den rollen. Forskningshuvudmannens och PUA:s rader undertecknas av en behörig företrädare enligt respektive delegationsordning (§3.3 p. 12).",
+   "newText": "Utvecklingsverktyget fyller aldrig i dem. KI:s rad som forskningshuvudman och personuppgiftsansvarig undertecknas av KI:s behöriga företrädare enligt KI:s delegationsordning (§3.3 p. 12).",
+   "why": "§14: one KI signature row."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| Forskningshuvudman, pilot | [ATT FYLLA I: P-01b] | [ATT FYLLA I: P-35, behörig företrädare] | | |\n| Forskningshuvudman, RCT (om annan än för piloten) | [ATT FYLLA I: P-01c] | [ATT FYLLA I: P-35, behörig företrädare] | | |\n| Personuppgiftsansvarig, om annan än forskningshuvudmannen, eller andra parten vid gemensamt ansvar | [ATT FYLLA I: P-02, P-03] | [ATT FYLLA I: P-35, behörig",
+   "newText": "| Forskningshuvudman och personuppgiftsansvarig, alla delstudier | Karolinska Institutet (ägarens inriktning 2026-12-11) [ATT FYLLA I: P-01, P-02] | [ATT FYLLA I: P-35, behörig företrädare] | | |\n| Ytterligare personuppgiftsansvarig, om KI utser en (§3.4) | [ATT FYLLA I: P-03] | [ATT FYLLA I: P-35, behörig",
+   "why": "§14 signature rows on KI."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| P-01 | Forskningshuvudman per delstudie: a) fokusgrupp, b) pilot, c) RCT | Q-02 | Region Stockholm/SLSO och KI | G0 |\n| P-02 | Personuppgiftsansvarig per delstudie: a) fokusgrupp, b) pilot, c) RCT | Q-02 | Samma | G0 |\n| P-03 | Arrangemang enligt artikel 26, om både Region Stockholm och KI är personuppgiftsansvariga (innehåll enligt §3.4) | Q-02 | Parterna | G0 |",
+   "newText": "| P-01 | KI:s skriftliga bekräftelse som forskningshuvudman per delstudie (ägarens inriktning 2026-12-11): a) fokusgrupp, b) pilot, c) RCT | Q-02 | KI:s behöriga företrädare | G0, före den första studiehandlingen |\n| P-02 | KI:s skriftliga bekräftelse som personuppgiftsansvarig per delstudie: a) fokusgrupp, b) pilot, c) RCT; om Region Stockholm som medelsförvaltare har någon roll i behandlingen (standard: nej) | Q-02 | KI:s behöriga företrädare | G0 |\n| P-03 | Arrangemang enligt artikel 26, bara om KI utser ytterligare en personuppgiftsansvarig (innehåll enligt §3.4); standard: inget | Q-02 | KI:s behöriga företrädare | G0 |",
+   "why": "P-01, P-02: KI (owner direction; KI confirms). P-03: Art. 26 only if KI names another controller; default none."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "LOU för biträde och drift | Q-03; RDR-21 p. 5 | PUA | G0 |",
+   "newText": "LOU för biträde och drift | Q-03, Q-22; RDR-21 p. 5 | Den part som avtalar | G0 |",
+   "why": "P-06: the contracting party decides the LOU route."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "egen VM eller hanterad EU-tjänst; eventuell drift hos Region Stockholm eller KI | Q-04, Q-26; BL-40 | PUA och biträdet | G0 |",
+   "newText": "egen VM eller hanterad EU-tjänst; KI:s skriftliga godkännande av studiesystemet som lagring för forskningsdata, och vem hos KI som godkänner, eller drift hos KI eller på en plattform som KI anvisar (SRC-GUIDE-24 §6.2; SRC-GUIDE-28) | Q-04, Q-26; BL-40 | KI som PUA med PI, och biträdet | G0 |",
+   "why": "P-13: KI-hosted or KI-approved storage (SRC-GUIDE-24 §6.2)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| P-15 | Avtal enligt artikel 28.3 med 46elks, direkt med PUA eller via biträdet med vidareförda villkor (artikel 28.4) och PUA:s förhandsgodkännande (artikel 28.2); alternativt en RDR-godkänd analys från PUA om att 46elks är självständigt personuppgiftsansvarig för namngivna uppgifter, inklusive lagrade inkommande SMS; behandlingsplats; eventuell andra SMS-leverantör | Q-04; BL-39; RDR-21 p. 2; JF-16 | PUA och biträdet | G3 |",
+   "newText": "| P-15 | 46elks roll, beslutad av KI:s behöriga företrädare med dataskyddsombudet konsulterat: (a) självständigt personuppgiftsansvarig som operatör, som 46elks själv anger, med en analys som omfattar kontohistoriken och lagrade inkommande SMS, eller (b) biträde under ett biträdesavtal som begärs från 46elks, direkt med KI eller via biträdet med vidareförda villkor (artikel 28.4) och KI:s förhandsgodkännande (artikel 28.2); vem som undertecknar avtalet; historikinställning; behandlingsplats; eventuell andra SMS-leverantör | Q-04, Q-22; BL-39; RDR-21 p. 2 och 8; JF-16; SRC-GUIDE-29 | KI:s behöriga företrädare och biträdet | G3 |",
+   "why": "P-15: 46elks's role is a question for KI's authorised representative; no processor role asserted."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "handlingar i studiesystemet, om utlån och registrering och om dataskyddslagen 4 kap. 3 §; ägare av rutinen för orosanmälan | Planen G0; RDR-10 p. 5; RDR-15 p. 5; RDR-21 p. 3; Q-09, Q-38, Q-41; JF-02, JF-03, JF-04, JF-06, JF-17, JF-18, JF-23 | Forskningshuvudmannen",
+   "newText": "handlingar i studiesystemet, om registrering och om dataskyddslagen 4 kap. 3 §; ägare av rutinen för orosanmälan | Planen G0; RDR-10 p. 5; RDR-15 p. 5; RDR-21 p. 3; Q-09, Q-38, Q-41; JF-02, JF-03, JF-04, JF-06, JF-18, JF-23 | Forskningshuvudmannen",
+   "why": "P-21: utlån (JF-17) dropped."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| P-25 | PUA:s lagringsplats och mottagarnyckel för exporter; säker kanal för arkivpaketet; arkivmyndighet och arkivformat | Q-17; RDR-18 | PUA | Lagring G3; arkivformat G4 |\n| P-26 | Gallringsbeslut efter gallringsframställan (`governance/gallringsframställan.md`) | Q-17; RDR-18 p. 7 | PUA | G3 (personer som aldrig deltar); G4 (övrigt) |",
+   "newText": "| P-25 | KI:s lagringsplats och mottagarnyckel för exporter, i lagring som KI har godkänt; säker kanal och den lagring hos KI som tar emot arkivpaketet; arkivformat enligt KI:s bevarandestrategi (KI:s dokumenthanteringsplan v1.11; Riksarkivets föreskrifter) | Q-17, Q-39; RDR-18 | KI som PUA; KI:s arkivansvarig för format och mottagande lagring | Lagring G3; format för pilotens typer G3, slutligt G4; mottagande lagring G4 |\n| P-26 | KI:s gallringsbeslut: raderna i KI:s dokumenthanteringsplan enligt RDR-18 p. 11, PI:s undertecknade KI-blankett \"Bevarande eller gallring av forskningsdata\" när projektet är avslutat, och särskilda gallringsbeslut för typer som ingen rad täcker; ingen gallringsframställan | Q-17, Q-40; RDR-18 p. 7 och 11 | KI:s arkivansvarig; PI för blanketten | G3 (personer som aldrig deltar); G4 (övrigt); G7 (blanketten) |",
+   "why": "P-25: KI DHP v1.11 / Riksarkivet. P-26: KI decisions (DHP rows; the PI's form; särskilt beslut); no framställan."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| P-35 | Behörig företrädare för forskningshuvudmannen och PUA enligt respektive delegationsordning, och referens till delegationen, för underskrift av detta PM, av RDR-11, RDR-15, RDR-18 och RDR-21 och av arkivbesluten (samråd, gallringsframställan, gallringsbeslut, leveransöverenskommelse) | RDR:ernas godkännandetabell; Q-02; JF-15 | Forskningshuvudmannen och PUA | G0 |\n| P-36 | PUA:s arkivansvarig | §3.1; BG-plan Forskningsverksamhet 3.0 avsnitt 5; RS 2019-0549 §1.4 | Forskningshuvudmannen | G0 |\n| P-37 | PUA:s arkivredogörare | §3.1; RS 2019-0549 §1.4 | Forskningshuvudmannen | G0 |\n| P-38 | Arkivmyndighet: Regionarkivet eller KI | §3.1; Q-02 | Forskningshuvudmannen | G0 |",
+   "newText": "| P-35 | KI:s behöriga företrädare enligt KI:s delegationsordning, och referens till delegationen, för underskrift av detta PM, av RDR-11, RDR-15, RDR-18 och RDR-21, av de särskilda gallringsbeslut som KI:s rutin lägger hos PUA och av svaren i arkivkontrollen | RDR:ernas godkännandetabell; Q-02; JF-15 | KI | G0 |\n| P-36 | KI:s arkivansvarig (roll och kontaktväg) | §3.1, §3.6; OD-9 | KI | G0 |\n| P-37 | KI:s motsvarighet till arkivredogörare, om KI har en sådan roll (frivilligt) | §3.1 | KI | G0 |\n| P-38 | Bekräftelse att Riksarkivet är arkivmyndighet och att studiehandlingarna ingår i KI:s arkiv (arkivförordningen 8 §; arkivlagen 3 och 4 §§) | §3.1 | KI:s arkivansvarig | G0 |",
+   "why": "P-35: delegation without samråd or leveransöverenskommelse. P-36: KI's arkivansvarig. P-37: optional. P-38: Riksarkivet is the arkivmyndighet; KI is the authority whose archive the records form."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "| P-40 | Den nämnd eller styrelse inom regionen som är PUA, och paragrafen i dess reglemente som anger forskningsuppdraget | §3.1; Q-02; SRC-LAW-28 | Region Stockholm | G0 |\n| P-41 | Datum för samrådsbegäran och Regionarkivets diarienummer | §3.6; Q-37 | PUA:s arkivansvarig | G0 (begäran); G3 (tillstyrkan) |",
+   "newText": "| P-40 | Utgår (ägarens inriktning 2026-12-11): fältet gällde en nämnd eller styrelse inom Region Stockholm som personuppgiftsansvarig och dess reglemente (SRC-LAW-28) | — | — | — |\n| P-41 | Utgår (ägarens inriktning 2026-12-11; OD-2, OD-3): samrådet med Regionarkivet begärs inte | — | — | — |",
+   "why": "P-40 and P-41 retired."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "G0-underlaget PU-13, GB-41 | PUA | G0 |",
+   "newText": "G0-underlaget PU-13, GB-41 | PUA | G0 |\n| P-43 | Om KI kräver sitt intyg om ansvarsfördelning, eller ett annat skriftligt avtal om ansvaret för forskningsdata, med Region Stockholm som medelsförvaltare; vem som betalar och avtalar med Klara Psykiatri och driften; om Afa ska informeras | §3.1; SRC-GUIDE-24 §3; SRC-LAW-29; Q-03, Q-22, Q-25; JF-13, JF-15 | KI:s behöriga företrädare med PI; KI:s arkivansvarig konsulteras | G0 (Afa: G2) |",
+   "why": "New field P-43 for the medelsförvaltare questions (intyg om ansvarsfördelning; who pays Klara; Afa)."
+  },
+  {
+   "file": "docs/governance/roller-och-dataflöden.md",
+   "oldText": "`../regulatory/design-basis-method.md` §6. |",
+   "newText": "`../regulatory/design-basis-method.md` §6. |\n| 2026-12-11 | 0.6 | KI-ombasering efter ägarens inriktning 2026-12-11 (\"Karolinska Institutet is forskningshuvudman\"; KI bekräftar vid G0, Q-02) och källorna som lades in 2026-12-11. KI som forskningshuvudman och personuppgiftsansvarig för varje delstudie, med fält att fylla i för KI:s bekräftelse (P-01, P-02); Region Stockholm, Centrum för psykiatriforskning, kvar som medelsförvaltare, med de öppna frågorna om betalning, avtal, intyg om ansvarsfördelning och information till Afa (§3.1, P-43). §2: raderna forskningshuvudman, PUA, medelsförvaltare, arkivansvarig och registrator. §3.1: arkivansvar enligt arkivlagen 3–4 §§ och KI:s dokumenthanteringsplan v1.11; BG-plan och reglemente strukna; Riksarkivet är arkivmyndighet. §3.2 tabellen. §3.3 p. 3–10 och 12, ny p. 13 om försäkring. §3.4 bara om KI utser ytterligare en PUA; §3.5 en instans. §3.6 omskriven till \"Arkiv under KI\": arkivkontrollen (OD-9), gallring med PI:s blankett och särskilda gallringsbeslut, registrering hos KI:s registrator, biträdets lagring, avveckling (2.6, 2.7.1), förvaring i ett steg (Q-39). §4 PI:s KI-uppgifter. §5.1 lagring som KI har godkänt; §5.2 format enligt KI. §7: 46elks roll är en fråga för KI:s behöriga företrädare (SRC-GUIDE-29), och skydden kvarstår. §9, §10, §11.2 F6, §11.3, §13 (SRC-LAW-29, -31, -33 och SRC-GUIDE-24, -26…-30; Region Stockholms regler ej tillämpliga), §14. Fälten P-01–P-03, P-06, P-13, P-15, P-21, P-25, P-26, P-35–P-38 ändrade, P-40 och P-41 utgår, P-43 nytt. Inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+   "why": "History row for v0.6 (REQ-DOC-002)."
+  }
+ ],
+ "newFiles": [],
+ "selfCheck": "Edits were generated by script from exact line extracts of the two files as they are now in /home/user/study-core, then compacted to minimal unique spans. /tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-g0/simulate.py applied all 141 edits in the listed order (81 to g0-beslutsunderlag.md, 60 to roller-och-dataflöden.md) to fresh copies. At each step it asserted that oldText occurs exactly once in the current text and differs from newText. Every assertion passed. The compacted set gives byte-identical results to the uncompacted line-based set (cmp). On a copy of the repo with only these two files replaced (work-g0/repo), `npx vitest run tests/docs` passed: 8 files, 118 tests, including REQ-DOC-002 (version header, history row, internal links) and the design-basis Q-answerer parsing. An ID check against the current registers found every cited REQ, Q, RDR, JF, RC, BL, W and RSK ID. Pre-existing WP task refs that the regex did not catch were already in the files. SRC IDs all exist except the new IDs the task assigned (SRC-LAW-29, -31, -32, -33; SRC-GUIDE-27…-31), which the matrix agent adds. A grep of the results found Regionarkivet/BG-plan/ARK/RS terms only in explicit not-applicable or utgår statements. 46elks is not called a processor anywhere. Swedish diacritics were scanned. No approval, VER, signature, ethics or registry field was filled in.",
+ "unresolved": [
+  "`governance/frågor-till-KI-arkivansvarig.md` is cited in backticks, not as a Markdown link, in both files (G0 §1, PU-08, Q-37; roles memo Spårbarhet, §3.6). Per the brief another agent creates it. If it is not created in the same commit, the reference dangles, but no link test fails.",
+  "The matrix agent must add SRC-LAW-29, SRC-LAW-31, SRC-LAW-32, SRC-LAW-33 and SRC-GUIDE-27 to SRC-GUIDE-31. These files cite them. They do not cite SRC-LAW-30 (BrB 24:4) or SRC-GUIDE-32 (CESSDA).",
+  "The roles memo has a new field P-43 (KI's intyg om ansvarsfördelning or another agreement with the medelsförvaltare; who pays and contracts Klara; whether Afa is told). G0 GB-16 and GB-38 point to it. Other documents that map P-fields may need it added.",
+  "Letter E's field K-30 does not exist yet in `correspondence/utkast-2026-12-10.md`. FH-19 and Q-25 therefore say 'brev E (rekommenderat)' without a K-ID.",
+  "Outside the KI brief and left unchanged: FH-10 and the §9 row for SRC-APP-27 still say Klara's intyg is PEND and not in the repo, although progress.md says it was filed 2026-12-11. In G0 §1 the other drafts' version numbers (v0.2 etc.) are stale; only the roles memo was updated to v0.6.",
+  "Patientskadelagen 2 § puts volunteers in medical research on the same footing as patients. FH-18 records this and sends the question to JF-11 without deciding it. The SPS cover (KI's written confirmation) stays the default.",
+  "In the roles memo §7 46elks row, the earlier analyst reading of LEK (traffic data six months) stands next to 46elks's own 60-day statement (SRC-GUIDE-29). Reconciling them is left to RDR-21 pt 8 and letter A.",
+  "The ARCHIVE_POINTS shared wording is not in ARCHIVE_DOCS for these files, so it was not inserted. The files summarise the same rules in Swedish.",
+  "The KI diarieföring page says an intyg om ansvarsfördelning is drawn up between KI and Karolinska Universitetssjukhuset. Whether it applies with Region Stockholm as medelsförvaltare is put to KI's authorised representative (PU-09, P-43), not decided."
+ ],
+ "notes": "I re-based both Swedish G0 documents on KI as forskningshuvudman and controller, following brief-verified.json (principles, fileInstructions, idMap) and the sources filed 2026-12-11.\n\nG0 pack (0.5 → 0.6):\n- §1 now states the owner direction, the open questions about the medelsförvaltare and the arkivlagen 12 § finality. It lists the KI sources and marks the three Region drafts not applicable.\n- §2 G0, M-DPIA and G3 rows follow plan §6.\n- Criteria 1, 11, 12, 14, 16 and 18 are re-based. Criterion 3 gets a note on the JF-17 residue and cut 1. Criterion 15 reads 'Utgår (ägarens inriktning 2026-12-11; OD-2, OD-3 strukna; brev F skickas inte)' and keeps its number.\n- §4 changes FH-01, -04, -06, -08, -18 (SPS, patientskadelagen as a JF-11 question), -19 (Afa notice) and -21 (DHP 4.4 and the PI's KI form). It also changes ÄG-01 (FL 16 § jäv; who pays Klara) and ÄG-02 (KI storage cost).\n- PU-02 is now KI-approved storage, PU-03 the 46elks role question, PU-06 KI's DPIA instructions and registeranmälan, PU-07, PU-08 (repurposed: send the KI question list), PU-09 (arkivansvarig and the intyg question), PU-10 (KI registrator) and PU-11 (one step to KI storage).\n- A registeranmälan row is added to the §4.1 table. In the §4.4 table, Q-17 b–e are re-sourced and the Informationsredovisning row is deleted. The RSK-24 and RSK-25 rows are deleted.\n- §6, §7 (Svarar texts exactly as the brief gives them), §8, §9, the GB fields and §B are updated.\n\nRoles memo (0.5 → 0.6):\n- KI is forskningshuvudman and PUA, with [ATT FYLLA I] fields P-01 and P-02. The Region is medelsförvaltare (new §2 row) and its open questions get the new field P-43.\n- §3.1 covers lag 2019:504 and archive responsibility under arkivlagen and DHP v1.11, with Riksarkivet as arkivmyndighet. §3.2 is re-based.\n- §3.3 pts 3–10 and 12 are updated, and a new pt 13 covers SPS insurance. §3.4 now applies only if KI names another controller. §3.5 assumes one instance.\n- §3.6 is rewritten as 'Arkiv under KI': the archive check, gallring, registration, processor storage, decommissioning, one-step custody and arkivlagen 12 §.\n- §4 adds the PI's KI items, §5.1 KI-approved storage and §5.2 formats per KI.\n- §7 records 46elks's public controller position and makes its role a question for KI's authorised representative, keeping the protections. The diagram label changes to match.\n- §9, §10, F6, §13 and §14 are updated, along with fields P-01–03, -06, -13, -15, -21, -25, -26 and -35–38. P-40 and P-41 are retired.\n\nRegion Stockholm stays the medelsförvaltare. Who pays Klara, who signs the DPA and the 46elks contract, the intyg and the Afa notice stay open. New text names roles only. The PI's name is kept only where it already stood (OD-11).\n\nScratch files are in /tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-g0/: build_g0.py, build_roles.py, edits_compact.json, simulate.py, and result-*.md with the applied text."
+}

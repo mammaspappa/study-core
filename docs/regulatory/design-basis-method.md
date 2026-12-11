@@ -1,23 +1,23 @@
 # Design basis method — Afa Dnr 20260248 study system
 
-**Version:** 0.3 (DRAFT)
+**Version:** 0.4 (DRAFT)
 
-The method follows the owner's directions of 2026-12-10. The working criteria in §4 and the decision rules in §2, §6 and §7 were drafted by Claude Code and await the owner's adoption (see `../progress.md`). Nothing in this document is a legal opinion, an approval or a decision for the controller.
+The method follows the owner's directions of 2026-12-10. The working criteria in §4 and the decision rules in §2, §6 and §7 were drafted by Claude Code and adopted by the owner on 2026-12-11 at v0.2 (`../progress.md`, decisions 1–4); v0.3 and v0.4 change wording only (history). Nothing in this document is a legal opinion, an approval or a decision for the controller.
 
 **Date:** 2026-12-11
 
 **Binds to:**
 
 - `../progress.md`: the owner's directions of 2026-12-10, "practice and budget", "stricter reading by design" and "document the design basis";
-- `design-basis-register.md` v0.2;
-- `../implementation-plan.md` v0.9: §3, §4 pt 8, §6, §13 and WP19-T17;
-- `../regulatory-decision-records.md` v0.9: rule 5 and RDR-18 pts 8 and 11;
-- `../claude-code-playbook.md` v0.7: §2.9, §6 and §8;
-- `../traceability-matrix.md` v0.8: REQ-DOC-010, REQ-GOV-011 and REQ-DOC-005;
-- `../governance/g0-beslutsunderlag.md` v0.5: criteria 3, 16 and 18, PU-13, §6, §7 and §8;
-- `../governance/roller-och-dataflöden.md` v0.5: §3.3 pt 12, §3.6 and §6.1;
-- `../governance/frågor-till-juridisk-bedömning.md` v0.4: §5;
-- `../verification/source-verification-checklist.md` v0.3.
+- `design-basis-register.md` v0.3;
+- `../implementation-plan.md` v0.11: §3, §4 pt 8, §6, §13 and WP19-T17;
+- `../regulatory-decision-records.md` v0.11: rule 5 and RDR-18 pts 8 and 11;
+- `../claude-code-playbook.md` v0.9: §2.9, §6 and §8;
+- `../traceability-matrix.md` v0.12: REQ-DOC-010, REQ-GOV-011 and REQ-DOC-005;
+- `../governance/g0-beslutsunderlag.md` v0.7: criteria 3, 16 and 18, PU-13, §6, §7 and §8;
+- `../governance/roller-och-dataflöden.md` v0.7: §3.3 pt 12, §3.6 and §6.1;
+- `../governance/frågor-till-juridisk-bedömning.md` v0.6: §5;
+- `../verification/source-verification-checklist.md` v0.7.
 
 ---
 
@@ -125,7 +125,7 @@ A claim taken from a search result whose page was not fetched is not practice. A
 
 ## 4. Stricter reading by design: the five criteria
 
-This section is the canonical wording. It elaborates the working criteria recorded beside the owner's direction in `../progress.md`, and it awaits the owner's adoption there.
+This section is the canonical wording. It elaborates the working criteria recorded beside the owner's direction in `../progress.md`, and the owner adopted it there on 2026-12-11 (v0.2).
 
 **What "stricter" means.** The stricter reading is the one that gives more protection to the people and interests the rule protects. Where a rule's purpose is preservation, as in archive law, the stricter reading is the one that preserves more. In every case it must also meet every other framework involved (criterion 2).
 
@@ -194,7 +194,7 @@ The method may draft a proposal for any of these. Each is decided by the person 
   - ethics approvals and amendments, including whether an ändringsansökan is needed (the forskningshuvudman's assessment, RC-26);
   - RDR approvals;
   - the controller's DPIA and its conclusions;
-  - gallringsbeslut, samråd and tillstyrkan;
+  - gallringsbeslut, and any samråd with Riksarkivet (KI's arkivansvarig decides whether KI consults Riksarkivet; plan §13);
   - trial registration;
   - contracts, and the approval of sub-processors.
 - **Who holds a role:** forskningshuvudman, controller, processor, delegations.
@@ -413,7 +413,7 @@ An inquiry to the forskningshuvudman or the controller is answered by them. The 
 - etikgodkännanden och ändringsansökningar;
 - RDR-godkännanden;
 - DPIA;
-- gallringsbeslut, samråd och tillstyrkan;
+- gallringsbeslut och eventuellt samråd med Riksarkivet;
 - registrering av studien;
 - avtal och underbiträden;
 - roller och rättslig grund;
@@ -438,3 +438,4 @@ An inquiry to the forskningshuvudman or the controller is answered by them. The 
 | 2026-12-10 | 0.1 | Review before first use (adversarial review, three lenses, each verified), still a draft. Changes: <br>• who decides: the developer proposes, the owner adopts for the build only, the controller confirms by framework role (never the DPO), and nothing runs in production before confirmation (parity with RDRs); <br>• Q rows and JF legal opinions stay the forskningshuvudman's decision; <br>• change control, tripwires and the archive check apply under every step; <br>• worked example corrected (T13, the archive check, the point of no return, the minimisation conflict); <br>• definition of "stricter", with more conflict pairs; <br>• Art. 25(1) quoted in full, and the limited role of cost stated; <br>• practice weight and evidence standard; <br>• statuses: `relaxed` removed, entries frozen after adoption, supersession and withdrawal rules; <br>• delivery to the controller as PDF/A at each gate and in the archive package; <br>• revisit triggers checked at each gate; <br>• Överklagandenämnden added as an inquirer; <br>• the owner's practice and budget direction added; <br>• Swedish summary made faithful to the English. |
 | 2026-12-10 | 0.2 | Fix verification after the review (closure check of the 48 findings; fresh adversarial pass, 22 findings). <br>• Who decides: the owner's possible sub-processor role under the Q-23 default; confirming roles by framework (Q rows per the G0 pack §7; secrecy to the authorised representative; MDR to the issuer with the PI; lenient practice always includes the authorised representative), anchored in the roles memo. <br>• Statuses and lifecycle: supersession only once the replacement reaches the same status; adoption and withdrawal by "Adopts:" and "Withdraws:" clauses, and only after the method itself is adopted; no merge into main before adoption. <br>• Gates and delivery: points of no return confirmed in time; delivery table; owner directions delivered with the register; JF sub-questions closed by a confirmed entry leave the G0 legal-opinion order. <br>• Content: step 1 needs an approved RDR or a VER row; step 4 compared with the cost of asking; practice needs a filed level 1–3 source rated strong or moderate; step-6 records state the route; the controller's own decisions reserved (§5); a completion exception to the freeze; criterion 5 reworded; worked example aligned with GDPR Art. 5(1)(e), 17(3)(b) and (d), and 89(1); a sentence on who answers an inquiry. <br>• Wording: §1 lists four ways; Swedish corrections (prospekt, stoppvillkor, utveckling och CI, T19). <br>• Version labels now change with every change of text. |
 | 2026-12-11 | 0.3 | KI re-base only (owner direction 2026-12-11, "Karolinska Institutet is forskningshuvudman"): Region-specific wording removed in §1 (archive authority), §3 (source levels 1 and 2), §4 (worked example: a planned KI gallring decision; the arkivansvarig's archive-check answer) and §6 (archive row: the arkivansvarig, who decides whether KI consults Riksarkivet). No rule of the method changes: the decision order, the five criteria, the threshold, the statuses, the confirming roles and the production gate stay as the owner adopted them at v0.2 (owner direction 2026-12-11, decisions 1–4) |
+| 2026-12-11 | 0.4 | KI re-base review, wording only: the intro and §4 record the owner's adoption at v0.2 (2026-12-11, decisions 1–4); in the §5 and Swedish-summary lists of reserved decisions, "tillstyrkan" (a Regionarkivet act) is removed and samråd means samråd with Riksarkivet, which KI's arkivansvarig decides on; Binds-to corrected to the re-based versions (register v0.3, plan v0.11, RDRs v0.11, playbook v0.9, matrix v0.12, G0 pack v0.7, roles memo v0.7, JF list v0.6, checklist v0.7). No rule of the method changes; whether v0.3 and v0.4 need their own "Adopts:" clause is for the owner |

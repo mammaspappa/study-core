@@ -1,9 +1,9 @@
 # ADR 2026-12-10 — The study runs on a separate, purpose-built study system
 
-**Version:** 1.4
+**Version:** 1.5
 **Status:** Accepted by the owner on 2026-12-10, through the decision questions in the planning session. PI acknowledgement is pending (G0).
 **Decision date:** 2026-12-10
-**Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.3; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
+**Related:** `implementation-plan.md` §7–§11; `intended-purpose-statement.md` v0.6; RDR-02, RDR-19, RDR-22; evidence in `evidence/2026-12-09-architecture-options/` (six advocate cases, four judges, critic) and `evidence/2026-12-09-design-panel/`.
 
 ## Context
 
@@ -35,7 +35,7 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | SMS-reply checklist ("J N J") | It would remove the web path but drop item codes, versioned content, accessibility and the crisis block, and inbound bodies would be stored at the provider. Rejected. |
 | Concierge pilot (semi-manual pilot, build only for the RCT) | Rejected. The application states the pilot is run "för att verifiera den tekniska stabiliteten" (SRC-APP-17), so the pilot must run on the system the RCT will use. |
 | Managed BankID consent signing (Scrive / Idura Signatures) | **Deferred.** It is the fallback if the ethics decision demands BankID-level consent evidence (RDR-12). It adds a sub-processor, and not every 16–17-year-old has BankID. If it is ever introduced, the signed document is a final PDF/A-2 before signing, signed under PAdES, validated before handover and never converted afterwards (archive handling per KI's arkivansvarig; JF-21 e). |
-| KI-hosted or KI-approved infrastructure (SRC-GUIDE-24 §6.2) | **Kept open.** KI's guidelines allow research data to be stored only in approved systems (SRC-GUIDE-24 §6.2, EXT), so the processor-hosted system needs KI's approval at G0 in any case. KI hosting becomes the preferred hosting if KI requires it, which would also remove the LOU question for the processor (Q-03, Q-26). |
+| KI-hosted or KI-approved infrastructure (SRC-GUIDE-24 §5, §6.2; SRC-GUIDE-27; SRC-GUIDE-28) | **Kept open.** KI's rules require personal data to be stored only in KI-approved systems ("Personuppgifter i forskning", SRC-GUIDE-27, EXT) and sensitive information only in systems approved for the purpose (Anvisningar 1-143/2025 §2.2, SRC-GUIDE-28, EXT). KI tells researchers to use a KI-approved system for research data (page "Skapa, samla in och lagra forskningsdata", SRC-GUIDE-28) and requires research documentation in approved systems (SRC-GUIDE-24 §5, EXT); its guidelines call approved storage important (§6.2). So the processor-hosted system needs KI's approval at G0 in any case. KI hosting becomes the preferred hosting if KI requires it, which would also remove the LOU question for the processor (Q-03, Q-26). |
 | C#/.NET (Razor Pages) | Comparable to Django, but .NET 10 LTS ends 2028-11 (UNVERIFIED), which forces an upgrade during follow-up. There is also no reuse. |
 
 ## Decision
@@ -114,3 +114,4 @@ The critic listed options no advocate examined. Each is recorded here as rejecte
 | 2026-12-10 | 1.2 | Round 3: neutral MDR route in the MDSW kill trigger; utlån and the samråd with Regionarkivet as hosting triggers; archive note on BankID signing; consequences of the Region Stockholm archive rules |
 | 2026-12-10 | 1.3 | Citation check round 4: CONSORT 2025 gives reporting items, not design rules (p. 6), so in-system allocation is described as reportable under items 17a–19 rather than as meeting CONSORT |
 | 2026-12-11 | 1.4 | KI re-base (owner direction 2026-12-11, "Karolinska Institutet is forskningshuvudman"): the BankID signing archive note goes to KI's arkivansvarig (JF-21 e); the hosting option reads KI-hosted or KI-approved (SRC-GUIDE-24 §6.2); the archive consequence cites arkivförordningen 19 a § and the archive check under KI (OD-9); the G0 hosting trigger drops the utlån limb and adds KI's approval of the system. The decision and the owner's choices are unchanged |
+| 2026-12-11 | 1.5 | KI re-base review: the KI-hosted option cites KI's storage rules where they are stated (SRC-GUIDE-27; SRC-GUIDE-28, Anvisningar §2.2; SRC-GUIDE-24 §5), with §6.2 calling approved storage important rather than requiring it; Related cites the intended-purpose statement v0.6. The decision and the owner's choices are unchanged |

@@ -1,0 +1,536 @@
+{
+ "edits": [
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "**Version:** 0.9 (DRAFT)\n**Date:** 2026-12-10",
+   "newText": "**Version:** 0.10 (DRAFT)\n**Date:** 2026-12-11",
+   "why": "REQ-DOC-002 version bump 0.9 -> 0.10 (history row added at the end)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Forskningshuvudman and GDPR controller | *Region Stockholm (SLSO / Centrum för psykiatriforskning); KI if the research is carried out in KI's activity, and Art. 26 if both (Q-02)* | Ethics applications; sponsor MDR qualification (RDR-01); study DPIA (DPO consulted); privacy notices; gallringsbeslut and archive; OSL/TF/Art. 15 handling; approval of RDRs and change records; the Art. 6(3) task basis per controller (Q-02) |",
+   "newText": "| Forskningshuvudman and GDPR controller | *Karolinska Institutet (owner direction 2026-12-11; KI confirms in writing at G0, Q-02); task basis högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20)* | Ethics applications; sponsor MDR qualification (RDR-01); study DPIA under KI's DPIA instructions (DPO consulted; SRC-GUIDE-27); privacy notices; KI's gallring decisions and archive; OSL/TF/Art. 15 handling; approval of RDRs and change records; the Art. 6(3) task basis (Q-02); KI's approval of the study system as storage for research data (SRC-GUIDE-24 §6.2, SRC-GUIDE-28) |\n| Medelsförvaltare | Region Stockholm, Centrum för psykiatriforskning (application p. 3) | Administers the Afa grant. Default: no controller, processor or archive role and no participant data (Q-02). Open, for KI's authorised representative and the PI: who pays and contracts Klara Psykiatri and hosting, who signs the DPA, whether KI's intyg om ansvarsfördelning or another agreement with the Region is needed, and whether Afa must be told (Q-03, Q-22, Q-25; JF-13, JF-15) |",
+   "why": "§3 controller row per idMap: KI controller (owner direction, KI confirms at G0), SRC-LAW-20 basis; Region kept as medelsförvaltare with its open questions."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Controller's authorised representative | *Named in the G0 roles memo under the controller's delegationsordning (Q-02)* | Signs controller decisions: the controller-signatory column of RDR-11, RDR-15, RDR-18 and RDR-21; the DPA and study annex; gallringsbeslut requests; DSR and erasure decisions; samråd requests, the gallringsframställan, gallringsbeslut and the leveransöverenskommelse with Regionarkivet.",
+   "newText": "| KI's authorised representative | *Named in the G0 roles memo under KI's delegationsordning (Q-02)* | Signs controller decisions: the controller-signatory column of RDR-11, RDR-15, RDR-18 and RDR-21; the DPA and study annex; DSR and erasure decisions; KI's särskilda gallringsbeslut where KI's routine places them with the controller; KI's approval of the study system as storage for research data (SRC-GUIDE-24 §6.2, SRC-GUIDE-28); the role of 46elks (Q-04).",
+   "why": "§3 authorised representative: Region samråd/framställan/leveransöverenskommelse dropped; approved storage and 46elks role added."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Controller's arkivansvarig and arkivredogörare | *Named in the G0 roles memo (Q-37)* | Archive responsibility under BG-plan Forskningsverksamhet 3.0 §5 (SRC-LAW-05, EXT), settled by agreement before the project starts; samråd with Regionarkivet; informationsredovisning (WP19-T16) Confirms design-basis entries for its framework (`regulatory/design-basis-method.md` §6). |",
+   "newText": "| KI's arkivansvarig | *Named in the G0 roles memo (Q-02)* | Answers the archive check in each CHG and decides whether KI consults Riksarkivet (§13; OD-9); confirms how each study record type maps to KI's dokumenthanteringsplan v1.11 (RDR-18 pt 11; SRC-LAW-29), the preservation formats and the custody of the archive package (Q-17, Q-39); KI's archivist keeps KI's arkivredovisning Confirms design-basis entries for its framework (`regulatory/design-basis-method.md` §6). |",
+   "why": "§3 arkivansvarig: KI's role under OD-9; arkivredogörare, BG §5, samråd and informationsredovisning dropped."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Controller's registrator | *Controller staff (Q-38)* |",
+   "newText": "| KI's registrator | *KI staff (Q-38)* |",
+   "why": "§3 registrator is KI's."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "(assumed: the forskningshuvudman)*",
+   "newText": "(assumed: KI as forskningshuvudman)*",
+   "why": "§3 issuer: KI (Q-02 default)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| PI | Martin Kraepelien | Protocol; content approval; delegations (maturity, eligibility, feedback); ändringsansökan assessments; safety SOP; signs RDRs for the forskningshuvudman Confirms",
+   "newText": "| PI | Martin Kraepelien | Protocol; content approval; delegations (maturity, eligibility, feedback); ändringsansökan assessments; safety SOP; signs RDRs for the forskningshuvudman; files KI's registeranmälan before processing starts (SRC-GUIDE-24 §4.1, SRC-GUIDE-27); keeps the study's data management plan in KI's DMPonline (SRC-GUIDE-24 §6); signs KI's form \"Bevarande eller gallring av forskningsdata\" at the latest at project end (KI's dokumenthanteringsplan (DHP) 4.4; SRC-LAW-29) Confirms",
+   "why": "§3 PI row: registeranmälan, DMP in DMPonline and KI's keep-or-gallra form (filed KI texts). Existing name left unchanged."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Sub-processors | *Hosting, backup storage, 46elks (Q-04)* | Named in the DPA and Art. 30 before G0/G3 |",
+   "newText": "| Sub-processors | *Hosting and backup storage; 46elks only if KI's authorised representative treats it as a processor (Q-04)* | Named in the DPA and in the answers to KI's registeranmälan (Art. 30) before G0/G3 |",
+   "why": "46elks processor role no longer asserted (SRC-GUIDE-29); Art. 30 via KI's registeranmälan."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "recorded per controller in `study.controller.gdpr_task_basis` (one row per controller; SRC-LAW-20 or SRC-LAW-21, EXT; Q-02;",
+   "newText": "recorded per controller in `study.controller.gdpr_task_basis` (one row per controller; for KI, högskolelagen 1 kap. 2 § första stycket 2, SRC-LAW-20; Q-02;",
+   "why": "§4 pt 6: GDPR basis cites SRC-LAW-20 only (PRIM, so no EXT tag)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "   - Every Region Stockholm archive obligation in this plan set applies only if a Region Stockholm authority is forskningshuvudman (Q-02); if KI is, Riksarkivet's föreskrifter and KI's own decisions apply instead (SRC-LAW-25).",
+   "newText": "   - Archive: KI's archive under arkivlagen, arkivförordningen, RA-FS and KI's dokumenthanteringsplan v1.11 (SRC-LAW-05, SRC-LAW-25, SRC-LAW-29); Region Stockholm's archive rules do not apply (owner direction 2026-12-11).",
+   "why": "§4 pt 6 last bullet per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Roles memo signed (forskningshuvudman, controller, single processor, sub-processors, hosting chosen).",
+   "newText": "Roles memo signed: KI as forskningshuvudman and controller, Region Stockholm (Centrum för psykiatriforskning) as medelsförvaltare, KI's arkivansvarig and registrator, the single processor, the sub-processors and the hosting chosen; it records KI's written approval of the study system as storage for research data (SRC-GUIDE-24 §6.2; SRC-GUIDE-28). KI's written confirmation precedes the first study record anywhere, focus-group material included, because KI may later avhända itself of original records only as arkivlagen 12 § allows (SRC-LAW-05).",
+   "why": "G0 criterion 1 per idMap plus approved-storage approval (SRC-GUIDE-24 §6.2, SRC-GUIDE-28); brief risk 1 (arkivlagen 12 §)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "erasure of allmänna handlingar in the study system; whether processor operation and storage is utlån to a private actor (RS 2019-0549 §2.8, SRC-LAW-24, EXT; JF-17); registration of study records",
+   "newText": "erasure of allmänna handlingar in the study system; registration of study records",
+   "why": "G0 criterion 16: JF-17 and RS 2019-0549 §2.8 dropped; residue stays in limb (iv)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "contracting chain recorded (who signs the DPA; sub-processor status of the owner's company)",
+   "newText": "contracting chain recorded (who signs the DPA, and who pays and contracts Klara Psykiatri and hosting, Q-22; sub-processor status of the owner's company)",
+   "why": "Who pays and contracts Klara stays open (Q-22); recorded at G0, not decided."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive responsibility settled in a signed agreement before the project starts (BG-plan Forskningsverksamhet 3.0 §5; SRC-LAW-05, EXT); if signed after 2027-01-01, the roles memo records that no study record existed before signature, and it names the arkivansvarig and arkivredogörare. If a Region Stockholm authority is forskningshuvudman: samråd with Regionarkivet requested before the operator agreement is signed, and Regionarkivet's reference recorded in the roles memo (Q-37). The delegation reference also covers samråd requests, the gallringsframställan, gallringsbeslut and the leveransöverenskommelse.",
+   "newText": "The roles memo names KI's arkivansvarig and states that the study records form part of KI's archive (arkivlagen 3–4 §§, SRC-LAW-05); whether KI's intyg om ansvarsfördelning or another agreement with Region Stockholm as medelsförvaltare is needed is recorded (SRC-GUIDE-24 §3; SRC-LAW-29); if the roles memo is signed after 2027-01-01, it records that no study record existed before signature. The delegation reference also covers KI's särskilda gallringsbeslut that KI's routine places with the controller, the archive-check answers (§13) and the confirmation of design-basis entries; the PI's gallring form follows KI's dokumenthanteringsplan (SRC-LAW-29). KI's archive question list sent to KI's arkivansvarig (WP19-T15).",
+   "why": "G0 criteria 14, 15 (deleted) and 18 per idMap; WP19-T15 at G0."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Research-participant insurance confirmed in writing for participants who are not patients, including 16–17-year-olds (Q-19).",
+   "newText": "Research-participant insurance confirmed in writing by KI for participants who are not patients, including 16–17-year-olds and remote participation (Q-19; SRC-GUIDE-30).",
+   "why": "G2 insurance: KI branch, SPS terms 2025."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": " Regionarkivet's leveransspecifikationer obtained (Q-17(c)). **Kritisk-Studie change control starts.**",
+   "newText": " **Kritisk-Studie change control starts.**",
+   "why": "G2 leveransspecifikationer criterion moot; formats move to G3."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| The controller's DPIA concludes whether high residual risk remains.",
+   "newText": "| KI's DPIA, made under KI's DPIA instructions (Dnr 1-282/2022; SRC-GUIDE-27) with the DPO's advice sought (Art. 35(2)), concludes whether high residual risk remains.",
+   "why": "M-DPIA per idMap; date unchanged."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "DPA, annex and hosting signed; 46elks contract meeting GDPR Art. 28(3) (or the Art. 28(4) flow-down; SRC-LAW-02, EXT) signed (RDR-21 pt 2).",
+   "newText": "DPA, annex and hosting signed; 46elks contract signed on the role KI's authorised representative has decided, either 46elks as a controller in its operator role, as it publicly states, or a processor under a DPA requested from 46elks, the decision covering stored inbound bodies (SRC-GUIDE-29; SRC-LAW-02, EXT; RDR-21 pt 2; Q-04).",
+   "why": "46elks role becomes a question for KI's authorised representative."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Art. 30 input, DPA and annex published.",
+   "newText": "KI's registeranmälan for the pilot filed by the PI (SRC-GUIDE-24 §4.1; SRC-GUIDE-27). DPA and annex published.",
+   "why": "G3 registeranmälan per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Q-17(b): a gallringsbeslut for prospects who never join tillstyrkt before the first prospect is recorded, or the notices give a criterion tied to a study milestone (as a last resort, that prospect data are kept until gallring is decided).",
+   "newText": "Q-17(b): a KI decision on the data of prospects who never join is recorded before the first prospect, or the notices give a criterion tied to a study milestone (as a last resort, that prospect data are kept until KI decides).",
+   "why": "G3 prospects: KI decision instead of tillstyrkt beslut."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Regionarkivet's tillstyrkan of the samråd on introducing the study system recorded, with its assessment of ARK 2026/112 rules 1–7 (SRC-LAW-22, EXT); the production instance holds no study record before that date (Q-37). Utlån opinion received (JF-17): if it is utlån, a regionfullmäktige decision recorded before any study record is placed with the processor; if not, the reasoning filed with the samråd. Archive-format proof export on synthetic data attached to the samråd (WP16-T07). Study system entered in the controller's informationsredovisning (WP19-T16). Registration decided (Q-38).",
+   "newText": "Before the first production record, KI's arkivansvarig has stated the preservation formats for the pilot record types, or has recorded the strict defaults as KI's interim choice (RA-FS 2009:1 3 kap. 2 §, SRC-LAW-25; arkivförordningen 19 a §, SRC-LAW-05; Q-17(c)). Archive-format proof export on synthetic data given to KI as input to its test before operation (RA-FS 2009:1 3 kap. 5 §; WP16-T07). Registration decided (Q-38).",
+   "why": "G3 archive criteria per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive format agreed with Regionarkivet (Q-17(c)).",
+   "newText": "Preservation formats confirmed by KI's arkivansvarig (Q-17(c)).",
+   "why": "G4 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive plan, written as a preservation strategy, submitted for the decommissioning samråd (Q-37, Q-39); gallringsframställan for the remaining NOT COVERED types (Q-17(b)).",
+   "newText": "Archive plan final and given to KI as input to its preservation strategy (WP19-T12; Q-39). The mapping of the remaining record types to KI's dokumenthanteringsplan confirmed by KI's arkivansvarig, with KI decisions for the types no row covers (RDR-18 pt 11; Q-17(b); SRC-LAW-29).",
+   "why": "G4 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": " Pilot archive package (avställning of the closed pilot, ARK 2026/112 rule 7; SRC-LAW-22, EXT) delivered and receipted, unless the controller has recorded a later date in the archive plan (WP20-T07).",
+   "newText": "",
+   "why": "G5 pilot avställning removed (Region rule; WP20-T07 withdrawn)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Every design-basis entry whose point of no return is the pilot archive delivery is confirmed before that delivery.",
+   "newText": "Every design-basis entry whose point of no return is an archive delivery is confirmed before any archive delivery.",
+   "why": "G5 DBR clause per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Final export and key file receipted by the controller; the archive package delivered to the forskningshuvudman authority's own archive storage and receipted, with the records classed Bevaras to go to Regionarkivet later (RDR-18 pt 8; Q-39). Samråd on decommissioning tillstyrkt before any deletion at the processor (Q-37). Deletion at the processor only under a tillstyrkt gallringsbeslut covering the live database, lock dumps, backups and the technical fields left out of the extract, or with Regionarkivet's written confirmation that none is needed (JF-19).",
+   "newText": "Final export and key file receipted by KI; the full archive package delivered in one step to the KI storage that KI's arkivansvarig designates, with KI's receipt (RDR-18 pt 8; Q-39). The PI's signed KI form \"Bevarande eller gallring av forskningsdata\" filed with the package (DHP 4.4; Q-40). Deletion at the processor only under KI's decommissioning route, an \"Avveckling av system\" ärende with a \"Särskilt beslut enligt gallringsutredning\" (DHP 2.6, 2.7.1; SRC-LAW-29) covering the live database, lock dumps, backups and the technical fields left out of the extract, or with a written statement from KI's arkivansvarig that rows of the dokumenthanteringsplan cover it (JF-19).",
+   "why": "G7 per idMap: one step to KI, KI's decommissioning route, PI's form."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "**Samråd with Regionarkivet.** Samråd with Regionarkivet applies only if a Region Stockholm authority is forskningshuvudman (Q-02; RS 2019-0549 §2.1 and ARK 2026/112 §1, SRC-LAW-24 and SRC-LAW-22, EXT). It is requested at G0, before the operator agreement is signed, and must be tillstyrkt before the system is taken into use at G3; the production instance holds no study record before then. A new samråd is needed before a change of storage (hosting, backup or SMS provider, a database major-version migration or the archive export format), before an authority-specific gallring decision, before records are lent to another authority, before a change of huvudman or operating arrangement, and before decommissioning at G7, with the archive plan submitted at G4. If KI is forskningshuvudman, KI's own rules and Riksarkivet's föreskrifter apply instead (SRC-LAW-25).",
+   "newText": "**Archive points.** Under the owner direction of 2026-12-11 (Karolinska Institutet is forskningshuvudman; KI confirms at G0, Q-02), the study records are treated as KI's allmänna handlingar in KI's own archive (arkivlagen 3 and 4 §§, SRC-LAW-05; JF-07 a). Region Stockholm, the medelsförvaltare named in the application, is not their huvudman, so Region Stockholm's archive rules, a samråd with Regionarkivet and its tillstyrkan, a gallringsframställan and an informationsredovisning do not apply. KI may gallra the records only under Riksarkivet's föreskrifter or decisions, unless a lag or förordning has special gallring rules (arkivförordningen 14 §). For research records that is RA-FS 1999:1 (SRC-LAW-25): KI sets the time or frist for gallring itself, always keeps the records that hold the basic facts on the project's purpose, method and results, executes no gallring before it has tried whether records must be kept for their lasting scientific, historical or public-interest value, and, when setting a frist, takes into account that records are not gallrade before the results are reported and published or otherwise made public, a reasonable time for verifying them has passed and the financial account is done (5–8 §§). KI applies these rules through its dokumenthanteringsplan v1.11, process 4.4, whose starting point is that a record is kept unless a gallring decision covers it (SRC-LAW-29); KI's arkivansvarig confirms how each study record type maps to it (RDR-18 pt 11). Before KI procures or takes the system into operation, KI makes sure that the system allows records to be transferred to other systems and gallrade (arkivförordningen 19 a §), and KI's preservation strategy states the formats before operation (RA-FS 2009:1 3 kap. 2 §); the archive export shows the transfer and the formats on synthetic data before G3 (WP16-T07). A change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records the answer of KI's arkivansvarig, who decides whether KI consults Riksarkivet first (arkivförordningen 6 §: samråd bör precede a change of organisation or working methods, and ska take place in good time if activity is to be transferred to a private body; plan §13). No record is gallrad without a recorded KI decision, and until KI's arkivansvarig confirms the accepted formats, archive exports contain no JSON or Markdown.",
+   "why": "SAMRAD_POINTS paragraph replaced by '**Archive points.** ' + ARCHIVE_POINTS verbatim (asserted equal to the brief and task text)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| 46elks AB | SMS out/in, delivery reports | Contract meeting Art. 28(3) by G3: a direct DPA, or the Art. 28(4) flow-down plus the controller's prior written authorisation if Klara Psykiatri contracts; an alternative only as an RDR-approved controller analysis that covers stored inbound bodies (RDR-21 pt 2, BL-39). Dedicated study sub-account with MFA and named dashboard users. `dontlog=message` on token-bearing and feedback SMS. On a provider switch, the number is ported (portability UNVERIFIED). Under LEK, 46elks probably keeps traffic data (numbers, times, no content) for six months under its own duty (9 kap. 19 and 22 §§; analyst's reading, SRC-LAW-12, EXT), and `dontlog=message` affects only its commercial history; stored inbound bodies remain Art. 28 processing (RDR-21 pts 2 and 8). |",
+   "newText": "| 46elks AB | SMS out/in, delivery reports | Role decided by KI's authorised representative by G3 (Q-04; JF-16): 46elks publicly states that, as a telecom operator, it is a data controller (ePrivacy Directive, LEK and PTS rules; GDPR Art. 95), that its general terms replace a separate agreement and that a signed DPA can be supplied on request (SRC-GUIDE-29). The plan asserts neither role; the decision covers stored inbound bodies (RDR-21 pts 2 and 8, BL-39), and if 46elks is a processor contracted by Klara Psykiatri, the Art. 28(4) flow-down plus KI's prior written authorisation applies. Whatever the role, the plan's protections stay the default: a dedicated study sub-account with MFA and named dashboard users; `dontlog=message` on token-bearing and feedback SMS; message history off or set to the shortest period 46elks allows; inbound bodies deleted at 46elks once stored in the study system, if the API allows it (WP03 Human). On a provider switch, the number is ported (portability UNVERIFIED). 46elks states that it keeps traffic data 60 days (LEK/PTS), customer history 90 days by default (configurable), hot logs 14 days and backups at most 14 days, on its own servers in Sweden (SRC-GUIDE-29). The plan's reading, six months of traffic data under its own duty (LEK 9 kap. 19 and 22 §§; analyst's reading, SRC-LAW-12, EXT), stays the worst case in the DPIA input until 46elks answers letter A. |",
+   "why": "§7.8 46elks: public controller position recorded, role a KI question, protections kept as default."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "`controller` (study, legal_entity, role forskningshuvudman/controller/joint_controller, gdpr_task_basis (the Art. 6(3) provision this controller relies on), reglemente_ref, art26_ref; one row per controller).",
+   "newText": "`controller` (study, legal_entity, role forskningshuvudman/controller/joint_controller, gdpr_task_basis (the Art. 6(3) provision this controller relies on; for KI, högskolelagen 1 kap. 2 § första stycket 2), reglemente_ref and art26_ref (nullable: reglemente_ref only for a Region controller, art26_ref only under an Art. 26 arrangement; REQ-CON-006); one row per controller).",
+   "why": "§8 study.controller per idMap: columns kept, nullable, no schema change."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| 9.14 | Close-out | Archive package in formats approved under ARK 2026/92 (structured data as XML with an approved schema or vertical-bar CSV, documents as PDF/A, free text as UTF-8 text files; no JSON or Markdown; SRC-LAW-23, EXT), with original timestamps, codes in clear text and a checksum manifest, delivered decrypted to the forskningshuvudman authority's own archive storage; records classed Bevaras go to Regionarkivet later (RDR-18 pt 8). Then the controller's receipt, the decommissioning samråd, deletion at the processor only under a tillstyrkt gallringsbeslut, a destruction record and decommissioning.",
+   "newText": "| 9.14 | Close-out | Archive package in the formats KI's arkivansvarig confirms, with the strict default until then (structured data as XML with an approved schema or vertical-bar CSV, documents as PDF/A, free text as UTF-8 text files; no JSON or Markdown; SRC-LAW-25), with original timestamps, codes in clear text and a checksum manifest, delivered decrypted in one step to the KI storage that KI's arkivansvarig designates (RDR-18 pt 8; Q-39). Then KI's receipt, deletion at the processor only under KI's decommissioning route (DHP 2.6, 2.7.1; SRC-LAW-29), a destruction record and decommissioning.",
+   "why": "§9.14 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "**T09.** Archive-format toolchain (ARK 2026/92, SRC-LAW-23, EXT): choose",
+   "newText": "**T09.** Archive-format toolchain (strict default formats, `CLAUDE.md`; SRC-LAW-25; KI's arkivansvarig confirms): choose",
+   "why": "WP01-T09 per idMap; PDF/A and veraPDF kept."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "with the BG-plan 3.0 row or gallringsbeslut reference, Bevaras or the frist,",
+   "newText": "with the row of KI's dokumenthanteringsplan v1.11 (or 'inferred'), a KI decision reference, or 'pending KI' (SRC-LAW-29), Bevaras or the frist,",
+   "why": "WP02-T11 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- The 46elks contract meeting Art. 28(3) (RDR-21 pt 2).",
+   "newText": "- The 46elks contract, on the role KI's authorised representative decides (Q-04; RDR-21 pt 2).",
+   "why": "WP03 Human: no processor role asserted."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- Verify (UNVERIFIED) whether inbound messages can be deleted or retention-limited through the API, and record the result in the DPIA input and the retention decision.",
+   "newText": "- Verify (UNVERIFIED) whether inbound messages can be deleted or retention-limited through the API, set the account's message history off or to the shortest period 46elks allows (SRC-GUIDE-29), and record the result in the DPIA input and the retention decision.",
+   "why": "WP03 Human: history off or shortest kept as default protection."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "and the basis for any claimed exemption from an Art. 28 contract (RDR-21 pts 2 and 8).",
+   "newText": "and, for KI's decision on its role, the basis of its stated controller position and the signed DPA it offers on request (SRC-GUIDE-29; RDR-21 pts 2 and 8).",
+   "why": "Letter A asks about the public controller position and the DPA on request."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "one `study.controller` row per controller holds its role, legal entity, `gdpr_task_basis`, reglemente and Art. 26 references (REQ-CON-006).",
+   "newText": "one `study.controller` row per controller holds its role, legal entity, `gdpr_task_basis` (for KI, högskolelagen 1 kap. 2 § första stycket 2) and, where they apply, the reglemente and Art. 26 references (nullable; REQ-CON-006).",
+   "why": "idMap 'WP09-T01 (reglemente and Art. 26 references)': the passage is in WP07-T01."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "which is also the release's archive copy (ARK 2026/92 §1.3; SRC-LAW-23, EXT).",
+   "newText": "which is also the release's archive copy (a strict default; RA-FS 2009:1 4 kap. 1 §, SRC-LAW-25; KI's arkivansvarig confirms).",
+   "why": "WP10-T04 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "`retention.apply()` refuses a scope whose retention-map entry has no decision reference (REQ-DAT-015).",
+   "newText": "`retention.apply()` refuses a scope whose retention-map entry has no decision reference (REQ-DAT-015); the reference is a row of KI's dokumenthanteringsplan, the PI's signed KI gallring form or a KI särskilt gallringsbeslut (SRC-LAW-29).",
+   "why": "Brief risk 3: RetentionDecision cites the PI's form, a DHP row or a särskilt beslut."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "formats approved under ARK 2026/92 (SRC-LAW-23, EXT) as settled in the samråd (structured data",
+   "newText": "formats as confirmed by KI's arkivansvarig, with the strict list until then (`CLAUDE.md`; SRC-LAW-25) (structured data",
+   "why": "WP16-T07 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "no compression or container unless the leveransspecifikation requires one)",
+   "newText": "no compression or container unless KI's delivery instruction, if any, requires one)",
+   "why": "WP16-T07 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "delivery metadata and a SHA-256 manifest as the leveransspecifikation requires; delivered decrypted to the forskningshuvudman authority's own archive storage over a secure channel.",
+   "newText": "delivery metadata and a SHA-256 manifest as KI's delivery instruction, if any, requires; delivered decrypted to the KI storage that KI's arkivansvarig designates over a secure channel.",
+   "why": "WP16-T07: one-step delivery to KI storage."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "and its output goes to the samråd as proof (ARK 2026/112 rule 2; SRC-LAW-22, EXT).",
+   "newText": "and its output goes to KI as input to its test before operation (RA-FS 2009:1 3 kap. 5 §, SRC-LAW-25; arkivförordningen 19 a §, SRC-LAW-05).",
+   "why": "WP16-T07 synthetic proof kept as input to KI's test."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "(REQ-DOC-009; ARK 2026/112 rule 4).",
+   "newText": "(REQ-DOC-009; RA-FS 2009:1 5 kap. 4 §, SRC-LAW-25; if KI applies Riksarkivet's general gallring föreskrifter, its tillämpningsbeslut is attached).",
+   "why": "WP18-T10 per idMap (5 kap. 4 § text checked on file)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive clauses (ARK 2026/112 rules 1, 2, 5–7; RS 2019-0549 §2.9; SRC-LAW-22, SRC-LAW-24, EXT): the controller owns all data, metadata, document files, logs and timestamps; the processor delivers a complete export in the agreed archive format at any time and at contract end; every record and export carries the controller as information owner; gallring and avställning only on the controller's documented decision; custody limited to the contract term, ending with export, deletion under a gallringsbeslut and a destruction record; sub-processor copies covered.",
+   "newText": "Archive clauses (RA-FS 2009:1 1 kap. 9–10 §§, SRC-LAW-25; arkivförordningen 19 a §, SRC-LAW-05): KI has access to the programs and documentation the föreskrifter require; a written agreement binds the processor to follow the applicable provisions and gives KI and Riksarkivet the right to check compliance; responsibility for the content and for disclosure decisions stays with KI. Kept as plan and GDPR Art. 28 safeguards, not as RA-FS requirements: KI owns all data, metadata, document files, logs and timestamps; the processor delivers a complete export in the agreed archive format at any time and at contract end; every record and export carries KI as information owner; gallring only on KI's documented decision; custody limited to the contract term, ending with export, deletion under KI's decision and a destruction record; sub-processor copies covered. The signatory follows Q-22 and JF-15; the signed DPA is diariefört and kept (DHP 4.4; SRC-LAW-29).",
+   "why": "WP19-T05 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Built on IMY's current DPIA guide and templates (SRC-GUIDE-04, EXT).",
+   "newText": "Mapped to the sections of KI's DPIA instructions and template (Dnr 1-282/2022; SRC-GUIDE-27), with the DPO consulted (Art. 35(2)), and built on IMY's current DPIA guide and templates (SRC-GUIDE-04, EXT).",
+   "why": "WP19-T06: KI DPIA instructions."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- [ ] **T07.** Art. 30 input, including the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02; for option (b), the inter-controller arrangement and its OSL ground). Adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89);",
+   "newText": "- [ ] **T07.** Answers for KI's registeranmälan form, filed by the PI before processing starts (SRC-GUIDE-24 §4.1; SRC-GUIDE-27), including the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02; for option (b), the inter-controller arrangement and its OSL ground). Adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89), naming KI as controller and following KI's instructions for information to the data subject (SRC-GUIDE-27);",
+   "why": "WP19-T07 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Därefter gallras de enligt [myndighetens] regler för bevarande och gallring. Om uppgifterna bedöms ha särskilt värde för framtida forskning kan de i stället bevaras i [myndighetens] arkiv och senare lämnas över till Regionarkivet.",
+   "newText": "Därefter gallras de enligt Karolinska Institutets regler för bevarande och gallring. Om uppgifterna bedöms ha särskilt värde för framtida forskning kan de i stället bevaras i Karolinska Institutets arkiv.",
+   "why": "WP19-T07 Swedish draft per idMap; [PLATSHÅLLARE] and 'minst tio år' kept."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "and högskolelagen / HSL as Art. 6(3) bases (SRC-LAW-07, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20, SRC-LAW-21; all EXT); dataskyddslagen 4 kap. 3 §, HSLF-FS 2016:40 as amended by HSLF-FS 2025:57, the Region Stockholm archive rules and, if KI, RA-FS (SRC-LAW-03, SRC-LAW-05, SRC-LAW-11, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24, SRC-LAW-25), TTPA (SRC-LAW-26), EHDS as a watch item (SRC-LAW-27; all EXT);",
+   "newText": "and högskolelagen as KI's Art. 6(3) basis (SRC-LAW-07, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20; none yet VER), with HSL noted as not relied on (SRC-LAW-21); dataskyddslagen 4 kap. 3 §, HSLF-FS 2016:40 as amended by HSLF-FS 2025:57, arkivlagen, arkivförordningen, RA-FS and KI's dokumenthanteringsplan v1.11 (SRC-LAW-03, SRC-LAW-05, SRC-LAW-11, SRC-LAW-25, SRC-LAW-29), lag (2019:504) om ansvar för god forskningssed (SRC-LAW-33), förvaltningslagen 16 § on jäv, which applies to KI as a state authority while kommunallagen 6 kap. 28 § does not (SRC-LAW-31), patientskadelagen for the insurance question (SRC-LAW-32; Q-19), brottsbalken 24 kap. 4 § (nöd) for the emergency-disclosure question (SRC-LAW-30; JF-03), TTPA (SRC-LAW-26), EHDS as a watch item (SRC-LAW-27; none yet VER);",
+   "why": "WP19-T08 per idMap; statutes filed 2026-12-11 with the new IDs."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "archive plan written as a preservation strategy (formats, conversion timing, migration and avställning, validation, control; ARK 2026/92 §2, SRC-LAW-23, EXT), drafted by G3 for the samråd and final at G4, final review (G7).",
+   "newText": "archive plan (formats, conversion timing, migration, validation, control, and a short section on threats to preservation as input to KI's risk analysis under RA-FS 2009:1 6 kap. 3 §), drafted by G3 as input to KI's preservation strategy (RA-FS 2009:1 3 kap. 1–3 §§; SRC-LAW-25) and final at G4, final review (G7).",
+   "why": "WP19-T12 per idMap; 6 kap. 3 § preservation section per brief."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- [ ] **T15.** Samråd with Regionarkivet, only if a Region Stockholm authority is forskningshuvudman: the samrådsunderlag (`governance/samrådsunderlag-regionarkivet.md`) for the request at G0, with the gallringsframställan (`governance/gallringsframställan.md`) for the types the retention map marks NOT COVERED; the decommissioning samråd with the archive plan at G4 (Q-37, Q-17(b)).",
+   "newText": "- [ ] **T15.** Repurposed 2026-12-11 (the samråd with Regionarkivet does not apply under KI; OD-2, OD-3 dropped; Q-37): send the KI archive question list (`governance/frågor-till-KI-arkivansvarig.md`) to KI's arkivansvarig at G0 and record the answers in the G0 pack §7 (human action).",
+   "why": "WP19-T15 repurposed, ID kept."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- [ ] **T16.** Input to the controller's informationsredovisning (`governance/informationsredovisning-underlag.md`), updated by every Kritisk-Studie change that touches information types, systems, storage or gallring; the study system is entered before G3 (RS 2019-0549 §2.2; SRC-LAW-24, EXT).",
+   "newText": "- **T16.** *Withdrawn 2026-12-11 (owner direction; KI as forskningshuvudman): the informationsredovisning was a Region Stockholm duty. KI's archivist enters preserved research data in KI's arkivredovisning; the PI's signed KI form, the retention map and the schema document are the input if KI asks (SRC-LAW-29).*",
+   "why": "WP19-T16 withdrawn, ID kept without a checkbox."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "(ARK 2026/92 §2.2; SRC-LAW-23, EXT) and passes the archive check (§13).",
+   "newText": "(RA-FS 2009:1 4 kap. 11 and 13 §§, 6 kap. 3 §; SRC-LAW-25) and passes the archive check (§13).",
+   "why": "WP20-T02 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive handover in two steps (RDR-18 pt 8), the decommissioning samråd, deletion at the processor only under a tillstyrkt gallringsbeslut, destruction record and decommissioning.",
+   "newText": "Archive handover in one step to the KI storage that KI's arkivansvarig designates (RDR-18 pt 8; Q-39); deletion at the processor only under KI's decommissioning route (DHP 2.6, 2.7.1; SRC-LAW-29); destruction record and decommissioning.",
+   "why": "WP20-T04 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "(REQ-OPS-013; ARK 2026/92 §7–7.2).",
+   "newText": "(REQ-OPS-013; KI's dokumenthanteringsplan 4.4 \"Webbsidor: Bevaras\", SRC-LAW-29; WARC/WACZ as the strict default format until KI's arkivansvarig confirms).",
+   "why": "WP20-T06 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- [ ] **T07.** Pilot avställning (ARK 2026/112 rule 7): after the pilot is closed and locked, deliver the pilot archive package and obtain the controller's receipt before G5, unless the controller records a later date in the archive plan; removing pilot data from the live instance needs a gallring basis (JF-19).",
+   "newText": "- **T07.** *Withdrawn 2026-12-11 (owner direction; KI as forskningshuvudman): pilot avställning rested on ARK 2026/112 rule 7, a Region Stockholm rule. The pilot data stay in the live instance until the final package, unless KI's arkivansvarig asks for an earlier delivery.*",
+   "why": "WP20-T07 withdrawn, ID kept without a checkbox."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "its BG-plan class is confirmed in the samråd (RDR-18 pt 11 row 31).",
+   "newText": "its class in KI's dokumenthanteringsplan is confirmed by KI's arkivansvarig (RDR-18 pt 11 row 31).",
+   "why": "WP20-T08 per idMap; guard format kept."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "- **Archive check.** If a Region Stockholm authority is forskningshuvudman, a change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement records in its CHG the controller's arkivansvarig's answer to samråd needed: yes/no (RS 2019-0549 §2.1, SRC-LAW-24, EXT). If the answer is yes, the change is not applied before Regionarkivet's tillstyrkan. A database major-version migration or a hosting move also records a readability check and a risk assessment of its effect on the records (ARK 2026/92 §2.2, SRC-LAW-23, EXT).",
+   "newText": "- **Archive check.** With KI as forskningshuvudman (OD-9), a change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records KI's arkivansvarig's answer: archive impact yes/no, and whether KI consults Riksarkivet (arkivförordningen 6 §, SRC-LAW-05). A database major-version migration or a hosting move also records a readability check and a risk assessment of its effect on the records (RA-FS 2009:1 4 kap. 11 and 13 §§, 6 kap. 3 §; SRC-LAW-25).",
+   "why": "§13 archive check under KI (OD-9) per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive-responsibility agreement and the samråd request with the samrådsunderlag (WP19-T15, Q-37). Legal questions JF-17, JF-18 and JF-23 added to the G0 list.",
+   "newText": "Roles memo stating KI's archive responsibility and whether KI's intyg om ansvarsfördelning or another agreement with Region Stockholm as medelsförvaltare is needed; KI's written approval of the study system as storage for research data (SRC-GUIDE-24 §6.2; SRC-GUIDE-28); the KI archive question list sent to KI's arkivansvarig (WP19-T15). Legal questions JF-18 and JF-23 added to the G0 list.",
+   "why": "§14 phase A per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Controller study-DPIA input pack (IMY criteria;",
+   "newText": "Controller study-DPIA input pack, mapped to KI's DPIA instructions (Dnr 1-282/2022; SRC-GUIDE-27) (IMY criteria;",
+   "why": "§14 phase B: DPIA per KI's instructions."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "NIS2 flow-down). Art. 30 input. Adult and youth participant privacy notices.",
+   "newText": "NIS2 flow-down). Answers for KI's registeranmälan, filed by the PI (WP19-T07). Adult and youth participant privacy notices, following KI's instructions for information to the data subject (SRC-GUIDE-27).",
+   "why": "§14 phase B: registeranmälan."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "högskolelagen/HSL (Art. 6(3)); dataskyddslagen 4 kap. 3 §; HSLF-FS 2016:40 as amended by 2025:57; Region Stockholm archive rules (SRC-LAW-05, SRC-LAW-22, SRC-LAW-23, SRC-LAW-24); RA-FS if KI (SRC-LAW-25); TTPA (SRC-LAW-26); SRC IDs as in WP19-T08, all EXT).",
+   "newText": "högskolelagen (Art. 6(3)), with HSL noted as not relied on; dataskyddslagen 4 kap. 3 §; HSLF-FS 2016:40 as amended by 2025:57; arkivlagen, arkivförordningen, RA-FS and KI's dokumenthanteringsplan (SRC-LAW-05, SRC-LAW-25, SRC-LAW-29); lag (2019:504) and förvaltningslagen 16 § (SRC-LAW-33, SRC-LAW-31); TTPA (SRC-LAW-26); SRC IDs as in WP19-T08, none yet VER).",
+   "why": "§14 phase B regelverk list follows WP19-T08."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "DMP and codebook spec.",
+   "newText": "Data management plan in KI's DMPonline (dmp.ki.se; SRC-GUIDE-24 §6), with SND's checklist and the CESSDA guide as general guidance (SRC-GUIDE-25, SRC-GUIDE-32), and codebook spec.",
+   "why": "KI DMP in DMPonline; CESSDA as general guidance."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Regionarkivet's tillstyrkan of the samråd; gallringsframställan for prospects (Q-17(b)); input to the controller's informationsredovisning (WP19-T16); retention map (REQ-DAT-015); archive-format proof export (WP16-T07); preservation-strategy draft (WP19-T12).",
+   "newText": "KI decision on prospects who never join (Q-17(b)); retention map with its rows of KI's dokumenthanteringsplan (REQ-DAT-015; SRC-LAW-29); archive-format proof export to KI (WP16-T07); archive-plan draft as input to KI's preservation strategy (WP19-T12).",
+   "why": "§14 phase B: Region items removed."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Archive plan as a preservation strategy for the decommissioning samråd (Q-39); gallringsframställan for the remaining types.",
+   "newText": "Archive plan final and given to KI (WP19-T12; Q-39); mapping of the remaining record types to KI's dokumenthanteringsplan confirmed by KI's arkivansvarig, with KI decisions for types no row covers (Q-17(b)).",
+   "why": "§14 phase C per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Deletion at the processor only under a tillstyrkt gallringsbeslut. |",
+   "newText": "Deletion at the processor only under KI's decommissioning route (DHP 2.6, 2.7.1; SRC-LAW-29). The PI's signed KI form \"Bevarande eller gallring av forskningsdata\" (Q-40). |",
+   "why": "§14 phase D per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-02 | Who is forskningshuvudman/controller per application (Region Stockholm/SLSO vs KI; Art. 26)? Which national provision lays down its public task under Art. 6(3) (`study.controller.gdpr_task_basis`)? Who is its authorised representative for controller decisions, and which legal entity issues the intended-purpose statement? Which nämnd or styrelse within the Region is the controller, and which paragraph of its reglemente (SRC-LAW-28) defines its research mandate? | Region Stockholm/SLSO; task basis HSL (2017:30) 18 kap. 2 § (folkhälsovetenskapligt forskningsarbete), jfr dataskyddslagen 2 kap. 2 § 1 (SRC-LAW-21, SRC-LAW-03, EXT), or högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20, EXT) if KI; each joint controller cites its own provision on its own `study.controller` row; the ethics approval is recorded alongside the task basis (prop. 2017/18:298 pp. 54–55, SRC-LAW-20, EXT); Afa's funding does not make it a controller (SRC-GUIDE-09, EXT); issuer: the forskningshuvudman | G0 |",
+   "newText": "| Q-02 | Who is forskningshuvudman and controller per application? Owner direction 2026-12-11: Karolinska Institutet, confirmed in writing by KI at G0 (answered by KI's authorised representative). Does Region Stockholm, as the medelsförvaltare named in the application (p. 3), have any controller or processor role? Which national provision lays down KI's public task under Art. 6(3) (`study.controller.gdpr_task_basis`)? Who is KI's authorised representative for controller decisions, and which legal entity issues the intended-purpose statement? | KI for every sub-study; task basis högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20), with the ethics approval recorded alongside (prop. 2017/18:298 pp. 48, 54–55, SRC-LAW-20); KI's own policy states that KI is controller for research participants (SRC-GUIDE-26); one instance (RDR-21 pt 11) and no Art. 26 arrangement; Region Stockholm has no controller or processor role and receives no participant data; Afa's funding does not make it a controller (SRC-GUIDE-09, EXT); issuer: KI | G0 |",
+   "why": "Q-02 per idMap: nämnd/reglemente limb and HSL default dropped."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-03 | Who is the processor/operator (Klara Psykiatri AB?), what role do its staff have, and what procurement route applies (LOU)? |",
+   "newText": "| Q-03 | Who is the processor/operator (Klara Psykiatri AB?), what role do its staff have, and what procurement route applies (LOU)? The contracting authority, and so the LOU route, depends on who pays and contracts Klara Psykiatri (Q-22; JF-08). |",
+   "why": "Q-03 note per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-04 | Which hosting and backup providers? What is the status of the 46elks Art. 28(3) contract? Is there a second SMS provider? | Swedish IaaS + Swedish/EU Object Lock; a 46elks contract meeting Art. 28(3) (direct, or the Art. 28(4) flow-down if Klara contracts) by G3 (RDR-21 pt 2) | G0 / G3 |",
+   "newText": "| Q-04 | Which hosting and backup providers, and does KI approve the study system as storage for research data (SRC-GUIDE-24 §6.2; SRC-GUIDE-28)? What is 46elks's role: a controller in its operator role, as 46elks publicly states, or a processor under a DPA requested from 46elks, and for which data categories, stored inbound bodies included (SRC-GUIDE-29; RDR-21 pt 2; JF-16)? Who signs the 46elks contract (Q-22)? Is there a second SMS provider? | Swedish IaaS + Swedish/EU Object Lock, approved by KI in writing at G0; 46elks's role decided by KI's authorised representative and the contract signed by G3; whatever the role, the §7.8 protections stay (dedicated sub-account, `dontlog=message`, history off or at the shortest period, inbound bodies deleted at 46elks once stored if the API allows it) | G0 / G3 |",
+   "why": "Q-04: approved storage and the 46elks role question."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-17 | Retention and archive: (a) the Object Lock period and the retention criteria stated in notices and the DPA (BG-plan Forskningsverksamhet 3.0 (ARK 2026/179) rows per the RDR-18 retention table, or the KI dokumenthanteringsplan; SRC-LAW-05, SRC-LAW-25, EXT); (b) a gallringsframställan to Regionarkivet for the information types the retention map marks NOT COVERED (draft: `governance/gallringsframställan.md`), including identifying data of prospects who never join; (c) the e-archive format under ARK 2026/92 and Regionarkivet's leveransspecifikationer (XML schema or vertical-bar CSV; SRC-LAW-23, EXT); (d) the archive form of electronic consents: a PDF/A rendering at consent time, or at each archive export from the immutable ledger (REQ-DAT-016; JF-21); (e) who executes a type-level gallring (the operator with `studyctl retention apply` within a deadline set in the DPA annex, or controller staff) and which coded fields a type-level gallring leaves | Region archive. (a) by G2, and before WP05 configures production backups; (b) for prospects, tillstyrkt before the first prospect is recorded or the notices give a criterion tied to a study milestone, by G3; the rest by G4; (c) asked in the G0 samråd request, leveransspecifikationer obtained by G2, route settled by G3, final by G4; (d) at each archive export; (e) the operator within the DPA deadline, the result shown to the controller in web-staff, the departure from ARK 2026/112 rule 6 recorded in the samråd | G0 (format asked) / G2 / G3 / G4 |",
+   "newText": "| Q-17 | Retention and archive: (a) the Object Lock period and the retention criteria stated in notices and the DPA (rows of KI's dokumenthanteringsplan v1.11 per the RDR-18 retention table; SRC-LAW-29, SRC-LAW-25); (b) KI decisions for the information types no row of the dokumenthanteringsplan covers (a särskilt gallringsbeslut; RA-FS 1999:1 5 and 8 §§), including identifying data of prospects who never join, and the PI's KI form \"Bevarande eller gallring av forskningsdata\" at project end (DHP 4.4); (c) the preservation formats KI states in its preservation strategy before operation (RA-FS 2009:1 3 kap. 2 §; XML schema or vertical-bar CSV), and any KI delivery instruction; (d) the archive form of electronic consents: a PDF/A rendering at consent time, or at each archive export from the immutable ledger (REQ-DAT-016; JF-21); (e) who executes a type-level gallring (the operator with `studyctl retention apply` within a deadline set in the DPA annex, or KI staff) and which coded fields a type-level gallring leaves | KI's archive. (a) by G2, and before WP05 configures production backups, with criteria-based wording until KI's arkivansvarig confirms the mapping; (b) for prospects, a KI decision before the first prospect is recorded, or the notices give a criterion tied to a study milestone, by G3; the rest by G4; (c) asked at G0 (WP19-T15), pilot types stated by G3, final by G4, the strict `CLAUDE.md` list until then; (d) at each archive export, the consent PDF/A renderer (C16, OD-12) built with its consent-time trigger off unless KI's archive requires it (SRC-LAW-25); (e) the operator within the DPA deadline on KI's recorded decision, the result shown to KI in web-staff (RA-FS 2009:1 1 kap. 10 §) | G0 (format asked) / G2 / G3 / G4 |",
+   "why": "Q-17(a)–(e) per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-19 | Research participant insurance | Sponsor resolves per application; before G2: if KI is forskningshuvudman, written confirmation that its agreement names research participants for 2027–2030, including 16–17-year-olds and remote participation, otherwise study-specific cover; if Region Stockholm, Löf asked in writing whether non-patients are covered; the information texts state the cover (SRC-GUIDE-03, EXT) | G2 |",
+   "newText": "| Q-19 | Research participant insurance under KI's cover with Kammarkollegiet | Before G2, KI confirms in writing which cover applies for 2027–2030, including 16–17-year-olds and remote participation. Under Kammarkollegiet's terms for Särskilt personskadeskydd 2025, a samlingsförsäkring covers försökspersoner only if the agreement names that category; otherwise KI takes out a study-specific enskild försäkring. The terms cover only persons permanently resident in Sweden with a Swedish personnummer and never apply in the insured's home, which KI weighs for participation from home (SRC-GUIDE-30). The information texts state the cover (SRC-GUIDE-03, EXT) | G2 |",
+   "why": "Q-19: KI branch only; SPS terms 2025 incl. naming rule and home exclusion."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-20 | Funder reporting format and the deadline for the slutrapport (application p.1; Afa's terms UNVERIFIED), which the final lock must precede;",
+   "newText": "| Q-20 | Funder reporting format and the deadline for the slutrapport (application p.1; Afa's terms UNVERIFIED: the decision letter and its contract are not on file, and Afa's public pages for grant holders describe a delrapport after each project year except the last, a slutrapport published in Afa's research archive, and follow-up surveys two and five years after the project, SRC-GUIDE-31), which the final lock must precede;",
+   "why": "Q-20: Afa public pages (SRC-GUIDE-31)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-21 | Code ownership and licence towards Klara Psykiatri and the forskningshuvudman (e.g. perpetual licence, source access, open licence such as EUPL-1.2);",
+   "newText": "| Q-21 | Code ownership and licence towards Klara Psykiatri and the forskningshuvudman (e.g. perpetual licence, source access, open licence such as EUPL-1.2; Afa's public funding page says that tools and methods developed in FoU projects must always be freely available, with a plan for their use and management after the project, SRC-GUIDE-31, so the licence is checked against the grant terms);",
+   "why": "Q-21: filed Afa principle flagged, not decided."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "Regionarkivet's charges, the authority's archive storage from 2030 to about 2040, PDF/A tooling and web capture (RS 2019-0549 §1.1 and §1.4, SRC-LAW-24, EXT) |",
+   "newText": "who pays and contracts Klara Psykiatri and hosting, given that Region Stockholm is the medelsförvaltare named in the application (p. 3; JF-15); the cost of KI storage for the archive package from 2030 to about 2040 (KI prices central storage at 800 SEK per TB and year from 2027-01-01, SRC-GUIDE-28; Q-39), PDF/A tooling and web capture |",
+   "why": "Q-22 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-25 | Which departures from the approved application must Afa be told about (grant terms UNVERIFIED): every row of the departures table (RDR-22 point 5), including the new system that reuses journalsystem components?",
+   "newText": "| Q-25 | Which departures from the approved application must Afa be told about (grant terms UNVERIFIED): every row of the departures table (RDR-22 point 5), including the new system that reuses journalsystem components, and that KI is forskningshuvudman while Region Stockholm stays the medelsförvaltare (JF-13)? Afa's public pages say each delrapport describes whether the project runs to plan and whether research questions have changed (SRC-GUIDE-31).",
+   "why": "Q-25 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| The PI decides row by row in the table; system descriptions state the new system plainly (RDR-22);",
+   "newText": "| The PI decides row by row in the table, and whether to state the KI arrangement in letter E (recommended); system descriptions state the new system plainly (RDR-22);",
+   "why": "Q-25 default: PI decides, letter E recommended."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Self-managed VM with the ported journalsystem chain |",
+   "newText": "| Self-managed VM with the ported journalsystem chain, approved by KI as storage for research data (Q-04; SRC-GUIDE-24 §6.2); no KI-hosting requirement unless KI sets one |",
+   "why": "Q-26 'KI-hosted or KI-approved' (plan Q-26 had no Region wording)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "the controller confirms from MCFFS 2026:8 when kännedom arises; Region Stockholm is in scope as a väsentlig verksamhetsutövare, KI confirms its own position)",
+   "newText": "the controller confirms from MCFFS 2026:8 when kännedom arises; KI confirms its own position under Cybersäkerhetslagen and its incident procedure)",
+   "why": "Q-27 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "may an external server use the KI or Karolinska REDCap API (DET or polling, version freeze)?",
+   "newText": "may an external server use the KI REDCap API (DET or polling, version freeze), with the Region Stockholm/Karolinska REDCap asked only if the PI wants it (letter C)?",
+   "why": "Q-28 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-37 | Samråd with Regionarkivet, only if a Region Stockholm authority is forskningshuvudman (RS 2019-0549 §2.1, ARK 2026/112 §1; SRC-LAW-24, SRC-LAW-22, EXT): contact and lead time; which decisions are bundled; whether setting up the production instance (staff accounts, release approval) already counts as taking the system into use; whether one samråd covers the pilot and the RCT; Regionarkivet's answers to the samråd questions in `governance/samrådsunderlag-regionarkivet.md` | One samråd on introducing the system, requested at G0 before the operator agreement is signed and tillstyrkt by G3, with the gallringsframställan alongside; a second on decommissioning, with the archive plan at G4, tillstyrkt before any deletion at G7; a separate samråd before a hosting, backup or SMS provider change, a database major-version migration, an authority-specific gallring decision, lending records to another authority, or a change of huvudman or operating arrangement | G0 (request) / G3 (tillstyrkan) |",
+   "newText": "| Q-37 | Not applicable (owner direction 2026-12-11; OD-2, OD-3 dropped): the samråd with Regionarkivet applied only to a Region Stockholm forskningshuvudman. Under KI, a change to storage, records routines, retention, archive format, the huvudman or the operating arrangement passes the archive check (§13), and the archive questions go to KI's arkivansvarig (`governance/frågor-till-KI-arkivansvarig.md`; WP19-T15) | None (not applicable) | — |",
+   "why": "Q-37 kept, not applicable, per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-38 | Registration of study-system records (RS 2019-0549 §2.6, SRC-LAW-24; OSL 5 kap., SRC-LAW-17; both EXT): is the research project one ärende in the controller's diarium; do the system's append-only ledgers serve as the register for the record types in the retention map, received (submissions, inbound SMS, consents, withdrawals, interest registrations) and dispatched (programme SMS, clinician feedback); when an SMS counts as inkommen (at 46elks or at the study system; JF-18) | Yes, if the controller's registrator agrees, with the register extract of REQ-DAT-014 (IPS F-31); the inkommen moment per the JF-18 opinion. If the registrator does not accept the ledgers, REQ-DAT-014 is withdrawn | G3 |",
+   "newText": "| Q-38 | Registration of study-system records under OSL 5 kap. (SRC-LAW-17, EXT), answered by KI's registrator: the project is diariefört, and KI's dokumenthanteringsplan marks Tillbakadragande av samtycke and requests for erasure and registerutdrag for diarieföring (SRC-LAW-29); do the system's append-only ledgers serve as the register for those and for the remaining record types in the retention map, received (submissions, inbound SMS, consents, withdrawals, interest registrations) and dispatched (programme SMS, clinician feedback); when an SMS counts as inkommen (at 46elks or at the study system; JF-18) | Yes, if KI's registrator agrees, with the register extract of REQ-DAT-014 (IPS F-31); otherwise the items the dokumenthanteringsplan marks are diarieförda one by one; the inkommen moment per the JF-18 opinion. If the registrator does not accept the ledgers, REQ-DAT-014 is withdrawn | G3 |",
+   "why": "Q-38 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-39 | Custody of the archive package 2030 to about 2040: system and location; access and protection (RS 2019-0549 §2.3–2.4); a search procedure for OSL and Art. 15 requests without `studyctl`; who carries out and documents gallring at each frist; when the records classed Bevaras go to Regionarkivet (ARK 2026/92 §1.3; RS §2.9); the cost (RS §1.4) | Two steps (RDR-18 pt 8): at G7 the full package goes to the forskningshuvudman authority's own archive storage; records classed Bevaras go to Regionarkivet under a leveransöverenskommelse when no longer needed; records with a frist stay with the authority until gallring at the frist | G4 |",
+   "newText": "| Q-39 | Custody of the archive package 2030 to about 2040, answered by KI's arkivansvarig: KI states that it has no electronic system for archiving digital research data (SRC-LAW-29), so which KI storage receives the package; its access and protection; a search procedure for OSL and Art. 15 requests without `studyctl`; who carries out and documents gallring at each frist; the cost (Q-22) | One step (RDR-18 pt 8): at G7 the full package goes to the KI storage that KI's arkivansvarig designates, with KI's receipt; KI's archivist records it in KI's arkivredovisning; records with a frist stay with KI until gallring at the frist on KI's decision; any later delivery to Riksarkivet is KI's matter (arkivförordningen 16 a and 17 §§, SRC-LAW-05) | G4 |",
+   "why": "Q-39 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Q-40 | Retention wording and frist start under BG-plan Forskningsverksamhet 3.0 (pp. 4, 6, 9, 12; SRC-LAW-05, EXT): (a) the definition of projektavslut for frist purposes (2030-01-01, the final lock, or Afa's approval of the slutrapport); (b) whether the RCT dataset is unique or of value to future research, so that the raw data are kept (bevaras) with a written reason (BG p. 9), or is a database of great value kept longer at the institution (BG p. 9; frist extended after contact with Regionarkivet, §5.1); (c) any retention terms in the Afa grant and the ethics decisions (JF-20) | (a) 2030-01-01; (b) undecided, so the information texts keep preservation open (draft wording in WP19-T07); (c) none known, because the Afa terms are not on file | G2 |",
+   "newText": "| Q-40 | Retention wording and frist start under KI's dokumenthanteringsplan v1.11, process 4.4, and RA-FS 1999:1 6–8 §§ with bilaga 1 B (SRC-LAW-29, SRC-LAW-25), answered by the PI and KI's arkivansvarig: (a) the definition of projektslut for frist purposes (2030-01-01, the final lock, or Afa's approval of the slutrapport); (b) whether the RCT dataset is unique or of lasting value, so that the raw data are kept (bevaras), decided by the PI on KI's form \"Bevarande eller gallring av forskningsdata\" at the latest at project end (DHP 4.4); (c) any retention terms in the Afa grant and the ethics decisions (JF-20) | (a) 2030-01-01; (b) undecided, so the information texts keep preservation open (draft wording in WP19-T07); (c) none known: the decision letter and its terms are not on file, and Afa's public pages for grant holders (SRC-GUIDE-31) concern reporting and Afa's own processing | G2 |",
+   "why": "Q-40 per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| RSK-10 | 46elks Art. 28(3) contract unresolved, or an SMS outage | A contract meeting Art. 28(3) (or the flow-down) required by G3 (RDR-21 pt 2); adapter with a second provider; number ported on a switch |",
+   "newText": "| RSK-10 | 46elks's role (a controller in its operator role, or a processor under a DPA) undecided when the contract is due, or an SMS outage | The role question goes to KI's authorised representative at G0 (Q-04) and to 46elks in letter A, with the contract by G3 (RDR-21 pt 2); the §7.8 protections apply whatever the role; adapter with a second provider; number ported on a switch |",
+   "why": "RSK-10: 46elks role question."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| RSK-24 | Processor operation and storage turn out to be utlån to a private actor (RS 2019-0549 §2.8; SRC-LAW-24, EXT), so a regionfullmäktige decision is needed and cannot be obtained before G3 | Utlån question in the G0 opinion (JF-17); samråd requested at G0 (Q-37); fallback: hosting by the authority itself, with Klara Psykiatri as developer only (JF-02 (f)), re-planned under the ADR's G0 revisit trigger |",
+   "newText": "| RSK-24 | Not applicable (owner direction 2026-12-11): the utlån rule (RS 2019-0549 §2.8) and its regionfullmäktige decision bind only a Region Stockholm forskningshuvudman. ID kept | Closed. Whether processor storage is technical storage for KI stays in the G0 OSL opinion (JF-02 (iv)). The remaining hosting risk, that KI does not approve the processor-hosted system as storage for research data, is settled at G0 (Q-04; SRC-GUIDE-24 §6.2), with re-planning under the ADR's G0 revisit trigger |",
+   "why": "RSK-24 not applicable, ID kept; approved-systems risk noted."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| RSK-25 | Regionarkivet's tillstyrkan of the samråd on introducing the study system is not received by G3, so the production instance cannot hold study records | Samråd requested at G0 with the samrådsunderlag (WP19-T15); archive-format proof export on synthetic data before G3 (WP16-T07); retention map (REQ-DAT-015) and gallringsframställan filed with the samråd; the pilot start moves rather than running without tillstyrkan |",
+   "newText": "| RSK-25 | KI's answers on the mapping to its dokumenthanteringsplan, the formats or the custody arrive late, or differ from the strict defaults after data exist; an unanswered archive check blocks the change it concerns | The defaults keep every record in open formats and are reversible; the KI archive question list is sent at G0 (WP19-T15) with a response time agreed with KI; archive-format proof export on synthetic data before G3 (WP16-T07); retention map with its rows of the dokumenthanteringsplan (REQ-DAT-015; SRC-LAW-29) |",
+   "why": "RSK-25 re-scoped per idMap."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "| Wrong legal basis: LEK 9 kap. 22 § gives six months, and the 90 days is a commercial feature (SRC-LAW-12) |",
+   "newText": "| Wrong legal basis: LEK 9 kap. 22 § gives six months, and the 90 days is a commercial feature (SRC-LAW-12); 46elks's own statement of 60 days for traffic data (SRC-GUIDE-29) is asked about in letter A (§7.8) |",
+   "why": "Consistency with §7.8 (46elks states 60 days)."
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "oldText": "WP00-T11: the guard's checks restated. |",
+   "newText": "WP00-T11: the guard's checks restated. |\n| 2026-12-11 | 0.10 | KI re-base (owner direction 2026-12-11, \"Karolinska Institutet is forskningshuvudman\"; sources filed 2026-12-11). Region Stockholm's archive regime removed (BG-plan 3.0, ARK 2026/112, ARK 2026/92, RS 2019-0549: samråd and tillstyrkan, gallringsframställan, informationsredovisning, utlån, pilot avställning); Region Stockholm kept as medelsförvaltare (§3). KI's dokumenthanteringsplan v1.11 (SRC-LAW-29) and RA-FS (SRC-LAW-25) apply instead: §4 pt 6; §6 G0, G2, M-DPIA, G3, G4, G5 and G7; the samråd paragraph becomes the archive points (ARCHIVE_POINTS); §13 archive check under KI (OD-9); §14 phases A–D; §9.14. KI items from filed sources: KI's approval of the study system as storage for research data at G0 (SRC-GUIDE-24, SRC-GUIDE-28); registeranmälan by the PI and KI's DPIA and information instructions (SRC-GUIDE-27); the DMP in KI's DMPonline; Kammarkollegiet's SPS terms for Q-19 (SRC-GUIDE-30). 46elks: its public controller position recorded and its role made a question for KI's authorised representative, the plan's protections kept (SRC-GUIDE-29; §3, §7.8, §10.3, G3, WP03 Human, Q-04, RSK-10). Afa's public pages for grant holders (SRC-GUIDE-31; Q-20, Q-21, Q-25); statutes filed 2026-12-11 in WP19-T08 (SRC-LAW-30 to SRC-LAW-33). §8 and WP07-T01: reglemente_ref and art26_ref nullable, no schema change. Tasks: WP01-T09, WP02-T11, WP10-T04, WP16-T06, -T07, WP18-T10, WP19-T05…T08, -T12, -T15 (repurposed), -T16 (withdrawn), WP20-T02, -T04, -T06, -T07 (withdrawn), -T08. Q-02, Q-03, Q-04, Q-17, Q-19…Q-22, Q-25…Q-28, Q-37 (not applicable), Q-38, Q-39, Q-40; RSK-10, RSK-24 (not applicable), RSK-25 (re-scoped) |",
+   "why": "REQ-DOC-002 history row 0.10 (anchor is the unique end of the 0.9 row)."
+  }
+ ],
+ "newFiles": [],
+ "selfCheck": "I generated the edits with a script (/tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-plan/edits.py → edits.json). Full-row oldTexts were taken from the current file, not typed. The ARCHIVE_POINTS text was asserted equal, character for character, to both the brief's archivePointsWording.text and the text in the task. simulate.py applied all 87 edits in order to a copy of the current docs/implementation-plan.md and asserted that each oldText occurs exactly once at its turn and differs from its newText. A second check showed that every oldText occurs exactly once in the original file, that the original spans do not overlap, and that applying the edits by span gives the same result as applying them in order. The result is implementation-plan.result.md in the same folder. I then ran the guards on a scratch copy of the repo (`vitest run --project guards`) with the edited plan. Before stubbing, the only failures were the two expected ones: (1) the plan no longer carries SAMRAD_POINTS; (2) the 11 new source IDs SRC-LAW-29…33 and SRC-GUIDE-27…32 are not yet in the matrix. I then stubbed matrix rows for those 11 IDs and set the test constant to ARCHIVE_POINTS. After that the plan passed every plan-related guard: the archive-points check, ID existence, WP structure, design-basis and the TIER_RULE, AGE_RANGE_DIRECTION and TRANSITIONAL_RULE checks. Only two failures were left, both in other agents' files: RDR-18 does not yet carry ARCHIVE_POINTS, and the checklist source count expects 54. A grep of the result found Region terms only in the intended places: the archive-points text, Q-37, WP19-T15/T16, WP20-T07, RSK-24 and the History rows. No ASCII-ized Swedish words were found in any newText.",
+ "unresolved": [
+  "Same-commit dependencies outside this file: (a) the matrix needs rows SRC-LAW-29, -30, -31, -32, -33 and SRC-GUIDE-27, -28, -29, -30, -31, -32 (all EXT), or the ID-existence guard fails on the plan; (b) tests/docs/shared-wording.test.ts must swap SAMRAD_POINTS to ARCHIVE_POINTS, with RDR-18 pt 12 changed in the same commit; (c) with 11 new SRC rows, the source count in study-traceability.test.ts becomes 65, not the 55 the brief assumed (54 + SRC-LAW-29 only), and the checklist needs a sign-off section for each new row.",
+  "RDR-21 pt 2 still says a 46elks Art. 28(3) contract is mandatory and that an operator role cannot replace it for stored inbound bodies. The plan now treats 46elks's role as a question for KI's authorised representative and points to RDR-21 pt 2 for the inbound-bodies analysis. The RDR owner should align pt 2 with the controller-position finding (SRC-GUIDE-29; JF-16; letter A). The brief had flagged the 46elks finding as out of scope; this task brought it in.",
+  "Open for KI, not decided here, each with the plan's default: whether KI approves the processor-hosted system as storage for research data (Q-04, G0); who pays and contracts Klara and hosting, and who signs the DPA and the 46elks contract (Q-22, JF-15); whether an intyg om ansvarsfördelning with the Region is needed (G0 criterion 14); whether Afa must be told (Q-25, JF-13); the DHP mapping, formats and custody (Q-17, Q-39); projektslut (Q-40); registration (Q-38); KI's cybersäkerhetslagen position (Q-27); the SPS cover (Q-19).",
+  "Two new findings from filed sources go to humans: the SPS terms 2025 exclude injuries in the insured's home and cover only persons permanently resident in Sweden with a Swedish personnummer, which matters for SMS participation from home (Q-19); Afa's funding page requires that tools and methods developed be freely available, which bears on the Q-21 licence default (owner keeps the code). Both are recorded in the plan, and neither is decided.",
+  "46elks states 60 days for traffic data, while the plan reads LEK 9 kap. 19 and 22 §§ as six months. The plan keeps six months as the worst case and asks about it in letter A (§7.8, §10.3)."
+ ],
+ "notes": "I edited only docs/implementation-plan.md (v0.9 → 0.10, with a History row). Deviations from the brief:\n1. The brief puts the reglemente/Art. 26 references in WP09-T01, but they are in WP07-T01, so WP07-T01 was edited. WP09-T01 is the materialiser and has no Region text.\n2. The plan's Q-26 has no \"Region- or KI-hosted\" wording; that wording is in the G0 pack. KI's approval was added to the Q-26 default instead, and the approval question itself is in Q-04 and G0.\n3. The \"Svarar\" column exists only in the G0 pack §7 (basis.ts reads it from there). In the plan, the answering role is named in the question text: Q-02 KI's authorised representative, Q-38 KI's registrator, Q-39 KI's arkivansvarig, Q-40 the PI and KI's arkivansvarig.\n4. WP19-T16 and WP20-T07 keep their IDs as withdrawn items without a checkbox, so they do not show up as open work. WP19-T15 is repurposed and keeps its checkbox.\n5. The G0 row: criterion 15 is deleted, utlån/JF-17 is removed, and criteria 14 and 18 are re-based. Added: the approved-storage approval; KI's written confirmation before the first study record anywhere (arkivlagen 12 §, brief risk 1); and the KI archive question list (WP19-T15).\n6. WP16-T06 now says the retention decision cites a DHP row, the PI's signed KI form or a KI särskilt gallringsbeslut (brief risk 3).\n\nSource IDs are used as the task assigned them:\n- SRC-GUIDE-27: KI DPIA instructions, registeranmälan, information to the data subject.\n- SRC-GUIDE-28: Lagra och dela filer.\n- SRC-GUIDE-29: 46elks.\n- SRC-GUIDE-30: SPS.\n- SRC-GUIDE-31: Afa pages.\n- SRC-GUIDE-32: CESSDA.\n- SRC-LAW-29: DHP v1.11.\n- SRC-LAW-30…33: statutes, used in WP19-T08 and §14 B.\n\nDMPonline (dmp.ki.se) is cited to SRC-GUIDE-24 §6. KI's DMP page is filed under auto-2026-12-11/ki-research-data; the matrix agent may want to place it under SRC-LAW-29 or SRC-GUIDE-24.\n\nNo VER, approval, ethics, registry or signature field was touched. The PI's existing name in §3 is unchanged (OD-11 applies to new text only), and no new text names a person. Scratch files: /tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-plan/ (edits.py, edits.json, simulate.py, implementation-plan.result.md, repo/ copy used for the guard run)."
+}

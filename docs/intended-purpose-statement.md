@@ -1,10 +1,10 @@
 # Intended-purpose statement — study system for Afa Dnr 20260248
 
-**Version:** 0.5 (DRAFT; to be approved and signed by the issuer and the PI before G2, and re-confirmed against the frozen pilot-1.0 release at G3. The sponsor's preliminary MDR position (RDR-01) is due by G1 and the final memo before G2.)
+**Version:** 0.6 (DRAFT; to be approved and signed by the issuer and the PI before G2, and re-confirmed against the frozen pilot-1.0 release at G3. The sponsor's preliminary MDR position (RDR-01) is due by G1 and the final memo before G2.)
 **Date:** 2026-12-11
 **Issued by:** the legal entity responsible for the study system's intended purpose, decided at G0 together with Q-02, Q-03 and Q-21 (assumed: the forskningshuvudman, signed by its authorised representative and the PI). Not yet decided.
 **System:** the study system described in `implementation-plan.md` §7 (working name "Study Core"), release tags vX.Y.Z
-**Binds to:** RDR-01 … RDR-22; `implementation-plan.md` v0.9; `traceability-matrix.md` v0.8; `adr/2026-12-10-study-system-architecture.md`.
+**Binds to:** RDR-01 … RDR-22; `implementation-plan.md` v0.11; `traceability-matrix.md` v0.12; `adr/2026-12-10-study-system-architecture.md` v1.5.
 **Legal sources:** MDR (EU) 2017/745 Art. 2(1), 2(12) and Recital 19 (SRC-LAW-08, EXT); MDCG 2019-11 rev.1 (SRC-GUIDE-01, EXT); Läkemedelsverket's reply to the donor platform's guidance request (SRC-GUIDE-02, INT); CJEU C-427/24 paras 22, 28, 44–45 and C-329/16 (SRC-GUIDE-16, EXT); the Manual on borderline and classification for medical devices, version 5 (April 2026), of the Borderline and Classification Working Group (an MDCG subgroup; not a European Commission document) (SRC-GUIDE-23, EXT). All citations must be verified before this statement is approved (WP19-T01; REQ-DOC-005).
 
 ## 1. Intended purpose
@@ -201,3 +201,4 @@ Filled in by the named humans only.
 | 2026-12-10 | 0.3 | Round 3: C-427/24 read in primary text (§3a); Borderline Manual counter-case on F-16; F-23 archive formats; new row F-31 (register extract, if Q-38 adopts it); On whom notes the owner's age-range direction |
 | 2026-12-10 | 0.4 | Citation check round 4 against the primary texts (`verification/source-verification-checklist.md`): §3a covers the Art. 2(1) second-subparagraph cleaning indent and labels decision support as an MDCG step, not an indent; F-15 step 3 rests on MDCG 2019-11 rev.1 §3.1, since Läkemedelsverket declined the MDCG step question; the Borderline Manual is attributed to the MDCG working group and its calculator reasoning (steps 3 and 4) is stated on F-16 |
 | 2026-12-11 | 0.5 | KI re-base (owner direction 2026-12-11), citation only: F-23 cites the formats stated by the forskningshuvudman's archive (KI; strict default list until KI's arkivansvarig confirms; SRC-LAW-25) instead of ARK 2026/92 (SRC-LAW-23). No change to any function, purpose, claim or target group, so not T19 |
+| 2026-12-11 | 0.6 | KI re-base review, Binds-to only: plan v0.11, matrix v0.12, ADR v1.5. No change to any function, purpose, claim or target group, so not T19 |

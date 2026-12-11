@@ -1,0 +1,181 @@
+{
+ "edits": [
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "**Version:** 0.7 (DRAFT)\n**Date:** 2026-12-10\n**Binds to:** `implementation-plan.md` v0.9, `traceability-matrix.md` v0.8, `regulatory-decision-records.md` v0.9, `regulatory/design-basis-method.md` v0.2, `intended-purpose-statement.md` v0.4, `adr/2026-12-10-study-system-architecture.md` v1.3, `verification/source-verification-checklist.md` v0.3, and the root `CLAUDE.md`",
+   "newText": "**Version:** 0.8 (DRAFT)\n**Date:** 2026-12-11\n**Binds to:** `implementation-plan.md` v0.10, `traceability-matrix.md` v0.11, `regulatory-decision-records.md` v0.10, `regulatory/design-basis-method.md` v0.2, `intended-purpose-statement.md` v0.5, `adr/2026-12-10-study-system-architecture.md` v1.4, `verification/source-verification-checklist.md` v0.6, `governance/frågor-till-KI-arkivansvarig.md` v0.1, and the root `CLAUDE.md`",
+   "why": "Version bump 0.7 -> 0.8 (REQ-DOC-002); Binds-to versions follow the brief's bumps for the re-based documents; adds the new KI archive question list."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "**Archive check.** If a Region Stockholm authority is forskningshuvudman, a change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement records in its CHG the controller's arkivansvarig's answer to samråd needed: yes/no (RS 2019-0549 §2.1, SRC-LAW-24, EXT). If the answer is yes, the change is not applied before Regionarkivet's tillstyrkan. A database major-version migration or a hosting move also records a readability check and a risk assessment of its effect on the records (ARK 2026/92 §2.2, SRC-LAW-23, EXT).",
+   "newText": "**Archive check.** With Karolinska Institutet as forskningshuvudman (owner direction 2026-12-11; OD-9), a change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records KI's arkivansvarig's answer: archive impact yes/no, and whether KI consults Riksarkivet (arkivförordningen 6 §, SRC-LAW-05). The arkivansvarig decides whether KI consults Riksarkivet: under 6 § samråd bör precede a change of organisation or working methods, and ska take place in good time if activity is to be transferred to a private body (plan §13). A database major-version migration or a hosting move also records a readability check and a risk assessment of its effect on the records (RA-FS 2009:1 4 kap. 11 and 13 §§, 6 kap. 3 §; SRC-LAW-25).",
+   "why": "§4 archive check under KI (OD-9), matching plan §13 as re-based: KI's arkivansvarig answers in the CHG, including whether KI consults Riksarkivet; the Regionarkivet samråd/tillstyrkan and the ARK 2026/92 basis go; readability check on RA-FS 2009:1."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "→ archive check: the CHG records the arkivansvarig's samråd needed: yes/no (plan §13)\n## Docs updated  (regulatory docs",
+   "newText": "→ archive check: the CHG records KI's arkivansvarig's answer (consult Riksarkivet: yes/no) before the change is applied (plan §13; OD-9)\n## Docs updated  (regulatory docs",
+   "why": "§5 PR-template mirror (l.103): the archive-check line asks for KI's arkivansvarig's answer; same words as .github/pull_request_template.md."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "| Sponsor (PI + Region Stockholm/KI) |",
+   "newText": "| Sponsor (PI + KI) |",
+   "why": "§8 l.129: the sponsor is the PI and KI (brief)."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "| Sign the DPA and study annex; name the hosting provider; conclude the mandatory 46elks Art. 28(3) contract (RDR-21 pt 2) | Controller (authorised representative) + platform operator | WP19 drafts |",
+   "newText": "| Sign the DPA and study annex; name the hosting provider; decide 46elks's role (a controller in its operator role, as 46elks publicly states, or a processor under a DPA requested from 46elks; SRC-GUIDE-29) and conclude the 46elks contract on that role, keeping the protections of plan §7.8 (RDR-21 pt 2; Q-04) | Controller (authorised representative) + platform operator; who signs for the study stays open (Q-22) | WP19 drafts |",
+   "why": "46elks: no processor role asserted; its public controller position recorded (SRC-GUIDE-29) and the role made a question for KI's authorised representative (Q-04), plan §7.8 protections kept; who signs stays open (Q-22)."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "| Gallringsbeslut and erasure decisions | Controller (authorised representative), two-person approval in web-staff | WP15/WP16 tooling |",
+   "newText": "| Gallringsbeslut and erasure decisions | Gallring: a recorded KI decision, that is a row of KI's dokumenthanteringsplan, the PI's signed KI form \"Bevarande eller gallring av forskningsdata\", or a särskilt gallringsbeslut for a type that no row covers, taken by the role KI's arkivansvarig names (SRC-LAW-29); erasure: controller (authorised representative); two-person approval in web-staff | WP15/WP16 tooling |",
+   "why": "Under KI, gallring rests on KI's DHP v1.11 process 4.4 (DHP row, the PI's KI form, or a särskilt gallringsbeslut whose taker KI's arkivansvarig names), as in re-based plan WP16-T06; erasure stays with the controller."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "| Request samråd with Regionarkivet, file the gallringsframställan and record the tillstyrkan | Controller's arkivansvarig (authorised representative) | WP19-T15 drafts |\n| Enter the study system in the controller's informationsredovisning | Controller's arkivredogörare | WP19-T16 |\n",
+   "newText": "| Send the KI archive question list and record the answers in the G0 pack §7 | KI's arkivansvarig answers; the PI sends the list for KI | WP19-T15 draft (`governance/frågor-till-KI-arkivansvarig.md`) |\n| File KI's registeranmälan before processing starts (SRC-GUIDE-24 §4.1; SRC-GUIDE-27) | PI | WP19-T07 answers |\n",
+   "why": "§8: the Regionarkivet samråd row becomes sending the KI archive question list (WP19-T15 repurposed); the informationsredovisning row (WP19-T16 withdrawn) is deleted; new PI row for KI's registeranmälan (filed KI instruction; plan WP19-T07)."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "Archive export in ARK 2026/92 formats (XML or vertical-bar CSV, PDF/A, UTF-8 text; never JSON or Markdown; SRC-LAW-23, EXT) with format and readability tests, the retention-map refusal",
+   "newText": "Archive export in the formats KI's arkivansvarig states, with the strict list until then (XML or vertical-bar CSV, PDF/A, UTF-8 text; never JSON or Markdown; SRC-LAW-25), with format and readability tests, a run on synthetic data before G3 as input to KI's test before operation (T07), the retention-map refusal",
+   "why": "WP16 prompt: formats stated by KI's arkivansvarig, strict list until then (CLAUDE.md; RDR-18 pt 8); the G3 proof export of re-based plan WP16-T07 (RA-FS 2009:1 3 kap. 5 §)."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "Phase A also covers the samrådsunderlag, the gallringsframställan and the informationsredovisning input (Swedish drafts in `docs/governance/`).",
+   "newText": "Phase A also covers the KI archive question list (`docs/governance/frågor-till-KI-arkivansvarig.md`, in Swedish), sent at G0 (WP19-T15). The samrådsunderlag, the gallringsframställan and the informationsredovisning input are not applicable under KI and stay frozen as record.",
+   "why": "WP19 prompt: Phase A covers the KI question list, not the samråd drafts (brief); the three Region drafts are frozen."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "Also T06 web captures (WARC/WACZ) and T07 pilot avställning.",
+   "newText": "Also T06 web captures (WARC/WACZ); T07 (pilot avställning) is withdrawn.",
+   "why": "WP20-T07 is withdrawn in the re-based plan (pilot avställning rested on ARK 2026/112 rule 7, a Region rule)."
+  },
+  {
+   "file": "docs/claude-code-playbook.md",
+   "oldText": "Binds to plan v0.9, matrix v0.8, RDRs v0.9, the method v0.2 and the checklist v0.3. |\n",
+   "newText": "Binds to plan v0.9, matrix v0.8, RDRs v0.9, the method v0.2 and the checklist v0.3. |\n| 2026-12-11 | 0.8 | KI re-base (owner direction 2026-12-11, \"Karolinska Institutet is forskningshuvudman\"; Region Stockholm stays the medelsförvaltare named in the application). §4 archive check under KI (OD-9): KI's arkivansvarig answers in the CHG, including whether KI consults Riksarkivet (arkivförordningen 6 §), before the change is applied; the samråd with Regionarkivet and its tillstyrkan go; the readability check rests on RA-FS 2009:1 (SRC-LAW-25). §5: the PR template line to match. §8: the sponsor is the PI and KI; 46elks's role is for KI's authorised representative to decide (SRC-GUIDE-29; Q-04), with no processor role assumed; gallring by a recorded KI decision (SRC-LAW-29); the samråd and informationsredovisning rows are replaced by sending the KI archive question list (WP19-T15); a new row for KI's registeranmälan (PI). §9: WP16 archive formats as KI's arkivansvarig states them, the strict list until then; WP19 phase A covers the KI question list; WP20-T07 withdrawn. Binds to plan v0.10, matrix v0.11, RDRs v0.10, the intended-purpose statement v0.5, the ADR v1.4, the checklist v0.6 and the KI question list v0.1. |\n",
+   "why": "History row for 0.8 (REQ-DOC-002); header Version and last History row agree."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "- Grant administrator: Region Stockholm, Centrum för psykiatriforskning\n",
+   "newText": "- Grant administrator: Region Stockholm, Centrum för psykiatriforskning\n- Forskningshuvudman: Karolinska Institutet (owner direction 2026-12-11; KI confirms at G0)\n",
+   "why": "Keep the medelsförvaltare line; add KI as forskningshuvudman (brief)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "| draft v0.9 |\n| `adr/",
+   "newText": "| draft v0.10 |\n| `adr/",
+   "why": "Index state: plan v0.10 (re-base bump per brief)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "source register with status codes VER, PRIM, EXT, INT, PEND | draft v0.8 |",
+   "newText": "source register with status codes VER, PRIM, EXT, INT, PEND | draft v0.11 |",
+   "why": "Index state: matrix v0.11 (index was stale at v0.8; current 0.10, re-base bump to 0.11)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "| draft v0.9 (all `proposed`) |",
+   "newText": "| draft v0.10 (all `proposed`) |",
+   "why": "Index state: RDRs v0.10 (re-base bump per brief)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "per-WP starter prompts | draft v0.7 |",
+   "newText": "per-WP starter prompts | draft v0.8 |",
+   "why": "Index state: playbook v0.8 (this re-base)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "MDCG walk per function | draft v0.4 |",
+   "newText": "MDCG walk per function | draft v0.5 |",
+   "why": "Index state: intended-purpose statement v0.5 (re-base bump per brief, citation only)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "| `governance/` | G0 and G2 drafts in Swedish: roles and data flows, legal-opinion questions, G0 decision pack, samrådsunderlag for Regionarkivet, gallringsframställan, informationsredovisning input | drafts |",
+   "newText": "| `governance/` | G0 and G2 drafts in Swedish: roles and data flows, legal-opinion questions, G0 decision pack, questions to KI's arkivansvarig (`frågor-till-KI-arkivansvarig.md`). The samrådsunderlag for Regionarkivet, the gallringsframställan and the informationsredovisning input are not applicable under KI and kept as record | drafts; the three Region drafts: utgår |",
+   "why": "Governance row: add frågor-till-KI-arkivansvarig.md; mark the three Region drafts utgår (not applicable under KI, kept as record)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "with blank sign-off fields for the named human who sets VER | draft v0.3 (prepared by Claude Code; nothing verified) |",
+   "newText": "with blank sign-off fields for the named human who sets VER | draft v0.6 (prepared by Claude Code; nothing verified) |",
+   "why": "Index state: checklist v0.6 (index was stale at v0.3; re-base bump to 0.6 per brief)."
+  },
+  {
+   "file": "docs/README.md",
+   "oldText": "(`manual/`, `auto-2026-12-10/`, `auto-2026-12-10b/`)",
+   "newText": "(`manual/`, `auto-2026-12-10/`, `auto-2026-12-10b/`, `auto-2026-12-11/`)",
+   "why": "The KI, 46elks, Kammarkollegiet, Afa and statute sources filed 2026-12-11 live in auto-2026-12-11/."
+  },
+  {
+   "file": "docs/changes/CHG-template.md",
+   "oldText": "| Samråd med Regionarkivet behövs? | ja / nej — skäl (the controller's arkivansvarig; archive check, plan §13); if ja, the change is not applied before tillstyrkan |",
+   "newText": "| Arkivkontroll (KI:s arkivansvarig) | arkivpåverkan ja / nej; samråd med Riksarkivet (arkivförordningen 6 §) ja / nej — skäl (plan §13; OD-9); the change is not applied before the answer |",
+   "why": "l.14 per the brief: the archive check is KI's arkivansvarig's answer, including whether KI consults Riksarkivet."
+  },
+  {
+   "file": "docs/changes/CHG-template.md",
+   "oldText": "readability check and risk assessment (ARK 2026/92 §2.2; SRC-LAW-23, EXT) |",
+   "newText": "readability check and risk assessment (RA-FS 2009:1 4 kap. 11 and 13 §§, 6 kap. 3 §; SRC-LAW-25) |",
+   "why": "l.15 per the brief: the Region ARK 2026/92 basis goes; RA-FS 2009:1 as in plan §13."
+  },
+  {
+   "file": ".github/pull_request_template.md",
+   "oldText": "→ archive check: the CHG records the arkivansvarig's samråd needed: yes/no (plan §13)",
+   "newText": "→ archive check: the CHG records KI's arkivansvarig's answer (consult Riksarkivet: yes/no) before the change is applied (plan §13; OD-9)",
+   "why": "l.25 per the brief; same words as playbook §5."
+  },
+  {
+   "file": "tests/lib/basis.ts",
+   "oldText": "const idIn = (text: string, id: string) => new RegExp(`\\\\b${id}\\\\b`).test(text);\n",
+   "newText": "const idIn = (text: string, id: string) => new RegExp(`\\\\b${id}\\\\b`).test(text);\n\n/**\n * Frameworks that make an entry an archive entry (method §6): archive law and\n * gallring, Riksarkivet's föreskrifter (RA-FS), KI's dokumenthanteringsplan and\n * the archive source rows SRC-LAW-05, SRC-LAW-25 and SRC-LAW-29 (KI re-base,\n * owner direction 2026-12-11). Such an entry needs the arkivansvarig and an\n * \"RDR-18 pt 11 row N\". The Region patterns (BG-plan, ARK 20nn) stay, so that an\n * entry drafted under the Region regime is still caught.\n */\nexport const ARCHIVE_FRAMEWORK_RE = /arkiv|BG-plan|\\bARK 20|gallring|RA-FS|dokumenthanteringsplan|SRC-LAW-(?:05|25|29)\\b/i;\n",
+   "why": "One shared regex for both archive checks (requiredRoles and the RDR-18 pt 11 row check), extended per the brief (non-capturing group; same matches)."
+  },
+  {
+   "file": "tests/lib/basis.ts",
+   "oldText": "  if (/arkiv|BG-plan|\\bARK 20|gallring|SRC-LAW-05\\b/i.test(fw)) need.add(\"arkivansvarig\");\n",
+   "newText": "  if (ARCHIVE_FRAMEWORK_RE.test(fw)) need.add(\"arkivansvarig\");\n",
+   "why": "requiredRoles (l.259): entries citing only RA-FS, the DHP or SRC-LAW-25/29 need the arkivansvarig."
+  },
+  {
+   "file": "tests/lib/basis.ts",
+   "oldText": "    else if (/\\bPUA\\b/.test(who)) need.add(\"authorised representative\");\n    if (/\\bPI\\b/.test(who)) need.add(\"PI\");\n",
+   "newText": "    else if (/\\bPUA\\b/.test(who)) need.add(\"authorised representative\");\n    // Separate test: \"KI:s arkivansvarig\" maps to the arkivansvarig; \"(PUA)\" still adds the authorised representative.\n    if (/arkivansvarig/i.test(who)) need.add(\"arkivansvarig\");\n    if (/\\bPI\\b/.test(who)) need.add(\"PI\");\n",
+   "why": "Q-row answerers: a G0 pack §7 Svarar cell naming KI's arkivansvarig requires the arkivansvarig, as a separate if (brief)."
+  },
+  {
+   "file": "tests/lib/basis.ts",
+   "oldText": "  if (/arkiv|BG-plan|\\bARK 20|gallring/i.test(f(\"Frameworks\")) && !/RDR-18 pt 11 row \\d+/.test(`${cc} ${f(\"Design\")}`)) {\n",
+   "newText": "  if (ARCHIVE_FRAMEWORK_RE.test(f(\"Frameworks\")) && !/RDR-18 pt 11 row \\d+/.test(`${cc} ${f(\"Design\")}`)) {\n",
+   "why": "Archive-row check (l.414): same extended regex, so RA-FS / DHP / SRC-LAW-05, -25, -29 entries need an \"RDR-18 pt 11 row N\"."
+  },
+  {
+   "file": "tests/docs/design-basis.test.ts",
+   "oldText": "      'DBR-001: plan §15 Q-38 does not cite DBR-001 back (\"proposed closed by DBR-001\")',\n    ]);\n  });\n",
+   "newText": "      'DBR-001: plan §15 Q-38 does not cite DBR-001 back (\"proposed closed by DBR-001\")',\n    ]);\n  });\n\n  it(\"REQ-DOC-010: an entry citing RA-FS, KI's dokumenthanteringsplan or SRC-LAW-05, -25 or -29 is an archive entry: arkivansvarig and an RDR-18 pt 11 row\", () => {\n    const raFs = { Frameworks: \"RA-FS 1999:1 (SRC-LAW-25, PRIM)\" };\n    expect(run(one(\"DBR-001\", { ...raFs, \"Confirmation needed from\": \"arkivansvarig\" }))).toEqual([]);\n    expect(run(one(\"DBR-001\", { ...raFs, \"Confirmation needed from\": \"authorised representative\" }))).toEqual([\n      'DBR-001: \"Confirmation needed from\" lacks the arkivansvarig (method §6)',\n    ]);\n    expect(run(one(\"DBR-001\", { ...raFs, \"Confirmation needed from\": \"arkivansvarig\", Design: \"REQ-DAT-016\" }))).toEqual([\"DBR-001: archive entry names no RDR-18 pt 11 row\"]);\n    for (const fw of [\"KI:s dokumenthanteringsplan v1.11, process 4.4 (SRC-LAW-29, EXT)\", \"SRC-LAW-29\", \"SRC-LAW-05\", \"Riksarkivets föreskrifter RA-FS 2009:1\"]) {\n      expect(run(one(\"DBR-001\", { Frameworks: fw, \"Confirmation needed from\": \"authorised representative\", Design: \"REQ-DAT-016\" })), fw).toEqual([\n        \"DBR-001: archive entry names no RDR-18 pt 11 row\",\n        'DBR-001: \"Confirmation needed from\" lacks the arkivansvarig (method §6)',\n      ]);\n    }\n    // Not archive entries: GDPR alone, or a source row whose number only starts like an archive row.\n    for (const fw of [\"GDPR Art. 5(1)(e) (SRC-LAW-02, EXT)\", \"Högskolelagen 1 kap. 2 § (SRC-LAW-20, PRIM)\", \"SRC-LAW-250\"]) {\n      expect(run(one(\"DBR-001\", { Frameworks: fw, \"Confirmation needed from\": \"authorised representative\", Design: \"REQ-DAT-016\" })), fw).toEqual([]);\n    }\n  });\n\n  it('REQ-DOC-010: a plan §15 Q row answered by \"KI:s arkivansvarig\" needs the arkivansvarig; \"(PUA)\" still adds the authorised representative', () => {\n    const qRow = (q: string) => `| ${q} | Archive custody and frist; proposed closed by DBR-001 | … |`;\n    const kiCtx: DbrContext = {\n      ...ctx,\n      qRows: new Map<string, string>([...ctx.qRows, [\"Q-39\", qRow(\"Q-39\")], [\"Q-40\", qRow(\"Q-40\")]]),\n      qAnswerers: new Map<string, string>([...ctx.qAnswerers, [\"Q-39\", \"KI:s arkivansvarig\"], [\"Q-40\", \"PI och KI:s arkivansvarig; PUA för informationstexterna\"]]),\n    };\n    // A framework that needs no role of its own, so that only the Q row decides.\n    const base = { Frameworks: \"Högskolelagen 1 kap. 2 § (SRC-LAW-20, PRIM)\", Design: \"REQ-DAT-016\" };\n    const q39 = { ...base, Question: \"Which KI storage receives the archive package? (Q-39)\" };\n    const ix39 = { items: \"Q-39; REQ-DAT-016\" };\n    expect(run(one(\"DBR-001\", { ...q39, \"Confirmation needed from\": \"authorised representative\" }, ix39), kiCtx)).toEqual([\n      'DBR-001: \"Confirmation needed from\" lacks the arkivansvarig (method §6)',\n    ]);\n    expect(run(one(\"DBR-001\", { ...q39, \"Confirmation needed from\": \"arkivansvarig\" }, ix39), kiCtx)).toEqual([]);\n    const pua = { ...kiCtx, qAnswerers: new Map<string, string>([...kiCtx.qAnswerers, [\"Q-39\", \"KI:s arkivansvarig (PUA)\"]]) };\n    expect(run(one(\"DBR-001\", { ...q39, \"Confirmation needed from\": \"arkivansvarig\" }, ix39), pua)).toEqual([\n      'DBR-001: \"Confirmation needed from\" lacks the authorised representative (method §6)',\n    ]);\n    const q40 = { ...base, Question: \"When does the frist start? (Q-40)\" };\n    expect(run(one(\"DBR-001\", { ...q40, \"Confirmation needed from\": \"arkivansvarig\" }, { items: \"Q-40; REQ-DAT-016\" }), kiCtx)).toEqual([\n      'DBR-001: \"Confirmation needed from\" lacks the authorised representative (method §6)',\n      'DBR-001: \"Confirmation needed from\" lacks the PI (method §6)',\n    ]);\n  });\n",
+   "why": "Broken-fixture tests per the brief: RA-FS / DHP / SRC-LAW-05, -25, -29 frameworks need the arkivansvarig and an RDR-18 pt 11 row; a Q row answered \"KI:s arkivansvarig\" needs the arkivansvarig; \"(PUA)\" still adds the authorised representative; non-archive rows are not caught. The BG-plan fixtures stay."
+  }
+ ],
+ "newFiles": [],
+ "selfCheck": "I checked the edits with python3 -I in /tmp/claude-0/s/347011750638/scratchpad/ki-rebase/work-tooling/. The edits are in scripts/edits.py and the simulator is scripts/apply.py. The simulator read each file from /home/user/study-core and applied the 28 edits in order, each to the result of the edit before it. Before each replacement it asserted that the oldText occurs exactly once. All 28 passed. The results went to a copy of the repository (work-tooling/repo), and the edits are also saved as work-tooling/edits.json.\n\nTest results (export PATH=/opt/study-core-tools/node26/bin:$PATH):\n- `pnpm -s vitest run tests/docs/design-basis.test.ts` on the edited copy: 1 file passed, 26 tests passed. That is the 24 existing tests plus 2 new ones. The baseline on the unedited copy was 24 passed.\n- Negative control: I put the original tests/lib/basis.ts back into a copy that has the new test file. Exactly the 2 new tests fail, each with \"expected [] to deeply equal [Array(1)]\". So they test the regex extension and the arkivansvarig answerer mapping.\n- `pnpm -s typecheck` (tsc --noEmit) on the edited copy: exit 0.\n- Full suite on the edited copy: 131 of 132 pass. The one failure is \"REQ-DOC-001: every ID cited in the plan set is defined\". The playbook now cites SRC-GUIDE-29, SRC-LAW-29 and SRC-GUIDE-27, and the matrix agent adds those rows.\n- I then copied work-matrix/matrix.out.md into a copy. It holds the rows SRC-LAW-29…33 and SRC-GUIDE-27…32, and with it that test passes. The only failure left in that combined copy is the checklist sign-off test, which belongs to the matrix agent's checklist output, not to these files.\n- No shared wording is touched: TIER_RULE and T19_RULE in the playbook are unchanged, and none of these files carries SAMRAD_POINTS or ARCHIVE_POINTS.\n- The playbook header (0.8) and its last History row (0.8) agree.",
+ "unresolved": [
+  "The playbook Binds-to line and the README index use the version bumps in the brief: plan 0.10, matrix 0.11, RDRs 0.10, intended-purpose statement 0.5, ADR 1.4, checklist 0.6, KI question list 0.1. One conflict: the RDR agent's scratch output bumps docs/regulatory/design-basis-method.md to v0.3 (with a History row at 0.3), but the brief says to add only a History row at 0.2. I left the method at v0.2 in the playbook Binds-to line and the README. If the 0.3 bump is kept, both should read v0.3.",
+  "The playbook now cites SRC-GUIDE-27, SRC-GUIDE-29 and SRC-LAW-29. These must land in the matrix in the same commit, or 'every ID cited in the plan set is defined' fails. The matrix agent's output has these rows.",
+  "docs/governance/frågor-till-KI-arkivansvarig.md comes from the archive-drafts agent and is not created here. The playbook and README refer to it only in inline code, so the link guard does not depend on it.",
+  "Who signs the DPA and the 46elks contract, and 46elks's role, stay open as questions for KI's authorised representative (Q-04, Q-22). The playbook records only the two options and keeps the plan §7.8 protections."
+ ],
+ "notes": "Files changed: docs/claude-code-playbook.md (0.7 → 0.8 with a History row), docs/README.md, docs/changes/CHG-template.md, .github/pull_request_template.md, tests/lib/basis.ts and tests/docs/design-basis.test.ts. There are no new files.\n\n**Beyond the per-file brief lines**\n- Playbook §8 \"Sign the DPA…\": the \"mandatory 46elks Art. 28(3) contract\" asserted a processor role. It now records 46elks's public controller position (SRC-GUIDE-29) and makes the role KI's authorised representative's decision (Q-04). Who signs stays open (Q-22). This follows the rule: \"46elks: do not assert a processor role\".\n- Playbook §8 \"Gallringsbeslut\": the decider changes from \"Controller (authorised representative)\" to a recorded KI decision. That is a row of KI's dokumenthanteringsplan, the PI's signed KI form, or a särskilt gallringsbeslut whose taker KI's arkivansvarig names (SRC-LAW-29). This mirrors the re-based plan WP16-T06. Erasure stays with the controller.\n- Playbook §9 WP20 prompt: T07 (pilot avställning) is marked withdrawn, as in the re-based plan.\n- README: index versions updated (the matrix and checklist entries were already stale), and auto-2026-12-11/ added to the evidence row.\n\n**Design choices**\n- basis.ts: the brief's regex is one exported constant, ARCHIVE_FRAMEWORK_RE, used by both requiredRoles and the RDR-18 pt 11 row check, so the two cannot drift. It uses a non-capturing group `SRC-LAW-(?:05|25|29)\\b`, which matches the same strings as the brief's version.\n- The new arkivansvarig answerer check is a separate if. \"(PUA)\" still adds the authorised representative, and \"PUA (registrator)\" still gives the registrator only, as before.\n- The existing BG-plan fixtures are kept.\n\n**Roles and IDs**\n- New text names roles only (OD-11), and no VER, approval or signature field is filled.\n- The CHG-template line is in Swedish, with arkivpåverkan, samråd med Riksarkivet and arkivförordningen 6 § spelled correctly.\n- Every SRC, Q and RDR ID cited exists today or is in the matrix agent's output (SRC-GUIDE-27, SRC-GUIDE-29, SRC-LAW-29)."
+}

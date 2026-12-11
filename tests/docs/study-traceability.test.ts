@@ -149,6 +149,8 @@ describe("REQ-DOC-005: source verification status (traceability-matrix §2 legen
     // SRC-LAW-29 (KI dokumenthanteringsplan v1.11) added 2026-12-11 in the KI re-base, with SRC-LAW-30…33 (brottsbalken 24 kap. 4 §,
     // förvaltningslagen 16 §, patientskadelagen, lag (2019:504)) and SRC-GUIDE-27…32 (KI data protection instructions, KI information
     // security, 46elks, Kammarkollegiet SPS, Afa's public pages, CESSDA DMEG) from the sources filed 2026-12-11: 54 + 11 = 65.
+    // The KI re-base review (2026-12-11) added SRC-APP-28 and SRC-APP-29 (Afa agreement and general terms, INT); they are
+    // SRC-APP rows, so they do not change this count, though the checklist also gives them sections with sign-off lines.
     expect(ids.length).toBe(65);
     const sections = checklistSections(checklist);
     const missing = ids.filter((id) => parseSignOff(sections.get(id) ?? "") === null);
