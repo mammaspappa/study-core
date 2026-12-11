@@ -156,6 +156,22 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Afa agreement, Afa's general terms and Klara's statement filed.** The owner supplied them; they are in `evidence/source-documents/` with SHA-256:
+  - the signed "Avtal om beviljad forskningsfinansiering från Afa Försäkring", Dnr 20260248 (Afa and Region Stockholm as medelsförvaltare, Centrum för psykiatriforskning; signed by DocuSign 2026-12-09/10);
+  - Afa's "Generella villkor för beviljade anslag till FoU-projekt", valid from 2025-12-10, which is bilaga 1 to the agreement;
+  - Klara psykiatri AB's "Intyg om samarbete" (2026-05-18). This is SRC-APP-27, now on file.
+
+  DocuSign's certificate of completion was received but not filed (signers' phone numbers, IP addresses, authentication IDs). It shows that both Region Stockholm signatories signed from KI e-mail addresses. The decision letter (beslutsbrev), which prevails over the general terms (§1), is still not on file (J-12).
+
+  Consequences for the plan (source-register rows follow in the KI re-base):
+  - **Reporting departures (Q-25, JF-13).** If the project cannot be run according to the approved project plan and the departure can affect the results, the medelsförvaltare must tell Afa at once (§16.1). Departure from the project plan reported to and approved by Afa is a ground for Afa to end its commitment (§16.4 d), and so is failing to report new circumstances (§16.4 c). The PI's decision row by row (RDR-22 pt 5) now rests on these clauses.
+  - **Ethics approval.** The medelsförvaltare and the projektledare see that ethics approval is obtained (§4 d, §5 e). A copy of each approval goes to Afa within two months (§5 f).
+  - **Afa's access to project material.** On request, the projektledare gives Afa access to the full project material for review (§5 j), and Afa may follow and examine the project (§3). This is not access to the system: a request goes to the forskningshuvudman's registrar for a secrecy assessment (OSL), so the non-negotiable "no … funder access" stands.
+  - **Employment and roles.** The projektledare is to be employed by the medelsförvaltare (Region Stockholm) unless Afa and the medelsförvaltare agree otherwise (§6). With KI as forskningshuvudman, the division of responsibility between KI and the Region needs a written agreement (KI guidelines §3; KI DHP "Intyg om ansvarsfördelning"). This is a question for KI's authorised representative and the PI (Q-02, JF-15).
+  - **Publication and use.** Results are published open access within 6 months (§14); Afa may use the results freely (§15); no agreement with a commercial party may stop publication (§5 i); rights and obligations are not transferred without Afa's consent (§5 d).
+  - **Reports.** A yearly delrapport (§12.2) and a final report within 90 days (§12.3); the funds can be used until 90 days after the project period (§9).
+  - **Klara.** Its statement promises collaboration "efter närmare överenskommelse" and notes an existing collaboration on the technical platform. It is a declaration of intent, not a processor or service agreement (Q-03, Q-21).
+
 - 2026-12-11 — **Sources fetched for the KI re-base (network widened at the owner's request).** The owner added dmeg.cessda.eu, ki.se, staff.ki.se, medarbetare.ki.se, 46elks.com, kammarkollegiet.se and afaforsakring.se to the environment, and workflow agents fetched the sources. 103 files are filed in `evidence/primary-sources/auto-2026-12-11/` with URL, date, SHA-256 and verified quotes (MANIFEST.md, manifest.json). Their source-register rows are added in the KI re-base. Findings that change the plan:
   - **KI's records management plan.** KI's dokumenthanteringsplan is public: v1.11, Dnr 1-1132/2024, decided 2024-12-12. Research is Verksamhetsområde 4, process 4.4, and its gallring rows cite RA-FS 1999:1. This answers much of what the brief had left to KI's arkivansvarig.
   - **KI's approved storage systems** are listed on the page "Lagra och dela filer". Whether a processor-hosted study system can be approved is still a question for KI.
