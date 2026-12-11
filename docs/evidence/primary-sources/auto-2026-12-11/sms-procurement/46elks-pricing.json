@@ -1,0 +1,2716 @@
+{
+  "AD": {
+    "EUR": {
+      "sms-send": 1578,
+      "calls-landlines": 500,
+      "calls-mobiles": 3280
+    },
+    "SEK": {
+      "sms-send": 17358,
+      "calls-landlines": 4470,
+      "calls-mobiles": 29500
+    }
+  },
+  "AE": {
+    "EUR": {
+      "sms-send": 1616,
+      "calls-landlines": 2980,
+      "calls-mobiles": 2980
+    },
+    "SEK": {
+      "sms-send": 17776,
+      "calls-landlines": 26800,
+      "calls-mobiles": 26800
+    }
+  },
+  "AF": {
+    "EUR": {
+      "sms-send": 5165,
+      "calls-landlines": 4030,
+      "calls-mobiles": 4190
+    },
+    "SEK": {
+      "sms-send": 56815,
+      "calls-landlines": 36300,
+      "calls-mobiles": 37700
+    }
+  },
+  "AG": {
+    "EUR": {
+      "sms-send": 4974,
+      "calls-landlines": 2360
+    },
+    "SEK": {
+      "sms-send": 54714,
+      "calls-landlines": 21300
+    }
+  },
+  "AI": {
+    "EUR": {
+      "sms-send": 4974,
+      "calls-landlines": 3730
+    },
+    "SEK": {
+      "sms-send": 54714,
+      "calls-landlines": 33600
+    }
+  },
+  "AL": {
+    "EUR": {
+      "sms-send": 2088,
+      "calls-landlines": 870,
+      "calls-mobiles": 4560
+    },
+    "SEK": {
+      "sms-send": 22968,
+      "calls-landlines": 7800,
+      "calls-mobiles": 41100
+    }
+  },
+  "AM": {
+    "EUR": {
+      "sms-send": 4177,
+      "calls-landlines": 5140,
+      "calls-mobiles": 3060
+    },
+    "SEK": {
+      "sms-send": 45947,
+      "calls-landlines": 46300,
+      "calls-mobiles": 27500
+    }
+  },
+  "AO": {
+    "EUR": {
+      "calls-landlines": 1750,
+      "calls-mobiles": 1960
+    },
+    "SEK": {
+      "calls-landlines": 15700,
+      "calls-mobiles": 17700
+    }
+  },
+  "AR": {
+    "EUR": {
+      "sms-send": 1500,
+      "calls-landlines": 440,
+      "calls-mobiles": 3330
+    },
+    "SEK": {
+      "sms-send": 16500,
+      "calls-landlines": 3960,
+      "calls-mobiles": 29900
+    }
+  },
+  "AT": {
+    "EUR": {
+      "sms-send": 700,
+      "calls-landlines": 340,
+      "calls-mobiles": 2300,
+      "numbers-mobile": 200000
+    },
+    "SEK": {
+      "sms-send": 6400,
+      "calls-landlines": 3040,
+      "calls-mobiles": 20700,
+      "numbers-mobile": 2000000
+    }
+  },
+  "AU": {
+    "EUR": {
+      "sms-send": 590,
+      "calls-landlines": 390,
+      "calls-mobiles": 2270,
+      "numbers-mobile": 150000
+    },
+    "SEK": {
+      "sms-send": 5400,
+      "calls-landlines": 3550,
+      "calls-mobiles": 20500,
+      "numbers-mobile": 1500000
+    }
+  },
+  "AW": {
+    "EUR": {
+      "sms-send": 3162,
+      "calls-landlines": 2750,
+      "calls-mobiles": 3730
+    },
+    "SEK": {
+      "sms-send": 34782,
+      "calls-landlines": 24800,
+      "calls-mobiles": 33600
+    }
+  },
+  "AX": {
+    "EUR": {
+      "sms-send": 490
+    },
+    "SEK": {
+      "sms-send": 4500
+    }
+  },
+  "AZ": {
+    "EUR": {
+      "sms-send": 4736,
+      "calls-landlines": 3780,
+      "calls-mobiles": 5810
+    },
+    "SEK": {
+      "sms-send": 52000,
+      "calls-landlines": 34100,
+      "calls-mobiles": 52300
+    }
+  },
+  "BA": {
+    "EUR": {
+      "sms-send": 6018,
+      "calls-landlines": 2200,
+      "calls-mobiles": 5110
+    },
+    "SEK": {
+      "sms-send": 66198,
+      "calls-landlines": 19800,
+      "calls-mobiles": 46000
+    }
+  },
+  "BB": {
+    "EUR": {
+      "sms-send": 3414,
+      "calls-landlines": 1080,
+      "calls-mobiles": 3610
+    },
+    "SEK": {
+      "sms-send": 37554,
+      "calls-landlines": 9740,
+      "calls-mobiles": 32400
+    }
+  },
+  "BD": {
+    "EUR": {
+      "sms-send": 4102,
+      "calls-landlines": 920,
+      "calls-mobiles": 860
+    },
+    "SEK": {
+      "sms-send": 45122,
+      "calls-landlines": 8240,
+      "calls-mobiles": 7780
+    }
+  },
+  "BE": {
+    "EUR": {
+      "sms-send": 1485,
+      "calls-landlines": 460,
+      "calls-mobiles": 2220,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 16335,
+      "calls-landlines": 4110,
+      "calls-mobiles": 20000,
+      "numbers-mobile": 1000000
+    }
+  },
+  "BF": {
+    "EUR": {
+      "sms-send": 3090,
+      "calls-landlines": 4700,
+      "calls-mobiles": 4830
+    },
+    "SEK": {
+      "sms-send": 33900,
+      "calls-landlines": 42300,
+      "calls-mobiles": 43500
+    }
+  },
+  "BG": {
+    "EUR": {
+      "sms-send": 2200,
+      "calls-landlines": 850,
+      "calls-mobiles": 6640
+    },
+    "SEK": {
+      "sms-send": 24200,
+      "calls-landlines": 7680,
+      "calls-mobiles": 59700
+    }
+  },
+  "BH": {
+    "EUR": {
+      "sms-send": 1540,
+      "calls-landlines": 1000,
+      "calls-mobiles": 1240
+    },
+    "SEK": {
+      "sms-send": 16940,
+      "calls-landlines": 8990,
+      "calls-mobiles": 11100
+    }
+  },
+  "BI": {
+    "EUR": {
+      "sms-send": 6592,
+      "calls-landlines": 1470,
+      "calls-mobiles": 2280
+    },
+    "SEK": {
+      "sms-send": 72512,
+      "calls-landlines": 13300,
+      "calls-mobiles": 20500
+    }
+  },
+  "BJ": {
+    "EUR": {
+      "sms-send": 3708,
+      "calls-landlines": 4100,
+      "calls-mobiles": 4610
+    },
+    "SEK": {
+      "sms-send": 40788,
+      "calls-landlines": 36900,
+      "calls-mobiles": 41500
+    }
+  },
+  "BM": {
+    "EUR": {
+      "sms-send": 4974,
+      "calls-landlines": 670
+    },
+    "SEK": {
+      "sms-send": 54714,
+      "calls-landlines": 6050
+    }
+  },
+  "BN": {
+    "EUR": {
+      "sms-send": 744,
+      "calls-landlines": 800
+    },
+    "SEK": {
+      "sms-send": 8184,
+      "calls-landlines": 7220
+    }
+  },
+  "BO": {
+    "EUR": {
+      "sms-send": 3470,
+      "calls-landlines": 2570,
+      "calls-mobiles": 2620
+    },
+    "SEK": {
+      "sms-send": 38100,
+      "calls-landlines": 23100,
+      "calls-mobiles": 23600
+    }
+  },
+  "BQ": {
+    "EUR": {
+      "sms-send": 3493
+    },
+    "SEK": {
+      "sms-send": 38423
+    }
+  },
+  "BR": {
+    "EUR": {
+      "sms-send": 744,
+      "calls-landlines": 710,
+      "calls-mobiles": 3940
+    },
+    "SEK": {
+      "sms-send": 8184,
+      "calls-landlines": 6350,
+      "calls-mobiles": 35400
+    }
+  },
+  "BS": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 3770
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 33900
+    }
+  },
+  "BT": {
+    "EUR": {
+      "sms-send": 5792,
+      "calls-landlines": 2700
+    },
+    "SEK": {
+      "sms-send": 63712,
+      "calls-landlines": 24300
+    }
+  },
+  "BW": {
+    "EUR": {
+      "sms-send": 2680,
+      "calls-landlines": 3750,
+      "calls-mobiles": 3900
+    },
+    "SEK": {
+      "sms-send": 29480,
+      "calls-landlines": 33700,
+      "calls-mobiles": 35100
+    }
+  },
+  "BY": {
+    "EUR": {
+      "calls-landlines": 3930,
+      "calls-mobiles": 4190
+    },
+    "SEK": {
+      "calls-landlines": 35400,
+      "calls-mobiles": 37700
+    }
+  },
+  "BZ": {
+    "EUR": {
+      "sms-send": 3652,
+      "calls-landlines": 4190,
+      "calls-mobiles": 4200
+    },
+    "SEK": {
+      "sms-send": 40172,
+      "calls-landlines": 37700,
+      "calls-mobiles": 37800
+    }
+  },
+  "CA": {
+    "EUR": {
+      "sms-send": 320,
+      "calls-landlines": 200,
+      "numbers-mobile": 30000
+    },
+    "SEK": {
+      "sms-send": 2800,
+      "calls-landlines": 1800,
+      "numbers-mobile": 300000
+    }
+  },
+  "CD": {
+    "EUR": {
+      "calls-landlines": 17800,
+      "calls-mobiles": 3810
+    },
+    "SEK": {
+      "calls-landlines": 160000,
+      "calls-mobiles": 34300
+    }
+  },
+  "CF": {
+    "EUR": {
+      "sms-send": 4458,
+      "calls-landlines": 6280
+    },
+    "SEK": {
+      "sms-send": 49038,
+      "calls-landlines": 56500
+    }
+  },
+  "CG": {
+    "EUR": {
+      "sms-send": 4275,
+      "calls-landlines": 7750,
+      "calls-mobiles": 7300
+    },
+    "SEK": {
+      "sms-send": 47025,
+      "calls-landlines": 69700,
+      "calls-mobiles": 65700
+    }
+  },
+  "CH": {
+    "EUR": {
+      "sms-send": 932,
+      "calls-landlines": 5450,
+      "calls-mobiles": 4870,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 10252,
+      "calls-landlines": 49000,
+      "calls-mobiles": 43800,
+      "numbers-mobile": 1000000
+    }
+  },
+  "CI": {
+    "EUR": {
+      "calls-landlines": 5140,
+      "calls-mobiles": 5200
+    },
+    "SEK": {
+      "calls-landlines": 46300,
+      "calls-mobiles": 46800
+    }
+  },
+  "CK": {
+    "EUR": {
+      "sms-send": 1684,
+      "calls-landlines": 11500
+    },
+    "SEK": {
+      "sms-send": 18524,
+      "calls-landlines": 104000
+    }
+  },
+  "CL": {
+    "EUR": {
+      "sms-send": 640,
+      "calls-landlines": 11600,
+      "calls-mobiles": 3760,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 5800,
+      "calls-landlines": 104000,
+      "calls-mobiles": 33800,
+      "numbers-mobile": 500000
+    }
+  },
+  "CM": {
+    "EUR": {
+      "sms-send": 4575,
+      "calls-landlines": 2670,
+      "calls-mobiles": 4220
+    },
+    "SEK": {
+      "sms-send": 50325,
+      "calls-landlines": 24000,
+      "calls-mobiles": 38000
+    }
+  },
+  "CN": {
+    "EUR": {
+      "sms-send": 564,
+      "calls-landlines": 250,
+      "calls-mobiles": 250
+    },
+    "SEK": {
+      "sms-send": 6204,
+      "calls-landlines": 2220,
+      "calls-mobiles": 2220
+    }
+  },
+  "CO": {
+    "EUR": {
+      "sms-send": 726,
+      "calls-landlines": 680,
+      "calls-mobiles": 1420
+    },
+    "SEK": {
+      "sms-send": 7998,
+      "calls-landlines": 6080,
+      "calls-mobiles": 12800
+    }
+  },
+  "CR": {
+    "EUR": {
+      "sms-send": 1063,
+      "calls-landlines": 670,
+      "calls-mobiles": 1160
+    },
+    "SEK": {
+      "sms-send": 11693,
+      "calls-landlines": 6030,
+      "calls-mobiles": 10400
+    }
+  },
+  "CU": {
+    "EUR": {
+      "sms-send": 1126,
+      "calls-landlines": 16300,
+      "calls-mobiles": 16300
+    },
+    "SEK": {
+      "sms-send": 12386,
+      "calls-landlines": 147000,
+      "calls-mobiles": 147000
+    }
+  },
+  "CV": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 3270,
+      "calls-mobiles": 4750
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 29400,
+      "calls-mobiles": 42800
+    }
+  },
+  "CY": {
+    "EUR": {
+      "sms-send": 1000,
+      "calls-landlines": 230,
+      "calls-mobiles": 840
+    },
+    "SEK": {
+      "sms-send": 16500,
+      "calls-landlines": 2070,
+      "calls-mobiles": 7530
+    }
+  },
+  "CZ": {
+    "EUR": {
+      "sms-send": 1159,
+      "calls-landlines": 480,
+      "calls-mobiles": 2430,
+      "numbers-mobile": 200000
+    },
+    "SEK": {
+      "sms-send": 12749,
+      "calls-landlines": 4330,
+      "calls-mobiles": 21900,
+      "numbers-mobile": 2000000
+    }
+  },
+  "DE": {
+    "EUR": {
+      "sms-send": 1000,
+      "calls-landlines": 240,
+      "calls-mobiles": 1440,
+      "numbers-mobile": 150000
+    },
+    "SEK": {
+      "sms-send": 11000,
+      "calls-landlines": 2800,
+      "calls-mobiles": 15500,
+      "numbers-mobile": 1800000
+    }
+  },
+  "DJ": {
+    "EUR": {
+      "sms-send": 1600,
+      "calls-landlines": 6230
+    },
+    "SEK": {
+      "sms-send": 17548,
+      "calls-landlines": 56100
+    }
+  },
+  "DK": {
+    "EUR": {
+      "sms-send": 620,
+      "calls-landlines": 170,
+      "calls-mobiles": 1930
+    },
+    "SEK": {
+      "sms-send": 6820,
+      "calls-landlines": 2000,
+      "calls-mobiles": 21000
+    }
+  },
+  "DM": {
+    "EUR": {
+      "sms-send": 4042,
+      "calls-landlines": 2520,
+      "calls-mobiles": 3840
+    },
+    "SEK": {
+      "sms-send": 44462,
+      "calls-landlines": 22700,
+      "calls-mobiles": 34500
+    }
+  },
+  "DO": {
+    "EUR": {
+      "sms-send": 1567,
+      "calls-landlines": 1530
+    },
+    "SEK": {
+      "sms-send": 17237,
+      "calls-landlines": 13800
+    }
+  },
+  "DZ": {
+    "EUR": {
+      "calls-landlines": 1170,
+      "calls-mobiles": 5780
+    },
+    "SEK": {
+      "calls-landlines": 10600,
+      "calls-mobiles": 52000
+    }
+  },
+  "EC": {
+    "EUR": {
+      "sms-send": 3916,
+      "calls-landlines": 1780,
+      "calls-mobiles": 3870
+    },
+    "SEK": {
+      "sms-send": 43000,
+      "calls-landlines": 16000,
+      "calls-mobiles": 34800
+    }
+  },
+  "EE": {
+    "EUR": {
+      "sms-send": 730,
+      "calls-landlines": 340,
+      "calls-mobiles": 2360,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 8500,
+      "calls-landlines": 3020,
+      "calls-mobiles": 21200,
+      "numbers-mobile": 1000000
+    }
+  },
+  "EG": {
+    "EUR": {
+      "sms-send": 3062,
+      "calls-landlines": 2740,
+      "calls-mobiles": 2850
+    },
+    "SEK": {
+      "sms-send": 33682,
+      "calls-landlines": 24700,
+      "calls-mobiles": 25700
+    }
+  },
+  "ES": {
+    "EUR": {
+      "sms-send": 550,
+      "calls-landlines": 250,
+      "calls-mobiles": 2470,
+      "numbers-mobile": 350000
+    },
+    "SEK": {
+      "sms-send": 5000,
+      "calls-landlines": 2220,
+      "calls-mobiles": 22200,
+      "numbers-mobile": 3500000
+    }
+  },
+  "ET": {
+    "EUR": {
+      "calls-landlines": 4470,
+      "calls-mobiles": 5150
+    },
+    "SEK": {
+      "calls-landlines": 40200,
+      "calls-mobiles": 46400
+    }
+  },
+  "FI": {
+    "EUR": {
+      "sms-send": 730,
+      "calls-landlines": 700,
+      "calls-mobiles": 1130,
+      "numbers-mobile": 30000,
+      "numbers-landline": 30000
+    },
+    "SEK": {
+      "sms-send": 8400,
+      "calls-landlines": 8200,
+      "calls-mobiles": 12000,
+      "numbers-mobile": 330000,
+      "numbers-landline": 330000
+    }
+  },
+  "FJ": {
+    "EUR": {
+      "sms-send": 2816,
+      "calls-landlines": 5400
+    },
+    "SEK": {
+      "sms-send": 30976,
+      "calls-landlines": 48600
+    }
+  },
+  "FK": {
+    "EUR": {
+      "sms-send": 1014,
+      "calls-landlines": 14900
+    },
+    "SEK": {
+      "sms-send": 11154,
+      "calls-landlines": 134000
+    }
+  },
+  "FO": {
+    "EUR": {
+      "sms-send": 676,
+      "calls-landlines": 1720,
+      "calls-mobiles": 3450
+    },
+    "SEK": {
+      "sms-send": 7436,
+      "calls-landlines": 15500,
+      "calls-mobiles": 31100
+    }
+  },
+  "FR": {
+    "EUR": {
+      "sms-send": 1250,
+      "calls-landlines": 210,
+      "calls-mobiles": 1700,
+      "numbers-mobile": 150000
+    },
+    "SEK": {
+      "sms-send": 13750,
+      "calls-landlines": 1930,
+      "calls-mobiles": 15300,
+      "numbers-mobile": 1500000
+    }
+  },
+  "GA": {
+    "EUR": {
+      "sms-send": 4558,
+      "calls-landlines": 6860,
+      "calls-mobiles": 6810
+    },
+    "SEK": {
+      "sms-send": 50138,
+      "calls-landlines": 61700,
+      "calls-mobiles": 61300
+    }
+  },
+  "GB": {
+    "EUR": {
+      "sms-send": 800,
+      "calls-landlines": 200,
+      "calls-mobiles": 4560,
+      "numbers-landline": 30000,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 8800,
+      "calls-landlines": 2500,
+      "calls-mobiles": 15500,
+      "numbers-landline": 300000,
+      "numbers-mobile": 1800000
+    }
+  },
+  "GD": {
+    "EUR": {
+      "sms-send": 3576,
+      "calls-landlines": 1600,
+      "calls-mobiles": 3760
+    },
+    "SEK": {
+      "sms-send": 39336,
+      "calls-landlines": 14400,
+      "calls-mobiles": 33800
+    }
+  },
+  "GE": {
+    "EUR": {
+      "sms-send": 2120,
+      "calls-landlines": 630,
+      "calls-mobiles": 1640
+    },
+    "SEK": {
+      "sms-send": 23300,
+      "calls-landlines": 5680,
+      "calls-mobiles": 14700
+    }
+  },
+  "GF": {
+    "EUR": {
+      "sms-send": 2364,
+      "calls-landlines": 1500,
+      "calls-mobiles": 6680
+    },
+    "SEK": {
+      "sms-send": 26004,
+      "calls-landlines": 13500,
+      "calls-mobiles": 60100
+    }
+  },
+  "GG": {
+    "EUR": {
+      "sms-send": 1024
+    },
+    "SEK": {
+      "sms-send": 11264
+    }
+  },
+  "GH": {
+    "EUR": {
+      "sms-send": 4500,
+      "calls-landlines": 4370,
+      "calls-mobiles": 3760
+    },
+    "SEK": {
+      "sms-send": 49354,
+      "calls-landlines": 39300,
+      "calls-mobiles": 33900
+    }
+  },
+  "GI": {
+    "EUR": {
+      "sms-send": 1126,
+      "calls-landlines": 750,
+      "calls-mobiles": 4130
+    },
+    "SEK": {
+      "sms-send": 12386,
+      "calls-landlines": 6780,
+      "calls-mobiles": 37100
+    }
+  },
+  "GL": {
+    "EUR": {
+      "sms-send": 294,
+      "calls-landlines": 6340,
+      "calls-mobiles": 9370
+    },
+    "SEK": {
+      "sms-send": 3234,
+      "calls-landlines": 57000,
+      "calls-mobiles": 84300
+    }
+  },
+  "GM": {
+    "EUR": {
+      "sms-send": 3400,
+      "calls-landlines": 7750,
+      "calls-mobiles": 7750
+    },
+    "SEK": {
+      "sms-send": 37400,
+      "calls-landlines": 69700,
+      "calls-mobiles": 69700
+    }
+  },
+  "GN": {
+    "EUR": {
+      "sms-send": 3370,
+      "calls-landlines": 7120,
+      "calls-mobiles": 7550
+    },
+    "SEK": {
+      "sms-send": 37070,
+      "calls-landlines": 64100,
+      "calls-mobiles": 68000
+    }
+  },
+  "GP": {
+    "EUR": {
+      "sms-send": 2261,
+      "calls-landlines": 790,
+      "calls-mobiles": 5400
+    },
+    "SEK": {
+      "sms-send": 24871,
+      "calls-landlines": 7110,
+      "calls-mobiles": 48600
+    }
+  },
+  "GQ": {
+    "EUR": {
+      "sms-send": 3490,
+      "calls-landlines": 4230
+    },
+    "SEK": {
+      "sms-send": 38390,
+      "calls-landlines": 38100
+    }
+  },
+  "GR": {
+    "EUR": {
+      "sms-send": 866,
+      "calls-landlines": 260,
+      "calls-mobiles": 1690
+    },
+    "SEK": {
+      "sms-send": 9526,
+      "calls-landlines": 2340,
+      "calls-mobiles": 15200
+    }
+  },
+  "GT": {
+    "EUR": {
+      "sms-send": 2912,
+      "calls-landlines": 3060,
+      "calls-mobiles": 2520
+    },
+    "SEK": {
+      "sms-send": 32032,
+      "calls-landlines": 27500,
+      "calls-mobiles": 22700
+    }
+  },
+  "GU": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 340
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 3070
+    }
+  },
+  "GW": {
+    "EUR": {
+      "sms-send": 5000,
+      "calls-landlines": 7630
+    },
+    "SEK": {
+      "sms-send": 61765,
+      "calls-landlines": 68600
+    }
+  },
+  "GY": {
+    "EUR": {
+      "sms-send": 4480,
+      "calls-landlines": 4930
+    },
+    "SEK": {
+      "sms-send": 49280,
+      "calls-landlines": 44300
+    }
+  },
+  "HK": {
+    "EUR": {
+      "sms-send": 942,
+      "calls-landlines": 340,
+      "calls-mobiles": 340,
+      "numbers-mobile": 400000
+    },
+    "SEK": {
+      "sms-send": 10362,
+      "calls-landlines": 3050,
+      "calls-mobiles": 3050,
+      "numbers-mobile": 4000000
+    }
+  },
+  "HN": {
+    "EUR": {
+      "sms-send": 3563,
+      "calls-landlines": 2400,
+      "calls-mobiles": 2600
+    },
+    "SEK": {
+      "sms-send": 39193,
+      "calls-landlines": 21600,
+      "calls-mobiles": 23400
+    }
+  },
+  "HR": {
+    "EUR": {
+      "sms-send": 1592,
+      "calls-landlines": 240,
+      "calls-mobiles": 3720
+    },
+    "SEK": {
+      "sms-send": 17512,
+      "calls-landlines": 2190,
+      "calls-mobiles": 33500
+    }
+  },
+  "HT": {
+    "EUR": {
+      "sms-send": 4828,
+      "calls-landlines": 5140,
+      "calls-mobiles": 5200
+    },
+    "SEK": {
+      "sms-send": 53108,
+      "calls-landlines": 46200,
+      "calls-mobiles": 46800
+    }
+  },
+  "HU": {
+    "EUR": {
+      "sms-send": 850,
+      "calls-landlines": 220,
+      "calls-mobiles": 1240,
+      "numbers-mobile": 300000
+    },
+    "SEK": {
+      "sms-send": 7700,
+      "calls-landlines": 1950,
+      "calls-mobiles": 11100,
+      "numbers-mobile": 3000000
+    }
+  },
+  "ID": {
+    "EUR": {
+      "sms-send": 6564,
+      "calls-landlines": 1490,
+      "calls-mobiles": 8040,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 72204,
+      "calls-landlines": 13400,
+      "calls-mobiles": 72400,
+      "numbers-mobile": 500000
+    }
+  },
+  "IE": {
+    "EUR": {
+      "sms-send": 707,
+      "calls-landlines": 210,
+      "calls-mobiles": 3010
+    },
+    "SEK": {
+      "sms-send": 7989,
+      "calls-landlines": 1880,
+      "calls-mobiles": 27100
+    }
+  },
+  "IL": {
+    "EUR": {
+      "sms-send": 3125,
+      "calls-landlines": 350,
+      "calls-mobiles": 2390,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 34375,
+      "calls-landlines": 3140,
+      "calls-mobiles": 21500,
+      "numbers-mobile": 1000000
+    }
+  },
+  "IM": {
+    "EUR": {
+      "sms-send": 1000
+    },
+    "SEK": {
+      "sms-send": 11000
+    }
+  },
+  "IN": {
+    "EUR": {
+      "sms-send": 1160,
+      "calls-landlines": 640,
+      "calls-mobiles": 640
+    },
+    "SEK": {
+      "sms-send": 12760,
+      "calls-landlines": 5790,
+      "calls-mobiles": 5790
+    }
+  },
+  "IQ": {
+    "EUR": {
+      "calls-landlines": 900,
+      "calls-mobiles": 2200
+    },
+    "SEK": {
+      "calls-landlines": 8120,
+      "calls-mobiles": 19800
+    }
+  },
+  "IR": {
+    "EUR": {
+      "calls-landlines": 2500,
+      "calls-mobiles": 4240
+    },
+    "SEK": {
+      "calls-landlines": 22500,
+      "calls-mobiles": 38200
+    }
+  },
+  "IS": {
+    "EUR": {
+      "sms-send": 918,
+      "calls-landlines": 310,
+      "calls-mobiles": 1520
+    },
+    "SEK": {
+      "sms-send": 10070,
+      "calls-landlines": 2780,
+      "calls-mobiles": 13700
+    }
+  },
+  "IT": {
+    "EUR": {
+      "sms-send": 766,
+      "calls-landlines": 260,
+      "calls-mobiles": 3950
+    },
+    "SEK": {
+      "sms-send": 7003,
+      "calls-landlines": 2340,
+      "calls-mobiles": 35500
+    }
+  },
+  "JE": {
+    "EUR": {
+      "sms-send": 1006,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 11066,
+      "numbers-mobile": 500000
+    }
+  },
+  "JM": {
+    "EUR": {
+      "sms-send": 3576,
+      "calls-landlines": 2470,
+      "calls-mobiles": 3980
+    },
+    "SEK": {
+      "sms-send": 39336,
+      "calls-landlines": 22200,
+      "calls-mobiles": 35800
+    }
+  },
+  "JO": {
+    "EUR": {
+      "sms-send": 4134,
+      "calls-landlines": 1700,
+      "calls-mobiles": 1890
+    },
+    "SEK": {
+      "sms-send": 45474,
+      "calls-landlines": 15300,
+      "calls-mobiles": 17000
+    }
+  },
+  "JP": {
+    "EUR": {
+      "sms-send": 995,
+      "calls-landlines": 570,
+      "calls-mobiles": 2140
+    },
+    "SEK": {
+      "sms-send": 10945,
+      "calls-landlines": 5150,
+      "calls-mobiles": 19300
+    }
+  },
+  "KE": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 1690,
+      "calls-mobiles": 1870
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 15200,
+      "calls-mobiles": 16800
+    }
+  },
+  "KG": {
+    "EUR": {
+      "sms-send": 4618,
+      "calls-landlines": 2360,
+      "calls-mobiles": 1770
+    },
+    "SEK": {
+      "sms-send": 50798,
+      "calls-landlines": 21300,
+      "calls-mobiles": 15900
+    }
+  },
+  "KH": {
+    "EUR": {
+      "sms-send": 5206,
+      "calls-landlines": 730,
+      "calls-mobiles": 740
+    },
+    "SEK": {
+      "sms-send": 57266,
+      "calls-landlines": 6540,
+      "calls-mobiles": 6610
+    }
+  },
+  "KM": {
+    "EUR": {
+      "sms-send": 6410,
+      "calls-landlines": 7010,
+      "calls-mobiles": 6690
+    },
+    "SEK": {
+      "sms-send": 70510,
+      "calls-landlines": 63100,
+      "calls-mobiles": 60200
+    }
+  },
+  "KN": {
+    "EUR": {
+      "sms-send": 2178,
+      "calls-landlines": 4180
+    },
+    "SEK": {
+      "sms-send": 23958,
+      "calls-landlines": 37600
+    }
+  },
+  "KR": {
+    "EUR": {
+      "sms-send": 490,
+      "calls-landlines": 650,
+      "calls-mobiles": 820
+    },
+    "SEK": {
+      "sms-send": 4500,
+      "calls-landlines": 5860,
+      "calls-mobiles": 7410
+    }
+  },
+  "KW": {
+    "EUR": {
+      "sms-send": 3760,
+      "calls-landlines": 2100,
+      "calls-mobiles": 2100
+    },
+    "SEK": {
+      "sms-send": 41360,
+      "calls-landlines": 18900,
+      "calls-mobiles": 18900
+    }
+  },
+  "KY": {
+    "EUR": {
+      "sms-send": 3452,
+      "calls-landlines": 1980,
+      "calls-mobiles": 3080
+    },
+    "SEK": {
+      "sms-send": 37972,
+      "calls-landlines": 17900,
+      "calls-mobiles": 27700
+    }
+  },
+  "KZ": {
+    "EUR": {
+      "sms-send": 2640,
+      "calls-landlines": 1190,
+      "calls-mobiles": 1640
+    },
+    "SEK": {
+      "sms-send": 30000,
+      "calls-landlines": 10800,
+      "calls-mobiles": 14700
+    }
+  },
+  "LA": {
+    "EUR": {
+      "sms-send": 4452,
+      "calls-landlines": 740
+    },
+    "SEK": {
+      "sms-send": 48972,
+      "calls-landlines": 6610
+    }
+  },
+  "LB": {
+    "EUR": {
+      "sms-send": 4628,
+      "calls-landlines": 1680,
+      "calls-mobiles": 2860
+    },
+    "SEK": {
+      "sms-send": 50758,
+      "calls-landlines": 15100,
+      "calls-mobiles": 25800
+    }
+  },
+  "LC": {
+    "EUR": {
+      "sms-send": 2224,
+      "calls-landlines": 3740
+    },
+    "SEK": {
+      "sms-send": 24500,
+      "calls-landlines": 33700
+    }
+  },
+  "LI": {
+    "EUR": {
+      "sms-send": 450,
+      "calls-landlines": 1360,
+      "calls-mobiles": 9820
+    },
+    "SEK": {
+      "sms-send": 4500,
+      "calls-landlines": 12200,
+      "calls-mobiles": 88400
+    }
+  },
+  "LK": {
+    "EUR": {
+      "calls-landlines": 2320,
+      "calls-mobiles": 2250
+    },
+    "SEK": {
+      "calls-landlines": 20900,
+      "calls-mobiles": 20300
+    }
+  },
+  "LR": {
+    "EUR": {
+      "sms-send": 3708,
+      "calls-landlines": 5730,
+      "calls-mobiles": 4430
+    },
+    "SEK": {
+      "sms-send": 40788,
+      "calls-landlines": 51500,
+      "calls-mobiles": 39900
+    }
+  },
+  "LS": {
+    "EUR": {
+      "sms-send": 5138,
+      "calls-landlines": 3900,
+      "calls-mobiles": 3400
+    },
+    "SEK": {
+      "sms-send": 56518,
+      "calls-landlines": 35100,
+      "calls-mobiles": 30600
+    }
+  },
+  "LT": {
+    "EUR": {
+      "sms-send": 700,
+      "calls-landlines": 430,
+      "calls-mobiles": 1890,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 7721,
+      "calls-landlines": 3860,
+      "calls-mobiles": 17100,
+      "numbers-mobile": 500000
+    }
+  },
+  "LU": {
+    "EUR": {
+      "sms-send": 1179,
+      "calls-landlines": 290,
+      "calls-mobiles": 3170
+    },
+    "SEK": {
+      "sms-send": 12969,
+      "calls-landlines": 2580,
+      "calls-mobiles": 28600
+    }
+  },
+  "LV": {
+    "EUR": {
+      "sms-send": 885,
+      "calls-landlines": 370,
+      "calls-mobiles": 10400,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 9735,
+      "calls-landlines": 3330,
+      "calls-mobiles": 93700,
+      "numbers-mobile": 500000
+    }
+  },
+  "LY": {
+    "EUR": {
+      "sms-send": 5596,
+      "calls-landlines": 4340,
+      "calls-mobiles": 8530
+    },
+    "SEK": {
+      "sms-send": 61556,
+      "calls-landlines": 39100,
+      "calls-mobiles": 76800
+    }
+  },
+  "MA": {
+    "EUR": {
+      "calls-landlines": 580,
+      "calls-mobiles": 8930
+    },
+    "SEK": {
+      "calls-landlines": 5280,
+      "calls-mobiles": 80400
+    }
+  },
+  "MD": {
+    "EUR": {
+      "sms-send": 1540,
+      "calls-landlines": 2370,
+      "calls-mobiles": 4030
+    },
+    "SEK": {
+      "sms-send": 16890,
+      "calls-landlines": 21300,
+      "calls-mobiles": 36300
+    }
+  },
+  "ME": {
+    "EUR": {
+      "sms-send": 3000,
+      "calls-landlines": 2300,
+      "calls-mobiles": 5270
+    },
+    "SEK": {
+      "sms-send": 33000,
+      "calls-landlines": 20700,
+      "calls-mobiles": 47400
+    }
+  },
+  "MG": {
+    "EUR": {
+      "sms-send": 6732,
+      "calls-landlines": 8560,
+      "calls-mobiles": 24600
+    },
+    "SEK": {
+      "sms-send": 74052,
+      "calls-landlines": 77000,
+      "calls-mobiles": 221000
+    }
+  },
+  "MK": {
+    "EUR": {
+      "sms-send": 1648,
+      "calls-landlines": 2100,
+      "calls-mobiles": 6050
+    },
+    "SEK": {
+      "sms-send": 18128,
+      "calls-landlines": 18900,
+      "calls-mobiles": 54400
+    }
+  },
+  "ML": {
+    "EUR": {
+      "sms-send": 4044,
+      "calls-landlines": 4100,
+      "calls-mobiles": 4510
+    },
+    "SEK": {
+      "sms-send": 44484,
+      "calls-landlines": 36900,
+      "calls-mobiles": 40600
+    }
+  },
+  "MN": {
+    "EUR": {
+      "sms-send": 4600,
+      "calls-landlines": 1200
+    },
+    "SEK": {
+      "sms-send": 50600,
+      "calls-landlines": 10800
+    }
+  },
+  "MO": {
+    "EUR": {
+      "sms-send": 564,
+      "calls-landlines": 930
+    },
+    "SEK": {
+      "sms-send": 6204,
+      "calls-landlines": 8340
+    }
+  },
+  "MQ": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 420,
+      "calls-mobiles": 3430
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 3750,
+      "calls-mobiles": 30900
+    }
+  },
+  "MR": {
+    "EUR": {
+      "sms-send": 4224,
+      "calls-landlines": 8560,
+      "calls-mobiles": 7600
+    },
+    "SEK": {
+      "sms-send": 46464,
+      "calls-landlines": 77000,
+      "calls-mobiles": 68400
+    }
+  },
+  "MS": {
+    "EUR": {
+      "sms-send": 2178,
+      "calls-landlines": 2640
+    },
+    "SEK": {
+      "sms-send": 23958,
+      "calls-landlines": 23800
+    }
+  },
+  "MT": {
+    "EUR": {
+      "sms-send": 950,
+      "calls-landlines": 650,
+      "calls-mobiles": 2560
+    },
+    "SEK": {
+      "sms-send": 9500,
+      "calls-landlines": 5890,
+      "calls-mobiles": 23000
+    }
+  },
+  "MU": {
+    "EUR": {
+      "sms-send": 2734,
+      "calls-landlines": 2930,
+      "calls-mobiles": 3020
+    },
+    "SEK": {
+      "sms-send": 30074,
+      "calls-landlines": 26400,
+      "calls-mobiles": 27200
+    }
+  },
+  "MV": {
+    "EUR": {
+      "sms-send": 4204,
+      "calls-landlines": 12800,
+      "calls-mobiles": 12200
+    },
+    "SEK": {
+      "sms-send": 46244,
+      "calls-landlines": 116000,
+      "calls-mobiles": 110000
+    }
+  },
+  "MW": {
+    "EUR": {
+      "sms-send": 4454,
+      "calls-landlines": 1590,
+      "calls-mobiles": 1830
+    },
+    "SEK": {
+      "sms-send": 48994,
+      "calls-landlines": 14300,
+      "calls-mobiles": 16400
+    }
+  },
+  "MX": {
+    "EUR": {
+      "sms-send": 2136,
+      "calls-landlines": 1490,
+      "calls-mobiles": 2340
+    },
+    "SEK": {
+      "sms-send": 23087,
+      "calls-landlines": 13400,
+      "calls-mobiles": 21100
+    }
+  },
+  "MY": {
+    "EUR": {
+      "sms-send": 4426,
+      "calls-landlines": 350,
+      "calls-mobiles": 590
+    },
+    "SEK": {
+      "sms-send": 48686,
+      "calls-landlines": 3150,
+      "calls-mobiles": 5280
+    }
+  },
+  "MZ": {
+    "EUR": {
+      "sms-send": 5018,
+      "calls-landlines": 1540,
+      "calls-mobiles": 4280
+    },
+    "SEK": {
+      "sms-send": 55198,
+      "calls-landlines": 13900,
+      "calls-mobiles": 38500
+    }
+  },
+  "NA": {
+    "EUR": {
+      "sms-send": 937,
+      "calls-landlines": 1530,
+      "calls-mobiles": 2900
+    },
+    "SEK": {
+      "sms-send": 10307,
+      "calls-landlines": 13800,
+      "calls-mobiles": 26100
+    }
+  },
+  "NE": {
+    "EUR": {
+      "sms-send": 4700,
+      "calls-landlines": 4580
+    },
+    "SEK": {
+      "sms-send": 51700,
+      "calls-landlines": 41200
+    }
+  },
+  "NG": {
+    "EUR": {
+      "calls-landlines": 2050,
+      "calls-mobiles": 1600
+    },
+    "SEK": {
+      "calls-landlines": 18500,
+      "calls-mobiles": 14400
+    }
+  },
+  "NI": {
+    "EUR": {
+      "sms-send": 2176,
+      "calls-landlines": 2670,
+      "calls-mobiles": 4100
+    },
+    "SEK": {
+      "sms-send": 23936,
+      "calls-landlines": 24100,
+      "calls-mobiles": 36900
+    }
+  },
+  "NL": {
+    "EUR": {
+      "sms-send": 930,
+      "calls-landlines": 300,
+      "calls-mobiles": 2240,
+      "numbers-mobile": 50000
+    },
+    "SEK": {
+      "sms-send": 9900,
+      "calls-landlines": 2680,
+      "calls-mobiles": 20200,
+      "numbers-mobile": 500000
+    }
+  },
+  "NO": {
+    "EUR": {
+      "sms-send": 640,
+      "calls-landlines": 240,
+      "calls-mobiles": 2360,
+      "numbers-mobile": 110000
+    },
+    "SEK": {
+      "sms-send": 7000,
+      "calls-landlines": 2800,
+      "calls-mobiles": 25500,
+      "numbers-mobile": 1200000
+    }
+  },
+  "NP": {
+    "EUR": {
+      "sms-send": 4205,
+      "calls-landlines": 2270,
+      "calls-mobiles": 2230
+    },
+    "SEK": {
+      "sms-send": 46255,
+      "calls-landlines": 20400,
+      "calls-mobiles": 20100
+    }
+  },
+  "NZ": {
+    "EUR": {
+      "sms-send": 720,
+      "calls-landlines": 370,
+      "calls-mobiles": 3950,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 7900,
+      "calls-landlines": 3290,
+      "calls-mobiles": 35500,
+      "numbers-mobile": 1000000
+    }
+  },
+  "OM": {
+    "EUR": {
+      "sms-send": 3126,
+      "calls-landlines": 1970,
+      "calls-mobiles": 5140
+    },
+    "SEK": {
+      "sms-send": 34386,
+      "calls-landlines": 17700,
+      "calls-mobiles": 46300
+    }
+  },
+  "PA": {
+    "EUR": {
+      "sms-send": 2200,
+      "calls-landlines": 650,
+      "calls-mobiles": 2450
+    },
+    "SEK": {
+      "sms-send": 22900,
+      "calls-landlines": 5830,
+      "calls-mobiles": 22000
+    }
+  },
+  "PG": {
+    "EUR": {
+      "sms-send": 2986,
+      "calls-landlines": 12500
+    },
+    "SEK": {
+      "sms-send": 32846,
+      "calls-landlines": 113000
+    }
+  },
+  "PH": {
+    "EUR": {
+      "sms-send": 3000,
+      "calls-landlines": 2070,
+      "calls-mobiles": 2590
+    },
+    "SEK": {
+      "sms-send": 33000,
+      "calls-landlines": 18600,
+      "calls-mobiles": 23300
+    }
+  },
+  "PK": {
+    "EUR": {
+      "calls-landlines": 1140,
+      "calls-mobiles": 1810
+    },
+    "SEK": {
+      "calls-landlines": 10300,
+      "calls-mobiles": 16300
+    }
+  },
+  "PL": {
+    "EUR": {
+      "sms-send": 352,
+      "calls-landlines": 230,
+      "calls-mobiles": 2010,
+      "numbers-mobile": 250000
+    },
+    "SEK": {
+      "sms-send": 3831,
+      "calls-landlines": 2070,
+      "calls-mobiles": 18100,
+      "numbers-mobile": 2500000
+    }
+  },
+  "PR": {
+    "EUR": {
+      "sms-send": 318,
+      "calls-landlines": 200
+    },
+    "SEK": {
+      "sms-send": 3498,
+      "calls-landlines": 1810
+    }
+  },
+  "PS": {
+    "EUR": {
+      "sms-send": 6000,
+      "calls-landlines": 3600,
+      "calls-mobiles": 3900
+    },
+    "SEK": {
+      "sms-send": 65000,
+      "calls-landlines": 32400,
+      "calls-mobiles": 35100
+    }
+  },
+  "PT": {
+    "EUR": {
+      "sms-send": 640,
+      "calls-landlines": 270,
+      "calls-mobiles": 1530,
+      "numbers-mobile": 1000000
+    },
+    "SEK": {
+      "sms-send": 5800,
+      "calls-landlines": 2390,
+      "calls-mobiles": 13800,
+      "numbers-mobile": 10000000
+    }
+  },
+  "PY": {
+    "EUR": {
+      "sms-send": 1613,
+      "calls-landlines": 1550,
+      "calls-mobiles": 1980
+    },
+    "SEK": {
+      "sms-send": 17743,
+      "calls-landlines": 14000,
+      "calls-mobiles": 17800
+    }
+  },
+  "QA": {
+    "EUR": {
+      "sms-send": 2760,
+      "calls-landlines": 3450,
+      "calls-mobiles": 3300
+    },
+    "SEK": {
+      "sms-send": 30360,
+      "calls-landlines": 31100,
+      "calls-mobiles": 29700
+    }
+  },
+  "RE": {
+    "EUR": {
+      "sms-send": 2500,
+      "calls-landlines": 2760,
+      "calls-mobiles": 4110
+    },
+    "SEK": {
+      "sms-send": 27000,
+      "calls-landlines": 24900,
+      "calls-mobiles": 37000
+    }
+  },
+  "RO": {
+    "EUR": {
+      "sms-send": 900,
+      "calls-landlines": 400,
+      "calls-mobiles": 2890
+    },
+    "SEK": {
+      "sms-send": 9900,
+      "calls-landlines": 3550,
+      "calls-mobiles": 26000
+    }
+  },
+  "RS": {
+    "EUR": {
+      "sms-send": 4200,
+      "calls-landlines": 1950,
+      "calls-mobiles": 6120
+    },
+    "SEK": {
+      "sms-send": 42000,
+      "calls-landlines": 17500,
+      "calls-mobiles": 55100
+    }
+  },
+  "RU": {
+    "EUR": {
+      "sms-send": 6666,
+      "calls-landlines": 960,
+      "calls-mobiles": 2390
+    },
+    "SEK": {
+      "sms-send": 73326,
+      "calls-landlines": 8650,
+      "calls-mobiles": 21500
+    }
+  },
+  "RW": {
+    "EUR": {
+      "sms-send": 3992,
+      "calls-landlines": 2330,
+      "calls-mobiles": 2510
+    },
+    "SEK": {
+      "sms-send": 43912,
+      "calls-landlines": 21000,
+      "calls-mobiles": 22600
+    }
+  },
+  "SA": {
+    "EUR": {
+      "sms-send": 3994,
+      "calls-landlines": 2420,
+      "calls-mobiles": 2650
+    },
+    "SEK": {
+      "sms-send": 43934,
+      "calls-landlines": 21800,
+      "calls-mobiles": 23900
+    }
+  },
+  "SB": {
+    "EUR": {
+      "sms-send": 1287,
+      "calls-landlines": 18800
+    },
+    "SEK": {
+      "sms-send": 14157,
+      "calls-landlines": 170000
+    }
+  },
+  "SC": {
+    "EUR": {
+      "sms-send": 3813,
+      "calls-landlines": 4930,
+      "calls-mobiles": 5170
+    },
+    "SEK": {
+      "sms-send": 41943,
+      "calls-landlines": 44300,
+      "calls-mobiles": 46600
+    }
+  },
+  "SD": {
+    "EUR": {
+      "calls-landlines": 2690,
+      "calls-mobiles": 3450
+    },
+    "SEK": {
+      "calls-landlines": 24200,
+      "calls-mobiles": 31100
+    }
+  },
+  "SE": {
+    "EUR": {
+      "sms-send": 470,
+      "mms-send": 1100,
+      "calls-landlines": 130,
+      "calls-mobiles": 640,
+      "numbers-mobile": 30000,
+      "numbers-landline": 30000,
+      "numbers-mms": 220000
+    },
+    "SEK": {
+      "sms-send": 5200,
+      "mms-send": 12500,
+      "calls-landlines": 1500,
+      "calls-mobiles": 5700,
+      "numbers-mobile": 300000,
+      "numbers-landline": 300000,
+      "numbers-mms": 2500000
+    }
+  },
+  "SG": {
+    "EUR": {
+      "sms-send": 860,
+      "calls-landlines": 320,
+      "calls-mobiles": 280
+    },
+    "SEK": {
+      "sms-send": 8900,
+      "calls-landlines": 2920,
+      "calls-mobiles": 2530
+    }
+  },
+  "SI": {
+    "EUR": {
+      "sms-send": 3150,
+      "calls-landlines": 340,
+      "calls-mobiles": 7300,
+      "numbers-mobile": 750000
+    },
+    "SEK": {
+      "sms-send": 34650,
+      "calls-landlines": 3020,
+      "calls-mobiles": 65700,
+      "numbers-mobile": 7500000
+    }
+  },
+  "SK": {
+    "EUR": {
+      "sms-send": 1014,
+      "calls-landlines": 430,
+      "calls-mobiles": 2350,
+      "numbers-mobile": 200000
+    },
+    "SEK": {
+      "sms-send": 11154,
+      "calls-landlines": 3870,
+      "calls-mobiles": 21100,
+      "numbers-mobile": 2000000
+    }
+  },
+  "SL": {
+    "EUR": {
+      "sms-send": 5502,
+      "calls-landlines": 7060,
+      "calls-mobiles": 7060
+    },
+    "SEK": {
+      "sms-send": 60522,
+      "calls-landlines": 63500,
+      "calls-mobiles": 63500
+    }
+  },
+  "SM": {
+    "EUR": {
+      "sms-send": 950,
+      "calls-landlines": 12800,
+      "calls-mobiles": 3940
+    },
+    "SEK": {
+      "sms-send": 9500,
+      "calls-landlines": 115000,
+      "calls-mobiles": 35500
+    }
+  },
+  "SN": {
+    "EUR": {
+      "sms-send": 4140,
+      "calls-landlines": 6530,
+      "calls-mobiles": 8430
+    },
+    "SEK": {
+      "sms-send": 45540,
+      "calls-landlines": 58800,
+      "calls-mobiles": 75800
+    }
+  },
+  "SO": {
+    "EUR": {
+      "sms-send": 4740,
+      "calls-landlines": 8530,
+      "calls-mobiles": 5640
+    },
+    "SEK": {
+      "sms-send": 52140,
+      "calls-landlines": 76800,
+      "calls-mobiles": 50800
+    }
+  },
+  "SR": {
+    "EUR": {
+      "sms-send": 4350,
+      "calls-landlines": 3620
+    },
+    "SEK": {
+      "sms-send": 46944,
+      "calls-landlines": 32600
+    }
+  },
+  "SS": {
+    "EUR": {
+      "sms-send": 4060,
+      "calls-landlines": 7390
+    },
+    "SEK": {
+      "sms-send": 44453,
+      "calls-landlines": 66500
+    }
+  },
+  "ST": {
+    "EUR": {
+      "sms-send": 1000,
+      "calls-landlines": 17800
+    },
+    "SEK": {
+      "sms-send": 11000,
+      "calls-landlines": 160000
+    }
+  },
+  "SV": {
+    "EUR": {
+      "sms-send": 2154,
+      "calls-landlines": 4240,
+      "calls-mobiles": 3230
+    },
+    "SEK": {
+      "sms-send": 23694,
+      "calls-landlines": 38100,
+      "calls-mobiles": 29100
+    }
+  },
+  "SY": {
+    "EUR": {
+      "sms-send": 5562,
+      "calls-landlines": 1800,
+      "calls-mobiles": 2890
+    },
+    "SEK": {
+      "sms-send": 61001,
+      "calls-landlines": 16200,
+      "calls-mobiles": 26000
+    }
+  },
+  "SZ": {
+    "EUR": {
+      "sms-send": 3708,
+      "calls-landlines": 2340,
+      "calls-mobiles": 3690
+    },
+    "SEK": {
+      "sms-send": 40788,
+      "calls-landlines": 21100,
+      "calls-mobiles": 33200
+    }
+  },
+  "TC": {
+    "EUR": {
+      "sms-send": 2178,
+      "calls-landlines": 4180
+    },
+    "SEK": {
+      "sms-send": 23958,
+      "calls-landlines": 37600
+    }
+  },
+  "TD": {
+    "EUR": {
+      "sms-send": 4558,
+      "calls-landlines": 2860,
+      "calls-mobiles": 4760
+    },
+    "SEK": {
+      "sms-send": 50138,
+      "calls-landlines": 25800,
+      "calls-mobiles": 42800
+    }
+  },
+  "TG": {
+    "EUR": {
+      "sms-send": 6078,
+      "calls-landlines": 8300
+    },
+    "SEK": {
+      "sms-send": 66858,
+      "calls-landlines": 74700
+    }
+  },
+  "TH": {
+    "EUR": {
+      "sms-send": 320,
+      "calls-landlines": 350,
+      "calls-mobiles": 540
+    },
+    "SEK": {
+      "sms-send": 2800,
+      "calls-landlines": 3190,
+      "calls-mobiles": 4860
+    }
+  },
+  "TJ": {
+    "EUR": {
+      "sms-send": 5574,
+      "calls-landlines": 2430,
+      "calls-mobiles": 2390
+    },
+    "SEK": {
+      "sms-send": 61314,
+      "calls-landlines": 21800,
+      "calls-mobiles": 21500
+    }
+  },
+  "TL": {
+    "EUR": {
+      "calls-landlines": 11700
+    },
+    "SEK": {
+      "calls-landlines": 106000
+    }
+  },
+  "TM": {
+    "EUR": {
+      "sms-send": 4262,
+      "calls-landlines": 1950,
+      "calls-mobiles": 1950
+    },
+    "SEK": {
+      "sms-send": 46882,
+      "calls-landlines": 17500,
+      "calls-mobiles": 17500
+    }
+  },
+  "TN": {
+    "EUR": {
+      "sms-send": 5814,
+      "calls-landlines": 7450,
+      "calls-mobiles": 7450
+    },
+    "SEK": {
+      "sms-send": 63954,
+      "calls-landlines": 67000,
+      "calls-mobiles": 67000
+    }
+  },
+  "TO": {
+    "EUR": {
+      "sms-send": 3086,
+      "calls-landlines": 8170
+    },
+    "SEK": {
+      "sms-send": 33946,
+      "calls-landlines": 73600
+    }
+  },
+  "TR": {
+    "EUR": {
+      "sms-send": 1096,
+      "calls-landlines": 350,
+      "calls-mobiles": 2790
+    },
+    "SEK": {
+      "sms-send": 12056,
+      "calls-landlines": 3140,
+      "calls-mobiles": 25100
+    }
+  },
+  "TT": {
+    "EUR": {
+      "sms-send": 4974,
+      "calls-landlines": 1140,
+      "calls-mobiles": 1980
+    },
+    "SEK": {
+      "sms-send": 54714,
+      "calls-landlines": 10300,
+      "calls-mobiles": 17800
+    }
+  },
+  "TW": {
+    "EUR": {
+      "sms-send": 1000,
+      "calls-landlines": 290,
+      "calls-mobiles": 1770
+    },
+    "SEK": {
+      "sms-send": 10000,
+      "calls-landlines": 2610,
+      "calls-mobiles": 15900
+    }
+  },
+  "TZ": {
+    "EUR": {
+      "sms-send": 5454,
+      "calls-landlines": 4360,
+      "calls-mobiles": 4310
+    },
+    "SEK": {
+      "sms-send": 60000,
+      "calls-landlines": 39300,
+      "calls-mobiles": 38800
+    }
+  },
+  "UA": {
+    "EUR": {
+      "sms-send": 2622,
+      "calls-landlines": 1670,
+      "calls-mobiles": 2770
+    },
+    "SEK": {
+      "sms-send": 28733,
+      "calls-landlines": 15000,
+      "calls-mobiles": 25000
+    }
+  },
+  "UG": {
+    "EUR": {
+      "sms-send": 4089,
+      "calls-landlines": 2290,
+      "calls-mobiles": 2100
+    },
+    "SEK": {
+      "sms-send": 44979,
+      "calls-landlines": 20600,
+      "calls-mobiles": 18900
+    }
+  },
+  "US": {
+    "EUR": {
+      "sms-send": 200,
+      "calls-landlines": 200,
+      "numbers-landline": 30000
+    },
+    "SEK": {
+      "sms-send": 2200,
+      "calls-landlines": 1800,
+      "numbers-landline": 300000
+    }
+  },
+  "UY": {
+    "EUR": {
+      "sms-send": 2000,
+      "calls-landlines": 950,
+      "calls-mobiles": 2860
+    },
+    "SEK": {
+      "sms-send": 22000,
+      "calls-landlines": 8580,
+      "calls-mobiles": 25800
+    }
+  },
+  "UZ": {
+    "EUR": {
+      "sms-send": 6058,
+      "calls-landlines": 1270,
+      "calls-mobiles": 1330
+    },
+    "SEK": {
+      "sms-send": 66638,
+      "calls-landlines": 11400,
+      "calls-mobiles": 12000
+    }
+  },
+  "VC": {
+    "EUR": {
+      "sms-send": 3576,
+      "calls-landlines": 4050
+    },
+    "SEK": {
+      "sms-send": 39336,
+      "calls-landlines": 36400
+    }
+  },
+  "VE": {
+    "EUR": {
+      "sms-send": 1610,
+      "calls-landlines": 280,
+      "calls-mobiles": 1360
+    },
+    "SEK": {
+      "sms-send": 17710,
+      "calls-landlines": 2540,
+      "calls-mobiles": 12300
+    }
+  },
+  "VG": {
+    "EUR": {
+      "sms-send": 3377,
+      "calls-landlines": 4180
+    },
+    "SEK": {
+      "sms-send": 37147,
+      "calls-landlines": 37600
+    }
+  },
+  "VI": {
+    "EUR": {
+      "sms-send": 250,
+      "calls-landlines": 350
+    },
+    "SEK": {
+      "sms-send": 2300,
+      "calls-landlines": 3140
+    }
+  },
+  "VN": {
+    "EUR": {
+      "sms-send": 6338,
+      "calls-landlines": 780,
+      "calls-mobiles": 780
+    },
+    "SEK": {
+      "sms-send": 69718,
+      "calls-landlines": 7000,
+      "calls-mobiles": 7000
+    }
+  },
+  "WS": {
+    "EUR": {
+      "sms-send": 3086,
+      "calls-landlines": 9050
+    },
+    "SEK": {
+      "sms-send": 33946,
+      "calls-landlines": 81400
+    }
+  },
+  "YE": {
+    "EUR": {
+      "sms-send": 3620,
+      "calls-landlines": 2720,
+      "calls-mobiles": 2720
+    },
+    "SEK": {
+      "sms-send": 36200,
+      "calls-landlines": 24400,
+      "calls-mobiles": 24400
+    }
+  },
+  "YT": {
+    "EUR": {
+      "sms-send": 2500
+    },
+    "SEK": {
+      "sms-send": 27000
+    }
+  },
+  "ZA": {
+    "EUR": {
+      "sms-send": 1724,
+      "calls-landlines": 710,
+      "calls-mobiles": 2730,
+      "numbers-mobile": 100000
+    },
+    "SEK": {
+      "sms-send": 18964,
+      "calls-landlines": 6350,
+      "calls-mobiles": 24600,
+      "numbers-mobile": 1000000
+    }
+  },
+  "ZM": {
+    "EUR": {
+      "sms-send": 4558,
+      "calls-landlines": 1300,
+      "calls-mobiles": 2440
+    },
+    "SEK": {
+      "sms-send": 50138,
+      "calls-landlines": 11700,
+      "calls-mobiles": 22000
+    }
+  },
+  "ZW": {
+    "EUR": {
+      "sms-send": 5000,
+      "calls-landlines": 1620,
+      "calls-mobiles": 7660
+    },
+    "SEK": {
+      "sms-send": 55000,
+      "calls-landlines": 14600,
+      "calls-mobiles": 68900
+    }
+  },
+  "AS": {
+    "EUR": {
+      "sms-send": 1100,
+      "calls-landlines": 1100
+    },
+    "SEK": {
+      "sms-send": 10000,
+      "calls-landlines": 9910
+    }
+  },
+  "SH": {
+    "EUR": {
+      "sms-send": 1268,
+      "calls-landlines": 21900
+    },
+    "SEK": {
+      "sms-send": 13948,
+      "calls-landlines": 197000
+    }
+  },
+  "CW": {
+    "EUR": {
+      "sms-send": 3493,
+      "calls-landlines": 1900
+    },
+    "SEK": {
+      "sms-send": 38423,
+      "calls-landlines": 17100
+    }
+  },
+  "ER": {
+    "EUR": {
+      "calls-landlines": 4490,
+      "calls-mobiles": 4530
+    },
+    "SEK": {
+      "calls-landlines": 40400,
+      "calls-mobiles": 40700
+    }
+  },
+  "PF": {
+    "EUR": {
+      "sms-send": 2500,
+      "calls-landlines": 5100
+    },
+    "SEK": {
+      "sms-send": 27000,
+      "calls-landlines": 45900
+    }
+  },
+  "KI": {
+    "EUR": {
+      "sms-send": 1914,
+      "calls-landlines": 12100
+    },
+    "SEK": {
+      "sms-send": 21054,
+      "calls-landlines": 109000
+    }
+  },
+  "MH": {
+    "EUR": {
+      "sms-send": 950,
+      "calls-landlines": 5840
+    },
+    "SEK": {
+      "sms-send": 9500,
+      "calls-landlines": 52600
+    }
+  },
+  "FM": {
+    "EUR": {
+      "sms-send": 707,
+      "calls-landlines": 4210
+    },
+    "SEK": {
+      "sms-send": 7989,
+      "calls-landlines": 37900
+    }
+  },
+  "MC": {
+    "EUR": {
+      "sms-send": 3000,
+      "calls-landlines": 940,
+      "calls-mobiles": 5970
+    },
+    "SEK": {
+      "sms-send": 33000,
+      "calls-landlines": 8460,
+      "calls-mobiles": 53700
+    }
+  },
+  "MM": {
+    "EUR": {
+      "sms-send": 5902,
+      "calls-landlines": 5530
+    },
+    "SEK": {
+      "sms-send": 64922,
+      "calls-landlines": 49700
+    }
+  },
+  "NR": {
+    "EUR": {
+      "sms-send": 500,
+      "calls-landlines": 19700
+    },
+    "SEK": {
+      "sms-send": 4600,
+      "calls-landlines": 177000
+    }
+  },
+  "NC": {
+    "EUR": {
+      "sms-send": 1150,
+      "calls-landlines": 4550
+    },
+    "SEK": {
+      "sms-send": 10350,
+      "calls-landlines": 40900
+    }
+  },
+  "NU": {
+    "EUR": {
+      "sms-send": 2252,
+      "calls-landlines": 10400
+    },
+    "SEK": {
+      "sms-send": 24772,
+      "calls-landlines": 93700
+    }
+  },
+  "KP": {
+    "EUR": {
+      "calls-landlines": 12800
+    },
+    "SEK": {
+      "calls-landlines": 115000
+    }
+  },
+  "MP": {
+    "EUR": {
+      "sms-send": 450,
+      "calls-landlines": 920
+    },
+    "SEK": {
+      "sms-send": 4100,
+      "calls-landlines": 8240
+    }
+  },
+  "PW": {
+    "EUR": {
+      "sms-send": 350,
+      "calls-landlines": 9380
+    },
+    "SEK": {
+      "sms-send": 3800,
+      "calls-landlines": 84400
+    }
+  },
+  "PE": {
+    "EUR": {
+      "sms-send": 3994,
+      "calls-landlines": 350,
+      "calls-mobiles": 3710
+    },
+    "SEK": {
+      "sms-send": 43900,
+      "calls-landlines": 3160,
+      "calls-mobiles": 33400
+    }
+  },
+  "PM": {
+    "EUR": {
+      "sms-send": 1800,
+      "calls-landlines": 3430,
+      "calls-mobiles": 7000
+    },
+    "SEK": {
+      "sms-send": 19800,
+      "calls-landlines": 30900,
+      "calls-mobiles": 63000
+    }
+  },
+  "PN": {
+    "EUR": {
+      "sms-send": 720,
+      "calls-landlines": 370,
+      "calls-mobiles": 3950
+    },
+    "SEK": {
+      "sms-send": 7900,
+      "calls-landlines": 3290,
+      "calls-mobiles": 35500
+    }
+  },
+  "SX": {
+    "EUR": {
+      "calls-landlines": 2420
+    },
+    "SEK": {
+      "calls-landlines": 21800
+    }
+  },
+  "TF": {
+    "EUR": {
+      "sms-send": 2500,
+      "calls-landlines": 2760,
+      "calls-moble": 4110
+    },
+    "SEK": {
+      "sms-send": 27000,
+      "calls-landlines": 24900,
+      "calls-moble": 37000
+    }
+  },
+  "TK": {
+    "EUR": {
+      "sms-send": 286,
+      "calls-landlines": 23000
+    },
+    "SEK": {
+      "sms-send": 3137,
+      "calls-landlines": 207000
+    }
+  },
+  "TV": {
+    "EUR": {
+      "sms-send": 6696,
+      "calls-landlines": 10000
+    },
+    "SEK": {
+      "sms-send": 73656,
+      "calls-landlines": 90100
+    }
+  },
+  "VU": {
+    "EUR": {
+      "sms-send": 2662,
+      "calls-landlines": 9000
+    },
+    "SEK": {
+      "sms-send": 29282,
+      "calls-landlines": 81000
+    }
+  },
+  "XK": {
+    "EUR": {
+      "sms-send": 5200
+    },
+    "SEK": {
+      "sms-send": 57200
+    }
+  }
+}

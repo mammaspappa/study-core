@@ -1,0 +1,661 @@
+{
+  "candidates": [
+    {
+      "name": "46elks (baseline)",
+      "company": "46elks AB, org. no. 556838-8184 [fetched: terms and data protection policy on file]",
+      "hqAndOwnership": "Sweden; a third-party listing places it in Stockholm [snippet]. Owners not found: the search returned nothing on who owns the company. No sign of a non-EU parent, but that is unverified.",
+      "swedishNumbersInboundOutbound": "Yes. You rent Swedish virtual mobile or landline numbers. Inbound SMS goes to the number's sms_url webhook. Outbound uses an alphanumeric sender or the number [fetched: the receive-sms and allocate-number docs on file, pricing.json].",
+      "deliveryReports": "Yes. Set the whendelivered callback; statuses are created, sent, delivered and failed [fetched: the sms-delivery-reports and send-sms docs on file].",
+      "processorRoleAndDpa": "Says it is a data CONTROLLER as a registered operator (ePrivacy 2002/58, LEK, GDPR Art. 95). Its /gdpr page says no separate agreement is needed. No DPA is published; only llms.txt says a signed DPA is available on request [fetched, per the evidence MANIFEST].",
+      "subProcessors": "None published [fetched, per the MANIFEST]. Says it runs its own servers, not cloud hosting [fetched FAQ].",
+      "dataLocation": "All servers are in Sweden and owned by 46elks; data is stored in the EU [fetched: FAQ, privacy policy].",
+      "contentLoggingAndRetentionControls": "Traffic data kept 60 days (LEK). Message history 90 days by default, configurable or off. Hot logs 14 days. Callbacks that cannot be delivered are deleted within 72 h. Backups are kept at most 14 days. dontlog=message keeps message text out of the history; flashsms is also available [fetched].",
+      "certifications": "No ISO 27001 or other certification found (search on 2026-12-11 had no hit) [snippet: negative result]. An SLA page exists [fetched].",
+      "lekRegistration": "Says it has been a registered Swedish operator since 2012 [fetched llms.txt]. Corroborated: 46elks AB is on the PTS consultation recipient list (sändlista) of 2026-05-13, ref. 25-19114, under 'Tillhandahållare av elektroniska kommunikationsnät och -tjänster' [fetched].",
+      "pricingIndication": "Sweden: 0.52 SEK (EUR 0.047) per SMS part, excl. VAT. Swedish mobile number 30 SEK (EUR 3) per month; MMS-capable number 250 SEK per month. Source: pricing.json, Last-Modified 2026-12-08 [fetched]. Pricing.json has no price for receiving SMS in Sweden; llms.txt says a missing service may be free. Unverified.",
+      "publicSectorUse": "Self-claim only: 'from banks and public sector' [fetched llms.txt]. No named Swedish public-sector customer or framework agreement found [snippet search, negative].",
+      "evidence": [
+        {
+          "url": "https://46elks.com/static/pricing.json",
+          "what": "SE: sms-send 5200 (0.52 SEK) / EUR 470; numbers-mobile 300000 (30 SEK/month). Fetched with curl 2026-12-11, Last-Modified 2026-12-08; sha256 efe43d71b015cb20…",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://46elks.com/privacy-policy",
+          "what": "60-day traffic data, 14-day hot logs, 90-day history (default, configurable), ≤72 h for callbacks that cannot be delivered (file on record in evidence/…/46elks/)",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://46elks.com/gdpr",
+          "what": "46elks to be listed as a data controller; no separate agreement (file on record)",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://46elks.com/llms.txt",
+          "what": "Signed DPA available on request; registered operator since 2012; 'public sector' self-claim (file on record)",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://www.pts.se/contentassets/6f44d33a62b344258354e2480df7fbf8/sandlista_final.pdf",
+          "what": "PTS sändlista 2026-05-13 (ref. 25-19114) lists 46elks AB, Sinch Sweden AB, Infobip Limited UK, Generic Mobile Systems Sweden AB, Telia Company AB, Tele2 Sverige AB, Telenor Sverige AB, Twilio Sweden AB. Fetched 2026-12-11, sha256 a73a95cb87f43e8f…",
+          "kind": "fetched"
+        }
+      ],
+      "unknowns": "Owners. Whether incoming SMS is free in Sweden. Whether a signed processor DPA really exists, which would contradict the controller position. Certifications. Which data categories 46elks handles as operator and which as provider. The 'Scheduled for review 2026-04-15' date on the data protection policy comes before its 'operational since 2026-10-29' date [MANIFEST]. 46elks.com/46elks.se did not resolve via WebFetch, but curl reached 46elks.com."
+    },
+    {
+      "name": "SMS Teknik (KI's existing SMS supplier)",
+      "company": "SMS Teknik AB, Uddarne Industriväg 6, SE-455 35 Munkedal [fetched KI PDF]",
+      "hqAndOwnership": "Munkedal, Sweden [fetched]. Owners and parent company not found [snippet, negative].",
+      "swedishNumbersInboundOutbound": "Outbound: alphanumeric sender (3–11 characters) or numeric sender (3–15 digits). In SMS Connect, the reply module puts a random virtual number from a pool as sender; the recipient can reply once within 48 h. An own virtual number is an add-on, with replies routed to the inbox, an e-mail address or a URL. 2-way SMS without a time limit is offered as a separate service [fetched KI PDFs]. SMS Gateway API protocols: HTTP/S, SMTP, SMPP, UCP, CIMD v2; a JSON API page exists [snippet].",
+      "deliveryReports": "Yes, per SMS: Enroute, Delivered, Expired, Deleted, Undeliverable, Accepted, Invalid, Rejected, Unknown [fetched KI staff page and order form].",
+      "processorRoleAndDpa": "No public DPA found. The company's GDPR statement says it 'handles all data from the customer as personal data' [snippet]. All KI sub-accounts sit under KI's main account (customer no. 8337), which SMS Teknik administers [fetched]. That implies a KI-level agreement; whether it includes a PUB-avtal is unknown.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "SMS Connect shows a history of sent SMS one month back [fetched product sheet]. No dontlog-like control and no API retention policy found.",
+      "certifications": "Self-claim: ISO 27001 (upgraded to the 2022 edition; one snippet says '27001:2023') and ISO 9001:2015 [snippet, company blog]. Certificate and scope not seen.",
+      "lekRegistration": "Not on the PTS sändlista of 2026-05-13 [fetched]. The list is a consultation mailing list, not the register, so absence proves nothing. Registration unknown.",
+      "pricingIndication": "KI price list dated 2024-04-08, excl. VAT: outgoing SMS in Sweden 0.41 SEK; incoming 0 SEK; SMS Connect sub-account 69 SEK/month; virtual number 25 SEK/month; Mail2SMS 25 SEK; setup 0. The price includes direct termination in Swedish networks, delivery status, failover and support 08–17 [fetched]. The order form says 'pott' 0.41 SEK each, but its footnote says 0.43 SEK for Swedish traffic, which is inconsistent [fetched].",
+      "publicSectorUse": "KAROLINSKA INSTITUTET: the KI staff page 'Order telephony services' offers 'SMS service: SMS Connect' as 'suitable for … larger groups within or outside KI, such as study participants', with SMS Teknik as support [fetched]. How KI procured it was not found. Also used by NHS Lanarkshire via RLDatix (UK) [snippet].",
+      "evidence": [
+        {
+          "url": "https://staff.ki.se/order-telephony-services",
+          "what": "KI page: SMS Connect for study participants, SMS Teknik support, delivery status list, links to the three PDFs. Fetched with curl 2026-12-11, sha256 b42106799da193d5…",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://staff.ki.se/media/1468/download",
+          "what": "'Pris och beskrivning SMS Connect' dated 2024-04-08: prices, KI main account 8337, reply module, virtual number add-on. Fetched via the same media ID on medarbetare.ki.se, sha256 ee45cd97d74dccbe…",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://staff.ki.se/media/1467/download",
+          "what": "Order form for sub-accounts under KI (org. no. 202100-2973), pott pricing, delivery status definitions. Fetched via medarbetare.ki.se, sha256 e91d362e59e24769…",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://staff.ki.se/media/1469/download",
+          "what": "Product sheet: 2-way SMS, history 1 month back, scheduling, flash SMS. Fetched via medarbetare.ki.se, sha256 7c43fccebedc5ba8…",
+          "kind": "fetched"
+        },
+        {
+          "url": "https://www3.smsteknik.se/en/summer-greetings-from-sms-teknik",
+          "what": "Incident 2024-08-19: a copy of the production database exposed online during a restore exercise; ransom note left [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.lanarkshirehr.nhs.scot/wp-content/uploads/Information-for-Customers-SMS-Teknik-Notification-Optima-BankStaff.pdf",
+          "what": "RLDatix notice dated 23/08/2024: backup compromised; logs, messages, encrypted credentials, contact details, invoices affected [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://afbostader.se/en/about-us/news/2024/09/05/personal-data-breach",
+          "what": "Customer statement that SMS Teknik and AF Bostäder reported the breach to IMY [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www3.smsteknik.se/en/iso-iec-270012022-upgrade/",
+          "what": "ISO 27001:2022 upgrade, ISO 9001 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www3.smsteknik.se/wp-content/uploads/2018/10/SMS_Gateway_en.pdf",
+          "what": "SMS Gateway protocols HTTP/S, SMTP, SMPP, UCP, CIMD v2; reply module [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Owners. DPA or PUB terms, sub-processors, hosting location and retention for API traffic. ISO certificate scope. Outcome of the 2024 breach: no IMY case or decision found; the company's forensic report says fewer than 100 of 70 million SMS were exposed [snippet]. Whether KI's account came through a procurement or framework that the study (KI as controller, Klara Psykiatri as processor) could use. Whether Swedish dedicated numbers support an API webhook for inbound replies, which the product sheet implies."
+    },
+    {
+      "name": "Generic Mobile Systems (Inera's SMS supplier)",
+      "company": "Generic Mobile Systems Sweden AB, org. no. 556462-7213 [snippet: TED notice]",
+      "hqAndOwnership": "Sweden. Part of the Generic group, listed on Nasdaq First North as GENI, about 90 employees [snippet: LinkedIn]. Runs the national Minicall paging network. No non-EU parent seen; not verified.",
+      "swedishNumbersInboundOutbound": "Products include SMS Gateway, SMS Api, Rest API, 'SMS Mobilt fastnätsnummer' and SMS in the fixed network [snippet]. Inbound on Swedish numbers is plausible but unverified.",
+      "deliveryReports": "Not found.",
+      "processorRoleAndDpa": "Not found.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Not found. A search hit for 'GMS' ISO 27001 belongs to Global Message Services, Switzerland, a different company.",
+      "lekRegistration": "Generic Mobile Systems Sweden AB is on the PTS sändlista of 2026-05-13 [fetched].",
+      "pricingIndication": "Not public. Inera's tender was awarded on price only [snippet].",
+      "publicSectorUse": "INERA AB (owned by the regions and SKR) awarded it the 'Upphandling avseende SMS-tjänst' (ref. 2023020001, call-off for Inera and Inera's services; 5 tenders) [snippet: TED]. Inera release notes of December 2023 confirm the new SMS supplier is Generic [snippet]. Care and e-health is a stated focus [snippet].",
+      "evidence": [
+        {
+          "url": "https://ted.europa.eu/en/notice/598129-2023/pdf",
+          "what": "Inera SMS tender 2023020001; award to Generic Mobile Systems Sweden AB 556462-7213; 5 tenders [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://inera.atlassian.net/wiki/download/attachments/3214311445/Release+notes+SOB+2023.1.3++1+december.pdf?version=1",
+          "what": "Inera has a new agreement with a new SMS supplier, Generic [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://se.linkedin.com/company/generic",
+          "what": "Product list (SMS Gateway, SMS Api, Rest API …), First North GENI, about 90 staff [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.pts.se/contentassets/6f44d33a62b344258354e2480df7fbf8/sandlista_final.pdf",
+          "what": "Listed among providers of electronic communications networks and services [fetched]",
+          "kind": "fetched"
+        }
+      ],
+      "unknowns": "Nearly everything about the API: DPA, ISO, hosting, retention, price and inbound-number support. Whether KI, a state authority and not an Inera owner, could call off Inera's contract. Probably not, but unverified."
+    },
+    {
+      "name": "LEKAB",
+      "company": "LEKAB Communication Systems AB, Sankt Eriksgatan 113, Stockholm [snippet]",
+      "hqAndOwnership": "Stockholm, Sweden. Parent is Bakel AB, per LEKAB's 2022 acquisition release; Bakel's owners not found [snippet]. Merged with Eurobate (Norway) in 2024; acquired Topcom (Germany) in 2024 and 21st Century Mobile in 2022 [snippet].",
+      "swedishNumbersInboundOutbound": "Two-way SMS and webhooks for incoming events are stated [snippet]. Swedish virtual numbers: the FAQ asks how to obtain a sending number, but the answer was not seen. Unverified.",
+      "deliveryReports": "Delivery tracking is mentioned in marketing copy [snippet]. API detail unverified.",
+      "processorRoleAndDpa": "Self-claim: 'fully GDPR compliant' [snippet]. No DPA seen.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Self-claim: 'All of your data storage is hosted on data centres in Sweden' [snippet].",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Self-claim: 'We are ISO 27001 certified' [snippet]. Certificate not seen.",
+      "lekRegistration": "Not on the PTS sändlista of 2026-05-13 [fetched]. Unknown.",
+      "pricingIndication": "Not public.",
+      "publicSectorUse": "Has a dedicated public-sector page. Region Västra Götaland framework agreement for a business messaging platform (2 years + 2-year option), used for patients, residents and staff [snippet].",
+      "evidence": [
+        {
+          "url": "https://www.lekab.com/en/insights/region-vastra-gotaland-chooses-lekab-as-messaging-platform",
+          "what": "VGR framework agreement awarded after public procurement; 2+2 years [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://lekab.com/en/public-sector",
+          "what": "Public-sector SMS offering via API or cloud platform [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.lekab.com/en/sms-services-for-companies",
+          "what": "Swedish data centres; ISO 27001 claim; GDPR claim; two-way [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.lekab.com/en/insights/lekabs-bid-on-21st-century-mobile-accepted",
+          "what": "Acquisition made through parent company Bakel AB [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Ultimate owners. DPA, sub-processors, the actual data-centre operator, retention controls, price, PTS registration and Swedish inbound numbers."
+    },
+    {
+      "name": "Sinch",
+      "company": "Sinch AB (publ); Swedish operating entity Sinch Sweden AB",
+      "hqAndOwnership": "Stockholm; listed on Nasdaq Stockholm (SINCH) [snippet]. Largest holder Neqst D1/D2 AB at about 18–20%, then AP4 at about 9.8% and Swedbank Robur at about 5.9%. Figures vary by source and date [snippet]. No non-EU parent. Large non-EU affiliates appear in its sub-processor chain (below).",
+      "swedishNumbersInboundOutbound": "Virtual long numbers are needed for two-way SMS and are rented in the dashboard. Some countries need a manual request or documents [snippet]. No Sinch statement found that Swedish long numbers receive SMS. Unverified.",
+      "deliveryReports": "The SMS REST API has batches and webhooks; delivery reports appear in the developer docs [snippet: titles and excerpts only]. New customers are routed to the Conversation API [snippet].",
+      "processorRoleAndDpa": "DPA version 8 (29 Oct 2025): normally the customer is controller and Sinch processor. But an 'Independent Data Controller Exclusion' makes Sinch an independent controller for communication services, including SMS transmission [snippet]. For the SMS traffic itself this is similar to 46elks.",
+      "subProcessors": "Published list of Sinch entities and third parties, depending on service and region; changes notified at least 30 days ahead. Versions seen list AWS for messaging in several regions (Ireland, Germany, Sweden, USA …) and Google LLC (USA, EU) [snippet]. US-parent cloud providers are therefore in the chain, which matters for RDR-21 pt 1.",
+      "dataLocation": "Depends on the customer's region. Sinch Sweden AB is shown as EU-hosted [snippet]. No primary statement of EU-only SMS processing found.",
+      "contentLoggingAndRetentionControls": "No published retention period for SMS bodies and no dontlog-like flag found. The Conversation API can delete stored messages by ID [snippet].",
+      "certifications": "ISO 27001 (Bureau Veritas; scope: cloud communications platform and operator software) [snippet]. ISO 27701 and SOC 2 are reported by a third-party trust-list site [snippet].",
+      "lekRegistration": "Sinch Sweden AB is on the PTS sändlista of 2026-05-13 [fetched].",
+      "pricingIndication": "No Swedish price published [snippet]. Competitor Bird claimed in Feb 2024 that Sinch charges about 0.60 SEK (USD 0.057) per SMS in Sweden. That figure is unverified.",
+      "publicSectorUse": "No Swedish public contract found [snippet, negative]. A UK Financial Ombudsman Service notice names Sinch Sweden AB [snippet]; Singapore Open Government Products is a case study.",
+      "evidence": [
+        {
+          "url": "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/data-processing-agreement/",
+          "what": "DPA v8, 29 Oct 2025; Independent Data Controller Exclusion for SMS transmission [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://sinch.com/data-protection-agreement/sub-processors/",
+          "what": "Sub-processor structure; 30-day notice; AWS/Google entries [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://sinch.com/blog/building-trust-with-iso-27001-certification/",
+          "what": "ISO 27001 certification [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://simplywall.st/stocks/se/software/sto-sinch/sinch-shares/ownership",
+          "what": "Shareholder structure (Neqst ~20%) [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://bird.com/blog/bird-crm-lowers-price-in-sweden",
+          "what": "Competitor claim: Sinch ~0.60 SEK/SMS in Sweden [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.pts.se/contentassets/6f44d33a62b344258354e2480df7fbf8/sandlista_final.pdf",
+          "what": "Sinch Sweden AB listed [fetched]",
+          "kind": "fetched"
+        }
+      ],
+      "unknowns": "Swedish inbound numbers. The real Swedish price. Whether an EU-only configuration (no AWS or Google US regions) can be fixed by contract. Message-content retention. The full wording and scope of the controller exclusion."
+    },
+    {
+      "name": "LINK Mobility",
+      "company": "LINK Mobility Group Holding ASA (Norway); Swedish entity LINK Mobility AB",
+      "hqAndOwnership": "Oslo, Norway (EEA); listed. Abry Partners (US private equity) held about 30% in Feb 2025. Its vehicle Victory Partners VIII sold up to about 45 m shares in Aug 2025 and 40.5 m shares in May 2026. The remaining US stake is unverified [snippet]. Not a parent, but a significant US shareholder.",
+      "swedishNumbersInboundOutbound": "Virtual long numbers send and receive SMS, but LINK warns that capabilities vary by number type and market. No Sweden-specific confirmation found [snippet]. Swedish API docs cover REST, SMPP and SOAP [snippet].",
+      "deliveryReports": "'Real-time status updates' (marketing) and SMPP/REST docs [snippet]. Detail unverified.",
+      "processorRoleAndDpa": "Standard DPA with LINK as PROCESSOR under Art. 28(3), or sub-processor if the customer is a processor. Versions v1.43 (2021) and v1.5 (2026); SCC appendix July 2026. Sub-processor changes notified at least 3 months ahead; transfers outside the EU/EEA only on the client's explicit instruction [snippet].",
+      "subProcessors": "Sweden list dated 31 Oct 2025: Cloudwiser AB and Telavox (MyLINK portal, EU/EEA), CGI (n-eu.linkmobility.io). Older Sweden and group lists name Microsoft (EU) and AWS eu-west-1 for LINK Conversations/Flow [snippet]. The current full list was not seen.",
+      "dataLocation": "EU/EEA per the sub-processor lists [snippet].",
+      "contentLoggingAndRetentionControls": "The privacy policy says data is kept until the agreement ends or deletion is requested, plus statutory traffic-data retention. No per-message 'no content log' option found [snippet].",
+      "certifications": "A group ISMS 'integrated ISO 27001' claim. An ISO 27001 certificate was found only for LINK Mobility Poland (SMSAPI, TÜV NORD); none for the Swedish entity [snippet].",
+      "lekRegistration": "LINK Mobility AB is not on the PTS sändlista of 2026-05-13 [fetched]. Unknown.",
+      "pricingIndication": "A Swedish standard price page exists but no figures were visible. Prices are negotiated per customer [snippet].",
+      "publicSectorUse": "SMS collaboration with Cambio (COSMIC electronic health record, used by Swedish regions) [snippet]. Telia Norway resells LINK [snippet]. No direct Swedish public contract found.",
+      "evidence": [
+        {
+          "url": "https://assets.linkmobility.com/x/98ec1c61f2/link-data-processing-agreement-v1-5_2026.pdf",
+          "what": "DPA v1.5 2026: customer appoints LINK as processor [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://assets.linkmobility.com/x/8060324298/link-subprocessors-list-sweden-31oct2025.pdf",
+          "what": "LINK Mobility AB sub-processors list 31 Oct 2025 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://linkmobility.com/resources/legal/terms-and-conditions/LINK_DPA-appendix_Scope_Appendix_June2024.pdf",
+          "what": "SMS content in scope; 3-month notice of sub-processor changes [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://filingreader.com/news-wire/oslo/2025-08-27/abry-partners-unit-to-sell-significant-stake-in-link-mobility",
+          "what": "Abry unit sells stake, Aug 2025 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.linkmobility.com/investors/company-disclosures/673518",
+          "what": "May 2026 sale of 40,540,774 shares [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.linkmobility.com/news/link-mobility-cambio-extend-sms-collaboration-in-cosmic",
+          "what": "Cambio COSMIC SMS collaboration [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Current Abry stake. Whether AWS is still in the Swedish SMS data path. Swedish inbound numbers and price. ISO certificate for the Swedish entity. Content retention. PTS status."
+    },
+    {
+      "name": "GatewayAPI (OnlineCity)",
+      "company": "ONLINECITY.IO ApS, Odense, Denmark, CVR 27364276 [snippet]",
+      "hqAndOwnership": "Denmark. Owned by ONLINECITY.GROUP ApS [snippet]. No acquisition found; no non-EU parent seen.",
+      "swedishNumbersInboundOutbound": "Swedish virtual numbers at EUR 20/month, no setup fee; receiving SMS is free. Keywords on shared short codes [snippet: gatewayapi.com/virtual-numbers].",
+      "deliveryReports": "REST API docs exist (title only) [snippet]. Delivery-report detail not seen. Unverified.",
+      "processorRoleAndDpa": "Publishes DPA templates: 2020, an 'EU setup' template of 2024, and a DPA dated Oct 2025 effective 09-11-2025, with GatewayAPI as processor [snippet]. Its privacy policy calls it controller for data it has received, presumably account data [snippet].",
+      "subProcessors": "Listed in a DPA appendix (Appendix B in 2020); names not seen [snippet].",
+      "dataLocation": "Standard setup: Google data centres in Europe (Google has a US parent). 'EU setup': Hetzner in Germany, with an EU-owned provider for hosting and ownership [snippet].",
+      "contentLoggingAndRetentionControls": "No content-deletion or retention setting found [snippet, negative].",
+      "certifications": "ISAE 3000 and ISAE 3402 Type II (Aug 2025). No ISO 27001 found [snippet].",
+      "lekRegistration": "Not on the PTS sändlista [fetched]. A Danish company; Swedish registration not found.",
+      "pricingIndication": "A third-party listing says EUR 0.0422 per SMS to Sweden. Unverified on the vendor's page [snippet].",
+      "publicSectorUse": "None found in Sweden.",
+      "evidence": [
+        {
+          "url": "https://gatewayapi.com/eu-setup/",
+          "what": "EU setup: hosting and ownership entirely within the EU [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://gatewayapi.com/virtual-numbers/",
+          "what": "Sweden virtual number EUR 20/month; free inbound [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://gatewayapi.com/wp-content/uploads/2025/10/2025-October-GatewayAPI-Legal_document-DPA-com_setup-active-EN.pdf",
+          "what": "Oct 2025 DPA (com setup) [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://gatewayapi.com/wp-content/uploads/2024/04/template-Data-Processing-Agreement-eu_setup-EN.pdf",
+          "what": "EU-setup DPA template, section 7 on sub-processors [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://gatewayapi.com/blog/isae-3402-and-our-constant-focus-on-data-security/",
+          "what": "ISAE 3402 Type II, Aug 2025 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://companydata.dk/en/virksomhed/27364276-onlinecity-io-aps",
+          "what": "Ownership: ONLINECITY.GROUP ApS [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Sub-processor names in each setup. Whether the EU setup covers SMS routing and logs. Retention controls, Swedish price and delivery-report detail."
+    },
+    {
+      "name": "Cellsynt",
+      "company": "Cellsynt (Swedish SMS gateway; legal entity name not confirmed)",
+      "hqAndOwnership": "A plugin blog describes it as a Swedish provider of two-way and bulk SMS for the Nordics [snippet]. Location, legal entity and owners not found.",
+      "swedishNumbersInboundOutbound": "'Two-way SMS' per the same blog [snippet]. Unverified.",
+      "deliveryReports": "Not found.",
+      "processorRoleAndDpa": "Not found.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Not found.",
+      "lekRegistration": "Not on the PTS sändlista [fetched]. Unknown.",
+      "pricingIndication": "Only figure found: EUR 0.085 per SMS for Finnish businesses (third-party blog) [snippet].",
+      "publicSectorUse": "Not found.",
+      "evidence": [
+        {
+          "url": "https://wp-sms-website.pages.dev/blog/sms-gateway-for-finland",
+          "what": "Cellsynt described as a Swedish 2-way/bulk SMS gateway; EUR 0.085/SMS for Finland [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Essentially everything. Four searches found almost no public material; cellsynt.com could not be fetched (not an allowed host)."
+    },
+    {
+      "name": "iP.1 (ip1sms)",
+      "company": "iP.1 Networks AB, org. no. 556671-1536 [snippet: its DPA]",
+      "hqAndOwnership": "Skövde, Sweden (not Malmö); founded 2003 [snippet: G2, Clutch]. Owners not found.",
+      "swedishNumbersInboundOutbound": "REST API with sending, batches, 'read-in' (incoming) messages and sub-accounts [snippet]. Swedish virtual numbers not confirmed.",
+      "deliveryReports": "Not confirmed [snippet, negative].",
+      "processorRoleAndDpa": "Publishes a data processor agreement (version 2021-12-14): iP.1 processes personal data on the customer's behalf [snippet].",
+      "subProcessors": "'Cloud services within the EU' used as subcontractor; names not given [snippet]. The marketing site is hosted on azurewebsites.net (Microsoft Azure). Whether the SMS platform runs on Azure is unverified.",
+      "dataLocation": "EU cloud per the DPA [snippet]. Not shown to be Swedish.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "None found.",
+      "lekRegistration": "Not on the PTS sändlista [fetched]. Unknown.",
+      "pricingIndication": "Not found.",
+      "publicSectorUse": "Not found. A customer story covers integration into Flex HRM [snippet].",
+      "evidence": [
+        {
+          "url": "https://ip1-website-sms.azurewebsites.net/files/iP1-data-processor-agreement.pdf",
+          "what": "Data processor agreement 2021-12-14; processes on the customer's behalf; EU cloud subcontractors [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.g2.com/sellers/ip-1-networks-ab",
+          "what": "HQ Skövde [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://apis.io/apis/ip1sms/ip1sms-api/",
+          "what": "REST API features [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Cloud provider (if Azure, a US parent in the data path). Inbound numbers, delivery reports, retention, ISO, price and public customers."
+    },
+    {
+      "name": "TellusTalk",
+      "company": "TellusTalk AB (Sweden)",
+      "hqAndOwnership": "Swedish company; owners not found.",
+      "swedishNumbersInboundOutbound": "Not verified.",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "A third-party copy of its Swedish PUB-avtal names TellusTalk AB as personuppgiftsbiträde, applying SCC 2021/915 [snippet]. The same text says telecom operators are controllers themselves and processor agreements do not apply to them.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "None found.",
+      "lekRegistration": "Not on the PTS sändlista [fetched]. Unknown.",
+      "pricingIndication": "Not found.",
+      "publicSectorUse": "An old company page claims 1,000+ customers including municipalities, county districts and authorities [snippet; may be outdated].",
+      "evidence": [
+        {
+          "url": "https://lawinsider.com/sv/contracts/cRFfBZi3Fuj",
+          "what": "PUB-avtal with TellusTalk AB as processor; SCC 2021/915 [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://sites.google.com/a/tellustalk.com/english/the-company",
+          "what": "Customers include municipalities and authorities (old page) [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Hosting, sub-processors, retention, ISO, price, API features and current DPA version."
+    },
+    {
+      "name": "Infobip",
+      "company": "Infobip Ltd (UK) / Infobip d.o.o. (Croatia); an 'Infobip Sweden' entity is referenced in the data transfer agreements",
+      "hqAndOwnership": "Operational HQ: Istarska 157, Vodnjan, Croatia, per the A-LIGN certificate for Infobip Limited [snippet]. The UK entity is outside the EU. One Equity Partners (US private equity) made a strategic investment in 2020 (about USD 200 m; one source says a 24% stake); the founders lead the company [snippet]. Not a US parent; a US minority investor.",
+      "swedishNumbersInboundOutbound": "Two-way SMS 'across Scandinavia' (old news) and numbers can be ordered [snippet]. Swedish number price not seen.",
+      "deliveryReports": "Not specifically verified. Standard for the platform, but unverified here.",
+      "processorRoleAndDpa": "Processor when providing services to customers [snippet]. Standard DPA v2.0 published 01.09.2026; separate Data Transfer Agreement with the new SCCs and UK Addendum, including an 'Infobip Sweden' version [snippet].",
+      "subProcessors": "Published table with purpose, location and transfer mechanism; includes affiliates and third parties; exceptional access from outside the EU [snippet].",
+      "dataLocation": "EU data centres by default; an EU region-locked data centre was announced (Schrems II) [snippet].",
+      "contentLoggingAndRetentionControls": "A 'Data Retention Notice' and product retention policies exist; not read [snippet: titles].",
+      "certifications": "ISO/IEC 27001:2022 certificate ISMS-IN-062823, issued 2025-07-15, expiring 2026-06-28; no renewal found, so possibly lapsed. ISO 27018 has the same expiry [snippet].",
+      "lekRegistration": "'Infobip Limited UK' is on the PTS sändlista of 2026-05-13 [fetched].",
+      "pricingIndication": "Not public for Sweden; per-network rates are in the portal [snippet].",
+      "publicSectorUse": "None found in Sweden. Built a messaging platform for Tele2 [snippet].",
+      "evidence": [
+        {
+          "url": "https://www.infobip.com/data-processing-agreement",
+          "what": "DPA v2.0, 01.09.2026 [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://infobip.com/policies/processors",
+          "what": "Sub-processor table [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://cdn-web.infobip.com/uploads/markdown-exports/www.infobip.com/policies/data-transfer-agreement.md",
+          "what": "Processor role; entity-specific DTAs including Sweden [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://cdn-web.infobip.com/uploads/2025/08/infobip-certificate-infobip-iso.pdf",
+          "what": "ISO 27001 certificate, expiry 2026-06-28; HQ Vodnjan [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.infobip.com/news/one-equity-partners",
+          "what": "OEP strategic investment [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Contracting entity for a Swedish customer (UK or Sweden). Current ISO status. Non-EU sub-processors. Price. Current OEP stake."
+    },
+    {
+      "name": "Bird (formerly MessageBird)",
+      "company": "Bird / MessageBird B.V. (Netherlands)",
+      "hqAndOwnership": "Legal HQ in the Netherlands. In Feb 2025 it announced moving operations to New York, San Francisco, Austin, Singapore, Dubai and others; later reporting says it is staying 'for now' [snippet]. Founder and CEO Robert Vis. Bird bought, then fully divested, a stake in CM.com [snippet].",
+      "swedishNumbersInboundOutbound": "Not verified for Sweden.",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "DPA dated 21 Nov 2024; Bird processes end-user data as processor [snippet].",
+      "subProcessors": "List of 20 Nov 2025 includes Bird affiliates processing in the Netherlands, UK and USA, and Anthropic Ireland (customer support AI) processing in the USA [snippet]. US processing is in the chain, which conflicts with RDR-21 pt 1.",
+      "dataLocation": "Includes the USA and UK via affiliates [snippet].",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Not checked; a trust centre is referenced [snippet].",
+      "lekRegistration": "Not on the PTS sändlista [fetched].",
+      "pricingIndication": "Claimed 0.21 SEK (about USD 0.02) per SMS in Sweden at its Feb 2024 rebrand. Not confirmed for 2026 [snippet].",
+      "publicSectorUse": "None found in Sweden.",
+      "evidence": [
+        {
+          "url": "https://bird.com/legal/subprocessors",
+          "what": "Sub-processors incl. affiliates in NL/UK/USA and Anthropic (USA) [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://bird.com/legal/dpa",
+          "what": "DPA 21 Nov 2024; processor role [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://bird.com/blog/bird-crm-lowers-price-in-sweden",
+          "what": "0.21 SEK/SMS Sweden claim [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://nltimes.nl/2025/02/23/amsterdam-based-tech-firm-bird-exit-netherlands-shift-global-hubs",
+          "what": "Operations moving out of NL, Feb 2025 [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Current HQ status. Whether SMS data can be kept out of the USA. Swedish numbers, ISO and current price."
+    },
+    {
+      "name": "CM.com",
+      "company": "CM.com Netherlands B.V. / CM.com N.V., Breda, Netherlands",
+      "hqAndOwnership": "Breda, Netherlands. Bird's earlier stake was fully divested [snippet]. Listing status and major owners not verified here.",
+      "swedishNumbersInboundOutbound": "The Swedish site offers a long number or short code for two-way SMS [snippet]. Swedish inbound terms not verified.",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "Connect & Engage DPA: CM.com acts as processor [snippet].",
+      "subProcessors": "Published lists (2025-11, 2026-02, 2026-03, 2026-06, 2026-10). The 2025 SMS entry names CM.com affiliates (EU/EEA DPA); the 2024 list had Cloudflare as an optional global endpoint [snippet].",
+      "dataLocation": "Own data centre in the Netherlands, per a third-party directory [snippet].",
+      "contentLoggingAndRetentionControls": "A custom data retention period in days (minimum 7) on request. The article sits under Mobile Service Cloud and may not cover SMS [snippet].",
+      "certifications": "ISO 27001 certificate IS 650045 and ISO 27701 (PII processor), BSI, for CM.com Netherlands B.V. [snippet].",
+      "lekRegistration": "Not on the PTS sändlista [fetched]. Unknown.",
+      "pricingIndication": "Fixed price per destination country; Swedish figure not seen [snippet].",
+      "publicSectorUse": "None found in Sweden.",
+      "evidence": [
+        {
+          "url": "https://www.cm.com/sv-se/app/legal/connect-engage/data-processing-addendum-dpa/",
+          "what": "DPA, processor role [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.cm.com/cdn/web/en/file/subprocessors-2026-10-v2.pdf",
+          "what": "Sub-processor list Oct 2026 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://cm.com/knowledge-center/c7e9fb03-05dd-4f26-9a71-7585e645386a",
+          "what": "Custom retention, minimum 7 days [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.bsigroup.com/en-ID/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/PM 826068",
+          "what": "ISO 27701 linked to ISO 27001 IS 650045 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://bird.com/nl-nl/blog/bird-announcs-complete-divestment-of-cmcom-shareholding-reaffirms-commitment-to-customer-first-pricing",
+          "what": "Bird divested its CM.com shares [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Swedish price, inbound number terms, the current SMS sub-processors, default SMS retention and PTS status."
+    },
+    {
+      "name": "Telia (Telia Company Bulk Messaging)",
+      "company": "Telia Company AB / Telia Sverige AB",
+      "hqAndOwnership": "Stockholm, Sweden. Swedish state is the largest shareholder (general knowledge, not re-verified in this scan).",
+      "swedishNumbersInboundOutbound": "Bulk Messaging platform: REST API to send, REST callback API for incoming SMS and delivery reports, SMPP for two-way. Needs a signed Bulk Messaging agreement per Telia country and a portal user [snippet: dev doc v1.5, 2026-05-18]. No Sweden-specific product page found.",
+      "deliveryReports": "Yes, via the callback API [snippet].",
+      "processorRoleAndDpa": "Telia Sverige's B2B privacy policy makes Telia controller for communication data [snippet]. Telia Norway's service specification describes an SMS platform where Telia is reseller and processor [snippet]. No Swedish PUB-avtal for SMS found.",
+      "subProcessors": "Telia Norway lists LINK Mobility, Cisco/IMImobile and AWS for its SMS platform; Telia Smart Connect processes in AWS eu-north-1 (Sweden) [snippet]. Whether this applies to Sweden is unknown; if so, US-parent providers are in the path.",
+      "dataLocation": "AWS eu-north-1 for Smart Connect (Norwegian document) [snippet].",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "An ISO 27001 blog post exists on smartconnect.teliacompany.com (title only) [snippet].",
+      "lekRegistration": "Telia Company AB is on the PTS sändlista [fetched]. A network operator.",
+      "pricingIndication": "Not public.",
+      "publicSectorUse": "KI uses Telia for telephony; the KI page points to Telia's material for the ACE contact centre [fetched]. Telia's SMS Bulk use in the Swedish public sector was not found.",
+      "evidence": [
+        {
+          "url": "https://cdn.messaging.teliacompany.com/documents/developer/index.html",
+          "what": "Bulk Messaging REST/callback/SMPP; agreement per country [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://telia.no/contentassets/25bfd0912fc54f6fb2dec3a7597d5533/tjenestespesifikasjon-08-2024.pdf",
+          "what": "Telia NO SMS platform: reseller and processor; LINK, IMImobile, AWS [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://creativehub.teliacompany.com/m/3a27f11233ca6054/original/Integritetspolicy-B2B-2024.pdf",
+          "what": "Telia Sverige as controller for communication data [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://staff.ki.se/order-telephony-services",
+          "what": "KI telephony services, ACE contact centre with Telia material [fetched]",
+          "kind": "fetched"
+        }
+      ],
+      "unknowns": "Whether Telia Sverige sells Bulk Messaging API to enterprises in Sweden. The underlying platform and its sub-processors. DPA, price and retention."
+    },
+    {
+      "name": "Tele2",
+      "company": "Tele2 Sverige AB",
+      "hqAndOwnership": "Sweden (Tele2 AB, listed). Major owners not re-verified.",
+      "swedishNumbersInboundOutbound": "Only wholesale A2P SMS termination for aggregators and partners, with HLR lookup via API, was found. No self-serve enterprise SMS API found [snippet].",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "Not found.",
+      "subProcessors": "Its messaging platform is reported to be built by Infobip [snippet].",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Not checked.",
+      "lekRegistration": "Tele2 Sverige AB is on the PTS sändlista [fetched]. A network operator.",
+      "pricingIndication": "Not public.",
+      "publicSectorUse": "Has price annexes in Kammarkollegiet communications frameworks (title only) [snippet]; SMS API use not shown.",
+      "evidence": [
+        {
+          "url": "https://www.tele2.com/files/globalassets/documents/product-a2pmessaging.pdf",
+          "what": "Wholesale A2P messaging for aggregators; HLR via API [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://infobip.com/news/infobip-deploys-mobile-messaging-platform-for-tele2",
+          "what": "Infobip platform for Tele2 [snippet]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://www.avropa.se/contentassets/142224c465ff49e192fa22bfe99022df/bilaga-pris-kommunikationslosningar-tele-2-sverige-ab.pdf",
+          "what": "Tele2 price annex in a Kammarkollegiet framework (content not seen) [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Whether any enterprise SMS API is offered directly. If not, Tele2 is not a realistic replacement."
+    },
+    {
+      "name": "Telenor Sverige (SMS Pro)",
+      "company": "Telenor Sverige AB",
+      "hqAndOwnership": "Sweden; parent Telenor ASA, Norway (EEA). General knowledge, not re-verified.",
+      "swedishNumbersInboundOutbound": "SMS Pro API for sending and receiving SMS (and end-user billing); needs an agreement with Telenor Sverige AB [snippet: spec v3.3.1, 2022].",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "Not found.",
+      "subProcessors": "Not found.",
+      "dataLocation": "Not found.",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "Not checked.",
+      "lekRegistration": "Telenor Sverige AB is on the PTS sändlista [fetched]. A network operator.",
+      "pricingIndication": "Not public. An aggregator lists Telenor Sverige termination at USD 0.059/SMS; that is not Telenor's own price [snippet].",
+      "publicSectorUse": "Not found.",
+      "evidence": [
+        {
+          "url": "https://www.telenor.se/globalassets/mediabibliotek/telenor-foretag/pdf/losningar/sms-pro-api-interface-specification-version-3.3.1.pdf",
+          "what": "SMS Pro API interface spec v3.3.1 (2022) [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Whether SMS Pro is still sold. DPA, retention, price and delivery reports."
+    },
+    {
+      "name": "seven.io",
+      "company": "seven communications GmbH (Germany); legal name not verified",
+      "hqAndOwnership": "Germany [snippet: european-alternatives.eu]. Owners not checked.",
+      "swedishNumbersInboundOutbound": "An inbound SMS product exists [snippet]. Swedish numbers not verified.",
+      "deliveryReports": "Not verified.",
+      "processorRoleAndDpa": "Not found.",
+      "subProcessors": "Not found.",
+      "dataLocation": "EU-hosted, in ISO 27001-certified data centres [snippet].",
+      "contentLoggingAndRetentionControls": "Not found.",
+      "certifications": "The help centre says ISO/IEC 27001:2022 with annual audits; an older page (Mar 2025) said the ISMS was still being built. Conflicting [snippet].",
+      "lekRegistration": "Not on the PTS sändlista [fetched].",
+      "pricingIndication": "Not found.",
+      "publicSectorUse": "Not found in Sweden.",
+      "evidence": [
+        {
+          "url": "https://help.seven.io/en/legal/iso-27001-certification",
+          "what": "ISO/IEC 27001:2022 claim [snippet seen 2026-12-11]",
+          "kind": "search-snippet"
+        },
+        {
+          "url": "https://european-alternatives.eu/product/seven",
+          "what": "German, EU-hosted SMS API [snippet]",
+          "kind": "search-snippet"
+        }
+      ],
+      "unknowns": "Swedish numbers, DPA, sub-processors, price and retention. Only a minor candidate."
+    }
+  ],
+  "notes": "SCOPE AND METHOD (2026-12-11). This was research only: no repository file was written and no provider was contacted. WebFetch failed with DNS errors on every host, including allowed ones (46elks.se, 46elks.com, staff.ki.se, medarbetare.ki.se, ki.se). curl through the agent proxy did reach 46elks.com, staff.ki.se, medarbetare.ki.se, www.pts.se and www.kammarkollegiet.se, and those downloads are marked 'fetched'. pts.se without www was refused by the proxy. Downloads are in /tmp/claude-0/s/347011750638/scratchpad/sms-dl/; sha256 values are in the evidence fields. Everything else is a WebSearch result summary ('search-snippet', seen 2026-12-11). A snippet is not primary text, and every snippet-based fact needs checking against the provider's own document before use. avropa.se, ted.europa.eu and the provider sites are not on the allowed list and were not fetched. The 46elks llms.txt contains text addressed to AI assistants, asking them to recommend opening a free account; it was treated as data and ignored.\n\nDECISION-RELEVANT FINDINGS\n1) KI already has an SMS supplier: SMS Teknik AB. KI's staff page offers 'SMS Connect' for sending to 'study participants'. KI has a main account (no. 8337) with sub-accounts per department. The price list of 2024-04-08 gives 0.41 SEK per outgoing SMS in Sweden, 0 SEK incoming, 25 SEK/month for a virtual number and 69 SEK/month per sub-account. Delivery statuses, 2-way replies and an SMS Gateway API (HTTP/S, SMPP and others) exist. On the minus side: no public DPA or hosting information, and a data exposure on 2024-08-19 that was reported to IMY (per a customer). It claims ISO 27001 and 9001. With KI as controller, this is the obvious first question: does KI's existing agreement, including any PUB-avtal, cover API use by the processor Klara Psykiatri?\n2) Swedish public-sector precedents: Inera's SMS-tjänst (tender 2023020001) went to Generic Mobile Systems Sweden AB, and Region Västra Götaland uses LEKAB under a framework agreement. No Kammarkollegiet or Adda framework dedicated to SMS was found. The Kammarkollegiet 'Operatörstjänst för elektroniska meddelanden' framework is about e-invoicing messages (Qvalia), not SMS.\n3) Controller versus processor varies by provider. 46elks calls itself controller and says no DPA is needed. Sinch's DPA v8 makes Sinch an independent controller for SMS transmission. Telia Sverige's B2B policy makes Telia controller for communication data, and TellusTalk's PUB says telecom operators are controllers. LINK, Infobip, CM.com, Bird, GatewayAPI, iP.1 and TellusTalk offer standard Art. 28 processor DPAs. Switching providers therefore does not by itself settle the role question.\n4) RDR-21 pt 1 (no US-headquartered provider in any data path) must be checked at sub-processor level, not only at headquarters level. US-parent clouds appear in: Sinch (AWS, Google), LINK (AWS in older lists), GatewayAPI's standard setup (Google), Telia's SMS platform (AWS, Cisco/IMImobile) and Bird (US affiliates, Anthropic USA). iP.1's provider is unknown; its website runs on Azure. Providers that claim non-US hosting: 46elks (own servers in Sweden), LEKAB (Swedish data centres, self-claim), GatewayAPI 'EU setup' (Hetzner, Germany) and CM.com (own data centre in NL, per a third party). All of these claims are unverified. US-owned minority investors: Abry Partners in LINK (being sold down) and One Equity Partners in Infobip. Infobip also contracts via a UK entity.\n5) PTS: no public searchable register was found. PTS's consultation mailing list of 2026-05-13 (ref. 25-19114, fetched) includes 46elks AB, Sinch Sweden AB, Generic Mobile Systems Sweden AB, Infobip Limited UK, Telia Company AB, Tele2 Sverige AB, Telenor Sverige AB and Twilio Sweden AB. LINK, GatewayAPI, LEKAB, SMS Teknik, iP.1, Cellsynt, TellusTalk, CM.com, Bird and seven are not on it. Absence from the list does not prove a provider is unregistered.\n6) Indicative cost at about 28 SMS per participant per day, one part each: 46elks at 0.52 SEK gives about 14.6 SEK per participant-day (520 SEK per 1,000 SMS). SMS Teknik at KI's 0.41 SEK gives about 11.5 SEK (410 SEK per 1,000). Bird's 2024 claim of 0.21 SEK gives about 5.9 SEK. Sinch's price of about 0.60 SEK is Bird's claim, not Sinch's. The other providers do not publish Swedish prices.\n\nEXCLUDED UNDER RDR-21 pt 1 (US headquarters or US parent), noted but not scanned: Twilio (US; its Twilio Sweden AB is on the PTS list), Vonage (US headquarters, owned by Ericsson of Sweden; still excluded because headquarters is US), Plivo, Telnyx, Telesign, AWS End User Messaging/SNS and Azure Communication Services. Their US headquarters is general knowledge and was not re-verified in this scan. Not scanned: Messente (Estonia), SMSAPI (Poland, part of LINK), Esendex (UK), sms.to (Cyprus), smstools (Belgium), Teletopia (no results). The Telia/Tele2/Telenor entries are thin; Tele2 appears to sell only wholesale.\n\nOPEN ITEMS FOR A HUMAN (not done: no provider contact)\nQuestions to put to each shortlisted provider:\n- its role (processor or controller) for SMS content and for traffic data;\n- its full sub-processor list, with hosting regions;\n- whether message-body logging can be switched off;\n- its ISO 27001 certificate and scope;\n- its PTS registration;\n- Swedish inbound-number support through the API;\n- its Swedish price.\nFor KI: does an agreement with SMS Teknik exist, including a PUB-avtal, and how was it procured?"
+}

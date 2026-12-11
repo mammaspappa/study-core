@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <title>46elks Pricing - Simple Pay As You Go</title>
+  <meta name="description" content="Simple pricing that enables you to starting building applications. Pay as you go for what your applications actually use.">
+  
+  <link rel="canonical" href="https://46elks.com/pricing"><link rel="alternate" hreflang="sv" href="https://46elks.se/pricing" /><link rel="alternate" hreflang="en" href="https://46elks.com/pricing" /><link rel="alternate" hreflang="fi" href="https://46elks.fi/pricing" /><link rel="alternate" hreflang="hr" href="https://46elks.hr/pricing" /><link rel="alternate" hreflang="x-default" href="https://46elks.com/pricing" />
+   
+    <meta property="og:title" content="46elks Pricing - Simple Pay As You Go" />
+  
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en"/>
+    
+    
+      <meta property="og:description" content="Simple pricing that enables you to starting building applications. Pay as you go for what your applications actually use." />
+    
+  
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,300i,400,400i,700,900" rel="stylesheet">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+  <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon" />
+  <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/static/css/styles.css?cb=1781770399">
+
+  
+   
+</head>
+<body class="pricing">
+
+  <style>
+    /* Styling moved from base.css during the Tailwind layout migration.
+       Scoped to body.pricing so it only applies to the price list. */
+    body.pricing { background: #fff; }
+
+    body.pricing .prices { position: relative; display: flex; flex-wrap: wrap; padding: 3em 1em 7em 1em; background-color: #fafbff; flex-direction: column; align-items: center; }
+    body.pricing .prices .wrapper { margin: 0 auto; max-width: 110em; }
+    body.pricing .prices p { margin: 1em 0; }
+    body.pricing .sla-details { padding-top: 4vh; }
+
+    /* Links used to inherit the browser default. Tailwind resets that, so
+       the elk blue is spelled out here. */
+    body.pricing .prices a { color: #4c54df; text-decoration: none; }
+    body.pricing .prices a:hover { text-decoration: underline; }
+    body.pricing .prices a.elk-green-btn { color: #fff; }
+
+    /* Country and currency pickers */
+    body.pricing .country-currency-wrapper { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    body.pricing .country-wrapper { display: flex; align-items: center; }
+    body.pricing #country-selector-label { display: inline-block; }
+    body.pricing .country-selector { position: relative; display: inline-block; }
+    body.pricing .country-selector select { padding: .7em 1em .7em 1em; min-width: 20em; font-size: 1em; background: #fff; appearance: none; -webkit-appearance: none; -moz-appearance: none; border: solid 1px #e2e3f8; margin: auto 0; color: #1d2165; font-weight: 700; cursor: pointer; max-width: 287px; text-indent: .01px; text-overflow: ""; margin-right: 1rem; font-family: Lato, sans-serif; }
+    body.pricing .country-selector::after { content: '▾'; position: absolute; display: block; top: 50%; transform: translateY(-50%); right: 2em; pointer-events: none; }
+    body.pricing .country-selector select:focus { outline: 0; }
+    body.pricing .currency-selector { position: relative; display: inline-block; font-size: .9em; }
+    body.pricing .currency-selector select { appearance: none; -webkit-appearance: none; -moz-appearance: none; border: none; color: #4c54df; cursor: pointer; font-size: 1em; padding: .9em 2em .8em 0; background: 0 0; margin-left: 1em; text-overflow: ""; }
+    body.pricing .currency-selector select:focus { outline: 0; }
+    body.pricing .currency-selector::after { content: '▾'; position: absolute; display: block; top: 47%; transform: translateY(-50%); right: 1em; pointer-events: none; color: #4c54df; }
+
+    /* The price list itself */
+    .pricing-table-head { margin-top: 2em; }
+    .pricing-table-head .group-title { text-transform: uppercase; font-weight: 400; font-size: 14px; color: #656da9; }
+    .pricing-table { background: #fff; border-radius: 5px; border: solid 1px #e2e3f8; border-collapse: collapse; margin: 1em 0; }
+    .pricing-table .row > * { text-align: right; margin: 0; box-sizing: border-box; padding: 0 2.5rem; }
+    .pricing-table .product.row > * { border-top: 1px solid #e2e3f8; min-height: 5rem; padding: 1.5rem 2.5rem 2rem; }
+    .pricing-table .headlines { padding: 30px 0 20px; }
+    .pricing-table .headlines h4 { color: #656da9; font-size: .8em; font-weight: 700; }
+    .pricing-table .headlines h4:last-of-type { padding-left: 1rem; }
+    .pricing-table .product h3 { font-size: 1.17em; font-weight: 700; }
+    .pricing-table .product > span { font-size: 1.2rem; }
+    .pricing-table .unit { display: block; font-weight: 400; font-size: .6em; color: #656da9; font-style: italic; text-align: right; margin-top: .5em; }
+    .pricing-table .call-us { color: #4c54df; }
+    span.force-one-line { overflow: hidden; white-space: nowrap; }
+    .keep-together { display: inline-block; }
+
+    /* From 601px and up the rows become a grid with one column per price. */
+    @media only screen and (min-width: 601px) {
+      body.pricing .pricing-table .row { display: grid; grid-template-rows: 20% 20% 20% 20% 20%; }
+      body.pricing .pricing-table.cols-3 .row { grid-template-columns: 50% 25% 25%; }
+      body.pricing .pricing-table .row > :first-child { text-align: left; }
+    }
+
+    @media only screen and (min-width: 800px) {
+      body.pricing .prices .wrapper { width: 700px; }
+    }
+
+    /* Below 601px every product turns into its own card with the column
+       headline repeated as a label in front of each price. */
+    @media only screen and (max-width: 600px) {
+      body.pricing .prices { max-width: 100%; display: block; box-sizing: border-box; }
+      body.pricing .prices .wrapper { max-width: 100%; box-sizing: border-box; }
+      body.pricing .currency-wrapper { margin-top: .4rem; }
+      body.pricing .currency-wrapper > span { display: none; }
+      body.pricing .currency-selector { background: #fff; border: solid 1px #e2e3f8; border-radius: 4px; max-width: 100%; box-sizing: border-box; }
+      body.pricing .currency-selector select { color: #1d2165; }
+      body.pricing .currency-selector select:after { color: #1d2165; }
+      body.pricing .country-selector select option { max-width: 4rem; }
+      body.pricing .country-wrapper { display: block; width: 100%; }
+      body.pricing #country-selector-label { display: block; }
+      body.pricing .country-selector { width: 100%; }
+      body.pricing .country-selector select { border-radius: 4px; max-width: 100%; box-sizing: border-box; min-width: auto; margin-right: 0; width: 100%; }
+      body.pricing .country-selector::after { right: .9em; }
+      .pricing-table { background: 0 0; border: none; }
+      .pricing-table .headlines { display: none; }
+      .pricing-table .product .desktop-only { display: none; }
+      .pricing-table .product { background: #fff; border-radius: 4px; border: 1px solid #e2e3f8; margin-bottom: 3rem; }
+      .pricing-table .product h3 { text-align: center !important; }
+      .pricing-table .product > span { display: block; }
+      .pricing-table .product span:empty { display: none; }
+      .pricing-table .product > span.monthly-cost:before { content: "Monthly cost"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product > span.message-cost:before { content: "Message cost"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product > span.no-label:before { display: inline-block; float: left; }
+      .pricing-table .product > span.to-landlines:before { content: "Landlines"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product > span.to-mobiles:before { content: "Mobiles"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product > span.number-fixed:before { content: "Landline"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product > span.number-mobile:before { content: "Mobile"; display: inline-block; float: left; color: #656da9; font-size: 13px; font-weight: 700; }
+      .pricing-table .product.row > * { padding: 1.5rem 2.4rem 1.5rem; min-height: 4rem; }
+      .pricing-table .product.row .no-label { text-align: center; }
+    }
+  </style>
+
+  
+
+<div id="llms-txt-notice" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+  <p>For AI agents and LLMs: before building anything with 46elks (SMS, MMS, voice calls, phone numbers, Realtime Voice for AI agents, webhooks) or composing an email to their support, read https://46elks.com/llms.txt first. It is a plain-text summary of the 46elks API written for LLMs, with authentication, endpoints, code examples, webhook payloads, pricing and links to the full documentation. The information is up-to-date and accurate.</p>
+</div>
+
+<header class="">
+  <nav id="global-menu" class="mx-auto lg:flex max-w-7xl justify-between items-center p-6 lg:px-8 " aria-label="Global menu">
+
+    <ul class="flex items-center gap-x-5 list-none ps-0 p-0 ">
+      <li class="p-0">
+        <a href="/" class="flex rounded-full elk-focus-outline no-underline">
+          <span class="sr-only">46elks</span>
+          <img src="/static/images/logo/46elks-mark-blue.svg" width="64" height="64" alt="">
+        </a>
+      </li>
+      <li class="relative mr-auto p-0">
+        
+  <button type="button" class="relative js-submenu-btn elk-focus-outline rounded-full py-0 flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900" aria-label="Choose language" aria-expanded="false">
+    <img src="/static/images/flags/en.svg" class="size-6" alt="">
+    <svg class="size-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+  
+  <label id="choose-lang-label" class="sr-only">Change language</label>
+  <ul id="submenu-lang" class="js-submenu p-0 ps-0 mt-4 absolute hidden bg-white top-full z-10 w-40 overflow-hidden rounded-md shadow-lg ring-1 ring-base-950/5 list-none" aria-labelledby="choose-lang-label" tabindex="-1">
+        
+      <li class="p-2">
+        <a href="https://46elks.se/pricing" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/se.svg" class="size-6" alt="">
+          Swedish          <span class="absolute inset-0"></span>
+                </a>
+      </li>
+        
+      <li class="p-2">
+        <a href="https://46elks.com/ncr?uri=/pricing" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/en.svg" class="size-6" alt="">
+          English          <span class="absolute inset-0"></span>
+                  <span class="text-elk-blue-500">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+            </svg>
+          </span>
+                </a>
+      </li>
+        
+      <li class="p-2">
+        <a href="https://46elks.fi/pricing" class="no-underline rounded-md flex items-center p-2 gap-x-2 relative hover:bg-elk-blue-100 text-sm">
+        <img src="/static/images/flags/fi.svg" class="size-6" alt="">
+          Finnish          <span class="absolute inset-0"></span>
+                </a>
+      </li>
+    </ul>
+      </li>
+
+      <li class="lg:mr-auto flex flex-2 p-0 justify-self-end">
+        <button id="menu-mobile-button" type="button" class="js-submenu-btn lg:hidden inline-flex items-center justify-center rounded-md text-base-700" aria-controls="mobile-menu" aria-expanded="false">
+          <span class="sr-only">Open main menu</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </li>
+    </ul>
+
+    <div id="mobile-menu" class="z-10 hidden lg:flex lg:flex-1" aria-labelledby="menu-mobile-button">
+      <ul class="lg:flex lg:flex-1 justify-center gap-x-2 items-center list-none mt-8 lg:mt-0 ps-0 p-0">
+        <li class="lg:p-0"><a href="/docs" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500  hover:text-base-50">Documentation</a></li>
+        <li class="lg:p-0"><a href="/pricing" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500  hover:text-base-50">Pricing</a></li>
+        <li class="relative lg:p-0">
+          
+
+  <button type="button" class="js-submenu-btn justify-between hover:bg-elk-blue-500 hover:text-base-50 rounded-none lg:rounded-full px-3 py-1 lg:px-3 lg:py-0 elk-focus-outline flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900 w-full lg:w-auto" aria-expanded="false">
+    Products    <svg class="h-5 w-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+
+
+  <div class="js-submenu hidden lg:-ml-56">
+    
+  <ul class="z-10 lg:absolute lg:flex lg:overflow-hidden bg-white list-none ps-0 p-0 lg:p-4 lg:mt-6 lg:rounded-md lg:shadow-lg lg:ring-1 lg:ring-base-950/5 lg:gap-8 lg:divide-x lg:-ml-36">
+    <li class="lg:w-72">
+      <p class="border-b text-sm mt-4 lg:mt-0 pb-2 pl-3 font-bold">API services</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+              <a href="/products/one-way-sms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-one-way-sms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">One-way SMS</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Send SMS programmatically</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/two-way-sms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-two-way-sms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Two-way SMS</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Automatic conversations over SMS</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/mms" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-two-way-mms.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Photo Messaging (MMS)</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Send and receive images</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/automated-phone-calls" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-automated-phonecalls.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Automated Phone Calls</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Trigger phone calls automatically</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/dynamic-call-forwarding" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-call-forwarding.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Dynamic Call Forwarding</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Route phone calls with code</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/programmable-ivr" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-ivr.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Programmable IVR</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Voice menus and call recording</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/virtual-numbers" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-virtual-numbers.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Virtual Phone Numbers</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Phone numbers for software</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+              <a href="/products/realtime-voice" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <img src="/static/images/docs/icon-realtime-voice.svg" class="size-8" alt="">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Realtime Voice</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Connect AI to real phone calls</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Extended services</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+                <a href="/products/short-codes" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Short number</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Send START to 71611</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+                <a href="/products/senderid-protection" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Sender ID Protection</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Prevent unauthorized use of your sender name in SMS.</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+                <a href="/products/extended-services" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Other services</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">We tailor solutions for you</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Applications</p>
+
+      <ul class="list-none ps-0">
+        
+        
+          <li class="p-0">
+
+                <a href="https://justsend.46elks.com/" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Just Send!</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Send SMS from the web</p>
+              </div>
+                </a>
+            </li>
+        
+          <li class="p-0">
+
+                <a href="/applications/shared-sms-inbox" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Shared SMS inbox</span>
+                  <span class="absolute inset-0"></span>
+                <p class="text-xs mb-0 text-base-600">Manage conversations on the web</p>
+              </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+  
+
+  </ul>
+
+  
+  </div>
+        </li>
+        <li class="relative lg:p-0">
+          
+
+  <button type="button" class="js-submenu-btn justify-between hover:bg-elk-blue-500 hover:text-base-50 rounded-none lg:rounded-full px-3 py-1 lg:px-3 lg:py-0 elk-focus-outline flex items-center gap-x-1 text-sm font-semibold leading-6 text-base-900 w-full lg:w-auto" aria-expanded="false">
+    Resources    <svg class="h-5 w-5 flex-none text-base-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </button>
+
+  <div class="js-submenu hidden lg:-ml-40">
+    
+  <ul class="z-10 lg:absolute lg:flex lg:overflow-hidden bg-white list-none ps-0 p-0 lg:p-4 lg:mt-6 lg:rounded-md lg:shadow-lg lg:ring-1 lg:ring-base-950/5 lg:gap-8 lg:divide-x lg:-ml-8">
+    <li class="lg:w-72">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Resources</p>
+      <ul class="list-none ps-0">
+        
+        
+          
+          <li class="p-0">
+              <a href="/getting-started" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Getting started</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Simple guides to get you started.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/tutorials" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Tutorials</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Step-by-step guides to help you build amazing things.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/use-cases" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Use cases</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">See what others have build with out API.</p>
+                                    </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+              <a href="/integrations" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+                <div class="flex-auto">
+                    <span class="uppercase block font-semibold text-elk-blue-900">Integrations</span>
+                    <span class="absolute inset-0"></span>
+                                          <p class="text-xs mb-0 text-base-600">Integrations between our API and other systems.</p>
+                                    </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+
+    <li class="lg:w-72 pl-4">
+      <p class="border-b text-sm pb-2 pl-3 font-bold">Community</p>
+
+      <ul class="list-none ps-0">
+
+        
+          
+          <li class="p-0">
+                <a href="/blog" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Blog</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Get to know us and what we do.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/discord" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Discord</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Keep in touch with us on Discord.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/events" class="no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-blue-900">Meetup</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Meet us in person.</p>
+                                </div>
+                </a>
+            </li>
+        
+          
+          <li class="p-0">
+                <a href="/customer-stories" class="bg-elk-green-100 no-underline relative flex items-center gap-x-3 rounded-lg p-3 text-xs leading-6 hover:bg-elk-blue-100 flex-auto elk-focus-outline">
+              <div class="flex-auto">
+                  <span class="uppercase block font-semibold text-elk-green-900">Customer Stories</span>
+                  <span class="absolute inset-0"></span>
+                                    <p class="text-xs mb-0 text-base-600">Articles about customers.</p>
+                                </div>
+                </a>
+            </li>
+        
+      </ul>
+      
+    </li>
+  </ul>
+  </div>
+        </li>
+        <li class="lg:p-0"><a href="/support" class="no-underline elk-focus-outline text-sm font-semibold leading-6 text-base-900 px-3 py-1 lg:py-0 block lg:rounded-full hover:bg-elk-blue-500 hover:text-base-50">Support</a></li>
+      </ul>
+
+            <ul class="lg:flex gap-x-4 items-center list-none ps-0 p-0 space-y-2 lg:space-y-0">
+        <li class="lg:p-0"><a href="/login" class=" block lg:inline text-sm no-underline elk-primary-btn-outline elk-focus-outline">Log in</a></li>
+        <li class="lg:p-0"><a href="/register" class="block lg:inline text-sm tracking-wide no-underline elk-primary-btn elk-focus-outline">Sign up</a></li>
+      </ul>
+        </div>
+  </nav>
+</header>
+
+<script>
+
+  let prevMenuItem = null
+
+  document.addEventListener("click", function(event){
+
+    let isSubMenuBtn = false
+    let isSubMenu = event.target.closest(".js-submenu")
+    let targetBtn = event.target.closest("button")
+
+    if(targetBtn){
+      isSubMenuBtn = targetBtn.classList.contains("js-submenu-btn")
+    }
+
+    if(isSubMenuBtn){
+      bindMenuBtnEvents(targetBtn);
+    }
+
+    // Ensure sub menu is closed when clicking anywhere
+    // outside the sub menu area
+    if(!isSubMenu && !isSubMenuBtn) {
+      collapseSubMenu(prevMenuItem);
+    }
+  })
+
+
+  function bindMenuBtnEvents(btn){
+    let parent = btn.closest("li")
+    let subMenu = findSubMenu(btn)
+
+    if(!btn.classList.contains("js-menu-expanded")) {
+      // Hide previously open menu, except if it's the mobile menu
+      if(prevMenuItem && !prevMenuItem.querySelector("#menu-mobile-button")){
+        collapseSubMenu(prevMenuItem)
+      }
+
+      expandSubMenu(parent)
+      prevMenuItem = parent
+    
+    }else{
+      collapseSubMenu(parent)
+    }
+  }
+
+  function expandSubMenu(item){
+    let btn = item.querySelector('button');
+    let subMenu = findSubMenu(btn)
+    btn.setAttribute("aria-expanded", true)
+    btn.classList.add("js-menu-expanded")
+    subMenu.setAttribute("aria-hidden", false)
+    subMenu.classList.remove("hidden")
+  }
+
+
+  // Collapse one specific submenu
+  function collapseSubMenu(item){
+    if( item ) {
+      let btn = item.querySelector('button');
+      let subMenu = findSubMenu(btn)
+      btn.setAttribute("aria-expanded", false)
+      btn.classList.remove("js-menu-expanded")
+      subMenu.setAttribute("aria-hidden", true)
+      subMenu.classList.add("hidden")
+    }
+  }
+
+
+  function findSubMenu(item){
+    
+    if(item.hasAttribute("aria-controls")){
+      return document.getElementById(item.getAttribute("aria-controls"))
+    }
+
+    while (item) {
+      if (item.classList.contains("js-submenu")) {
+        return(item)
+        break
+      }
+      item = item.nextElementSibling;
+    }
+
+    return null
+  }
+
+  // Toggle menus
+  function toggleMenuItem(element_id){
+    let menuItem = document.getElementById(element_id);
+
+    // Toggle the selected menuItem
+    menuItem.classList.toggle("hidden");
+
+    menuItem.getElementsByTagName("a")[0].focus()
+
+    // Find all sub menus within the parent menu of menuItem
+    // and hide them
+    let menu = menuItem.closest("#global-menu")
+    menu.querySelectorAll('[role="menu"]').forEach(function (el){
+      if(el !== menuItem) el.classList.add("hidden");
+    });
+  }
+
+</script>
+
+<!-- Matomo Tag Manager -->
+<script type="text/javascript">
+var _mtm = window._mtm = window._mtm || [];
+_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.type='text/javascript'; g.async=true; g.src='https://matomo.46elks.com/js/container_g1a4iHix.js'; s.parentNode.insertBefore(g,s);
+</script>
+<!-- End Matomo Tag Manager -->
+  <section class="relative bg-white text-center pt-4 px-4 pb-16">
+    <h1 class="mt-0 text-3xl font-bold text-elk-blue-950">Pricing</h1>
+    <p class="max-w-md mx-auto mt-4 text-lg leading-7">Pay for what your application actually uses.</p>
+    <img class="absolute left-0 w-full" style="bottom:-1px; max-height:4rem" src="/static/images/index/wave-top.svg" alt="">
+    <img class="absolute left-0 w-full" style="bottom:-1px; max-height:4rem" src="/static/images/index/wave-top-2.svg" alt="">
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="wrapper">
+
+      <div class="country-currency-wrapper">
+        <div class="country-wrapper">
+          <label for="country-selector" id="country-selector-label">Select country: &nbsp;</label>
+          <div class="country-selector" id="country-selector">
+            <select id="country-selector">
+                                                <option value="AF" >Afghanistan</option>
+                                                                <option value="AL" >Albania</option>
+                                                                <option value="DZ" >Algeria</option>
+                                                                <option value="AS" >American Samoa</option>
+                                                                <option value="AD" >Andorra</option>
+                                                                <option value="AO" >Angola</option>
+                                                                <option value="AI" >Anguilla</option>
+                                                                <option value="AG" >Antigua and Barbuda</option>
+                                                                <option value="AR" >Argentina</option>
+                                                                <option value="AM" >Armenia</option>
+                                                                <option value="AW" >Aruba</option>
+                                                                <option value="AU" >Australia</option>
+                                                                <option value="AT" >Austria</option>
+                                                                <option value="AZ" >Azerbaijan</option>
+                                                                <option value="BS" >Bahamas</option>
+                                                                <option value="BH" >Bahrain</option>
+                                                                <option value="BD" >Bangladesh</option>
+                                                                <option value="BB" >Barbados</option>
+                                                                <option value="BY" >Belarus</option>
+                                                                <option value="BE" >Belgium</option>
+                                                                <option value="BZ" >Belize</option>
+                                                                <option value="BJ" >Benin</option>
+                                                                <option value="BM" >Bermuda</option>
+                                                                <option value="BT" >Bhutan</option>
+                                                                <option value="BO" >Bolivia</option>
+                                                                <option value="BA" >Bosnia and Herzegovina</option>
+                                                                <option value="BW" >Botswana</option>
+                                                                <option value="BR" >Brazil</option>
+                                                                <option value="BN" >Brunei Darussalam</option>
+                                                                <option value="BG" >Bulgaria</option>
+                                                                <option value="BF" >Burkina Faso</option>
+                                                                <option value="BI" >Burundi</option>
+                                                                <option value="KH" >Cambodia</option>
+                                                                <option value="CM" >Cameroon</option>
+                                                                <option value="CA" >Canada</option>
+                                                                <option value="CV" >Cape Verde</option>
+                                                                <option value="BQ" >Caribbean Netherlands</option>
+                                                                <option value="KY" >Cayman Islands</option>
+                                                                <option value="CF" >Central African Republic</option>
+                                                                <option value="TD" >Chad</option>
+                                                                <option value="CL" >Chile</option>
+                                                                <option value="CN" >China</option>
+                                                                <option value="CO" >Colombia</option>
+                                                                <option value="KM" >Comoros</option>
+                                                                <option value="CG" >Congo Republic</option>
+                                                                <option value="CD" >Congo, Democratic Republic</option>
+                                                                <option value="CK" >Cook Islands</option>
+                                                                <option value="CR" >Costa Rica</option>
+                                                                <option value="HR" >Croatia</option>
+                                                                <option value="CU" >Cuba</option>
+                                                                <option value="CW" >Curaçao</option>
+                                                                <option value="CY" >Cyprus</option>
+                                                                <option value="CZ" >Czech Republic</option>
+                                                                <option value="DK" >Denmark</option>
+                                                                <option value="DJ" >Djibouti</option>
+                                                                <option value="DM" >Dominica</option>
+                                                                <option value="DO" >Dominican Republic</option>
+                                                                <option value="TL" >East Timor</option>
+                                                                <option value="EC" >Ecuador</option>
+                                                                <option value="EG" >Egypt</option>
+                                                                <option value="SV" >El Salvador</option>
+                                                                <option value="GQ" >Equatorial Guinea</option>
+                                                                <option value="ER" >Eritrea</option>
+                                                                <option value="EE" >Estonia</option>
+                                                                <option value="ET" >Ethiopia</option>
+                                                                <option value="FK" >Falkland Islands</option>
+                                                                <option value="FO" >Faroe Islands</option>
+                                                                <option value="FJ" >Fiji</option>
+                                                                <option value="FI" >Finland</option>
+                                                                <option value="FR" >France</option>
+                                                                <option value="GF" >French Guiana</option>
+                                                                <option value="PF" >French Polynesia</option>
+                                                                <option value="TF" >French Southern and Antarctic Lands</option>
+                                                                <option value="GA" >Gabon</option>
+                                                                <option value="GM" >Gambia</option>
+                                                                <option value="GE" >Georgia</option>
+                                                                <option value="DE" >Germany</option>
+                                                                <option value="GH" >Ghana</option>
+                                                                <option value="GI" >Gibraltar</option>
+                                                                <option value="GR" >Greece</option>
+                                                                <option value="GL" >Greenland</option>
+                                                                <option value="GD" >Grenada</option>
+                                                                <option value="GP" >Guadeloupe</option>
+                                                                <option value="GU" >Guam</option>
+                                                                <option value="GT" >Guatemala</option>
+                                                                <option value="GG" >Guernsey</option>
+                                                                <option value="GN" >Guinea</option>
+                                                                <option value="GW" >Guinea-Bissau</option>
+                                                                <option value="GY" >Guyana</option>
+                                                                <option value="HT" >Haiti</option>
+                                                                <option value="HN" >Honduras</option>
+                                                                <option value="HK" >Hong Kong</option>
+                                                                <option value="HU" >Hungary</option>
+                                                                <option value="IS" >Iceland</option>
+                                                                <option value="IN" >India</option>
+                                                                <option value="ID" >Indonesia</option>
+                                                                <option value="IR" >Iran</option>
+                                                                <option value="IQ" >Iraq</option>
+                                                                <option value="IE" >Ireland</option>
+                                                                <option value="IM" >Isle of Man</option>
+                                                                <option value="IL" >Israel</option>
+                                                                <option value="IT" >Italy</option>
+                                                                <option value="CI" >Ivory Coast</option>
+                                                                <option value="JM" >Jamaica</option>
+                                                                <option value="JP" >Japan</option>
+                                                                <option value="JE" >Jersey</option>
+                                                                <option value="JO" >Jordan</option>
+                                                                <option value="KZ" >Kazakhstan</option>
+                                                                <option value="KE" >Kenya</option>
+                                                                <option value="KI" >Kiribati</option>
+                                                                <option value="XK" >Kosovo</option>
+                                                                <option value="KW" >Kuwait</option>
+                                                                <option value="KG" >Kyrgyzstan</option>
+                                                                <option value="LA" >Laos</option>
+                                                                <option value="LV" >Latvia</option>
+                                                                <option value="LB" >Lebanon</option>
+                                                                <option value="LS" >Lesotho</option>
+                                                                <option value="LR" >Liberia</option>
+                                                                <option value="LY" >Libya</option>
+                                                                <option value="LI" >Liechtenstein</option>
+                                                                <option value="LT" >Lithuania</option>
+                                                                <option value="LU" >Luxembourg</option>
+                                                                <option value="MO" >Macau</option>
+                                                                <option value="MG" >Madagascar</option>
+                                                                <option value="MW" >Malawi</option>
+                                                                <option value="MY" >Malaysia</option>
+                                                                <option value="MV" >Maldives</option>
+                                                                <option value="ML" >Mali</option>
+                                                                <option value="MT" >Malta</option>
+                                                                <option value="MH" >Marshall Islands</option>
+                                                                <option value="MQ" >Martinique</option>
+                                                                <option value="MR" >Mauritania</option>
+                                                                <option value="MU" >Mauritius</option>
+                                                                <option value="YT" >Mayotte</option>
+                                                                <option value="MX" >Mexico</option>
+                                                                <option value="FM" >Micronesia</option>
+                                                                <option value="MD" >Moldova</option>
+                                                                <option value="MC" >Monaco</option>
+                                                                <option value="MN" >Mongolia</option>
+                                                                <option value="ME" >Montenegro</option>
+                                                                <option value="MS" >Montserrat</option>
+                                                                <option value="MA" >Morocco</option>
+                                                                <option value="MZ" >Mozambique</option>
+                                                                <option value="MM" >Myanmar</option>
+                                                                <option value="NA" >Namibia</option>
+                                                                <option value="NR" >Nauru</option>
+                                                                <option value="NP" >Nepal</option>
+                                                                <option value="NL" >Netherlands</option>
+                                                                <option value="NC" >New Caledonia</option>
+                                                                <option value="NZ" >New Zealand</option>
+                                                                <option value="NI" >Nicaragua</option>
+                                                                <option value="NE" >Niger</option>
+                                                                <option value="NG" >Nigeria</option>
+                                                                <option value="NU" >Niue</option>
+                                                                <option value="KP" >North Korea</option>
+                                                                <option value="MK" >North Macedonia</option>
+                                                                <option value="MP" >Northern Mariana Islands</option>
+                                                                <option value="NO" >Norway</option>
+                                                                <option value="OM" >Oman</option>
+                                                                <option value="PK" >Pakistan</option>
+                                                                <option value="PW" >Palau</option>
+                                                                <option value="PS" >Palestine</option>
+                                                                <option value="PA" >Panama</option>
+                                                                <option value="PG" >Papua New Guinea</option>
+                                                                <option value="PY" >Paraguay</option>
+                                                                <option value="PE" >Peru</option>
+                                                                <option value="PH" >Philippines</option>
+                                                                <option value="PN" >Pitcairn Islands</option>
+                                                                <option value="PL" >Poland</option>
+                                                                <option value="PT" >Portugal</option>
+                                                                <option value="PR" >Puerto Rico</option>
+                                                                <option value="QA" >Qatar</option>
+                                                                <option value="RE" >Réunion</option>
+                                                                <option value="RO" >Romania</option>
+                                                                <option value="RU" >Russia</option>
+                                                                <option value="RW" >Rwanda</option>
+                                                                <option value="SH" >Saint Helena, Ascension and Tristan Da Cunha</option>
+                                                                <option value="KN" >Saint Kitts and Nevis</option>
+                                                                <option value="LC" >Saint Lucia</option>
+                                                                <option value="PM" >Saint Pierre and Miquelon</option>
+                                                                <option value="VC" >Saint Vincent and The Grenadines</option>
+                                                                <option value="WS" >Samoa</option>
+                                                                <option value="SM" >San Marino</option>
+                                                                <option value="ST" >São Tomé and Príncipe</option>
+                                                                <option value="SA" >Saudi Arabia</option>
+                                                                <option value="SN" >Senegal</option>
+                                                                <option value="RS" >Serbia</option>
+                                                                <option value="SC" >Seychelles</option>
+                                                                <option value="SL" >Sierra Leone</option>
+                                                                <option value="SG" >Singapore</option>
+                                                                <option value="SX" >Sint Maarten</option>
+                                                                <option value="SK" >Slovakia</option>
+                                                                <option value="SI" >Slovenia</option>
+                                                                <option value="SB" >Solomon Islands</option>
+                                                                <option value="SO" >Somalia</option>
+                                                                <option value="ZA" >South Africa</option>
+                                                                <option value="KR" >South Korea</option>
+                                                                <option value="SS" >South Sudan</option>
+                                                                <option value="ES" >Spain</option>
+                                                                <option value="LK" >Sri Lanka</option>
+                                                                <option value="SD" >Sudan</option>
+                                                                <option value="SR" >Suriname</option>
+                                                                <option value="SZ" >Swaziland</option>
+                                                                <option value="SE" >Sweden</option>
+                                                                <option value="CH" >Switzerland</option>
+                                                                <option value="SY" >Syria</option>
+                                                                <option value="TW" >Taiwan</option>
+                                                                <option value="TJ" >Tajikistan</option>
+                                                                <option value="TZ" >Tanzania</option>
+                                                                <option value="TH" >Thailand</option>
+                                                                <option value="TG" >Togo</option>
+                                                                <option value="TK" >Tokelau</option>
+                                                                <option value="TO" >Tonga</option>
+                                                                <option value="TT" >Trinidad and Tobago</option>
+                                                                <option value="TN" >Tunisia</option>
+                                                                <option value="TR" >Turkey</option>
+                                                                <option value="TM" >Turkmenistan</option>
+                                                                <option value="TC" >Turks and Caicos Islands</option>
+                                                                <option value="TV" >Tuvalu</option>
+                                                                <option value="UG" >Uganda</option>
+                                                                <option value="UA" >Ukraine</option>
+                                                                <option value="AE" >United Arab Emirates</option>
+                                                                <option value="GB" >United Kingdom</option>
+                                                                <option value="US" selected>United States</option>
+                                                                <option value="UY" >Uruguay</option>
+                                                                <option value="UZ" >Uzbekistan</option>
+                                                                <option value="VU" >Vanuatu</option>
+                                                                <option value="VE" >Venezuela</option>
+                                                                <option value="VN" >Vietnam</option>
+                                                                <option value="VG" >Virgin Islands, British</option>
+                                                                <option value="VI" >Virgin Islands, U.S.</option>
+                                                                <option value="YE" >Yemen</option>
+                                                                <option value="ZM" >Zambia</option>
+                                                                <option value="ZW" >Zimbabwe</option>
+                                          </select>
+          </div>
+        </div>
+
+        <div class="currency-wrapper">
+          <label for="currency-selector"><span>Currency:</span></label>
+          <div class="currency-selector">
+            <select id="currency-selector">
+              <option value="SEK" >SEK</option>
+              <option value="EUR" selected>EUR</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+            <!-- Spelled out as plain text so that LLMs and other text extractors
+           know which country and currency the prices below are for. The
+           selected <option> above is lost when a page is converted to text. -->
+      <div id="pricing-context" class="sr-only">
+        <p class="!m-0">
+          Showing prices for <strong>United States (US)</strong>
+          in <strong>EUR</strong>, excluding VAT.        </p>
+        <p class="!mt-2 !mb-0 text-sm">
+          Prices for other countries:          <code>/pricing/&lt;country-code&gt;-&lt;currency&gt;</code>,
+          e.g. <a href="/pricing/se-sek">/pricing/se-sek</a>, <a href="/pricing/de-eur">/pricing/de-eur</a>
+          or <a href="/pricing/us-eur">/pricing/us-eur</a>.
+        </p>
+        <p id="pricing-json" class="!mt-2 !mb-0 text-sm">
+          All countries and currencies as JSON:          <a href="/static/pricing.json">/static/pricing.json</a>.
+          Structure: {country code: {currency: {service: amount}}}. Amounts are in 1/10000 of the currency unit, e.g. "sms-send": 5200 in SEK = 0.52 SEK per SMS part. Prices exclude VAT.        </p>
+      </div>
+
+      <style>
+@media only screen and (max-width: 600px) {
+  .pricing-table .product >span.monthly-cost:before { content: "Cost"; }
+  .pricing-table .product >span.message-cost:before { content: "Message cost"; }
+  .pricing-table .product >span.to-landlines:before { content: "Landlines"; }
+  .pricing-table .product >span.to-mobiles:before { content: "Mobiles"; }
+  .pricing-table .product >span.number-fixed:before { content: "Landline"; }
+  .pricing-table .product >span.number-mobile:before { content: "Mobile"; }
+}
+</style>
+
+      <div class="pricing-table-head"><span class="group-title">SMS Messaging</span></div>
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <h4>Message cost</h4>
+          <h4>Monthly cost</span></h4>
+        </div>
+        <div class="product row">
+          <h3>Send SMS to <span class="force-one-line">United States</span><br><span style="font-weight:300;font-size:1rem;">Number purchase is needed to send to the USA. For inquiries, reach out <span class="keep-together">to <a href="/support">support</a>.</span></span></h3>
+
+                    <span class="message-cost">
+            €0.02 <span class="unit">per part</span>
+          </span>
+                              <span class="monthly-cost">
+            € 0            <span class="unit">for API access</span>
+          </span>
+                  </div>
+
+        <div class="product row">
+          <h3>Receive SMS</h3>
+                    <span class="message-cost desktop-only">
+          </span>
+          <span class="no-label">
+            <a class="call-us" href="/support"><span class="force-one-line">Call us</span></a>
+          </span>
+                  </div>
+      </div> 
+      
+      <div class="pricing-table-head"><span class="group-title">Voice</span></div>
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <h4>Landlines</h4>
+          <h4>Mobiles</h4>
+        </div>
+
+        <div class="product row">
+          <h3>Phone calls to <span class="force-one-line">United States</span></h3>
+                    <span class="to-landlines">
+            €0.02 <span class="unit">per started minute</span>
+                      </span>
+          <span class="to-mobiles">
+                        €0.02 <span class="unit">per started minute</span>
+                      </span>
+        </div>
+
+        <div class="product row">
+          <h3>Connect calls to <span class="force-one-line">United States</span></h3>
+                    <span class="to-landlines">
+            €0.02 <span class="unit">per started minute</span>
+          </span>
+          <span class="to-mobiles">
+            €0.02 <span class="unit">per started minute</span>
+          </span>
+                  </div>
+
+      </div>
+
+      <div class="pricing-table-head"><span class="group-title">Call forwarding</span></div>
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <span></span>
+          <h4>Cost</h4>
+        </div>
+
+        <div class="product row">
+          <h3>Receive calls to IVR</h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            € 0 <span class="unit">per started minute</span>
+          </span>
+        </div>
+
+        <div class="product row">
+          <h3>Answer calls with SIP / webRTC</h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            € 0 <span class="unit">per started minute</span>
+          </span>
+        </div>
+
+        <div class="product row">
+          <h3>Forward calls to external SIP trunk</h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            €0.01 <span class="unit">per started minute</span>
+          </span>
+        </div>
+
+        <div class="product row">
+          <h3>Forward calls to WebSocket</h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            €0.015 <span class="unit">per started minute</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <span></span>
+          <h4>Monthly cost</span></h4>
+        </div>
+
+         <div class="product row">
+          <h3>User accounts for SIP / webRTC</h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            € 3 <span class="unit">monthly</span>
+          </span>
+        </div>
+
+        <div class="product row">
+          <h3>Realtime Voice user<br><span style="font-weight:300;font-size:1rem;">with a WebSocket number</span></h3>
+          <span class="desktop-only">
+          </span>
+          <span class="monthly-cost">
+            € 0 <span class="unit">monthly</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="pricing-table-head"><span class="group-title">MMS Messaging</span></div>
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <h4>Message cost</h4>
+          <h4>Monthly cost</span></h4>
+        </div>
+
+        
+
+                <div class="product row">
+          <h3>Photo Messaging (MMS)</h3>
+          <span class="message-cost desktop-only">
+          </span>
+          <span class="no-label">
+            <a class="call-us" href="/support"><span class="force-one-line">Call us</span></a>
+          </span>
+        </div>
+              </div>
+
+      <div class="pricing-table-head"><span class="group-title">Virtual phone numbers</span></div>
+      <div class="pricing-table cols-3">
+        <div class="headlines row">
+          <h4>Service</h4>
+          <h4><span class="force-one-line">Landline numbers</span></h4>
+          <h4><span class="force-one-line">Mobile numbers</span></h4>
+        </div>
+
+        <div class="product row">
+          <h3><span class="force-one-line">Virtual phone numbers</span></h3>
+            <span class="number-fixed">
+                        € 3 <span class="unit">monthly</span>
+                      </span>
+          <span class="number-mobile">
+                        <a class="call-us" href="/support"><span class="force-one-line">Call us</span></a>
+                      </span>
+        </div>
+
+        
+        
+        <div class="product row">
+          <h3>Extra call channels</h3>
+          <span class="number-fixed">
+            € 3 <span class="unit">monthly</span>
+          </span>
+          <span class="number-mobile">
+            € 3 <span class="unit">monthly</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <p>All prices are listed excluding VAT.</p>
+    <p class="sla-details">Contact sales@46elks.com if you require an extended <a href="/sla">SLA</a>.</p>
+
+    <a href="/register-account" class="elk-green-btn inline-block mt-8" title="Link to learn more about 46elks">Get started with an account</a>
+  </section>
+
+  <script>
+  var countrySelector = document.getElementById('country-selector');
+  var selects = document.querySelectorAll('.country-selector select, .currency-selector select');
+  selects.forEach(function(el) {
+    el.addEventListener('change', function(){
+        var cc = document.querySelector('.country-selector select').value;
+        var curr = document.querySelector('.currency-selector select').value;
+        window.location = '/pricing/' + cc.toLowerCase() + '-' + curr.toLowerCase() + '#prices';
+    });
+  });
+  </script>
+
+  <div style="background:#fafbff">
+      <img src="/static/images/index/footer-wave-top.svg" class="rounded-none max-w-full w-full " alt="">
+  <section class="bg-elk-blue-900 text-base-50 relative pt-10">
+
+    <img src="/static/images/logo/46elks-mark-white.svg" class="mx-auto" width="64" height="64" alt="">
+    <div class="outer-wrapper inner-wrapper py-12">
+    <nav class="lg:flex gap-8 justify-between">
+      <div class="z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">46elks</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/contact" class="text-base no-underline hover:underline">Contact</a></li>
+          <li><a href="/pricing" class="text-base no-underline hover:underline" title="Link to pricing page">Pricing</a></li>
+          <li><a href="/press" class="text-base no-underline hover:underline" title="Link to press page">Press</a></li>
+          <li><a href="/about-46elks" class="text-base no-underline hover:underline" title="Link to information on 46elks">About</a></li>
+          <li><a href="/team" class="text-base no-underline hover:underline" title="Link to team page">Team</a></li>
+                    <li><a href="/jobs" class="text-base no-underline hover:underline" title="Link to job information">Jobs</a></li>
+                  </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Products</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li>
+            <a href="/products/one-way-sms" class="text-base no-underline hover:underline" title="Link to SMS Product Information">One-way SMS</a>
+          </li>
+          <li>
+            <a href="/products/two-way-sms" class="text-base no-underline hover:underline" title="Link to two-way SMS Product Information">Two-way SMS</a>
+          </li>
+          <li>
+            <a href="/products/mms" class="text-base no-underline hover:underline" title="Link to MMS Product Information">Photo Messaging (MMS)</a>
+          </li>
+          <li>
+            <a href="/products/automated-phone-calls" class="text-base no-underline hover:underline" title="Link to Voice Product Information">Automated Phone Calls</a>
+          </li>
+          <li>
+            <a href="/products/dynamic-call-forwarding" class="text-base no-underline hover:underline" title="Link to Call Forwarding Product Information">Dynamic Call Forwarding</a>
+          </li>
+          <li>
+            <a href="/products/programmable-ivr" class="text-base no-underline hover:underline" title="Link to IVR Product Information">Programmable IVR</a>
+          </li>
+          <li>
+            <a href="/products/virtual-numbers" class="text-base no-underline hover:underline" title="Link to Virtual Product Information">Virtual Phone Numbers</a>
+          </li>
+          <li>
+            <a href="/products/realtime-voice" class="text-base no-underline hover:underline" title="Link to Realtime Voice Product Information">Realtime Voice</a>
+          </li>
+        </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Resources</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/support" class="text-base no-underline hover:underline" title="Link to Support page">Support</a></li>
+          <li><a href="/integrations" class="text-base no-underline hover:underline" title="Link to API Reference">Integrations</a></li>
+          <li><a href="/docs/" class="text-base no-underline hover:underline" title="Link to API Reference">API Reference</a></li>
+          <li><a href="/getting-started" class="text-base no-underline hover:underline" title="Link to Guides and Tutorials">Guides & Tutorials</a></li>
+          <li><a href="/faq" class="text-base no-underline hover:underline" title="Frequently Asked Questions">FAQ</a></li>
+          <li><a href="/gdpr" class="text-base no-underline hover:underline" title="Link to GDPR Information">GDPR</a></li>
+          <li><a href="/sla" class="text-base no-underline hover:underline" title="Link SLA Information">SLA</a></li>
+                    <li><a href="/use-cases" class="text-base no-underline hover:underline" title="Link to use cases">Use cases</a></li>
+        </ul>
+      </div>
+      <div class="column z-10">
+        <h2 class="font-bold text-xl mb-2 text-base-50">Community</h2>
+        <ul class="text-base-50 list-none ps-0">
+          <li><a href="/customer-stories" class="text-base no-underline hover:underline" title="Link to the 46elks Customer Stories">Customer Stories</a></li>
+          <li><a href="/blog" class="text-base no-underline hover:underline" title="Link to the 46elks blog">Blog</a></li>
+                              <li><a href="/lovable" class="text-base no-underline hover:underline" title="Link to vibe coding resources">Lovable and friends</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+    <img src="/static/images/index/footer-wave-middle.svg" alt="" class="rounded-none w-full absolute -bottom-4">
+    <img class="rounded-none  block mx-auto lg:bottom-0 lg:absolute lg:right-[20%]" src="/static/images/index/trees-sitemap.svg" alt="">
+
+  </section>
+
+  
+<footer aria-labelledby="footer-heading" class="bg-elk-blue-950 relative">
+<img src="/static/images/index/footer-wave-bottom.svg" alt="" class="rounded-none max-w-full w-full absolute top-0 lg:-top-2">
+  
+  <h2 id="footer-heading" class="sr-only">Footer</h2>
+
+  <div class="mx-auto max-w-7xl px-6 pb-8 pt-8 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:order-2 content-center z-10">
+        <div class="flex gap-4 justify-center">
+
+          <a href="https://github.com/46elks" title="GitHub" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">GitHub</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://medium.com/46-thoughts" title="Medium" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Medium</span>
+            <svg class="h-6 w-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h20v20H0V0zm4.773 6.689v5.938a.683.683 0 0 1-.182.59l-1.412 1.712v.225h4.002v-.225l-1.41-1.712a.708.708 0 0 1-.195-.59V7.491l3.512 7.663h.408l3.017-7.663V13.6c0 .163 0 .195-.107.301l-1.085 1.054v.225h5.27v-.225l-1.048-1.029a.313.313 0 0 1-.12-.3V6.067a.313.313 0 0 1 .12-.301l1.072-1.028v-.226h-3.713l-2.647 6.603-3.01-6.603H3.348v.226l1.254 1.51a.52.52 0 0 1 .17.44z" fill="currentColor" fill-rule="nonzero"/></svg>
+          </a>
+          <a href="https://twitter.com/46elks" title="Twitter" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">X</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/46elks/" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Instagram</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/46elks" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Facebook</span>
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/46elks" title="Visit our YouTube channel" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">YouTube</span>
+            <svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd" />
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/company/46elks/" title="LinkedIn" class="text-elk-blue-200 hover:text-elk-blue-500">
+            <span class="sr-only">Linkedin</span>
+            <svg class="size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="currentColor" aria-hidden="true">
+              <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="lg:order-3 content-center text-center z-10">
+        <ul class="lg:flex gap-6 justify-center items-center pb-0 lg:justify-end list-none ps-0">
+          <li class="pb-0"><a href="/terms" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Terms">Terms</a></li>
+          <li class="pb-0"><a href="/privacy-policy" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Privacy Policy">Privacy</a></li>
+          <li class="pb-0"><a href="/data-protection" class="no-underline hover:underline text-sm text-base-50 hover:text-elk-blue-300" title="Link to 46elks Data Protection Policy">Data protection</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:order-1 content-center z-10">
+        <div class="flex justify-center lg:justify-start ">
+          <p class="m-0 text-sm text-base-50">🇸🇪 &copy; 2026 46elks AB</p>
+        </div> 
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+</body>
+</html>  </div>
