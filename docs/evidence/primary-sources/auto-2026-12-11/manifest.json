@@ -1,6 +1,6 @@
 {
  "fetched": "2026-12-11",
- "by": "Claude Code workflow agents through the session proxy (runs wf_92ba42fc-c02 and wf_ac92b22b-a22)",
+ "by": "Claude Code workflow agents through the session proxy (runs wf_92ba42fc-c02 and wf_ac92b22b-a22); two ki-research-data pages (servrar-och-lagring, sv and en) added later the same day from the main session",
  "files": [
   {
    "group": "cessda",
@@ -1483,6 +1483,80 @@
     {
      "topic": "cost",
      "text": "Från den 1 januari 2027 är kostnaden 800 SEK/TB/år"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-servrar-och-lagring.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/it-och-telefoni/bestall-it-och-telefonitjanster/servrar-och-lagring",
+   "title": "Servrar och lagring",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-12-08",
+   "sha256": "a3a989c59cb641f39ee844230ffae3735dc18828ee1b5a9a58c57bb9288c9d81",
+   "summary": "The IT department's (ITA) page on its server and storage services, their uses and costs: Virtuell server PaaS, SciShare, GPU-server, Colocation (with its villkor), Central lagring (P:, L:), S3-lagring, Single site S3 and Managed File Transfer. It is a service catalogue: it does not call itself a list of systems approved for research data, and it says nothing about object lock or WORM retention for S3 (versionshantering only). Fetched later on 2026-12-11 from the main session (curl through the session proxy) at the owner's request (\"Get the Servrar och lagring page\"), to close review finding L-14.",
+   "quotes": [
+    {
+     "topic": "scope of the page",
+     "text": "På den här sidan kan du läsa mer om IT-avdelningens olika tjänster för servrar och lagring, dess olika användningsområden och kostnader."
+    },
+    {
+     "topic": "PaaS backup",
+     "text": "Backup av virtuella servern ingår och sker med snapshots. Backupen sker en gång per dygn och sparas i 30 dagar."
+    },
+    {
+     "topic": "PaaS responsibility",
+     "text": "Applikationsinstallation, drift eller support sköts inte av IT-avdelningen. Beställaren ansvarar för alla tjänster och applikationer som installeras på servern, inklusive uppdatering av dessa."
+    },
+    {
+     "topic": "PaaS administration",
+     "text": "Administration av servern måste ske från KI-nätverk eller via VPN. Externa parter som behöver administrera servern behöver beställa ett supportkonsultkonto."
+    },
+    {
+     "topic": "PaaS security rules",
+     "text": "I beställarens ansvar ingår att uppfylla KI:s och IT-avdelningens policies/regler/riktlinjer för IT-säkerhet."
+    },
+    {
+     "topic": "Colocation not for research data",
+     "text": "3.6 Tjänsten omfattar inte plats i serverrack för lagring av forskardata. För detta ska centrala lagringstjänster utnyttjas."
+    },
+    {
+     "topic": "S3 versioning",
+     "text": "Du kan aktivera versionshantering där varje version skapar en ny kopia av filen. Du betalar då för det lagringsutrymme kopiorna kräver."
+    },
+    {
+     "topic": "S3 redundancy",
+     "text": "Lagringen i S3 har geografisk redundans, genom spegling mellan två datahallar."
+    },
+    {
+     "topic": "Single site S3",
+     "text": "Single Site har INTE backup av data, det finns bara en kopia."
+    },
+    {
+     "topic": "PaaS price",
+     "text": "Löpande kostnad: 6000 SEK/år."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/en-servers-and-storage.html",
+   "url": "https://staff.ki.se/tools-and-support/it-and-telephony/order-it-and-telephony-services/servers-and-storage",
+   "title": "Servers and storage",
+   "language": "en",
+   "versionOrDate": "Page updated: 08-12-2026",
+   "sha256": "3311cbf5561d50b8cb7513fa2ca9ee5814af27ba8262bdafb3b7939f08b72a93",
+   "summary": "English version of the same page (linked from it as hreflang en). Same services and terms; the Swedish page is the one cited. Fetched later on 2026-12-11 from the main session (curl through the session proxy) at the owner's request (\"Get the Servrar och lagring page\"), to close review finding L-14.",
+   "quotes": [
+    {
+     "topic": "PaaS backup",
+     "text": "The virtual server service includes snapshot backup. A snapshot backup is created once a day and saved for 30 days."
+    },
+    {
+     "topic": "PaaS responsibility",
+     "text": "The IT Office does not provide application installation, operation or support services. The client is responsible for all services and applications installed on the server, including updates to these."
     }
    ],
    "alsoFetchedFrom": []
