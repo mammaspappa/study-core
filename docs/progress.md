@@ -156,6 +156,17 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Sources fetched for the KI re-base (network widened at the owner's request).** The owner added dmeg.cessda.eu, ki.se, staff.ki.se, medarbetare.ki.se, 46elks.com, kammarkollegiet.se and afaforsakring.se to the environment, and workflow agents fetched the sources. 103 files are filed in `evidence/primary-sources/auto-2026-12-11/` with URL, date, SHA-256 and verified quotes (MANIFEST.md, manifest.json). Their source-register rows are added in the KI re-base. Findings that change the plan:
+  - **KI's records management plan.** KI's dokumenthanteringsplan is public: v1.11, Dnr 1-1132/2024, decided 2024-12-12. Research is Verksamhetsområde 4, process 4.4, and its gallring rows cite RA-FS 1999:1. This answers much of what the brief had left to KI's arkivansvarig.
+  - **KI's approved storage systems** are listed on the page "Lagra och dela filer". Whether a processor-hosted study system can be approved is still a question for KI.
+  - **KI's DMP tool** is DMPonline at dmp.ki.se, reviewed by the Research Data Office.
+  - **KI's own instructions are on file:** the DPIA instructions (Anvisningar för konsekvensbedömning avseende dataskydd, 1-282/2022), the instructions for information to the data subject, the instructions for registering a processing (the form questions, and the list of KI's common systems), Informationssäkerhetspolicy 1-227/2021, Anvisningar om informationssäkerhet 1-143/2025, Integritetsskyddspolicy 1-465/2018, and the Swedish original of the research-data guidelines 1-20/2021.
+  - **46elks** publicly calls itself a data controller as a telecom operator (ePrivacy, LEK, GDPR Art. 95). It says no separate processor agreement is needed and publishes none. Its llms.txt says a signed DPA is available on request. Traffic data are kept 60 days (LEK/PTS); customer history is kept 90 days by default and can be shortened or switched off; hot logs are kept 14 days; servers are its own, in Sweden. This changes H5 and letter A: the processor-role question becomes "controller as operator, or a DPA on request".
+  - **Research-participant insurance.** Kammarkollegiet's cover for non-employee research participants at a state authority is *Särskilt personskadeskydd* (terms 2025), which KI takes out itself (JF-11).
+  - **Afa.** The public pages for grant holders (reporting and follow-up, personal data for researchers) are on file. The decision letter and its terms still have to come from the owner.
+  - **Statutes now on file** from riksdagen open data: BrB 24:4, FL 16 §, KL 6:28, patientskadelagen, lag (2019:504) om ansvar för god forskningssed (a base act, not an amendment) and högskoleförordningen.
+  - **CESSDA DMEG.** It is on file (CC BY-SA 4.0), as general DMP guidance.
+
 - 2026-12-11 — **KI sources filed (input to the KI re-base).** The owner supplied two documents. They are filed in `evidence/primary-sources/manual/` with SHA-256 and registered as SRC-GUIDE-24 and SRC-GUIDE-25 (EXT; matrix v0.9, checklist v0.4):
   - KI's *Guidelines for research documentation and data management* (1-20/2021, English translation; the Swedish version prevails);
   - SND's *Checklist for Data Management Plans* v13, to which KI's Research Data Office refers.
