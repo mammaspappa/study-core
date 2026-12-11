@@ -1,0 +1,198 @@
+[
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| GB-15 | Ägarens eventuella bolag, förhållande till Klara Psykiatri AB, avtalskedja, licens och jävsdeklarationer | ÄG-01 | P-09, P-10, P-11, J-19 | Ägaren, Klara, forskningshuvudmannen | G0 |",
+  "newText": "| GB-15 | Ägarens eventuella bolag, förhållande till Klara Psykiatri AB, avtalskedja, licens och jävsdeklarationer | ÄG-01 | P-09, P-10, P-11, J-19 | Ägaren, Klara, forskningshuvudmannen | G0 (avtalskedja och jävsdeklarationer); G3, före biträdesavtalet (licens) |",
+  "findingId": "C1-01",
+  "note": "Cut 17 moves the code licence to G3 (criterion 11, ÄG-01, §7 Q-21); GB-15 still put the licence at G0. Cell worded as the §7 Q-21 row. (Verifier: wording aligned with Q-21 row.)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "ÄG-01 … ÄG-03, KP-01 … KP-07",
+  "newText": "ÄG-01 … ÄG-03 (ÄG-01 utom licensen), KP-01 … KP-07",
+  "findingId": "C1-01",
+  "note": "§B G0 line: the licence part of ÄG-01 is due at G3 (cut 17)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Q-21, Q-22, Q-23 (principer)",
+  "newText": "Q-21 (avtalskedja och jäv), Q-22, Q-23 (principer)",
+  "findingId": "C1-01",
+  "note": "§B G0 line: only the contracting chain and COI part of Q-21 is a G0 item (cut 17)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **G3:** PU-03 (46elks roll och avtal),",
+  "newText": "- **G3:** ÄG-01 (licensen till koden, undertecknad innan biträdesavtalet undertecknas; förenkling 17), PU-03 (46elks roll och avtal),",
+  "findingId": "C1-01",
+  "note": "§B G3 line gains the licence (cut 17; plan §6 G3 row)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Q-17 d, Q-23 (namn)",
+  "newText": "Q-17 d, Q-21 (licensen), Q-23 (namn)",
+  "findingId": "C1-01",
+  "note": "§B G3 line: Q-21 licence part (cut 17; plan §15 Q-21 due cell)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Fälten GB-14, GB-16, GB-19, GB-22 och GB-32, nytt fält GB-42 och §B.",
+  "newText": "Fälten GB-14, GB-15, GB-16, GB-19, GB-22 och GB-32, nytt fält GB-42 och §B (bland annat licensen i ÄG-01 och Q-21 vid G3, förenkling 17).",
+  "findingId": "C1-01",
+  "note": "History row of v0.8 kept true: it lists the fields changed."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - KI:s informationssäkerhetspolicy (Dnr 1-227/2021), anvisningar om informationssäkerhet (Dnr 1-143/2025) och sidan \"Lagra och dela filer\" om KI:s vanligaste lagringsformer (SRC-GUIDE-28);",
+  "newText": "  - KI:s informationssäkerhetspolicy (Dnr 1-227/2021), anvisningar om informationssäkerhet (Dnr 1-143/2025), sidan \"Lagra och dela filer\" om KI:s vanligaste lagringsformer och sidan \"Servrar och lagring\", IT-avdelningens tjänstekatalog för servrar och lagring, som PU-02 hänvisar till (SRC-GUIDE-28);",
+  "findingId": "C1-05",
+  "note": "L-14: the page is on file and PU-02 cites it; the §1 list of KI sources on file named only \"Lagra och dela filer\". (Verifier: one parenthesis, no redundant filing date.)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidan \"Lagra och dela filer\" (SRC-GUIDE-28) | Lagring av känslig information i godkända system, privata molntjänster och KI:s centrala lösningar i första hand (PU-02); KI:s vanligaste lagringsformer; kostnad för lagring (Q-22) | finns i evidence; EXT |",
+  "newText": "| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidorna \"Lagra och dela filer\" och \"Servrar och lagring\" (SRC-GUIDE-28) | Lagring av känslig information i godkända system, privata molntjänster och KI:s centrala lösningar i första hand (PU-02); KI:s vanligaste lagringsformer; IT-avdelningens tjänster för servrar och lagring, för alternativet drift hos KI (PU-02); kostnad för lagring (Q-22) | finns i evidence; EXT |",
+  "findingId": "C1-05",
+  "note": "L-14: §9 source row for SRC-GUIDE-28 names the page PU-02 cites, as the matrix SRC-GUIDE-28 row does."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "§1: bärande källor (förenkling 2), bevakningslistan",
+  "newText": "§1: bärande källor (förenkling 2), sidan \"Servrar och lagring\" bland KI:s källor (L-14), bevakningslistan",
+  "findingId": "C1-05",
+  "note": "History row of v0.8 kept true for the §1 change."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "§9: bevakningslistan och källraden för MDR (SRC-LAW-09 struken)",
+  "newText": "§9: bevakningslistan, källraden för MDR (SRC-LAW-09 struken) och raden för SRC-GUIDE-28 med sidan \"Servrar och lagring\" (L-14)",
+  "findingId": "C1-05",
+  "note": "History row of v0.8 kept true for the §9 change."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Det gäller redan G0, för roll-PM:ets källor.",
+  "newText": "Det gäller redan G0, för roll-PM:ets källor och för de källor som citeras av de poster i registret för designunderlag som G0 vilar på.",
+  "findingId": "C1-06",
+  "note": "Cut 2 counts sources cited by a gate-relied DBR entry as load-bearing; criterion 8 and FH-09 Vad say so, this line did not."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "8. **Verifiering av de bärande källor** som roll-PM:et vilar på (REQ-DOC-005); detta dokument undertecknas inte, så dess egna källor är inte bärande.",
+  "newText": "8. **Verifiering av de bärande källorna**: de som roll-PM:et vilar på och de som citeras av de poster i registret för designunderlag som G0 vilar på (REQ-DOC-005); detta dokument undertecknas inte, så dess egna källor är inte bärande.",
+  "findingId": "C1-06",
+  "note": "Same as G0 criterion 8 and JF §1 (cut 2): DBR-cited sources count. The v0.7 history row ('§1, §6 och J-21: bara bärande källor') stays true."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| P-11 | Äganderätt och licens till koden (evig licens med källkod, eventuellt EUPL-1.2) | Q-21 | Ägaren, Klara Psykiatri, forskningshuvudmannen | G0 |",
+  "newText": "| P-11 | Äganderätt och licens till koden (evig licens med källkod, eventuellt EUPL-1.2) | Q-21 | Ägaren, Klara Psykiatri, forskningshuvudmannen | G3, innan biträdesavtalet undertecknas (förenkling 17) |",
+  "findingId": "C1-02",
+  "note": "Cut 17 moves the licence to G3 (plan §6 G3 row, Q-21, WP19-T14; G0 pack ÄG-01, criterion 11). Other P fields also fall due after G0 (P-14, P-15)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidan \"Lagra och dela filer\" (SRC-GUIDE-28) | KI:s godkända lagringssystem (§5.1) | finns i evidence; EXT |",
+  "newText": "| KI:s informationssäkerhetspolicy, Dnr 1-227/2021, anvisningar om informationssäkerhet, Dnr 1-143/2025, och sidorna \"Lagra och dela filer\" och \"Servrar och lagring\" (båda uppdaterade 2026-12-08; SRC-GUIDE-28) | KI:s godkända lagringssystem; IT-avdelningens tjänster för servrar och lagring (§5.1) | finns i evidence; EXT |",
+  "findingId": "C1-03",
+  "note": "§5.1 now relies on the 'Servrar och lagring' page (L-14), and G0 criterion 8 makes roles memo §13 the list of G0's load-bearing sources (cut 2)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Enligt REQ-DOC-005 kan G0 inte passeras så länge PM:et vilar på en EXT-källa som ingen namngiven person har verifierat. Se §13.",
+  "newText": "Enligt REQ-DOC-005 kan G0 inte passeras så länge PM:et vilar på en källa som ingen namngiven person har verifierat (status EXT eller PRIM); alla källor som PM:et vilar på är bärande vid G0 (planen §6). Se §13.",
+  "findingId": "C1-07",
+  "note": "Cut 2: the roles memo is a signed G0 instrument, so all its sources are load-bearing; PRIM counts as unverified (G0 criterion 8)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Ingen källa nedan är verifierad av en namngiven person. Enligt REQ-DOC-005 kan G0 inte passeras så länge PM:et vilar på en EXT-källa som ingen namngiven person har verifierat.",
+  "newText": "Ingen källa nedan är verifierad av en namngiven person. Enligt REQ-DOC-005 kan G0 inte passeras så länge PM:et vilar på en källa som ingen namngiven person har verifierat (status EXT eller PRIM); alla källor som PM:et vilar på är bärande vid G0 (planen §6; förenkling 2).",
+  "findingId": "C1-07",
+  "note": "§13 intro, same reason."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Följande måste också vara verifierat innan PM:et kan undertecknas vid G0: alla EXT-källor i §13 som PM:et vilar på (REQ-DOC-005; WP19-T01).",
+  "newText": "Följande måste också vara verifierat (status VER) innan PM:et kan undertecknas vid G0: alla källor i §13 som PM:et vilar på, eftersom de är bärande vid G0 (planen §6; REQ-DOC-005; WP19-T01).",
+  "findingId": "C1-07",
+  "note": "Fill-in section note, same reason."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Designförenklingarna 3, 6, 10, 13, 14, 15, 28,",
+  "newText": "Designförenklingarna 2, 3, 6, 10, 13, 14, 15, 28,",
+  "findingId": "C1-07",
+  "note": "History row head lists cut 2, which now touches the roles memo (§1, §13, note under Att fylla i)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "och förenkling 69 i den del som gäller olämplighetsprövningen (ägarens",
+  "newText": "och förenkling 17 i den del som gäller licensen till koden och förenkling 69 i den del som gäller olämplighetsprövningen (ägarens",
+  "findingId": "C1-02",
+  "note": "History row head lists cut 17 (P-11), applied in part."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "§1, §2 och §7: BankID via Idura portas inte",
+  "newText": "§1, §13 och noten under tabellen Att fylla i: alla källor som PM:et vilar på är bärande vid G0, och en källa med status EXT eller PRIM räknas som overifierad (förenkling 2). §1, §2 och §7: BankID via Idura portas inte",
+  "findingId": "C1-07",
+  "note": "History row records the C1-07 change."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "§5.1: sidan \"Servrar och lagring\" finns nu i underlaget",
+  "newText": "§5.1 och §13 (raden för SRC-GUIDE-28): sidan \"Servrar och lagring\" finns nu i underlaget",
+  "findingId": "C1-03",
+  "note": "History row records the §13 SRC-GUIDE-28 row change with the existing L-14 item."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": " P-12: ett externt penetrationstest",
+  "newText": " P-11: licensen till koden senast G3, innan biträdesavtalet undertecknas (förenkling 17). P-12: ett externt penetrationstest",
+  "findingId": "C1-02",
+  "note": "History row records P-11, in field order before P-12."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "En grind får inte passeras medan den vilar på en källa som ingen namngiven person har kontrollerat (REQ-DOC-005).",
+  "newText": "En grind får inte passeras medan den vilar på en bärande källa som ingen namngiven person har kontrollerat; vilka källor som är bärande före G2 står i avsnitt C under Att fylla i (REQ-DOC-005; förenkling 2).",
+  "findingId": "C1-08",
+  "note": "§1.6 said any unchecked source blocks a gate; list C (cut 2) names the load-bearing set and calls the rest planning material."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Bärande källor före G2 i lista C (förenkling 2).",
+  "newText": "Bärande källor före G2 i lista C, och §1.6 hänvisar dit (förenkling 2).",
+  "findingId": "C1-08",
+  "note": "History row of v0.5 kept true."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Apply because participants aged 16–19 are included (stated scope 0–19 years; RDR-13): SPIRIT-C for the RCT protocol",
+  "newText": "Recommended by the plan, for the PI to choose in the protocol work, because participants aged 16–19 are included (stated scope 0–19 years; RDR-13 pt 10; plan §14 phase C; design simplification cut 11): SPIRIT-C for the RCT protocol",
+  "findingId": "C1-09",
+  "note": "Cut 11 keeps the guideline choice as a recommendation wherever the plan set stated it as fixed; RDR-13 pt 10, plan §14 phase C and §2.2's new intro already say so. The v0.13 history row ('the reporting-guideline sources are design rationale (cut 11)') stays true."
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "  - RDR-03 still says \"TREND checklist not on file\". The checklist and statement are filed in `evidence/primary-sources/manual/` (`trend-checklist-cdc-stacks-149677.pdf`, `trend-statement-des-jarlais-ajph-2004-94-3-361.pdf`), so the line needs correcting in a citation pass.",
+  "newText": "  - Settled by design simplification cut 11 (2026-12-11): RDR-03 no longer says \"TREND checklist not on file\" and pins no TREND item; the PI chooses the pilot's reporting guideline, TREND being the plan's recommendation (RDR-03 pt 2; plan §14 phase C). The checklist and statement are filed in `evidence/primary-sources/manual/` (`trend-checklist-cdc-stacks-149677.pdf`, `trend-statement-des-jarlais-ajph-2004-94-3-361.pdf`); the SRC-GUIDE-15 Status cell, which still says they were not retrieved, is corrected in the citation check above.",
+  "findingId": "C1-10",
+  "note": "Spec note (e) of cluster c1: cut 11 settles this follow-up; it was not recorded."
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Oavsett roll gäller planens skydd (RDR-21 p. 8). | Snarast |",
+  "newText": "Oavsett roll gäller planens skydd (RDR-21 p. 8). | Första veckan i januari 2027, som utskick 5 i G0-beslutsunderlaget §8 a |",
+  "findingId": "C1-11",
+  "note": "Cut 17 sends letter A as bundled e-mail 5 in the first week of January (G0 pack §8 a; §1 intro of this document)."
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "§1: breven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget §8 a (förenkling 17).",
+  "newText": "§1: breven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget §8 a, och brev A skickas första veckan i januari 2027 (förenkling 17).",
+  "findingId": "C1-11",
+  "note": "History row of v0.6 kept true."
+ }
+]

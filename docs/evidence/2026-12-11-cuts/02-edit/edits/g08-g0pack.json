@@ -1,0 +1,1367 @@
+[
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**Version:** 0.7 (UTKAST)",
+  "newText": "**Version:** 0.8 (UTKAST)",
+  "cuts": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   10,
+   11,
+   12,
+   13,
+   15,
+   17,
+   18,
+   20,
+   21,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   37,
+   38,
+   43,
+   47,
+   48,
+   53,
+   58,
+   62,
+   66,
+   67,
+   68,
+   69,
+   71,
+   72,
+   75,
+   "L-14"
+  ],
+  "note": "Header version bump 0.7 -> 0.8 (ownsHeader; Datum already 2026-12-11)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "SRC-LAW-08, SRC-LAW-09, SRC-LAW-13",
+  "newText": "SRC-LAW-08, SRC-LAW-13",
+  "cuts": [
+   21
+  ],
+  "note": "loc 0: Spårbarhet drops SRC-LAW-09 (no other citation remains after locs 23, 81, 107)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Enligt REQ-DOC-005 kan ingen grind passeras medan den vilar på en EXT-källa som ingen namngiven person har kontrollerat.",
+  "newText": "Enligt REQ-DOC-005 kan ingen grind passeras medan den vilar på en bärande källa som ingen namngiven person har kontrollerat: en källa som grindens undertecknade eller inlämnade dokument, en deltagartext eller en spärr i koden vilar på, eller som en post i registret för designunderlag som grinden vilar på citerar. Övriga källor är planeringsläsningar och hindrar ingen grind (planen §6; förenkling 2).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 1: §1 Källor, load-bearing sources"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`governance/roller-och-dataflöden.md` v0.7 (roll-",
+  "newText": "`governance/roller-och-dataflöden.md` v0.8 (roll-",
+  "cuts": [],
+  "note": "versionMap: roles memo 0.7 -> 0.8 (§1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`governance/frågor-till-juridisk-bedömning.md` v0.6 (frågor",
+  "newText": "`governance/frågor-till-juridisk-bedömning.md` v0.7 (frågor",
+  "cuts": [],
+  "note": "versionMap: JF list 0.6 -> 0.7 (§1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`regulatory/sponsor-mdr-kvalificering-mall.md` v0.4 (mall; fält MK-nn, beslut D-nn);",
+  "newText": "`regulatory/sponsor-mdr-kvalificering-mall.md` v0.5 (disposition på cirka 4–6 sidor; fält MK-nn, beslut D-nn);",
+  "cuts": [
+   20
+  ],
+  "note": "loc 2: template becomes an outline; versionMap 0.4 -> 0.5"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`system-description/v1.0-utkast.md` v0.5 (utkast",
+  "newText": "`system-description/v1.0-utkast.md` v0.6 (utkast",
+  "cuts": [],
+  "note": "versionMap: system description 0.5 -> 0.6 (§1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`correspondence/utkast-2026-12-10.md` v0.5 (brevutkast",
+  "newText": "`correspondence/utkast-2026-12-10.md` v0.6 (brevutkast",
+  "cuts": [],
+  "note": "versionMap: letters 0.5 -> 0.6 (§1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`governance/frågor-till-KI-arkivansvarig.md` v0.2 (frågelistan",
+  "newText": "`governance/frågor-till-KI-arkivansvarig.md` v0.3 (frågelistan",
+  "cuts": [],
+  "note": "versionMap: KI question list 0.2 -> 0.3 (§1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`intended-purpose-statement.md` v0.6 (studiesystemets",
+  "newText": "`intended-purpose-statement.md` v0.7 (studiesystemets",
+  "cuts": [],
+  "note": "versionMap: IPS 0.6 -> 0.7 (Binds-to only bump; §1 list)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`regulatory/design-basis-method.md` v0.4 och `regulatory/design-basis-register.md` v0.3 (metoden och registret för designunderlag; registret har ännu inga poster; PU-13).",
+  "newText": "`regulatory/design-basis-method.md` v0.5 och `regulatory/design-basis-register.md` v0.4 (metoden och registret för designunderlag; registret har 27 föreslagna poster, och ingen är bekräftad; PU-13).",
+  "cuts": [],
+  "note": "versionMap: method 0.4 -> 0.5, register 0.3 -> 0.4; the register now has 27 proposed entries (no DBR range: the guard forbids ranges)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Bevakningslistan med datum för omprövning per grind finns i `traceability-matrix.md` §2.4 (W-01 … W-30).",
+  "newText": "Bevakningslistan finns i `traceability-matrix.md` §2.4 (W-01 … W-31). Efter förenkling 5 omprövas bara de aktiva raderna (W-01 tillsammans med W-29, W-03, W-08, W-12 tillsammans med W-23, W-14, W-22 och W-31) och, så länge deras villkor gäller, de villkorade (W-07 och W-17 om betalda annonser används, Q-16; W-16 bara om RDR-21 p. 1 mildras). Övriga rader är strukna men behåller sina ID:n.",
+  "cuts": [
+   5
+  ],
+  "note": "loc 3: §1 Omvärldsbevakning"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- sponsorns MDR-PM undertecknat, med påståendegranskning (MDSW betyder STOPP);",
+  "newText": "- sponsorns MDR-PM undertecknat, med påståendekontroll i sju punkter (MDSW betyder STOPP), och rutinen för påståendekontroll av övriga skriftliga texter som projektet ger ut;",
+  "cuts": [
+   68
+  ],
+  "note": "loc 4: G2 list, claims check"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- systembeskrivning v1.0 godkänd av PI och taggad, med alla citerade källor verifierade;",
+  "newText": "- systembeskrivning v1.0 godkänd av PI och taggad, utan källtabell och med de bärande källor den vilar på verifierade (REQ-DOC-005);",
+  "cuts": [
+   2
+  ],
+  "note": "loc 5: G2 list, system description"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "utkast till informationstexter för vuxna och unga, med reglerna",
+  "newText": "utkast till informationstexten (en text för alla åldrar, skriven för 15–17-åringar, med ett avsnitt för 16–17-åringar) och integritetsinformationen, med reglerna",
+  "cuts": [
+   10
+  ],
+  "note": "loc 6: G2 list, one information text"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Etikgodkännandets lagversion härleds ur datumen för ansökan och godkännande, bara som dokumentation (RDR-13 p. 7). Vid G3 behövs bara en kort kontroll att pilotens texter inte bygger på stycket om gifta underåriga, och vid G4 kontrolleras SFSR och lydelsen i 19 § (W-08);",
+  "newText": "Planen tillämpar 2027 års lydelse av 18 § på alla samtycken (strängare tolkning, DBR-019), så ingen lagversion registreras och ingen kontroll om gifta underåriga behövs vid G3; vid G4 kontrolleras SFSR och lydelsen i 19 § (W-08);",
+  "cuts": [
+   26
+  ],
+  "note": "loc 7: G2 list, transitional rule (F2 = DBR-019)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Kriterierna 1–6, 11–14 och 16–19 står i planen §6; kriterium 15 utgår. Kriterierna 7–8 gäller varje grind (planen §6; REQ-DOC-005). Kriterierna 9–10 har samma datum och kommer från RDR-21 respektive ADR:en. Numreringen är underlagets egen.",
+  "newText": "Kriterierna 1–6, 11–14 och 16–20 står i planen §6; kriterium 15 utgår. Kriterierna 7–8 gäller varje grind (planen §6; REQ-DOC-005). Kriterierna 9–10 har samma datum och kommer från RDR-21 respektive ADR:en. Numreringen är underlagets egen. Kolumnen Lag anger om kriteriet vilar på en lagstadgad skyldighet, ett godkännande, ett avtal, en rollfördelning eller ett ovillkorligt krav i `CLAUDE.md` (ja) eller inte (nej). Bara ett kriterium märkt nej får föras vidare till en senare grind; ett kriterium som inte är märkt nej räknas som ja och förs aldrig vidare (planen §6; DBR-011; ägarens beslut OD-10). Licensen till koden i Q-21 hör till G3, före biträdesavtalet (förenkling 17).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 8: §3 intro, Lag column and carry rule (B25 = DBR-011)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| # | Kriterium | Uppfyllt när | Punkter | Läge 2026-12-11 |\n|---|---|---|---|---|",
+  "newText": "| # | Kriterium | Uppfyllt när | Punkter | Läge 2026-12-11 | Lag |\n|---|---|---|---|---|---|",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: §3 table header and separator, new last column Lag"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Utkast v0.7; KI är forskningshuvudman enligt ägarens inriktning, KI:s bekräftelse saknas; fält för utfärdaren av avsiktsförklaringen finns (P-39) |",
+  "newText": "| Utkast v0.8; KI är forskningshuvudman enligt ägarens inriktning, KI:s bekräftelse saknas; fält för utfärdaren av avsiktsförklaringen finns (P-39) | ja (rollfördelning) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 1 Lag cell; versionMap roles memo 0.7 -> 0.8 in the status cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 2 | Etikansökningarnas uppdelning och datum överenskomna (Q-01) | Beslut med datum per ansökan | FH-03 | Öppen |",
+  "newText": "| 2 | Etikansökningarnas uppdelning och datum överenskomna (Q-01) | Beslut med datum per ansökan | FH-03 | Öppen | nej |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 2 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Frågelista v0.6; inget beställt. Frågan om biträdets lagring är teknisk lagring för KI:s räkning, som tidigare låg i JF-17, ingår i (iv). Nedskärning 1 i designanalysens rapport (färre JF-delfrågor i beställningen) kräver att KI godtar en ändring av kriterierna 3 och 16; den är flaggad, inte tillämpad |",
+  "newText": "| Frågelista v0.7; inget beställt. Frågan om biträdets lagring är teknisk lagring för KI:s räkning, som tidigare låg i JF-17, ingår i (iv). Förenkling 1 i designanalysens rapport (färre JF-delfrågor i beställningen) kräver att KI godtar en ändring av kriterierna 3 och 16; den är flaggad, inte tillämpad | ja (KI:s beslut om rättsutlåtanden) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 3 Lag cell; versionMap JF list 0.6 -> 0.7; 'Nedskärning' -> 'Förenkling' (rules §4 term)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 4 | Sponsorns MDR-PM utkastat | Mallen ifylld av sponsorn, metoden godtagen (D-01) | FH-06 | Mall v0.4; inte ifylld; status `none` |",
+  "newText": "| 4 | Sponsorns MDR-PM utkastat | Dispositionen ifylld av sponsorn och godtagen, eller ersatt av forskningshuvudmannens eget format (D-01) | FH-06 | Disposition v0.5; inte ifylld; status `none` | ja (MDR-ställningstagandet, RDR-01) |",
+  "cuts": [
+   20,
+   17
+  ],
+  "note": "loc 10 + loc 9: criterion 4 (outline) with its Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| FH-07 | Godtagen av ägaren 2026-12-10; PI:s kvittens väntar |",
+  "newText": "| FH-07 | Godtagen av ägaren 2026-12-10; PI:s kvittens väntar | ja (PI:s godkännande) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 5 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "inget i planen visar att den är gjord |",
+  "newText": "inget i planen visar att den är gjord | nej |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 6 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 7 | Daterad granskningsögonblicksbild och checklista för mänsklig granskning | `reviews/gate-G0-ÅÅÅÅ-MM-DD.md` finns; detta underlag är checklistan | §8 | Ögonblicksbilden saknas |",
+  "newText": "| 7 | Daterad granskningsögonblicksbild och checklista för mänsklig granskning | `reviews/gate-G0-ÅÅÅÅ-MM-DD.md` finns och anger planens baslinjetagg `plan-baseline-g0` och dess commit (planen §13); detta underlag är checklistan | §8 | Ögonblicksbilden saknas | ja (grindens egen ögonblicksbild) |",
+  "cuts": [
+   18,
+   17
+  ],
+  "note": "loc 11 + loc 9: criterion 7 (baseline tag) with its Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 8 | Ingen overifierad källa (status EXT eller PRIM) som grinden vilar på | Källorna i roll-PM:ets §13 och i detta underlag har status VER med namn och datum | FH-09 | Ingen källa är VER |",
+  "newText": "| 8 | Ingen overifierad bärande källa (status EXT eller PRIM) som grinden vilar på | De källor som roll-PM:et (§13) och de poster i registret för designunderlag som G0 vilar på citerar har status VER med namn och datum; ögonblicksbilden listar dem. Detta underlag undertecknas inte, så dess egna källor (§9) är inte bärande | FH-09 | Ingen källa är VER | ja (grindregeln, REQ-DOC-005) |",
+  "cuts": [
+   2,
+   17
+  ],
+  "note": "loc 12 + loc 9: criterion 8 (load-bearing sources) with its Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| PU-03 | Ej vald |",
+  "newText": "| PU-03 | Ej vald | ja (art. 28 och 30) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 9 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 10 | Klaras besked om förvaltare och teknik (ADR, 2027-01-31) | Skriftligt besked | KP-02 | Saknas |",
+  "newText": "| 10 | Klaras besked om förvaltare, ersättare och teknik (ADR, 2027-01-31) | Skriftligt besked | KP-02 | Saknas | nej |",
+  "cuts": [
+   58,
+   17
+  ],
+  "note": "loc 13 + loc 9: criterion 10 (deputy) with its Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 11 | Q-21 besvarad skriftligt: äganderätt och licens till koden undertecknade gentemot Klara Psykiatri och forskningshuvudmannen, med klausulen om användning efter projektet (RDR-02); avtalskedjan registrerad (vem som undertecknar biträdesavtalet, och vem som betalar och avtalar med Klara Psykiatri och driften, Q-22; om ägarens bolag är underbiträde); jävsdeklarationer från ägaren och Klara Psykiatri, och från varje sökande med koppling till Klara, arkiverade | Undertecknad licens, registrerad avtalskedja och arkiverade deklarationer | ÄG-01 | Öppen |",
+  "newText": "| 11 | Q-21 besvarad skriftligt för G0: avtalskedjan registrerad (vem som undertecknar biträdesavtalet, och vem som betalar och avtalar med Klara Psykiatri och driften, Q-22; om ägarens bolag är underbiträde); jävsdeklarationer från ägaren och Klara Psykiatri, och från varje sökande med koppling till Klara, arkiverade (förvaltningslagen 16 §, SRC-LAW-31). Licensen till koden, med klausulen om användning efter projektet (RDR-02), hör till G3 och ska vara undertecknad innan biträdesavtalet undertecknas (förenkling 17) | Registrerad avtalskedja och arkiverade deklarationer | ÄG-01 | Öppen | ja (avtal och jäv) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 14 + loc 9: criterion 11, licence moves to G3, with its Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "(KI eller Region Stockholm som medelsförvaltare; Q-22) | PU-04 | Öppen |",
+  "newText": "(KI eller Region Stockholm som medelsförvaltare; Q-22) | PU-04 | Öppen | ja (LOU) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 12 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 13 | Neutrala domäner registrerade och 46elks-numret beställt av PUA eller biträdet (Q-24) | Registrering och beställning bekräftade, med innehavare | KP-05 | Öppen |",
+  "newText": "| 13 a | Neutrala domäner registrerade av PUA eller biträdet (Q-24) | Registrering bekräftad, med innehavare | KP-05 | Öppen | nej (får föras vidare till G2, där systembeskrivningen och texterna namnger domänen) |\n| 13 b | 46elks-numret beställt av PUA eller biträdet (Q-24) | Beställning bekräftad, med innehavare | KP-05 | Öppen | ja (avtal) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 15 + loc 9: criterion 13 split into 13 a (nej) and 13 b (ja)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "(P-36, P-43) | PU-09 | Öppen |",
+  "newText": "(P-36, P-43) | PU-09 | Öppen | ja (arkivlagen; roll) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 14 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| — | — | Utgår |",
+  "newText": "| — | — | Utgår | ja (utgår) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 15 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Frågorna finns i frågelistan v0.6; inget beställt. Nedskärning 1 är flaggad (kriterium 3) |",
+  "newText": "Frågorna finns i frågelistan v0.7; inget beställt. Förenkling 1 är flaggad (kriterium 3) | ja (som 3) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 16 Lag cell; versionMap JF list 0.6 -> 0.7; 'Nedskärning' -> 'Förenkling'"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| PU-03, KP-07 | Öppen |",
+  "newText": "| PU-03, KP-07 | Öppen | ja (cybersäkerhetslagen) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 17 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| PU-01 | Öppen |",
+  "newText": "| PU-01 | Öppen | ja (delegation) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 9: row 18 Lag cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| FH-14 | Ägarens inriktning 2026-12-10; PI:s bekräftelse saknas |",
+  "newText": "| FH-14 | Ägarens inriktning 2026-12-10; PI:s bekräftelse saknas | ja (PI:s bekräftelse av målgruppen) |\n| 20 | De fem samlade e-postutskicken skickade, med svarsdatum och märkning per fråga (§8 a; DBR-012) | Utskicken skickade och daterade (GB-42) | §8 a | Inte skickade | nej |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 16 + loc 9: row 19 Lag cell and new criterion 20 (B26 = DBR-012)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Claude Code registrerar aldrig en passerad grind.",
+  "newText": "Claude Code registrerar aldrig en passerad grind. Ett kriterium märkt nej som inte är uppfyllt kan föras vidare: personen anger i `docs/gates.json`, under G0, kriteriet (till exempel G0-13a), den senare grind det flyttas till, PI:s skäl och datum. En kontroll i CI vägrar att föra vidare ett kriterium som inte är märkt nej. Ändringen av formatet i `docs/gates.json` görs av en människa (OD-10).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 17: carry rule after the §3 table (gates.json itself not edited)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "SRC-LAW-11, EXT). Om klinikerna anställs av Klara Psykiatri får biträdet en andra roll (KP-01).",
+  "newText": "SRC-LAW-11, EXT). Ingen lösning för flerfaktorsautentisering utformas i förväg; om svaret är vård tas den fram i en ny RDR och omfattar varje sida utan inloggning där deltagaren ser sina egna uppgifter (RDR-05 p. 8). Om klinikerna anställs av Klara Psykiatri får biträdet en andra roll (KP-01).",
+  "cuts": [
+   30
+  ],
+  "note": "loc 18: FH-05 Om det dröjer"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**FH-06 · Sponsorns MDR-kvalificering: metod, utkast och preliminär ståndpunkt (RDR-01)**",
+  "newText": "**FH-06 · Sponsorns MDR-kvalificering: disposition, utkast och preliminär ståndpunkt (RDR-01)**",
+  "cuts": [
+   20
+  ],
+  "note": "verifier, context alignment (not a listed location): FH-06 heading follows (a), the §2 sentence and the history row (the method is now an outline, cut 20)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- (a) Godta eller ändra mallens metod (D-01).",
+  "newText": "- (a) Godta eller ändra dispositionen på cirka 4–6 sidor, eller använd forskningshuvudmannens eget format (D-01).",
+  "cuts": [
+   20
+  ],
+  "note": "loc 19: FH-06 (a)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "\n    - (d) Bestäm om en informell fråga skickas till Läkemedelsverket (D-04).",
+  "newText": "",
+  "cuts": [
+   67
+  ],
+  "note": "loc 20: FH-06 (d) deleted"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Planen förutsätter en undertecknad preliminär ståndpunkt vid G1 och ett undertecknat PM med påståendegranskning före pilotansökan.",
+  "newText": "Planen förutsätter en undertecknad preliminär ståndpunkt vid G1 och ett undertecknat PM med påståendekontroll före pilotansökan, och en rutin för påståendekontroll av övriga skriftliga texter som projektet ger ut (DBR-025).",
+  "cuts": [
+   68
+  ],
+  "note": "loc 21: FH-06 Standardantagande (MD2 = DBR-025)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT eller PRV får då status `implemented` (RDR-01).",
+  "newText": "Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT eller PRV får då status `implemented` (RDR-01). Dessutom fallerar CI om ett test utanför vakternas egna testfiler bär id:t för ett sådant krav, så inga studiefunktioner i de områdena kan föras in (matrisregel 7 b; OD-1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 22: FH-06 Om det dröjer, matrix rule 7 b"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Slutsatsen MDSW stoppar planen och kräver omplanering enligt MDR:s regler om kliniska prövningar i kapitel VI: i dag art. 82 enligt lag (2021:600) 2 kap. 6 § (huvudregel tillstånd enligt art. 70.7 b; enligt HSLF-FS 2021:32 6 kap. 1 § får sponsorn för en icke CE-märkt produkt i klass I eller en icke-invasiv produkt i klass IIa eller IIb, eller en sådan CE-märkt produkt som används utanför sitt avsedda ändamål, i stället påbörja prövningen enligt art. 70.7 a direkt efter valideringsdatum vid ett positivt yttrande, annars 40 dagar efter valideringsdatum om Etikprövningsmyndigheten inte avgett ett negativt yttrande; en CE-märkt produkt som används inom sitt avsedda ändamål utan ytterligare betungande eller invasiva ingrepp anmäls till Läkemedelsverket minst 30 dagar före start enligt 6 kap. 3 §), undantagen från den vanliga etikprövningen genom etikprövningslagen 4 a § p. 2, med etisk granskning enligt lag (2021:603) 4–5 §§; enligt förslaget till ändrad MDR, COM(2025) 1023, om det antas: art. 62 med ny inledning (prövning av en produkt som inte har släppts ut på marknaden eller tagits i bruk enligt förordningen) och ansökningsförfarandet i art. 70, som förslaget inte ändrar; art. 82 utgår (4 a § p. 1), med svenska följdändringar som ännu inte finns (lagstiftningsläget overifierat; W-01) (RC-27; EXT — verifieras mot primärkälla).",
+  "newText": "Slutsatsen MDSW stoppar planen: RCT:n, och möjligen piloten, blir en klinisk prövning enligt MDR kapitel VI med ansökan via Läkemedelsverket. Prövningsvägen, samtycke för underåriga, tillverkarrollen och tidsplanen utreds först vid omplaneringen (RC-27).",
+  "cuts": [
+   21
+  ],
+  "note": "loc 23: FH-06 Om det dröjer, MDSW route deferred to re-planning"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Underlag: `regulatory/sponsor-mdr-kvalificering-mall.md` (D-01, D-04, D-05, MK-01–MK-26).",
+  "newText": "Underlag: `regulatory/sponsor-mdr-kvalificering-mall.md` (D-01, D-05, MK-01–MK-26; D-04, MK-18 och MK-21 utgår).",
+  "cuts": [
+   67,
+   68
+  ],
+  "note": "loc 24: FH-06 Underlag (MK-21 goes with cut 68)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - Underlag: P-01–P-35.",
+  "newText": "  - **GCP och monitor (P-22):** Innan PM:et undertecknas svarar PI med en rad på om KI:s rutiner kräver att GCP (ICH E6(R3)) tillämpas eller att en studiemonitor (granskning av studiens genomförande) utses för denna beteendestudie utan läkemedel. Standardantagande, som gäller tills PI svarat: nej; då tillämpas varken GCP eller monitorering, ingen monitor utses och ingen roll `monitor` byggs, och valideringsplanen är riskbaserad och högst fem sidor (WP18-T01). Ett ja ger en monitoreringsplan och, genom en CHG före G3, en rad i behörighetsmatrisen och en testrad (REQ-STU-003).\n  - Underlag: P-01–P-35.",
+  "cuts": [
+   75,
+   32
+  ],
+  "note": "loc 25 (+ cut 32 intent of loc 39): the one GCP/monitor line sits in FH-08 (G0)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] **FH-09 · Namngiven granskare för EXT-källor (REQ-DOC-005; WP19-T01)** · *senast G0 för G0-dokumentens källor; senast G2 för systembeskrivningens*",
+  "newText": "- [ ] **FH-09 · Namngiven granskare för bärande källor (REQ-DOC-005; WP19-T01)** · *senast G0 för G0:s bärande källor; senast G2 för G2:s*",
+  "cuts": [
+   2
+  ],
+  "note": "loc 26: FH-09 heading"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Först granskas de källor som roll-PM:et (§13) och detta underlag (§9) vilar på, sedan systembeskrivningens och MDR-PM:ets.",
+  "newText": "Vid varje grind granskas bara de bärande källorna: vid G0 de som roll-PM:et (§13) och de poster i registret för designunderlag som G0 vilar på citerar; vid G2 de som systembeskrivningen, MDR-PM:et (V-01, V-02, V-04, V-05 och V-06), avsiktsförklaringen och informationstexterna vilar på. Övriga källor är planeringsläsningar och hindrar ingen grind.",
+  "cuts": [
+   2
+  ],
+  "note": "loc 27: FH-09 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Om det dröjer:** Ingen grind kan passeras medan den vilar på en overifierad källa med status EXT eller PRIM (planen §6; REQ-DOC-005). Det gäller redan G0.",
+  "newText": "  - **Om det dröjer:** Ingen grind kan passeras medan den vilar på en overifierad bärande källa med status EXT eller PRIM (planen §6; REQ-DOC-005). Det gäller redan G0, för roll-PM:ets källor.",
+  "cuts": [
+   2
+  ],
+  "note": "loc 28: FH-09 Om det dröjer"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Underlag: J-21, J-27, SB-43, V-01–V-16 (verifieringslistan i MDR-mallen).",
+  "newText": "Underlag: J-21, J-27, SB-43, V-01, V-02, V-04, V-05, V-06, V-09 och V-16 (verifieringslistan i MDR-dispositionen; V-03, V-07, V-08, V-10–V-15 och V-17 utgår; V-16 behövs bara om en visad summa byggs, Q-07).",
+  "cuts": [
+   21,
+   2
+  ],
+  "note": "loc 29: FH-09 Underlag, remaining V rows (load-bearing subset in FH-09 Vad, cut 2)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- Bestäm om behörighetsgranskaren behöver se en ren summa (RDR-08; D-02, D-03, SB-04). Om inte, dras REQ-ELG-002 tillbaka.",
+  "newText": "- Bestäm om behörighetsgranskaren behöver se en ren summa (RDR-08; D-02, SB-04). Om inte, dras REQ-ELG-002 tillbaka, och utfärdaren ändrar tillsammans med PI raden F-16 i avsiktsförklaringen. Rekommenderat: gäller gränsvärdena bara ISI visas ingen summa; granskaren summerar för hand och en andra delegerad person summerar självständigt från samma rådata i systemet innan beslutet registreras, och bara beslutet per kriterium med orsakskod registreras. Gäller ett gränsvärde PSS-10 väljer PI mellan detta och en visad summa.",
+  "cuts": [
+   38
+  ],
+  "note": "loc 30: FH-13 Vad (PI decides; recommended default stated)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Standardantagande:** Gränsvärden enligt protokollet. Akut risk bedöms efter samtycket. RDR-16 alternativ 1 för sömnrestriktion (Q-29).",
+  "newText": "  - **Standardantagande:** Gränsvärden enligt protokollet; med gränsvärden bara på ISI ingen visad summa, utan handsummering med en oberoende andra summering. Akut risk bedöms efter samtycket. RDR-16 alternativ 1 för sömnrestriktion (Q-29).",
+  "cuts": [
+   38
+  ],
+  "note": "loc 31: FH-13 Standardantagande"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Bestäm vägen för samtycke för 16–17-åringar: eget samtycke efter mognadsbedömning, och om det ska finnas en väg via vårdnadshavare.",
+  "newText": "Bestäm vägen för samtycke för 16–17-åringar. Förslag: eget samtycke efter mognadsbedömning och ingen väg via vårdnadshavare (DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 32: FH-14 Q-09 consent path, proposal F1 = DBR-018; the decision stays the PI's"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Systemet räknar redan om minderårigstatus varje dag (RDR-13 p. 6); personalen får händelsen i personalens arbetslista bara om etikbeslutet kräver en åtgärd.",
+  "newText": "Personalen ser en markering \"under 18\" som räknas fram när sidan visas (RDR-13 p. 6); ingen händelse i arbetslistan byggs, och en läggs till bara om etikbeslutet kräver en åtgärd.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 33: FH-14 turning 18"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "RCT-protokollet följer SPIRIT-C och RCT-rapporten CONSORT-C, eftersom deltagare i åldern 16–19 år ingår (riktlinjernas tillämpningsområde är 0–19 år; SRC-GUIDE-14, EXT).",
+  "newText": "PI väljer i protokollarbetet om RCT-protokollet följer SPIRIT-C och RCT-rapporten CONSORT-C; planen rekommenderar det, eftersom deltagare i åldern 16–19 år ingår (riktlinjernas tillämpningsområde är 0–19 år; SRC-GUIDE-14, EXT; planen §14 fas C).",
+  "cuts": [
+   11
+  ],
+  "note": "loc 34: FH-14 Om det dröjer, SPIRIT-C/CONSORT-C as the PI's choice"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Vem som publicerar tillgänglighetsredogörelsen beslutas av PUA (§4.4).",
+  "newText": "Vem som publicerar tillgänglighetsredogörelserna för deltagarsidorna och personalwebben (DBR-003) beslutas av PUA (§4.4).",
+  "cuts": [
+   75
+  ],
+  "note": "loc 35: FH-17 Vad (A26 = DBR-003)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "påståendegranskningen i MDR-PM:et (MK-15) kan inte slutföras.",
+  "newText": "påståendekontrollen i MDR-PM:et (MK-15) kan inte slutföras.",
+  "cuts": [
+   68
+  ],
+  "note": "loc 36: FH-19 Om det dröjer"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Ta fram utkast till informationstexterna för vuxna och unga.",
+  "newText": "Ta fram utkast till informationstexten, med dess avsnitt för 16–17-åringar, och integritetsinformationen.",
+  "cuts": [
+   10
+  ],
+  "note": "loc 37: FH-20 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "för WP02 gäller det RDR-19 och RDR-21 (playbook §9).",
+  "newText": "för WP02 gäller det RDR-19 och RDR-21 (planen WP02).",
+  "cuts": [
+   47
+  ],
+  "note": "loc 38: FH-20 Om det dröjer"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Roller | Personer i rollerna datahanterare, forskningskoordinator, kvalitativ forskare och studiekliniker; behövs en studiemonitor (granskning av studiens genomförande)? | Utses av PI (planen §3) | G3 |",
+  "newText": "| Roller | Personer i rollerna datahanterare, forskningskoordinator, kvalitativ forskare och studiekliniker, och en studiemonitor bara om PI:s svar vid G0 kräver en (FH-08; P-22) | Utses av PI (planen §3). Tills PI har svarat, och om svaret är nej, utses ingen monitor och byggs ingen roll `monitor` (REQ-STU-003) | G3 |",
+  "cuts": [
+   32,
+   75
+  ],
+  "note": "locs 39+40 merged: Roller row (GCP/monitor question in FH-08, loc 25)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Innehåll | Godkänna allt deltagarinnehåll och alla SMS-mallar; verifiera krisnumren |",
+  "newText": "| Studiesida | Kan KI:s kommunikationsfunktion publicera pilotens informationssida om studien som en vanlig sida för forskningsrekrytering på KI:s webbplats, och vilka tredjepartsskript finns på sidan (underlag till konsekvensbedömningen)? | KI publicerar sidan; texten (kort information, kontaktvägar, länkar till integritetsinformationen och tillgänglighetsredogörelsen) ingår i pilotansökan (WP19-T07). Studiens rekryteringsdomän registreras vid G0 men byggs först vid G4, och bara om Q-16 ger betalda annonser eller en intresseanmälningssida (RDR-21 p. 6) | G1 | En statisk sida utan formulär byggs på rekryteringsdomänen (1–2 persondagar), med texten i pilotansökan | KI:s webbplats och kommunikation |\n| Innehåll | Godkänna allt deltagarinnehåll och alla SMS-mallar; verifiera krisnumren |",
+  "cuts": [
+   37
+  ],
+  "note": "loc 41: new Studiesida row above the unchanged Innehåll row"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] **ÄG-01 · Kod, licens, avtalskedja och jäv (Q-21)** · *senast G0*",
+  "newText": "- [ ] **ÄG-01 · Kod, licens, avtalskedja och jäv (Q-21)** · *avtalskedja och jävsdeklarationer senast G0; licens senast G3, innan biträdesavtalet undertecknas*",
+  "cuts": [
+   17
+  ],
+  "note": "loc 42: ÄG-01 deadline"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Om det dröjer:** G0-kriterium 11 uppfylls inte.",
+  "newText": "  - **Om det dröjer:** G0-kriterium 11 (avtalskedjan och jävsdeklarationerna) uppfylls inte, och utan undertecknad licens kan biträdesavtalet inte undertecknas vid G3.",
+  "cuts": [
+   17
+  ],
+  "note": "loc 43: ÄG-01 Om det dröjer (rest of the line unchanged)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Bestäm också hur två penetrationstester, en tillgänglighetsgranskning och driften finansieras.",
+  "newText": "Bestäm också hur ett externt penetrationstest före G3, de månatliga automatiska säkerhetstesterna under genomförandet (omkring 3 timmar om året) och driften finansieras.",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "locs 44+45 merged: ÄG-02 Vad (one pen test; no external accessibility review)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "utveckling, drift, penetrationstester eller tillgänglighetsgranskning",
+  "newText": "utveckling, drift eller penetrationstester",
+  "cuts": [
+   28
+  ],
+  "note": "loc 46: ÄG-02 budget sentence"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "En godkänd tillgänglighetsgranskning är ett G3-kriterium, och ett externt penetrationstest ska göras före G3 och före G5 (WP18-T03).",
+  "newText": "En dokumenterad egen tillgänglighetsgranskning (DBR-004) och publicerade tillgänglighetsredogörelser är G3-kriterier, och ett externt penetrationstest ska göras före G3; före G5 räcker en intern granskning av RCT:ns tillägg (WP18-T03; förenkling 15 i designanalysens rapport).",
+  "cuts": [
+   28,
+   15
+  ],
+  "note": "locs 47+48 (adjacent) in one edit: ÄG-02 Om det dröjer (A29 = DBR-004)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Om vägen inte är grön skärs omfattningen ned till pilotminimum, till exempel BankID och finputs av export.",
+  "newText": "Om vägen inte är grön skärs omfattningen ned till pilotminimum, till exempel finputs av export.",
+  "cuts": [
+   31
+  ],
+  "note": "loc 49: ÄG-06 (BankID no longer in scope)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vad:** Formulera frågorna. (a) Får en extern server använda KI:s eller Karolinskas REDCap-API (DET eller polling, versionslåsning)? (b) Kan Karolinska Trial Alliance stå för randomiseringen?",
+  "newText": "  - **Vad:** Formulera frågorna. (a) Får en extern server använda KI:s eller Karolinskas REDCap-API (DET eller polling, versionslåsning)? REDCap-frågorna (brev B och C) skickas inte som standard (ägarens beslut 2026-12-11, förenkling 71 i designanalysens rapport); PI avgör, och de blir aktuella främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02). (b) KTA-frågan ingår nu i Q-11 (ST-01): Karolinska Trial Alliance tillfrågas bara om PI inte hittar en oberoende listframtagare i forskargruppen, och då bara om en färdig listfil och dess pris (brev D).",
+  "cuts": [
+   71,
+   13
+  ],
+  "note": "locs 50+51 merged: ÄG-07 Vad (REDCap letters not sent by default; KTA only under Q-11)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Statistikern bedömer svaret om randomisering [ATT FYLLA I: GB-21].",
+  "newText": "PI bedömer svaret om randomisering [ATT FYLLA I: GB-21].",
+  "cuts": [
+   13
+  ],
+  "note": "loc 52: ÄG-07 Vem (marker unfilled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Standardantagande:** Frågorna ställs nu; svaren blockerar inget.",
+  "newText": "  - **Standardantagande:** REDCap-breven skickas inte, om inte PI beslutar annat. KTA tillfrågas bara enligt ST-01, när ingen oberoende listframtagare finns i forskargruppen. Svaren blockerar inget.",
+  "cuts": [
+   71,
+   13
+  ],
+  "note": "loc 53: ÄG-07 Standardantagande; 'ask KTA now' replaced by cut 13's conditional KTA question"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **Vad:** Klara namnger en förvaltare som skriftligen godtar TypeScript och PostgreSQL, inklusive databasmodellen i RDR-19, eller anger vad förvaltaren inte kan förvalta.",
+  "newText": "- **Vad:** Klara namnger en förvaltare och en ersättare, varav minst en inte är ägaren, som skriftligen godtar TypeScript och PostgreSQL, inklusive databasmodellen i RDR-19, eller anger vad förvaltaren inte kan förvalta.",
+  "cuts": [
+   58
+  ],
+  "note": "loc 54: KP-02 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **Standardantagande:** TypeScript godtas. Om förvaltaren skriftligen avböjer byts tekniken till A3-varianten (Python/Django) innan WP03 startar (ADR). Om modellen i RDR-19 inte kan förvaltas skärs databaslagret ned.",
+  "newText": "- **Standardantagande:** TypeScript godtas. Någon färdig Python/Django-variant hålls inte längre (förenkling 58 i designanalysens rapport, ägarens inriktning 2026-12-11): avböjer förvaltaren skriftligen planerar ägaren om tekniken innan WP02 startar (ADR). Namnger Klara ingen annan än ägaren kvarstår risken med en enda förvaltare, och den anges här. Om modellen i RDR-19 inte kan förvaltas skärs databaslagret ned.",
+  "cuts": [
+   58
+  ],
+  "note": "loc 55: KP-02 Standardantagande (Om det dröjer and GB-10 untouched)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] **KP-03 · Egen VM eller hanterad EU-tjänst (Q-26)** · *senast G0*",
+  "newText": "- [ ] **KP-03 · Egen VM (Q-26)** · *senast G0*",
+  "cuts": [
+   58
+  ],
+  "note": "loc 56: KP-03 heading"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vad:** Välj mellan en egen svensk IaaS-VM och en hanterad EU-tjänst för plattform eller databas, som Klara skulle kunna driva med mindre specialistkunskap. Ägaren bedömer om databastjänsten stöder rollmodellen i RDR-19. PUA väljer driftleverantören (PU-03).",
+  "newText": "  - **Vad:** Bekräfta att Klaras förvaltare kan driva en egen svensk IaaS-VM med driftkedjan som portas från journalsystem. Utvärderingen av en hanterad EU-tjänst för plattform eller databas utgår (förenkling 58 i designanalysens rapport, ägarens inriktning 2026-12-11). Frågan om nycklar utanför värden (KMS eller HSM) avgörs av KI:s behöriga företrädare i konsekvensbedömningen senast 2027-05-10 (Q-26). PUA väljer driftleverantören (PU-03).",
+  "cuts": [
+   58
+  ],
+  "note": "loc 57: KP-03 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Namnge operatörer och ersättare för 2027–2029, inklusive somrar och sändfönstret (preliminärt 07:00–21:45).",
+  "newText": "Namnge operatörer och ersättare för 2027–2029, inklusive somrar, för en morgonkontroll på högst 5 minuter före första utskicket varje dag med schemalagda utskick, även helger och helgdagar, och de två telefoner som tar emot larmen. Det finns ingen kvällsjour: sändfönstret (preliminärt 07:00–21:45) bevakas av larm, inte av personal, och ett missat utskick blir en kodad avvikelse som aldrig tas igen (RDR-03; förenkling 3 i designanalysens rapport). PI tar ställning till om risken för avvikelser utan kvällsjour godtas; planens standard är ja.",
+  "cuts": [
+   3
+  ],
+  "note": "loc 58: KP-04 Vad (duplicated reason in the last sentence dropped)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Avgör om journalsystems Idura-konto och 46elks-konto kan återanvändas.",
+  "newText": "Avgör om journalsystems 46elks-konto kan återanvändas, och Idura-kontot bara om BankID-inloggningen, som inte portas nu, ändå införs (förenkling 31 i designanalysens rapport).",
+  "cuts": [
+   31
+  ],
+  "note": "loc 59: KP-05 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Det är G0-kriterium 13 (planen §6).",
+  "newText": "Det är G0-kriterierna 13 a och 13 b (planen §6); kriterium 13 a får föras vidare till G2 (§3).",
+  "cuts": [
+   17
+  ],
+  "note": "verifier, cross-reference (not a listed location): criterion 13 is split into 13 a and 13 b (loc 15), so KP-05 no longer cites a criterion that does not exist"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**Om det dröjer:** G0-kriterium 13 uppfylls inte.",
+  "newText": "**Om det dröjer:** G0-kriterierna 13 a och 13 b uppfylls inte.",
+  "cuts": [
+   17
+  ],
+  "note": "verifier, cross-reference (not a listed location): KP-05 Om det dröjer follows the split of criterion 13 (loc 15)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vem:** Klara Psykiatri AB; PUA dokumenterar sin olämplighetsprövning [ATT FYLLA I: GB-36].",
+  "newText": "  - **Vem:** Klara Psykiatri AB; PUA dokumenterar sin olämplighetsprövning, som standard i ett avsnitt i utkastet till konsekvensbedömning, preliminärt vid G0 (RDR-21 p. 3) [ATT FYLLA I: GB-36].",
+  "cuts": [
+   69
+  ],
+  "note": "loc 60: KP-07 Vem (marker unfilled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "avser, och KI:s serverlösningar (sidan \"Servrar och lagring\", inte i underlaget), frågas KI (Q-04).",
+  "newText": "avser frågas KI (Q-04). Sidan \"Servrar och lagring\" (uppdaterad 2026-12-08; SRC-GUIDE-28) finns nu i underlaget, men den är ITA:s tjänstekatalog över servrar och lagring och inte en lista över godkända system, så frågan kvarstår. För alternativet drift hos KI anger sidan att en virtuell server (PaaS) säkerhetskopieras med en ögonblicksbild per dygn som sparas i 30 dagar, att ITA inte sköter installation, drift eller support av applikationer, som beställaren i stället ansvarar för, och att servern bara får administreras från KI:s nätverk eller via VPN; externa parter behöver ett supportkonsultkonto.",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: PU-02, the page 'Servrar och lagring' is on file (service catalogue; Q-04 stays open); verifier: \"utan att beställaren ansvarar\" (readable as \"without\") reworded after the quote \"Applikationsinstallation, drift eller support sköts inte av IT-avdelningen. Beställaren ansvarar för ...\""
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och vem hos KI dokumenterar skälet?",
+  "newText": "och vem hos KI dokumenterar skälet? Godtar KI lösenord och TOTP som personalens flerfaktorsautentisering (MCFFS 2026:11 4 kap. 17 §; SRC-LAW-13, EXT), eller kräver KI:s anvisningar e-legitimation för personalen? Planens standard är lösenord och TOTP; BankID via Idura portas bara om KI kräver e-legitimation eller om JF-01 finner att återkopplingen är vård (planen §7.4; förenkling 31 i designanalysens rapport).",
+  "cuts": [
+   31
+  ],
+  "note": "loc 61: PU-02 question on password + TOTP"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Bedöm leverantörskedjan enligt cybersäkerhetslagen 2 kap. 3 § p. 4 innan biträde, drift, backup och 46elks väljs (Q-27 a; SRC-LAW-13, EXT; G0-kriterium 17).",
+  "newText": "Bedöm leverantörskedjan enligt cybersäkerhetslagen 2 kap. 3 § p. 4 innan biträde, drift, backup och 46elks väljs (Q-27 a; SRC-LAW-13, EXT; G0-kriterium 17). Underlag: checklistan i bilagan till biträdesavtalet (alla krav och allmänna råd i MCFFS 2026:11 4 kap. 1–4 §§, vidareförda till underbiträden, med en granskningsklausul) och tabellen över leverantörskedjan (varje leverantör och programvarukälla med roll, uppgifter, plats, certifiering, underleverantörer, reservväg och incidentkontakt), som DBR-002 föreslår; KI undertecknar sin egen bedömning.",
+  "cuts": [
+   62
+  ],
+  "note": "loc 62: PU-03 supply chain (A15 = DBR-002)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och ett beslut om en andra SMS-leverantör [ATT FYLLA I: GB-32].",
+  "newText": "och KI:s beslut om planens standard att ingen andra SMS-leverantör granskas eller avtalas i förväg, utan att ett byte förbereds först vid en utlösare (RDR-21 p. 2) [ATT FYLLA I: GB-32].",
+  "cuts": [
+   53
+  ],
+  "note": "loc 63: PU-03 second SMS provider (marker unfilled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - *Varför människa: beslut om registerföring, rättigheter, gallring och underbiträden fattas enligt PUA:s delegationsordning.*",
+  "newText": "  - *Varför människa: beslut om registerföring, rättigheter, gallring och underbiträden fattas enligt PUA:s delegationsordning.*\n  - **Föreslaget, vilande (förenkling 48):** en underskriftssida per grind för de RDR som grinden kräver, undertecknad av PI, operatören och, för RDR-11, -15, -18 och -21, KI:s behöriga företrädare, med en karta från varje operativ punkt i de fyra RDR:erna till klausulen i det undertecknade biträdesavtalet, DPIA:n, gallringsbeslutet eller säkerhetsrutinen, och med de samlade bekräftelserna av poster i registret för designunderlag. KI registrerar sidan, och kodförrådet behåller dess referens och SHA-256. Förslaget ändrar en rutin för informationshantering och vilar tills KI:s arkivansvarig har svarat i ändringsposten `../changes/CHG-0001.md` (arkivkontrollen, planen §13); om formen godtas avgör PI och KI:s behöriga företrädare. Till dess godkänns RDR:erna i godkännandetabellen som den står.",
+  "cuts": [
+   48
+  ],
+  "note": "loc 64: PU-05 hold note only (cut 48 held for the archive check, CHG-0001)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och integritetsinformationen för vuxna och unga.",
+  "newText": "och integritetsinformationen (en sida för alla åldrar).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 65: PU-06 Vad"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Standardantagande:** KI äger konsekvensbedömningen. Operatören levererar ett underlagspaket (WP19-T06), som ordnas efter avsnitten i KI:s mall.",
+  "newText": "  - **Standardantagande:** KI äger konsekvensbedömningen. Operatören levererar ett underlagspaket (WP19-T06), som ordnas efter avsnitten i KI:s mall. Biträdesavtalet skrivs som en studiebilaga till KI:s egen mall för personuppgiftsbiträdesavtal om KI kräver en sådan, annars som det anpassade Egenvård-avtalet; arkivklausulerna följer med ordagrant som en fast arkivbilaga (WP19-T05). Incidentrutinen följer KI:s rutin och blankett om sådana finns (WP19-T10). Vilka mallar som gäller frågas i det samlade utskicket till KI (§8 a).",
+  "cuts": [
+   4
+  ],
+  "note": "loc 66: PU-06 Standardantagande, KI templates"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "bara i sista hand att uppgifterna sparas tills KI har beslutat (planen §6). Övrigt G4",
+  "newText": "bara i sista hand att uppgifterna sparas tills KI har beslutat (planen §6). Kopior hos SMS-leverantören (RDR-18 p. 11 rad 12): G3, före det första SMS:et till en deltagare. Övrigt G4; lottningslistans importfil (rad 10) i alla fall före importen",
+  "cuts": [
+   43
+  ],
+  "note": "loc 67: §4.4 table Q-17 b Senast cell (J/L timing)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Godtas i bilagan till biträdesavtalet; utan onödigt dröjsmål och högst 8 timmar tills KI:s incidentrutin finns, så att KI, om lagen omfattar KI, hinner lämna sin upplysning till FRA:s CSIRT inom 24 timmar; KI anger sin ställning enligt lagen |",
+  "newText": "| Godtas i bilagan till biträdesavtalet; utan onödigt dröjsmål och högst 8 timmar tills KI:s incidentrutin finns, så att KI, om lagen omfattar KI, hinner lämna sin upplysning till FRA:s CSIRT inom 24 timmar; KI anger sin ställning enligt lagen. Biträdets sida föreslås i DBR-013 (första underrättelse inom 1 timme från att en namngiven operatör misstänker en incident, skriftlig inom 8 timmar eller bilagans kortare frist, avbrott över 1 timme räknas) och DBR-014 (bilagans och operatörsavtalets klausuler); KI:s egen frist beslutar KI |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 68: §4.4 table Q-27 b (B27a = DBR-013, B27b = DBR-014)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-15 (del) | Vem som publicerar tillgänglighetsredogörelsen | PUA publicerar | G3 | Redogörelsen är ett G3-kriterium (REQ-ACC-002) | Publicering i PUA:s namn |",
+  "newText": "| Q-15 (del) | Vem som publicerar tillgänglighetsredogörelserna för deltagarsidorna och för personalwebben (DBR-003); om KI:s policy godtar egen granskning som utvärderingsmetod (DBR-004); adressen till KI:s befintliga meddelandefunktion och myndighetens exakta namn | PUA publicerar båda redogörelserna; egen granskning godtas; KI:s befintliga meddelandefunktion används, och ingen egen funktion byggs på studiens domäner | G2 för policyn, adressen och namnet; G3 för publiceringen | Redogörelserna är ett G3-kriterium (REQ-ACC-002). Godtar KI inte egen granskning köps en extern granskning, en kostnad under Q-22 | Publicering i PUA:s namn; KI:s egen policy |",
+  "cuts": [
+   28
+  ],
+  "note": "loc 69: §4.4 table Q-15 (del) (A26 = DBR-003, A29 = DBR-004)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "### 4.5 Statistiker\n",
+  "newText": "### 4.5 Statistiker och listframtagare\n",
+  "cuts": [
+   13
+  ],
+  "note": "loc 70: §4.5 heading"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] **ST-01 · Utse de två statistikerna och bekräfta oberoendet (Q-11)** · *rekommenderas före G2; senast G4*",
+  "newText": "- [ ] **ST-01 · Utse listframtagaren och studiens statistiker och bekräfta listframtagarens oberoende (Q-11)** · *rekommenderas före G2; senast G4*",
+  "cuts": [
+   13
+  ],
+  "note": "loc 71: ST-01 title"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vad:** Planen §3 har två skilda statistikerroller:\n    - **Randomiseringsstatistikern** (oblindad) tar fram tilldelningslistan utanför systemet, skriver randomiseringsplanen och tar emot avstämningsrapporten. Hen har ingen roll i rekrytering, återkoppling, uppföljning eller analys (planen §3; RDR-14).",
+  "newText": "  - **Vad:** Planen §3 har två skilda roller:\n    - **Listframtagaren** (oblindad) tar fram tilldelningslistan utanför systemet med dokumenterat skript och slumpfrö, skriver randomiseringsplanen, lägger listans SHA-256 i studiepärmen och tar emot avstämningsrapporten. Listframtagaren behöver inte vara statistiker: det kan vara en person i forskargruppen utan roll i rekrytering, behörighetsbedömning, återkoppling, uppföljning eller analys, eller Karolinska Trial Alliance om KTA bara levererar en listfil (pris anges; brev D skickas bara om ingen oberoende person finns). Om KTA levererar listan får KTA ingen avstämningsrapport; PI utser då en person i forskargruppen som tar emot den (planen §3; RDR-14).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 72: ST-01 Vad (the 'Studiens statistiker' bullet unchanged)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "    Ansökan anger att en medsökande bidrar med statistisk kompetens (s. 6). Om den personen får en av rollerna gäller rollens krav; samma person kan inte ha båda.\n  - **Vem:** PI utser; respektive statistiker bekräftar [ATT FYLLA I: GB-22].\n  - **Standardantagande:** Båda utses av PI (planen §3); behövs senast G4 (P-22).",
+  "newText": "    Ansökan anger att en medsökande bidrar med statistisk kompetens (s. 6). Om den personen blir studiens statistiker kan hen inte också vara listframtagare. Någon andra statistiker behövs inte.\n  - **Vem:** PI utser; listframtagaren och studiens statistiker bekräftar [ATT FYLLA I: GB-22]. PI anger också deras arbetsgivare (J-31, JF-22 a).\n  - **Standardantagande:** En person i forskargruppen utan de nämnda rollerna är listframtagare; KTA tillfrågas bara om ingen sådan finns. Båda utses av PI (planen §3); senast G4 (P-22).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 73: ST-01 paragraph, Vem and Standardantagande (marker unfilled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vem:** Randomiseringsstatistikern; PI godkänner.",
+  "newText": "  - **Vem:** Listframtagaren; PI godkänner.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 74: ST-02 Vem"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**Senare:** Randomiseringsstatistikern tar fram randomiseringslistan utanför systemet",
+  "newText": "**Senare:** Listframtagaren tar fram randomiseringslistan utanför systemet",
+  "cuts": [
+   13
+  ],
+  "note": "loc 75: §4.5 Senare, first sentence"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Randomiseringsstatistikern stämmer av använda platser mot tilldelningar varje månad och vid varje låsning.",
+  "newText": "Listframtagaren, eller den person i forskargruppen som PI utser om KTA levererar listan (ST-01), stämmer av använda platser mot tilldelningar vid fasta tillfällen: efter de första cirka 20 tilldelningarna i RCT:n, efter varje driftsättning eller ändring under rekryteringen som rör tilldelning, behörighet eller strata, vid cirka 80 tilldelningar och vid båda låsningarna (RDR-14 p. 6).",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "locs 76+77 merged: §4.5 Senare, last sentence (role rename + event-triggered reconciliation)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Klaras förvaltare avböjer TypeScript skriftligen | Byt till A3-varianten (Python/Django) innan WP03 startar |",
+  "newText": "| Klaras förvaltare avböjer TypeScript skriftligen | Ägaren planerar om innan WP02 startar; ingen färdig Python/Django-variant hålls (förenkling 58) |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 78: §5 row 2027-01-31 (trigger and later cells unchanged)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "CI fallerar; G1 passeras inte; inga krav i områdena ENR … PRV får status `implemented`",
+  "newText": "CI fallerar; G1 passeras inte; inga krav i områdena ENR … PRV får status `implemented`, och inga studiefunktionstester i de områdena kan föras in (matrisregel 7 b)",
+  "cuts": [
+   12
+  ],
+  "note": "loc 79: §5 G1 row"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Skär ned till pilotminimum (t.ex. BankID, finputs av export) |",
+  "newText": "| Skär ned till pilotminimum (t.ex. finputs av export) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 80: §5 row 2027-03-31"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| När som helst | Sponsorns PM landar i MDSW (RC-27) | STOPP; omplanering enligt MDR:s regler om kliniska prövningar i kapitel VI: i dag art. 82 enligt lag (2021:600) 2 kap. 6 § (huvudregel tillstånd enligt art. 70.7 b; enligt HSLF-FS 2021:32 6 kap. 1 § får sponsorn för en icke CE-märkt produkt i klass I eller en icke-invasiv produkt i klass IIa eller IIb, eller en sådan CE-märkt produkt som används utanför sitt avsedda ändamål, i stället påbörja prövningen enligt art. 70.7 a direkt efter valideringsdatum vid ett positivt yttrande, annars 40 dagar efter valideringsdatum om Etikprövningsmyndigheten inte avgett ett negativt yttrande; en CE-märkt produkt som används inom sitt avsedda ändamål utan ytterligare betungande eller invasiva ingrepp anmäls till Läkemedelsverket minst 30 dagar före start enligt 6 kap. 3 §), undantagen från den vanliga etikprövningen genom etikprövningslagen 4 a § p. 2, med etisk granskning enligt lag (2021:603) 4–5 §§; enligt förslaget till ändrad MDR, COM(2025) 1023, om det antas: art. 62 med ny inledning (prövning av en produkt som inte har släppts ut på marknaden eller tagits i bruk enligt förordningen) och ansökningsförfarandet i art. 70, som förslaget inte ändrar; art. 82 utgår (4 a § p. 1), med svenska följdändringar som ännu inte finns (lagstiftningsläget overifierat; W-01) |",
+  "newText": "| När som helst | Sponsorns PM landar i MDSW (RC-27) | STOPP; omplanering: RCT:n, och möjligen piloten, blir en klinisk prövning enligt MDR kapitel VI med ansökan via Läkemedelsverket; vägen utreds vid omplaneringen (RC-27) |",
+  "cuts": [
+   21
+  ],
+  "note": "loc 81: §5 MDSW row, third cell (Sponsorn | FH-06 kept)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Ta fram randomiseringslistan och lämna den förseglad | Oberoende statistiker (randomiseringsstatistikern) | G5 | §4.5 |",
+  "newText": "| Ta fram randomiseringslistan och lämna den förseglad | Listframtagaren (oberoende person i forskargruppen eller KTA; Q-11) | G5 | §4.5 |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 82: §6 row"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "46elks roll och avtal, och vem som undertecknar; andra SMS-leverantör;",
+  "newText": "46elks roll och avtal, och vem som undertecknar; ingen andra SMS-leverantör i beredskap (byte bara vid en utlösare, RDR-21 p. 2);",
+  "cuts": [
+   53
+  ],
+  "note": "loc 83: §7 Q-04 question cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "en visad summa bara om PI beslutar det, annars dras REQ-ELG-002 tillbaka | G2 | PI | FH-13 |",
+  "newText": "en visad summa bara om PI beslutar det, annars dras REQ-ELG-002 tillbaka; rekommenderat vid gränsvärden bara på ISI: ingen visad summa, handsummering med en oberoende andra summering | G2 | PI | FH-13 |",
+  "cuts": [
+   38
+  ],
+  "note": "loc 84: §7 Q-07"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-11 | Strata, blockstorlekar, vem är den oberoende statistikern | Kön (små kategorier sammanslagna); blockstorlekarna bestäms av randomiseringsstatistikern i randomiseringsplanen,",
+  "newText": "| Q-11 | Strata, blockstorlekar, vem är den oberoende listframtagaren (KTA-delen av Q-28 ingår här) | Kön (små kategorier sammanslagna); blockstorlekarna bestäms av listframtagaren i randomiseringsplanen,",
+  "cuts": [
+   13
+  ],
+  "note": "loc 85: §7 Q-11 question and default"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| G4 | Randomiseringsstatistikern; PI utser | ST-01, ST-02 |",
+  "newText": "| G4 | Listframtagaren; PI utser | ST-01, ST-02 |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 86: §7 Q-11 answerer cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "(b) för prospekt ett registrerat KI-beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe, G3; övrigt G4",
+  "newText": "(b) för prospekt ett registrerat KI-beslut innan det första prospektet registreras, eller ett kriterium kopplat till en milstolpe, G3; för kopior hos SMS-leverantören (RDR-18 p. 11 rad 12) G3, före det första SMS:et till en deltagare; övrigt G4, lottningslistans importfil (rad 10) i alla fall före importen",
+  "cuts": [
+   43
+  ],
+  "note": "loc 87: §7 Q-17 part (b)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Ägaren behåller koden; evig licens med källkod; jäv deklareras | G0 |",
+  "newText": "| Ägaren behåller koden; evig licens med källkod; jäv deklareras | G0 (avtalskedja och jävsdeklarationer); G3, före biträdesavtalet (licens) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 88: §7 Q-21 gate cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-22 | Ägarens kapacitet och finansiering; penetrationstester, tillgänglighetsgranskning, drift;",
+  "newText": "| Q-22 | Ägarens kapacitet och finansiering; ett externt penetrationstest och månatliga säkerhetstester, drift;",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "locs 89+90 merged: §7 Q-22 question cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-23 | Produktionsoperatör och ersättare 2027–2029; produktionsåtkomst | Klaras personal; ägaren ersättare (blir underbiträde) |",
+  "newText": "| Q-23 | Produktionsoperatör och ersättare 2027–2029; morgonkontroll varje dag med utskick; svarsnivå vid avbrott i sändfönstret; produktionsåtkomst | Klaras personal; ägaren ersättare (blir underbiträde); ingen kvällsjour, larm till två telefoner, morgonkontroll, åtgärd nästa arbetsdag om deltagarnas säkerhet inte berörs, och avbrott anmäls till KI inom bilagans incidentfrist (svarsnivån föreslås stängd genom DBR-014) |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 91: §7 Q-23 question and standard cells (rest of row unchanged)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-24 | Domän och 46elks-nummer; återanvändning av Idura- och 46elks-konto |",
+  "newText": "| Q-24 | Domän och 46elks-nummer; återanvändning av 46elks-kontot (Idura-kontot bara om BankID införs) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 92: §7 Q-24 question cell"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-26 | Egen svensk VM eller hanterad EU-tjänst | Egen VM med portad driftkedja | G0 | Klara, ägaren; PUA beslutar | KP-03 |",
+  "newText": "| Q-26 | Nyckelförvaring: skulle nycklar utanför värden (KMS eller HSM) sänka restrisken i konsekvensbedömningen så att förhandssamråd med IMY undviks? Driftformen är egen svensk VM; utvärderingen av en hanterad EU-tjänst utgår (förenkling 58) | Ingen KMS eller HSM; nycklarna på värden anges som en begränsning i KI:s DPIA (RDR-21 p. 7). Egen VM med portad driftkedja | G0 (driftform); senast 2027-05-10 (nyckelförvaring) | KI:s behöriga företrädare (PUA); Klara och ägaren för driftformen | KP-03 |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 93: §7 Q-26 row"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Godtas i bilagan; utan onödigt dröjsmål och högst 8 timmar tills KI:s incidentrutin finns; KI bekräftar sin ställning enligt lagen och sin incidentrutin |",
+  "newText": "| Godtas i bilagan; utan onödigt dröjsmål och högst 8 timmar tills KI:s incidentrutin finns; KI bekräftar sin ställning enligt lagen och sin incidentrutin. (b) föreslås stängd för biträdets del genom DBR-013 och DBR-014; (a) stöds av checklistan och tabellen över leverantörskedjan i DBR-002 |",
+  "cuts": [
+   3,
+   62
+  ],
+  "note": "loc 94: §7 Q-27 standard cell (A15 part belongs to cut 62; Svarar cell unchanged)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-28 | REDCap-API vid KI/Karolinska; randomisering via KTA | Fråga nu; svaren blockerar inget | G4 |",
+  "newText": "| Q-28 | REDCap-API vid KI/Karolinska (brev B och C); KTA-delen ingår i Q-11 | REDCap-breven skickas inte som standard (förenkling 71; PI avgör); svaren blockerar inget | G4 |",
+  "cuts": [
+   71,
+   13
+  ],
+  "note": "locs 95+96 merged: §7 Q-28 (cut 13 removes only the KTA part)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Alternativ 1: nej; återkopplingens SOP och den frysta frasbanken förbjuder det | G2 | PI | FH-13 |",
+  "newText": "Alternativ 1: nej; klinikerhandboken och den frysta frasbanken förbjuder det | G2 | PI | FH-13 |",
+  "cuts": [
+   29
+  ],
+  "note": "loc 97: §7 Q-29"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "(b) bara i en sidotabell som skrivs över vid radering, så att en raderad pilotdeltagare inte längre spärras",
+  "newText": "(b) bara i en sidotabell som skrivs över vid radering, så att en raderad pilotdeltagare inte längre spärras; föreslaget i förenkling 72, vilande i väntan på arkivkontrollen i CHG-0001: ingen sidotabell, varje förstörelsebeslut anger vilka fält som finns kvar, och en raderad pilotdeltagare fångas i RCT:ns screeningsamtal genom egen uppgift",
+  "cuts": [
+   72
+  ],
+  "note": "loc 98: §7 Q-36 hold note only (cut 72 held, CHG-0001)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Licens till koden undertecknad, med klausulen om användning efter projektet; avtalskedja registrerad, inklusive vem som betalar och avtalar med Klara Psykiatri och driften (Q-22); jävsdeklarationer arkiverade (ÄG-01; G0-kriterium 11).",
+  "newText": "- [ ] Avtalskedja registrerad, inklusive vem som betalar och avtalar med Klara Psykiatri och driften (Q-22); jävsdeklarationer arkiverade (ÄG-01; G0-kriterium 11). Licensen till koden, med klausulen om användning efter projektet, hör till G3, före biträdesavtalet (förenkling 17).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 99: §8 Roller licence line"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Innehavare av domäner och SMS-nummer beslutad; neutrala domäner registrerade och 46elks-numret beställt (KP-05; G0-kriterium 13).",
+  "newText": "- [ ] Innehavare av domäner och SMS-nummer beslutad; 46elks-numret beställt (KP-05; G0-kriterium 13 b); neutrala domäner registrerade (G0-kriterium 13 a, som får föras vidare till G2).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 100: §8 Drift domains and number"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] MDR-PM: metoden godtagen (D-01), utkastet ifyllt,",
+  "newText": "- [ ] MDR-PM: dispositionen godtagen eller ersatt av forskningshuvudmannens eget format (D-01), utkastet ifyllt,",
+  "cuts": [
+   20
+  ],
+  "note": "loc 101: §8 MDR-PM line"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Granskare för EXT-källor utsedd; G0-dokumentens källor har status VER (FH-09).",
+  "newText": "- [ ] Granskare för bärande källor utsedd; G0:s bärande källor (roll-PM:et §13 och de registerposter G0 vilar på) har status VER (FH-09).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 102: §8 Regulatoriskt"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Granskningsögonblicksbilden `reviews/gate-G0-ÅÅÅÅ-MM-DD.md` finns och är genomgången.",
+  "newText": "- [ ] Granskningsögonblicksbilden `reviews/gate-G0-ÅÅÅÅ-MM-DD.md` finns, anger baslinjetaggen `plan-baseline-g0` och dess commit, och är genomgången.",
+  "cuts": [
+   18
+  ],
+  "note": "loc 103: §8 snapshot line"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Beslut att G0 är passerad, och registrering i `docs/gates.json` av namngiven person (GB-02).",
+  "newText": "- [ ] Beslut att G0 är passerad, och registrering i `docs/gates.json` av namngiven person, med eventuella kriterier som förs vidare (bara de som är märkta Lag: nej, §3) (GB-02).\n- [ ] De fem samlade e-postutskicken skickade, med svarsdatum och märkning per fråga (§8 a; G0-kriterium 20; GB-42).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 104: §8 gate record line and new e-mail line"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "## 9. Rättsliga hänvisningar och verifieringsstatus",
+  "newText": "### 8 a. Fem samlade e-postutskick (förenkling 17; DBR-012)\n\nFaktafrågorna i §4 skickas första veckan i januari 2027 i fem samlade utskick, ett per mottagare, med svarsdatum [ATT FYLLA I: GB-42]. Varje fråga märks antingen \"tystnad = standard för bygget (endast utveckling och CI)\" eller \"svar krävs före\" en angiven grind. Tystnad stänger aldrig en fråga i planens §15, bekräftar aldrig en post i registret för designunderlag och avgör aldrig en roll eller delegation, en rättslig grund, ett avtal eller ett godkännande (även Afas medgivande till en omfördelning), eller ett faktum som en rättslig skyldighet vilar på (klinikernas arbetsgivare, ersättning till Klara Psykiatri, försäkringsskydd, 46elks villkor och anslagsvillkoren). En fråga i §15 stängs bara genom skriftligt svar från den som svarar enligt §7. PI:s underskrift vid grinden får bekräfta standardval som bara gäller önskemål, samlat.\n\n| Utskick | Mottagare | Innehåll | Avsändare |\n|---|---|---|---|\n| 1 | KI: behörig företrädare, registrator, upphandling, försäkring och forskningsekonomi; dataskyddsombudet konsulteras (arkivfrågorna går i frågelistan, PU-08) | FH-01, FH-02, PU-01–PU-07, PU-09, PU-10; Q-02, Q-19, Q-22; KI:s mallar för biträdesavtal och incidentrutin (WP19-T05, WP19-T10); om staging med personalens testtelefoner får köras innan driftleverantören står i biträdesavtalet och registeranmälan (G0-kriterium 9; standard: kriteriet gäller som det står) | PI |\n| 2 | PI (underlag inför G0-mötet) | FH-03, FH-05, FH-10; Q-01, Q-08, Q-13 | Ägaren |\n| 3 | Klara Psykiatri AB | KP-01–KP-07; Q-03, Q-04, Q-23, Q-24 | PI |\n| 4 | Afa FoU | Brev E, bara efter PI:s beslut (Q-25) och när de poster i registret för designunderlag som brevets meningar vilar på är bekräftade; Q-20; J-12 | PI, med medelsförvaltaren vid en underrättelse |\n| 5 | 46elks AB | Brev A (Q-04, Q-24) | Avtalsparten mot 46elks (K-01) |\n\n## 9. Rättsliga hänvisningar och verifieringsstatus",
+  "cuts": [
+   17
+  ],
+  "note": "loc 105: new §8 a (B26 = DBR-012; GB-42 marker unfilled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Datum för omprövning av lagstiftning som ändras finns i bevakningslistan i `traceability-matrix.md` §2.4 (W-01 … W-30).",
+  "newText": "Datum för omprövning av lagstiftning som ändras finns i bevakningslistan i `traceability-matrix.md` §2.4 (W-01 … W-31; efter förenkling 5 omprövas bara de aktiva och villkorade raderna).",
+  "cuts": [
+   5
+  ],
+  "note": "loc 106: §9 intro"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| MDR (EU) 2017/745 art. 62, 70.7 och 82 (SRC-LAW-08); lag (2021:600) 2 kap. 6 §, HSLF-FS 2021:32 6 kap. 1 och 3 §§ och lag (2021:603) 4–5 §§ (SRC-LAW-09) | Stoppvillkoret vid slutsatsen MDSW; vägen till klinisk prövning, beskriven neutralt med hänsyn till COM(2025) 1023 (W-01) | EXT — verifieras mot primärkälla; lag (2021:600) och (2021:603) som konsoliderad text i evidence |",
+  "newText": "| MDR (EU) 2017/745 kapitel VI (SRC-LAW-08) | Stoppvillkoret vid slutsatsen MDSW; prövningsvägen utreds först vid omplanering (RC-27) | EXT — verifieras mot primärkälla |",
+  "cuts": [
+   21
+  ],
+  "note": "loc 107: §9 MDR source row (SRC-LAW-09 dropped)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "återanvändning av journalsystems Idura- och 46elks-konto |",
+  "newText": "återanvändning av journalsystems 46elks-konto (Idura-kontot bara om BankID införs) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 108: GB-14"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "finansiering av penetrationstester, tillgänglighetsgranskning och drift;",
+  "newText": "finansiering av ett externt penetrationstest, månatliga säkerhetstester och drift;",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "locs 109+110 merged: GB-16"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| GB-19 | Namngiven granskare för EXT-källor | FH-09 | J-21, SB-43 | Forskningshuvudmannen | G0 |",
+  "newText": "| GB-19 | Namngiven granskare för bärande källor | FH-09 | J-21, SB-43 | Forskningshuvudmannen | G0 |",
+  "cuts": [
+   2
+  ],
+  "note": "loc 111: GB-19"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| GB-22 | Namn på randomiseringsstatistikern och studiens (blindade) statistiker, och deras bekräftelser av oberoende |",
+  "newText": "| GB-22 | Namn på listframtagaren och studiens statistiker, listframtagarens bekräftelse av oberoende och bådas arbetsgivare |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 112: GB-22"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "eventuell andra SMS-leverantör (G3)",
+  "newText": "beslut om att ingen andra SMS-leverantör hålls i beredskap (G3)",
+  "cuts": [
+   53
+  ],
+  "note": "loc 113: GB-32"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| PU-13, PU-01 | P-42, P-35 | KI:s behöriga företrädare | G0 |",
+  "newText": "| PU-13, PU-01 | P-42, P-35 | KI:s behöriga företrädare | G0 |\n| GB-42 | Svarsdatum för de fem samlade e-postutskicken (§8 a) | §8 a | — | PI | G0 |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 114: new field GB-42 after GB-41"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Q-26, Q-27 a, Q-41 (utlåtande beställt).",
+  "newText": "Q-26, Q-27 a, Q-41 (utlåtande beställt). PI:s rad om GCP och monitor (FH-08, P-22), före undertecknandet av roll-PM:et; standardantagandet nej gäller tills PI svarat.",
+  "cuts": [
+   32,
+   75
+  ],
+  "note": "loc 115: §B G0 line, pointing to FH-08 where the line now sits"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Metoden godtas och utkastet fylls i vid G0.",
+  "newText": "Dispositionen godtas och utkastet fylls i vid G0.",
+  "cuts": [
+   20
+  ],
+  "note": "context alignment (not a listed location): §2 Kritisk väg, the template is now an outline (cut 20, as FH-06 (a))"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Det slutliga PM:et med påståendegranskning ska vara undertecknat före G2.",
+  "newText": "Det slutliga PM:et med påståendekontroll ska vara undertecknat före G2.",
+  "cuts": [
+   68
+  ],
+  "note": "context alignment (not a listed location): §2 Kritisk väg, claims check renamed (cut 68, as the G2 list and FH-06)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Klaras besked 2027-01-31 avgör programspråket innan WP03 startar.",
+  "newText": "Klaras besked 2027-01-31 avgör programspråket innan WP02 startar.",
+  "cuts": [
+   58
+  ],
+  "note": "context alignment (not a listed location): §2 Kritisk väg, WP03 -> WP02 as KP-02 and the §5 row (cut 58; ADR v1.1)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Informationstexten för unga (ett G2-kriterium) kan inte skrivas",
+  "newText": "Informationstextens avsnitt för 16–17-åringar (ett G2-kriterium) kan inte skrivas",
+  "cuts": [
+   10
+  ],
+  "note": "context alignment (not a listed location): FH-14 Om det dröjer, one information text (cut 10, as the G2 list and FH-20)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "*ställ nu; senast G4*",
+  "newText": "*PI avgör; senast G4*",
+  "cuts": [
+   71,
+   13
+  ],
+  "note": "context alignment (not a listed location): ÄG-07 deadline, nothing is asked now by default (cuts 71, 13)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Driftform vald: egen VM eller hanterad tjänst (KP-03).",
+  "newText": "- [ ] Driftform bekräftad: egen VM (KP-03).",
+  "cuts": [
+   58
+  ],
+  "note": "context alignment (not a listed location): §8 Drift, managed-service evaluation dropped (cut 58, as KP-03)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "    Bekräftelsen kan ges för en registerversion i taget, i ett daterat dokument som anger version, commit och PDF/A-filens SHA-256.",
+  "newText": "    Bekräftelsen kan ges för en registerversion i taget, i ett daterat dokument som anger version, commit och PDF/A-filens SHA-256.\n\n    Registret v0.4 har 27 poster, alla med status `proposed`. Efter grund: praxis DBR-004, DBR-006, DBR-018, DBR-020 och DBR-022; strängare tolkning DBR-001, DBR-005, DBR-011, DBR-012, DBR-013, DBR-017, DBR-019, DBR-021, DBR-023 och DBR-024; robust utformning DBR-002, DBR-003, DBR-007, DBR-008, DBR-009, DBR-010, DBR-014, DBR-015, DBR-016, DBR-025, DBR-026 och DBR-027, av vilka ägaren valde DBR-003, DBR-015, DBR-016 och DBR-025 (OD-12). Ingen post vilar på mildare praxis.",
+  "cuts": [
+   2,
+   3,
+   10,
+   13,
+   15,
+   17,
+   26,
+   28,
+   62,
+   66,
+   68,
+   75
+  ],
+  "note": "controller visibility (not a listed location): PU-13 lists the 27 proposed entries by basis, as the register entries' 'G0 pack PU-13 and §8' visibility and notes c8 require; IDs listed one by one (guard)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och att poster som vilar på mildare praxis kräver PUA:s beslut (PU-13).",
+  "newText": "och att poster som vilar på mildare praxis kräver PUA:s beslut (PU-13). Registrets 27 föreslagna poster är listade efter grund i PU-13, med strängare tolkningar och robusta utformningar var för sig.",
+  "cuts": [
+   17,
+   75
+  ],
+  "note": "controller visibility (not a listed location): §8 PU-13 line points to the listing by basis"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "PI bekräftar vid G0); eget samtycke; ej mogna utesluts;",
+  "newText": "PI bekräftar vid G0); eget samtycke och ingen väg via vårdnadshavare (förslag, DBR-018); ej mogna utesluts;",
+  "cuts": [
+   26
+  ],
+  "note": "controller visibility (not a listed location): §7 Q-09 names DBR-018, which the entry gives as its G0 pack visibility"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 2026-12-11 | 0.7 | Granskning av KI-ombaseringen. §1: rekommenderad standard för avtalen (JF-15), arkivlagen 15 §, 46elks biträdesavtal på begäran med sitt villkor, Afas avtal och villkor samt Klaras intyg som underlag (SRC-APP-27–29) och versionerna av G0-utkasten rättade. Kriterium 1: arkivlagen 12 och 15 §§. G2-listan: försäkringens begränsningar. FH-02: projektledarens anställning (villkoren punkt 6). FH-10 och GB-23: bara ett eventuellt beslutsbrev återstår (J-12). FH-18 och Q-19: vad SPS täcker och samlingsförsäkring som rekommenderad standard. FH-19, Q-25 och Q-40: villkoren punkt 3, 5 j, 12.3, 16.1 och 16.4 i stället för \"inte verifierade\"; medelsförvaltaren lämnar en underrättelse enligt punkt 16.1. FH-21: RA-FS 1999:1 7 § ordagrannare. §4.1: Afas begäran om projektmaterial och kopia av etikgodkännandet till Afa. ÄG-01 och ÄG-02: licensen mot Afas texter och villkoren om finansiering. KP-01: Klaras intyg är en avsiktsförklaring. PU-02: KI:s regler om godkända system (Anvisningar 2.1–2.3). PU-03: vem som tecknar med 46elks (rekommenderad standard: biträdet) och att förfrågan 2026-03-09 inte är verifierad. PU-08, Q-37: KA-01…KA-14 och listans svarsregister. Q-02: i vars verksamhet forskningen utförs. Q-04: jämförelsen av SMS-leverantörer som analys. Q-20, Q-21, Q-22 enligt planen. §9: källraderna för SRC-APP-27–29. Inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "newText": "| 2026-12-11 | 0.7 | Granskning av KI-ombaseringen. §1: rekommenderad standard för avtalen (JF-15), arkivlagen 15 §, 46elks biträdesavtal på begäran med sitt villkor, Afas avtal och villkor samt Klaras intyg som underlag (SRC-APP-27–29) och versionerna av G0-utkasten rättade. Kriterium 1: arkivlagen 12 och 15 §§. G2-listan: försäkringens begränsningar. FH-02: projektledarens anställning (villkoren punkt 6). FH-10 och GB-23: bara ett eventuellt beslutsbrev återstår (J-12). FH-18 och Q-19: vad SPS täcker och samlingsförsäkring som rekommenderad standard. FH-19, Q-25 och Q-40: villkoren punkt 3, 5 j, 12.3, 16.1 och 16.4 i stället för \"inte verifierade\"; medelsförvaltaren lämnar en underrättelse enligt punkt 16.1. FH-21: RA-FS 1999:1 7 § ordagrannare. §4.1: Afas begäran om projektmaterial och kopia av etikgodkännandet till Afa. ÄG-01 och ÄG-02: licensen mot Afas texter och villkoren om finansiering. KP-01: Klaras intyg är en avsiktsförklaring. PU-02: KI:s regler om godkända system (Anvisningar 2.1–2.3). PU-03: vem som tecknar med 46elks (rekommenderad standard: biträdet) och att förfrågan 2026-03-09 inte är verifierad. PU-08, Q-37: KA-01…KA-14 och listans svarsregister. Q-02: i vars verksamhet forskningen utförs. Q-04: jämförelsen av SMS-leverantörer som analys. Q-20, Q-21, Q-22 enligt planen. §9: källraderna för SRC-APP-27–29. Inget fält för underskrift, godkännande eller verifiering ifyllt. |\n| 2026-12-11 | 0.8 | Designförenklingarna 2, 3, 5, 6, 10, 11, 12, 13, 15, 18, 20, 21, 28, 29, 30, 31, 32, 37, 47, 53, 58, 62, 66, 67, 68 och 75 tillämpade, och förenklingarna 4, 17, 26, 38, 43, 69 och 71 delvis tillämpade (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"); förenklingarna 48 och 72 är vilande i väntan på arkivkontrollen (`../changes/CHG-0001.md`), med en notering vid PU-05 och Q-36 och planens krav oförändrade. §1: bärande källor (förenkling 2), bevakningslistan W-01 … W-31 med aktiva och villkorade rader (förenkling 5), MDR-mallen som disposition v0.5 (förenkling 20), versionerna av G0-utkasten och registrets 27 föreslagna poster. §2: den kritiska vägen (dispositionen, påståendekontroll, programspråket före WP02) och G2-listan (påståendekontroll och rutin, förenkling 68; systembeskrivning utan källtabell, förenkling 2; en informationstext med avsnitt för 16–17-åringar och integritetsinformationen, förenkling 10; 2027 års lydelse av 18 § för alla samtycken, förenkling 26 och DBR-019). §3: kolumnen Lag och regeln att bara kriterier märkta nej får föras vidare (förenkling 17; DBR-011; OD-10), kriterierna 4 (disposition), 7 (baslinjetaggen, förenkling 18), 8 (bärande källor), 10 (förvaltare och ersättare, förenkling 58) och 11 (licensen till G3), kriterium 13 delat i 13 a och 13 b, och nytt kriterium 20 om de fem samlade e-postutskicken (DBR-012). §4.1: FH-05 (förenkling 30), FH-06 (disposition i rubriken och i (a), D-04 struken, påståendekontroll med DBR-025, matrisregel 7 b och vägen vid slutsatsen MDSW som utreds vid omplaneringen), FH-08 med PI:s rad om GCP och monitor (förenklingarna 32 och 75), FH-09 (bärande källor och V-listan), FH-13 (ingen visad summa vid gränsvärden bara på ISI som rekommendation, förenkling 38), FH-14 (förslaget utan väg via vårdnadshavare, DBR-018; markeringen \"under 18\", förenkling 66; SPIRIT-C och CONSORT-C som PI:s val, förenkling 11), FH-17, FH-19, FH-20 (planen WP02, förenkling 47) och raderna Roller och Studiesida (förenkling 37). §4.2: ÄG-01, ÄG-02 (ett externt penetrationstest, förenkling 15; egen tillgänglighetsgranskning, förenkling 28 och DBR-004), ÄG-06 och ÄG-07 (REDCap-breven skickas inte som standard, förenkling 71; KTA-frågan i Q-11, förenkling 13). §4.3: KP-02 och KP-03 (förenkling 58), KP-04 (ingen kvällsjour, förenkling 3), KP-05 (förenkling 31; kriterierna 13 a och 13 b) och KP-07 (förenkling 69). §4.4: PU-02 (sidan \"Servrar och lagring\" finns nu i underlaget och är ITA:s tjänstekatalog, Q-04 kvarstår, L-14; lösenord och TOTP, förenkling 31), PU-03 (DBR-002, förenkling 62; ingen andra SMS-leverantör i beredskap, förenkling 53), PU-06 (KI:s mallar, förenkling 4), PU-13 (registrets poster listade efter grund) och raderna Q-17 b (förenkling 43), Q-27 b (DBR-013 och DBR-014) och Q-15 (DBR-003 och DBR-004). §4.5: listframtagare i stället för randomiseringsstatistiker och avstämning vid fasta tillfällen (förenklingarna 13 och 6). §5: raderna 2027-01-31, G1, 2027-03-31 och MDSW. §6: raden om randomiseringslistan. §7: Q-04, Q-07, Q-09 (DBR-018), Q-11, Q-17, Q-21, Q-22, Q-23, Q-24, Q-26, Q-27, Q-28, Q-29 och Q-36. §8 (bland annat driftformen egen VM) och nytt §8 a. §9: bevakningslistan och källraden för MDR (SRC-LAW-09 struken). Fälten GB-14, GB-16, GB-19, GB-22 och GB-32, nytt fält GB-42 och §B. Kriterierna 3 och 16 säger förenkling 1 i stället för nedskärning 1. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "cuts": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   10,
+   11,
+   12,
+   13,
+   15,
+   17,
+   18,
+   20,
+   21,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   37,
+   38,
+   43,
+   47,
+   48,
+   53,
+   58,
+   62,
+   66,
+   67,
+   68,
+   69,
+   71,
+   72,
+   75,
+   "L-14"
+  ],
+  "note": "History row 0.8 (ownsHistory); verifier: apply-partly cuts (4, 17, 26, 38, 43, 69, 71) listed as partly applied; FH-06 heading and KP-05 criterion references added"
+ }
+]

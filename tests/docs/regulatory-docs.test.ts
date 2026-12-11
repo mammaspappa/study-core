@@ -3,16 +3,15 @@ import { describe, expect, it } from "vitest";
 import { checkInternalLinks, checkVersionedDoc, listMarkdown } from "../lib/docs.ts";
 import { repoRoot } from "../lib/trace.ts";
 
-/** Documents that must carry a version header and a history table (REQ-DOC-002). */
+/**
+ * Documents that are signed, submitted or delivered to the controller carry a
+ * version header and a history table (REQ-DOC-002). Working documents (the
+ * plan, the matrix, the playbook, progress.md and the source-verification
+ * checklist) are versioned by git commit and tag (design simplification cut 49).
+ */
 function versionedDocs(): string[] {
-  const top = [
-    "docs/implementation-plan.md",
-    "docs/traceability-matrix.md",
-    "docs/regulatory-decision-records.md",
-    "docs/claude-code-playbook.md",
-    "docs/intended-purpose-statement.md",
-  ];
-  const dirs = ["docs/adr", "docs/regulatory", "docs/governance", "docs/system-description", "docs/correspondence", "docs/verification"];
+  const top = ["docs/regulatory-decision-records.md", "docs/intended-purpose-statement.md"];
+  const dirs = ["docs/adr", "docs/regulatory", "docs/governance", "docs/system-description", "docs/correspondence"];
   const nested = dirs.flatMap((d) => listMarkdown(repoRoot, d));
   return [...top, ...nested].filter((rel) => !/(^|\/)(README|.*-template)\.md$/.test(rel));
 }

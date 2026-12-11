@@ -17,14 +17,17 @@ export function readRepoFile(rel: string): string {
   return fs.readFileSync(path.join(repoRoot, rel), "utf8");
 }
 
-export const REQ_STATUSES = new Set([
-  "planned",
-  "in-progress",
-  "implemented",
-  "verified",
-  "withdrawn",
-  "n/a",
-]);
+/**
+ * The only values a matrix Status cell may hold (traceability-matrix §1; owner
+ * direction 2026-12-11, OD-1). `—` marks a live row whose status is derived.
+ */
+export const REQ_HAND_STATUSES = new Set(["—", "withdrawn", "n/a"]);
+
+/** Statuses a live row derives to, in order (deriveReqStatus; traceability-matrix §1). */
+export const REQ_DERIVED_STATUSES = ["planned", "in-progress", "implemented", "verified"] as const;
+export type DerivedStatus = (typeof REQ_DERIVED_STATUSES)[number];
+/** A derived status, or a `withdrawn` or `n/a` Status cell passed through as it is. */
+export type ReqStatus = DerivedStatus | "withdrawn" | "n/a";
 
 export interface ReqRow {
   id: string;
@@ -215,8 +218,12 @@ export interface MatrixInput {
   plan: string;
   progress: string;
   fs: FsAdapter;
-  /** `status` of docs/regulatory/rdr-01-status.json; enables the RDR-01 area rule (matrix rule 7). */
+  /** `status` of docs/regulatory/rdr-01-status.json; enables matrix rule 7 (the derived-status hold and the G1 study-feature check). */
   rdr01Status?: string;
+  /** Unconfirmed DBR IDs cited by a REQ row (design-basis-method §7); from basis.ts dbrHolds(). */
+  dbrUnconfirmed?: (reqId: string) => string[];
+  /** Repository-relative test files for matrix rule 7(b): *.test.ts, *.test.tsx, *.spec.ts and *.sql under tests/ and db/tests/, excluding tests/lib/. */
+  testFiles?: string[];
 }
 
 /** REQ areas that RDR-01 lists: `implemented` needs a not-MDSW sponsor position (matrix rule 7). */
@@ -237,13 +244,134 @@ export function verificationEvidenceLines(progress: string): string[] {
   return (end ? rest.slice(0, end.index) : rest).split("\n").filter((l) => l.trim().startsWith("|"));
 }
 
-/** Matrix rules 1–5, 7, 8 of traceability-matrix §1, plus plan ↔ matrix consistency. */
+const TEST_FILE_RE = /\.(?:ts|tsx|sql|js|mjs)$/;
+const firstToken = (target: string): string => target.split(/\s/)[0] ?? "";
+
+/** What deriveReqStatus needs besides the row (traceability-matrix §1; OD-1). */
+export interface DeriveContext {
+  /** RDR id → status, from parseRdrStatuses(). */
+  rdrStatus: Map<string, string>;
+  /** `status` of docs/regulatory/rdr-01-status.json (matrix rule 7(a)). */
+  rdr01Status?: string | undefined;
+  /** Unconfirmed DBR IDs the row cites (design-basis-method §7); from basis.ts dbrHolds(). */
+  dbrUnconfirmed?: ((reqId: string) => string[]) | undefined;
+  fs: FsAdapter;
+  /** Lines of the progress.md Verification evidence table (matrix rule 3). */
+  evidence: string[];
+}
+
+/**
+ * Derived status of one REQ row (traceability-matrix §1; owner direction
+ * 2026-12-11, OD-1). A `withdrawn` or `n/a` cell is returned as it is.
+ *
+ * Evidence items: each T: entry naming a test file (.ts/.tsx/.sql/.js/.mjs)
+ * that exists and carries the ID in a test title, and each I:/D: target that
+ * is an existing repository path. A T: entry that names no such file (for
+ * example "CI audit job") is not evidence. The row is complete when it has an
+ * evidence item and every T: test file it names exists and proves the ID
+ * (rule 2); without a T: test file, an existing I:/D: path is then required
+ * (rule 8).
+ *
+ * Holds, listed for every row and never a CI failure (playbook §2.8; OD-8): a
+ * cited RDR that is not approved (rule 4), a cited DBR entry that is not
+ * confirmed (design-basis-method §7), and an RDR-01 area while rdr-01-status is
+ * not a not-MDSW position (rule 7(a)).
+ *
+ * `verified`: complete, no hold, and a dated "verified" line in the progress.md
+ * Verification evidence table (rule 3); `implemented`: complete with no hold;
+ * `in-progress`: some evidence item exists; `planned`: none does.
+ */
+export function deriveReqStatus(r: ReqRow, ctx: DeriveContext): { status: ReqStatus; holds: string[] } {
+  if (r.status === "withdrawn" || r.status === "n/a") return { status: r.status, holds: [] };
+  const holds: string[] = [];
+  for (const id of new Set(r.rdr.match(/RDR-\d\d/g) ?? [])) {
+    const st = ctx.rdrStatus.get(id) ?? "unknown";
+    if (st !== "approved") holds.push(`${id} is "${st}"`);
+  }
+  for (const dbr of ctx.dbrUnconfirmed?.(r.id) ?? []) holds.push(`${dbr} not confirmed`);
+  const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? "";
+  const s = ctx.rdr01Status;
+  if (s !== undefined && RDR01_AREAS.has(area) && !RDR01_NOT_MDSW.has(s)) holds.push(`rdr-01-status is "${s}"`);
+
+  const ver = parseVerification(r.verification);
+  const testFiles = ver
+    .filter((e) => e.kind === "T")
+    .map((e) => firstToken(e.target))
+    .filter((f) => TEST_FILE_RE.test(f));
+  const proven = testFiles.filter((f) => ctx.fs.exists(f) && testFileProves(ctx.fs.read(f), f, r.id));
+  const paths = ver
+    .filter((e) => e.kind === "I" || e.kind === "D")
+    .map((e) => firstToken(e.target))
+    .filter((p) => looksLikeRepoPath(p) && ctx.fs.exists(p));
+  const items = proven.length + paths.length;
+  const complete = items > 0 && proven.length === testFiles.length;
+
+  if (complete && holds.length === 0) {
+    const ok = ctx.evidence.some((l) => l.includes(r.id) && /\d{4}-\d{2}-\d{2}/.test(l) && /verified/i.test(l));
+    return { status: ok ? "verified" : "implemented", holds };
+  }
+  return { status: items > 0 ? "in-progress" : "planned", holds };
+}
+
+/** Derived status and holds of every REQ row, for `pnpm trace:report` and the tests (OD-1). */
+export function deriveAllReqStatuses(input: MatrixInput): Map<string, { status: ReqStatus; holds: string[] }> {
+  const ctx: DeriveContext = {
+    rdrStatus: parseRdrStatuses(input.rdrDoc),
+    rdr01Status: input.rdr01Status,
+    dbrUnconfirmed: input.dbrUnconfirmed,
+    fs: input.fs,
+    evidence: verificationEvidenceLines(input.progress),
+  };
+  return new Map(parseReqRows(input.matrix).map((r) => [r.id, deriveReqStatus(r, ctx)]));
+}
+
+/**
+ * The T: files of matrix rule 7(b)'s WP00 guard set: every T: file named in the
+ * Verification cell of a REQ row whose WP is WP00. The rest of the guard set,
+ * every file under tests/docs/, is excluded by checkMatrix itself.
+ */
+export function wp00GuardFiles(rows: ReqRow[]): Set<string> {
+  const out = new Set<string>();
+  for (const r of rows) {
+    if (r.wp !== "WP00") continue;
+    for (const e of parseVerification(r.verification)) if (e.kind === "T") out.add(firstToken(e.target));
+  }
+  return out;
+}
+
+/** Test files scanned by matrix rule 7(b), repository-relative: *.test.ts, *.test.tsx, *.spec.ts and *.sql under tests/ and db/tests/, excluding tests/lib/. */
+export function listTestFiles(root: string = repoRoot): string[] {
+  const out: string[] = [];
+  const walk = (rel: string): void => {
+    const abs = path.join(root, rel);
+    if (!fs.existsSync(abs)) return;
+    for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
+      if (e.name === "node_modules" || e.name.startsWith(".")) continue;
+      const r = path.posix.join(rel, e.name);
+      if (e.isDirectory()) {
+        if (r !== "tests/lib") walk(r);
+      } else if (/\.(?:test\.tsx?|spec\.ts|sql)$/.test(e.name)) out.push(r);
+    }
+  };
+  walk("tests");
+  walk("db/tests");
+  return out.sort();
+}
+
+/**
+ * Matrix rules 1, 5, 7(b), the existence check of rule 4 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and 8 feed deriveReqStatus (OD-1).
+ *
+ * Missing evidence or an unmet RDR, DBR or rdr-01-status gate holds the derived
+ * status and never fails CI. Rule 7(b) does: while rdr-01-status is not a
+ * not-MDSW position, a test title outside the WP00 guard set may not carry the
+ * ID of an RDR-01-area REQ whose primary WP is not WP00 (G1: "No study feature
+ * merged before G1"; T19).
+ */
 export function checkMatrix(input: MatrixInput): string[] {
   const v: string[] = [];
   const rows = parseReqRows(input.matrix);
   const rdrStatus = parseRdrStatuses(input.rdrDoc);
   const wpTraces = parseWpTraces(input.plan);
-  const evidence = verificationEvidenceLines(input.progress);
 
   // Rule 5: unique IDs.
   const seen = new Set<string>();
@@ -258,55 +386,30 @@ export function checkMatrix(input: MatrixInput): string[] {
       v.push(`${r.id}: names no SRC-/RC-/BL-/Q- source`);
     }
     if (!/^WP\d\d$/.test(r.wp)) v.push(`${r.id}: WP cell must be exactly one WPnn, got "${r.wp}"`);
-    if (!REQ_STATUSES.has(r.status)) v.push(`${r.id}: unknown status "${r.status}"`);
+    // Status cell: set by hand only to "—", "withdrawn" or "n/a" (OD-1).
+    if (!REQ_HAND_STATUSES.has(r.status)) v.push(`${r.id}: Status cell "${r.status}" is set by hand; only "—", "withdrawn" or "n/a" are allowed (status is derived, traceability-matrix §1; OD-1)`);
 
     // RDR references must exist.
-    const rdrs = r.rdr.match(/RDR-\d\d/g) ?? [];
-    for (const id of rdrs) {
+    for (const id of r.rdr.match(/RDR-\d\d/g) ?? []) {
       if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);
     }
+  }
 
-    const done = r.status === "implemented" || r.status === "verified";
-    if (done) {
-      // Rule 4: RDRs approved before the REQ is implemented.
-      for (const id of rdrs) {
-        const st = rdrStatus.get(id);
-        if (st !== undefined && st !== "approved") {
-          v.push(`${r.id}: is ${r.status} but ${id} is "${st}", not approved`);
-        }
-      }
-      // Rule 7: areas RDR-01 lists need a not-MDSW sponsor position.
+  // Rule 7(b): no study-feature test in an RDR-01 area before a not-MDSW position (G1).
+  const s = input.rdr01Status;
+  if (s !== undefined && !RDR01_NOT_MDSW.has(s) && input.testFiles !== undefined) {
+    const guard = wp00GuardFiles(rows);
+    const scanned = input.testFiles
+      .filter((f) => !f.startsWith("tests/docs/") && !guard.has(f))
+      .map((f) => ({ file: f, text: input.fs.read(f) }));
+    for (const r of rows) {
       const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? "";
-      const s = input.rdr01Status;
-      if (s !== undefined && RDR01_AREAS.has(area) && !RDR01_NOT_MDSW.has(s)) {
-        v.push(`${r.id}: is ${r.status} but rdr-01-status is "${s}" (RDR-01 stop condition)`);
-      }
-      // Rule 2: every T: file exists and carries the ID in a test title.
-      const ver = parseVerification(r.verification);
-      if (ver.length === 0) v.push(`${r.id}: is ${r.status} but has no verification entry`);
-      for (const e of ver.filter((x) => x.kind === "T")) {
-        const file = e.target.split(/\s/)[0] ?? "";
-        if (!/\.(ts|tsx|sql|js|mjs)$/.test(file)) continue; // e.g. "CI audit job"
-        if (!input.fs.exists(file)) {
-          v.push(`${r.id}: is ${r.status} but test file ${file} does not exist`);
-        } else if (!testFileProves(input.fs.read(file), file, r.id)) {
-          v.push(`${r.id}: is ${r.status} but ${file} has no test titled with ${r.id}`);
+      if (!RDR01_AREAS.has(area) || r.wp === "WP00") continue;
+      for (const { file, text } of scanned) {
+        if (testFileProves(text, file, r.id)) {
+          v.push(`${r.id}: a study-feature test (${file}) carries the ID while rdr-01-status is "${s}" (RDR-01 stop condition; G1)`);
         }
       }
-      // Rule 8: without a T: entry, at least one I:/D: target is an existing repository path.
-      if (ver.length > 0 && !ver.some((e) => e.kind === "T")) {
-        const ok = ver
-          .filter((e) => e.kind === "I" || e.kind === "D")
-          .map((e) => e.target.split(/\s/)[0] ?? "")
-          .some((p) => looksLikeRepoPath(p) && input.fs.exists(p));
-        if (!ok) v.push(`${r.id}: is ${r.status} with only I:/D: evidence and no existing evidence path`);
-      }
-    }
-
-    // Rule 3: verified needs a dated row in the progress.md Verification evidence table.
-    if (r.status === "verified") {
-      const ok = evidence.some((l) => l.includes(r.id) && /\d{4}-\d{2}-\d{2}/.test(l) && /verified/i.test(l));
-      if (!ok) v.push(`${r.id}: is verified but progress.md has no dated verification line`);
     }
   }
 
@@ -483,7 +586,7 @@ export function checkApprovalTable(rdrDoc: string): string[] {
 }
 
 /** Retired outbox-state vocabulary (EC-12; plan §8.4 holds the state machine). */
-export const RETIRED_OUTBOX_TERMS: RegExp[] = [/\bfailed_unknown\b/, /\bmissed_window\b/, /\bnotAfter\b/, /pending and sending/];
+export const RETIRED_OUTBOX_TERMS: RegExp[] = [/\bfailed_unknown\b/, /\bmissed_window\b/, /\bnotAfter\b/, /pending and sending/, /`claimed`/, /\blease_until\b/];
 
 export function checkOutboxVocabulary(docName: string, text: string): string[] {
   const v: string[] = [];
@@ -697,6 +800,8 @@ const WATCH_GATE_RE = /\b(?:G[0-7]|G2b|M-DPIA)\b/;
  * Every `| W-nn |` row of the §2.4 watch-list table has a unique ID, a
  * "Re-check on" date and a "Before gate" cell naming a gate (G0…G7, G2b,
  * M-DPIA) or the annual review; the IDs run W-01…W-<highest> without a gap.
+ * A row whose Status cell starts "Cut" (design simplification cut 5) keeps
+ * its ID, so the no-gap rule still counts it, but needs no date or gate.
  */
 export function checkWatchList(matrix: string): string[] {
   const missing = ["traceability-matrix §2.4: no watch-list table with Re-check on and Before gate columns"];
@@ -709,6 +814,7 @@ export function checkWatchList(matrix: string): string[] {
   if (!table) return missing;
   const dateCol = table.header.indexOf("Re-check on");
   const gateCol = table.header.indexOf("Before gate");
+  const statusCol = table.header.findIndex((h) => /^Status\b/.test(h));
   const v: string[] = [];
   const seen = new Set<string>();
   let highest = 0;
@@ -718,6 +824,7 @@ export function checkWatchList(matrix: string): string[] {
     if (seen.has(id)) v.push(`traceability-matrix §2.4 ${id}: duplicate watch-list row ID`);
     seen.add(id);
     highest = Math.max(highest, Number(id.slice(2)));
+    if (statusCol >= 0 && /^Cut\b/.test((cells[statusCol] ?? "").trim())) continue;
     if (isBlank((cells[dateCol] ?? "").trim())) v.push(`traceability-matrix §2.4 ${id}: empty "Re-check on" cell`);
     const gate = (cells[gateCol] ?? "").trim();
     if (!WATCH_GATE_RE.test(gate) && !/annual review/i.test(gate)) {
@@ -887,8 +994,19 @@ export function checkSourceStatuses(matrix: string, checklist?: string): string[
   return v;
 }
 
-/** A gate recorded in docs/gates.json, optionally with the sources it relies on. */
-export type GateEntry = string | { gate: string; reliesOn?: string[] };
+/** A gate criterion carried to a later gate (plan §6; DBR-011; OD-10), recorded by a human in docs/gates.json. */
+export interface CarriedCriterion {
+  /** The gate and the criterion number in its criteria table, e.g. "G0-13a". */
+  criterion: string;
+  /** The later gate it is due at. */
+  to: string;
+  /** The PI's reason. */
+  reason: string;
+  date: string;
+}
+
+/** A gate recorded in docs/gates.json, optionally with the sources it relies on and the criteria it carries. */
+export type GateEntry = string | { gate: string; reliesOn?: string[]; carried?: CarriedCriterion[] };
 
 /**
  * REQ-DOC-005: a gate recorded as passed may not rely on an unverified source.
@@ -906,6 +1024,47 @@ export function checkGateSources(gates: { passed: GateEntry[] }, matrix: string,
       else if (!isVerified(row, checklist)) {
         v.push(`${g.gate}: relies on ${id}, whose status is ${row.code ?? "unknown"} (unverified; only VER by a named human counts)`);
       }
+    }
+  }
+  return v;
+}
+
+/** Gates in order, for carried criteria (plan §6). */
+export const GATE_ORDER = ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"] as const;
+
+/**
+ * Carried gate criteria (plan §6; DBR-011; OD-10). The G0 pack §3 criteria
+ * table flags every criterion "ja" or "nej" in its Lag column. A criterion may
+ * be carried only if it is flagged "nej", only to a later gate, and only with a
+ * reason and a date; anything else counts as law-based and is never carried.
+ * Only G0's criteria are numbered and flagged, so another gate's criterion is refused.
+ */
+export function checkCarriedCriteria(gates: { passed: GateEntry[] }, g0Pack: string): string[] {
+  const v: string[] = [];
+  const start = /^## 3\. G0:s ingångskriterier\b.*$/m.exec(g0Pack);
+  const rest = start ? g0Pack.slice(start.index + start[0].length) : "";
+  const end = /^## /m.exec(rest);
+  const section = end ? rest.slice(0, end.index) : rest;
+  const table = findTable(section, (h) => h[0] === "#" && h.includes("Lag"));
+  if (!table) return ["G0 pack §3: no criteria table with a Lag column"];
+  const lagCol = table.header.indexOf("Lag");
+  const flags = new Map<string, string>();
+  for (const { cells } of table.rows) {
+    const id = `G0-${(cells[0] ?? "").replace(/\s+/g, "")}`;
+    const lag = (cells[lagCol] ?? "").trim();
+    if (!/^(?:ja|nej)\b/i.test(lag)) v.push(`G0 pack §3 ${id}: Lag cell "${lag}" is neither ja nor nej`);
+    flags.set(id, lag);
+  }
+  for (const g of gates.passed) {
+    if (typeof g === "string") continue;
+    for (const c of g.carried ?? []) {
+      const from = GATE_ORDER.indexOf(g.gate as (typeof GATE_ORDER)[number]);
+      const to = GATE_ORDER.indexOf(c.to as (typeof GATE_ORDER)[number]);
+      if (g.gate !== "G0") v.push(`${g.gate}: carries ${c.criterion}, but only G0's criteria are flagged (DBR-011)`);
+      else if (!/^nej\b/i.test(flags.get(c.criterion) ?? "")) v.push(`G0: carries ${c.criterion}, which is not flagged "Lag: nej" (DBR-011)`);
+      if (to <= from) v.push(`${g.gate}: carried ${c.criterion} must move to a later gate, not "${c.to}"`);
+      if (!(c.reason ?? "").trim()) v.push(`${g.gate}: carried ${c.criterion} has no reason`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date ?? "")) v.push(`${g.gate}: carried ${c.criterion} has no date`);
     }
   }
   return v;

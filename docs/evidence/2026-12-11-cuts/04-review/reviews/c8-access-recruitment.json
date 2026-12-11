@@ -1,0 +1,114 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "adds a count of rejected submissions to the weekly deviation review (REQ-OPS-012)",
+  "newText": "adds a count of rejected submissions to the monthly conduct record (REQ-OPS-012)",
+  "findingId": "C8-01",
+  "note": "Cut 36 text named the weekly deviation review that cut 6 replaced with the monthly conduct record (REQ-OPS-012, WP20-T01)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "is registered at G0 and built only at G4, if Q-16 confirms paid ads or the interest form is adopted; until then the pilot's study-information page is KI's own page (RDR-21 pt 6).",
+  "newText": "is registered at G0. It is built at G4 only if Q-16 confirms paid ads or the interest form is adopted. Until then the pilot's study-information page is, by default, KI's own page; if KI cannot publish it, a static, form-less page is built on the recruitment host for the pilot (RDR-21 pt 6).",
+  "findingId": "C8-03",
+  "note": "Cut 37: §7.6 said 'built only at G4' and omitted the fallback that RDR-21 pt 6 and the G0 pack Studiesida row state. Verifier: split into sentences for readability; content unchanged."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "studiens rekryteringsdomän registreras vid G0 men byggs först vid G4, och bara om betalda annonser eller intresseanmälningssidan beslutas (RDR-21 p. 6; Q-16).",
+  "newText": "studiens rekryteringsdomän registreras vid G0 och byggs vid G4 bara om betalda annonser eller intresseanmälningssidan beslutas (Q-16). Kan KI inte publicera pilotens sida byggs i stället en statisk sida utan formulär på domänen (RDR-21 p. 6).",
+  "findingId": "C8-03",
+  "note": "Cut 37: F0 stated the G4-only build flatly ('byggs först vid G4'), which the fallback of RDR-21 p. 6 contradicts. Verifier: reworded in RDR-21 p. 6 order (the G4 trigger, then the pilot fallback), so that 'annars' no longer limits the G4 trigger to the default case."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "links to its procedure and to the controller's existing feedback function (no form is built on the study hosts), and states the evaluation method (DBR-004).",
+  "newText": "links to its procedure and to the controller's existing feedback function (no form is built on the study hosts), cites the föreskrift and the EN 301 549 version in force at G3, and states the evaluation method (DBR-004).",
+  "findingId": "C8-04",
+  "note": "Cut 5 folds W-10/W-11 into REQ-ACC-002 ('each statement names Digitaliseringsmyndigheten and the föreskrift and EN version in force at G3'; JF-12 e), but cut 75's REQ-ACC-002 text did not carry it. Verifier: 'cites ... in force at G3' (no second 'names'; same wording as the W-10/W-11 Status cells and the G3 criterion edit)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "links to its procedure and to KI's existing feedback function (no form is built on the study hosts), and states the evaluation method, egen granskning (DBR-004).",
+  "newText": "links to its procedure and to KI's existing feedback function (no form is built on the study hosts), cites the föreskrift and the EN 301 549 version in force at G3, and states the evaluation method, egen granskning (DBR-004).",
+  "findingId": "C8-04",
+  "note": "WP17-T03 aligned with REQ-ACC-002 and the cut-5 fold of W-10/W-11. Verifier: wording aligned with REQ-ACC-002."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "each naming Digitaliseringsmyndigheten, the evaluation method and both dates (DBR-005).",
+  "newText": "each naming Digitaliseringsmyndigheten, the föreskrift and the EN 301 549 version in force at G3, the evaluation method and both dates (DBR-005).",
+  "findingId": "C8-04",
+  "note": "G3 criterion aligned: the cut W-10/W-11 rows say the check is folded into the G3 statement step."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "consent with its ticks and the youth insert,",
+  "newText": "consent with its ticks and the under-18 section,",
+  "findingId": "C8-05",
+  "note": "Cut 10 replaced the separate youth text with one base text and its under-18 section (WP08-T04, DBR-006)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Q-15 | Participant languages (Swedish only, justified?); who publishes the accessibility statement? | Swedish only as an explicit eligibility criterion; the controller publishes; the statement names Digitaliseringsmyndigheten (from 2027-01-01) | G2 |",
+  "newText": "| Q-15 | Participant languages (Swedish only, justified?); who publishes the accessibility statements for the participant hosts and the staff web (DBR-003)? Does KI's policy accept egen granskning as the evaluation method (DBR-004)? | Swedish only as an explicit eligibility criterion; the controller publishes both statements; each names Digitaliseringsmyndigheten (from 2027-01-01); egen granskning is accepted; if KI's policy requires an external review, one is bought (a Q-22 cost) | G2 |",
+  "findingId": "C8-06",
+  "note": "Cuts 28 and 75: the Q register still asked about one statement and lacked the KI-policy question that G0 pack §4.4 Q-15 (del), DBR-004 and WP17-T04 rely on. Verifier: 'bought only if KI's policy requires one' changed to 'if KI's policy requires an external review, one is bought', because WP17-T04 and DBR-004 also buy one after a complaint or on a supervisory request."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-15 | Språk; vem publicerar tillgänglighetsredogörelsen | Endast svenska som inklusionskriterium; PUA publicerar; redogörelsen anger Digitaliseringsmyndigheten (från 2027-01-01) | G2 | PI; PUA | FH-17, §4.4 tabell |",
+  "newText": "| Q-15 | Språk; vem publicerar tillgänglighetsredogörelserna för deltagarsidorna och personalwebben (DBR-003); godtar KI:s policy egen granskning som utvärderingsmetod (DBR-004) | Endast svenska som inklusionskriterium; PUA publicerar båda; varje redogörelse anger Digitaliseringsmyndigheten (från 2027-01-01); egen granskning godtas; om KI:s policy kräver en extern granskning köps en sådan (en kostnad under Q-22) | G2 | PI; PUA | FH-17, §4.4 tabell |",
+  "findingId": "C8-06",
+  "note": "§7 Q-15 aligned with the §4.4 Q-15 (del) row and the plan's Q-15. Verifier: 'bara om' removed, as in the plan row (WP17-T04 and DBR-004 name two further triggers)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "§7: Q-04, Q-07, Q-09 (DBR-018), Q-11, Q-17,",
+  "newText": "§7: Q-04, Q-07, Q-09 (DBR-018), Q-11, Q-15 (DBR-003 och DBR-004), Q-17,",
+  "findingId": "C8-06",
+  "note": "History row of v0.8 lists the §7 rows changed; Q-15 added by this review fix."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "förenkling 47) och raderna Roller och Studiesida (förenkling 37)",
+  "newText": "förenkling 47), raden Roller (förenklingarna 32 och 75) och raden Studiesida (förenkling 37)",
+  "findingId": "C8-11",
+  "note": "The Roller row was changed by cuts 32 and 75 (g08 edit), not by cut 37."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **G1 (2027-02-15):** ÄG-04; FH-06 c, preliminär MDR-ståndpunkt undertecknad (GB-18). Q-36.",
+  "newText": "- **G1 (2027-02-15):** ÄG-04; FH-06 c, preliminär MDR-ståndpunkt undertecknad (GB-18). Q-36. Studiesidan: KI:s besked om publicering och tredjepartsskript (§4.1 tabell).",
+  "findingId": "C8-07",
+  "note": "Cut 37: the new Studiesida row is due at G1 but was missing from the §B per-gate list."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 1 | KI: behörig företrädare, registrator, upphandling, försäkring och forskningsekonomi; dataskyddsombudet konsulteras (arkivfrågorna går i frågelistan, PU-08) | FH-01, FH-02, PU-01–PU-07, PU-09, PU-10; Q-02, Q-19, Q-22;",
+  "newText": "| 1 | KI: behörig företrädare, registrator, upphandling, försäkring, forskningsekonomi, kommunikation och tillgänglighet; dataskyddsombudet konsulteras (arkivfrågorna går i frågelistan, PU-08) | FH-01, FH-02, PU-01–PU-07, PU-09, PU-10; Q-02, Q-19, Q-22; studiesidan (§4.1 tabell; svar krävs före G1); Q-15 (del): om KI:s policy godtar egen granskning, adressen till KI:s meddelandefunktion och myndighetens exakta namn (§4.4 tabell; svar krävs före G2);",
+  "findingId": "C8-08",
+  "note": "Cuts 37 and 28 add two KI fact questions (communications function by G1; accessibility policy by G2) that §8 a, which sends the §4 fact questions in five bundles per recipient (cut 17), did not carry."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och en publicerad redogörelse före G3, och antar att PUA publicerar redogörelsen (REQ-ACC-001, REQ-ACC-002; Q-15).",
+  "newText": "och publicerade redogörelser för deltagarsidorna och personalwebben (DBR-003) före G3, och antar att PUA publicerar dem (REQ-ACC-001, REQ-ACC-002; Q-15).",
+  "findingId": "C8-09",
+  "note": "Cut 75: two statements; the Bakgrund kept the singular next to the plural in the Varför bullet and the standardantagande."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Re-check the binding level in REQ-ACC-001 and the audit scope",
+  "newText": "Re-check the binding level in REQ-ACC-001 and the own-review scope",
+  "findingId": "C8-10",
+  "note": "Cut 28 (its W-11 location): the cut row keeps its Action cell (cut 5), which still named the external audit."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "REQ-STU-002, REQ-DAT-010",
+  "newText": "REQ-STU-002, REQ-STU-003, REQ-DAT-010",
+  "findingId": "C8-12",
+  "note": "Cut 75 cites REQ-STU-003 in FH-08 and the Roller row; the Spårbarhet line lacked it."
+ }
+]

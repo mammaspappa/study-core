@@ -1,0 +1,595 @@
+[
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "**Version:** 0.9 (DRAFT)\n",
+  "newText": "**Version:** 0.10 (DRAFT) — in-document versions end at the G0 baseline tag (plan §13); from then on this working document is versioned by git commit and tag (design simplification cut 49)\n",
+  "cuts": [
+   49
+  ],
+  "note": "loc 0: header version 0.10 (versionMap) with the cut 49 note; Date line already 2026-12-11"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "**Binds to:** `implementation-plan.md` v0.11, `traceability-matrix.md` v0.12, `regulatory-decision-records.md` v0.11, `regulatory/design-basis-method.md` v0.4, `intended-purpose-statement.md` v0.6, `adr/2026-12-10-study-system-architecture.md` v1.5, `verification/source-verification-checklist.md` v0.7, `governance/frågor-till-KI-arkivansvarig.md` v0.2, and the root `CLAUDE.md`\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "loc 1: Binds-to line deleted (working document; cut 49)"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "   - e. Update the REQ/BL rows in `traceability-matrix.md`: Status, plus the Verification cell if the test file differs from the plan.",
+  "newText": "   - e. Update the REQ/BL rows in `traceability-matrix.md` only when a requirement's text, source or test path changes (the Verification cell if the test file differs from the plan). Never edit a Status cell except to `withdrawn` or `n/a`: status is derived (matrix §1; OD-1); check it with `pnpm trace:report`.",
+  "cuts": [
+   12
+  ],
+  "note": "loc 2: §2 step 4e, status is derived"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "update them in the same PR, bump their version and add a history row. The regulatory-docs guard (WP00-T04) checks that a version header and a history row are present;",
+  "newText": "update them in the same PR; bump the version and add a history row only for a document that is signed, submitted or delivered to the controller, since a working document (the plan, the matrix, this playbook, `progress.md`, the checklist) is versioned by its commit and tag from the G0 baseline tag on. The regulatory-docs guard (WP00-T04) checks the version header and history row of the first kind;",
+  "cuts": [
+   49
+  ],
+  "note": "loc 3: §2 step 5, versions only for signed/submitted/delivered documents"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "the traceability guard (WP00-T03) checks the REQ status rules (matrix §1).",
+  "newText": "the traceability guard (WP00-T03, T12) derives each REQ's status and checks the matrix rules (matrix §1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 4: §2 step 5 last sentence"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "(1) \"RDR-nn must be approved\" in a WP's Traces gates only (a) setting a REQ to `implemented` and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ stays `in-progress` meanwhile.",
+  "newText": "(1) \"RDR-nn must be approved\" in a WP's Traces gates only (a) a REQ's derived status reaching `implemented` (matrix §1) and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ derives to `in-progress` meanwhile.",
+  "cuts": [
+   12
+  ],
+  "note": "loc 5: §2.8 (1); (2) and (3) unchanged"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "Until the entry is `confirmed`, no REQ row that cites it is set to `implemented`, and the function it shapes stays off outside dev and CI.",
+  "newText": "Until the entry is `confirmed`, no REQ row that cites it derives to `implemented` (matrix §1; OD-1), and the function it shapes stays off outside dev and CI.",
+  "cuts": [
+   12
+  ],
+  "note": "loc 6: §2.9 entries gate the derived status"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "(a full OQ and time-travel re-run on staging)",
+  "newText": "(a full OQ on staging and a time-travel re-run in CI on the new image)",
+  "cuts": [
+   33
+  ],
+  "note": "loc 7: §4 emergency path, same wording as plan §13"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "## Testing  (tests with IDs; typecheck; lint; unit; integration; e2e if participant-facing)\n",
+  "newText": "## Testing  (tests with IDs; typecheck; lint; unit; integration; e2e if participant-facing)\n- [ ] If `pnpm-lock.yaml` changed: lockfile diff reviewed (new or changed packages, install scripts, sources) (REQ-SEC-008)\n",
+  "cuts": [
+   62
+  ],
+  "note": "loc 8: §5 PR template mirror, lockfile-diff checkbox"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "## Docs updated  (regulatory docs + version/history rows; traceability matrix; progress.md)",
+  "newText": "## Docs updated  (regulatory docs + version/history rows; traceability matrix only when a REQ's text, source or test path changes, status is derived; progress.md)",
+  "cuts": [
+   12
+  ],
+  "note": "loc 9: §5 PR template Docs line"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "- **Before each gate (G0–G7):** run a boundary audit Workflow over the whole repository. It greps for the tripwire patterns (§3), checks the invariant tests and checks the traceability guard. It produces `docs/reviews/gate-GN-YYYY-MM-DD.md` as a dated snapshot.",
+  "newText": "- **Before each gate (G0–G7):** write the one-page dated snapshot `docs/reviews/gate-GN-YYYY-MM-DD.md`: the `pnpm trace:report` output (derived REQ status and the rows held by an RDR, a DBR or rdr-01-status), the link to the green CI run on the gate commit (the invariant tests, boundary guards and traceability guard run on every PR), and the gate criteria ticked against the signed documents. **Boundary audit:** run the repository-wide boundary audit Workflow (grep for the tripwire patterns of §3, check the invariant tests and the traceability guard) only (a) before G3, on the frozen pilot-1.0 release; (b) at the rct-1.0 freeze in the G4 window, so that a defect is found before the RCT application and not at G5; and (c) after G4, for each Kritisk-Studie release that changes participant-facing code. Its findings go into the next snapshot. An extra audit may be run at any time.",
+  "cuts": [
+   19
+  ],
+  "note": "loc 10: §6 gate snapshot and boundary audit; rest of the bullet kept"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "- **Participant flows:** test them with Playwright",
+  "newText": "- **Plan set after the G0 baseline tag** (plan §13): no whole-plan review rounds; plan changes go through change control PR by PR, with the reviews above.\n- **Participant flows:** test them with Playwright",
+  "cuts": [
+   18
+  ],
+  "note": "loc 11: §6 bullet on the plan set after the baseline tag"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Sign the preliminary MDR position (by G1) and the qualification memo (by G2) (RDR-01) | Sponsor (PI + KI) | WP19 draft template |",
+  "newText": "| Sign the preliminary MDR position (by G1) and the qualification memo (by G2) (RDR-01) | Sponsor (PI + KI) | WP19 memo outline (about 4–6 pages) |",
+  "cuts": [
+   20
+  ],
+  "note": "loc 12: §8 MDR memo row, last cell"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Set `docs/regulatory/rdr-01-status.json` and record passed gates in `docs/gates.json` | Named human, with the memo reference or gate snapshot | — |\n",
+  "newText": "| Set `docs/regulatory/rdr-01-status.json` and record passed gates in `docs/gates.json` | Named human, with the memo reference or gate snapshot | — |\n| Run the 7-point claims check on the gate documents at G2, at G3 if the pilot is registered, and at G4, and the claims-check SOP on other written texts the project issues (RDR-01 item 4; DBR-025) | PI, or the role the PI names (MK-15b) | WP19 memo §6 |\n",
+  "cuts": [
+   68
+  ],
+  "note": "loc 13: §8 new claims-check row (MD2 = DBR-025); last cell \"memo §6\" written as \"WP19 memo §6\""
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Generate the allocation sequence and hand it over sealed | Randomisation statistician | WP14 import tooling |",
+  "newText": "| Generate the allocation sequence and hand it over sealed | List generator (PI-appointed, Q-11; a research-group member outside enrolment, eligibility, feedback, follow-up and analysis, or KTA supplying a list file only) | WP14 import tooling |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 14: §8 list generator"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Approve RDRs (sign-off column) | PI + platform operator; controller signatory (authorised representative) for RDR-11, -15, -18, -21 | Claude Code drafts |",
+  "newText": "| Approve RDRs (sign-off column) | PI + platform operator; controller signatory (authorised representative) for RDR-11, -15, -18, -21 | Claude Code drafts; a per-gate signature page is proposed and held for the archive check in CHG-0001 (cut 48) |",
+  "cuts": [
+   48
+  ],
+  "note": "loc 15: hold note only (cut 48 held, CHG-0001); per-RDR approval unchanged"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Merge `claude/kind-newton-x64czl` into `main` by PR before any WP branch is cut | Owner | WP00-T02b |\n",
+  "newText": "| Merge `claude/kind-newton-x64czl` into `main` by PR before any WP branch is cut | Owner | WP00-T02b |\n| Set the plan baseline tag `plan-baseline-g0` before G0 (plan §13) | Owner | WP00-T13; Claude Code prepares the baseline change set |\n",
+  "cuts": [
+   18
+  ],
+  "note": "loc 16: §8 baseline-tag row; task number WP00-T13 as numbered by g02 (T12 is cut 12)"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Production deploys, restore drills, logguppföljning | Platform operator | WP05/WP20 runbooks |",
+  "newText": "| Production deploys, restore drills, logguppföljning, the production-host checks of the monthly security re-test (REQ-SEC-010) | Platform operator | WP05/WP20 runbooks; WP18-T03 checklist |",
+  "cuts": [
+   15
+  ],
+  "note": "loc 17: §8 operator row"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "| Re-check the regulatory watch list rows due before each gate, and every design-basis entry's revisit triggers and points of no return | Named human | WP19-T17 |",
+  "newText": "| Re-check the active and due conditional rows of the regulatory watch list before each gate (cut rows are not re-checked), and every design-basis entry's revisit triggers and points of no return | Named human | WP19-T17 |",
+  "cuts": [
+   5
+  ],
+  "note": "loc 18: §8 watch-list row"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "## 9. Per-work-package starter prompts\n\nPaste the prompt into a new Claude Code session in the study repository. Each one assumes the session protocol in §2. Replace `<…>` placeholders. Every prompt ends the same way: *\"Stop and report per playbook §2.6 if a tripwire (§3) has no RDR that scopes it exactly, or if T19 applies; an unapproved RDR blocks only `implemented` and activation (§2.8).\"*\n\nNames the prompts use:\n\n- **Roles.** Study roles in the capability matrix (WP06-T02, REQ-STU-003): `pi`, `study_clinician`, `research_coordinator`, `data_manager`, `randomisation_custodian`, `randomisation_statistician` (unblinded; receives the reconciliation report; no analysis role), `trial_statistician` (blinded; never receives the list, the reconciliation report or the key file), `qualitative_researcher` (capability `interview.list` only), `registrator` (controller staff; capability `register.extract` only; only if Q-38 adopts it), `monitor`, `operator`. Database roles: `owner_migrate` (LOGIN, migrate only), `app_public`, `app_staff`, `app_worker`, `app_export` (LOGIN); `pub_owner`, `alloc_owner`, `queue_owner`, `retention_owner` (NOLOGIN). `app_admin_cli` does not exist.\n- **ADRs still to be written.** `docs/adr/2027-01-framework.md` (WP01-T07: Fastify major version and template engine) and `docs/adr/2027-02-key-custody.md` (WP02-T10: which process holds which key, per flow, accepted by 2027-02-19). Neither file exists yet. Cite them in inline code, never as Markdown links.\n\n| WP | Starter prompt |\n|---|---|\n| WP00 | \"Implement the unchecked tasks of WP00 (see the checkboxes in `docs/implementation-plan.md` §11). First read `docs/progress.md`, then the WP00 section and its REQ rows. Each guard gets a broken fixture that must fail. Do not write product code. Branch `chore/afa-wp00-<slug>` from an up-to-date `main`.\" |\n| WP01 | \"Implement WP01 (toolchain, CI, supply chain). Node 26, pnpm 11 with minimumReleaseAge and allowBuilds, Vitest projects against PostgreSQL 18, blocking audit, SBOM + Trivy, dependency budget and deny-list test. No Next.js, Prisma or AI packages. Write the framework ADR (T07, `docs/adr/2027-01-framework.md`) and the T08 CI checks: the deployed Node major inside each framework's support matrix, a transitive package-count ceiling, a lockfile-diff review on any `pnpm-lock.yaml` change. Also T09: the PDF/A toolchain and veraPDF in CI (dev-only). Branch `chore/afa-wp01-toolchain`.\" |\n| WP02 | \"Implement WP02 (database foundation). Start with the privilege spike that must be green by 2027-02-19: database roles per plan §7.5 (listed above), `app_public` EXECUTE-only, no DELETE grants, append-only triggers incl. TRUNCATE, hash-chained audit that fails closed, catalogue tests with negative cases. Also: write the key-custody ADR (T10) by 2027-02-19; definer hardening (`pub_owner`); `retention_owner` trigger rule; audit chain via `audit.chain_head`. Then crypto: port journalsystem `src/lib/db/encryption.ts` with its HMAC-key validation (32-byte keys; decryption failure throws) and add per-participant DEKs. Then staff sessions + mandatory TOTP and the Idura port. RDR-19 and RDR-21 must be approved before REQ rows go to implemented. Also T11: `db/retention-map.yaml` and the catalogue tests for mappings and comments. Branch `feat/afa-wp02-db-foundation`.\" |\n| WP03 | \"Implement WP03 (dispatch). Port journalsystem `normalizePhoneNumber` and `fetch-with-timeout.ts` into `packages/sms`; the 46elks delivery route is a concept only, so write its tests anew against `pub_ingest_dlr` and the fake provider. Typed send outcomes; two-step send (§8.4 of the plan); webhook authentication per REQ-SCH-013; inbound dedupe by provider id; tolerant STOPP handed to the `WithdrawalPort` (implemented by WP15-T00). `client.ts`'s null returns and 'Info' fallback are not carried over. Build the fake provider first, then the claim function owned by `queue_owner`, derived tokens, at-most-once states, reconciliation order (REQ-SCH-017), quiet hours, inbound storage + review item. The spike tests (two-worker race, crash-after-accept, DST 2027-03-28 and 2027-10-31) come first. A provider-reported block maps to `undelivered` and is never resent (T10). Branch `feat/afa-wp03-dispatch`.\" |\n| WP04 | \"Implement WP04 (content releases and participant web). Content schema and `studyctl content import` with SHA-256 manifests; web-participant on Fastify with auto-escaping server templates that work without JavaScript; `pub_*` functions only; GET never consumes a token; explicit Ja/Nej items; crisis block, vCard offer, 'Avsluta deltagande' on every page; CSP 'self'; template-context test (no counts/percentages/scores). Any participant-facing text you write is a `[PLATSHÅLLARE]` placeholder (playbook §7). Branch `feat/afa-wp04-participant-web`.\" |\n| WP05 | \"Implement WP05 (operations). Port the journalsystem ops chain listed in plan §10.1 into `ops/` with its tests (deploy-script, env-parity), and adapt it to postgres:18 (T10). Compose for caddy/web-participant/web-staff/worker/migrate/postgres:18; per-service secrets; only caddy publishes ports; health and /version; dead-man heartbeat; daily dispatch metric; erasure register and audit anchors; fake clock honoured only in staging. Write runbooks. No production access from this session. Branch `feat/afa-wp05-ops`.\" |\n| WP06 | \"Implement WP06 (staff web, roles). Members, delegations, the capability matrix for the study roles listed above with a table-driven role × route test, route inventory, two-person approval primitive, deny-list test for employer/union/funder roles and AI packages. Branch `feat/afa-wp06-staff-roles`.\" |\n| WP07 | \"Implement WP07 (governance records and gates). ProtocolConfig zod schema, ethics-approval records with two-person verification, gate triggers I-01/I-02, ändringsansökan activation block, release-activation record listing the enabled default-off flags with their approved RDRs, and a startup check that refuses a flag whose RDR is not approved (REQ-GOV-011). RDR-12 must be approved. Branch `feat/afa-wp07-gates`.\" |\n| WP08 | \"Implement WP08 pilot part (T01–T06, T08, T09). Consent-first funnel per RDR-12/RDR-13: staff-entered prospects after self-referral with no health fields, call records, maturity assessment, single-use consent link to the called number (one number per participant), per-scope consent ledger with required and optional scopes, participant created in the consent transaction with the prospect's data key, age rules with `ageOn(dob, today)` and the injected clock, human eligibility per criterion (acute risk only after consent), the interview-invitation list for `qualitative_researcher`. The RCT interest page (T07) waits until after G3. Branch `feat/afa-wp08-enrolment`.\" |\n| WP09 | \"Implement WP09 (scheduling). Materialiser in `packages/core` with an injected clock; plans written in one transaction; invariant tests that nothing reads responses; DST suite for all 2027–2029 dates; send-time change; checklist attribution by token; time-travel harness. Branch `feat/afa-wp09-scheduling`.\" |\n| WP10 | \"Implement WP10 tooling (T01, T03, T04, T05 scaffolding). Checklist schema test, SMS one-segment test, reviewer export of a release, CODESIGN-LOG and CONTENT-DESIGN templates. Do NOT author participant content. Content comes from the PI and clinicians. Any participant-facing text you write is a `[PLATSHÅLLARE]` placeholder (playbook §7). Branch `feat/afa-wp10-content-tooling`.\" |\n| WP11 | \"Implement WP11 (clinician feedback) per RDR-05: guarded insert function (I-11), composer with raw data since the last feedback (no counts, tallies or grids), neutral notice SMS + message-only read token, worklist from the protocol calendar only, fidelity fields. No AI. Branch `feat/afa-wp11-feedback`.\" |\n| WP12 | \"Implement WP12 (safety review support) per RDR-10: review items in the same transaction as each source event, value-blind queue view owned by `queue_owner` with a `pg_depend` test, oldest-first uncapped queue, count-only SLA monitor, coded safety/referral/harm records with no free text, receipt SMS behind a flag that stays off until RDR-04 is approved, deviation capture (T06). Branch `feat/afa-wp12-review`.\" |\n| WP13 | \"Implement WP13 (instruments and assessments). Instrument YAML with item/option codes and explicit option scores (PSS-10 reverse-keying characterisation test); bare eligibility sum only for the reviewer: write the new `sumOptionScores` in `packages/core/src/eligibility-sum.ts` (explicit scores only, throws, no fallback, import allowlist); journalsystem scoring is concept only; never labels; assessment events; arm-masked open-window list; human-confirmed protocol re-sends. Any participant-facing text you write is a `[PLATSHÅLLARE]` placeholder (playbook §7). Branch `feat/afa-wp13-assessments`.\" |\n| WP14 | \"Implement WP14 (randomisation) after G3, per RDR-14: `studyctl alloc import` with age decryption, commitment check and second-person verification; `alloc_owner` schema and `alloc.assign()` inside the eligibility transaction; grant-based custody, no randomisation key; `stratum_code` derived at baseline_complete; `alloc.assign(participant_id)` takes no stratum argument; OQ suite (a separate test list, 10,000 or more allocations, concurrency, leakage); reconciliation report to the randomisation statistician only. Never generate a real sequence. Branch `feat/afa-wp14-allocation`.\" |\n| WP15 | \"Implement WP15 (withdrawal and rights) per RDR-15. Start with T00 (M1 slice, 2027-03-24): core `withdrawParticipant` behind the `WithdrawalPort`. Then one withdrawal service, self-service page, tolerant STOPP, multi-match pause, staff withdrawal, `withdraw_optional`, `reinstate_erroneous_withdrawal`, DSR register, `studyctl erase` via data-key destruction with tombstone (erase needs the DSR decision ref and a gallring basis ref), phone-change flow. Test the two-step send interleavings. Integration tests must prove zero sends after withdrawal and no provider request starting after the withdrawal commit. Branch `feat/afa-wp15-withdrawal`.\" |\n| WP16 | \"Implement WP16 (export and lifecycle) per RDR-18: exports requested and approved in web-staff, run by `studyctl export --run`; export runs with hashes; blinded allowlist for the outcomes package, plus the process package; tombstoned participants excluded by query; day offsets; generated codebook; two-person key file; CONSORT counter with characterisation tests; locks; `retention plan/apply` as the only destruction path, including key destruction; open-format archive package with a readability test over every manifest file; golden-file tests with known arms. Archive export in the formats KI's arkivansvarig states, with the strict list until then (XML or vertical-bar CSV, PDF/A, UTF-8 text; never JSON or Markdown; SRC-LAW-25), with format and readability tests, a run on synthetic data before G3 as input to KI's test before operation (T07), the retention-map refusal in `retention.apply()`, the PDF/A consent record (T10) and, only if Q-38 adopts it, the register extract (T09). Branch `feat/afa-wp16-export`.\" |\n| WP17 | \"Implement WP17 automated parts: axe checks (`wcag22aa`) across all participant routes and states in Playwright CI, plus a draft accessibility statement. List the manual checks for a human. Branch `feat/afa-wp17-a11y`.\" |\n| WP18 | \"Implement WP18 automation: validation-plan skeleton, soak/chaos test (200 × 28 days, worker kill, DST), load-test scripts, release-notes generator from CHG records, the ported-module provenance table for the system description (T07, RDR-22). Do not contract or run external pen tests. Also T10: the schema document at each release tag. Branch `feat/afa-wp18-validation`.\" |\n| WP19 | \"Draft the WP19 phase-<A/B/C> documents listed in plan §14. Draft only: never set VER, approval, ethics, registry or signature fields, and never edit `docs/gates.json` or `docs/regulatory/rdr-01-status.json`. Every legal citation keeps its EXT/PRIM/VER status; PRIM counts as unverified, like EXT. Phase A also covers the KI archive question list (`docs/governance/frågor-till-KI-arkivansvarig.md`, in Swedish), sent at G0 (WP19-T15). The samrådsunderlag, the gallringsframställan and the informationsredovisning input are not applicable under KI and stay frozen as record. Branch `docs/afa-wp19-<phase>`.\" |\n| WP20 | \"Implement WP20 tooling: runbook checklists, deviation and reconciliation report commands, logguppföljning export. Never run against production. Also T06 web captures (WARC/WACZ); T07 (pilot avställning) is withdrawn. Branch `feat/afa-wp20-ops-conduct`.\" |\n",
+  "newText": "## 9. Starter prompt\n\nPaste this prompt into a new Claude Code session in the study repository, with the WP number filled in. The WP's tasks, dependencies, RDRs and REQ rows are in `implementation-plan.md` §11; the prompt does not repeat them (design simplification cut 47).\n\n> \"Implement WP<NN> of `docs/implementation-plan.md` §11, starting at its first unchecked task. Follow `docs/claude-code-playbook.md` §2: read `docs/progress.md`, the WP section, every RDR it cites and its REQ rows first; work on a branch `<feat|fix|docs|chore>/afa-wp<NN>-<slug>` from an up-to-date `main`; write each failing test first, titled with the IDs it proves. Never fill in approval, VER, ethics, registry or signature fields, and never edit `docs/gates.json` or `docs/regulatory/rdr-01-status.json`. Any participant-facing text you write is a `[PLATSHÅLLARE]` placeholder (§7). Do not touch production or real participant data. Where a design simplification is held for the archive check (`docs/changes/CHG-0001.md`), build what the plan states. Stop and report per playbook §2.6 if a tripwire (§3) has no RDR that scopes it exactly, or if T19 applies; an unapproved RDR blocks only `implemented` and activation (§2.8).\"\n\nNames a session needs:\n\n- **Roles.** Study roles in the capability matrix (WP06-T02, REQ-STU-003): `pi`, `study_clinician`, `research_coordinator`, `data_manager`, `randomisation_custodian`, `list_generator` (unblinded; receives the reconciliation report; no enrolment, eligibility, feedback, follow-up or analysis role), `trial_statistician` (blinded; never receives the list, the reconciliation report or the key file), `qualitative_researcher` (capability `interview.list` only), `registrator` (controller staff; capability `register.extract` only; only if Q-38 adopts it), `operator`, plus a read-only `monitor` role only if a monitoring plan names a monitor (the PI answers at G0; REQ-STU-003). Database roles: `owner_migrate` (LOGIN, migrate only), `app_public`, `app_staff`, `app_worker`, `app_export` (LOGIN); `pub_owner`, `alloc_owner`, `queue_owner`, `retention_owner` (NOLOGIN). `app_admin_cli` does not exist.\n- **ADRs still to be written.** `docs/adr/2027-01-framework.md` (WP01-T07: Fastify major version and template engine) and `docs/adr/2027-02-key-custody.md` (WP02-T10: which process holds which key, per flow, accepted by 2027-02-19). Neither file exists yet. Cite them in inline code, never as Markdown links.\n",
+  "cuts": [
+   47,
+   13,
+   75,
+   3,
+   7,
+   8,
+   15,
+   22,
+   23,
+   27,
+   31,
+   32,
+   33,
+   35,
+   38,
+   41,
+   46,
+   50,
+   59,
+   62,
+   63,
+   65,
+   76
+  ],
+  "note": "locs 19-45: §9 replaced by one generic starter prompt (cut 47); Roles bullet kept with list_generator (cut 13, loc 20) and the conditional monitor role (cut 75, loc 21); the per-WP prompt edits (locs 22-45) lapse with the table; the hold notes of cuts 7 and 22 (locs 23, 35, 36) are carried as one prompt sentence"
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "the checklist v0.7 and the KI question list v0.2. |\n",
+  "newText": "the checklist v0.7 and the KI question list v0.2. |\n| 2026-12-11 | 0.10 | Design simplification cuts applied (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). Header: in-document versions end at the G0 baseline tag and the Binds-to line is dropped; §2 step 5 bumps the version and adds a history row only for a document that is signed, submitted or delivered to the controller (cut 49). REQ status is derived from evidence (OD-1; cut 12): §2 step 4e and step 5, §2.8, §2.9 and the PR template's Docs line. §4: the emergency re-validation runs the time-travel simulation in CI on the new image (cut 33). §5: lockfile-diff checkbox (cut 62). §6: a one-page gate snapshot with the `pnpm trace:report` output, and the repository-wide boundary audit only before G3, at the rct-1.0 freeze and for each Kritisk-Studie release after G4 (cut 19); no whole-plan review rounds after the G0 baseline tag (cut 18). §8: the MDR memo outline of about 4–6 pages (cut 20), the 7-point claims check (cut 68; DBR-025), the list generator (cut 13), the plan baseline tag (cut 18), the production-host checks of the monthly security re-test (cut 15), and the re-check of the active and due conditional watch rows only (cut 5); the per-gate signature page of cut 48 is held for the archive check (CHG-0001). §9: one generic starter prompt replaces the 21 per-WP prompts (cut 47); each prompt was compared with its WP in plan §11 and no instruction needed moving. The per-WP prompt edits of cuts 3, 8, 13, 15, 23, 27, 31, 32, 33, 35, 38, 41, 46, 50, 59, 62, 63, 65, 75 and 76 lapse with the table, and the hold notes those prompts would have carried for the held cuts 7 and 22 become one sentence of the new prompt: where a simplification is held for the archive check (CHG-0001), build what the plan states. The roles list names `list_generator` (cut 13) and adds a read-only `monitor` role only if a monitoring plan names one (cut 75). No [ATT FYLLA I] or signature field filled. |\n",
+  "cuts": [
+   3,
+   5,
+   7,
+   8,
+   12,
+   13,
+   15,
+   18,
+   19,
+   20,
+   22,
+   23,
+   27,
+   31,
+   32,
+   33,
+   35,
+   38,
+   41,
+   46,
+   47,
+   48,
+   49,
+   50,
+   59,
+   62,
+   63,
+   65,
+   68,
+   75,
+   76
+  ],
+  "note": "playbook history row v0.10 (owns history)"
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "- **Plan:** `implementation-plan.md` v0.11 (draft)",
+  "newText": "- **Plan:** `implementation-plan.md` v0.12 (draft)",
+  "cuts": [],
+  "note": "versionMap: plan 0.11 -> 0.12 (version reference; no cut)"
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "now P10: a named human works through `verification/source-verification-checklist.md`, WP19-T01; Claude Code never sets VER",
+  "newText": "now P10: before each gate a named human verifies that gate's load-bearing sources in `verification/source-verification-checklist.md` (plan §6; WP19-T01); Claude Code never sets VER",
+  "cuts": [
+   2
+  ],
+  "note": "loc 46: How to resume item 2"
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "| WP00 | `claude/kind-newton-x64czl` | — | 4c2ed3b | ◐ T02b, T09 open | 2026-12-10 |",
+  "newText": "| WP00 | `claude/kind-newton-x64czl` | — | this commit | ◐ T02b, T09, T13 open | 2026-12-11 |",
+  "cuts": [
+   12,
+   18
+  ],
+  "note": "loc 47: T12 lands in this change set, so it is not listed as open; T13 (baseline tag, human; g02 numbering) is open"
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "| T10 | Guard extensions from the 2026-12-10 review (RDR-01 status gate, IPS function rows, shared wording, placeholder marker, trigger-bypass lint and others; see plan WP00-T10) | ✅ done 2026-12-10 | this commit |\n",
+  "newText": "| T10 | Guard extensions from the 2026-12-10 review (RDR-01 status gate, IPS function rows, shared wording, placeholder marker, trigger-bypass lint and others; see plan WP00-T10) | ✅ done 2026-12-10 | this commit |\n| T12 | Derived REQ status (OD-1): `deriveReqStatus`, rule 7(b) G1 check, `checkReqDbrGate` on derived status, `tests/lib/trace-report.ts`; matrix Status cells `—` | ✅ done 2026-12-11, in this change set | this commit |\n| T13 | Plan baseline tag `plan-baseline-g0` before G0 (plan §13; design simplification cut 18) | ☐ human | — |\n",
+  "cuts": [
+   12,
+   18
+  ],
+  "note": "loc 48: T12 row (done in this change set); T13 row added to mirror plan WP00-T13 (g02)"
+ },
+ {
+  "file": "docs/progress.md",
+  "oldText": "Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, a date and \"verified\".",
+  "newText": "Matrix rule 3: a REQ derives to `verified` only with a row here naming the checker, a date and \"verified\" (REQ status is derived, OD-1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 49: Verification evidence sentence"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "export const REQ_STATUSES = new Set([\n  \"planned\",\n  \"in-progress\",\n  \"implemented\",\n  \"verified\",\n  \"withdrawn\",\n  \"n/a\",\n]);\n",
+  "newText": "/**\n * The only values a matrix Status cell may hold (traceability-matrix §1; owner\n * direction 2026-12-11, OD-1). `—` marks a live row whose status is derived.\n */\nexport const REQ_HAND_STATUSES = new Set([\"—\", \"withdrawn\", \"n/a\"]);\n\n/** Statuses a live row derives to, in order (deriveReqStatus; traceability-matrix §1). */\nexport const REQ_DERIVED_STATUSES = [\"planned\", \"in-progress\", \"implemented\", \"verified\"] as const;\nexport type DerivedStatus = (typeof REQ_DERIVED_STATUSES)[number];\n/** A derived status, or a `withdrawn` or `n/a` Status cell passed through as it is. */\nexport type ReqStatus = DerivedStatus | \"withdrawn\" | \"n/a\";\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 78: REQ_HAND_STATUSES, REQ_DERIVED_STATUSES, DerivedStatus (and ReqStatus for withdrawn/n/a pass-through); REQ_STATUSES removed (only trace.ts used it)"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  /** `status` of docs/regulatory/rdr-01-status.json; enables the RDR-01 area rule (matrix rule 7). */\n  rdr01Status?: string;\n",
+  "newText": "  /** `status` of docs/regulatory/rdr-01-status.json; enables matrix rule 7 (the derived-status hold and the G1 study-feature check). */\n  rdr01Status?: string;\n  /** Unconfirmed DBR IDs cited by a REQ row (design-basis-method §7); from basis.ts dbrHolds(). */\n  dbrUnconfirmed?: (reqId: string) => string[];\n  /** Repository-relative test files for matrix rule 7(b): *.test.ts, *.test.tsx, *.spec.ts and *.sql under tests/ and db/tests/, excluding tests/lib/. */\n  testFiles?: string[];\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 79: MatrixInput dbrUnconfirmed and testFiles; rdr01Status comment"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "/** Matrix rules 1–5, 7, 8 of traceability-matrix §1, plus plan ↔ matrix consistency. */\nexport function checkMatrix(input: MatrixInput): string[] {\n  const v: string[] = [];\n  const rows = parseReqRows(input.matrix);\n  const rdrStatus = parseRdrStatuses(input.rdrDoc);\n  const wpTraces = parseWpTraces(input.plan);\n  const evidence = verificationEvidenceLines(input.progress);\n\n  // Rule 5: unique IDs.\n  const seen = new Set<string>();\n  for (const r of rows) {\n    if (seen.has(r.id)) v.push(`${r.id}: duplicate requirement ID (line ${r.line})`);\n    seen.add(r.id);\n  }\n\n  for (const r of rows) {\n    // Rule 1: a source and exactly one primary WP.\n    if (!/\\b(SRC-[A-Z]+-\\d\\d|RC-\\d\\d|BL-\\d\\d|Q-\\d\\d)\\b/.test(r.sources)) {\n      v.push(`${r.id}: names no SRC-/RC-/BL-/Q- source`);\n    }\n    if (!/^WP\\d\\d$/.test(r.wp)) v.push(`${r.id}: WP cell must be exactly one WPnn, got \"${r.wp}\"`);\n    if (!REQ_STATUSES.has(r.status)) v.push(`${r.id}: unknown status \"${r.status}\"`);\n\n    // RDR references must exist.\n    const rdrs = r.rdr.match(/RDR-\\d\\d/g) ?? [];\n    for (const id of rdrs) {\n      if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);\n    }\n\n    const done = r.status === \"implemented\" || r.status === \"verified\";\n    if (done) {\n      // Rule 4: RDRs approved before the REQ is implemented.\n      for (const id of rdrs) {\n        const st = rdrStatus.get(id);\n        if (st !== undefined && st !== \"approved\") {\n          v.push(`${r.id}: is ${r.status} but ${id} is \"${st}\", not approved`);\n        }\n      }\n      // Rule 7: areas RDR-01 lists need a not-MDSW sponsor position.\n      const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? \"\";\n      const s = input.rdr01Status;\n      if (s !== undefined && RDR01_AREAS.has(area) && !RDR01_NOT_MDSW.has(s)) {\n        v.push(`${r.id}: is ${r.status} but rdr-01-status is \"${s}\" (RDR-01 stop condition)`);\n      }\n      // Rule 2: every T: file exists and carries the ID in a test title.\n      const ver = parseVerification(r.verification);\n      if (ver.length === 0) v.push(`${r.id}: is ${r.status} but has no verification entry`);\n      for (const e of ver.filter((x) => x.kind === \"T\")) {\n        const file = e.target.split(/\\s/)[0] ?? \"\";\n        if (!/\\.(ts|tsx|sql|js|mjs)$/.test(file)) continue; // e.g. \"CI audit job\"\n        if (!input.fs.exists(file)) {\n          v.push(`${r.id}: is ${r.status} but test file ${file} does not exist`);\n        } else if (!testFileProves(input.fs.read(file), file, r.id)) {\n          v.push(`${r.id}: is ${r.status} but ${file} has no test titled with ${r.id}`);\n        }\n      }\n      // Rule 8: without a T: entry, at least one I:/D: target is an existing repository path.\n      if (ver.length > 0 && !ver.some((e) => e.kind === \"T\")) {\n        const ok = ver\n          .filter((e) => e.kind === \"I\" || e.kind === \"D\")\n          .map((e) => e.target.split(/\\s/)[0] ?? \"\")\n          .some((p) => looksLikeRepoPath(p) && input.fs.exists(p));\n        if (!ok) v.push(`${r.id}: is ${r.status} with only I:/D: evidence and no existing evidence path`);\n      }\n    }\n\n    // Rule 3: verified needs a dated row in the progress.md Verification evidence table.\n    if (r.status === \"verified\") {\n      const ok = evidence.some((l) => l.includes(r.id) && /\\d{4}-\\d{2}-\\d{2}/.test(l) && /verified/i.test(l));\n      if (!ok) v.push(`${r.id}: is verified but progress.md has no dated verification line`);\n",
+  "newText": "const TEST_FILE_RE = /\\.(?:ts|tsx|sql|js|mjs)$/;\nconst firstToken = (target: string): string => target.split(/\\s/)[0] ?? \"\";\n\n/** What deriveReqStatus needs besides the row (traceability-matrix §1; OD-1). */\nexport interface DeriveContext {\n  /** RDR id → status, from parseRdrStatuses(). */\n  rdrStatus: Map<string, string>;\n  /** `status` of docs/regulatory/rdr-01-status.json (matrix rule 7(a)). */\n  rdr01Status?: string | undefined;\n  /** Unconfirmed DBR IDs the row cites (design-basis-method §7); from basis.ts dbrHolds(). */\n  dbrUnconfirmed?: ((reqId: string) => string[]) | undefined;\n  fs: FsAdapter;\n  /** Lines of the progress.md Verification evidence table (matrix rule 3). */\n  evidence: string[];\n}\n\n/**\n * Derived status of one REQ row (traceability-matrix §1; owner direction\n * 2026-12-11, OD-1). A `withdrawn` or `n/a` cell is returned as it is.\n *\n * Evidence items: each T: entry naming a test file (.ts/.tsx/.sql/.js/.mjs)\n * that exists and carries the ID in a test title, and each I:/D: target that\n * is an existing repository path. A T: entry that names no such file (for\n * example \"CI audit job\") is not evidence. The row is complete when it has an\n * evidence item and every T: test file it names exists and proves the ID\n * (rule 2); without a T: test file, an existing I:/D: path is then required\n * (rule 8).\n *\n * Holds, listed for every row and never a CI failure (playbook §2.8; OD-8): a\n * cited RDR that is not approved (rule 4), a cited DBR entry that is not\n * confirmed (design-basis-method §7), and an RDR-01 area while rdr-01-status is\n * not a not-MDSW position (rule 7(a)).\n *\n * `verified`: complete, no hold, and a dated \"verified\" line in the progress.md\n * Verification evidence table (rule 3); `implemented`: complete with no hold;\n * `in-progress`: some evidence item exists; `planned`: none does.\n */\nexport function deriveReqStatus(r: ReqRow, ctx: DeriveContext): { status: ReqStatus; holds: string[] } {\n  if (r.status === \"withdrawn\" || r.status === \"n/a\") return { status: r.status, holds: [] };\n  const holds: string[] = [];\n  for (const id of new Set(r.rdr.match(/RDR-\\d\\d/g) ?? [])) {\n    const st = ctx.rdrStatus.get(id) ?? \"unknown\";\n    if (st !== \"approved\") holds.push(`${id} is \"${st}\"`);\n  }\n  for (const dbr of ctx.dbrUnconfirmed?.(r.id) ?? []) holds.push(`${dbr} not confirmed`);\n  const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? \"\";\n  const s = ctx.rdr01Status;\n  if (s !== undefined && RDR01_AREAS.has(area) && !RDR01_NOT_MDSW.has(s)) holds.push(`rdr-01-status is \"${s}\"`);\n\n  const ver = parseVerification(r.verification);\n  const testFiles = ver\n    .filter((e) => e.kind === \"T\")\n    .map((e) => firstToken(e.target))\n    .filter((f) => TEST_FILE_RE.test(f));\n  const proven = testFiles.filter((f) => ctx.fs.exists(f) && testFileProves(ctx.fs.read(f), f, r.id));\n  const paths = ver\n    .filter((e) => e.kind === \"I\" || e.kind === \"D\")\n    .map((e) => firstToken(e.target))\n    .filter((p) => looksLikeRepoPath(p) && ctx.fs.exists(p));\n  const items = proven.length + paths.length;\n  const complete = items > 0 && proven.length === testFiles.length;\n\n  if (complete && holds.length === 0) {\n    const ok = ctx.evidence.some((l) => l.includes(r.id) && /\\d{4}-\\d{2}-\\d{2}/.test(l) && /verified/i.test(l));\n    return { status: ok ? \"verified\" : \"implemented\", holds };\n  }\n  return { status: items > 0 ? \"in-progress\" : \"planned\", holds };\n}\n\n/** Derived status and holds of every REQ row, for `pnpm trace:report` and the tests (OD-1). */\nexport function deriveAllReqStatuses(input: MatrixInput): Map<string, { status: ReqStatus; holds: string[] }> {\n  const ctx: DeriveContext = {\n    rdrStatus: parseRdrStatuses(input.rdrDoc),\n    rdr01Status: input.rdr01Status,\n    dbrUnconfirmed: input.dbrUnconfirmed,\n    fs: input.fs,\n    evidence: verificationEvidenceLines(input.progress),\n  };\n  return new Map(parseReqRows(input.matrix).map((r) => [r.id, deriveReqStatus(r, ctx)]));\n}\n\n/**\n * The T: files of matrix rule 7(b)'s WP00 guard set: every T: file named in the\n * Verification cell of a REQ row whose WP is WP00. The rest of the guard set,\n * every file under tests/docs/, is excluded by checkMatrix itself.\n */\nexport function wp00GuardFiles(rows: ReqRow[]): Set<string> {\n  const out = new Set<string>();\n  for (const r of rows) {\n    if (r.wp !== \"WP00\") continue;\n    for (const e of parseVerification(r.verification)) if (e.kind === \"T\") out.add(firstToken(e.target));\n  }\n  return out;\n}\n\n/** Test files scanned by matrix rule 7(b), repository-relative: *.test.ts, *.test.tsx, *.spec.ts and *.sql under tests/ and db/tests/, excluding tests/lib/. */\nexport function listTestFiles(root: string = repoRoot): string[] {\n  const out: string[] = [];\n  const walk = (rel: string): void => {\n    const abs = path.join(root, rel);\n    if (!fs.existsSync(abs)) return;\n    for (const e of fs.readdirSync(abs, { withFileTypes: true })) {\n      if (e.name === \"node_modules\" || e.name.startsWith(\".\")) continue;\n      const r = path.posix.join(rel, e.name);\n      if (e.isDirectory()) {\n        if (r !== \"tests/lib\") walk(r);\n      } else if (/\\.(?:test\\.tsx?|spec\\.ts|sql)$/.test(e.name)) out.push(r);\n    }\n  };\n  walk(\"tests\");\n  walk(\"db/tests\");\n  return out.sort();\n}\n\n/**\n * Matrix rules 1, 5, 7(b) and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2–4, 7(a) and 8 feed deriveReqStatus (OD-1).\n *\n * Missing evidence or an unmet RDR, DBR or rdr-01-status gate holds the derived\n * status and never fails CI. Rule 7(b) does: while rdr-01-status is not a\n * not-MDSW position, a test title outside the WP00 guard set may not carry the\n * ID of an RDR-01-area REQ whose primary WP is not WP00 (G1: \"No study feature\n * merged before G1\"; T19).\n */\nexport function checkMatrix(input: MatrixInput): string[] {\n  const v: string[] = [];\n  const rows = parseReqRows(input.matrix);\n  const rdrStatus = parseRdrStatuses(input.rdrDoc);\n  const wpTraces = parseWpTraces(input.plan);\n\n  // Rule 5: unique IDs.\n  const seen = new Set<string>();\n  for (const r of rows) {\n    if (seen.has(r.id)) v.push(`${r.id}: duplicate requirement ID (line ${r.line})`);\n    seen.add(r.id);\n  }\n\n  for (const r of rows) {\n    // Rule 1: a source and exactly one primary WP.\n    if (!/\\b(SRC-[A-Z]+-\\d\\d|RC-\\d\\d|BL-\\d\\d|Q-\\d\\d)\\b/.test(r.sources)) {\n      v.push(`${r.id}: names no SRC-/RC-/BL-/Q- source`);\n    }\n    if (!/^WP\\d\\d$/.test(r.wp)) v.push(`${r.id}: WP cell must be exactly one WPnn, got \"${r.wp}\"`);\n    // Status cell: set by hand only to \"—\", \"withdrawn\" or \"n/a\" (OD-1).\n    if (!REQ_HAND_STATUSES.has(r.status)) v.push(`${r.id}: Status cell \"${r.status}\" is set by hand; only \"—\", \"withdrawn\" or \"n/a\" are allowed (status is derived, traceability-matrix §1; OD-1)`);\n\n    // RDR references must exist.\n    for (const id of r.rdr.match(/RDR-\\d\\d/g) ?? []) {\n      if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);\n    }\n  }\n\n  // Rule 7(b): no study-feature test in an RDR-01 area before a not-MDSW position (G1).\n  const s = input.rdr01Status;\n  if (s !== undefined && !RDR01_NOT_MDSW.has(s) && input.testFiles !== undefined) {\n    const guard = wp00GuardFiles(rows);\n    const scanned = input.testFiles\n      .filter((f) => !f.startsWith(\"tests/docs/\") && !guard.has(f))\n      .map((f) => ({ file: f, text: input.fs.read(f) }));\n    for (const r of rows) {\n      const area = /^REQ-([A-Z]{3})-/.exec(r.id)?.[1] ?? \"\";\n      if (!RDR01_AREAS.has(area) || r.wp === \"WP00\") continue;\n      for (const { file, text } of scanned) {\n        if (testFileProves(text, file, r.id)) {\n          v.push(`${r.id}: a study-feature test (${file}) carries the ID while rdr-01-status is \"${s}\" (RDR-01 stop condition; G1)`);\n        }\n      }\n",
+  "cuts": [
+   12
+  ],
+  "note": "locs 80-82: deriveReqStatus, deriveAllReqStatuses, wp00GuardFiles, listTestFiles; checkMatrix keeps rules 1, 5, unknown RDRs and plan-matrix, adds the hand-status rule and rule 7(b); the hand-status evidence block removed"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "export const RETIRED_OUTBOX_TERMS: RegExp[] = [/\\bfailed_unknown\\b/, /\\bmissed_window\\b/, /\\bnotAfter\\b/, /pending and sending/];\n",
+  "newText": "export const RETIRED_OUTBOX_TERMS: RegExp[] = [/\\bfailed_unknown\\b/, /\\bmissed_window\\b/, /\\bnotAfter\\b/, /pending and sending/, /`claimed`/, /\\blease_until\\b/];\n",
+  "cuts": [
+   23
+  ],
+  "note": "loc 83: retired outbox terms gain `claimed` and lease_until"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": " * M-DPIA) or the annual review; the IDs run W-01…W-<highest> without a gap.\n",
+  "newText": " * M-DPIA) or the annual review; the IDs run W-01…W-<highest> without a gap.\n * A row whose Status cell starts \"Cut\" (design simplification cut 5) keeps\n * its ID, so the no-gap rule still counts it, but needs no date or gate.\n",
+  "cuts": [
+   5
+  ],
+  "note": "loc 84: checkWatchList doc comment"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  const gateCol = table.header.indexOf(\"Before gate\");\n",
+  "newText": "  const gateCol = table.header.indexOf(\"Before gate\");\n  const statusCol = table.header.findIndex((h) => /^Status\\b/.test(h));\n",
+  "cuts": [
+   5
+  ],
+  "note": "loc 85: Status column lookup"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "    highest = Math.max(highest, Number(id.slice(2)));\n",
+  "newText": "    highest = Math.max(highest, Number(id.slice(2)));\n    if (statusCol >= 0 && /^Cut\\b/.test((cells[statusCol] ?? \"\").trim())) continue;\n",
+  "cuts": [
+   5
+  ],
+  "note": "loc 86: cut watch rows skip the date and gate checks"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "/** A gate recorded in docs/gates.json, optionally with the sources it relies on. */\nexport type GateEntry = string | { gate: string; reliesOn?: string[] };\n",
+  "newText": "/** A gate criterion carried to a later gate (plan §6; DBR-011; OD-10), recorded by a human in docs/gates.json. */\nexport interface CarriedCriterion {\n  /** The gate and the criterion number in its criteria table, e.g. \"G0-13a\". */\n  criterion: string;\n  /** The later gate it is due at. */\n  to: string;\n  /** The PI's reason. */\n  reason: string;\n  date: string;\n}\n\n/** A gate recorded in docs/gates.json, optionally with the sources it relies on and the criteria it carries. */\nexport type GateEntry = string | { gate: string; reliesOn?: string[]; carried?: CarriedCriterion[] };\n",
+  "cuts": [
+   17
+  ],
+  "note": "loc 87: CarriedCriterion and GateEntry.carried (B25 = DBR-011)"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "      }\n    }\n  }\n  return v;\n}\n",
+  "newText": "      }\n    }\n  }\n  return v;\n}\n\n/** Gates in order, for carried criteria (plan §6). */\nexport const GATE_ORDER = [\"G0\", \"G1\", \"G2\", \"G3\", \"G4\", \"G5\", \"G6\", \"G7\"] as const;\n\n/**\n * Carried gate criteria (plan §6; DBR-011; OD-10). The G0 pack §3 criteria\n * table flags every criterion \"ja\" or \"nej\" in its Lag column. A criterion may\n * be carried only if it is flagged \"nej\", only to a later gate, and only with a\n * reason and a date; anything else counts as law-based and is never carried.\n * Only G0's criteria are numbered and flagged, so another gate's criterion is refused.\n */\nexport function checkCarriedCriteria(gates: { passed: GateEntry[] }, g0Pack: string): string[] {\n  const v: string[] = [];\n  const start = /^## 3\\. G0:s ingångskriterier\\b.*$/m.exec(g0Pack);\n  const rest = start ? g0Pack.slice(start.index + start[0].length) : \"\";\n  const end = /^## /m.exec(rest);\n  const section = end ? rest.slice(0, end.index) : rest;\n  const table = findTable(section, (h) => h[0] === \"#\" && h.includes(\"Lag\"));\n  if (!table) return [\"G0 pack §3: no criteria table with a Lag column\"];\n  const lagCol = table.header.indexOf(\"Lag\");\n  const flags = new Map<string, string>();\n  for (const { cells } of table.rows) {\n    const id = `G0-${(cells[0] ?? \"\").replace(/\\s+/g, \"\")}`;\n    const lag = (cells[lagCol] ?? \"\").trim();\n    if (!/^(?:ja|nej)\\b/i.test(lag)) v.push(`G0 pack §3 ${id}: Lag cell \"${lag}\" is neither ja nor nej`);\n    flags.set(id, lag);\n  }\n  for (const g of gates.passed) {\n    if (typeof g === \"string\") continue;\n    for (const c of g.carried ?? []) {\n      const from = GATE_ORDER.indexOf(g.gate as (typeof GATE_ORDER)[number]);\n      const to = GATE_ORDER.indexOf(c.to as (typeof GATE_ORDER)[number]);\n      if (g.gate !== \"G0\") v.push(`${g.gate}: carries ${c.criterion}, but only G0's criteria are flagged (DBR-011)`);\n      else if (!/^nej\\b/i.test(flags.get(c.criterion) ?? \"\")) v.push(`G0: carries ${c.criterion}, which is not flagged \"Lag: nej\" (DBR-011)`);\n      if (to <= from) v.push(`${g.gate}: carried ${c.criterion} must move to a later gate, not \"${c.to}\"`);\n      if (!(c.reason ?? \"\").trim()) v.push(`${g.gate}: carried ${c.criterion} has no reason`);\n      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(c.date ?? \"\")) v.push(`${g.gate}: carried ${c.criterion} has no date`);\n    }\n  }\n  return v;\n}\n",
+  "cuts": [
+   17
+  ],
+  "note": "loc 88: GATE_ORDER and checkCarriedCriteria (messages cite DBR-011 instead of the draft label B25)"
+ },
+ {
+  "file": "tests/lib/basis.ts",
+  "oldText": " * - **Production gate:** no REQ row is `implemented` or `verified` on an\n *   unconfirmed entry.\n",
+  "newText": " * - **Production gate:** no REQ row derives to `implemented` or `verified`\n *   on an unconfirmed entry (OD-1; the status is derived in trace.ts).\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 74: header bullet"
+ },
+ {
+  "file": "tests/lib/basis.ts",
+  "oldText": " * Production gate (method §7): a REQ row that cites a DBR entry is not\n * `implemented` or `verified` until the entry is `confirmed` (or superseded by\n * a confirmed entry), as an unapproved RDR blocks `implemented` (playbook §2.8).\n */\nexport function checkReqDbrGate(matrix: string, register: string): string[] {\n  const { entries } = parseDbrEntries(register);\n  const status = new Map(entries.map((e) => [e.id, (e.fields.get(\"Status\") ?? \"\").trim()]));\n  const confirmed = (id: string, depth = 0): boolean => {\n    const s = status.get(id) ?? \"\";\n    if (s === \"confirmed\") return true;\n    const m = /^superseded by (DBR-\\d{3})$/.exec(s);\n    return m !== null && depth < 50 && confirmed(m[1] as string, depth + 1);\n  };\n  const v: string[] = [];\n  for (const line of matrix.split(\"\\n\")) {\n    if (!/^\\| REQ-[A-Z]{3}-\\d{3} \\|/.test(line)) continue;\n    const cells = splitRow(line);\n    const st = cells[cells.length - 1] ?? \"\";\n    if (st !== \"implemented\" && st !== \"verified\") continue;\n    for (const id of new Set(line.match(/\\bDBR-\\d{3}\\b/g) ?? [])) {\n      if (!confirmed(id)) v.push(`${cells[0]}: is ${st} but ${id} is not confirmed (design-basis-method §7)`);\n    }\n",
+  "newText": " * Production gate (method §7): a REQ row that cites a DBR entry does not\n * derive to `implemented` or `verified` until the entry is `confirmed` (or\n * superseded by a confirmed entry), as an unapproved RDR holds it (playbook §2.8).\n * dbrHolds() feeds the derivation (trace.ts deriveReqStatus); checkReqDbrGate()\n * checks the derived statuses and is what the G3/G5 criteria read (OD-1).\n */\nexport function dbrHolds(matrix: string, register: string): Map<string, string[]> {\n  const { entries } = parseDbrEntries(register);\n  const status = new Map(entries.map((e) => [e.id, (e.fields.get(\"Status\") ?? \"\").trim()]));\n  const confirmed = (id: string, depth = 0): boolean => {\n    const s = status.get(id) ?? \"\";\n    if (s === \"confirmed\") return true;\n    const m = /^superseded by (DBR-\\d{3})$/.exec(s);\n    return m !== null && depth < 50 && confirmed(m[1] as string, depth + 1);\n  };\n  const holds = new Map<string, string[]>();\n  for (const line of matrix.split(\"\\n\")) {\n    if (!/^\\| REQ-[A-Z]{3}-\\d{3} \\|/.test(line)) continue;\n    const id = splitRow(line)[0] ?? \"\";\n    const open = [...new Set(line.match(/\\bDBR-\\d{3}\\b/g) ?? [])].filter((d) => !confirmed(d));\n    if (open.length > 0) holds.set(id, [...new Set([...(holds.get(id) ?? []), ...open])]);\n  }\n  return holds;\n}\n\n/** Rows that derive to `implemented` or `verified` while citing an unconfirmed entry (method §7; reads the derived status, OD-1). */\nexport function checkReqDbrGate(matrix: string, register: string, derived: Map<string, { status: string }>): string[] {\n  const v: string[] = [];\n  for (const [id, dbrs] of dbrHolds(matrix, register)) {\n    const st = derived.get(id)?.status ?? \"\";\n    if (st !== \"implemented\" && st !== \"verified\") continue;\n    for (const dbr of dbrs) v.push(`${id}: derives to ${st} but ${dbr} is not confirmed (design-basis-method §7)`);\n",
+  "cuts": [
+   12
+  ],
+  "note": "locs 75-76: dbrHolds() and checkReqDbrGate(matrix, register, derived) on the derived status"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "import {\n  checkApprovalTable,\n",
+  "newText": "import { checkReqDbrGate, dbrHolds } from \"../lib/basis.ts\";\nimport {\n  RDR01_AREAS,\n  RDR01_NOT_MDSW,\n  REQ_HAND_STATUSES,\n  checkApprovalTable,\n  checkCarriedCriteria,\n",
+  "cuts": [
+   12,
+   17
+  ],
+  "note": "loc 62 and cut 12: imports (basis.ts dbrHolds/checkReqDbrGate, RDR01 sets, REQ_HAND_STATUSES, checkCarriedCriteria)"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  checklistSections,\n",
+  "newText": "  checklistSections,\n  deriveAllReqStatuses,\n  deriveReqStatus,\n",
+  "cuts": [
+   12
+  ],
+  "note": "imports deriveAllReqStatuses, deriveReqStatus"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  isVerified,\n",
+  "newText": "  isVerified,\n  listTestFiles,\n",
+  "cuts": [
+   12
+  ],
+  "note": "import listTestFiles"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "const gates = JSON.parse(readRepoFile(\"docs/gates.json\")) as { passed: GateEntry[] };\n",
+  "newText": "const gates = JSON.parse(readRepoFile(\"docs/gates.json\")) as { passed: GateEntry[] };\nconst register = readRepoFile(\"docs/regulatory/design-basis-register.md\");\n\n/** The real plan set with the inputs of the derived status (OD-1) and of rule 7(b). */\nconst dbr = dbrHolds(matrix, register);\nconst real = { matrix, rdrDoc, plan, progress, fs: realFs, rdr01Status, testFiles: listTestFiles(), dbrUnconfirmed: (id: string) => dbr.get(id) ?? [] };\nconst DONE = new Set([\"implemented\", \"verified\"]);\n",
+  "cuts": [
+   12
+  ],
+  "note": "real inputs: register, testFiles, dbrUnconfirmed"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  it(\"REQ-DOC-001: the real plan set satisfies rules 1–5, 7, 8 and plan ↔ matrix consistency\", () => {\n    expect(checkMatrix({ matrix, rdrDoc, plan, progress, fs: realFs })).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001 REQ-GOV-007: rule 7 — no REQ in an RDR-01 area is implemented while rdr-01-status is not a not-MDSW position\", () => {\n    expect(checkMatrix({ matrix, rdrDoc, plan, progress, fs: realFs, rdr01Status })).toEqual([]);\n",
+  "newText": "  it(\"REQ-DOC-001: the real plan set satisfies rules 1, 5, 7(b), the hand-status rule and plan ↔ matrix consistency\", () => {\n    expect(checkMatrix(real)).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001 REQ-GOV-007: rule 7 — no REQ in an RDR-01 area derives to implemented, and no study-feature test carries such a REQ's ID, while rdr-01-status is not a not-MDSW position\", () => {\n    expect(checkMatrix(real)).toEqual([]);\n    const derived = deriveAllReqStatuses(real);\n    const held = parseReqRows(matrix).filter((r) => RDR01_AREAS.has(r.id.slice(4, 7)) && DONE.has(derived.get(r.id)?.status ?? \"\"));\n    expect(RDR01_NOT_MDSW.has(rdr01Status) ? [] : held.map((r) => r.id)).toEqual([]);\n  });\n\n  it('REQ-DOC-001 REQ-DOC-010: every live REQ row\\'s Status cell is \"—\", and the derived statuses at HEAD hold no row at implemented on an unapproved RDR or unconfirmed DBR', () => {\n    const rows = parseReqRows(matrix);\n    expect(rows.filter((r) => !REQ_HAND_STATUSES.has(r.status)).map((r) => `${r.id}: ${r.status}`)).toEqual([]);\n    const derived = deriveAllReqStatuses(real);\n    const rdrs = parseRdrStatuses(rdrDoc);\n    const unapproved = rows.filter((r) => DONE.has(derived.get(r.id)?.status ?? \"\") && (r.rdr.match(/RDR-\\d\\d/g) ?? []).some((id) => rdrs.get(id) !== \"approved\"));\n    expect(unapproved.map((r) => r.id)).toEqual([]);\n    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 63-64: real-plan tests retitled, testFiles/dbrUnconfirmed/rdr01Status passed; new Status-cell and derived-status test"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "\ndescribe(\"REQ-DOC-001 REQ-DOC-005: RDR sources and approval table (traceability-matrix rule 9)\", () => {\n",
+  "newText": "\ndescribe(\"REQ-DOC-005: carried gate criteria (plan §6; DBR-011)\", () => {\n  it(\"REQ-DOC-005: the G0 criteria carry a Lag flag and no recorded gate carries a law-based criterion\", () => {\n    expect(checkCarriedCriteria(gates, readRepoFile(\"docs/governance/g0-beslutsunderlag.md\"))).toEqual([]);\n  });\n\n  const pack = [\n    \"## 3. G0:s ingångskriterier\",\n    \"\",\n    \"| # | Kriterium | Uppfyllt när | Punkter | Läge | Lag |\",\n    \"|---|---|---|---|---|---|\",\n    \"| 1 | Roll-PM | x | y | z | ja (roll) |\",\n    \"| 10 | Klaras besked | x | y | z | nej |\",\n    \"| 13 a | Domäner | x | y | z | nej |\",\n    \"\",\n    \"## 4. Nästa\",\n  ].join(\"\\n\");\n\n  it(\"REQ-DOC-005: accepts a G0 criterion flagged nej, carried to a later gate with a reason and a date (fixture)\", () => {\n    const g = { passed: [{ gate: \"G0\", carried: [{ criterion: \"G0-13a\", to: \"G2\", reason: \"Registrarens handläggning\", date: \"2027-01-31\" }] }] };\n    expect(checkCarriedCriteria(g, pack)).toEqual([]);\n  });\n\n  it(\"REQ-DOC-005: refuses a law-based or unflagged criterion, a backward carry, a missing reason or date, and another gate's criterion (fixture)\", () => {\n    const g = {\n      passed: [\n        {\n          gate: \"G0\",\n          carried: [\n            { criterion: \"G0-1\", to: \"G1\", reason: \"x\", date: \"2027-01-31\" },\n            { criterion: \"G0-99\", to: \"G1\", reason: \"x\", date: \"2027-01-31\" },\n            { criterion: \"G0-10\", to: \"G0\", reason: \"\", date: \"\" },\n          ],\n        },\n        { gate: \"G2\", carried: [{ criterion: \"G2-1\", to: \"G3\", reason: \"x\", date: \"2027-03-31\" }] },\n      ],\n    };\n    expect(checkCarriedCriteria(g, pack)).toHaveLength(6);\n    expect(checkCarriedCriteria({ passed: [] }, \"## 3. G0:s ingångskriterier\\n\\nNo table.\\n\")).toEqual([\"G0 pack §3: no criteria table with a Lag column\"]);\n  });\n});\n\ndescribe(\"REQ-DOC-001 REQ-DOC-005: RDR sources and approval table (traceability-matrix rule 9)\", () => {\n",
+  "cuts": [
+   17
+  ],
+  "note": "loc 65: carried gate criteria describe (title cites DBR-011)"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "\n  it(\"REQ-DOC-005: flags a missing §2.4 section or a table without the Re-check on and Before gate columns (fixture)\", () => {\n",
+  "newText": "\n  it(\"REQ-DOC-005: a cut watch row keeps its ID and needs no date or gate (fixture)\", () => {\n    const cut = \"| W-02 | Item | Cut 2026-12-11 (design simplification cut 5): no re-check | none | none | Re-check | SRC-LAW-01 |\";\n    expect(checkWatchList(watch([w(\"W-01\", \"2027-01-15\", \"G2\"), cut, w(\"W-03\", \"2027-03-01\", \"G3\")]))).toEqual([]);\n    expect(checkWatchList(watch([w(\"W-01\", \"2027-01-15\", \"G2\"), w(\"W-02\", \"none\", \"none\")]))).toEqual([\n      'traceability-matrix §2.4 W-02: \"Before gate\" cell \"none\" names no gate (G0…G7, G2b, M-DPIA) or annual review',\n    ]);\n  });\n\n  it(\"REQ-DOC-005: flags a missing §2.4 section or a table without the Re-check on and Before gate columns (fixture)\", () => {\n",
+  "cuts": [
+   5
+  ],
+  "note": "loc 66: cut watch-row fixture"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  it(\"REQ-DOC-001: accepts a consistent fixture\", () => {\n    const m = [\n      row(\"REQ-AAA-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts\", \"implemented\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"planned\"),\n      row(\"REQ-AAA-003\", \"BL-01\", \"RDR-01\", \"WP01\", \"T:tests/none.test.ts\", \"planned\"),\n    ].join(\"\\n\");\n    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: \"\", fs: fakeFs })).toEqual([]);\n",
+  "newText": "  it(\"REQ-DOC-001: accepts a consistent fixture and derives each row's status\", () => {\n    const m = [\n      row(\"REQ-AAA-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-003\", \"BL-01\", \"RDR-01\", \"WP01\", \"T:tests/none.test.ts\", \"—\"),\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"withdrawn\"),\n    ].join(\"\\n\");\n    const input = { matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: \"\", fs: fakeFs };\n    expect(checkMatrix(input)).toEqual([]);\n    expect(Object.fromEntries(deriveAllReqStatuses(input))).toEqual({\n      \"REQ-AAA-001\": { status: \"implemented\", holds: [] }, // RDR-02 approved; tests/x.test.ts proves it\n      \"REQ-AAA-002\": { status: \"planned\", holds: [] }, // I:doc is not a path\n      \"REQ-AAA-003\": { status: \"planned\", holds: ['RDR-01 is \"proposed\"'] }, // the test file is missing\n      \"REQ-AAA-004\": { status: \"withdrawn\", holds: [] },\n    });\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 67: consistent fixture with derived statuses and a withdrawn row"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "      row(\"REQ-AAA-001\", \"nothing\", \"RDR-01\", \"WP01\", \"T:tests/y.test.ts\", \"implemented\"), // r1 src, r4 RDR, r2 title\n      row(\"REQ-AAA-002\", \"RC-01\", \"RDR-09\", \"WP01, WP02\", \"T:tests/missing.test.ts\", \"verified\"), // unknown RDR, 2 WPs, missing file, r3\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"done\"), // duplicate, bad status\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"planned\"), // not traced by WP01\n    ].join(\"\\n\");\n    const v = checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: \"\", fs: fakeFs });\n    const joined = v.join(\"\\n\");\n    expect(joined).toContain(\"REQ-AAA-001: names no SRC-/RC-/BL-/Q- source\");\n    expect(joined).toContain('REQ-AAA-001: is implemented but RDR-01 is \"proposed\", not approved');\n    expect(joined).toContain(\"REQ-AAA-001: is implemented but tests/y.test.ts has no test titled with REQ-AAA-001\");\n    expect(joined).toContain(\"REQ-AAA-002: cites unknown RDR-09\");\n    expect(joined).toContain('REQ-AAA-002: WP cell must be exactly one WPnn, got \"WP01, WP02\"');\n    expect(joined).toContain(\"REQ-AAA-002: is verified but test file tests/missing.test.ts does not exist\");\n    expect(joined).toContain(\"REQ-AAA-002: is verified but progress.md has no dated verification line\");\n    expect(joined).toContain(\"REQ-AAA-002: duplicate requirement ID\");\n    expect(joined).toContain('REQ-AAA-002: unknown status \"done\"');\n    expect(joined).toContain(\"REQ-AAA-004: primary WP01 does not list it under **Traces:** Implements\");\n",
+  "newText": "      row(\"REQ-AAA-001\", \"nothing\", \"RDR-01\", \"WP01\", \"T:tests/y.test.ts\", \"—\"), // r1 src; derives to planned, held by RDR-01\n      row(\"REQ-AAA-002\", \"RC-01\", \"RDR-09\", \"WP01, WP02\", \"T:tests/missing.test.ts\", \"—\"), // unknown RDR, 2 WPs\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"done\"), // duplicate, status set by hand\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"implemented\"), // status set by hand; not traced by WP01\n    ].join(\"\\n\");\n    const v = checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: \"\", fs: fakeFs });\n    const joined = v.join(\"\\n\");\n    expect(joined).toContain(\"REQ-AAA-001: names no SRC-/RC-/BL-/Q- source\");\n    expect(joined).toContain(\"REQ-AAA-002: cites unknown RDR-09\");\n    expect(joined).toContain('REQ-AAA-002: WP cell must be exactly one WPnn, got \"WP01, WP02\"');\n    expect(joined).toContain(\"REQ-AAA-002: duplicate requirement ID\");\n    expect(joined).toContain('REQ-AAA-002: Status cell \"done\" is set by hand; only \"—\", \"withdrawn\" or \"n/a\" are allowed (status is derived, traceability-matrix §1; OD-1)');\n    expect(joined).toContain('REQ-AAA-004: Status cell \"implemented\" is set by hand; only \"—\", \"withdrawn\" or \"n/a\" are allowed');\n    expect(joined).toContain(\"REQ-AAA-004: primary WP01 does not list it under **Traces:** Implements\");\n    // Missing evidence and unapproved RDRs hold the derived status instead of failing CI.\n    expect(joined).not.toMatch(/is (?:implemented|verified) but/);\n    const ctx = { rdrStatus: parseRdrStatuses(fixtureRdr), fs: fakeFs, evidence: [] };\n    const [noTitle, proven] = parseReqRows(\n      [row(\"REQ-AAA-001\", \"RC-01\", \"RDR-01\", \"WP01\", \"T:tests/y.test.ts\", \"—\"), row(\"REQ-AAA-001\", \"RC-01\", \"RDR-01\", \"WP01\", \"T:tests/x.test.ts\", \"—\")].join(\"\\n\"),\n    );\n    expect(deriveReqStatus(noTitle!, ctx)).toEqual({ status: \"planned\", holds: ['RDR-01 is \"proposed\"'] });\n    expect(deriveReqStatus(proven!, ctx)).toEqual({ status: \"in-progress\", holds: ['RDR-01 is \"proposed\"'] });\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 68: every rule violation: hand-status violations and deriveReqStatus assertions"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"planned\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"planned\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"planned\"),\n",
+  "newText": "      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 69: Implements/Contributes fixture rows hold \"—\""
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  it(\"REQ-DOC-001 REQ-GOV-007: rule 7 — an implemented ENR row fails while rdr-01-status is none; a GOV row is unaffected\", () => {\n    const f: FsAdapter = {\n      exists: (rel) => rel === \"tests/enr.test.ts\" || rel === \"tests/gov.test.ts\",\n      read: (rel) => (rel === \"tests/enr.test.ts\" ? 'it(\"REQ-ENR-001: x\", () => {})' : 'it(\"REQ-GOV-001: x\", () => {})'),\n    };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-ENR-001; REQ-GOV-001. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-ENR-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/enr.test.ts\", \"implemented\"),\n      row(\"REQ-GOV-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/gov.test.ts\", \"implemented\"),\n    ].join(\"\\n\");\n    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    expect(checkMatrix({ ...base, rdr01Status: \"none\" })).toEqual([\n      'REQ-ENR-001: is implemented but rdr-01-status is \"none\" (RDR-01 stop condition)',\n    ]);\n    expect(checkMatrix({ ...base, rdr01Status: \"MDSW\" })).toHaveLength(1);\n    expect(checkMatrix({ ...base, rdr01Status: \"preliminary-not-MDSW\" })).toEqual([]);\n    expect(checkMatrix({ ...base, rdr01Status: \"final-not-MDSW\" })).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001: rule 8 — an implemented row without T: needs an existing I:/D: repository path\", () => {\n    const f: FsAdapter = { exists: (rel) => rel === \"docs/present.md\" || rel === \".github/tpl.md\", read: () => \"\" };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…004. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md\", \"implemented\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"D:UAT walkthrough\", \"implemented\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:docs/present.md\", \"implemented\"),\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md; I:.github/tpl.md\", \"implemented\"),\n    ].join(\"\\n\");\n    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f })).toEqual([\n      \"REQ-AAA-001: is implemented with only I:/D: evidence and no existing evidence path\",\n      \"REQ-AAA-002: is implemented with only I:/D: evidence and no existing evidence path\",\n    ]);\n  });\n\n  it(\"REQ-DOC-001: rule 3 — a verified row needs a dated row in the progress.md Verification evidence table\", () => {\n    const m = row(\"REQ-AAA-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts\", \"verified\");\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001. Contributes to: none.\\n\";\n    const run = (progress: string) => checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress, fs: fakeFs });\n    const table = \"## Verification evidence\\n\\n| REQ | Evidence ref | Checked by | Date | Result |\\n|---|---|---|---|---|\\n\";\n    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified |\\n\\n## Log\\n`)).toEqual([]);\n    expect(run(`## Log\\n\\n- 2027-05-01 REQ-AAA-001 verified by A. Person\\n\\n${table}`)).toEqual([\n      \"REQ-AAA-001: is verified but progress.md has no dated verification line\",\n    ]);\n    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\\n`)).toHaveLength(1);\n",
+  "newText": "  it(\"REQ-DOC-001 REQ-GOV-007: rule 7(a) — an ENR row with complete evidence derives to in-progress while rdr-01-status is none or MDSW and to implemented under preliminary-/final-not-MDSW; a GOV row is unaffected\", () => {\n    const f: FsAdapter = {\n      exists: (rel) => rel === \"tests/enr.test.ts\" || rel === \"tests/gov.test.ts\",\n      read: (rel) => (rel === \"tests/enr.test.ts\" ? 'it(\"REQ-ENR-001: x\", () => {})' : 'it(\"REQ-GOV-001: x\", () => {})'),\n    };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-ENR-001; REQ-GOV-001. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-ENR-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/enr.test.ts\", \"—\"),\n      row(\"REQ-GOV-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/gov.test.ts\", \"—\"),\n    ].join(\"\\n\");\n    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    const derive = (rdr01Status: string) => deriveAllReqStatuses({ ...base, rdr01Status });\n    expect(derive(\"none\").get(\"REQ-ENR-001\")).toEqual({ status: \"in-progress\", holds: ['rdr-01-status is \"none\"'] });\n    expect(derive(\"none\").get(\"REQ-GOV-001\")).toEqual({ status: \"implemented\", holds: [] });\n    expect(derive(\"MDSW\").get(\"REQ-ENR-001\")).toEqual({ status: \"in-progress\", holds: ['rdr-01-status is \"MDSW\"'] });\n    expect(derive(\"preliminary-not-MDSW\").get(\"REQ-ENR-001\")).toEqual({ status: \"implemented\", holds: [] });\n    expect(derive(\"final-not-MDSW\").get(\"REQ-ENR-001\")).toEqual({ status: \"implemented\", holds: [] });\n    // The hold never fails CI; without testFiles, rule 7(b) is off.\n    expect(checkMatrix({ ...base, rdr01Status: \"none\" })).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001 REQ-GOV-007: rule 7(b) — a study-feature test carrying an ENR ID (primary WP not WP00) fails CI while rdr-01-status is none; the same ID in tests/docs/ or in a file a WP00 row names does not\", () => {\n    const files: Record<string, string> = {\n      \"tests/study/enr.test.ts\": 'it(\"REQ-ENR-001: x\", () => {})',\n      \"tests/docs/guard.test.ts\": 'it(\"REQ-DOC-001 REQ-ENR-001: x\", () => {})',\n      \"tests/study/boundary-invariants.test.ts\": 'it(\"REQ-MDR-001 REQ-ENR-001: x\", () => {})',\n    };\n    const f: FsAdapter = { exists: (rel) => rel in files, read: (rel) => files[rel] ?? \"\" };\n    const p =\n      \"### WP00 — G\\n\\n- **Traces:** Implements: REQ-MDR-001. Contributes to: none.\\n\\n\" +\n      \"### WP08 — X\\n\\n- **Traces:** Implements: REQ-ENR-001. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-MDR-001\", \"RC-01\", \"—\", \"WP00\", \"T:tests/study/boundary-invariants.test.ts\", \"—\"),\n      row(\"REQ-ENR-001\", \"SRC-APP-01\", \"RDR-02\", \"WP08\", \"T:tests/study/enr.test.ts\", \"—\"),\n    ].join(\"\\n\");\n    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f, testFiles: Object.keys(files) };\n    expect(checkMatrix({ ...base, rdr01Status: \"none\" })).toEqual([\n      'REQ-ENR-001: a study-feature test (tests/study/enr.test.ts) carries the ID while rdr-01-status is \"none\" (RDR-01 stop condition; G1)',\n    ]);\n    expect(checkMatrix({ ...base, rdr01Status: \"preliminary-not-MDSW\" })).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an existing I:/D: repository path\", () => {\n    const f: FsAdapter = { exists: (rel) => rel === \"docs/present.md\" || rel === \".github/tpl.md\", read: () => \"\" };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…005. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"D:UAT walkthrough\", \"—\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:docs/present.md\", \"—\"),\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md; I:.github/tpl.md\", \"—\"),\n      row(\"REQ-AAA-005\", \"RC-01\", \"—\", \"WP01\", \"T:CI audit job\", \"—\"),\n    ].join(\"\\n\");\n    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    expect(checkMatrix(input)).toEqual([]);\n    const derived = deriveAllReqStatuses(input);\n    expect([...derived].map(([id, d]) => `${id} ${d.status}`)).toEqual([\n      \"REQ-AAA-001 planned\",\n      \"REQ-AAA-002 planned\",\n      \"REQ-AAA-003 implemented\",\n      \"REQ-AAA-004 implemented\",\n      \"REQ-AAA-005 planned\", // a T: entry that names no test file is not evidence\n    ]);\n  });\n\n  it(\"REQ-DOC-001: rule 3 — a row derives to verified only with a dated row in the progress.md Verification evidence table\", () => {\n    const m = row(\"REQ-AAA-001\", \"SRC-APP-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts\", \"—\");\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001. Contributes to: none.\\n\";\n    const run = (progress: string) => deriveAllReqStatuses({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress, fs: fakeFs }).get(\"REQ-AAA-001\")?.status;\n    const table = \"## Verification evidence\\n\\n| REQ | Evidence ref | Checked by | Date | Result |\\n|---|---|---|---|---|\\n\";\n    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified |\\n\\n## Log\\n`)).toBe(\"verified\");\n    expect(run(`## Log\\n\\n- 2027-05-01 REQ-AAA-001 verified by A. Person\\n\\n${table}`)).toBe(\"implemented\");\n    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\\n`)).toBe(\"implemented\");\n    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: fakeFs })).toEqual([]);\n",
+  "cuts": [
+   12
+  ],
+  "note": "locs 70-72: rule 7(a) and 7(b) tests, rule 8 and rule 3 on the derived status"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    const text = \"The row moves to failed_unknown.\\nmissed_window rows\\nnotAfter is set\\nrows in pending and sending\\nstate `sent`\";\n    expect(checkOutboxVocabulary(\"plan.md\", text)).toEqual([\n      'plan.md:1: uses retired outbox term \"failed_unknown\" (see plan §8.4)',\n      'plan.md:2: uses retired outbox term \"missed_window\" (see plan §8.4)',\n      'plan.md:3: uses retired outbox term \"notAfter\" (see plan §8.4)',\n      'plan.md:4: uses retired outbox term \"pending and sending\" (see plan §8.4)',\n",
+  "newText": "    const text = \"The row moves to failed_unknown.\\nmissed_window rows\\nnotAfter is set\\nrows in pending and sending\\nstate `sent`\\nrows in `claimed`\\nlease_until is set\";\n    expect(checkOutboxVocabulary(\"plan.md\", text)).toEqual([\n      'plan.md:1: uses retired outbox term \"failed_unknown\" (see plan §8.4)',\n      'plan.md:2: uses retired outbox term \"missed_window\" (see plan §8.4)',\n      'plan.md:3: uses retired outbox term \"notAfter\" (see plan §8.4)',\n      'plan.md:4: uses retired outbox term \"pending and sending\" (see plan §8.4)',\n      'plan.md:6: uses retired outbox term \"`claimed`\" (see plan §8.4)',\n      'plan.md:7: uses retired outbox term \"lease_until\" (see plan §8.4)',\n",
+  "cuts": [
+   23
+  ],
+  "note": "loc 73: retired-term fixture for `claimed` and lease_until"
+ },
+ {
+  "file": "tests/docs/design-basis.test.ts",
+  "oldText": "  clauseIds,\n",
+  "newText": "  clauseIds,\n  dbrHolds,\n",
+  "cuts": [
+   12
+  ],
+  "note": "import dbrHolds"
+ },
+ {
+  "file": "tests/docs/design-basis.test.ts",
+  "oldText": "  containsWording,\n  parseRdrStatuses,\n  parseReqRows,\n  rdrSections,\n  readRepoFile,\n  repoRoot,\n  tableIds,\n",
+  "newText": "  containsWording,\n  deriveAllReqStatuses,\n  parseRdrStatuses,\n  parseReqRows,\n  rdrSections,\n  readRepoFile,\n  realFs,\n  repoRoot,\n  tableIds,\n  type FsAdapter,\n",
+  "cuts": [
+   12
+  ],
+  "note": "imports deriveAllReqStatuses, realFs, FsAdapter"
+ },
+ {
+  "file": "tests/docs/design-basis.test.ts",
+  "oldText": "  it(\"REQ-DOC-010: no REQ row is implemented or verified on an unconfirmed design-basis entry\", () => {\n    expect(checkReqDbrGate(readRepoFile(\"docs/traceability-matrix.md\"), readRepoFile(REGISTER))).toEqual([]);\n",
+  "newText": "  it(\"REQ-DOC-010: no REQ row derives to implemented or verified on an unconfirmed design-basis entry (OD-1)\", () => {\n    const matrix = readRepoFile(\"docs/traceability-matrix.md\");\n    const register = readRepoFile(REGISTER);\n    const holds = dbrHolds(matrix, register);\n    const derived = deriveAllReqStatuses({\n      matrix,\n      rdrDoc: readRepoFile(\"docs/regulatory-decision-records.md\"),\n      plan: readRepoFile(\"docs/implementation-plan.md\"),\n      progress: readRepoFile(\"docs/progress.md\"),\n      fs: realFs,\n      rdr01Status: (JSON.parse(readRepoFile(\"docs/regulatory/rdr-01-status.json\")) as { status: string }).status,\n      dbrUnconfirmed: (id) => holds.get(id) ?? [],\n    });\n    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 50: real-data production gate on the derived status"
+ },
+ {
+  "file": "tests/docs/design-basis.test.ts",
+  "oldText": "    const matrix = \"| REQ-DAT-016 | Keep the consent date (DBR-001) | SRC-LAW-05 | — | WP16 | T:x | implemented |\\n| REQ-DAT-017 | x (DBR-001) | SRC-LAW-05 | — | WP16 | T:x | planned |\";\n    expect(checkReqDbrGate(matrix, one())).toEqual([\"REQ-DAT-016: is implemented but DBR-001 is not confirmed (design-basis-method §7)\"]);\n    expect(checkReqDbrGate(matrix, one(\"DBR-001\", CONFIRMED))).toEqual([]);\n",
+  "newText": "    const matrix =\n      \"| REQ-DAT-016 | Keep the consent date (DBR-001) | SRC-LAW-05 | — | WP16 | T:tests/x.test.ts | — |\\n| REQ-DAT-017 | x (DBR-001) | SRC-LAW-05 | — | WP16 | T:tests/x.test.ts | — |\";\n    const fakeFs: FsAdapter = { exists: (rel) => rel === \"tests/x.test.ts\", read: () => 'it(\"REQ-DAT-016 REQ-DAT-017: x\", () => {})' };\n    // rdr01Status is not given, so rule 7(a) is off for the DAT rows.\n    const derive = (register: string) => {\n      const holds = dbrHolds(matrix, register);\n      return deriveAllReqStatuses({ matrix, rdrDoc: \"\", plan: \"\", progress: \"\", fs: fakeFs, dbrUnconfirmed: (id) => holds.get(id) ?? [] });\n    };\n    expect(Object.fromEntries(dbrHolds(matrix, one()))).toEqual({ \"REQ-DAT-016\": [\"DBR-001\"], \"REQ-DAT-017\": [\"DBR-001\"] });\n    const held = derive(one());\n    expect(held.get(\"REQ-DAT-016\")).toEqual({ status: \"in-progress\", holds: [\"DBR-001 not confirmed\"] });\n    expect(held.get(\"REQ-DAT-017\")).toEqual({ status: \"in-progress\", holds: [\"DBR-001 not confirmed\"] });\n    expect(checkReqDbrGate(matrix, one(), held)).toEqual([]);\n    const forced = new Map(held).set(\"REQ-DAT-016\", { status: \"implemented\", holds: [] });\n    expect(checkReqDbrGate(matrix, one(), forced)).toEqual([\"REQ-DAT-016: derives to implemented but DBR-001 is not confirmed (design-basis-method §7)\"]);\n    const confirmed = derive(one(\"DBR-001\", CONFIRMED));\n    expect([confirmed.get(\"REQ-DAT-016\")?.status, confirmed.get(\"REQ-DAT-017\")?.status]).toEqual([\"implemented\", \"implemented\"]);\n    expect(checkReqDbrGate(matrix, one(\"DBR-001\", CONFIRMED), confirmed)).toEqual([]);\n",
+  "cuts": [
+   12
+  ],
+  "note": "locs 51-53: fixture with T:tests/x.test.ts, a fake FsAdapter, dbrHolds and derived statuses"
+ },
+ {
+  "file": "tests/docs/shared-wording.test.ts",
+  "oldText": " * removed). Quote style is not normalised.\n",
+  "newText": " * removed). Quote style is not normalised.\n * Since design simplification cut 49 only the two-tier rule and T19 are locked\n * word for word; other rules are stated once and referred to.\n",
+  "cuts": [
+   49
+  ],
+  "note": "loc 56: comment"
+ },
+ {
+  "file": "tests/docs/shared-wording.test.ts",
+  "oldText": "/*\n * Round 3 (owner-01, primary-01, primary-02): copied verbatim from the\n * coordinator's sharedWording list (round 3, 2026-12-10), keys\n * AGE-RANGE-DIRECTION, TRANSITIONAL-RULE and SAMRAD-POINTS.\n * Round 4 (citation check, 2026-12-10): AGE-RANGE-DIRECTION corrected\n * against the CONSORT-C/SPIRIT-C scope (0–19 years, SRC-GUIDE-14); the\n * dated progress.md entry with the earlier wording is kept and a restated\n * entry carries the current wording.\n * Round 5 (KI re-base, owner direction 2026-12-11): SAMRAD-POINTS replaced by ARCHIVE-POINTS.\n */\nexport const AGE_RANGE_DIRECTION =\n  \"Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path and the orosanmälan duty for participants under 18; CONSORT-C and SPIRIT-C (scope 0–19 years) might still have applied to 18–19-year-olds, which the PI would decide from the statement articles (SRC-GUIDE-14, EXT); but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.\";\n\nexport const TRANSITIONAL_RULE =\n  \"SFS 2026:1229 transitional rule (primary text on file; EXT until a named human verifies): the amended Etikprövningslagen enters into force on 2027-07-01. Research approved before that date keeps the older provisions, except that the new 27 and 35 §§ and the new 35 a § apply. Research whose application was submitted to Etikprövningsmyndigheten before that date also keeps the older provisions, except that the new 18, 27 and 35 §§ and the new 35 a § apply. The trigger is the date the ethics application is submitted and, for approved research, the approval date, not the consent date or the start of the research. The pilot application (G2, target 2027-03-31) therefore falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01. The RCT application (G4, 2027-10 to 2027-12) falls under the new law in full. An ändringsansökan for the pilot stays under the pilot's rules.\";\n\nexport const ARCHIVE_POINTS =\n  \"Under the owner direction of 2026-12-11 (Karolinska Institutet is forskningshuvudman; KI confirms at G0, Q-02), the study records are treated as KI's allmänna handlingar in KI's own archive (arkivlagen 3 and 4 §§, SRC-LAW-05; JF-07 a). Region Stockholm, the medelsförvaltare named in the application, is not their huvudman, so Region Stockholm's archive rules, a samråd with Regionarkivet and its tillstyrkan, a gallringsframställan and an informationsredovisning do not apply. KI may gallra the records only under Riksarkivet's föreskrifter or decisions, unless a lag or förordning has special gallring rules (arkivförordningen 14 §). For research records that is RA-FS 1999:1 (SRC-LAW-25): KI sets the time or frist for gallring itself, always keeps the records that hold the basic facts on the project's purpose, method and results, executes no gallring before it has tried whether records must be kept for continued scientific value in the field or another field, great value for the history of science, cultural history or personal history, or great public interest, and, when setting a frist, takes into account that records are not gallrade before the results are reported and published or otherwise made public, a reasonable time for verifying them has passed and the financial account is done (5–8 §§). KI applies these rules through its dokumenthanteringsplan v1.11, whose starting point is that a record is kept and otherwise needs a särskilt gallringsbeslut (Läsanvisningar, p. 5); research records are process 4.4 (SRC-LAW-29); KI's arkivansvarig confirms how each study record type maps to it (RDR-18 pt 11). Before KI procures or takes the system into operation, KI makes sure that the system allows records to be transferred to other systems and gallrade (arkivförordningen 19 a §), and KI's preservation strategy states the formats before operation (RA-FS 2009:1 3 kap. 2 §); the archive export shows the transfer and the formats on synthetic data before G3 (WP16-T07). A change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records the answer of KI's arkivansvarig, who decides whether KI consults Riksarkivet first (arkivförordningen 6 §: samråd bör precede a change of organisation or working methods, and ska take place in good time if activity is to be transferred to a private body; plan §13). No record is gallrad without a recorded KI decision, and until KI's arkivansvarig confirms the accepted formats, archive exports contain no JSON or Markdown.\";\n\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "loc 57: round 3/4/5 comment and three constants removed"
+ },
+ {
+  "file": "tests/docs/shared-wording.test.ts",
+  "oldText": "const AGE_DOCS = [\"docs/implementation-plan.md\", \"docs/regulatory-decision-records.md\", \"docs/progress.md\"];\nconst TRANSITIONAL_DOCS = [\"docs/implementation-plan.md\", \"docs/regulatory-decision-records.md\", \"docs/traceability-matrix.md\"];\nconst ARCHIVE_DOCS = [\"docs/implementation-plan.md\", \"docs/regulatory-decision-records.md\"];\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "loc 58: document lists removed"
+ },
+ {
+  "file": "tests/docs/shared-wording.test.ts",
+  "oldText": "  });\n});\n\ndescribe(\"REQ-DOC-001: round-3 shared wording is identical across documents\", () => {\n  it.each(AGE_DOCS)(\"REQ-DOC-001 REQ-GOV-003: %s states the owner's age-range direction and its PI-confirmation caveat verbatim\", (doc) => {\n    expect(containsWording(readRepoFile(doc), AGE_RANGE_DIRECTION)).toBe(true);\n  });\n\n  it.each(TRANSITIONAL_DOCS)(\"REQ-DOC-001 REQ-GOV-003: %s states the SFS 2026:1229 transitional rule verbatim\", (doc) => {\n    expect(containsWording(readRepoFile(doc), TRANSITIONAL_RULE)).toBe(true);\n  });\n\n  it.each(ARCHIVE_DOCS)(\"REQ-DOC-001 REQ-DAT-008: %s states the archive points verbatim\", (doc) => {\n    expect(containsWording(readRepoFile(doc), ARCHIVE_POINTS)).toBe(true);\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "loc 59: round-3 describe removed"
+ },
+ {
+  "file": "tests/docs/shared-wording.test.ts",
+  "oldText": "  it(\"REQ-DOC-001 REQ-GOV-003: rejects the age-range direction without its PI-confirmation caveat (fixture)\", () => {\n    const caveat = \"to be confirmed by the PI for the forskningshuvudman at G0\";\n    expect(AGE_RANGE_DIRECTION).toContain(caveat);\n    expect(containsWording(AGE_RANGE_DIRECTION.replace(caveat, \"\"), AGE_RANGE_DIRECTION)).toBe(false);\n  });\n\n  it(\"REQ-DOC-001 REQ-DAT-008: rejects the archive points with a Region tillstyrkan inserted (fixture)\", () => {\n    const anchor = \"is not applied before its CHG records\";\n    expect(ARCHIVE_POINTS).toContain(anchor);\n    const drifted = ARCHIVE_POINTS.replace(anchor, \"is not applied before Regionarkivet's tillstyrkan and before its CHG records\");\n    expect(containsWording(drifted, ARCHIVE_POINTS)).toBe(false);\n  });\n\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "locs 60-61: two fixtures removed"
+ },
+ {
+  "file": "tests/docs/regulatory-docs.test.ts",
+  "oldText": "/** Documents that must carry a version header and a history table (REQ-DOC-002). */\nfunction versionedDocs(): string[] {\n  const top = [\n    \"docs/implementation-plan.md\",\n    \"docs/traceability-matrix.md\",\n    \"docs/regulatory-decision-records.md\",\n    \"docs/claude-code-playbook.md\",\n    \"docs/intended-purpose-statement.md\",\n  ];\n  const dirs = [\"docs/adr\", \"docs/regulatory\", \"docs/governance\", \"docs/system-description\", \"docs/correspondence\", \"docs/verification\"];\n",
+  "newText": "/**\n * Documents that are signed, submitted or delivered to the controller carry a\n * version header and a history table (REQ-DOC-002). Working documents (the\n * plan, the matrix, the playbook, progress.md and the source-verification\n * checklist) are versioned by git commit and tag (design simplification cut 49).\n */\nfunction versionedDocs(): string[] {\n  const top = [\"docs/regulatory-decision-records.md\", \"docs/intended-purpose-statement.md\"];\n  const dirs = [\"docs/adr\", \"docs/regulatory\", \"docs/governance\", \"docs/system-description\", \"docs/correspondence\"];\n",
+  "cuts": [
+   49
+  ],
+  "note": "locs 54-55: versionedDocs covers signed/submitted/delivered documents only"
+ },
+ {
+  "file": "tests/lib/trace-report.ts",
+  "newFile": true,
+  "newText": "/**\n * `pnpm trace:report` (REQ-DOC-001, REQ-DOC-005; owner direction 2026-12-11,\n * OD-1): prints the derived status of every REQ row and what holds it, for the\n * gate review snapshot (`docs/reviews/gate-GN-YYYY-MM-DD.md`).\n *\n * It reads the matrix, the RDRs, the plan, progress.md, rdr-01-status.json, the\n * design-basis register, the source-verification checklist, docs/gates.json and\n * the test files, and prints:\n *\n * 1. every REQ row with its WP, derived status and holds;\n * 2. the rows with complete evidence that are held at `in-progress`, grouped by\n *    hold (RDR not approved; DBR not confirmed; rdr-01-status);\n * 3. the rows with incomplete evidence, per WP;\n * 4. the EXT and PRIM sources, and per recorded gate the sources it relies on\n *    (WP00-T03; REQ-DOC-005).\n *\n * The output is deterministic plain text headed by the commit SHA and its\n * commit date. The script makes no network calls and writes nothing; run it\n * with `node --experimental-strip-types`.\n */\nimport { execFileSync } from \"node:child_process\";\nimport { dbrHolds } from \"./basis.ts\";\nimport {\n  checkGateSources,\n  deriveAllReqStatuses,\n  deriveReqStatus,\n  extSources,\n  listTestFiles,\n  parseReqRows,\n  parseSourceRows,\n  readRepoFile,\n  realFs,\n  repoRoot,\n  type GateEntry,\n  type MatrixInput,\n  type ReqStatus,\n} from \"./trace.ts\";\n\nfunction git(args: string[]): string {\n  try {\n    return execFileSync(\"git\", args, { cwd: repoRoot, encoding: \"utf8\" }).trim();\n  } catch {\n    return \"unknown\";\n  }\n}\n\nconst HOLD_GROUPS: Array<[string, RegExp]> = [\n  [\"RDR not approved\", /^RDR-\\d\\d is /],\n  [\"DBR not confirmed\", /^DBR-\\d{3} not confirmed$/],\n  [\"rdr-01-status\", /^rdr-01-status is /],\n];\n\nexport function traceReport(): string {\n  const matrix = readRepoFile(\"docs/traceability-matrix.md\");\n  const rdrDoc = readRepoFile(\"docs/regulatory-decision-records.md\");\n  const register = readRepoFile(\"docs/regulatory/design-basis-register.md\");\n  const checklist = readRepoFile(\"docs/verification/source-verification-checklist.md\");\n  const gates = JSON.parse(readRepoFile(\"docs/gates.json\")) as { passed: GateEntry[] };\n  const rdr01Status = (JSON.parse(readRepoFile(\"docs/regulatory/rdr-01-status.json\")) as { status: string }).status;\n  const holds = dbrHolds(matrix, register);\n  const input: MatrixInput = {\n    matrix,\n    rdrDoc,\n    plan: readRepoFile(\"docs/implementation-plan.md\"),\n    progress: readRepoFile(\"docs/progress.md\"),\n    fs: realFs,\n    rdr01Status,\n    dbrUnconfirmed: (id) => holds.get(id) ?? [],\n    testFiles: listTestFiles(),\n  };\n  const rows = parseReqRows(matrix);\n  const derived = deriveAllReqStatuses(input);\n  // A row's evidence is complete when it would derive to implemented with no hold.\n  const noHolds = { rdrStatus: new Map<string, string>(), fs: realFs, evidence: [] };\n  const complete = (id: string): boolean => {\n    const r = rows.find((x) => x.id === id);\n    return r !== undefined && deriveReqStatus({ ...r, rdr: \"\" }, noHolds).status === \"implemented\";\n  };\n\n  const sha = git([\"rev-parse\", \"HEAD\"]);\n  const dirty = git([\"status\", \"--porcelain\"]);\n  const out: string[] = [\n    \"# Traceability report (pnpm trace:report)\",\n    \"\",\n    `Commit: ${sha} (commit date ${git([\"log\", \"-1\", \"--format=%cs\"])})${dirty !== \"\" && dirty !== \"unknown\" ? \" — working tree has uncommitted changes\" : \"\"}`,\n    `rdr-01-status: ${rdr01Status}`,\n    `Test files scanned for matrix rule 7(b): ${input.testFiles?.length ?? 0}`,\n    \"\",\n  ];\n\n  const counts = new Map<ReqStatus, number>();\n  for (const d of derived.values()) counts.set(d.status, (counts.get(d.status) ?? 0) + 1);\n  const order: ReqStatus[] = [\"planned\", \"in-progress\", \"implemented\", \"verified\", \"withdrawn\", \"n/a\"];\n  out.push(`REQ rows: ${rows.length} (${order.map((s) => `${s} ${counts.get(s) ?? 0}`).join(\", \")})`, \"\");\n\n  out.push(\"## 1. Derived status (traceability-matrix §1; OD-1)\", \"\", \"| REQ | WP | Derived status | Holds |\", \"|---|---|---|---|\");\n  for (const r of rows) {\n    const d = derived.get(r.id);\n    out.push(`| ${r.id} | ${r.wp} | ${d?.status ?? \"?\"} | ${d && d.holds.length > 0 ? d.holds.join(\"; \") : \"—\"} |`);\n  }\n\n  out.push(\"\", \"## 2. Complete evidence, held at in-progress\", \"\");\n  for (const [label, re] of HOLD_GROUPS) {\n    const held = rows.filter((r) => derived.get(r.id)?.status === \"in-progress\" && complete(r.id) && (derived.get(r.id)?.holds ?? []).some((h) => re.test(h)));\n    out.push(`${label} (${held.length}): ${held.length > 0 ? held.map((r) => `${r.id} [${(derived.get(r.id)?.holds ?? []).filter((h) => re.test(h)).join(\"; \")}]`).join(\", \") : \"none\"}`);\n  }\n\n  out.push(\"\", \"## 3. Incomplete evidence, per WP\", \"\");\n  const byWp = new Map<string, string[]>();\n  for (const r of rows) {\n    const st = derived.get(r.id)?.status;\n    if (st === \"withdrawn\" || st === \"n/a\" || complete(r.id)) continue;\n    byWp.set(r.wp, [...(byWp.get(r.wp) ?? []), `${r.id} (${st ?? \"?\"})`]);\n  }\n  for (const wp of [...byWp.keys()].sort()) out.push(`${wp}: ${(byWp.get(wp) ?? []).join(\", \")}`);\n  if (byWp.size === 0) out.push(\"none\");\n\n  out.push(\"\", \"## 4. EXT and PRIM sources per gate (REQ-DOC-005; WP00-T03)\", \"\");\n  const sources = new Map(parseSourceRows(matrix).map((s) => [s.id, s]));\n  const unverified = extSources(matrix);\n  for (const code of [\"EXT\", \"PRIM\"] as const) {\n    const ids = unverified.filter((id) => sources.get(id)?.code === code);\n    out.push(`${code} (${ids.length}): ${ids.length > 0 ? ids.join(\", \") : \"none\"}`);\n  }\n  out.push(\"\", \"A gate cannot pass while it relies on a load-bearing source that no named human has verified (plan §6).\", \"\");\n  const recorded = gates.passed.filter((g): g is Exclude<GateEntry, string> => typeof g !== \"string\");\n  const plain = gates.passed.filter((g): g is string => typeof g === \"string\");\n  if (gates.passed.length === 0) out.push(\"Recorded gates (docs/gates.json): none\");\n  for (const g of plain) out.push(`${g}: recorded without a reliesOn list`);\n  for (const g of recorded) {\n    const relied = (g.reliesOn ?? []).map((id) => `${id} ${sources.get(id)?.code ?? \"not in the register\"}`);\n    out.push(`${g.gate}: relies on ${relied.length > 0 ? relied.join(\", \") : \"nothing listed\"}`);\n    for (const msg of checkGateSources({ passed: [g] }, matrix, checklist)) out.push(`  blocks: ${msg}`);\n  }\n  return `${out.join(\"\\n\")}\\n`;\n}\n\nif (import.meta.main) process.stdout.write(traceReport());\n",
+  "cuts": [
+   12
+  ],
+  "note": "loc 77: new trace:report script"
+ }
+]

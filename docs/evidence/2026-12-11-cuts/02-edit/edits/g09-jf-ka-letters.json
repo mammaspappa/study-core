@@ -1,0 +1,943 @@
+[
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "och brev C skickas inte som standard (Q-28); båda behålls som arkivexemplar.",
+  "newText": "och REDCap-breven B och C skickas inte som standard (ägarens beslut 2026-12-11, förenkling 71 i designanalysen; PI avgör, Q-28); alla tre behålls som arkivexemplar.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 0: status note under the title"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "## 1. Översikt",
+  "newText": "## 1. Översikt\n\nBreven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget (`docs/governance/g0-beslutsunderlag.md` §8 a). Utskicken till KI och till Klara Psykiatri sätts samman från punkterna där, med varje fråga märkt \"tystnad = standard för bygget (endast utveckling och CI)\" eller \"svar krävs före\" en angiven grind.",
+  "cuts": [
+   17
+  ],
+  "note": "loc 1: §1 pointer to the five bundled e-mails (G0 pack §8 a)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| B | REDCap-teamet vid KI | PI eller utsedd person [K-01] | Optionsvärde: API från extern server, versionsfrysning | Nej (Q-28) | Nu; svar behövs senast G4 |",
+  "newText": "| B | REDCap-teamet vid KI | PI eller utsedd person [K-01] | Optionsvärde: API från extern server, versionsfrysning | Nej (Q-28) | **Skickas inte som standard** (ägarens beslut 2026-12-11, förenkling 71); PI avgör (Q-28). Frågan blir aktuell främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02) |",
+  "cuts": [
+   71
+  ],
+  "note": "loc 2: overview row B"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| D | Karolinska Trial Alliance | PI eller utsedd person [K-01] | Optionsvärde: randomisering som tjänst | Nej (Q-28) | Nu; svar behövs senast G4 |",
+  "newText": "| D | Karolinska Trial Alliance | PI eller utsedd person [K-01] | En färdig, krypterad listfil och dess pris; tilldelningen sker i studiesystemet | Nej (Q-11) | Bara om PI inte hittar en oberoende listframtagare i forskargruppen (Q-11); svar senast G4 |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 3: overview row D"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "B skickas, och C skickas inte som standard; PI avgör (Q-28).",
+  "newText": "B och C skickas inte som standard (ägarens beslut 2026-12-11, förenkling 71): alternativet REDCap-hybrid är avvisat i arkitekturbeslutet, och REDCap blir aktuellt främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02). PI avgör (Q-28). Texterna behålls.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 4: paragraph after the overview table"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- a) Om adressen i whendelivered innehåller frågeparametrar (till exempel `?id=…&sig=…`), anropar ni då exakt den adressen med parametrarna oförändrade? Bevaras sökvägen oförändrad? Finns en längdgräns för adressen?",
+  "newText": "- a) Om adressen i whendelivered har en slumpmässig referens i sökvägen (till exempel `/dlr/` följt av referensen), anropar ni då exakt den adressen med sökvägen oförändrad? Finns en längdgräns för adressen?",
+  "cuts": [
+   52
+  ],
+  "note": "loc 5: letter A question 4 a asks about the path, not query parameters"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- b) Om inte: kan vi via API:t slå upp skickade meddelanden på mottagarnummer och tidsintervall, för att avgöra om ett anrop som avbröts av tidsgränsen ändå togs emot?",
+  "newText": "- b) Om inte: syns ett meddelande vars anrop avbröts av tidsgränsen ändå i kontots historik i webbgränssnittet? Skickas en leveransrapport för det till adressen i whendelivered?",
+  "cuts": [
+   24
+  ],
+  "note": "loc 6: letter A question 5 b asks about the dashboard; the rest of the question stays"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "**12. Nummer.** Kan ni från början tilldela ett nummer som kan flyttas till en annan leverantör, och bekräfta skriftligt att det kan portas ut (lagen om elektronisk kommunikation 7 kap. 19–20 §§; EXT — verifieras mot primärkälla)?",
+  "newText": "**12. Nummer.** Kan ni från början tilldela ett nummer som kan flyttas till en annan leverantör, och bekräfta skriftligt att det kan portas ut (lagen om elektronisk kommunikation 7 kap. 19–20 §§; EXT — verifieras mot primärkälla)?\n\n**13. Återanvända nummer.** Hur lång tid går det i regel innan ett uppsagt svenskt mobilnummer tilldelas en ny abonnent? Om ni inte vet, säg gärna det, så frågar vi en mobiloperatör.",
+  "cuts": [
+   9
+  ],
+  "note": "loc 7: new letter A question 13 after question 12"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- Svaret på fråga 4 ersätter inte provet på en personaltelefon som WP03 kräver (\"Human\": att parametrarna i whendelivered bevaras).",
+  "newText": "- Svaret på fråga 4 ersätter inte kontrollen i testmiljön att den första leveransrapporten och det första inkommande SMS:et når sina sökvägar (WP03-T06).",
+  "cuts": [
+   52
+  ],
+  "note": "loc 8: A.3 last bullet"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "REQ-SCH-013 och WP03-T06 kräver samma sak: en HMAC per utskick i whendelivered-adressen för leveransrapporter och en fast hemlig sökväg för inkommande SMS. Svaret bekräftar att 46elks anropar adressen med frågeparametrar och sökväg oförändrade och anger längdgränsen (4 a)",
+  "newText": "REQ-SCH-013 och WP03-T06 kräver samma sak: en slumpmässig referens per utskick i sökvägen i whendelivered-adressen för leveransrapporter och en fast hemlig sökväg för inkommande SMS, utan HMAC-nyckel. Svaret bekräftar att 46elks anropar adressen med sökvägen oförändrad och anger längdgränsen (4 a)",
+  "cuts": [
+   52
+  ],
+  "note": "loc 9: A.4 row 4, requirement part"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Svaret ersätter inte provet på en personaltelefon i WP03",
+  "newText": "Svaret ersätter inte kontrollen i testmiljön i WP03-T06",
+  "cuts": [
+   52
+  ],
+  "note": "loc 10: A.4 row 4, end"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| 5 | REQ-SCH-005; REQ-SCH-017; RDR-03 | Efterkontroll av osäkra utskick utan blinda omsändningar (WP03-T04) |",
+  "newText": "| 5 | REQ-SCH-005; REQ-SCH-017; RDR-03 | Efterkontroll av osäkra utskick utan blinda omsändningar: en sen leveransrapport via referensen i sökvägen, annars operatörens kontroll i webbgränssnittet (WP03-T04) |",
+  "cuts": [
+   24
+  ],
+  "note": "loc 11: A.4 row 5"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| 12 | Q-24; KP-05 | Att numret kan flyttas om leverantören byts (jämförelsen av SMS-leverantörer) |",
+  "newText": "| 12 | Q-24; KP-05 | Att numret kan flyttas om leverantören byts (jämförelsen av SMS-leverantörer) |\n| 13 | RSK-18; REQ-ASM-006 | Underlag för KI:s behöriga företrädares beslut i konsekvensbedömningen: får RCT:ns T1-fönster vila på en signal i stället för att koordinatorn bekräftar numret? En signal är en leveransrapport om att SMS:et inte levererats, eller en ändring som deltagaren själv meddelar. |",
+  "cuts": [
+   9
+  ],
+  "note": "loc 12: A.4 new row 13 after row 12"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "## B. REDCap-teamet vid Karolinska Institutet",
+  "newText": "## B. REDCap-teamet vid Karolinska Institutet\n\n> **Skickas inte som standard** (ägarens beslut 2026-12-11, förenkling 71 i designanalysen; PI avgör, Q-28). Alternativet REDCap-hybrid är avvisat i arkitekturbeslutet (ADR 2026-12-10, A4). Frågorna blir aktuella främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02; ADR:ns omprövningsvillkor för G0). Texten behålls.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 13: status note under the letter B heading"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Region Stockholms instans (brev C) frågas bara om PI begär det (Q-28).",
+  "newText": "Ingen REDCap-instans frågas som standard (förenkling 71); breven B och C skickas bara om PI beslutar det (Q-28), till exempel om G0-utlösaren i ADR:en slår till.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 14: B.3 bullet Q-02"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "> **Skickas inte som standard; PI avgör (Q-28).** Med KI som forskningshuvudman (ägarens inriktning 2026-12-11) är KI:s REDCap-instans den relevanta (brev B). Texten behålls.",
+  "newText": "> **Skickas inte som standard; PI avgör (Q-28).** Med KI som forskningshuvudman (ägarens inriktning 2026-12-11) är KI:s REDCap-instans den som kan bli aktuell (brev B), och inte heller brev B skickas som standard (ägarens beslut 2026-12-11, förenkling 71). Texten behålls.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 15: letter C status note"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "## D. Karolinska Trial Alliance — randomisering som tjänst",
+  "newText": "## D. Karolinska Trial Alliance — en färdig randomiseringslista (skickas bara om ingen oberoende listframtagare finns, Q-11)",
+  "cuts": [
+   13
+  ],
+  "note": "loc 16: letter D heading"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "**Ämnesrad:** Förfrågan om randomisering som tjänst för en akademisk randomiserad studie",
+  "newText": "**Ämnesrad:** Förfrågan om en randomiseringslista som fil för en akademisk randomiserad studie",
+  "cuts": [
+   13
+  ],
+  "note": "loc 17: letter D subject line"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Enligt nuvarande plan tar en oberoende statistiker fram en randomiseringslista i förväg, och studiesystemet verkställer den med dold tilldelning. Vi vill ändå veta om Karolinska Trial Alliance kan tillhandahålla randomisering som tjänst, till exempel i ALEA eller ett motsvarande verktyg [ATT FYLLA I: K-13], och på vilka villkor.",
+  "newText": "Enligt nuvarande plan tar en oberoende person, listframtagaren, fram en randomiseringslista i förväg med dokumenterat skript och startvärde, och studiesystemet verkställer den med dold tilldelning. Vi vill veta om Karolinska Trial Alliance kan ta fram en sådan lista och leverera den som en krypterad fil, och på vilka villkor. Tilldelningen av deltagare sker i studiesystemet, inte hos er.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 18: D.1 intro; the K-13 marker leaves (K-13 row marked Utgår, not filled in)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "1. **Tjänsten.** Erbjuder ni randomisering som fristående tjänst, utan andra uppdrag i studien? Vilka studier och huvudmän kan använda den?",
+  "newText": "1. **Uppdraget.** Kan ni, som ett fristående uppdrag utan andra uppgifter i studien, ta fram en randomiseringslista åt en akademisk studie med en offentlig forskningshuvudman? Vilka studier och huvudmän kan anlita er för det?",
+  "cuts": [
+   13
+  ],
+  "note": "loc 19: D.1 question 1; \"med KI som forskningshuvudman\" written as \"med en offentlig forskningshuvudman\" because D.2 and §2 forbid naming the huvudman"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Kan listan tas fram av projektets oberoende statistiker och laddas upp, eller genereras den i ert verktyg? Hur dokumenteras listan och dess startvärde (seed)?",
+  "newText": "Kan ni ta fram listan med dokumenterat skript och startvärde (seed) och leverera den som en krypterad fil, utan att själva tilldela deltagare? Hur dokumenteras listan, dess startvärde och vem som har sett den?",
+  "cuts": [
+   13
+  ],
+  "note": "loc 20: D.1 question 2, second part"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "3. **Tilldelning.** Sker tilldelningen per deltagare i ett webbgränssnitt av behörig personal, eller finns ett API som vårt system kan anropa? Vilken inloggning och tvåfaktorsautentisering krävs?\n",
+  "newText": "",
+  "cuts": [
+   13
+  ],
+  "note": "loc 21: D.1 question 3 deleted (allocation in KTA's tool is not proposed, I-07)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "4. **Dold tilldelning och spårbarhet.** Vilka roller kan se kommande tilldelningar? Finns en revisionslogg, och kan samtliga tilldelningar exporteras för avstämning mot listan?\n",
+  "newText": "",
+  "cuts": [
+   13
+  ],
+  "note": "loc 22: D.1 question 4 deleted (question 2 now asks how the list is documented)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "5. **Personuppgifter.** Vilka uppgifter om deltagaren måste registreras i verktyget? Vi vill helst bara använda ett pseudonymt studie-ID och strata. Var lagras uppgifterna, och tecknar ni personuppgiftsbiträdesavtal?",
+  "newText": "3. **Personuppgifter.** En listfil kräver inga uppgifter om deltagare, och ni får inga uppgifter tillbaka från studien. Behöver ni några andra uppgifter från oss, och tecknar ni i så fall personuppgiftsbiträdesavtal?",
+  "cuts": [
+   13
+  ],
+  "note": "loc 23: D.1 question 5 renumbered 3 and rewritten"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "6. **Villkor.** Kostnad, avtalsform, tid för uppsättning, support under rekryteringsperioden och vilken validerings- eller kvalitetsdokumentation som finns för verktyget.",
+  "newText": "4. **Villkor.** Kostnad för en lista, avtalsform, leveranstid och vilken dokumentation av metoden som följer med listan.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 24: D.1 question 6 renumbered 4 and rewritten"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- Vem som blir forskningshuvudman (Q-02) eller vem som är oberoende statistiker (Q-11).",
+  "newText": "- Vem som blir forskningshuvudman (Q-02) eller vem som är listframtagare (Q-11).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 25: D.2"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- **Q-28** (optionsvärde; blockerar inget; svar senast G4) och **Q-11** (strata, blockstorlekar och vem som är oberoende statistiker). Statistikern bedömer svaret (ÄG-07 i `docs/governance/g0-beslutsunderlag.md`).",
+  "newText": "- **Q-11** (strata, blockstorlekar och vem som är listframtagare; KTA-delen av Q-28 ingår här; blockerar inget; svar senast G4). PI bedömer svaret (ÄG-07 och ST-01 i `docs/governance/g0-beslutsunderlag.md`). Om KTA bara levererar en listfil ändras inte RDR-14: KTA har då rollen listframtagare och får ingen avstämningsrapport.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 26: D.3 first bullet"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "svaren på fråga 2–4 visar om tjänsten ger samma dolda tilldelning och spårbarhet som RDR-14 och det underlag",
+  "newText": "svaret på fråga 2 visar om listan tas fram och dokumenteras på ett sätt som RDR-14 kan bygga på, och om den ger det underlag",
+  "cuts": [
+   13
+  ],
+  "note": "loc 27: D.3 third bullet; old text extended by \" och det underlag\" so that the sentence keeps one \"och\""
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "- Att använda KTA kräver en ny eller ändrad RDR i stället för RDR-14 (som ännu bara är föreslagen)",
+  "newText": "- Att låta KTA tilldela deltagare i sitt eget verktyg efterfrågas inte: det kräver en ny eller ändrad RDR i stället för RDR-14 (som ännu bara är föreslagen)",
+  "cuts": [
+   13
+  ],
+  "note": "loc 28: D.3 last bullet gives the reason the letter asks for a list file only (I-07)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Kostnader för utveckling, säkerhetstester, tillgänglighetsgranskning och drift kan enligt planen",
+  "newText": "Kostnader för utveckling, säkerhetstester och drift kan enligt planen",
+  "cuts": [
+   28
+  ],
+  "note": "loc 29: E.3 bullet on K-20"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| K-13 | Kontrollera om KTA erbjuder ALEA i dag; ändra annars till \"ett verktyg som ni tillhandahåller\" | D | Avsändaren | Före utskick |",
+  "newText": "| K-13 | Utgår: brev D frågar bara efter en listfil, inte efter ett verktyg (Q-11) | D | Avsändaren | Före utskick |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 30: K-13 row kept and marked Utgår; nothing filled in"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Budgeten kan påverkas av kostnader för utveckling, säkerhetstester, tillgänglighetsgranskning och drift",
+  "newText": "Budgeten kan påverkas av kostnader för utveckling, säkerhetstester och drift",
+  "cuts": [
+   28
+  ],
+  "note": "loc 31: K-20 row"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "**Version:** 0.5 (UTKAST)",
+  "newText": "**Version:** 0.6 (UTKAST)",
+  "cuts": [
+   9,
+   13,
+   17,
+   24,
+   28,
+   52,
+   71
+  ],
+  "note": "header version 0.5 -> 0.6 (Datum already 2026-12-11)"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "K-01: rekommenderad avsändare av brev A. Inget fält för underskrift ifyllt |",
+  "newText": "K-01: rekommenderad avsändare av brev A. Inget fält för underskrift ifyllt |\n| 2026-12-11 | 0.6 | Designförenklingarna 9, 13, 17, 24, 28, 52 och 71 tillämpade (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"). §1: breven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget §8 a (förenkling 17). REDCap-breven B och C skickas inte som standard; PI avgör (Q-28), och texterna behålls (förenkling 71). Brev D ber bara om en färdig, krypterad listfil och skickas bara om PI inte hittar en oberoende listframtagare i forskargruppen (Q-11); frågorna om tilldelning i KTA:s verktyg är strukna, frågorna är omnumrerade och K-13 utgår (förenkling 13). Brev A: fråga 4 a gäller en slumpmässig referens i sökvägen i stället för frågeparametrar, A.4 rad 4 kräver ingen HMAC-nyckel för återanropen, och A.3 och A.4 hänvisar till kontrollen i testmiljön (WP03-T06) i stället för ett prov på en personaltelefon (förenkling 52); fråga 5 b gäller kontots historik i webbgränssnittet i stället för uppslag via API:t, och A.4 rad 5 anger hur efterkontrollen sker (förenkling 24); ny fråga 13 om återanvända nummer, med rad 13 i A.4 (förenkling 9). Brev E och K-20: den externa tillgänglighetsgranskningen är struken ur kostnaderna (förenkling 28). Inget fält för underskrift och inget fält att fylla i ifyllt |",
+  "cuts": [
+   9,
+   13,
+   17,
+   24,
+   28,
+   52,
+   71
+  ],
+  "note": "history row 0.6"
+ },
+ {
+  "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "oldText": "- **Arkivkontroll före ändring.** En ändring av lagringssätt (drift, säkerhetskopior eller SMS-leverantör, byte av databasens huvudversion eller arkivuttagets format), av rutinerna för handlingar, av bevarande, av huvudman eller av driftformen genomförs inte förrän ändringsposten har KI:s arkivansvariges svar (genomförandeplanen §13).",
+  "newText": "- **Arkivkontroll före ändring.** En ändring av lagringssätt (drift, säkerhetskopior eller SMS-leverantör, byte av databasens huvudversion eller arkivuttagets format), av rutinerna för handlingar, av bevarande, av huvudman eller av driftformen genomförs inte förrän ändringsposten har KI:s arkivansvariges svar (genomförandeplanen §13). De förenklingar i designanalysen som ägaren har godkänt men som ändrar lagring, rutiner för handlingar, bevarande, arkivformat eller exportslag väntar på den kontrollen i ändringsposten `docs/changes/CHG-0001.md`, en rad per förslag; ingen av dem genomförs förrän KI:s arkivansvarig har svarat på dess rad.",
+  "cuts": [
+   8
+  ],
+  "note": "loc 32: §2 pointer to CHG-0001 (shared by all held cuts); \"sin rad\" written \"dess rad\" (the row belongs to the förenkling, not to the arkivansvarig)"
+ },
+ {
+  "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "oldText": "anteckningar om personer som aldrig gick med (rad 5) och telefonnummer och andra kontaktuppgifter efter studiens slut (rad 8, Kodnyckel, projektets läsning; JF-07 b ii).",
+  "newText": "anteckningar om personer som aldrig gick med (rad 5), telefonnummer och andra kontaktuppgifter efter studiens slut (rad 8, Kodnyckel, projektets läsning; JF-07 b ii) och deltagarsidorna bakom SMS-länkarna, som projektet läser som projektets webbsidor och fångar per release som webbarkiv (rad 29, Webbsidor; REQ-OPS-013; DBR-017).",
+  "cuts": [
+   46
+  ],
+  "note": "loc 33: KA-01 names the token pages (D9)"
+ },
+ {
+  "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "oldText": "Före det första prospektet (G3) för personer som aldrig gick med; G4 för övriga",
+  "newText": "Före det första prospektet (G3) för personer som aldrig gick med; före det första SMS:et till en deltagare (G3) för kopior hos SMS-leverantören (rad 12), som enligt RDR-21 p. 8 raderas redan under studien; G4 för övriga, för lottningslistans importfil (rad 10) i alla fall före importen (G5)",
+  "cuts": [
+   43
+  ],
+  "note": "loc 34: KA-02 Senast (J and L timing)"
+ },
+ {
+  "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "oldText": "**Version:** 0.2 (UTKAST)",
+  "newText": "**Version:** 0.3 (UTKAST)",
+  "cuts": [
+   8,
+   43,
+   46
+  ],
+  "note": "header version 0.2 -> 0.3 (Datum already 2026-12-11)"
+ },
+ {
+  "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "oldText": "KA-05, KA-06 och KA-10 står bara i svarsregistret. Spårbarheten kompletterad. Inget svar ifyllt. |",
+  "newText": "KA-05, KA-06 och KA-10 står bara i svarsregistret. Spårbarheten kompletterad. Inget svar ifyllt. |\n| 2026-12-11 | 0.3 | Designförenklingarna 8, 43 och 46 tillämpade i de delar som rör listan (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"). §2: de godkända förenklingar som ändrar lagring, rutiner för handlingar, bevarande, arkivformat eller exportslag väntar på arkivkontrollen i ändringsposten `docs/changes/CHG-0001.md`, en rad per förslag (förenkling 8; de vilande delarna av förenklingarna 8 och 43 står där). KA-01: deltagarsidorna bakom SMS-länkarna som projektets webbsidor, fångade per release som webbarkiv (rad 29; REQ-OPS-013; DBR-017; förenkling 46). KA-02: KI:s beslut om kopiorna hos SMS-leverantören (rad 12) före det första SMS:et till en deltagare (G3), och om lottningslistans importfil (rad 10) i alla fall före importen (förenkling 43). Inget svar ifyllt. |",
+  "cuts": [
+   8,
+   43,
+   46
+  ],
+  "note": "history row 0.3"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "SRC-LAW-07, SRC-LAW-09, SRC-LAW-11",
+  "newText": "SRC-LAW-07, SRC-LAW-11",
+  "cuts": [
+   21
+  ],
+  "note": "loc 35: Spårbarhet without SRC-LAW-09"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Ingen grind kan passeras så länge ett krav eller dokument som grinden vilar på citerar en EXT-källa som ingen namngiven person har verifierat (planen §6; REQ-DOC-005; WP19-T01) [ATT FYLLA I: J-21].",
+  "newText": "Ingen grind kan passeras så länge den vilar på en bärande källa som ingen namngiven person har verifierat: en källa som ett undertecknat eller inlämnat dokument, en deltagartext eller en spärr i koden vilar på, eller som en post i registret för designunderlag som grinden vilar på citerar (planen §6; REQ-DOC-005; WP19-T01) [ATT FYLLA I: J-21]. De bestämmelser som ett utlåtande bygger på kan få status VER med juristens namn (§5).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 36: VER rule for load-bearing sources"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Juristen bör ändå känna till att ett utfall om medicinteknisk programvara leder till MDR:s regler om kliniska prövningar (lag (2021:600), SRC-LAW-09; etikprövningslagen 4 a §, SRC-LAW-01; båda EXT — verifieras mot primärkälla) och stoppar planen (RC-27).",
+  "newText": "Juristen bör ändå känna till att ett utfall om medicinteknisk programvara stoppar planen: RCT:n, och möjligen piloten, blir då en klinisk prövning enligt MDR kapitel VI, och prövningsvägen utreds först vid omplaneringen (RC-27).",
+  "cuts": [
+   21
+  ],
+  "note": "loc 37: MDSW route replaced by a one-sentence pointer"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "SMS-klienten och leveranswebhooken för 46elks, BankID via Idura, kedjan för säkerhetskopiering och återläsning med mera.",
+  "newText": "SMS-klienten och leveranswebhooken för 46elks, kedjan för säkerhetskopiering och återläsning med mera.",
+  "cuts": [
+   31
+  ],
+  "note": "loc 38: Idura port deferred"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "G0; metoden mot dubbeldeltagande G2, bara om delstudierna får olika PUA",
+  "newText": "G0; bekräftelse av egen uppgift mot dubbeldeltagande G2, bara om delstudierna får olika PUA (DBR-007)",
+  "cuts": [
+   14
+  ],
+  "note": "loc 39: §3 row JF-15, Behövs senast"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och klinikerns agerande om frågan kommer upp i informationssamtalet före samtycket (RDR-10 p. 4)",
+  "newText": "och vad som sker om frågan kommer upp i informationssamtalet före samtycket: den som ringer hänvisar till 112, 1177 eller akutpsykiatrin och lämnar, när det går, över per telefon till en studiekliniker i tjänst, utanför systemet (RDR-10 p. 4; klinikerhandboken)",
+  "cuts": [
+   29
+  ],
+  "note": "loc 40: JF-01 d (the sub-question stays in the order; cut 1 is flagged)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Svaret avgör om studiesystemet kan förbli utan journalmodul (RDR-02; `intended-purpose-statement.md` §2: systemet är inte en patientjournal), och om säkerhetsposterna kan förbli kodade utan fritext (REQ-SAF-005).",
+  "newText": "- Svaret avgör var vården i så fall dokumenteras (studiesystemet förblir utan journalmodul oavsett svar: RDR-02, RDR-11; `intended-purpose-statement.md` §2: systemet är inte en patientjournal), och om säkerhetsposterna kan förbli kodade utan fritext (REQ-SAF-005).",
+  "cuts": [
+   77
+  ],
+  "note": "loc 41: JF-01 why-it-matters bullet 2"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Om rutinmässig återkoppling är vård krävs en ny RDR som väljer mellan dokumentation i en vårdgivares journal och en journalmodul med spärr, aktivt val och nödåtkomst (RDR-11; BL-28). Studiesystemet har i dag ingen journalmodul (RDR-02). En sådan skulle behöva byggas och finns inte i planen eller tidplanen.",
+  "newText": "- Om rutinmässig återkoppling är vård dokumenteras vården i en patientjournal utanför studiesystemet: i vårdgivarens befintliga journal, där klinikern skriver direkt eller kopierar från studiesystemets återkopplingspost; visar svaret att vården sker i KI:s egen verksamhet (e) bestämmer KI var journalen förs, utanför studiesystemet. Studiesystemet får ingen journalmodul (RDR-02, RDR-11); att lägga till en vore ett beslut av ägaren, eftersom det rör den icke förhandlingsbara regeln om ingen journal.",
+  "cuts": [
+   77
+  ],
+  "note": "loc 42: JF-01 why-it-matters bullet 3"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- f) Finns krav på anteckning om utlämnandet? Räcker det att studiesystemet registrerar en kodad grund, en hänvisning till rättslig grund och en mottagarkategori, utan fritext?",
+  "newText": "- f) Finns krav på anteckning om utlämnandet? Räcker det att studiesystemet registrerar en kodad grund, en hänvisning till rättslig grund och en mottagarkategori, utan fritext? *Förslag: stängs genom DBR-001, en fast datamängd per grund i klinikerhandbokens tabell som koden anger, när den behöriga företrädaren har bekräftat posten. Till dess ingår delfrågan i beställningen (G0-kriterium 3 och 16).*",
+  "cuts": [
+   29
+  ],
+  "note": "loc 43: JF-03 f proposed closed by DBR-001 (A10)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "ska stå i informationstexterna för vuxna och unga (RDR-10 p. 5).",
+  "newText": "ska stå i informationstexten och dess avsnitt för 16–17-åringar (RDR-10 p. 5; DBR-006).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 44: JF-03 why it matters"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "(Minderårigstatus räknas om dagligen, REQ-CON-009; se JF-05 i.)",
+  "newText": "(Markeringen \"under 18\" räknas fram när sidan visas, REQ-CON-009; se JF-05 i.)",
+  "cuts": [
+   66
+  ],
+  "note": "loc 45: JF-04 e"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "beskrivas i informationstexten för unga,",
+  "newText": "beskrivas i informationstextens avsnitt för 16–17-åringar,",
+  "cuts": [
+   10
+  ],
+  "note": "loc 46: JF-04 f, text part"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "när vårdnadshavare som standard inte kontaktas (RDR-13 p. 4)?",
+  "newText": "när vårdnadshavare inte kontaktas (RDR-13 p. 4; DBR-018)?",
+  "cuts": [
+   26
+  ],
+  "note": "loc 47: JF-04 f, guardian part"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och kontaktar inte vårdnadshavare om inte etikbeslutet kräver det (RDR-13).",
+  "newText": "och kontaktar aldrig vårdnadshavare; ingen väg via vårdnadshavare byggs (RDR-13 p. 3; DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 48: JF-05 Bakgrund"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "dagen då etikansökan lämnas in och, för godkänd forskning, dagen för godkännandet; se bakgrunden.",
+  "newText": "dagen då etikansökan lämnas in och, för godkänd forskning, dagen för godkännandet; se bakgrunden. *Föreslås stängd genom DBR-019 (strängare tolkning):* 2027 års lydelse av 18 § tillämpas på alla samtycken, oavsett vilken lydelse övergångsbestämmelserna pekar ut, så valet av lydelse påverkar inte systemet. Kvar är verifieringen av källan.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 49: JF-05 b proposed closed by DBR-019 (F2); J-27 marker untouched"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Kan vårdnadshavare ha rätt att ta del av uppgifter om deltagandet (OSL 12 kap.; ej i källregistret)?",
+  "newText": "Kan vårdnadshavare ha rätt att ta del av uppgifter om deltagandet (OSL 12 kap.; ej i källregistret)? *Informationsdelen föreslås stängd genom DBR-018 (praxis: EPM:s vägledning s. 39 och vanliga frågor):* vårdnadshavare informeras inte, och ingen väg via dem byggs. Delen om vårdnadshavares rätt att ta del av uppgifter (OSL 12 kap. 3 § med föräldrabalken 6 kap. 11 §) bekräftas av KI:s behöriga företrädare.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 50: JF-05 c, information part proposed closed by DBR-018 (F1)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- e) Finns det något rättsligt hinder mot att exkludera 16–17-åringar som inte bedöms mogna, i stället för att erbjuda en väg via vårdnadshavarna?",
+  "newText": "- e) Finns det något rättsligt hinder mot att exkludera 16–17-åringar som inte bedöms mogna, i stället för att erbjuda en väg via vårdnadshavarna? *Föreslås stängd genom DBR-018 (praxis: EPM:s vägledning s. 39).*",
+  "cuts": [
+   26
+  ],
+  "note": "loc 51: JF-05 e proposed closed by DBR-018 (F1)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Räcker det att godkännandeposten registrerar beslutsdatum, datum för laga kraft och forskningens start? (Planen ser ingen praktisk risk med tidplanen.)",
+  "newText": "*Föreslås stängd genom DBR-021 (strängare tolkning):* systemet behandlar godkännandet som förfallet två år efter beslutsdagen (lagen räknar från laga kraft, som aldrig infaller tidigare), och spärrarna vägrar då nya prospekt, inbjudningar, samtycken, deltagare och SMS under ett ursprungligt godkännande utan forskningssamtycke. Godkännandeposten registrerar beslutsdatum och forskningens start, inte datum för laga kraft.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 52: JF-05 h proposed closed by DBR-021 (F5)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Systemet räknar redan om minderårigstatus varje dag (RDR-13 p. 6); personalen får händelsen i personalens arbetslista bara om etikbeslutet kräver en åtgärd.",
+  "newText": "Personalen ser en markering \"under 18\" som räknas fram när sidan visas (RDR-13 p. 6); ingen händelse i arbetslistan byggs, och en läggs till bara om etikbeslutet kräver en åtgärd.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 53: JF-05 i, turning-18 sentence"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Kräver etikprövningslagen eller annan lag något utöver det som etikbeslutet anger?",
+  "newText": "Kräver etikprövningslagen eller annan lag något utöver det som etikbeslutet anger? *Föreslås stängd genom DBR-020 (praxis: EPM:s vanliga frågor; etikprövningslagen saknar regel om nytt samtycke vid en åldersgräns).*",
+  "cuts": [
+   26
+  ],
+  "note": "loc 54: JF-05 i proposed closed by DBR-020 (F4)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Godkännandeposten lagrar lagversion och regel för minderårigas samtycke (REQ-GOV-003).",
+  "newText": "- Godkännandeposten lagrar beslutsdatum, forskningens start och villkoren, men ingen lagversion, inget datum för laga kraft och ingen regel för minderårigas samtycke (REQ-GOV-003; DBR-018, DBR-019, DBR-021).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 55: JF-05 why it matters, approval record"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Samtyckesflödet räknar ålder, kräver mognadsbedömning och räknar om minderårigstatus dagligen (REQ-CON-007, REQ-CON-008, REQ-CON-009).",
+  "newText": "Samtyckesflödet räknar ålder och kräver mognadsbedömning, och personalen ser en markering \"under 18\" som räknas fram när sidan visas (REQ-CON-007, REQ-CON-008, REQ-CON-009).",
+  "cuts": [
+   66
+  ],
+  "note": "loc 56: JF-05 why it matters, consent flow"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Lagversionen härleds ur datumen för ansökan och godkännande och registreras på godkännandeposten, bara som dokumentation; ingen samtyckeslogik styrs av den (REQ-GOV-003; RDR-13 p. 7). G3 kräver bara en kort bekräftelse att pilotens texter inte bygger på stycket om gifta underåriga (planen §6).",
+  "newText": "- 2027 års lydelse av 18 § tillämpas på alla samtycken (RDR-13 p. 7; DBR-019). Ingen lagversion registreras, och G3 kräver ingen bekräftelse om gifta underåriga.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 57: JF-05 why it matters, law version"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Svaren på j och k styr ungdomstexterna,",
+  "newText": "- Svaren på j och k styr informationstextens avsnitt för 16–17-åringar,",
+  "cuts": [
+   10
+  ],
+  "note": "loc 58: JF-05 why it matters, youth texts"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- En väg via vårdnadshavarna byggs bara om etikbeslutet kräver det. Den byggs då ny (RDR-13 p. 3) och ingår inte i nuvarande tidplan.",
+  "newText": "- Ingen väg via vårdnadshavarna byggs (RDR-13 p. 3; DBR-018). Kräver ett etikbeslut ändå en sådan väg behövs en ny RDR, och vägen byggs då ny.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 59: JF-05 why it matters, guardian path"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Vårdnadshavare kontaktas inte som standard.",
+  "newText": "Vårdnadshavare kontaktas inte, och ingen väg via dem byggs (DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 60: JF-05 default, guardians"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Lagversionen registreras per etikgodkännande.",
+  "newText": "Ingen lagversion registreras; 2027 års lydelse av 18 § tillämpas på alla samtycken (DBR-019).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 61: JF-05 default, law version"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Är det en godtagbar radering att förstöra deltagarens datanyckel, så att raderna och hashkedjan finns kvar men inte kan läsas?",
+  "newText": "Är det en godtagbar radering att förstöra deltagarens datanyckel, så att raderna och hashkedjan finns kvar men inte kan läsas? *(Vilande: förenkling 7, radering genom överskrivning under en huvudnyckel, med utkastet till registerposten C2, väntar på arkivkontrollen i CHG-0001; frågan gäller till dess.)*",
+  "cuts": [
+   7
+  ],
+  "note": "loc 62: hold note at JF-06 e (cut 7 held; C2 not filed)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "KI anger sin grund enligt art. 6.3 i sin rad i `study.controller`:",
+  "newText": "KI:s grund enligt art. 6.3 visas från delstudiens ansvarspost i konfigurationen:",
+  "cuts": [
+   74
+  ],
+  "note": "loc 63: JF-06 default, controller record"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Radering sker endast efter PUA:s beslut och med stöd av ett gallringsbeslut eller en föreskrift, genom att datanyckeln förstörs.",
+  "newText": "Radering sker endast efter PUA:s beslut och med stöd av ett gallringsbeslut eller en föreskrift, genom att datanyckeln förstörs. (Förenkling 7, radering genom överskrivning, är vilande i väntan på arkivkontrollen i CHG-0001, liksom utkastet till registerposten C2.)",
+  "cuts": [
+   7
+  ],
+  "note": "loc 64: hold note at JF-06 default (cut 7 held; C2 not filed)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "backupleverantör, 46elks, Idura och extern driftsövervakare?",
+  "newText": "backupleverantör, 46elks, extern driftsövervakare och, bara om BankID införs, Idura?",
+  "cuts": [
+   31
+  ],
+  "note": "loc 65: JF-08 d"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- c) Vilka krav ska stå i biträdesavtalet: riskhantering, säkerhet i leverantörskedjan, incidentrapportering och dess tidsfrister, rätt till granskning, ledningens ansvar?",
+  "newText": "- c) Vilka krav ska stå i biträdesavtalet: riskhantering, säkerhet i leverantörskedjan, incidentrapportering och dess tidsfrister, rätt till granskning, ledningens ansvar? (Planens förslag: checklistan och tabellen över leverantörskedjan i DBR-002, föreslagen, som också täcker delfråga b. Delfrågorna lämnar beställningen först om posten bekräftas, enligt G0-kriterium 3; förenkling 1 är flaggad och ändrar inte detta.)",
+  "cuts": [
+   62
+  ],
+  "note": "loc 66: JF-09 c, A15 proposal"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- d) Vilken tidsfrist ska gälla för biträdets underrättelse till PUA, så att PUA hinner lämna sin upplysning inom 24 timmar och uppfylla GDPR art. 33?",
+  "newText": "- d) Vilken tidsfrist ska gälla för biträdets underrättelse till PUA, så att PUA hinner lämna sin upplysning inom 24 timmar och uppfylla GDPR art. 33? (Planens förslag för biträdets runbook: DBR-013, föreslagen. Delfrågan lämnar beställningen först om posten bekräftas, enligt G0-kriterium 3; förenkling 1 är flaggad och ändrar inte detta.)",
+  "cuts": [
+   3
+  ],
+  "note": "loc 67: JF-09 d, B27a proposal"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Planen kräver en extern granskning och en publicerad redogörelse före G3",
+  "newText": "Planen kräver en dokumenterad egen granskning (Diggs metod \"egen granskning\"; DBR-004) och en publicerad redogörelse före G3",
+  "cuts": [
+   28
+  ],
+  "note": "loc 68: JF-12 Bakgrund"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Omfattas personalens webbgränssnitt? Är något undantag tillämpligt?",
+  "newText": "Omfattas personalens webbgränssnitt? (Personalwebben byggs, granskas och får en egen redogörelse som om den omfattas; den delen av frågan föreslås stängd genom DBR-003.) Är något undantag tillämpligt?",
+  "cuts": [
+   75
+  ],
+  "note": "loc 69: JF-12 a"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Kontrolleras före G2 (W-10, W-11).",
+  "newText": "Kontrolleras före G2 som en del av JF-12; bevakningsraderna W-10 och W-11 är strukna (förenkling 5), och tillgänglighetsredogörelsen anger myndighet, föreskrift och version vid G3 (REQ-ACC-002).",
+  "cuts": [
+   5
+  ],
+  "note": "loc 70: JF-12 e"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- G3 kräver godkänd tillgänglighetsgranskning och publicerad redogörelse (planen §6).",
+  "newText": "- G3 kräver en dokumenterad egen tillgänglighetsgranskning och publicerade redogörelser (planen §6; DBR-004).",
+  "cuts": [
+   28
+  ],
+  "note": "loc 71: JF-12 why it matters, G3"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Svaret avgör om personalens gränssnitt ska ingå i granskningen (WP17) och var redogörelsen länkas från deltagarsidorna.",
+  "newText": "- Personalwebben ingår i granskningen (WP17) och får en egen redogörelse som kan läsas utan inloggning, oavsett svaret (DBR-003). Svaret avgör var redogörelsen länkas från deltagarsidorna.",
+  "cuts": [
+   75
+  ],
+  "note": "loc 72: JF-12 why it matters, staff web"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "**Planens standardantagande.** Lagen tillämpas på alla deltagarsidor, och PUA publicerar redogörelsen, som anger Digitaliseringsmyndigheten.",
+  "newText": "**Planens standardantagande.** Lagen tillämpas på alla deltagarsidor och på personalwebben (DBR-003), och PUA publicerar redogörelserna, som anger Digitaliseringsmyndigheten.",
+  "cuts": [
+   75
+  ],
+  "note": "loc 73: JF-12 default"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Raderingen genom förstörd datanyckel (REQ-WDR-007), gallringen och förstörelseprotokollet (REQ-DAT-007, REQ-DAT-008) och risken RSK-19 bygger på svaret.",
+  "newText": "- Raderingen genom förstörd datanyckel (REQ-WDR-007), gallringen och förstörelseprotokollet (REQ-DAT-007, REQ-DAT-008) och risken RSK-19 bygger på svaret. *Vilande: förenkling 7 (OD-4: en huvudnyckel, radering genom överskrivning, ett förstörelseregister; utkastet till registerposten C2) väntar på arkivkontrollen i CHG-0001; texten gäller till dess.*",
+  "cuts": [
+   7
+  ],
+  "note": "loc 74: hold note at JF-14 (cut 7 held; C2 not filed)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och dubbeldeltagande förhindras med en av två metoder som väljs före G2 (RDR-21 p. 11; REQ-ENR-006).",
+  "newText": "och dubbeldeltagande förhindras då bara genom deltagarens egen uppgift i RCT:ns screeningsamtal, utan dataöverföring (RDR-21 p. 11; REQ-ENR-006; DBR-007).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 75: JF-15 Bakgrund"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Om delstudierna ändå får olika PUA ska en av två metoder väljas före G2 (RDR-21 p. 11). Metod 1: deltagaren uppger själv i RCT:ns screeningsamtal om hen deltagit i piloten, utan dataöverföring.",
+  "newText": "Om delstudierna ändå får olika PUA uppger deltagaren själv i RCT:ns screeningsamtal om hen deltagit i piloten, utan dataöverföring (RDR-21 p. 11; föreslagen robust utformning DBR-007). En ja/nej-fråga mellan instanserna (tidigare metod 2) byggs inte (förenkling 14).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 76: JF-15 d, first part"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Metod 2: pilotens informationstext anger att det hashade numret kontrolleras, och ett skriftligt arrangemang mellan PUA (art. 26 eller ett avtal om uppgiftslämnande med angiven grund enligt OSL) styr en fråga som pilotinstansen besvarar med ja eller nej; ingen hashlista delas.",
+  "newText": "",
+  "cuts": [
+   14
+  ],
+  "note": "loc 77: JF-15 d, method 2 deleted"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": " Är metod 2 ett utlämnande av sekretessbelagda personuppgifter? Planens läsning är att metod 2 kräver deltagarens samtycke (OSL 12 kap. 2 §), deltagarens egen uppgift eller en annan namngiven grund, eftersom OSL 10 kap. 15 a § och 27 § inte gäller uppgifter enligt 24 kap. 8 § (SRC-LAW-17; EXT). Stämmer det? Räcker metod 1?",
+  "newText": "*Föreslås stängd genom DBR-007 (robust utformning):* egen uppgift lämnar inga uppgifter mellan instanserna och håller under varje läsning av OSL och GDPR.",
+  "cuts": [
+   14
+  ],
+  "note": "loc 78: JF-15 d, questions on method 2 replaced (one space remains after loc 76)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Om PUA ändå skulle skilja sig: separata instanser utan delade nycklar eller data, och metod 1 eller 2 väljs före G2.",
+  "newText": "Om PUA ändå skulle skilja sig: separata instanser utan delade nycklar eller data, och pilotdeltagare utesluts genom egen uppgift i screeningsamtalet (DBR-007).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 79: JF-15 default"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "  - lottningslistan från statistikern.",
+  "newText": "  - lottningslistan från listframtagaren.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 80: JF-18 list"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Informationstexterna för vuxna och unga ska som utkast finnas vid G2",
+  "newText": "Informationstexten (en text för alla åldrar med ett avsnitt för 16–17-åringar) och integritetsinformationen ska som utkast finnas vid G2",
+  "cuts": [
+   10
+  ],
+  "note": "loc 81: JF-20 Vad planen innebär"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Vem som anställer randomiseringsstatistikern och studiens statistiker är inte angivet (J-31).",
+  "newText": "Vem som anställer listframtagaren och studiens statistiker är inte angivet (J-31).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 82: JF-22 Vad planen innebär"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- c) *Utgår* med en PUA för alla delstudier i en instans (RDR-21 p. 11). Blir det ändå två PUA gäller JF-15 d.",
+  "newText": "- c) *Utgår* med en PUA för alla delstudier i en instans (RDR-21 p. 11). Blir det ändå två PUA gäller JF-15 d: egen uppgift i screeningsamtalet och ingen dataöverföring mellan instanserna, så pilotinstansen har inget svar att arkivera (föreslagen robust utformning DBR-007).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 83: JF-22 c"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Svaret styr exportflödet till statistikerna (RDR-18).",
+  "newText": "- Svaret styr exportflödet till studiens statistiker (RDR-18); listframtagaren får bara avstämningsrapporten (RDR-14 p. 6).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 84: JF-22 why it matters"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och i informationstexterna för vuxna och unga (WP19-T06, WP19-T07)",
+  "newText": "och i informationstexten och dess avsnitt för 16–17-åringar (WP19-T06, WP19-T07)",
+  "cuts": [
+   10
+  ],
+  "note": "loc 85: JF-23 why it matters"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "svarsregistret anger \"stängd genom DBR-nnn, bekräftad <datum>\" i kolumnen Slutsats i korthet.",
+  "newText": "svarsregistret anger \"stängd genom DBR-nnn, bekräftad <datum>\" i kolumnen Slutsats i korthet.\n- **Flaggat, inte tillämpat: beslut att inte beställa (förenkling 1).** Designanalysens förenkling 1 föreslår att KI:s behöriga företrädare också får föra in i svarsregistret, per delfråga och med datum, ett beslut att inte beställa ett utlåtande för en delfråga som går till en föreslagen post i registret för designunderlag, till ett beslut av forskningshuvudmannen, till ett faktum eller till en källa som redan avgör frågan, med skälet angivet. Det kräver att KI godtar en ändring av detta avsnitt, G0-kriterierna 3 och 16 och planens §6 (G0). Förslaget är flaggat och inte tillämpat (ägarens inriktning 2026-12-11); tills KI har godtagit det beställs utlåtandena enligt kriterierna som de står.",
+  "cuts": [
+   1
+  ],
+  "note": "loc 86: §5 flag note for cut 1, after the bullet on questions closed in the design"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "8. **Verifiering av de EXT-källor** som roll-PM:et och detta dokument vilar på (REQ-DOC-005).",
+  "newText": "8. **Verifiering av de bärande källor** som roll-PM:et vilar på (REQ-DOC-005); detta dokument undertecknas inte, så dess egna källor är inte bärande.",
+  "cuts": [
+   2
+  ],
+  "note": "loc 87: §6 G0 item 8"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "som ska stå i informationstexterna för vuxna och unga.",
+  "newText": "som ska stå i informationstexten och dess avsnitt för 16–17-åringar.",
+  "cuts": [
+   10
+  ],
+  "note": "loc 88: §6 G2 item 5"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "8. **JF-15 d — metoden mot dubbeldeltagande**, om piloten och RCT:n får olika PUA (RDR-21 p. 11).",
+  "newText": "8. **JF-15 d — dubbeldeltagande**, om piloten och RCT:n får olika PUA: egen uppgift i screeningsamtalet (RDR-21 p. 11; föreslagen robust utformning DBR-007).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 89: §6 G2 item 8"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| Lag (2021:600) med kompletterande bestämmelser till EU:s förordningar om medicintekniska produkter (SRC-LAW-09) | §1 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |\n",
+  "newText": "",
+  "cuts": [
+   21
+  ],
+  "note": "loc 90: source-table row for lag (2021:600) deleted"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| J-21 | Verifiering av EXT-källor mot primärtext, med namn och datum |",
+  "newText": "| J-21 | Verifiering av bärande källor mot primärtext, med namn och datum |",
+  "cuts": [
+   2
+  ],
+  "note": "loc 91: J-21 row, second cell"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| J-31 | Arbetsgivare för randomiseringsstatistikern och studiens statistiker |",
+  "newText": "| J-31 | Arbetsgivare för listframtagaren och studiens statistiker |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 92: J-31 row"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "**Version:** 0.6 (UTKAST)",
+  "newText": "**Version:** 0.7 (UTKAST)",
+  "cuts": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   10,
+   13,
+   14,
+   21,
+   26,
+   28,
+   29,
+   31,
+   62,
+   66,
+   74,
+   75,
+   77
+  ],
+  "note": "header version 0.6 -> 0.7 (Datum already 2026-12-11)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Mottagare: varje delfråga till KI:s arkivansvarig har sitt KA-ID. J-12 och J-16 uppdaterade. Ingen fråga besvarad och inget fält för underskrift eller verifiering ifyllt. |",
+  "newText": "Mottagare: varje delfråga till KI:s arkivansvarig har sitt KA-ID. J-12 och J-16 uppdaterade. Ingen fråga besvarad och inget fält för underskrift eller verifiering ifyllt. |\n| 2026-12-11 | 0.7 | Designförenklingarna 2, 3, 5, 10, 13, 14, 21, 26, 28, 29, 31, 62, 66, 74, 75 och 77 tillämpade (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"); förenkling 7 vilande i väntan på arkivkontrollen i CHG-0001, med noter vid JF-06 e, JF-06:s standardantagande och JF-14; förenkling 1 flaggad och inte tillämpad (ny punkt i §5). §1, §6 och J-21: bara bärande källor blockerar en grind (förenkling 2). §1: ett utfall om medicinteknisk programvara beskrivs med en mening, prövningsvägen utreds vid omplaneringen, och SRC-LAW-09 är struken ur §1, Spårbarhet och källtabellen (förenkling 21); BankID via Idura är inte längre bland de portade komponenterna, och Idura står i JF-08 d bara om BankID införs (förenkling 31). Delfrågor som föreslås stängda genom föreslagna poster i registret för designunderlag: JF-03 f (DBR-001), JF-05 b, c, e, h och i (DBR-018, DBR-019, DBR-020, DBR-021), JF-09 c och d (DBR-002, DBR-013), delen om personalwebben i JF-12 a (DBR-003) och JF-15 d (DBR-007); de ingår i beställningen tills posterna är bekräftade. JF-01: samtalet före samtycket enligt klinikerhandboken (förenkling 29), och vården dokumenteras utanför studiesystemet, som inte får någon journalmodul (förenkling 77). JF-03, JF-04, JF-05, JF-20, JF-23 och §6: en informationstext med ett avsnitt för 16–17-åringar (förenkling 10; DBR-006). JF-04 och JF-05: ingen väg via vårdnadshavare, ingen lagversion, inget datum för laga kraft och förfall två år efter beslutsdagen (förenkling 26); markeringen \"under 18\" räknas fram när sidan visas (förenkling 66). JF-06: KI:s grund visas från delstudiens ansvarspost i konfigurationen (förenkling 74). JF-12: dokumenterad egen granskning (förenkling 28; DBR-004), personalwebben med egen redogörelse (förenkling 75; DBR-003) och bevakningsraderna W-10 och W-11 strukna (förenkling 5). JF-15, JF-22 och §6: bara egen uppgift mot dubbeldeltagande om delstudierna får olika PUA (förenkling 14). JF-18, JF-22 och J-31: listframtagare i stället för randomiseringsstatistiker (förenkling 13). Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |",
+  "cuts": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   10,
+   13,
+   14,
+   21,
+   26,
+   28,
+   29,
+   31,
+   62,
+   66,
+   74,
+   75,
+   77
+  ],
+  "note": "history row 0.7"
+ }
+]

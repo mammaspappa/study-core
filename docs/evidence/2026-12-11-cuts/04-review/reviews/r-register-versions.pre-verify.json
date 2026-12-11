@@ -1,0 +1,142 @@
+[
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "| Design | REQ-ACC-001 (own review over the WP17-T04 sample); plan §6 G3 criterion",
+  "newText": "| Design | REQ-ACC-001 (own review over the WP17-T04 sample); REQ-ACC-002 (each statement states the method of this own review); plan §6 G3 criterion",
+  "findingId": "RV-01",
+  "note": "REQ-ACC-002 cites DBR-004 (and is held by it under the production gate), but DBR-004 named no REQ-ACC-002; the inquiry path now runs both ways (method §6)."
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "| DBR-004 | Own accessibility review (egen granskning) instead of an external audit | practice | proposed | REQ-ACC-001, WP17-T04, WP20-T01 |",
+  "newText": "| DBR-004 | Own accessibility review (egen granskning) instead of an external audit | practice | proposed | REQ-ACC-001, REQ-ACC-002, WP17-T04, WP20-T01 |",
+  "findingId": "RV-01",
+  "note": "Index plan items follow the entry's Design."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "MCFFS 2026:8, 2026:11 och 2026:12 är inte lästa (W-13).",
+  "newText": "MCFFS 2026:8, 2026:11 och 2026:12 finns i underlaget (W-13 är stängd som läst); ingen namngiven person har verifierat dem.",
+  "findingId": "RV-02",
+  "note": "Cut 5 closes W-13 as read (matrix §2.4), and DBR-013, cited two sentences earlier, quotes MCFFS 2026:8 from the filed copy."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- MCFFS 2026:8, 2026:11 och 2026:12 (SRC-LAW-13) — EXT; inte lästa (W-13).",
+  "newText": "- MCFFS 2026:8, 2026:11 och 2026:12 (SRC-LAW-13) — primärtext finns i evidence; EXT tills en namngiven person verifierat.",
+  "findingId": "RV-02",
+  "note": "Same: the texts are on file (W-13 closed as read, cut 5); status stays EXT."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "MCFFS: EXT, inte lästa (W-13)",
+  "newText": "MCFFS: primärtext finns i evidence; EXT tills en namngiven person verifierat",
+  "findingId": "RV-02",
+  "note": "Same, in the §7 source table."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "MCFFS 2026:8, 2026:11 och 2026:12 inte lästa (W-13)",
+  "newText": "MCFFS 2026:8, 2026:11 och 2026:12 finns i evidence (W-13 stängd som läst)",
+  "findingId": "RV-02",
+  "note": "Roles memo §13 source row; cut 5 closes W-13 as read; status stays EXT."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "MCFFS 2026:8, 2026:11 och 2026:12 inte lästa (W-13)",
+  "newText": "MCFFS 2026:8, 2026:11 och 2026:12 finns i evidence (W-13 stängd som läst)",
+  "findingId": "RV-02",
+  "note": "G0 pack §9 source row; cut 5 closes W-13 as read; status stays EXT."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "MCFFS 2026:8, 2026:11 and 2026:12 (not read, W-13)",
+  "newText": "MCFFS 2026:8, 2026:11 and 2026:12 (on file in evidence/primary-sources/manual/; W-13 closed as read)",
+  "findingId": "RV-02",
+  "note": "The W-13 row of this matrix says closed as read and on file; the status code stays EXT and is set in the open citation check."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "W-13 closed as read (cut 5).",
+  "newText": "W-13 closed as read, and the SRC-LAW-13 row no longer calls the MCFFS texts unread (cut 5).",
+  "findingId": "RV-02",
+  "note": "History row kept true for the SRC-LAW-13 change."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "W-10 och W-11 strukna (förenkling 5).",
+  "newText": "W-10 och W-11 strukna (förenkling 5). JF-09 och källtabellerna: MCFFS 2026:8, 2026:11 och 2026:12 finns i underlaget, eftersom W-13 är stängd som läst (förenkling 5).",
+  "findingId": "RV-02",
+  "note": "History row kept true for the JF-09 and source-table changes."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Designförenklingarna 3, 6, 10, 13,",
+  "newText": "Designförenklingarna 3, 5, 6, 10, 13,",
+  "findingId": "RV-02",
+  "note": "The history row lists every cut that touched the memo; cut 5 now does (§13 source row)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "och en månatlig säkerhetskontroll av produktionsvärdarna (förenkling 15; DBR-016).",
+  "newText": "och en månatlig säkerhetskontroll av produktionsvärdarna (förenkling 15; DBR-016). §13: MCFFS 2026:8, 2026:11 och 2026:12 finns i underlaget, eftersom W-13 är stängd som läst (förenkling 5).",
+  "findingId": "RV-02",
+  "note": "History row kept true for the §13 change."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Kriterierna 3 och 16 säger förenkling 1 i stället för nedskärning 1.",
+  "newText": "Kriterierna 3 och 16 säger förenkling 1 i stället för nedskärning 1. §9: MCFFS 2026:8, 2026:11 och 2026:12 finns i underlaget, eftersom W-13 är stängd som läst (förenkling 5).",
+  "findingId": "RV-02",
+  "note": "History row kept true for the §9 change; cut 5 is already in the row's list."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "JF-09 c och d (DBR-002, DBR-013)",
+  "newText": "JF-09 b, c och d (DBR-002, DBR-013)",
+  "findingId": "RV-03",
+  "note": "JF-09 c's note says DBR-002 also covers sub-question b, and DBR-002's Question names JF-09 b and c."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Grunden står i informationstexterna och integritetsinformationen (REQ-CON-006; WP19-T07). De ska finnas som utkast vid G2 och vara publicerade vid G3.",
+  "newText": "Grunden står i informationstexterna och integritetsinformationen (REQ-CON-006; WP19-T07). De ska finnas som utkast vid G2 och vara publicerade vid G3. Mallen för integritetsinformationen har fyra klausuler som enligt förslaget stämmer oavsett svaren på a och e (DBR-010).",
+  "findingId": "RV-04",
+  "note": "DBR-010 (cut 10) names JF-06 a and e in its Question; the legal-question list now points back to it."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "JF-06: KI:s grund visas från delstudiens ansvarspost i konfigurationen (förenkling 74).",
+  "newText": "JF-06: KI:s grund visas från delstudiens ansvarspost i konfigurationen (förenkling 74), och avsnittet \"Varför det spelar roll för systemet\" hänvisar till integritetsinformationens fyra klausuler i DBR-010 (förenkling 10).",
+  "findingId": "RV-04",
+  "note": "History row kept true for the JF-06 pointer."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "(ägarens inriktning 2026-12-11, OD-12, C16)",
+  "newText": "(ägarens inriktning 2026-12-11, OD-12; DBR-015)",
+  "findingId": "RV-05",
+  "note": "C16 of the analysis is filed as DBR-015 (cut 8); this also gives DBR-015's Question (JF-21 a) a back-citation in JF-21."
+ },
+ {
+  "file": "docs/changes/CHG-0001.md",
+  "oldText": "the part of cut 8 that C16 did not reverse",
+  "newText": "the part of cut 8 that DBR-015 did not reverse",
+  "findingId": "RV-05",
+  "note": "C16 is filed as DBR-015; the same cell already names DBR-015."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "46 (the cut itself not made, only its D9 reversal)",
+  "newText": "46 (the cut itself not made, only its reversal by DBR-017)",
+  "findingId": "RV-05",
+  "note": "D9 is filed as DBR-017; history row of v0.12 names the filed entry."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "8 (the C16 consent-record trigger)",
+  "newText": "8 (the consent-record trigger of DBR-015)",
+  "findingId": "RV-05",
+  "note": "C16 is filed as DBR-015; history row of v0.12 names the filed entry."
+ }
+]

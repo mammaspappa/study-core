@@ -1,0 +1,1093 @@
+[
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "**Version:** 0.12 (DRAFT)",
+  "newText": "**Version:** 0.13 (DRAFT) — in-document versions end at the G0 baseline tag (plan §13); from then on this working document is versioned by git commit and tag (design simplification cut 49)",
+  "cuts": [
+   49
+  ],
+  "note": "Version bump 0.12 → 0.13 with the cut-49 note (LOC 0)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "**Binds to:** `implementation-plan.md` v0.11, `regulatory-decision-records.md` v0.11, `intended-purpose-statement.md` v0.6, `adr/2026-12-10-study-system-architecture.md` v1.5, `verification/source-verification-checklist.md` v0.7\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "Binds-to line dropped (cut 49, LOC 1)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and Afa's signed agreement and general terms registered as SRC-APP-28 and SRC-APP-29.\n",
+  "newText": "and Afa's signed agreement and general terms registered as SRC-APP-28 and SRC-APP-29. Design simplification cuts applied 2026-12-11 (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"; §6, v0.13); a cut held for the archive check carries a note at each row it would change (CHG-0001).\n",
+  "cuts": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   31,
+   33,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   46,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   59,
+   60,
+   62,
+   63,
+   64,
+   65,
+   66,
+   68,
+   69,
+   70,
+   73,
+   74,
+   75,
+   76,
+   "L-14"
+  ],
+  "note": "Status-of-draft line records the change set (header owner)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Rules 1–9, enforced in CI by `tests/docs/study-traceability.test.ts` (WP00, REQ-DOC-001):",
+  "newText": "Rules 1–9, applied by `tests/docs/study-traceability.test.ts` and `tests/lib/trace.ts` (WP00-T03, T12; REQ-DOC-001). Rules 1, 5, 6, 7(b) and 9 and the Status-cell rule below fail CI; rules 2, 3, 4, 7(a) and 8 derive each row's status (owner direction 2026-12-11, OD-1):",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 2"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "2. A row may be set to `implemented` only when every `T:` file it names exists and contains a test whose title includes the REQ ID.",
+  "newText": "2. A row's status is derived, never set by hand (owner direction 2026-12-11, OD-1). A row derives to `implemented` only when every `T:` test file it names exists and contains a test whose title includes the REQ ID, and rules 4, 7 and 8 hold. It derives to `in-progress` when some named evidence exists, and otherwise to `planned`. A `T:` entry that names no test file (for example \"CI audit job\") is not evidence. `pnpm trace:report` prints each row's derived status and what holds it.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 3"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "3. A row may be set to `verified` only when its `D:`/`I:` evidence is recorded in `progress.md` with a date and the name of the person who checked it.",
+  "newText": "3. A row derives to `verified` only when it derives to `implemented` and its `D:`/`I:` evidence is recorded in the `progress.md` Verification evidence table with a date and the name of the person who checked it.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 4"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "4. Every `RDR-` ID cited exists in `regulatory-decision-records.md` with status `approved` before the REQ that depends on it is `implemented`.",
+  "newText": "4. Every `RDR-` ID cited exists in `regulatory-decision-records.md`. Until each is `approved`, the REQ that depends on it derives to `in-progress` at most. The same holds for a design-basis entry (DBR) that is not `confirmed` (`regulatory/design-basis-method.md` §7). Neither blocks merging code or tests (playbook §2.8); the gate-time `pnpm trace:report` lists the rows they hold.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 5"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "7. A REQ in area ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT, PRV or DEV may be `implemented` only while `docs/regulatory/rdr-01-status.json` says `preliminary-not-MDSW` or `final-not-MDSW` (RDR-01).",
+  "newText": "7. While `docs/regulatory/rdr-01-status.json` does not say `preliminary-not-MDSW` or `final-not-MDSW` (RDR-01):\n   (a) a REQ in area ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT, PRV or DEV derives to `in-progress` at most;\n   (b) CI fails if a test title outside the WP00 guard set carries the ID of such a REQ whose primary WP is not WP00. The guard set is the files under `tests/docs/` and the test files that WP00 rows name.\n   Part (b) enforces G1's \"No study feature merged before G1\" (OD-1). It tightens T19 and loosens nothing.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 6"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "8. A row whose Verification has no T: entry may be `implemented` only if at least one of its I:/D: targets is an existing repository path.",
+  "newText": "8. A row whose Verification names no T: test file derives to `implemented` only if at least one of its I:/D: targets is an existing repository path.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 7"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Status values: `planned` → `in-progress` → `implemented` → `verified`; or `withdrawn`, `n/a`.",
+  "newText": "Status cell: `—` for a live row, or `withdrawn` or `n/a`. These are the only values set by hand, and CI fails on any other value. Derived status values (`pnpm trace:report`): `planned` → `in-progress` → `implemented` → `verified`. Gates, the release-activation record and the production gate of `regulatory/design-basis-method.md` §7 read the derived status.",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 8"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "An EXT or PRIM source must be verified before it is relied on in an ethics application, DPIA, contract or gate (task WP19-T01; REQ-DOC-005).",
+  "newText": "A source must be VER before a gate relies on it as a load-bearing source: one that a signed instrument or submitted document of that gate (roles memo, sponsor MDR memo, intended-purpose statement, system description, DPA annex, DPIA input), a participant-facing text or a code gate relies on, or that a design-basis entry the gate relies on cites (plan §6; task WP19-T01; REQ-DOC-005). Other EXT and PRIM sources are planning readings and block no gate.",
+  "cuts": [
+   2
+  ],
+  "note": "LOC 9"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "### 2.2 Legal and guidance sources\n\n| ID | Source | Provisions relied on | Status |",
+  "newText": "### 2.2 Legal and guidance sources\n\nThe reporting-guideline sources SRC-GUIDE-05, -06, -07, -14 and -15 are design rationale for the PI's protocol, registry and manuscript work. No signed instrument, participant text or code gate relies on them, so they are load-bearing at no gate and keep their status as planning readings (plan §6 and §14 phase C; design simplification cut 11). SRC-GUIDE-08 stays load-bearing for the registry gate (ICMJE §III.L.1, registration before first consent; REQ-GOV-002).\n\n| ID | Source | Provisions relied on | Status |",
+  "cuts": [
+   11
+  ],
+  "note": "LOC 10"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "SFS 2026:1229 transitional rule (primary text on file; EXT until a named human verifies): the amended Etikprövningslagen enters into force on 2027-07-01. Research approved before that date keeps the older provisions, except that the new 27 and 35 §§ and the new 35 a § apply. Research whose application was submitted to Etikprövningsmyndigheten before that date also keeps the older provisions, except that the new 18, 27 and 35 §§ and the new 35 a § apply. The trigger is the date the ethics application is submitted and, for approved research, the approval date, not the consent date or the start of the research. The pilot application (G2, target 2027-03-31) therefore falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01. The RCT application (G4, 2027-10 to 2027-12) falls under the new law in full. An ändringsansökan for the pilot stays under the pilot's rules. That last sentence is an interpretation for J-27:",
+  "newText": "SFS 2026:1229 transitional rule: as stated in RDR-13 pt 7. Its last sentence, that an ändringsansökan for the pilot stays under the pilot's rules, is an interpretation for J-27:",
+  "cuts": [
+   49
+  ],
+  "note": "LOC 11: TRANSITIONAL_RULE copy becomes a reference to RDR-13 pt 7"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "(updated 2026-12-08; English \"Store and share files\", same date) and \"Skapa, samla in och lagra forskningsdata\" (2026-04-23) |",
+  "newText": "(updated 2026-12-08; English \"Store and share files\", same date), \"Servrar och lagring\" (updated 2026-12-08; English \"Servers and storage\", same date) and \"Skapa, samla in och lagra forskningsdata\" (2026-04-23) |",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: page added to the staff pages in the source cell"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "points to further server solutions (S3 storage, PaaS virtual servers) on a page \"Servrar och lagring\" that is not on file, so it is not shown to be the list of approved systems that SRC-GUIDE-24 §6.2 refers to (Q-04);",
+  "newText": "points to further server solutions (S3 storage, PaaS virtual servers) on the page \"Servrar och lagring\", now on file: the IT department's (ITA) service catalogue (PaaS virtual server, SciShare, GPU server, colocation, central storage, S3, single-site S3, MFT) with uses and costs, not a list of systems approved for research data, so neither page is shown to be the list of approved systems that SRC-GUIDE-24 §6.2 refers to (Q-04); on that page a PaaS virtual server is backed up by daily snapshots kept 30 days, ITA does not install, run or support applications (the orderer is responsible for them, updates included, and for meeting KI's IT-security rules), the server is administered only from the KI network or VPN and an external party needs a support consultant account, colocation does not cover rack space for storing research data (villkor 3.6), and S3 storage has versioning and mirroring between two data halls, with no mention of object lock;",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: the page is on file; service catalogue, not an approved-systems list; hosting facts"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "v0.6 and v0.7; stays EXT until the second review pass of the KI re-base citations; KI's guideline on roles",
+  "newText": "v0.6, v0.7 and v0.8; stays EXT until the second review pass of the KI re-base citations; KI's guideline on roles",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: the new checklist row is in v0.8; status code EXT kept"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Each row is re-checked by its date and before its gate (WP19-T17), and the gate review snapshot records the result (REQ-DOC-005).",
+  "newText": "Each row is re-checked by its date and before its gate (WP19-T17), and the gate review snapshot records the result (REQ-DOC-005). Since design simplification cut 5 (owner direction 2026-12-11), only the active rows (W-01 with W-29, W-03, W-08, W-12 with W-23, W-14, W-22, W-31) and, while their condition holds, the conditional rows (W-07 and W-17 if paid ads run, Q-16; W-16 only if RDR-21 pt 1 is relaxed) are re-checked. A cut row keeps its ID; its Status starts \"Cut\" with the date and the reason, its Re-check on and Before gate cells read \"none\", and the design rule it pointed to stays where it is stated. A design-basis entry names a gate or a date as its revisit trigger, never a cut row.",
+  "cuts": [
+   5
+  ],
+  "note": "LOC 12"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-01 | MDR/IVDR targeted revision COM(2025) 1023, 2025/0404(COD): deletes Art. 82, widens Art. 62, adds an Art. 4/4a qualification route | Proposal; nothing in force in the consolidated MDR of 2026-11-09; later steps unverified (reported: EP plenary 2026-12-16, trilogues early 2027) | 2026-12-17; again when trilogues open (early 2027); every annual review | G2, G4, G5; annual review to G7 | Check transitional rules and SFSR consequential changes; update the route wording in RC-27 and RDR-01; add the Art. 4/4a expert-panel route to RDR-01 Revisit if; Rule 11 matters only for an MDSW re-baseline | SRC-LAW-08, SRC-LAW-09, SRC-GUIDE-10 |",
+  "newText": "| W-01 | MDR/IVDR targeted revision COM(2025) 1023, 2025/0404(COD): deletes Art. 82, widens Art. 62, adds an Art. 4/4a qualification route | Proposal; nothing in force in the consolidated MDR of 2026-11-09; later steps unverified (reported: EP plenary 2026-12-16, trilogues early 2027) | Before G2 and before G4, as one MDR/MDCG check with W-29 | G2, G4 | Check transitional rules and SFSR consequential changes; carry any route change into the re-baseline analysis that RC-27 and RDR-01 defer; add the Art. 4/4a expert-panel route to RDR-01 Revisit if; Rule 11 matters only for an MDSW re-baseline | SRC-LAW-08, SRC-LAW-09, SRC-GUIDE-10 |",
+  "cuts": [
+   5,
+   21
+  ],
+  "note": "W-01 (LOC 13): active row, new timing; W-01 Action aligned with cut 21 (RC-27 no longer states the route; notes c7)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-02 | Digital Omnibus amending the GDPR, COM(2025) 837, 2025/0360(COD) | Proposal; reported (no primary source on file): Council mandate agreed in Coreper 2026-10-21; no EP position | 2027-01-15 (after the Council items of 2026-12-09, -11 and -15); then the EP committee vote (2027) | G2 (information texts), G4, G6; G5 DPIA re-check if EU-wide DPIA lists are adopted | Do not design on the proposal: exports and the key file stay personal data; full Art. 13 notices; the DPA refers to Art. 33 as in force | SRC-LAW-02, SRC-GUIDE-04 |",
+  "newText": "| W-02 | Digital Omnibus amending the GDPR, COM(2025) 837, 2025/0360(COD) | Cut 2026-12-11 (design simplification cut 5): the design follows the GDPR in force, never the proposal (Action). Last status: Proposal; reported (no primary source on file): Council mandate agreed in Coreper 2026-10-21; no EP position | none | none | Do not design on the proposal: exports and the key file stay personal data; full Art. 13 notices; the DPA refers to Art. 33 as in force | SRC-LAW-02, SRC-GUIDE-04 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-02 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-03 | EDPB Guidelines 1/2026 on scientific research, final version | v1 consultation version adopted 2026-04-15; consultation closed 2026-06-25; no final | Monthly (EDPB plenary publications) | G2, G3, G4 | Re-check RDR-15 pt 5 and REQ-WDR-005, Q-02 and the notices; cite the draft as context only; never offer participants a guarantee that their data will not be used to affect them | SRC-GUIDE-09 |",
+  "newText": "| W-03 | EDPB Guidelines 1/2026 on scientific research, final version | v1 consultation version adopted 2026-04-15; consultation closed 2026-06-25; no final | Before the G2 texts (2027-03-01) | G2 | Re-check RDR-15 pt 5 and REQ-WDR-005, Q-02 and the notices; cite the draft as context only; never offer participants a guarantee that their data will not be used to affect them | SRC-GUIDE-09 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-03 (LOC 13): active row, new timing"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-04 | EDPB Guidelines 01/2025 (pseudonymisation) and 02/2026 (anonymisation), final versions | Consultation versions; 02/2026 consultation closed 2026-10-30 | 2027-03-01 | G3, G4 (RDR-22 pt 2, information texts) | Re-check the erasure footprint (RDR-15) and the wording pseudonymous, not anonymous | SRC-GUIDE-19 |",
+  "newText": "| W-04 | EDPB Guidelines 01/2025 (pseudonymisation) and 02/2026 (anonymisation), final versions | Cut 2026-12-11 (design simplification cut 5): exports are pseudonymous and never called anonymous, the in-force reading (RDR-22 pt 2). Last status: Consultation versions; 02/2026 consultation closed 2026-10-30 | none | none | Re-check the erasure footprint (RDR-15) and the wording pseudonymous, not anonymous | SRC-GUIDE-19 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-04 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-05 | EDPB DPIA template and explainer 2026 | Consultation version (2026-03-10; saved copy 2026-04) | 2027-04-01 | M-DPIA, G3; G5 DPIA re-check | In the Deletion and Destruction section, describe crypto-shredding and the key holders (WP19-T06) | SRC-GUIDE-04 |",
+  "newText": "| W-05 | EDPB DPIA template and explainer 2026 | Cut 2026-12-11 (design simplification cut 5): the DPIA is made on KI's own template (WP19-T06). Last status: Consultation version (2026-03-10; saved copy 2026-04) | none | none | In the Deletion and Destruction section, describe the erasure method in force (crypto-shredding, or overwrite erasure if cut 7 is applied after the archive check in CHG-0001) and the key holders (WP19-T06) | SRC-GUIDE-04 |",
+  "cuts": [
+   5,
+   7
+  ],
+  "note": "W-05 (LOC 13): cut row; cut 7 hold note (LOC 14)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-06 | EDPB guidelines on TTPA Art. 18–19 | Pending; none listed | 2027-06-01 | G4 | Relevant only if an ad were political advertising (RDR-12 pt 9) | SRC-LAW-26 |",
+  "newText": "| W-06 | EDPB guidelines on TTPA Art. 18–19 | Cut 2026-12-11 (design simplification cut 5): the ad rules bar political actors and advocacy regardless (RDR-12 pt 9). Last status: Pending; none listed | none | none | Relevant only if an ad were political advertising (RDR-12 pt 9) | SRC-LAW-26 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-06 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-07 | Platform EU ad policies (Meta, Google/YouTube, TikTok, Snapchat) | Political and social-issue ad bans since about 2025-10; reach to a health-research ad and to 16–17-year-olds unverified | 2027-09-01 (before the RCT ad pack is drafted) | G4 | Record each platform's policy as dated evidence; zero-spend review of the draft ad from the controller's own account; fallback channels (Q-16) | SRC-LAW-14, SRC-GUIDE-20, SRC-GUIDE-21 |",
+  "newText": "| W-07 | Platform EU ad policies (Meta, Google/YouTube, TikTok, Snapchat) | Conditional: only if paid ads run (Q-16). Political and social-issue ad bans since about 2025-10; reach to a health-research ad and to 16–17-year-olds unverified | 2027-09-01 (before the RCT ad pack is drafted) | G4 | Record each platform's policy as dated evidence; zero-spend review of the draft ad from the controller's own account; fallback channels (Q-16) | SRC-LAW-14, SRC-GUIDE-20, SRC-GUIDE-21 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-07 (LOC 13): conditional row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-09 | New EPL 6 a and 6 b §§; Etikprövningsmyndigheten guidance on ringa risk | Adopted, in force 2027-07-01; EPM guidance due 2027-03-31 | 2027-04-01 | G2, G4 (watch only) | No exemption is claimed (4 § research; minors included); recorded in `regelverk-forskning.md` (WP19-T08) and system descriptions v1.0 and v2.0; no split of interviews or the focus group into exempt research without a PI and legal decision (JF-05 (g)) | SRC-LAW-01, SRC-GUIDE-03 |",
+  "newText": "| W-09 | New EPL 6 a and 6 b §§; Etikprövningsmyndigheten guidance on ringa risk | Cut 2026-12-11 (design simplification cut 5): no 6 a § exemption is claimed; recorded in plan §2 and system descriptions v1.0 and v2.0. Last status: Adopted, in force 2027-07-01; EPM guidance due 2027-03-31 | none | none | No exemption is claimed (4 § research; minors included); recorded in plan §2 and system descriptions v1.0 and v2.0 (WP19-T08 withdrawn, cut 16); no split of interviews or the focus group into exempt research without a PI and legal decision (JF-05 (g)) | SRC-LAW-01, SRC-GUIDE-03 |",
+  "cuts": [
+   5,
+   16
+  ],
+  "note": "W-09 (LOC 13): cut row; cut 16 (LOC 15)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-10 | Digitaliseringsmyndigheten replaces Digg and PTS (DOS-lagen, LEK, DSA); status of MDFFS 2019:2 | Adopted; in force 2027-01-01 | 2027-01-15 | G2 (MDFFS status), G3 (accessibility statement) | Name Digitaliseringsmyndigheten in the REQ-ACC-002 deliverables; point LEK föreskrift monitoring at it | SRC-LAW-06, SRC-LAW-12 |",
+  "newText": "| W-10 | Digitaliseringsmyndigheten replaces Digg and PTS (DOS-lagen, LEK, DSA); status of MDFFS 2019:2 | Cut 2026-12-11 (design simplification cut 5): folded into the G3 accessibility-statement step (REQ-ACC-002): the statement names Digitaliseringsmyndigheten and the föreskrift and EN version in force at G3; the build is WCAG 2.2 AA regardless (REQ-ACC-001). Last status: Adopted; in force 2027-01-01 | none | none | Name Digitaliseringsmyndigheten in the REQ-ACC-002 deliverables; point LEK föreskrift monitoring at it | SRC-LAW-06, SRC-LAW-12 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-10 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-11 | EN 301 549 V4.1.1 (WCAG 2.2 AA) OJ citation; new föreskrifter under DOS-lagen | Standard published (search extracts); OJ citation expected 2026-11-30 to 2027-01-22 | 2027-01-31 | G2, G3 (audit 2027-08) | Re-check the binding level in REQ-ACC-001 and the audit scope | SRC-LAW-06 |",
+  "newText": "| W-11 | EN 301 549 V4.1.1 (WCAG 2.2 AA) OJ citation; new föreskrifter under DOS-lagen | Cut 2026-12-11 (design simplification cut 5): folded into the G3 accessibility-statement step (REQ-ACC-002): the statement names Digitaliseringsmyndigheten and the föreskrift and EN version in force at G3; the build is WCAG 2.2 AA regardless (REQ-ACC-001). Last status: Standard published (search extracts); OJ citation expected 2026-11-30 to 2027-01-22 | none | none | Re-check the binding level in REQ-ACC-001 and the own-review scope | SRC-LAW-06 |",
+  "cuts": [
+   5,
+   28
+  ],
+  "note": "W-11 (LOC 13): cut row; cut 28 (LOC 16): Action cell applied; its Before gate part is superseded by cut 5's \"none\""
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-12 | Föreskrifter under LEK 4 kap. 12 § and 9 kap. 6 a § (FEK 4 kap. 12 § p. 4–7, 9 kap. 2 a §); the voluntary register of sender names | Powers exist; none seen; the register's operational page not found | Quarterly from 2027-01-15 (Digitaliseringsmyndigheten's föreskrift list) | G3, G4 | Re-check RSK-17, the WP03 blocked-delivery handling (WP03-T10) and the sender-name assessment | SRC-LAW-12 |",
+  "newText": "| W-12 | Föreskrifter under LEK 4 kap. 12 § and 9 kap. 6 a § (FEK 4 kap. 12 § p. 4–7, 9 kap. 2 a §); the voluntary register of sender names | Powers exist; none seen; the register's operational page not found | One operational check with W-23: the quarterly delivery check and the daily undelivered metric (WP05), and a question to 46elks before G3 and G5 | G3, G5 | Re-check RSK-17, the WP03 blocked-delivery handling (WP03-T10) and the sender-name assessment | SRC-LAW-12 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-12 (LOC 13): active row, new timing"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-13 | MCFFS 2026:11 and 2026:12 (security measures, audits) and MCFFS 2026:8 (incident reporting) | Reportedly in force; texts not read | 2027-01-15 | G0 | Read the texts so that Q-27 and REQ-OPS-008 can rely on them | SRC-LAW-13 |",
+  "newText": "| W-13 | MCFFS 2026:11 and 2026:12 (security measures, audits) and MCFFS 2026:8 (incident reporting) | Cut (closed as read) 2026-12-11 (design simplification cut 5): MCFFS 2026:8, 2026:11 and 2026:12 are on file (`evidence/primary-sources/manual/mcffs-2026-*.pdf`); SRC-LAW-13's status is updated in the open citation check. Last status: Reportedly in force; texts not read | none | none | Read the texts so that Q-27 and REQ-OPS-008 can rely on them | SRC-LAW-13 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-13 (LOC 13): closed as read"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-15 | European Health Data Space, Regulation (EU) 2025/327 | Adopted; general application 2027-03-26; Chapter IV 2029-03-26; Art. 51(1)(b) and (p) 2031-03-26; Socialstyrelsen's preparatory report due 2027-04-30 | 2027-04-30 | G4 (Q-17(c)), G7 | When agreeing the archive format, ask whether the DMP and the archive package should anticipate secondary use; the notices and RDR-18 pt 10 promise nothing absolute | SRC-LAW-27 |",
+  "newText": "| W-15 | European Health Data Space, Regulation (EU) 2025/327 | Cut 2026-12-11 (design simplification cut 5): the notices promise nothing absolute about future secondary use (WP19-T07; RDR-18 pt 10); the archive format follows KI (Q-17(c)). Last status: Adopted; general application 2027-03-26; Chapter IV 2029-03-26; Art. 51(1)(b) and (p) 2031-03-26; Socialstyrelsen's preparatory report due 2027-04-30 | none | none | When agreeing the archive format, ask whether the DMP and the archive package should anticipate secondary use; the notices and RDR-18 pt 10 promise nothing absolute | SRC-LAW-27 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-15 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-16 | EU–US Data Privacy Framework appeal, C-703/25 P (Latombe) | Pending (reported; CURIA case page for C-703/25 P not saved): no hearing or AG opinion | 2027-06-01 | G4 (RCT ad material) | No US-headquartered provider in any data path (RDR-21 pt 1); any later ad-platform tool, pixel or lookalike audience must not rely on the DPF alone (DPIA input, WP19-T06) | SRC-LAW-02 |",
+  "newText": "| W-16 | EU–US Data Privacy Framework appeal, C-703/25 P (Latombe) | Conditional: only if RDR-21 pt 1 is relaxed to admit a US-headquartered provider or tool. Pending (reported; CURIA case page for C-703/25 P not saved): no hearing or AG opinion | 2027-06-01 | G4 (RCT ad material) | No US-headquartered provider in any data path (RDR-21 pt 1); any later ad-platform tool, pixel or lookalike audience must not rely on the DPF alone (DPIA input, WP19-T06) | SRC-LAW-02 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-16 (LOC 13): conditional row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-17 | CJEU C-287/26 (must the essence of an Art. 26 arrangement be published?); Apohem appeal to Kammarrätten | Pending | 2027-06-01 | G4 | Plan to publish the essence of any Art. 26 arrangement in the notice; the förvaltningsrätt judgment of 2026-05-15 supports REQ-PRV-002 | SRC-GUIDE-11 |",
+  "newText": "| W-17 | CJEU C-287/26 (must the essence of an Art. 26 arrangement be published?); Apohem appeal to Kammarrätten | Conditional: only if paid ads run (Q-16). Pending | 2027-06-01 | G4 | Plan to publish the essence of any Art. 26 arrangement in the notice; the förvaltningsrätt judgment of 2026-05-15 supports REQ-PRV-002 | SRC-GUIDE-11 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-17 (LOC 13): conditional row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-18 | C-413/23 P remand (T-557/20) | Pending at the General Court | Every annual review | Annual review | Re-check RDR-18 pt 1 if the General Court changes the reading | SRC-GUIDE-18 |",
+  "newText": "| W-18 | C-413/23 P remand (T-557/20) | Cut 2026-12-11 (design simplification cut 5): exports remain personal data for the controller whatever the remand decides (RDR-18). Last status: Pending at the General Court | none | none | Re-check RDR-18 pt 1 if the General Court changes the reading | SRC-GUIDE-18 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-18 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-19 | Dir. 2026:116: TF and allmänna handlingar when authorities use AI and cloud services (HFD 2024 not. 6) | Inquiry report due 2027-11-15 | 2027-11-15 | G7 | RC-19 stands; ask the controller's registrator about processor-only records (lock dumps, backups) under JF-06 and JF-07. TF 2 kap. 13 § andra stycket (a säkerhetskopia is not an allmän handling; on file) is context; whether lock dumps are backups or integrity evidence is part of JF-07 a | SRC-LAW-19 |",
+  "newText": "| W-19 | Dir. 2026:116: TF and allmänna handlingar when authorities use AI and cloud services (HFD 2024 not. 6) | Cut 2026-12-11 (design simplification cut 5): processor-only records are put to KI's arkivansvarig and registrator (KI question list; Q-38). Last status: Inquiry report due 2027-11-15 | none | none | RC-19 stands; ask the controller's registrator about processor-only records (lock dumps, backups) under JF-06 and JF-07. TF 2 kap. 13 § andra stycket (a säkerhetskopia is not an allmän handling; on file) is context; whether lock dumps are backups or integrity evidence is part of JF-07 a | SRC-LAW-19 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-19 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-20 | Dir. 2026:99: review of personal-data rules in health care (cites SOU 2023:76) | Inquiry report due 2028-11-30 | 2028-11-30 | G6, G7 (RDR-11) | No change in law expected during the study | SRC-GUIDE-12 |",
+  "newText": "| W-20 | Dir. 2026:99: review of personal-data rules in health care (cites SOU 2023:76) | Cut 2026-12-11 (design simplification cut 5): no change in law expected during the study. Last status: Inquiry report due 2028-11-30 | none | none | No change in law expected during the study | SRC-GUIDE-12 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-20 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-21 | EU Public Procurement regulation, COM(2026) 590 (reported 2026-09-09; not verified) | Proposal; application around 2029 or later | 2028-06-01 | G7 | A post-project maintenance or operations contract with Klara Psykiatri (around 2030) may fall under it | SRC-LAW-15 |",
+  "newText": "| W-21 | EU Public Procurement regulation, COM(2026) 590 (reported 2026-09-09; not verified) | Cut 2026-12-11 (design simplification cut 5): post-2030 contracts are out of scope (plan §1). Last status: Proposal; application around 2029 or later | none | none | A post-project maintenance or operations contract with Klara Psykiatri (around 2030) may fall under it | SRC-LAW-15 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-21 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-22 | EU data-retention follow-up to ProtectEU | Not tabled; the 2027 work programme says only following up next year | 2027-06-01; then every annual review | G3; annual review | If a proposal extends retention to SMS aggregators or lengthens periods, update the DPIA residual-risk entry on statutory metadata retention (RDR-21 pt 8) | SRC-LAW-12 |",
+  "newText": "| W-22 | EU data-retention follow-up to ProtectEU | Not tabled; the 2027 work programme says only following up next year | Every annual review | Annual review | If a proposal extends retention to SMS aggregators or lengthens periods, update the DPIA residual-risk entry on statutory metadata retention (RDR-21 pt 8) | SRC-LAW-12 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-22 (LOC 13): active row, new timing"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-23 | Digital Networks Act, COM(2026) 16, 2026/0013(COD) | Proposal; priority file; applies 6 months after entry into force | 2027-06-01 (after trilogue) | G5 | Art. 103 anti-fraud measures: check whether operators could block A2P SMS by number or pattern, and whether the cited LEK provisions are renumbered (RSK-17) | SRC-LAW-12 |",
+  "newText": "| W-23 | Digital Networks Act, COM(2026) 16, 2026/0013(COD) | Proposal; priority file; applies 6 months after entry into force | With W-12 (one operational check) | G3, G5 | Art. 103 anti-fraud measures: check whether operators could block A2P SMS by number or pattern, and whether the cited LEK provisions are renumbered (RSK-17) | SRC-LAW-12 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-23 (LOC 13): active row, new timing"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-24 | Aligned CONSORT-EHEALTH, CONSORT-SPI, TIDieR and pilot extensions; WHO TRDS version (v1.3.1, current on 2026-12-10); WHO 2025 results-reporting guidance (Lancet Glob Health 2025;13:e759-68) | Aligned extensions: none listed by EQUATOR on 2026-12-10 (CONSORT 2025 p. 5: use the existing versions meanwhile). CONSORT-EHEALTH: the 2011 article and the V1.6.1 checklist are on file (manual/, supplied by the owner 2026-12-10); the article (p. 10) expected a V2.0 \"early 2013\", and the EQUATOR record cites only the 2011 article and lists no later version. WHO TRDS v1.3.1 current on 2026-12-10 (WHO data-set page and archive page retrieved 2026-12-10, on file under auto-2026-12-10b; the archive lists 1.1, 1.2, 1.2.1 and 1.3). WHO 2025 results guidance not retrieved | 2027-03-01 (re-run with hosts allowed) | G2, G4 (registry text), G5, G7 (results) | The WHO data-set page and primary-registry list were retrieved on 2026-12-10 (auto-2026-12-10b); before the G4 registry text, recheck the TRDS version and cite WHO TRDS, version current at the date of registration; before the G4 reporting standards (plan §14 phase C), recheck whether a CONSORT-EHEALTH version later than V1.6.1 has been published (SRC-GUIDE-06) | SRC-GUIDE-06, SRC-GUIDE-08 |",
+  "newText": "| W-24 | Aligned CONSORT-EHEALTH, CONSORT-SPI, TIDieR and pilot extensions; WHO TRDS version (v1.3.1, current on 2026-12-10); WHO 2025 results-reporting guidance (Lancet Glob Health 2025;13:e759-68) | Cut 2026-12-11 (design simplification cut 5): the PI checks guideline and registry-data-set versions in the protocol, registry and manuscript work (plan §14 phase C; cut 11). Last status: Aligned extensions: none listed by EQUATOR on 2026-12-10 (CONSORT 2025 p. 5: use the existing versions meanwhile). CONSORT-EHEALTH: the 2011 article and the V1.6.1 checklist are on file (manual/, supplied by the owner 2026-12-10); the article (p. 10) expected a V2.0 \"early 2013\", and the EQUATOR record cites only the 2011 article and lists no later version. WHO TRDS v1.3.1 current on 2026-12-10 (WHO data-set page and archive page retrieved 2026-12-10, on file under auto-2026-12-10b; the archive lists 1.1, 1.2, 1.2.1 and 1.3). WHO 2025 results guidance not retrieved | none | none | The WHO data-set page and primary-registry list were retrieved on 2026-12-10 (auto-2026-12-10b); before the G4 registry text, recheck the TRDS version and cite WHO TRDS, version current at the date of registration; before the G4 reporting standards (plan §14 phase C), recheck whether a CONSORT-EHEALTH version later than V1.6.1 has been published (SRC-GUIDE-06) | SRC-GUIDE-06, SRC-GUIDE-08 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-24 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-25 | Results-posting and registration duties under the Afa grant terms, Vetenskapsrådet and the forskningshuvudman's local rules | Afa's general terms on file (SRC-APP-29): open access within 6 months of publication with Afa acknowledged (§14), slutrapport within 90 days of the project period (§12.3); no registry or results-posting duty in the terms; the beslutsbrev, if any, unchecked (J-12); no legal duty found in EPL, the prop or the EPM FAQ | 2027-03-01 | G2 (Q-20), G7 | The protocol's dissemination section says whether summary results will be posted, by whom and when; a responsible person outside the system is named (Q-18, Q-20) | SRC-GUIDE-07, SRC-APP-29 |",
+  "newText": "| W-25 | Results-posting and registration duties under the Afa grant terms, Vetenskapsrådet and the forskningshuvudman's local rules | Cut 2026-12-11 (design simplification cut 5): duplicate: tracked under Q-20 and Q-18. Last status: Afa's general terms on file (SRC-APP-29): open access within 6 months of publication with Afa acknowledged (§14), slutrapport within 90 days of the project period (§12.3); no registry or results-posting duty in the terms; the beslutsbrev, if any, unchecked (J-12); no legal duty found in EPL, the prop or the EPM FAQ | none | none | The protocol's dissemination section says whether summary results will be posted, by whom and when; a responsible person outside the system is named (Q-18, Q-20) | SRC-GUIDE-07, SRC-APP-29 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-25 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-26 | ICH E6(R3) GCP (Step 4 2025-01-06) | Final; not legally applicable to this behavioural trial | 2027-09-15 (optional) | G4 (system description v2.0) | Optionally a voluntary benchmark for data governance, with no GCP-compliance claim; verify the EU date and scope before citing; ask the forskningshuvudman about GCP training | none (not cited) |",
+  "newText": "| W-26 | ICH E6(R3) GCP (Step 4 2025-01-06) | Cut 2026-12-11 (design simplification cut 5): GCP is not legally applicable; GCP training and any monitor follow KI's routine, asked of KI (design report H25). Last status: Final; not legally applicable to this behavioural trial | none | none | Optionally a voluntary benchmark for data governance, with no GCP-compliance claim; verify the EU date and scope before citing; ask the forskningshuvudman about GCP training | none (not cited) |",
+  "cuts": [
+   5
+  ],
+  "note": "W-26 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-27 | Kammarkollegiet SPS 2025 terms; MDCG Borderline and Classification Manual (v5, April 2026, on file; a v4 was reported for 2025-09) | SPS terms 2025 on file (`evidence/primary-sources/auto-2026-12-11/insurance-afa/`, SRC-GUIDE-30): försökspersoner are covered by a samlingsförsäkring only if the agreement names them; cover limited to olycksfall and sjukdom genom smitta, and never in the insured's home; manual v5 on file, not verified | 2027-03-01 | G2 | Q-19 (KI branch): KI confirms its SPS cover in writing; recommended: a samlingsförsäkring that names this study's försökspersoner (an enskild försäkring names each person and would make Kammarkollegiet a recipient of participant identities), with KI's decision on harms the terms do not cover; verify the manual's calculator and app examples before RDR-08 relies on them | SRC-GUIDE-03, SRC-GUIDE-23, SRC-GUIDE-30 |",
+  "newText": "| W-27 | Kammarkollegiet SPS 2025 terms; MDCG Borderline and Classification Manual (v5, April 2026, on file; a v4 was reported for 2025-09) | Cut 2026-12-11 (design simplification cut 5): duplicate: SPS cover tracked under Q-19 and the G2 insurance criterion; the Borderline Manual examples are verified before G2 only if RDR-08 relies on them (V-16). Last status: SPS terms 2025 on file (`evidence/primary-sources/auto-2026-12-11/insurance-afa/`, SRC-GUIDE-30): försökspersoner are covered by a samlingsförsäkring only if the agreement names them; cover limited to olycksfall and sjukdom genom smitta, and never in the insured's home; manual v5 on file, not verified | none | none | Q-19 (KI branch): KI confirms its SPS cover in writing; recommended: a samlingsförsäkring that names this study's försökspersoner (an enskild försäkring names each person and would make Kammarkollegiet a recipient of participant identities), with KI's decision on harms the terms do not cover; verify the manual's calculator and app examples before RDR-08 relies on them, which it does only if a displayed sum is built (F-16; moot under the Q-07 default for ISI-only cut-offs) | SRC-GUIDE-03, SRC-GUIDE-23, SRC-GUIDE-30 |",
+  "cuts": [
+   5,
+   38
+  ],
+  "note": "W-27 (LOC 13): cut row; cut 38 (LOC 17)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-28 | Digital Omnibus on AI, Regulation (EU) 2026/1744 | In force 2026-07-27 | Every annual review (and only if RDR-07 is revisited) | Annual review | No impact on a no-AI system; citation updated in SRC-LAW-10 | SRC-LAW-10 |",
+  "newText": "| W-28 | Digital Omnibus on AI, Regulation (EU) 2026/1744 | Cut 2026-12-11 (design simplification cut 5): no impact on a no-AI system (RDR-07). Last status: In force 2026-07-27 | none | none | No impact on a no-AI system; citation updated in SRC-LAW-10 | SRC-LAW-10 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-28 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-29 | MDCG software-qualification guidance: MDCG 2019-11 rev.1 (June 2025) current; MDCG 2025-4 (MDSW apps on online platforms) the only new app document; MDCG 2021-24 rev.1 (classification, April 2026) | Checked 2026-12-10 | 2027-03-01; then every annual review | G2, G4 | Re-check SRC-GUIDE-01 and the IPS walk; MDCG 2021-24 matters only if the RDR-01 stop condition fires | SRC-GUIDE-01 |",
+  "newText": "| W-29 | MDCG software-qualification guidance: MDCG 2019-11 rev.1 (June 2025) current; MDCG 2025-4 (MDSW apps on online platforms) the only new app document; MDCG 2021-24 rev.1 (classification, April 2026) | Checked 2026-12-10 | Before G2 and before G4, as one MDR/MDCG check with W-01 | G2, G4 | Re-check SRC-GUIDE-01 and the IPS walk; MDCG 2021-24 matters only if the RDR-01 stop condition fires | SRC-GUIDE-01 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-29 (LOC 13): active row, new timing"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| W-30 | CONSORT/SPIRIT extension for decentralised trials (remote recruitment, consent, authentication, delivery, data collection) | Under development; not published | 2027-09-15 | G4, G7 | If published, apply it to the RCT protocol and reports alongside CONSORT 2025 and CONSORT-C (RDR-12 remote identity and consent) | SRC-GUIDE-05, SRC-GUIDE-07 |",
+  "newText": "| W-30 | CONSORT/SPIRIT extension for decentralised trials (remote recruitment, consent, authentication, delivery, data collection) | Cut 2026-12-11 (design simplification cut 5): reporting matter for the PI's protocol and manuscript work (cut 11). Last status: Under development; not published | none | none | If published, apply it to the RCT protocol and reports alongside CONSORT 2025 and CONSORT-C (RDR-12 remote identity and consent) | SRC-GUIDE-05, SRC-GUIDE-07 |",
+  "cuts": [
+   5
+  ],
+  "note": "W-30 (LOC 13): cut row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| RC-16 | A 15–17-year-old who understands what the research means consents alone; otherwise the guardians are informed and consent. The approved ethics decision governs. |",
+  "newText": "| RC-16 | A 15–17-year-old who understands what the research means consents alone (EPL 18 §). The study excludes those not judged to understand, so the guardian limb of 18 § is never used (DBR-018). The approved ethics decision governs. |",
+  "cuts": [
+   26
+  ],
+  "note": "LOC 18 (F1 = DBR-018); sources cell unchanged"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "recorded per controller on its own `study.controller` row;",
+  "newText": "shown per sub-study from its controller record (the provision itself is in the controller's Art. 30 record and DPIA);",
+  "cuts": [
+   74
+  ],
+  "note": "LOC 19"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| RC-27 | If the sponsor qualifies the intervention as MDSW, the study is a clinical investigation on the MDR Chapter VI clinical-investigation route: today MDR Art. 82 under lag (2021:600) 2 kap. 6 § (main rule: tillstånd under Art. 70.7 b; under the exceptions in HSLF-FS 2021:32 6 kap., for a non-CE class I or non-invasive class IIa/IIb device, or such a CE-marked device used outside its intended purpose, the sponsor may instead start under Art. 70.7 a immediately after validation on a positive opinion, otherwise 40 days after validation unless Etikprövningsmyndigheten has given a negative opinion (6 kap. 1 §); a CE-marked device used within its intended purpose with no additional burdensome or invasive procedures is notified to Läkemedelsverket at least 30 days before start (6 kap. 3 §)), excluded from the ordinary ethics route by EPL 4 a § p.2, with ethical review under lag (2021:603) 4–5 §§; under the proposed MDR revision COM(2025) 1023, if adopted: Art. 62 with its new introductory wording (proposal Art. 1 point (53): investigations \"carried out to assess an investigational device that has not been placed on the market or put into service in accordance with this Regulation\" for the Art. 62(1) purposes), with the application under Art. 70, which the proposal does not amend; Art. 82 deleted (point (64)) (EPL 4 a § p.1), with Swedish consequential changes to come (legislative status unverified; W-01) — **stop condition** for this plan (see RDR-01). Under that route, ethical review runs under lag (2021:603) and 16–17-year-olds need guardian consent as well as their own (lag 2021:600 2 kap. 2 §). | SRC-LAW-08; SRC-LAW-09; SRC-LAW-01 |",
+  "newText": "| RC-27 | If the sponsor qualifies the intervention as MDSW, the plan stops (**stop condition**, RDR-01): the RCT, and possibly the pilot, becomes a clinical investigation under MDR Chapter VI with an application through Läkemedelsverket. The route, minors' consent, the manufacturer role and the timeline are analysed at re-baseline, not before. | SRC-LAW-08 |",
+  "cuts": [
+   21
+  ],
+  "note": "LOC 20: whole RC-27 row"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Before each follow-up window and at the T4 contact attempt, the coordinator confirms that the number is still the participant's.",
+  "newText": "Number confirmation (RSK-18): in the pilot, the coordinator confirms before each follow-up window that the number is still the participant's (T1 only under the Q-12 default, about 20 calls). In the RCT, at least one control is fixed in rct-1.0 at G4 (DBR-009). Recommended: the birth-year check on the T2–T4 start pages (REQ-ASM-009, if the PI adopts it under Q-10) with confirmation on signal, a signal being a provider non-delivery report or a change the participant reports, seen by staff (no system flag from inbound content). Otherwise the coordinator confirms the number before the T2, T3 and T4 windows. Before the RCT T1 window the coordinator confirms the number, unless KI's authorised representative decides in the DPIA that the window may rely on a signal only (recommended once the shortest reassignment period of a Swedish mobile number is confirmed to exceed the gap from consent to T1). At the T4 contact attempt the coordinator still confirms the number. Until DBR-009 is confirmed, the coordinator confirms the number before the T2, T3 and T4 windows outside dev and CI.",
+  "cuts": [
+   9
+  ],
+  "note": "LOC 21: REQ-ASM-006 (B20 = DBR-009)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A `pub_*` function compares the input with a per-participant salted hash written by web-staff when the prospect was recorded.",
+  "newText": "It is built for rct-1.0, not for pilot-1.0, unless the pilot protocol adds T2–T4 (Q-12(2)). A `pub_*` function compares the input with a per-participant salted hash that web-staff derives from the encrypted date of birth when the check is activated; no birth-year hash is written in the pilot.",
+  "cuts": [
+   39
+  ],
+  "note": "LOC 22: REQ-ASM-009"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "After a few retries, a mismatch stores no answers, records an `identity_mismatch` deviation and puts the participant on the arm-masked open-window list for phone verification.",
+  "newText": "After a few retries, a mismatch stores no answers, records an `identity_mismatch` deviation and puts the participant on the arm-masked open-window list for phone verification. It is also the recommended RCT T2–T4 number control of REQ-ASM-006.",
+  "cuts": [
+   9
+  ],
+  "note": "LOC 23: REQ-ASM-009 cross-reference, no DBR ID"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "move `scheduled` and `claimed` rows in scope to `cancelled`",
+  "newText": "move `scheduled` rows in scope to `cancelled`",
+  "cuts": [
+   23
+  ],
+  "note": "LOC 24: REQ-WDR-001"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A multi-match follows REQ-WDR-009.",
+  "newText": "A STOPP is matched against non-withdrawn participants only, at most one per number (REQ-WDR-009). A STOPP whose number matches only withdrawn participants has no STOPP effect.",
+  "cuts": [
+   50
+  ],
+  "note": "LOC 25: REQ-WDR-002"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Data-subject requests shall go to a register and be forwarded to the controller within 2 working days.",
+  "newText": "Data-subject requests shall go to a register and be forwarded to the controller within 2 working days. (Proposed cut 22, which drops the in-system register and forwards requests to KI's registrator with a `dsr_forwarded` code and KI's diarienummer, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   22
+  ],
+  "note": "LOC 26: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "destroy the participant's data key, and append an entry (participant ID, decision ref, time) to the off-host erasure register.",
+  "newText": "destroy the participant's data key, and append an entry (participant ID, decision ref, time) to the off-host erasure register. (Cut 7 is held for the archive check in CHG-0001, with its draft entry C2.)",
+  "cuts": [
+   7
+  ],
+  "note": "LOC 27: hold note; draft C2 not numbered"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "It destroys the participant's data key (crypto-shredding), keeps the ledger rows and the hash chain,",
+  "newText": "It destroys the participant's data key (crypto-shredding; cut 7, overwrite with a completeness test, is held for the archive check in CHG-0001 with its draft entry C2), keeps the ledger rows and the hash chain,",
+  "cuts": [
+   7
+  ],
+  "note": "LOC 28: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-WDR-009 | When a STOPP matches more than one participant, all sends to every matched participant shall be paused at once and the case listed for staff with phone-hash metadata only. `leave_study` is recorded only for participants a staff call confirms. | BL-14 / RC-15 | RDR-15 | WP15 | T:tests/sms/stopp.test.ts | planned |",
+  "newText": "| REQ-WDR-009 | A partial UNIQUE index on `identity.participant.phone_hmac` for non-withdrawn participants (the set REQ-CON-003 checks), also enforced on a phone change, shall keep one non-withdrawn participant per number. STOPP shall be matched against non-withdrawn participants only. A STOPP whose number matches only withdrawn participants has no STOPP effect and gets no confirmation; it is stored and reviewed like any inbound SMS (REQ-SAF-006). Defensive branch: should a STOPP ever match more than one participant, all sends to every matched participant are paused at once and the review item is flagged for a staff call; `leave_study` is recorded only through a staff-recorded withdrawal. | BL-14 / RC-15 | RDR-15 | WP15 | T:tests/sms/stopp.test.ts; T:db/tests/phone-unique.sql | planned |",
+  "cuts": [
+   50
+  ],
+  "note": "LOC 29: whole REQ-WDR-009 row (Status cell left for the cut-12 script)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The key file shall be a separate export, approved by two people, delivered to the controller only.",
+  "newText": "The key file shall be a separate export, approved by two people, delivered to the controller only. Proposed cut 64 (no separate key-file export) is held for the archive check in CHG-0001.",
+  "cuts": [
+   64
+  ],
+  "note": "LOC 30: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "with the timepoint and the day offset from allocation; mode of administration",
+  "newText": "with the timepoint and the day offset from that timepoint's window opening (not from allocation, so that no Q-12 anchor separates the arms); mode of administration",
+  "cuts": [
+   41
+  ],
+  "note": "LOC 31"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm, or if its presence or timing alone separates the arms.",
+  "newText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm.",
+  "cuts": [
+   41
+  ],
+  "note": "LOC 32"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "CONSORT counts shall come from one pure module covered by characterisation tests. They distinguish \"discontinued intervention\" (pause) from \"withdrew from study\" (leave_study) by channel, and record declined consent.",
+  "newText": "CONSORT counts shall come from one SQL view (or export query) over `study.phase_transition`, the withdrawals and the reason codes, covered by one characterisation test. They distinguish \"discontinued intervention\" (pause) from \"withdrew from study\" (leave_study) by channel, and record declined consent as coded, non-identifying counts. Counts split by arm appear only in the process or unblinded export; a web-staff view shows only the flow before allocation and the allocation total.",
+  "cuts": [
+   63
+  ],
+  "note": "LOC 33: REQ-DAT-005"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The dumps are processor-side integrity evidence only and are not archived.",
+  "newText": "The dumps are processor-side integrity evidence only and are not archived. Proposed cut 42 (no dumps; the receipted, hashed lock export is the evidence) is held for the archive check in CHG-0001.",
+  "cuts": [
+   42
+  ],
+  "note": "LOC 34: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A catalogue test proves that only these functions, as owner, can change `dek_wrapped`.",
+  "newText": "A catalogue test proves that only these functions, as owner, can change `dek_wrapped`. (Cut 7, held for the archive check in CHG-0001 with its draft entry C2, would replace this with an overwrite-completeness test.)",
+  "cuts": [
+   7
+  ],
+  "note": "LOC 35: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Before G3, a minimal version passes these tests on synthetic data covering every record type of the pilot release. |",
+  "newText": "Before G3, a minimal version passes these tests on synthetic data covering every record type of the pilot release. Proposed cut 8 (vertical-bar CSV only, without the XML option and its schema check; fewer documents rendered to PDF/A) is held for the archive check in CHG-0001. |",
+  "cuts": [
+   8
+  ],
+  "note": "LOC 36: hold note (format part of cut 8)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "If the registrator does not accept the ledgers as the register, this row is withdrawn.",
+  "newText": "If the registrator does not accept the ledgers as the register, this row is withdrawn. Proposed cut 69 (the extract as an export profile under REQ-DAT-001 instead of a separate `register.extract` capability; the OSL 5 kap. 2 § fields in the ledgers for every record type; no study code, phone hash or derived ID in the extract) is held for the archive check in CHG-0001, because registration is a records-handling routine.",
+  "cuts": [
+   69
+  ],
+  "note": "LOC 37: hold note (register-extract part of cut 69)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A catalogue test shall fail if any table lacks a mapping, and `retention.apply()` shall refuse a scope whose mapping has no decision reference.",
+  "newText": "A catalogue test shall fail if any table lacks a mapping, and `retention.apply()` shall refuse a scope whose mapping has no decision reference. Proposed cut 43 (about 11 coarse types, rendered as CSV only; a data-driven `retention.apply()`) is held for the archive check in CHG-0001.",
+  "cuts": [
+   43
+  ],
+  "note": "LOC 38: hold note (held part of cut 43)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The rendering is made at each archive export from the immutable ledger unless Q-17(d) decides on rendering at consent time; the archive plan states that the ledger row is the original and the PDF/A its rendering.",
+  "newText": "By default the rendering is made at each archive export from the immutable ledger. The renderer also has a consent-time trigger behind a default-off flag, switched on only if KI's archive requires it (Q-17(d), KA-04; owner direction 2026-12-11, OD-12): with the flag on, the record is rendered when the consent ledger row is written, stored append-only with its SHA-256 and linked to that row, and the archive export delivers that rendering. A veraPDF golden test covers both paths. The archive plan states that the ledger row is the original and the PDF/A its rendering (DBR-015).",
+  "cuts": [
+   8
+  ],
+  "note": "LOC 39: REQ-DAT-016 (C16 = DBR-015)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "or the `whendelivered` HMAC.",
+  "newText": "or the `whendelivered` outbox reference.",
+  "cuts": [
+   52
+  ],
+  "note": "LOC 40: REQ-PRV-006"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SEC-004 | MFA shall be mandatory for all staff before any participant-data route. |",
+  "newText": "| REQ-SEC-004 | MFA shall be mandatory for all staff before any participant-data route: password plus TOTP, the only second factor (BankID via Idura only if the plan §7.4 trigger fires). |",
+  "cuts": [
+   31
+  ],
+  "note": "LOC 41"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A transitive package-count ceiling holds, and any PR that changes `pnpm-lock.yaml` carries a lockfile-diff review.",
+  "newText": "Any PR that changes `pnpm-lock.yaml` carries a lockfile-diff review (a PR-template checkbox); there is no transitive package-count ceiling.",
+  "cuts": [
+   62
+  ],
+  "note": "LOC 42"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SEC-009 | An external pen test of the public surfaces shall be done before G5, with high findings closed. |",
+  "newText": "| REQ-SEC-009 | One external pen test of the pilot surface (token pages, consent, feedback read, both 46elks webhooks, staff login with MFA, the review queue, studyctl host access) shall be done before G3, with high findings closed before G3. Before G5, an internal delta review of the RCT additions (unauthenticated and authenticated ZAP, and a human review of the interest page, allocation and crossover routes) shall be done, with high findings closed. |",
+  "cuts": [
+   15
+  ],
+  "note": "LOC 43"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SEC-010 | A threat model and an OWASP ZAP baseline shall be done before G3. |",
+  "newText": "| REQ-SEC-010 | A threat model, an OWASP ZAP baseline and an authenticated scan on staging, and a configuration review against MCFFS 2026:11 4 kap. 27 § points 1–3 shall be done before G3. From G3 to G7, automated security re-tests shall run monthly on staging, the operator shall run the production-host checks (never a Claude Code session), and the G6 gate snapshot shall record a granskning of the re-test results (DBR-016). |",
+  "cuts": [
+   15
+  ],
+  "note": "LOC 44 (C18 = DBR-016)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| WP18 | I:threat model; D:ZAP report | planned |",
+  "newText": "| WP18 | I:threat model; D:ZAP report; D:validation/security-retest-*.md | planned |",
+  "cuts": [
+   15
+  ],
+  "note": "LOC 45"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "'none'` (a separate policy for the ALTCHA page)",
+  "newText": "'none'`",
+  "cuts": [
+   36
+  ],
+  "note": "LOC 46"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "MFA reset is an audited two-person action. |",
+  "newText": "MFA reset is an audited two-person action. Sessions end after 8 hours absolute and 60 minutes idle; a session that holds `feedback.send` ends after an idle period set in configuration between 15 and 30 minutes (default 30), proved by a test. Feedback sends need no per-send re-authentication; exports re-authenticate per run (REQ-DAT-001). |",
+  "cuts": [
+   56
+  ],
+  "note": "LOC 47"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-OPS-002 | The PITR chain (encrypted base backup + WAL to EU Object Lock storage) shall be drilled on staging and prod before G3, and again before G5.",
+  "newText": "| REQ-OPS-002 | The PITR chain (encrypted base backup + WAL to EU Object Lock storage) shall be drilled on staging and prod before G3, and again before G5. (A proposed change, draft entry A19, to a staging drill with a production configuration check before G3, a first real-data drill within 30 days after G3 and quarterly real-data drills is held for the archive check in CHG-0001.)",
+  "cuts": [
+   60
+  ],
+  "note": "LOC 48: hold note; draft A19 not numbered"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-OPS-007 | A load test (160 sends/min, webhook burst, 80 concurrent pages) shall pass before G5. |",
+  "newText": "| REQ-OPS-007 | The WP18-T02 soak test shall include load steps (160 sends/min against the fake provider, a webhook burst, 80 concurrent pages) and pass before G5; there is no separate load test. |",
+  "cuts": [
+   59
+  ],
+  "note": "LOC 49"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| WP18 | D:validation/load-test.md | planned |",
+  "newText": "| WP18 | D:validation/soak-report.md | planned |",
+  "cuts": [
+   59
+  ],
+  "note": "LOC 50"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "the GDPR Art. 33 track kept separate); restore and PITR (re-applying the erasure register); key rotation; release.",
+  "newText": "the GDPR Art. 33 track kept separate; a first notice by phone and e-mail within 1 hour of a named operator's suspicion, an unattended alarm alone not starting the clock; triggers: every suspected confidentiality or integrity incident, incidents at sub-suppliers, any outage of participant pages or the send path over 1 hour, an exploited vulnerability, and a critical one not mitigated within 72 hours of a fix being available; other vulnerabilities and system changes in a monthly summary generated from the patch log; DBR-013); restore and PITR (re-applying the erasure register); key rotation; release.",
+  "cuts": [
+   3
+  ],
+  "note": "LOC 51 (B27a = DBR-013)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-OPS-011 | Every restore and PITR shall re-apply every erasure in the off-host erasure register (Object Lock bucket) before the instance reopens.",
+  "newText": "| REQ-OPS-011 | Every restore and PITR shall re-apply every erasure in the off-host erasure register (Object Lock bucket) before the instance reopens. (This rule would also bind the real-data drills to a scratch copy that draft entry A19 proposes; A19 is held for the archive check in CHG-0001. Cut 7, a destruction register for every executed erasure and gallring, is held for the same archive check with its draft entry C2.)",
+  "cuts": [
+   60,
+   7
+  ],
+  "note": "LOC 52 + LOC 53 (overlap): cut 60 note, then cut 7 note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "During conduct, each of the following shall have a runbook and a dated evidence record: the daily dispatch check; the weekly deviation review; the monthly allocation reconciliation; the monthly recruitment-rate check against 22 per month, with the decision rule pre-specified at G4; and STOPP and pause rates by phase and arm.",
+  "newText": "During conduct, the daily dispatch check (a morning check of at most 5 minutes before the first slot on every day with scheduled sends, weekends and holidays included; its dated evidence record is the automated daily metric with the operator's confirmation, signed off in the monthly conduct record) and one monthly conduct record shall each have a runbook and a dated evidence record. The monthly conduct record holds: new deviations with the PI's classification (REQ-DEV-003); the recruitment count against 22 per month from the CONSORT counter, with the decision rule pre-specified at G4 (recommended default: two months in a row below 18 → the PI contacts Afa); the result of the monthly offline eligibility audit (REQ-DEV-004); and the review of the incident and outage log (REQ-OPS-014). Deviation kinds that concern safety go to the PI at once, and breaches at once under REQ-OPS-008. Allocation reconciliation runs at the event points of REQ-RND-006. STOPP and pause counts by arm are taken from the process export once after ≈40 RCT allocations and again at the T1 lock. They go to the randomisation statistician and the PI only, never to a coordinator view. The pilot report gives them by phase (WP18-T06).",
+  "cuts": [
+   3,
+   6
+  ],
+  "note": "LOC 54 + LOC 55 (overlap): cut 6's text with cut 3's dispatch-check form in its slot; cut 3's weekly sign-off 'in the deviation review' becomes 'in the monthly conduct record' because cut 6 removes the weekly deviation review"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The captures go into the archive package; material a capture cannot hold is preserved through the archive export (DHP 4.4 Webbsidor: Bevaras; strict default format; KI confirms).",
+  "newText": "The captures go into the archive package; material a capture cannot hold is preserved through the archive export (DHP 4.4 Webbsidor: Bevaras; the participant pages are captured on the stricter reading that they are the project's web pages, DBR-017; strict default format; KI confirms). Each capture records its URL, time, capture tool and version, release tag and SHA-256 in its WARC warcinfo record and the CSV manifest, never in JSON, and a CI check fails unless every WARC record header reads `WARC/1.1`. Until KI's arkivansvarig accepts WACZ (KA-03), captures are delivered as uncompressed WARC 1.1 files, because a WACZ package is a ZIP container with JSON index files (RDR-18 pt 8 (d), (e)).",
+  "cuts": [
+   46
+  ],
+  "note": "LOC 56 (D9 = DBR-017)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "I:docs/runbooks/web-archiving.md; D:validation/web-capture.md",
+  "newText": "T:tests/ops/web-capture-format.test.ts; I:docs/runbooks/web-archiving.md; D:validation/web-capture.md",
+  "cuts": [
+   46
+  ],
+  "note": "LOC 57"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and the reference of any notification to the controller.",
+  "newText": "and the reference of any notification to the controller (an outage of participant pages or the send path over 1 hour is notified under the incident runbook, DBR-013).",
+  "cuts": [
+   3
+  ],
+  "note": "LOC 58 (B27a = DBR-013)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "It is reviewed in the weekly deviation review (REQ-OPS-012)",
+  "newText": "It is reviewed in the monthly conduct record (REQ-OPS-012)",
+  "cuts": [
+   6
+  ],
+  "note": "LOC 59"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Participant pages shall meet the accessibility level required by the föreskrifter under lag (2018:1937) in force at the G3 audit (currently MDFFS 2019:2) and be built to WCAG 2.2 AA, with axe (`wcag22aa`) in Playwright CI plus manual assistive-technology and real-device checks that include the six criteria new in WCAG 2.2.",
+  "newText": "Participant pages and the staff web (DBR-003) shall meet the accessibility level required by the föreskrifter under lag (2018:1937) in force at the G3 review (currently MDFFS 2019:2) and be built to WCAG 2.2 AA. axe (`wcag22aa`) runs in Playwright CI over every participant route and state and every staff route × role. Manual assistive-technology and real-device checks include the six criteria new in WCAG 2.2. The staff login and TOTP fields accept paste and password managers (WCAG 3.3.8). The review before G3, at the rct-1.0 OQ and then yearly until G7 is an own review (egen granskning) over the WP17-T04 sample, recorded with its method and date and signed by a reviewer who did not build the pages (DBR-004).",
+  "cuts": [
+   28
+  ],
+  "note": "LOC 60 (A26 = DBR-003, A29 = DBR-004)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-ACC-002 | An accessibility statement shall be drafted for the controller to publish; it names the supervisory authority (Digitaliseringsmyndigheten from 2027-01-01) and links to its procedure. | SRC-LAW-06 / RC-21 | — | WP17 | I:statement | planned |",
+  "newText": "| REQ-ACC-002 | Two accessibility statements shall be drafted for the controller to publish, one for the participant hosts and one for the staff web, the staff-web statement readable without login (DBR-003). Each names the supervisory authority (Digitaliseringsmyndigheten from 2027-01-01), links to its procedure and to the controller's existing feedback function (no form is built on the study hosts), and states the evaluation method (DBR-004). Each carries two dates stamped by the build from the release record: \"senast uppdaterad\", the review at each production deployment (the blocking axe run plus a manual check of the pages whose rendered output a CI diff flags), and \"bedömning utförd\", the date of the last full own review (DBR-005). | SRC-LAW-06 / RC-21 | — | WP17 | I:statement | planned |",
+  "cuts": [
+   75
+  ],
+  "note": "LOC 61: whole REQ-ACC-002 row (A30 = DBR-005)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The lint shall check that repo-authored content and docs contain no therapeutic or efficacy claims.",
+  "newText": "The lint shall check that repo-authored content and docs contain no therapeutic or efficacy claims. Written texts the project issues outside the repository get the claims check of RDR-01 item 4 (DBR-025).",
+  "cuts": [
+   68
+  ],
+  "note": "LOC 62 (MD2 = DBR-025)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-DOC-001 | A traceability guard test shall enforce matrix rules 1–9 (§1). |",
+  "newText": "| REQ-DOC-001 | A traceability guard test shall enforce matrix rules 1–9 (§1) and derive each REQ's status from evidence (owner direction 2026-12-11, OD-1); `pnpm trace:report` (`tests/lib/trace-report.ts`) prints the derived statuses and what holds each row. |",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 63: non-bulk part only; Status cells are the integrator's script"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-DOC-002 | A test shall check that compliance docs carry a version header and a history row, and that internal links resolve. |",
+  "newText": "| REQ-DOC-002 | A test shall check that documents signed, submitted or delivered to the controller (the RDRs, the intended-purpose statement, the ADRs, and the documents under `regulatory/`, `governance/`, `system-description/` and `correspondence/`) carry a version header and a history row, and that internal links resolve. Working documents (the plan, this matrix, the playbook, `progress.md` and the source-verification checklist) are versioned by git commit and tag from the G0 baseline tag (plan §13). |",
+  "cuts": [
+   49
+  ],
+  "note": "LOC 64"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "that records the re-check of every watch-list row due before the gate (§2.4).",
+  "newText": "that records the re-check of every active watch-list row, and every conditional row whose condition holds, due before the gate (§2.4); a cut row is not re-checked.",
+  "cuts": [
+   5
+  ],
+  "note": "LOC 65"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A gate shall not pass while it relies on an unverified source (status EXT or PRIM, §2); only a VER status naming a human and a date counts as verified.",
+  "newText": "A gate shall not pass while it relies on an unverified load-bearing source (status EXT or PRIM, §2): a source that a signed instrument or submitted document of that gate, a participant-facing text or a code gate relies on, or that a design-basis entry the gate relies on cites; the snapshot lists these sources, and only a VER status naming a human and a date counts as verified.",
+  "cuts": [
+   2
+  ],
+  "note": "LOC 66"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and those whose point of no return comes before the next gate (`regulatory/design-basis-method.md` §9). | RC-12 | — | WP19 | I:`reviews/` | planned |",
+  "newText": "and those whose point of no return comes before the next gate (`regulatory/design-basis-method.md` §9). The G0 snapshot includes the supply-chain table of DBR-002 as input to KI's own Q-27 (a) assessment. A criterion may be carried to a later gate only if its gate's criteria table flags it \"Lag: nej\", by a human record in `docs/gates.json`; a law-based criterion is never carried (plan §6; DBR-011). Silence after a reply-by date in the G0 fact e-mails never closes a plan §15 Q row or confirms a design-basis entry (DBR-012). | RC-12 | — | WP19 | I:`reviews/`; T:tests/docs/study-traceability.test.ts | planned |",
+  "cuts": [
+   62,
+   17
+  ],
+  "note": "LOC 67 + LOC 68 (overlap): cut 62 sentence (A15 = DBR-002), then cut 17 (B25 = DBR-011, B26 = DBR-012) and the T: entry"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-DOC-006 | The documents listed in implementation-plan §14 shall be published by their gates, each with a version header and history row. |",
+  "newText": "| REQ-DOC-006 | The documents listed in implementation-plan §14 shall be published by their gates, each with a version header and history row. The DPA annex carries the incident and outage clauses of DBR-014 and the supply-chain checklist and table of DBR-002 as proposals that KI decides at the DPA signature. |",
+  "cuts": [
+   3,
+   62
+  ],
+  "note": "LOC 69 (B27b = DBR-014, A15 = DBR-002)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-DOC-007 | The CHANGELOG and release notes shall include CONSORT-EHEALTH change notes derived from CHG records. | SRC-GUIDE-05 10, SRC-GUIDE-06 3b-i, 5-iii / RC-24 | — | WP18 | I:release notes |",
+  "newText": "| REQ-DOC-007 | `CHANGELOG.md` shall be updated in every PR, each entry marked \"Deltagarpåverkan: ja/nej\" and, for a Kritisk-Studie change, citing its CHG; its tagged section is the release note. From G2 it shall hold a hand-kept table \"Ändringar efter studiestart\" (date, release or tag, CHG id, cohort affected, reason, ändringsansökan reference) carrying the CONSORT item-10 and CONSORT-EHEALTH 3b-i and 5-iii change notes, checked against the CHG list at G6 and G7. No generator. | SRC-GUIDE-05 10, SRC-GUIDE-06 3b-i, 5-iii / RC-24 | — | WP18 | I:CHANGELOG.md |",
+  "cuts": [
+   27
+  ],
+  "note": "LOC 70: Requirement and Verification cells"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "that DBR citations are defined; that no REQ row is `implemented` or `verified` on an unconfirmed entry;",
+  "newText": "that DBR citations are defined; that no REQ row derives to `implemented` or `verified` on an unconfirmed entry (the guard reads the derived status, OD-1);",
+  "cuts": [
+   12
+  ],
+  "note": "LOC 71"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The PI's classification (major/minor) shall be appended as an `ops.deviation_assessment` row, also append-only.",
+  "newText": "The PI's classification (major/minor) shall be appended as an `ops.deviation_assessment` row, also append-only. (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   57
+  ],
+  "note": "LOC 72: hold note"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| 2026-12-11 | 0.12 | KI re-base review (consistency review of the re-base). SRC-APP-27 (Klara's Intyg om samarbete) moved from PEND to INT as a declaration of intent; new rows SRC-APP-28 (signed Afa agreement) and SRC-APP-29 (Afa's general terms), both INT, cited by RDR-22, REQ-GOV-012 and plan §5; SRC-GUIDE-31 points to them. SRC-LAW-05: arkivlagen 15 § for records arising at a Region authority before KI confirms. SRC-LAW-12: 46elks's DPA statement with its condition; six months stays the worst case until letter A; LEK 7 kap. 19–20 §§ (portability). SRC-LAW-21: HSL 2 kap. 3 § (vårdgivare). SRC-LAW-25: RA-FS 1999:1 inledning; the RA-FS 2021:6 technical-requirements condition after 2027-02-01 (KA-08); RA-FS 1991:1 6 kap. 1, 3 and 7 §§ relied on. SRC-LAW-29: which gallring rows cite RA-FS 1999:1. SRC-LAW-32: 3 § and the vårdgivare definition; no claim that KI is not a care provider. SRC-GUIDE-24: §5 and §6.2 as worded. SRC-GUIDE-28: Anvisningar §2.1 and §2.3; the \"Lagra och dela filer\" page is not shown to be KI's approved list. SRC-GUIDE-29: the DPA condition and the translation clause. SRC-GUIDE-30 and W-27: what SPS covers and the recommended samlingsförsäkring. W-25 rests on the terms; W-31 (changes to Afa's terms). RC-25 and REQ-SCH-014 cover 46elks as operator-controller. BL-39: whether the 2026-03-09 request was sent is unverified. Binds to plan v0.11, RDRs v0.11, IPS v0.6, ADR v1.5 and checklist v0.7. |\n",
+  "newText": "| 2026-12-11 | 0.12 | KI re-base review (consistency review of the re-base). SRC-APP-27 (Klara's Intyg om samarbete) moved from PEND to INT as a declaration of intent; new rows SRC-APP-28 (signed Afa agreement) and SRC-APP-29 (Afa's general terms), both INT, cited by RDR-22, REQ-GOV-012 and plan §5; SRC-GUIDE-31 points to them. SRC-LAW-05: arkivlagen 15 § for records arising at a Region authority before KI confirms. SRC-LAW-12: 46elks's DPA statement with its condition; six months stays the worst case until letter A; LEK 7 kap. 19–20 §§ (portability). SRC-LAW-21: HSL 2 kap. 3 § (vårdgivare). SRC-LAW-25: RA-FS 1999:1 inledning; the RA-FS 2021:6 technical-requirements condition after 2027-02-01 (KA-08); RA-FS 1991:1 6 kap. 1, 3 and 7 §§ relied on. SRC-LAW-29: which gallring rows cite RA-FS 1999:1. SRC-LAW-32: 3 § and the vårdgivare definition; no claim that KI is not a care provider. SRC-GUIDE-24: §5 and §6.2 as worded. SRC-GUIDE-28: Anvisningar §2.1 and §2.3; the \"Lagra och dela filer\" page is not shown to be KI's approved list. SRC-GUIDE-29: the DPA condition and the translation clause. SRC-GUIDE-30 and W-27: what SPS covers and the recommended samlingsförsäkring. W-25 rests on the terms; W-31 (changes to Afa's terms). RC-25 and REQ-SCH-014 cover 46elks as operator-controller. BL-39: whether the 2026-03-09 request was sent is unverified. Binds to plan v0.11, RDRs v0.11, IPS v0.6, ADR v1.5 and checklist v0.7. |\n| 2026-12-11 | 0.13 | Design simplification cuts 2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 20, 21, 23, 24, 25, 27, 28, 29, 31, 33, 35, 36, 39, 41, 49, 50, 51, 52, 53, 54, 55, 56, 59, 62, 63, 65, 66, 68, 70, 73, 74, 75 and 76 applied, and cuts 8, 17, 26, 38, 43, 46 and 69 applied in part (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"); cuts 7, 22, 42, 57, 60 and 64, and the format part of cut 8, the coarse retention map of cut 43 and the register extract of cut 69, are held for the archive check (CHG-0001), each with a note at the rows it would change. §1: REQ status derived from evidence (OD-1): a live row's Status cell holds \"—\" (190 cells), only `withdrawn` and `n/a` are set by hand, rules 2–4, 7(a) and 8 derive the status, rule 7(b) fails CI on an RDR-01-area REQ ID in a test title outside the WP00 guard set, and `pnpm trace:report` prints the derived status and its holds. §2: VER is required only for a source load-bearing at a gate (cut 2); the reporting-guideline sources are design rationale (cut 11); the SRC-LAW-01 copy of the transitional rule points to RDR-13 pt 7 (cut 49); SRC-GUIDE-28: KI's page \"Servrar och lagring\" (updated 2026-12-08) is on file and is ITA's service catalogue, not a list of approved systems, with its PaaS, colocation and S3 facts (L-14; Q-04 stays open). §2.4: only the active and conditional watch rows are re-checked; 19 rows are cut with their IDs kept, W-13 closed as read (cut 5). §3: RC-16 without the guardian limb, RC-17 (controller record), RC-27 (MDSW route deferred to the re-baseline). Requirement or Verification cells changed in REQ-GOV-001, -003, -007, -008, -009, REQ-STU-001, -003, REQ-ENR-002, -004, -006, -007, REQ-CON-001, -002, -003, -006, -008, -009, REQ-ELG-002, REQ-RND-006, REQ-SCH-004, -005, -007, -010, -012, -013, -014, -015, -017, -018, REQ-INT-001, -002, -012, REQ-FBK-004, -006, -007, REQ-SAF-001, -004, -005, -006, -009, REQ-ASM-006, -009, REQ-WDR-001, -002, -009, REQ-DAT-004, -005, -016, REQ-PRV-006, REQ-SEC-004, -008, -009, -010, -011, REQ-OPS-007, -008, -012, -013, -014, REQ-ACC-001, -002, REQ-MDR-005 and REQ-DOC-001, -002, -005, -006, -007, -010, with back-citations to the design-basis entries (DBR-nnn) that name the row; hold notes only in REQ-CON-004, REQ-WDR-005, -007, REQ-DAT-003, -006, -007, -012, -014, -015, REQ-OPS-002, -011 and REQ-DEV-003. Cut 23 removes the claim state and the lease from the REQ-SCH rows and REQ-WDR-001. Binds-to line dropped; in-document versions end at the G0 baseline tag (cut 49). No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |\n",
+  "cuts": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   31,
+   33,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   46,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   59,
+   60,
+   62,
+   63,
+   64,
+   65,
+   66,
+   68,
+   69,
+   70,
+   73,
+   74,
+   75,
+   76,
+   "L-14"
+  ],
+  "note": "History row v0.13 (owns history)"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "**Version:** 0.7 (DRAFT — prepared by Claude Code; not verified by any human)",
+  "newText": "**Version:** 0.8 (DRAFT — prepared by Claude Code; not verified by any human) — in-document versions end at the G0 baseline tag (plan §13); from then on this working document is versioned by git commit and tag (design simplification cut 49)",
+  "cuts": [
+   49
+  ],
+  "note": "LOC 73: version 0.7 → 0.8 with the cut-49 note"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "**Binds to:** `traceability-matrix.md` v0.12 §2 (source register, status codes VER, PRIM, EXT, INT, PEND)\n",
+  "newText": "",
+  "cuts": [
+   49
+  ],
+  "note": "LOC 74: Binds-to line dropped"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| SRC | Status (matrix v0.12) | Open item |",
+  "newText": "| SRC | Status (matrix v0.13) | Open item |",
+  "cuts": [
+   49
+  ],
+  "note": "§3 header names the matrix's new version (no status changes)"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "whose sign-off below is not completed with the result VER (`tests/docs/study-traceability.test.ts`, REQ-DOC-005).\n\n",
+  "newText": "whose sign-off below is not completed with the result VER (`tests/docs/study-traceability.test.ts`, REQ-DOC-005).\n\nOnly the sources that are load-bearing at a gate need a completed sign-off before that gate (plan §6; REQ-DOC-005): those that a signed instrument or submitted document of the gate, a participant-facing text or a code gate relies on, or that a design-basis entry the gate relies on cites. The other sections stay open as planning readings.\n\n",
+  "cuts": [
+   2
+  ],
+  "note": "LOC 75: new paragraph after the 'Only a named human' paragraph"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| M l.106; FR l.154, l.188, l.238, l.261, JF-15 d; RDR-10, RDR-21 pt 11 b |",
+  "newText": "| M l.106; FR l.154, l.188, l.238, l.261; RDR-10 |",
+  "cuts": [
+   14
+  ],
+  "note": "LOC 76: location cell only"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "- `auto-2026-12-11/ki-research-data/sv-skapa-samla-in-och-lagra-forskningsdata.html` — SHA-256 `1127d62e6fd7554bdc30d11ade0a4e65f35140895d229418606173d909ec00f9`\n\n| Location |",
+  "newText": "- `auto-2026-12-11/ki-research-data/sv-skapa-samla-in-och-lagra-forskningsdata.html` — SHA-256 `1127d62e6fd7554bdc30d11ade0a4e65f35140895d229418606173d909ec00f9`\n- `auto-2026-12-11/ki-research-data/sv-servrar-och-lagring.html` — SHA-256 `a3a989c59cb641f39ee844230ffae3735dc18828ee1b5a9a58c57bb9288c9d81` (filed later on 2026-12-11)\n- `auto-2026-12-11/ki-research-data/en-servers-and-storage.html` — SHA-256 `3311cbf5561d50b8cb7513fa2ca9ee5814af27ba8262bdafb3b7939f08b72a93` (filed later on 2026-12-11)\n\n| Location |",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: the two page files added to the SRC-GUIDE-28 primary-text list"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "points to further server solutions on a page not on file; it is not shown to be KI's list of approved systems |",
+  "newText": "points to further server solutions on the page \"Servrar och lagring\"; neither page is shown to be KI's list of approved systems |",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: 'What the plan says' cell of the same row follows the corrected plan text"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| supports (the page \"Servrar och lagring\" is not on file; Q-04) |",
+  "newText": "| supports (the page \"Servrar och lagring\" is now on file, see the next row; it is ITA's service catalogue, not a list of approved systems; Q-04) |\n| M SRC-GUIDE-28; RO §5.1; G0 PU-02 | The page \"Servrar och lagring\" is the IT department's (ITA) service catalogue, not a list of systems approved for research data; a PaaS virtual server is backed up by daily snapshots kept 30 days; ITA does not install, run or support applications: the orderer is responsible for them, updates included, and for meeting KI's IT-security rules; the server is administered only from the KI network or VPN, and an external party needs a support consultant account; colocation does not cover rack space for storing research data; S3 storage has versioning and mirroring between two data halls, and the page mentions no object lock | Page \"Servrar och lagring\" (updated 2026-12-08): introduction; Virtuell server PaaS (Detta ingår i tjänsten; Viktigt att veta om tjänsten); Villkor för Colocation 3.6; S3-lagring (Viktigt att veta om tjänsten). English page \"Servers and storage\" (updated 2026-12-08), same content | På den här sidan kan du läsa mer om IT-avdelningens olika tjänster för servrar och lagring, dess olika användningsområden och kostnader. / Backup av virtuella servern ingår och sker med snapshots. Backupen sker en gång per dygn och sparas i 30 dagar. / I beställarens ansvar ingår att uppfylla KI:s och IT-avdelningens policies/regler/riktlinjer för IT-säkerhet. / Applikationsinstallation, drift eller support sköts inte av IT-avdelningen. Beställaren ansvarar för alla tjänster och applikationer som installeras på servern, inklusive uppdatering av dessa. / Administration av servern måste ske från KI-nätverk eller via VPN. Externa parter som behöver administrera servern behöver beställa ett supportkonsultkonto. / 3.6 Tjänsten omfattar inte plats i serverrack för lagring av forskardata. För detta ska centrala lagringstjänster utnyttjas. / Du kan aktivera versionshantering där varje version skapar en ny kopia av filen. Du betalar då för det lagringsutrymme kopiorna kräver. / Lagringen i S3 har geografisk redundans, genom spegling mellan två datahallar. | supports (a service catalogue: the page describes ITA's services, their uses and costs, and does not call itself a list of systems approved for research data; the PaaS backup, operation and administration facts are as stated; for S3 the page names versioning and mirroring and says nothing about object lock; whether a processor-hosted study system can be approved for research data, and by whom at KI, stays for KI's authorised representative, Q-04) |",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: verdict cell updated and a new row for the page itself directly after; sign-off fields untouched"
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| 2026-12-11 | 0.7 | KI re-base review (consistency review of the re-base). New rows: arkivlagen 15 § (SRC-LAW-05); LEK 7 kap. 19–20 §§ (SRC-LAW-12, letter A question 12); HSL 2 kap. 3 § (SRC-LAW-21); RA-FS 1999:1 inledning and RA-FS 1991:1 6 kap. 1, 3 and 7 §§ with the file added (SRC-LAW-25); the gallring rows that cite no föreskrift (SRC-LAW-29); patientskadelagen 3 § and the vårdgivare definition (SRC-LAW-32); \"Lagra och dela filer\" as a description of common storage forms (SRC-GUIDE-28); SPS 2025 pts 1.2, 2.1, 2.3, 4.1, 5.4 and the samlingsförsäkring and enskild försäkring page (SRC-GUIDE-30); the plan's §14 B citation (SRC-GUIDE-25). Corrected: RA-FS 2009:1 3 kap. 3 § quoted from the printed RA-FS 2026:3; 4 kap. 13 § andra stycket quoted; the RA-FS 2021:6 technical-requirements condition; the DHP starting point and the CLAUDE.md location (owner direction 2026-12-11); SRC-GUIDE-24 §6.2 rows partially (the requirement is in §5, SRC-GUIDE-27 and SRC-GUIDE-28); Anvisningar 2.1 and 2.3 results left to KI; 46elks's DPA condition and translation clause. New sections SRC-APP-28 and SRC-APP-29 (INT) quote the Afa agreement and general terms. No status changed to VER; every sign-off field left blank. Binds to matrix v0.12. |\n",
+  "newText": "| 2026-12-11 | 0.7 | KI re-base review (consistency review of the re-base). New rows: arkivlagen 15 § (SRC-LAW-05); LEK 7 kap. 19–20 §§ (SRC-LAW-12, letter A question 12); HSL 2 kap. 3 § (SRC-LAW-21); RA-FS 1999:1 inledning and RA-FS 1991:1 6 kap. 1, 3 and 7 §§ with the file added (SRC-LAW-25); the gallring rows that cite no föreskrift (SRC-LAW-29); patientskadelagen 3 § and the vårdgivare definition (SRC-LAW-32); \"Lagra och dela filer\" as a description of common storage forms (SRC-GUIDE-28); SPS 2025 pts 1.2, 2.1, 2.3, 4.1, 5.4 and the samlingsförsäkring and enskild försäkring page (SRC-GUIDE-30); the plan's §14 B citation (SRC-GUIDE-25). Corrected: RA-FS 2009:1 3 kap. 3 § quoted from the printed RA-FS 2026:3; 4 kap. 13 § andra stycket quoted; the RA-FS 2021:6 technical-requirements condition; the DHP starting point and the CLAUDE.md location (owner direction 2026-12-11); SRC-GUIDE-24 §6.2 rows partially (the requirement is in §5, SRC-GUIDE-27 and SRC-GUIDE-28); Anvisningar 2.1 and 2.3 results left to KI; 46elks's DPA condition and translation clause. New sections SRC-APP-28 and SRC-APP-29 (INT) quote the Afa agreement and general terms. No status changed to VER; every sign-off field left blank. Binds to matrix v0.12. |\n| 2026-12-11 | 0.8 | Design simplification cuts 2, 14 and 49 applied (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). §1: only the sources load-bearing at a gate need a completed sign-off before that gate, the other sections stay open as planning readings (cut 2). SRC-LAW-17: the OSL 10 kap. 15 a § and 27 § row no longer lists JF-15 d and RDR-21 pt 11 (b) among its locations (cut 14). Binds-to line dropped; in-document versions end at the G0 baseline tag (cut 49); §3 header names matrix v0.13. L-14: KI's page \"Servrar och lagring\" (updated 2026-12-08; English \"Servers and storage\", same date) is on file (`auto-2026-12-11/ki-research-data/`, SHA-256 checked); SRC-GUIDE-28 lists both files and gets a row quoting the page (ITA's service catalogue, not a list of approved systems; PaaS backup, operation and administration; colocation; S3 versioning and mirroring, no object lock mentioned), each quote re-checked against the saved HTML, and the \"Lagra och dela filer\" row no longer says the page is missing. No status changed; every sign-off field left blank; no source verified by a human. |\n",
+  "cuts": [
+   2,
+   14,
+   49,
+   "L-14"
+  ],
+  "note": "History row v0.8 (owns history)"
+ }
+]

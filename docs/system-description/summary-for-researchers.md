@@ -1,6 +1,6 @@
 # The study system for SMS support for recovery and sleep
 
-**Version:** 0.1 (draft)
+**Version:** 0.2 (draft)
 **Date:** 2026-12-11
 **Purpose:** A short description of the study system for researchers. The governing texts are [the intended-purpose statement](../intended-purpose-statement.md) and [the implementation plan](../implementation-plan.md). Where they differ from this summary, they apply.
 
@@ -32,7 +32,7 @@ Staff work in a secure website. Each person has a personal account with two-step
 - **Feedback.** Clinicians read each participant's answers and messages as they were given, and write the feedback. A message goes out only when a named clinician clicks send.
 - **Incoming messages.** Every reply, STOPP included, lands in a review list, oldest first, so a person sees each one.
 - **Eligibility.** A clinician or the PI decides who can take part. The system does not. If the protocol uses a cut-off, the person assessing eligibility may see a plain total, with no label.
-- **Randomisation.** Allocation follows a list prepared in advance by an independent statistician. No staff member can see the next allocation or change one.
+- **Randomisation.** Allocation follows a list prepared in advance by an independent person, the list generator. No staff member can see the next allocation or change one.
 - **Follow-up.** Coordinators see who has not yet answered a questionnaire and confirm the reminders the protocol sets, under the same rules in both groups.
 - **Data for analysis.** Data are exported in pseudonymised form with a codebook. An export that reveals group allocation or identity needs a second person's approval.
 
@@ -62,3 +62,4 @@ The system runs on servers in Sweden. Data are encrypted and backed up with a se
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-11 | 0.1 | First version, written for nontechnical researchers and checked against the plan and the intended-purpose statement. |
+| 2026-12-11 | 0.2 | Design simplification cut 13 (owner direction 2026-12-11, decisions 1–4, "Approve all 77"): the allocation list is prepared by an independent person, the list generator, instead of an independent statistician. |

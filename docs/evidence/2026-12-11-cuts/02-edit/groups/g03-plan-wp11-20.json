@@ -1,0 +1,1555 @@
+{
+ "group": "g03-plan-wp11-20",
+ "files": [
+  "docs/implementation-plan.md"
+ ],
+ "fileOwnership": {
+  "docs/implementation-plan.md": {
+   "ownsHeader": false,
+   "ownsHistory": false,
+   "versionMap": [
+    "0.11",
+    "0.12"
+   ],
+   "historyCuts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    46,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    68,
+    69,
+    70,
+    71,
+    72,
+    74,
+    75,
+    76
+   ]
+  }
+ },
+ "versionMap": {
+  "docs/implementation-plan.md": [
+   "0.11",
+   "0.12"
+  ],
+  "docs/traceability-matrix.md": [
+   "0.12",
+   "0.13"
+  ],
+  "docs/regulatory-decision-records.md": [
+   "0.11",
+   "0.12"
+  ],
+  "docs/verification/source-verification-checklist.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/governance/g0-beslutsunderlag.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/governance/frågor-till-juridisk-bedömning.md": [
+   "0.6",
+   "0.7"
+  ],
+  "docs/governance/frågor-till-KI-arkivansvarig.md": [
+   "0.2",
+   "0.3"
+  ],
+  "docs/correspondence/utkast-2026-12-10.md": [
+   "0.5",
+   "0.6"
+  ],
+  "docs/regulatory/sponsor-mdr-kvalificering-mall.md": [
+   "0.4",
+   "0.5"
+  ],
+  "docs/system-description/v1.0-utkast.md": [
+   "0.5",
+   "0.6"
+  ],
+  "docs/system-description/summary-for-researchers.md": [
+   "0.1",
+   "0.2 (only if the file has a history table; otherwise leave the header)"
+  ],
+  "docs/intended-purpose-statement.md": [
+   "0.6",
+   "0.7 (Binds-to and history row only)"
+  ],
+  "docs/governance/roller-och-dataflöden.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/adr/2026-12-10-study-system-architecture.md": [
+   "1.5",
+   "1.6"
+  ],
+  "docs/claude-code-playbook.md": [
+   "0.9",
+   "0.10"
+  ],
+  "docs/regulatory/design-basis-register.md": [
+   "0.3",
+   "0.4 (DRAFT: 27 entries, all proposed)"
+  ],
+  "docs/regulatory/design-basis-method.md": [
+   "0.4",
+   "0.5 (Binds-to only; no wording change, so the owner adoption of v0.4 on 2026-12-11 covers it)"
+  ]
+ },
+ "dbrMap": {
+  "A10": "DBR-001",
+  "A15": "DBR-002",
+  "A26": "DBR-003",
+  "A29": "DBR-004",
+  "A30": "DBR-005",
+  "B1": "DBR-006",
+  "B8": "DBR-007",
+  "B12": "DBR-008",
+  "B20": "DBR-009",
+  "B23": "DBR-010",
+  "B25": "DBR-011",
+  "B26": "DBR-012",
+  "B27a": "DBR-013",
+  "B27b": "DBR-014",
+  "C16": "DBR-015",
+  "C18": "DBR-016",
+  "D9": "DBR-017",
+  "F1": "DBR-018",
+  "F2": "DBR-019",
+  "F4": "DBR-020",
+  "F5": "DBR-021",
+  "F6": "DBR-022",
+  "F8": "DBR-023",
+  "MD1": "DBR-024",
+  "MD2": "DBR-025",
+  "MD7": "DBR-026",
+  "MD8": "DBR-027"
+ },
+ "locations": [
+  {
+   "i": 0,
+   "cut": 55,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP11-T02",
+   "anchor": "Optional frozen phrase bank, inserted by hand.",
+   "change": "Replace with \"No phrase insertion: clinicians copy by hand from the release's frozen phrase bank (DBR-023). The earlier-feedback list (raw bodies, newest first, no counts; `study_clinician` and `pi` only) is built only after intended-purpose-statement §3 covers it, by its issuer with the PI (tripwire T19; REQ-MDR-004); until then the composer shows no earlier feedback.\""
+  },
+  {
+   "i": 1,
+   "cut": 54,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP12-T01",
+   "anchor": "- [ ] **T01 (M1 slice, 2027-03-24, with a minimal list view).** Review items created in the same transaction as each source event",
+   "change": "Append at the end of this task: \" No per-course-week checklist item (RDR-10 pt 1; DBR-026). A worker check compares the protocol feedback calendar with the clinicians' sends and records each missed slot as a `missed_feedback_slot` deviation with `detected_by` system, independent of responses. The T0 assessment item closes from the eligibility screen only through an explicit mark-reviewed by a holder of the review capability (audit row). Tests: no checklist-week item is ever created; a slot with no send yields exactly one deviation.\""
+  },
+  {
+   "i": 2,
+   "cut": 54,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP12-T03",
+   "anchor": "- [ ] **T03.** `safety_queue_sla` monitor: counts only. Checklist weeks are excluded from the SLA.",
+   "change": "Replace with \"- [ ] **T03.** `safety_queue_sla` monitor: counts only.\""
+  },
+  {
+   "i": 3,
+   "cut": 57,
+   "disp": "hold-archive-check",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP12-T06",
+   "anchor": "and append-only `ops.deviation_assessment` rows for the PI's classification (REQ-DEV-001…003).",
+   "change": "Keep the task; append the note: \" (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)\""
+  },
+  {
+   "i": 4,
+   "cut": 29,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP12, Human",
+   "anchor": "- The safety SOP.",
+   "change": "Replace with \"- The clinician handbook (safety SOP, REQ-SAF-009).\""
+  },
+  {
+   "i": 5,
+   "cut": 38,
+   "disp": "apply-partly",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP13-T03",
+   "anchor": "- [ ] **T03.** Only if the protocol cut-off exists and the PI wants a displayed sum (Q-07):",
+   "change": "Replace with \"- [ ] **T03.** Only if the PI decides by G2 that a displayed sum is needed (Q-07; recommended default for ISI-only cut-offs: not built, with the hand sum and the independent second hand sum in the enrolment SOP, WP19-T10):\"; the rest of the task is unchanged."
+  },
+  {
+   "i": 6,
+   "cut": 9,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP13-T04",
+   "anchor": "the coordinator confirms the number before each window;",
+   "change": "Replace with \"the coordinator confirms the number per REQ-ASM-006 (pilot: before T1; RCT T2–T4: the control fixed in rct-1.0 at G4, recommended the birth-year check of T06 with confirmation on signal; RCT T1: confirmed unless KI's authorised representative decides otherwise in the DPIA; T4: at the contact attempt);\"."
+  },
+  {
+   "i": 7,
+   "cut": 39,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP13-T06",
+   "anchor": "- [ ] **T06.** If Q-10 adopts it: a birth-year identity check on T2–T4 start pages through a `pub_*` function against the salted hash written when the prospect was recorded.",
+   "change": "Replace the anchor with: ⟪- [ ] **T06.** If Q-10 adopts it (PI, by G4): a birth-year identity check on RCT T2–T4 start pages, built for rct-1.0, through a `pub_*` function against a salted hash derived from the encrypted date of birth. Not in pilot-1.0, which has T0 and T1 only, unless the pilot protocol adds T2–T4 under Q-12(2) at G2.⟫"
+  },
+  {
+   "i": 8,
+   "cut": 6,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP14-T05",
+   "anchor": "monthly and at each lock, delivered to the randomisation statistician only",
+   "change": "Replace with \"at the event points of REQ-RND-006 (after the first ≈20 RCT allocations; after any deploy or CHG during enrolment that touches allocation, eligibility or strata; at ≈80 allocations; at the T1 and final locks), delivered to the randomisation statistician only\"."
+  },
+  {
+   "i": 9,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP14-T05",
+   "anchor": "delivered to the randomisation statistician only; it includes days from baseline_complete to allocation by arm.",
+   "change": "Replace \"the randomisation statistician\" with \"the list generator\"; the rest stays. Note: cut 6 rewrites \"monthly and at each lock\" earlier in the same task. Apply both."
+  },
+  {
+   "i": 10,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP14 Human",
+   "anchor": "- Generating the sequence (randomisation statistician).",
+   "change": "- Generating the sequence (the list generator, Q-11; a research-group member outside enrolment, eligibility, feedback, follow-up and analysis, or KTA supplying a list file only)."
+  },
+  {
+   "i": 11,
+   "cut": 23,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP15-T00",
+   "anchor": "(cancels `scheduled`/`claimed` rows, revokes tokens)",
+   "change": "Replace with \"(cancels `scheduled` rows, revokes tokens)\"."
+  },
+  {
+   "i": 12,
+   "cut": 23,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP15-T01",
+   "anchor": "locks the participant's outbox rows FOR UPDATE (no SKIP LOCKED) so it serialises with dispatch step B; cancels `scheduled` and `claimed` rows;",
+   "change": "Replace with \"locks the participant's outbox rows FOR UPDATE so it serialises with dispatch step B; cancels `scheduled` rows;\"."
+  },
+  {
+   "i": 13,
+   "cut": 50,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP15-T03",
+   "anchor": "multi-match → pause all matched participants, list for staff (phone-hash metadata only), `leave_study` only after a staff call (REQ-WDR-009);",
+   "change": "Replace with \"matched against non-withdrawn participants only, at most one per number (partial UNIQUE index on `identity.participant.phone_hmac`, also enforced on a phone change, with a catalogue test; REQ-WDR-009); a STOPP whose number matches only withdrawn participants → no STOPP effect and no confirmation (review item as for any inbound SMS); defensive multi-match → pause all matched participants and flag the review item for a staff call, with `leave_study` only through a staff-recorded withdrawal;\"."
+  },
+  {
+   "i": 14,
+   "cut": 22,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP15-T05",
+   "anchor": "- [ ] **T05.** DSR register with a 2-working-day forwarding deadline to the controller.",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Held: cut 22 (no in-system DSR register; requests forwarded to KI's registrator) waits for the archive check in CHG-0001; this text applies until then.*⟫"
+  },
+  {
+   "i": 15,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP15-T06 studyctl erase",
+   "anchor": "runs `erasure.apply(decision_id)` on a two-person-approved decision, destroys the participant's data key, and appends an entry",
+   "change": "Replace the anchor with: ⟪runs `erasure.apply(decision_id)` on a two-person-approved decision, destroys the participant's data key (cut 7, overwrite instead of key destruction, is held for the archive check in CHG-0001; draft entry C2 (held, CHG-0001)), and appends an entry⟫"
+  },
+  {
+   "i": 16,
+   "cut": 41,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP16-T02 (timing)",
+   "anchor": "with the timepoint and the day offset from allocation; mode of administration",
+   "change": "Replace with \"with the timepoint and the day offset from that timepoint's window opening (not from allocation, so that no Q-12 anchor separates the arms); mode of administration\", the same text as REQ-DAT-004."
+  },
+  {
+   "i": 17,
+   "cut": 41,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP16-T02 (golden-file test)",
+   "anchor": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm, or if its presence or timing alone separates the arms.",
+   "change": "Replace with \"A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm.\", the same text as REQ-DAT-004."
+  },
+  {
+   "i": 18,
+   "cut": 64,
+   "disp": "hold-archive-check",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T03",
+   "anchor": "Key file as a separate two-person export, to the controller only, requested and approved through the two-person primitive.",
+   "change": "Replace the anchor with exactly: Key file as a separate two-person export, to the controller only, requested and approved through the two-person primitive. Proposed cut 64 (no separate key-file export) is held for the archive check in `changes/CHG-0001.md`."
+  },
+  {
+   "i": 19,
+   "cut": 63,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP16-T04",
+   "anchor": "- [ ] **T04.** CONSORT counter: one pure module with characterisation tests. It distinguishes discontinued intervention (pause) from withdrawal (leave_study) by channel, and records declined consent.",
+   "change": "- [ ] **T04.** CONSORT counts: one SQL view (or export query) over `study.phase_transition`, the withdrawals and the reason codes, with one characterisation test covering pause versus leave_study by channel and declined consent. Counts split by arm appear only in the process or unblinded export; any web-staff view shows only the flow before allocation and the allocation total. The data manager draws the flow diagram offline."
+  },
+  {
+   "i": 20,
+   "cut": 42,
+   "disp": "hold-archive-check",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T05",
+   "anchor": "lock dumps are processor-side evidence only.",
+   "change": "Replace the anchor with exactly: lock dumps are processor-side evidence only (proposed cut 42, no dumps, is held for the archive check in `changes/CHG-0001.md`)."
+  },
+  {
+   "i": 21,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP16-T06 retention apply",
+   "anchor": "a catalogue test proves that only `retention.apply` and `erasure.apply`, as owner, can change `dek_wrapped`, and only with a non-null gallring reference.",
+   "change": "Keep the anchor and insert directly after it: ⟪ (Under cut 7, held for the archive check in CHG-0001, this test becomes a completeness test that every column holding participant-linked personal data is in the participant-scoped overwrite map; draft entry C2 (held, CHG-0001).)⟫"
+  },
+  {
+   "i": 22,
+   "cut": 43,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T06",
+   "anchor": "unless the decision names the coded fields that remain; who executes follows Q-17(e).",
+   "change": "Replace the anchor with exactly: unless the decision names the coded fields that remain; who executes follows Q-17(e). Proposed cut 43 (`retention.apply()` driven by the retention map, run during conduct only for the types KI has decided) is held for the archive check in `changes/CHG-0001.md`."
+  },
+  {
+   "i": 23,
+   "cut": 8,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T07",
+   "anchor": "Format tests in `tests/study/archive-formats.test.ts` (veraPDF on every PDF/A, schema validation, separator and column checks)",
+   "change": "Replace the anchor with exactly: Format tests in `tests/study/archive-formats.test.ts` (veraPDF on every PDF/A, schema validation, separator and column checks; proposed cut 8, vertical-bar CSV only and fewer PDF/A documents, is held for the archive check in `changes/CHG-0001.md`)"
+  },
+  {
+   "i": 24,
+   "cut": 41,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP16-T08",
+   "anchor": "fails if any blinded-package variable is present for only one arm, or if its presence or timing separates the arms.",
+   "change": "Replace with \"fails if any blinded-package variable is present for only one arm (a presence-only assertion; blinded timing is relative to each window's opening, REQ-DAT-004).\""
+  },
+  {
+   "i": 25,
+   "cut": 69,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T09",
+   "anchor": "with no content or identity; each extract writes an audit row (REQ-DAT-014; IPS F-31).",
+   "change": "Replace the anchor with exactly: with no content or identity; each extract writes an audit row (REQ-DAT-014; IPS F-31). Proposed cut 69 (an export profile under REQ-DAT-001 instead of the `register.extract` capability) is held for the archive check in `changes/CHG-0001.md`."
+  },
+  {
+   "i": 26,
+   "cut": 8,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP16-T10",
+   "anchor": "with the approved texts as separate PDF/A files from the release rendering (REQ-DAT-016; rendering time per Q-17(d)).",
+   "change": "Replace the anchor with exactly: with the approved texts as separate PDF/A files from the release rendering (REQ-DAT-016). The renderer also has a consent-time trigger behind a default-off flag, switched on only if KI's archive requires it (Q-17(d), KA-04; owner direction 2026-12-11, OD-12); a veraPDF golden test covers both paths (DBR-015)."
+  },
+  {
+   "i": 27,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17 — Accessibility, Goal (line 1062)",
+   "anchor": "built to WCAG 2.2 AA, on every participant page.",
+   "change": "Replace with \"built to WCAG 2.2 AA, on every participant page and on the staff web (DBR-003).\""
+  },
+  {
+   "i": 28,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17 — Accessibility, Depends on (line 1063)",
+   "anchor": "- **Depends on:** WP04, WP08, WP10.",
+   "change": "Replace with \"- **Depends on:** WP04, WP06, WP08, WP10.\" The staff web is built in WP06."
+  },
+  {
+   "i": 29,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17-T01 (line 1068)",
+   "anchor": "- [ ] **T01.** axe checks with the `wcag22aa` rule set in Playwright CI over all participant routes and states.",
+   "change": "Replace with: \"- [ ] **T01.** axe checks with the `wcag22aa` rule set in Playwright CI over all participant routes and states and every staff route × role (DBR-003). A CI diff of rendered output flags the pages that need the manual check at each production deployment (DBR-005).\""
+  },
+  {
+   "i": 30,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17-T02, last sentence (line 1069)",
+   "anchor": "The manual checklist covers the six success criteria new in WCAG 2.2.",
+   "change": "Replace with: \"The manual checklist covers the six success criteria new in WCAG 2.2, including 3.3.8 on the staff login and TOTP fields (paste allowed), and one desktop screen reader is used for the staff routes (DBR-003).\"\n\nThe BankID sentence before it is left to entry A28's cluster."
+  },
+  {
+   "i": 31,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17-T03 (line 1070)",
+   "anchor": "- [ ] **T03.** Draft the accessibility statement for the controller to publish. It names Digitaliseringsmyndigheten as the supervisory authority from 2027-01-01 and links to its procedure.",
+   "change": "Replace with: \"- [ ] **T03.** Draft two accessibility statements for the controller to publish, from Digg's template or KI's own: one for the participant hosts and one for the staff web, readable without login (DBR-003). Each names Digitaliseringsmyndigheten as the supervisory authority from 2027-01-01, links to its procedure and to KI's existing feedback function (no form is built on the study hosts), and states the evaluation method, egen granskning (DBR-004). The build stamps two dates from the release record: \\\"senast uppdaterad\\\", set by each production deployment's review (the blocking axe run plus a manual check of the pages the T01 diff flags), and \\\"bedömning utförd\\\", the date of the last T04 own review (DBR-005). Each re-dated statement is a published change that REQ-OPS-013 captures as written.\"\n\nCut 28 inserts T04 directly after this line."
+  },
+  {
+   "i": 32,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17 — Accessibility: Acceptance line (line 1072) and new task T04",
+   "anchor": "**Acceptance:** axe green on every participant route and state in CI; manual device checks recorded for a human; statement draft ready for the controller.",
+   "change": "Two steps.\n\n1. Insert a new last task directly after T03, with no blank line between T03 and T04 (the blank line before Acceptance stays):\n\n\"- [ ] **T04.** Own accessibility review (egen granskning; DBR-004) on staging with synthetic data, before G3, at the rct-1.0 OQ and then once a year until G7 (WP20-T01). The sample covers every participant route and state (consent with its ticks and the youth insert, each instrument layout, the checklist, goal choice, the send-time page if it exists, the feedback read page, withdrawal and receipt, the statement and notice pages) and every staff route × role (DBR-003). The T01 axe job and the T02 manual checklist run over the sample. The method, the date and the deficiencies found are recorded in `validation/a11y-manual.md` and signed by a reviewer who did not build the pages (the role is recorded; the signed original is kept by KI). The review date is the statements' \\\"bedömning utförd\\\" (DBR-005). An external review is bought only if KI's policy requires one, after a complaint, or on a supervisory request (Q-22).\"\n\n2. Replace the Acceptance line with: \"**Acceptance:** axe green on every participant route and state and every staff route × role in CI; manual device checks and the signed own review recorded; participant and staff-web statement drafts, with both dates, ready for the controller.\""
+  },
+  {
+   "i": 33,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17 — Accessibility, Human list (line 1077)",
+   "anchor": "- The external audit.",
+   "change": "Replace with \"- Signing the own review (T04), by a reviewer who did not build the pages.\""
+  },
+  {
+   "i": 34,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP17 — Accessibility, Human list (line 1078)",
+   "anchor": "- Publishing the statement.",
+   "change": "Replace with \"- Publishing the statements (participant hosts and staff web).\""
+  },
+  {
+   "i": 35,
+   "cut": 32,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T01",
+   "anchor": "- [ ] **T01.** `docs/validation/validation-plan.md`: OQ scripts per journey; the pilot as performance qualification of pilot paths only; RCT-only paths (`alloc.assign`, allocation notice, wait-list and crossover plans, T2–T4 windows, interest page) qualified by the staging OQ, time-travel and T08 before G5;",
+   "change": "Replace this part of T01, up to and including \"before G5;\", with:\n\n\"- [ ] **T01.** `docs/validation/validation-plan.md`, five pages or fewer and risk-based (ICH E6(R3) cited only as a voluntary benchmark, with no GCP claim, W-26; whether KI's routines apply GCP or monitoring is the PI's answer, H25, default no): (1) about ten trial-critical functions ranked by risk, each with one OQ/UAT step: at-most-once dispatch and quiet hours; withdrawal stops sends; allocation concealment (REQ-RND-005); token security; the export and the blinded package; the audit chain; the ethics and registry gate (REQ-GOV-001, -005); consent capture (per-scope ledger, `ageOn()` and the maturity record for 16–17-year-olds); the deployed content hash matches the approved texts; review-queue completeness (every inbound SMS and STOPP); (2) the CI suites, with their REQ IDs, as evidence; (3) the WP18 test runs: the soak and load runs (T02, T04) and the time-travel run (REQ-SCH-015); (4) two UATs walked by the research coordinator and a study clinician, not the developer: the pilot UAT before G3, and the RCT UAT on staging before G5, which is also the staging OQ of the RCT-only paths (`alloc.assign`, allocation notice, wait-list and crossover plans, T2–T4 windows, interest page) and T08; (5) the pilot as evidence for the pilot paths only. No per-journey IQ/OQ/PQ protocols;\"\n\nKeep the rest of T01: the acceptance criteria and the REQ-DOC-008 section."
+  },
+  {
+   "i": 36,
+   "cut": 35,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T01 validation plan (RCT-only paths)",
+   "anchor": "T2–T4 windows, interest page)",
+   "change": "Replace the anchor with: ⟪T2–T4 windows, interest form if built)⟫"
+  },
+  {
+   "i": 37,
+   "cut": 59,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP18 task T02",
+   "anchor": "- [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock, the worker killed mid-send, both DST dates. Zero duplicates and zero unexplained misses.",
+   "change": "Replace with: \"- [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock, the worker killed mid-send, both DST dates, plus load steps: 160 sends/min against the fake provider, a webhook burst and 80 concurrent pages. Zero duplicates and zero unexplained misses. Run before G3 and again before G5; the report is the G5 load evidence (REQ-OPS-007).\""
+  },
+  {
+   "i": 38,
+   "cut": 15,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP18 task T03",
+   "anchor": "- [ ] **T03.** Threat model and OWASP ZAP baseline before G3. External pen test before G3 (pilot surface) and G5 (full).",
+   "change": "Replace with: \"- [ ] **T03.** Threat model, OWASP ZAP baseline and an authenticated ZAP scan on staging, and a configuration review against MCFFS 2026:11 4 kap. 27 § points 1–3, before G3 (REQ-SEC-010). One external pen test before G3 on the pilot surface: token pages, consent, feedback read, both 46elks webhooks, staff login with MFA, the review queue and the studyctl host access; high findings closed before G3 (REQ-SEC-009). Before G5, an internal delta review of the RCT additions: unauthenticated and authenticated ZAP, plus one human review of the interest page, allocation and crossover routes; high findings closed before G5. A scheduled monthly re-test job on staging from G3 to G7 (ZAP baseline and authenticated scan, Trivy image scan, dependency audit, patch level and configuration), with a checklist the operator follows for the production-host checks, never a Claude Code session (T16); findings go to the patch log, a critical one to the incident runbook; the G6 snapshot records a granskning (REQ-SEC-010; DBR-016).\""
+  },
+  {
+   "i": 39,
+   "cut": 59,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP18 task T04",
+   "anchor": "- [ ] **T04.** Load test before G5: 160 sends/min, webhook burst, 80 concurrent pages.",
+   "change": "Replace with: \"- **T04.** *Folded into T02 2026-12-11 (owner direction; cut 59 of the design simplification analysis): the load steps run in the soak script, and G5 cites the soak report.*\""
+  },
+  {
+   "i": 40,
+   "cut": 27,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T05",
+   "anchor": "- [ ] **T05.** Release notes generated from CHG records, with CONSORT-EHEALTH change notes. Signed tags. `/version`.",
+   "change": "- [ ] **T05.** `CHANGELOG.md` updated in every PR, each entry marked \"Deltagarpåverkan: ja/nej\" and, for a Kritisk-Studie change, citing its CHG; the tagged section is the release note. From G2 it holds one hand-kept table \"Ändringar efter studiestart\" (date, release or tag, CHG id, cohort affected, reason, ändringsansökan reference): the CONSORT item-10 change log and the CONSORT-EHEALTH 3b-i and 5-iii change notes (REQ-DOC-007), checked against the CHG list at G6 and G7. No generator. Signed tags. `/version`."
+  },
+  {
+   "i": 41,
+   "cut": 27,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T07 (first sentence)",
+   "anchor": "- [ ] **T07.** Generate the ported-module provenance table for the system description from plan §10.1.",
+   "change": "- [ ] **T07.** Keep the ported-module provenance table (about ten rows, from plan §10.1) by hand in the system description §3.2, and check it against the tagged build at each release tag; no generator.\n\nKeep the following sentence (\"For each module: …\") unchanged."
+  },
+  {
+   "i": 42,
+   "cut": 32,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T08 opening",
+   "anchor": "- [ ] **T08.** End-to-end staging walkthrough of the RCT journey on the post-upgrade build",
+   "change": "- [ ] **T08.** The RCT UAT (T01 item 4), walked by the research coordinator and a study clinician: an end-to-end staging walkthrough of the RCT journey on the post-upgrade build"
+  },
+  {
+   "i": 43,
+   "cut": 35,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T08 staging walkthrough",
+   "anchor": "with staff test phones: interest page, call, consent,",
+   "change": "Replace the anchor with: ⟪with staff test phones: interest form (if built) or study information page, call, consent,⟫"
+  },
+  {
+   "i": 44,
+   "cut": 33,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18-T08",
+   "anchor": "T1–T4 windows on a time-shifted clock",
+   "change": "Replace with \"T1–T4 windows on backdated synthetic seeds\"."
+  },
+  {
+   "i": 45,
+   "cut": 59,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP18 Acceptance",
+   "anchor": "**Acceptance:** validation plan drafted; soak, chaos and load scripts green on staging; release notes generated from CHG records; provenance table generated.",
+   "change": "Replace with: \"**Acceptance:** validation plan drafted; soak (with its load steps) and chaos scripts green on staging; the monthly security re-test job green on staging (T03); release notes generated from CHG records; provenance table generated.\" This location also carries cut 15's re-test job."
+  },
+  {
+   "i": 46,
+   "cut": 32,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18 Acceptance (validation-plan part)",
+   "anchor": "**Acceptance:** validation plan drafted;",
+   "change": "**Acceptance:** validation plan (five pages or fewer) signed by the PI; pilot and RCT UATs walked by staff and signed;"
+  },
+  {
+   "i": 47,
+   "cut": 27,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18 Acceptance (release-note and provenance part)",
+   "anchor": "release notes generated from CHG records; provenance table generated.",
+   "change": "CHANGELOG section per tag, with the \"Ändringar efter studiestart\" table from G2; provenance table checked at each tag."
+  },
+  {
+   "i": 48,
+   "cut": 32,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP18 Human",
+   "anchor": "- UAT sign-off.",
+   "change": "- UAT walks by the research coordinator and a study clinician, and their sign-off; the PI signs the validation plan."
+  },
+  {
+   "i": 49,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T01",
+   "anchor": "- [ ] **T01 (human, G0–G2).** Verify every EXT source cited in the system description against the primary text, and set the status to VER with name and date.",
+   "change": "Replace with: \"- [ ] **T01 (human, before each gate).** A named human verifies against the primary text every source that is load-bearing at the coming gate (§6; REQ-DOC-005) and sets VER with name, role and date in traceability-matrix §2 and the checklist sign-off; the gate snapshot lists those sources, and the human who records the gate lists them under `reliesOn` in `docs/gates.json`. Other sources stay PRIM or EXT as planning readings.\""
+  },
+  {
+   "i": 50,
+   "cut": 20,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T03",
+   "anchor": "- [ ] **T03.** Sponsor MDR qualification memo template (RDR-01).",
+   "change": "Replace with \"- [ ] **T03.** Sponsor MDR qualification memo outline of about 4–6 pages (RDR-01): the six intended-purpose answers with one decided wording; one decision line per tension T-01 … T-13, with the fact of how the application's p.2 categories were chosen (DBR-024); the system functions and the content adopted by reference from intended-purpose-statement §3 and §3a and `CONTENT-DESIGN.md` (WP10-T05); one whole-intervention paragraph with the permanent caution rule; a Recital 19 paragraph; the 7-point claims check and the claims-check SOP for other written texts the project issues (DBR-025); the conclusion and the route that follows. If KI or the PI's group has its own format, it is used instead.\""
+  },
+  {
+   "i": 51,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T04",
+   "anchor": "- [ ] **T04.** System description v1.0 for the pilot application, generated from the REQ and RDR set and tagged. Records that the system is new and reuses journalsystem components (RDR-22).",
+   "change": "Append to the task: \" It carries no legal-source table: the provisions it relies on are named in the text and are verified as load-bearing sources before G2 (T01; design simplification cut 2).\""
+  },
+  {
+   "i": 52,
+   "cut": 4,
+   "disp": "apply-partly",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T05, first sentence",
+   "anchor": "- [ ] **T05.** DPA v1.3-equivalent for the study plus study annex; sub-processor list; Object Lock and erasure clause.",
+   "change": "Replace with: \"- [ ] **T05.** The study annex to KI's own personuppgiftsbiträdesavtal (PUB-avtal) template if KI requires one, otherwise the adapted Egenvård DPA v1.3; the sub-processor list adapted from journalsystem's sub-processor register; Object Lock and erasure clause. The archive clauses below go into the annex word for word as a fixed archive annex, whichever template is used (design simplification cut 4).\" (rest of T05 unchanged)."
+  },
+  {
+   "i": 53,
+   "cut": 3,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19 task T05 (DPA and study annex)",
+   "anchor": "Breach notification refers to Art. 33 as in force (W-02).",
+   "change": "Replace with: \"Breach notification refers to Art. 33 as in force (W-02). Incident clauses, mirrored in the operator agreement: the operator notifies KI's named contact of any suspected confidentiality or integrity incident and of any outage of participant pages or the send path over 1 h within the annex deadline (the shorter of 8 h and KI's own figure), counted from when a named operator sees it and at the latest at the daily morning check; the notice reference goes into the incident and outage log (REQ-OPS-014); whether it is a personal data breach, and any Art. 33 or 34 notification, stay KI's decision; repair is best effort, the next working day for outages that do not affect participant safety, with no paid on-call (DBR-014).\""
+  },
+  {
+   "i": 54,
+   "cut": 62,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19 task T05, end of the Cybersäkerhetslag sentence",
+   "anchor": "(3 kap. 3–8 §§; the audits and scans are the supervisor's powers, not the controller's) (SRC-LAW-13, EXT).",
+   "change": "Replace with: \"(3 kap. 3–8 §§; the audits and scans are the supervisor's powers, not the controller's) (SRC-LAW-13, EXT). The annex also carries a checklist that takes every requirement and allmänt råd of MCFFS 2026:11 4 kap. 1–4 §§ as annex content, with flow-down to sub-processors and an audit clause (GDPR Art. 28(3)(h)), and a supply-chain table of every supplier and software source (hosting, backup storage, 46elks, the external monitor, the alert relay, the npm registry, container base images, OS package and signature mirrors) with role, data, location, certification under MCFFS 2026:11 4 kap. 3 §, sub-suppliers, fallback and incident contact, as input to KI's own Q-27 (a) assessment (DBR-002).\""
+  },
+  {
+   "i": 55,
+   "cut": 37,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T06, controller DPIA input pack (line 1122)",
+   "anchor": "inbound text at 46elks, recruitment ads;",
+   "change": "Replace with \"inbound text at 46elks, recruitment ads; the third-party scripts on KI's pilot study-information page, as KI's communications function states them (RDR-21 pt 6);\"."
+  },
+  {
+   "i": 56,
+   "cut": 69,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T06",
+   "anchor": "46elks account controls; harms ascertainment asymmetry;",
+   "change": "Replace the anchor with exactly: 46elks account controls; harms ascertainment asymmetry; a draft section for the controller's olämplighetsprövning under OSL 10 kap. 2 a § for the IaaS host, the backup provider, 46elks and the operator assignment, filled from the eSam checklist (SRC-GUIDE-13, EXT; RDR-21 pt 3), for KI's authorised representative to complete or replace (preliminary at G0, signed with the DPIA by G3);"
+  },
+  {
+   "i": 57,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T06 DPIA input pack (exclusion route)",
+   "anchor": "otherwise (a) self-declaration in the RCT screening call or (b) a one-bit query answered by the pilot instance under a written inter-controller arrangement;",
+   "change": "Replace the anchor with: ⟪otherwise self-declaration in the RCT screening call, with no data transfer (DBR-007);⟫"
+  },
+  {
+   "i": 58,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T06 DPIA input pack (crypto-shredding item)",
+   "anchor": "crypto-shredding and the holders of the KEK and backup key (SRC-GUIDE-19, EXT; W-05);",
+   "change": "Replace the anchor with: ⟪crypto-shredding and the holders of the KEK and backup key (SRC-GUIDE-19, EXT; W-05; cut 7, overwrite erasure under a single KEK, is held for the archive check in CHG-0001, draft entry C2 (held, CHG-0001));⟫"
+  },
+  {
+   "i": 59,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07 (registeranmälan answers)",
+   "anchor": "including the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02; for option (b), the inter-controller arrangement and its OSL ground).",
+   "change": "Replace the anchor with: ⟪including the pilot↔RCT exclusion route under RDR-21 pt 11 (Q-02): the phone-hash lookup on the shared instance, or self-declaration if the controllers differ.⟫"
+  },
+  {
+   "i": 60,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07 (notices)",
+   "anchor": "Adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89), naming KI as controller",
+   "change": "Replace the anchor with: ⟪One participant privacy-notice page (6(1)(e) + 9(2)(j) + 89) at a 15–17 reading level, linked from the information text and hashed at consent, naming KI as controller (DBR-006)⟫"
+  },
+  {
+   "i": 61,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07 (disclosure rules)",
+   "anchor": "The adult and youth information texts state the disclosure rules of RDR-10 pt 5, as listed in T06:",
+   "change": "Replace the anchor with: ⟪The information text and its under-18 section state the disclosure rules of RDR-10 pt 5, as listed in T06:⟫"
+  },
+  {
+   "i": 62,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07 (pilot text sentence)",
+   "anchor": "If option (b) is chosen, the pilot information and consent text states that the hashed number will be checked to exclude the participant from the later RCT.",
+   "change": "Replace the anchor with: ⟪The pilot information and consent text carries a [PLATSHÅLLARE] sentence for the PI that the hashed number is checked at later enrolment to exclude pilot participants from the RCT and to keep one number per participant (DBR-008).⟫"
+  },
+  {
+   "i": 63,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07 (erasure sentence; four clauses)",
+   "anchor": "Once JF-06 (e) is answered, they add one layered sentence that erasure requests are assessed case by case.",
+   "change": "Replace the anchor with: ⟪The notice template carries four clauses, each drafted as a [PLATSHÅLLARE] for the PI: both bases (the ethics approval and KI's Art. 6(3) provision); that erasure requests are assessed case by case; that restriction of processing can be requested and is assessed per request; and that copies in protected backups are deleted at the latest when the lock period ends (Q-17(a)). A template element test checks all four against the EPM stödmall paragraph (DBR-010).⟫"
+  },
+  {
+   "i": 64,
+   "cut": 37,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T07, last sentences (line 1123)",
+   "anchor": "Whether either group falls under the statute's second limb is for JF-05 j. Checked at G2 (draft texts) and G3 (published texts).",
+   "change": "Replace with: \"Whether either group falls under the statute's second limb is for JF-05 j. The pilot study-information page text (information summary, contact routes, links to the privacy notice and the accessibility statement) is drafted for KI to publish on its own website, or on the recruitment host if KI cannot, and goes into the G2 pilot application (RDR-21 pt 6). Checked at G2 (draft texts) and G3 (published texts).\"\n\nIf cut 10 or cut 74 rewrites WP19-T07, carry this sentence into its text."
+  },
+  {
+   "i": 65,
+   "cut": 16,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T08 (whole task)",
+   "anchor": "- [ ] **T08.** Research statute section, `regelverk-forskning.md`:",
+   "change": "Replace the whole T08 bullet (from this anchor through its last sentence \"it records that no 6 a § exemption is claimed (W-09).\") with: \"- **T08.** *Withdrawn 2026-12-11 (design simplification cut 16): the statute compendium `regelverk-forskning.md` is not written, because no gate, requirement or reviewer uses it. Its sources stay in the source register (traceability-matrix §2.2) and the checklist. Its two conclusions are recorded where they are used: no 6 a § exemption is claimed (§2; system descriptions v1.0 and v2.0, T04 and T12; W-09), and KI's Art. 6(3) basis is högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20; §4 pt 6, `study.controller.gdpr_task_basis`, RDR-12), with HSL 18 kap. 2 § (SRC-LAW-21) relied on only if a Region controller is ever named (RDR-12).*\""
+  },
+  {
+   "i": 66,
+   "cut": 4,
+   "disp": "apply-partly",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T10",
+   "anchor": "- [ ] **T10.** Safety and enrolment SOP drafts. Breach procedure with the processor → controller step within the deadline set in the DPA annex (Q-27); until set, without undue delay and at most 8 h.",
+   "change": "Append: \" The breach procedure and runbook are adapted from the journalsystem and Egenvård breach documents to KI's own incident routine and form, if KI has them (asked in the bundled e-mail to KI, G0 pack §8 a; design simplification cut 4).\""
+  },
+  {
+   "i": 67,
+   "cut": 3,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19 task T10 (safety and enrolment SOP drafts; breach procedure)",
+   "anchor": "- [ ] **T10.** Safety and enrolment SOP drafts. Breach procedure with the processor → controller step within the deadline set in the DPA annex (Q-27); until set, without undue delay and at most 8 h.",
+   "change": "Append after the anchor: \" The procedure carries the runbook triggers and timing of DBR-013 and the annex and operator-agreement clauses of DBR-014.\""
+  },
+  {
+   "i": 68,
+   "cut": 29,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP19-T10",
+   "anchor": "- [ ] **T10.** Safety and enrolment SOP drafts.",
+   "change": "Replace with \"- [ ] **T10.** Clinician handbook draft (the safety SOP, REQ-SAF-009: research emergency route, feedback rules and phrase list, review routine and SLA, deputy rota, the ground table of RDR-10 pt 5 with its data scope per ground, DBR-001, and the caller's handover in the pre-consent call) and enrolment SOP draft (with the Q-07 hand-sum steps if no sum is displayed).\" Keep the breach-procedure sentence that follows."
+  },
+  {
+   "i": 69,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T12",
+   "anchor": "- [ ] **T12.** System description v2.0 (G4), archive plan",
+   "change": "Replace with: \"- [ ] **T12.** System description v2.0 (G4; no legal-source table, as T04), archive plan\" (rest of the task unchanged)."
+  },
+  {
+   "i": 70,
+   "cut": 17,
+   "disp": "apply-partly",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T14",
+   "anchor": "- [ ] **T14.** `coi-and-ip-memo.md` (phase A): code ownership and licence, the post-project clause, the contracting chain, COI declarations, the Q-03 procurement route (Q-21).",
+   "change": "Append: \" The contracting chain and the COI declarations are due at G0; the signed licence with the post-project clause is due at G3, before the DPA is signed (design simplification cut 17).\""
+  },
+  {
+   "i": 71,
+   "cut": 8,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T15",
+   "anchor": "the answers are recorded in its §4 answer register and, for KA rows that settle a Q row, in the G0 pack §7 (human action).",
+   "change": "Replace the anchor with exactly: the answers are recorded in its §4 answer register and, for KA rows that settle a Q row, in the G0 pack §7 (human action). The design cuts held for the archive check (`changes/CHG-0001.md`) go with the list; KI's arkivansvarig answers each row there before that cut is applied (plan §13; OD-9)."
+  },
+  {
+   "i": 72,
+   "cut": 5,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP19-T17, first bullet",
+   "anchor": "  - re-check each watch-list row (traceability-matrix §2.4) by its date and before its gate, and update the row;",
+   "change": "Replace with: \"  - re-check each active watch-list row, and each conditional row whose condition holds (traceability-matrix §2.4), by its date and before its gate, and update the row; a cut row is not re-checked;\""
+  },
+  {
+   "i": 73,
+   "cut": 15,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP20 Traces line",
+   "anchor": "Contributes to: REQ-DAT-006; REQ-OPS-008; REQ-DEV-003 (PI classification rows, T05).",
+   "change": "Replace with: \"Contributes to: REQ-DAT-006; REQ-OPS-008; REQ-DEV-003 (PI classification rows, T05); REQ-SEC-010 (monthly security re-test, T01).\""
+  },
+  {
+   "i": 74,
+   "cut": 3,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP20 task T01 (first sentence)",
+   "anchor": "- [ ] **T01.** Daily dispatch check, weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record.",
+   "change": "Replace with: \"- [ ] **T01.** Daily dispatch check (a morning check of at most 5 minutes by the operator or deputy before the first slot, every day with scheduled sends, weekends and holidays included; there is no evening on-call; the check's dated evidence record is the automated daily metric with the operator's confirmation, signed off weekly in the deviation review), weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record.\" (Cut 15 adds a sentence at a separate anchor in the same task.)"
+  },
+  {
+   "i": 75,
+   "cut": 6,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T01",
+   "anchor": "Daily dispatch check, weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record. Also a monthly recruitment-rate check against 22 per month using the CONSORT counter, with a decision rule pre-specified at G4; STOPP and pause rates by phase and arm (REQ-OPS-012);",
+   "change": "Replace with: \"Daily dispatch check; one monthly conduct record holding new deviations with the PI's classification (T05), the recruitment count against 22 per month from the CONSORT counter with a decision rule pre-specified at G4 (recommended default: two months in a row below 18 → the PI contacts Afa), the monthly offline eligibility audit (T05) and the incident-log review (T08); allocation reconciliation at the event points of REQ-RND-006; STOPP and pause counts by arm from the process export, once after ≈40 RCT allocations and again at the T1 lock, for the randomisation statistician and the PI only; and quarterly logguppföljning; each with a runbook and evidence record (REQ-OPS-012);\". The logguppföljning clause that follows is unchanged."
+  },
+  {
+   "i": 76,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T01 (line 1154)",
+   "anchor": "and quarterly logguppföljning, each with a runbook and evidence record.",
+   "change": "Replace with: \"and quarterly logguppföljning, each with a runbook and evidence record. Once a year from G3 until G7, the own accessibility review of WP17-T04 is repeated and recorded (DBR-004).\"\n\nF09 puts the yearly review in the WP20 calendar. If cut 6 rewrites WP20-T01, carry this sentence into its text."
+  },
+  {
+   "i": 77,
+   "cut": 63,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T01 recruitment-rate check",
+   "anchor": "Also a monthly recruitment-rate check against 22 per month using the CONSORT counter,",
+   "change": "Replace \"using the CONSORT counter,\" with \"using the CONSORT counts view (WP16-T04),\". Note: cut 6 edits \"monthly allocation reconciliation\" earlier in the same task."
+  },
+  {
+   "i": 78,
+   "cut": 15,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP20 task T01 (last sentence)",
+   "anchor": "logguppföljning includes systematic sample checks and suspicion-triggered log controls if JF-01 finds care (REQ-OPS-009).",
+   "change": "Replace with: \"logguppföljning includes systematic sample checks and suspicion-triggered log controls if JF-01 finds care (REQ-OPS-009). From G3 to G7, the monthly security re-test of REQ-SEC-010 runs on staging, the operator runs its production-host checks (never a Claude Code session, T16), and its findings go to the patch log (DBR-016).\""
+  },
+  {
+   "i": 79,
+   "cut": 3,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP20 task T03 (summer rota)",
+   "anchor": "- [ ] **T03.** Summer operator and clinician rota (Q-23) — signed before G5 (target 2027-12-15).",
+   "change": "Replace with: \"- [ ] **T03.** Summer operator and clinician rota (Q-23), covering the daily morning dispatch check on every day with scheduled sends (no evening on-call) — signed before G5 (target 2027-12-15).\""
+  },
+  {
+   "i": 80,
+   "cut": 57,
+   "disp": "hold-archive-check",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T05",
+   "anchor": "- [ ] **T05.** Weekly deviation review with PI classification rows, and the monthly offline eligibility audit",
+   "change": "Keep the task; append the note at the end of T05 (after \"(REQ-DEV-003, REQ-DEV-004).\"): \" (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)\""
+  },
+  {
+   "i": 81,
+   "cut": 6,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T05",
+   "anchor": "Weekly deviation review with PI classification rows, and the monthly offline eligibility audit:",
+   "change": "Replace with \"PI classification rows for new deviations in the monthly conduct record (deviation kinds that concern safety go to the PI at once; breaches at once under REQ-OPS-008), and the monthly offline eligibility audit, kept monthly while enrolment is open:\"."
+  },
+  {
+   "i": 82,
+   "cut": 46,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/implementation-plan.md",
+   "where": "§11 WP20-T06",
+   "anchor": "captures go into the archive package (REQ-OPS-013; KI's dokumenthanteringsplan 4.4 \"Webbsidor: Bevaras\", SRC-LAW-29; WARC/WACZ as the strict default format until KI's arkivansvarig confirms).",
+   "change": "Replace the anchor with exactly: captures go into the archive package (REQ-OPS-013; KI's dokumenthanteringsplan 4.4 \"Webbsidor: Bevaras\", SRC-LAW-29; WARC/WACZ as the strict default format until KI's arkivansvarig confirms). Each capture records its URL, time, capture tool and version, release tag and SHA-256 in its warcinfo record and the CSV manifest, never in JSON; a CI check fails unless every WARC record header reads `WARC/1.1` (wget writes WARC/1.0). Until KI's arkivansvarig accepts WACZ (KA-03), captures are delivered as uncompressed WARC 1.1 files, because a WACZ package is a ZIP container with JSON index files (RDR-18 pt 8 (d), (e)). The participant pages are captured on the stricter reading that they are the project's web pages (DBR-017)."
+  },
+  {
+   "i": 83,
+   "cut": 6,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/implementation-plan.md",
+   "where": "WP20-T08",
+   "anchor": "Review the log in the weekly deviation review",
+   "change": "Replace with \"Review the log in the monthly conduct record\"."
+  }
+ ],
+ "overlaps": [
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 8,
+   "cutA": 6,
+   "locB": 9,
+   "cutB": 13
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 35,
+   "cutA": 32,
+   "locB": 36,
+   "cutB": 35
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 46,
+   "cutA": 32,
+   "locB": 45,
+   "cutB": 59
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 45,
+   "cutA": 59,
+   "locB": 47,
+   "cutB": 27
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 68,
+   "cutA": 29,
+   "locB": 66,
+   "cutB": 4
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 68,
+   "cutA": 29,
+   "locB": 67,
+   "cutB": 3
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 66,
+   "cutA": 4,
+   "locB": 67,
+   "cutB": 3
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 74,
+   "cutA": 3,
+   "locB": 75,
+   "cutB": 6
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 74,
+   "cutA": 3,
+   "locB": 76,
+   "cutB": 28
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 75,
+   "cutA": 6,
+   "locB": 76,
+   "cutB": 28
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 75,
+   "cutA": 6,
+   "locB": 77,
+   "cutB": 63
+  },
+  {
+   "file": "docs/implementation-plan.md",
+   "locA": 80,
+   "cutA": 57,
+   "locB": 81,
+   "cutB": 6
+  }
+ ],
+ "cuts": {
+  "2": {
+   "title": "VER only for load-bearing sources; no legal-source table in system descriptions; RDR rule 4 amended",
+   "disposition": "apply",
+   "why": "Owner direction 2026-12-11 decision 4 approves cut 2 ('Incl. sources of gate-relied entries'). It changes an internal gate rule of the plan, not a regulatory reading (F06: 'an internal rule for the owner'), so it needs no register entry; method §6 still holds ('an entry never lifts the gate rule': sources a gate-relied DBR cites are load-bearing). Run-1 synthesis §(i) 13 chose F10's rule (signed instruments, participant texts, code gates). The guard already checks only the sources listed under reliesOn in docs/gates.json, so no test change; Claude Code still never sets VER.",
+   "definition": "A gate cannot pass while it relies on a load-bearing source that no named human has verified. A source is load-bearing at a gate when a signed instrument or submitted document of that gate (roles memo, sponsor MDR memo, intended-purpose statement, system description, DPA annex, DPIA input), a participant-facing text or a code gate relies on it, or when a design-basis entry the gate relies on cites it. The gate snapshot lists these sources, and the human who records the gate in docs/gates.json lists them under reliesOn. Every other source keeps PRIM or EXT as a planning reading and blocks no gate. System descriptions v1.0 and v2.0 carry no legal-source table (the provisions they rely on stay in the text and are load-bearing at G2/G4; the 6 a § and Art. 6(3) statements stay in the body text). RDR rule 4: a citation an RDR's decision rests on and that is load-bearing at its gate is VER before approval; RDR-11, -15, -18 and -21 are approved by the controller signatory only on provisions VER-verified in the answering legal opinion or by the confirming role of a confirmed DBR entry, never on an entry alone; other citations stay planning readings. For the sponsor memo the load-bearing set before G2 is V-01, V-02, V-04, V-05 and V-06 (V-16 only if the bare sum is kept; V-03, V-07, V-08, V-12 only on an MDSW conclusion; V-13 before registration).",
+   "ownerDecisions": "Decision 4 (Approve all 77). No OD. Method v0.4 §6 kept.",
+   "humanActions": "KI appoints the named verifier (FH-09, GB-19), who before each gate verifies only that gate's load-bearing sources and signs them in the checklist; the human who records a gate in docs/gates.json lists them under reliesOn. Lawyers' opinions state the provisions they rest on, so those can be set VER under the lawyer's name.",
+   "archiveCheck": "Not an archive change: narrowing the plan's VER rule and removing the legal-source table from an unsubmitted system-description draft touch no storage, records-handling routine, retention, archive format, export kind, gallring, huvudman or operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit. Non-negotiable 'Never fill in … VER' kept: no VER set; the status codes, the VER format check and checkGateSources stay. Ethics/registry gates in code unchanged (REQ-GOV-001/002). IPS not edited. Method §6 rule kept (sources of gate-relied DBRs stay load-bearing). No therapeutic claim; Swedish text with å, ä, ö.",
+   "cluster": "c1-legal-process"
+  },
+  "3": {
+   "title": "No evening on-call: push alarms to two staff phones, a daily morning check and one count-only failure alarm, plus notice within the annex deadline (B27a, B27b)",
+   "disposition": "apply",
+   "why": "The owner approved all 77 cuts (progress.md 2026-12-11, decisions 1–4, \"Approve all 77\"). Cut 3 is not flagged (only cuts 1 and 40 are) and is not cut 61. The KI re-base note lists nothing about it as moot. Report §(f) row 3 has a binding direction column: \"Plus notice within the annex deadline (B27a, B27b)\". It touches no archive subject (see archiveCheck), and fields-strict F08 gives its change control as \"Normal (plan §9 row edit)\", with no archive check, so it is applied now. B27a and B27b are drafted as proposed entries in the same change set (CLAUDE.md, method §6).",
+   "definition": "(a) There is no evening or weekend on-call, and the 21:45 send audit that pages the operator is dropped. The 07:00–21:45 send window is watched by alarms, not by staff. valid_until forbids catch-up, so a missed send is a coded deviation and is never resent (RDR-03). (b) dispatch_alarm and the dead-man switch push to two named staff phones through the external EU uptime/dead-man monitor already in plan §7.8. That monitor is independent of the study VM and of 46elks and carries counts and timestamps only. It now also holds the two staff phone numbers (staff contact data only, no participant data), so it is named with the sub-processors (Q-04) before it receives them, at G3 at the latest. (c) The operator or deputy does a morning check of at most 5 minutes before the first slot, every day with scheduled sends, weekends and holidays included. (d) One count-only failure alarm runs in the daily-metric job as part of dispatch_alarm. It fires on any `failed` row or on a daily undelivered share above a pre-set threshold, which also covers provider blocking and an empty 46elks balance. This was the plan's 'if the owner adopts it' alarm, and the owner adopted it with the cut. (e) As run 1 proposed, the dated evidence record of the daily dispatch check (REQ-OPS-012) is the automated daily metric, confirmed by the operator at the morning check and signed off weekly in the deviation review. No separate manual daily record is written. REQ-OPS-012 already requires a dated evidence record without fixing its form, so the records routine, its class and its retention do not change. (f) B27a: the processor's incident runbook makes a first notice to KI by phone and e-mail within 1 h of a named operator's suspicion. An unattended alarm alone does not start the clock. A written notice follows within 8 h or within the shorter annex figure. The triggers are every suspected confidentiality or integrity incident, incidents at sub-suppliers, any outage of participant pages or the send path over 1 h, an exploited vulnerability, and a critical vulnerability not mitigated within 72 h of a fix being available. Other vulnerabilities and system changes go into a monthly summary generated from the patch log. (g) B27b: the DPA annex and the operator agreement require the operator to notify KI of such outages and incidents within the annex deadline, counted from when a named operator sees them and at the latest at the morning check. The notice reference is logged in REQ-OPS-014. Classification as a breach and any Art. 33/34 notice stay KI's decision. Repair is best effort, on the next working day for outages that do not affect participant safety, and there is no paid on-call. (h) The PI is asked at G0 to accept the deviation risk of no evening cover; the plan records this as a recommended default, not as the PI's answer.",
+   "ownerDecisions": "Applied under the cut list 'Approve all 77' (decisions 1–4). The method was adopted at v0.4, so the entries are drafted as proposed and adopted later by an 'Adopts: DBR-nnn' clause. OD-8 needs no flag: B27a and B27b are runbook and contract text and enable no function. OD-11: new text names roles only. OD-9 was considered and is not triggered (see archiveCheck). KI decisions stay open: H32 (KI sets its own DPA incident figure, the default being the shorter of 8 h and its figure; KI signs its own supply-chain assessment) and H36 (the Art. 34 route). Q-23 is answered by Klara and KI's authorised representative (principles at G0, names at G3). The PI's acceptance of the deviation risk is asked at G0 through KP-04, with 'yes' as the recommended default.",
+   "humanActions": "At G0 the PI decides whether to accept the deviation risk of no evening cover (KP-04; recommended default yes, because a missed send becomes a coded deviation and is never caught up). Klara Psykiatri and KI's authorised representative name the operator, the deputy and the two alarm phones (Q-23: principles at G0, names at G3) and put the response level into the operator agreement. KI's authorised representative approves the external monitor as a sub-processor for two staff phone numbers before it receives them, at G3 at the latest (Q-04). The AR also records the staff contact data as KI's own processing in the staff-data decision before staff accounts reach production, and sets KI's own incident deadline for the annex (Q-27 b). The AR confirms DBR-[B27a] before G3 and DBR-[B27b] before the DPA signature. The owner adopts both by an 'Adopts:' clause in progress.md. The Art. 34 participant-notice route (H36) is not part of this cut.",
+   "archiveCheck": "No hold. The cut changes alert routing, staffing hours and runbook and contract text. Storage, retention, archive format, export kinds (RDR-18 pt 11 rows), gallring, the huvudman and the operating arrangement (who operates and hosts) are unchanged. The daily dispatch check keeps its dated evidence record (REQ-OPS-012). Run 1 already made the automated daily metric that record (agents/31 row 13 (d)); REQ-OPS-012 never fixed the record's form, so naming it changes no records routine, class or retention. Telemetry and alerts stay RDR-18 pt 11 row 25 and the incident and outage log row 31. fields-strict F08 gives the change control as 'Normal (plan §9 row edit)', with no archive check.",
+   "tripwireCheck": "T3: dispatch_alarm and the failure alarm are ops staff notifications on provider and dispatch status (counts and timestamps). They are not triggered by participant responses. Tier 'ops' and IPS F-30 are unchanged, and nothing is sent to participants. T7: untouched. T9: no participant text or timing changes, and we are before G2. T12: no audit write is removed. T13: no retention, storage or archive change; the daily dated evidence record is kept. T14: the external monitor is already listed in plan §7.8 and the roles memo §7; it gains two staff phone numbers but no participant data. No new service is added, and it is named with the sub-processors (Q-04) before it receives the numbers, by KI's decision. T16: production stays with named operators. T19: the intended purpose, claims, target group and intervention are unchanged. IPS F-30 ('operator paging, counts and timestamps only') stays accurate, so no IPS edit is needed. Non-negotiable 'nothing is sent by the system's own decision because of what or whether someone answered': unchanged, because there is no catch-up and missed sends are deviations. No decision is taken for the PI: the deviation risk is put to the PI at G0 (KP-04) with a recommended default. No therapeutic claim. New Swedish text uses å, ä, ö and names roles only (OD-11).",
+   "cluster": "c2-ops-security"
+  },
+  "4": {
+   "title": "Controller templates for DPIA, DPA, Art. 30, notices, DMP and breach documents",
+   "disposition": "apply-partly",
+   "why": "Decision 4 approves cut 4. The KI re-base already applied most of it: WP19-T06 maps the DPIA input to KI's DPIA instructions and template (SRC-GUIDE-27), WP19-T07 uses KI's registeranmälan as the Art. 30 input and KI's instructions for information to the data subject, §14 phase B puts the DMP in KI's DMPonline (SRC-GUIDE-24 §6), and G0 pack PU-06 orders the pack after KI's template. What remains: the DPA (still 'DPA v1.3-equivalent'), the breach documents, and plan §10.2, which still ports Egenvård's DPIA and Art. 30 formats. Which template KI requires is a fact for KI (F11, F02: contract fact, no entry); the signed agreement then settles it (step 1), so no register entry is needed.",
+   "definition": "The DPA is drafted as a study annex to KI's own personuppgiftsbiträdesavtal (PUB-avtal) template if KI requires one, otherwise as the adapted Egenvård DPA v1.3; in both cases the archive clauses of WP19-T05 go in word for word as a fixed archive annex, and the sub-processor list is adapted from journalsystem's sub-processor register. The breach procedure and runbook are adapted from the journalsystem and Egenvård documents to KI's incident routine and form, if KI has them. The donors' DPIA and Art. 30 texts are reused as input to KI's DPIA template and registeranmälan, not as formats. Which templates apply is asked once, in the bundled e-mail to KI (cut 17, G0 pack §8 a). The deadline wording is not changed here (cut 3 / B27a, B27b).",
+   "ownerDecisions": "Decision 4 (Approve all 77). KI re-base (forskningshuvudman direction) supplies KI's templates (SRC-GUIDE-27). No OD.",
+   "humanActions": "KI (DPO or registrator, answering the bundled e-mail) states whether it requires its own PUB-avtal template and incident routine/form; KI's authorised representative signs the DPA by G3; the DPO is consulted on the DPIA (Art. 35(2)).",
+   "archiveCheck": "Not an archive change: the archive clauses of WP19-T05 (RA-FS 2009:1 1 kap. 9–10 §§, arkivförordningen 19 a §) go in word for word whichever template is used; no change to storage, records-handling routines, retention, archive format, export kinds, gallring, the huvudman or the operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit: documents only; no new sub-processor (T14), no change to the archive clauses, retention or breach deadline. The DPA and DPIA stay the controller's (method §5); the plan only says which template is filled in. No therapeutic claim; Swedish text with å, ä, ö.",
+   "cluster": "c1-legal-process"
+  },
+  "5": {
+   "title": "Watch list cut to the active and conditional rows",
+   "disposition": "apply",
+   "why": "Decision 4 approves cut 5 ('Cut W- rows replaced by gate or date triggers'). Row choice follows F11's table with run-1 synthesis §(i) 14 (W-03 at G2, W-17 conditional on ads, W-22 in the annual review). Under the KI re-base W-14's condition ('reactivate if Q-02 names KI') has fired, so it is active. W-31 (Afa terms) was added after the analysis and is kept. Cut rows keep their IDs (no-gap rule), so in-text pointers stay valid; the design rules they pointed to stay where stated. No row decides a regulatory question by steps 2–5: W-02, W-04, W-05, W-18 follow the law in force; W-25/W-27 duplicate Q rows; W-26 goes to H25; W-10/W-11 rest on building WCAG 2.2 AA regardless (F11: the watch rows need no entry; A28 belongs to the accessibility cluster).",
+   "definition": "Re-checked (active): W-01 with W-29 (one MDR/MDCG check before G2 and before G4), W-03 (before the G2 texts), W-08 (as now), W-12 with W-23 (one operational check: quarterly delivery check, daily undelivered metric, question to 46elks before G3 and G5), W-14 (as now; operative under KI), W-22 (annual review only), W-31 (as now). Conditional: W-07 and W-17 only if paid ads run (Q-16), at G4; W-16 only if RDR-21 pt 1 is relaxed to admit a US-headquartered provider or tool. Cut (no re-check; ID kept; Status starts 'Cut 2026-12-11 (design simplification cut 5): <reason>'; Re-check on and Before gate 'none'): W-02, W-04, W-05, W-06, W-09, W-10, W-11, W-13 (closed as read), W-15, W-18, W-19, W-20, W-21, W-24, W-25, W-26, W-27, W-28, W-30. The guard exempts cut rows from the date and gate checks but still counts them for the no-gap rule (verified in a scratch run: guards and typecheck pass). Statements elsewhere that time a re-check by a watch row follow the new timing (W-01: before G2 and G4; W-04 removed).",
+   "ownerDecisions": "Decision 4 (Approve all 77). KI re-base: W-14 active. No OD.",
+   "humanActions": "A named human re-checks only the active and due conditional rows before each gate (WP19-T17). The PI's answer to Q-16 (paid ads) switches W-07 and W-17 on or off.",
+   "archiveCheck": "Not an archive change. W-14 (Riksarkivet's föreskrifter) stays active; cutting W-15 and W-19 removes re-checks only, with no change to storage, records-handling routines, retention, archive format, export kinds, gallring, the huvudman or the operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit: documents and a guard narrowing only (the guard still fails a non-cut row without date or gate, proved by a fixture). No design rule changes: each cut row's rule stays in its RDR or task. No therapeutic claim; Swedish text with å, ä, ö.",
+   "cluster": "c1-legal-process"
+  },
+  "6": {
+   "title": "Event-triggered allocation reconciliation and one monthly conduct record",
+   "disposition": "apply",
+   "why": "Approved in the cut list (decisions 1–4). Not archive-held: the reconciliation output and the conduct records are still made and kept under their RDR-18 pt 11 rows. Only the cadence and the bundling of runbooks change. The run-2 field row is applied in full (fields-strict F06, REQ-OPS-012 row: \"Daily dispatch check plus one monthly conduct record. Breaches still go at once under REQ-OPS-008, and safety deviations to the PI at once\"; run-2 verify 19-F06 item 31). One run-1 idea did not survive run 2: running the offline eligibility audit only at the reconciliation points (agents/29 over-engineering item 3). F05 and F11 keep REQ-DEV-004 monthly, because it is the main eligibility control while F-16 is not built (report §(e1) H6). So the audit stays monthly as one line of the monthly conduct record, and nothing approved is held back. The RSK-21 by-arm routine (F06 RSK-21 row, F08 row \"Follow F06\") is folded in, because REQ-OPS-012 lists STOPP and pause rates as one of its routines.",
+   "definition": "(1) alloc.reconcile() runs at fixed events instead of monthly, about five reports instead of about nine. The events are: after the first ≈20 RCT allocations; after any deploy or CHG during enrolment that touches allocation, eligibility or strata; at ≈80 allocations; and at the T1 and final locks. The report goes to the randomisation statistician only. The RDR-14 residual-risk text and the DPIA input name these points. (2) One monthly conduct record replaces four routines: the weekly deviation review, the monthly reconciliation runbook, the monthly recruitment check and the monthly STOPP/pause runbook. The record holds: new deviations with the PI's classification; the recruitment count against 22 per month, with the decision rule pre-specified at G4 (recommended default: two months in a row below 18 → the PI contacts Afa); the monthly offline eligibility audit (REQ-DEV-004, kept monthly as F05 and F11 require); and the incident-log review. Safety deviations go to the PI at once, and breaches at once (REQ-OPS-008). (3) STOPP and pause counts by arm: one interim count after ≈40 RCT allocations and another at the T1 lock, from the process export, for the randomisation statistician and the PI only, never in a coordinator view. The single-arm pilot reports by phase. (4) The daily dispatch check keeps its own runbook and evidence; its form belongs to cut 3. No code change: alloc.reconcile() and the exports already exist.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only, from now on): new text names roles. No OD is specific to this cut.",
+   "humanActions": "The PI pre-specifies the recruitment decision rule at G4 (recommended default: two months in a row below 18 → the PI contacts Afa). KI's authorised representative sees the new reconciliation points in the DPIA input (RDR-14 residual risk). No IPS change.",
+   "archiveCheck": "Not held. The cut changes how often alloc.reconcile() runs and bundles conduct runbooks into one monthly record. Storage, retention, archive format, export kinds, gallring, the huvudman and the operating arrangement are unchanged. The records stay under their RDR-18 pt 11 rows: reconciliation reports under row 10 (\"Bearbetningar av data\"), deviations under row 22 and the incident log under row 31. A change of check cadence is not a records-handling routine (registration, filing, archiving or gallring), so CHG-0001 gets no row.",
+   "tripwireCheck": "T1, T2 and T4: no participant-facing or answer-reading change. T3: no send, cancellation or alert added. T11: the counts by arm go only to the randomisation statistician and the PI, never to coordinators; no new recipient outside the research team. T12: no audit write is touched. T13: no change to retention, storage or archive format (see archiveCheck). T19: no new function. Non-negotiables: allocation still runs only through alloc.assign(), and nothing is interpreted. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "7": {
+   "title": "Single KEK, overwrite erasure, destruction register",
+   "disposition": "hold-archive-check",
+   "why": "Approved (decisions 1–4, \"Approve all 77\"). OD-4 \"One key, erase by overwrite\" fixes the design: a single KEK and overwrite erasure with a completeness test (C2). Erased data stay in the locked backups until they expire, and the notice says so. It is confirmed in the key-custody ADR by 2027-02-19. The cut changes the destruction method (T13). It turns the erasure register into a destruction register for every executed erasure and gallring, which is a records-handling routine (RDR-18 pt 11 row 21). It also removes per-person key material (row 27). Under the archive rule (CLAUDE.md \"Archive rules\"; plan §13; OD-9 \"Keep the check under KI\"), it is not applied before CHG-0001 records the answer of KI's arkivansvarig. Until then the plan keeps per-person DEKs and crypto-shredding, with a short hold note at each place.",
+   "definition": "Drop per-person data keys (DEKs), crypto-shredding and the per-person participant-write key pairs. Field encryption runs under one KEK, as in journalsystem. One study-wide X25519 participant-write key pair keeps web-participant free of any decryption key: the public half is in web-participant, and the private half is under the KEK. Erasure becomes a participant-scoped overwrite on the same overwrite path as type-level gallring. It is executed by `erasure.apply(decision_id)`, owned by `retention_owner`, on a two-person-approved controller decision that carries the DSR decision reference and the gallring basis reference. The decision names any coded fields that remain. The dek_wrapped catalogue test is replaced by a completeness test, which proves that every column holding participant-linked personal data is in the participant-scoped overwrite map. The off-host erasure register becomes one destruction register for every executed erasure and gallring decision. restore.sh and pitr-restore.sh re-apply it before an instance reopens, and the drill is kept. No app role gains DELETE, and retention_owner stays the only destruction path. Backups keep erased data until they expire under the lock (notice clause: B23/C3). The design is recorded in the key-custody ADR (WP02-T10) by 2027-02-19.",
+   "ownerDecisions": "OD-4 \"One key, erase by overwrite\" (single KEK, overwrite with a completeness test, C2; confirmed in the key-custody ADR by 2027-02-19). OD-9 \"Keep the check under KI\" (archive check answered by KI's arkivansvarig). OD-8 \"Switches, off by default\" (the function stays off outside dev and CI until DBR-[C2] is confirmed). Decisions 1–4 (cut list; method adopted, wording v0.4 adopted later).",
+   "humanActions": "KI's arkivansvarig answers the archive check in CHG-0001 (archive impact yes/no; samråd with Riksarkivet yes/no). The owner accepts the key-custody ADR recording OD-4 by 2027-02-19 and adopts DBR-[C2] by an \"Adopts:\" clause. KI's authorised representative and arkivansvarig confirm DBR-[C2] before the first production erasure. A later change set then applies the cut.",
+   "archiveCheck": "Yes, clearly. It changes the destruction method for erasure (T13; retention and records routines). It turns the erasure register into a destruction register for all executed erasure and gallring, which documents gallring (Bevaras under KI DHP p. 43 and RA-FS 2009:1 5 kap. 4 §; RDR-18 pt 11 row 21). It also removes per-person key material (row 27). Consequence: hold-archive-check. CHG-0001 row 7 carries the question to KI's arkivansvarig, and the plan keeps its current text with hold notes.",
+   "tripwireCheck": "T13 (destruction method, erasure register, key material): hit, so the cut is held for the archive check (CHG-0001). T18: no app role gains DELETE and retention_owner stays the only destruction path, so not hit. T12: audit rows are unchanged (IDs and codes only, REQ-AUD-006), so not hit. Change class Kritisk (encryption and keys, retention and deletion). I-01…I-12 are unchanged, and no data item is added. T19: no function is added and the IPS is untouched. Only hold notes are added now; no VER, approval, registry or signature field is touched.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "8": {
+   "title": "Archive formats: vertical-bar CSV, in-app PDF/A, veraPDF (partly reversed by C16)",
+   "disposition": "apply-partly",
+   "why": "Approved (owner direction 2026-12-11, decisions 1–4, 'Approve all 77'). The binding 'After the direction' column partly reverses it: the REQ-DAT-016 renderer with a default-off consent-time trigger and its veraPDF test stay (C16), which the owner chose under OD-12 (decision 13). The KI re-base note says cuts 8 and 46 rest on the strict format defaults pending KI. So the cut splits: (a) C16 is applied now, because building the trigger with its flag off changes no archive format, record or routine (records are still rendered at export, as planned); switching it on is the archive-format change, and it waits for KA-04 and its own archive check. (b) The rest of cut 8 (vertical-bar CSV only, fewer documents rendered to PDF/A in the system) changes the archive format (T13; the CLAUDE.md archive and format rules; plan §13; OD-9), so it is held for the archive check in CHG-0001, and the strict default list of RDR-18 pt 8 stays until KI's arkivansvarig answers (KA-03).",
+   "definition": "Applied now (C16, OD-12): the per-participant consent-record renderer of REQ-DAT-016 gets a consent-time trigger behind a default-off flag. With the flag off, each record is rendered at each archive export from the immutable ledger, as now. With the flag on, the record is rendered when the consent ledger row is written, stored append-only with its SHA-256 and linked to that row, and the archive export delivers that rendering. The ledger row stays the original, and a veraPDF golden test covers both paths. The flag is switched on only if KI's archive requires it: KI's arkivansvarig answers KA-04, and KI's decision is recorded in writing before the first production consent. The PDF library then counts against the worker's dependency budget as well as studyctl's (WP01-T05/T09). The playbook WP16 prompt names the flag. Recorded as the proposed entry DBR-[C16], cited back by REQ-DAT-016 and RDR-18 pt 8 (and named in Q-17(d) for visibility; Q-17 is not named in the entry's Question, per review finding M-16). Held for CHG-0001 (the part C16 did not reverse): structured data only as RFC 4180 CSV in UTF-8 with the vertical bar as separator and a column-description file per table (the XML 1.0 option and its schema check dropped); the system renders PDF/A only for each content release at approval (WP10-T04) and for the consent records; the codebook, retention map, schema document, dry-run reports and retention decisions go into the package as CSV or UTF-8 text, converted to PDF/A with a standard tool only if KI asks; veraPDF stays in CI. While held, short notes go at the normative statements (RDR-18 pt 8 list, REQ-DAT-012, WP16-T07), and CHG-0001 row 8 lists every location that changes once answered. The PDF/A level question stays with KA-03. Entry D3 (archive copy at approval) is not needed now (CHG-0001 row 8 says it is drafted when the row is applied, if still needed): plan pt 12 already renders each release to PDF/A at approval (WP10-T04), which the F03 field table says meets it at 0 PD. The CHG-0001 skeleton and the pointers shared by all held cuts (KI question list §2, plan WP19-T15, docs/README.md row) are listed here once.",
+   "ownerDecisions": "Decisions 1–4: cut list approved; archive formats point at KI and stay strict until KI's archive officer confirms the list. OD-12 (decision 13): C16 built, 'the consent PDF/A renderer with a default-off consent-time trigger, switched on only if KI's archive requires it'. OD-8: default-off flags until the entry is confirmed. OD-9: archive check under KI (held part). OD-11: new text names roles only.",
+   "humanActions": "Owner: adopt DBR-[C16] by an 'Adopts: DBR-nnn' clause in progress.md before the change set is merged into main. KI's arkivansvarig: answer CHG-0001 row 8 together with KA-03 (formats), and answer KA-04 (consent-time rendering) before the first production consent. KI's arkivansvarig and authorised representative confirm DBR-[C16] before G3.",
+   "archiveCheck": "Held part: it changes the archive format (RDR-18 pt 8 (a) and (c); pt 11 format column, mainly rows 1, 3, 21, 24 and 28), so it is not applied before CHG-0001 row 8 records KI's arkivansvarig's answer (with KA-03). C16 part: no change to format, record or routine while the flag is off. Switching it on changes the archive form of row 7 (consent records) and needs KA-04 plus the archive check in its own CHG.",
+   "tripwireCheck": "T13 (archive format): hit by the held format simplification, so that part is held in CHG-0001. C16 with its flag off changes no format or record; switching it on is a T13 change with its own CHG and archive check. T18: the trigger reads consent ledger rows, not answer values, and adds no DELETE or alloc grant; any new worker grant is classed Kritisk (access control). T19: no new function, because IPS F-23 already covers the per-participant PDF/A consent record and only its timing gets a default-off variant. T1–T7, T10–T12, T14, T16, T17: not touched. Non-negotiables: no JSON or Markdown in archive exports (unchanged); no interpretation; no AI. No VER, approval, ethics, registry, signature or ATT FYLLA I field is touched.",
+   "cluster": "c5-archive-records"
+  },
+  "9": {
+   "title": "Number re-confirmation on signal (pilot T1 call kept; RCT control fixed at G4)",
+   "disposition": "apply",
+   "why": "Approved in the cut list. The report's direction column is binding: \"Pilot T1 keeps REQ-ASM-006 as recommended (≈0.3); RCT T1 H14\". The RCT T2–T4 control is the robust design B20 (fields-strict F05 RSK-18 row, robust-design; report §(i) item 21 and §(l) B20), so it is recorded as a proposed entry (CLAUDE.md; method §6). Relying on a signal alone for the RCT T1 window is a lenient reading with no filed level 1–3 practice (F05, F06), so it is not an entry. It goes to KI's authorised representative in the DPIA with a recommended default (playbook §2.9; method §5), and the plan keeps the call before RCT T1 until that decision. The pilot keeps its T1 call, so nothing relies on a lenient reading before the RCT. The H14 decision is therefore due before the rct-1.0 freeze, not before the first pilot T1 invite (report §(e1) H14, \"When\" column). It still reaches the controller earlier, in the plan §14 phase B DPIA input. Not archive-held.",
+   "definition": "REQ-ASM-006, RDR-09 pt 4, plan §9.10, WP13-T04 and RSK-18 now say \"confirm the number before each follow-up window and at T4\". They change to: (a) Pilot: the coordinator still confirms the number before each follow-up window (T1 only under the Q-12 default, about 20 calls). (b) RCT T2–T4: at least one control is fixed in rct-1.0 at G4 (DBR-[B20]). Recommended: the birth-year check on the T2–T4 start pages (REQ-ASM-009, IPS F-26, if the PI adopts it under Q-10) plus confirmation on signal. A signal is a provider non-delivery report or a change the participant reports, seen by staff; no system flag comes from inbound content. Fallback: confirmation before the T2, T3 and T4 windows. Until DBR-[B20] is confirmed, the fallback applies outside dev and CI (method §7; OD-8). (c) RCT T1: the coordinator confirms the number, unless KI's authorised representative decides in the DPIA that the window may rely on a signal only. That is recommended once the shortest reassignment period of a Swedish mobile number is confirmed to exceed the gap from consent to T1; letter A gets question 13 for that fact. (d) The coordinator still confirms the number at the T4 contact attempt. The DPIA input pack lists the RCT T1 decision. No new function: F-26 already has an IPS row and stays the PI's Q-10 decision. REQ-ASM-009 gets a plain cross-reference, not a DBR citation, so the entry does not hold it at planned.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles. OD-8 (default-off flags): until B20 is confirmed, the reduced call routine is not used outside dev and CI, and the coordinator's calls before T2–T4 stay in production. H14 is the controller's decision (KI's authorised representative, DPIA), not an owner decision. Q-10 is the PI's.",
+   "humanActions": "KI's authorised representative decides in the DPIA whether the RCT T1 window may rely on a signal only (RSK-18). The decision falls after the reassignment fact is known and before the rct-1.0 freeze (G4). Until then the coordinator calls before RCT T1. The PI decides Q-10 at G4 (F-26 in rct-1.0, with its wording approved through the ethics review). The person who sends letter A includes question 13, or asks a mobile operator. The owner adopts DBR-[B20] with an \"Adopts:\" clause in progress.md. KI's authorised representative and the PI confirm it before production. No IPS wording change.",
+   "archiveCheck": "Not held: no change to storage, retention, records routines, archive format, export kinds, gallring, the huvudman or the operating arrangement. ContactAttempt rows (RDR-18 pt 11 row 11) and identity_mismatch deviations (row 22) do not change in kind.",
+   "tripwireCheck": "T2: no code reads response values. The signal is a delivery status or a participant's statement seen by staff, never a flag derived from inbound content. T3: confirmation contacts are staff actions (ContactAttempt); nothing is sent by the system's own decision. T9: the change comes before any freeze. T15: unchanged. T19: F-26 already has an IPS §3 row; no new function, claim or target group. Non-negotiables (no interpretation; plans fixed at activation) hold. No decision is taken for the controller: the plan keeps its stricter calls until KI's authorised representative decides the RCT T1 leg, and until B20 is confirmed. Pass. Guard check: the draft, numbered DBR-001, was applied to a scratch copy of HEAD with its back-citations. The register, citation and production-gate guards pass, with no placeholder words such as \"name\" or \"<…>\".",
+   "cluster": "c3-sms-scheduling"
+  },
+  "10": {
+   "title": "One base information text, an under-18 section and one notice page",
+   "disposition": "apply",
+   "why": "Approved (decisions 1–4), with \"Plus B23\". HEAD still plans adult and youth variants, each with a layered summary, and separate adult and youth notices (REQ-CON-001, RDR-12 pt 4, WP08-T04, WP19-T07, the G2 and G3 rows, the JF list, the roles memo and the G0 pack). No archive subject is touched. Participant wording stays the PI's, as [PLATSHÅLLARE]; the cut changes the plan's structure, not any approved text.",
+   "definition": "One plain-language base information text, written from the EPM stödmall at a 15–17 reading level and presented in the pilot application as EPM's age-adapted 15–17 text, is used for all ages. It has a short under-18 section: own consent after the maturity assessment; guardians are not contacted; the staff's duty to report concern for a child. One linked privacy-notice page replaces the separate adult and youth notices. Versions stay immutable, hashed and linked to the approval. A separate youth text, if EPM asks for one, is a content variant that needs no code change. A layered summary is no longer mandatory; it is added only if the PI chooses one. Plus B23: the WP19-T07 notice template carries four clauses, each a [PLATSHÅLLARE] for the PI: both bases; case-by-case assessment of erasure requests; restriction of processing on request; the backup tail. A template element test checks them. This replaces the sentence that waited for JF-06 (e).",
+   "ownerDecisions": "Decisions 1–4 (cut approved; method adopted). OD-12 chose B28 (Art. 18 in full), whose notice clause is one of B23's four. OD-11 (roles only) is respected.",
+   "humanActions": "The PI writes the base text, its under-18 section and the notice wording, and EPM reviews them at G2. KI's authorised representative accepts one notice page, with the DPO consulted. The owner adopts DBR-[B1] and DBR-[B23]. The PI and KI's authorised representative confirm them before the G2 submission.",
+   "archiveCheck": "No. Texts stay immutable, hashed and linked to the approval, and the consent record (RDR-18 pt 11 row 7) is unchanged; only the number of text variants changes.",
+   "tripwireCheck": "T9: there is no content freeze before G2, so the change is Normal; participant wording stays [PLATSHÅLLARE] for the PI. T10: no claim. T19: the IPS is untouched and no function is added. T1/T2/T4: no aggregation or interpretation. Non-negotiables are unchanged. Shared wording is left verbatim (the age-range direction, which mentions \"the youth texts\", and its Swedish copies). The [ATT FYLLA I] markers SB-10 and P-21 are not filled in.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "13": {
+   "title": "Two statisticians → one list generator",
+   "disposition": "apply",
+   "why": "Basis: the cut list 'Approve all 77' (owner direction 2026-12-11, decisions 1–4).\n\nThe fields-strict tables keep only a role question to the PI: F06 and F10 mark Q-11 confirm-fact, and criterion 1 excludes role assignments. So no register entry is needed.\n\nNothing archive-relevant changes: the randomisation plan and the list file keep their RDR-18 pt 11 row 10 classes.\n\nUnder the KI re-base, Karolinska Trial Alliance stays the institutional option. The KTA part of Q-28 is folded into Q-11 (frågor-till-PI item 44: 'KTA-frågan ingår i Q-11'), and allocation in KTA's own tool stays 'not proposed' (report §f, I-07).",
+   "definition": "The plan stops assuming two statisticians. The unblinded 'randomisation statistician' becomes the 'list generator' (Swedish: listframtagare).\n\nWho can be the list generator: a PI-appointed independent person with no enrolment, eligibility, feedback, follow-up or analysis role. That is either a member of the research group, or Karolinska Trial Alliance if KTA supplies a list file only, at a stated price. The list generator need not be a statistician, and no second statistician is needed.\n\nThe duties are unchanged:\n- generate the list offline with a documented script and seed;\n- write the randomisation plan (strata, block sizes; Q-11);\n- file the list's SHA-256 in the TMF before upload;\n- receive the reconciliation report, at the cadence RDR-14 pt 6 sets (cut 6 changes it).\n\nIf KTA supplies the list file, KTA receives nothing back: no reconciliation report and no study data (T11; RDR-18 pt 13). The PI then names an independent research-group member to receive the report (Q-11).\n\nThe trial statistician (analysis, blinded as Q-34 says) stays. The capability role `randomisation_statistician` is renamed `list_generator`.\n\nQ-28's KTA question is folded into Q-11. Letter D is sent only if no independent person exists in the group, and it asks only for a list file. It does not ask for allocation in KTA's tool, which would replace alloc.assign() and break I-07. The employers of the list generator and the statistician stay a PI fact (J-31, JF-22 a).",
+   "ownerDecisions": "- Cut list 'Approve all 77' (decisions 1–4).\n- OD-11 'Roles only, from now on': new text names roles; GB-22 and P-22 stay [ATT FYLLA I] fields.\n- Forskningshuvudman KI (owner direction 2026-12-11): the KTA question is kept, but narrowed to a list file.\n- No OD depends on this cut.",
+   "humanActions": "- PI, by G4 entry (2027-10-01), Q-11:\n  - appoint the list generator. Recommended default: a research-group member outside enrolment, eligibility, feedback, follow-up and analysis; KTA (list file only, priced) only if no such person exists;\n  - if KTA is used, name the in-group member who receives the reconciliation report;\n  - state the employers of the list generator and the trial statistician (J-31, JF-22 a);\n  - decide whether letter D is sent.\n- IPS issuer with the PI, at IPS v1.0 (G2): replace 'randomisation statistician' with 'list generator' in IPS §1 item 4 and in the 'By whom?' row. This is wording only, and it is not planned as an edit (the T19 rule on IPS wording).\n- Whoever keeps the shared-doc copy of summary-for-researchers.md mirrors its one-sentence edit.",
+   "archiveCheck": "This cut touches none of storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The randomisation plan (Projektplaner, Bevaras), the list file and the reconciliation reports keep their RDR-18 pt 11 row 10 classes; who generates the list changes only the role name. A KTA-made list is still the study's list, filed in the TMF, and no report leaves KI. Not held.",
+   "tripwireCheck": "- I-07 (allocation only through alloc.assign()): kept and protected. Letter D now asks only for a list file; allocation in KTA's tool stays 'not proposed' (report §f), and RDR-14 pt 2 and the ADR row say so.\n- T11: no new recipient. A KTA list generator supplies a file and receives no reconciliation report and no study data; the PI names an in-group member for the report (RDR-14 pts 2, 6). An in-group list generator receives only the reconciliation report, as the randomisation statistician did.\n- T19: no change to the intended purpose. IPS F-18 still executes an independent list. The IPS wording 'randomisation statistician' (§1 item 4 and the 'By whom?' row) is left to the issuer with the PI (human act).\n- T2–T5, T9: n/a (pre-freeze, no participant text).\n- OD-11: roles only.\n- No claims, and no [ATT FYLLA I] field filled in (K-13 is marked 'Utgår', not filled).\n\nResult: pass.",
+   "cluster": "c6-trial-methodology"
+  },
+  "14": {
+   "title": "Option (b) of the pilot→RCT exclusion cut",
+   "disposition": "apply",
+   "why": "Approved, with \"Plus B12\". At HEAD, RDR-21 pt 11 still offers option (b), a one-bit query between instances under an inter-controller arrangement. It is echoed in REQ-ENR-006, RDR-14 pt 7, plan §7.7, WP19-T06, WP19-T07, the G3 row, JF-15 d, the JF list §3 and §6, and roles memo §3.5. With KI as controller of every sub-study (owner direction 2026-12-11), it is a dormant branch. B8 records self-declaration as the only cross-controller method, and B12 the pilot-text sentence for the shared instance.",
+   "definition": "Remove option (b) of RDR-21 pt 11, its inter-controller arrangement and OSL ground, and the JF-15 d method-2 questions. The default stays one controller (KI) and one instance, so REQ-ENR-006 is a phone-hash lookup. If KI ever names different controllers, pilot participants are kept out of the RCT only by self-declaration in the RCT screening call, with no data transfer (DBR-[B8]). The screening question is asked in either case, and JF-15 d is marked as proposed closed by DBR-[B8]. Plus B12: on the shared instance, the pilot information and consent text carries a [PLATSHÅLLARE] sentence for the PI that the hashed number is checked at later enrolment, to exclude pilot participants from the RCT and to keep one number per participant. RDR-21 pt 11, REQ-ENR-006, REQ-CON-003 and REQ-CON-001 rest the lookup on it, and the G3 notice criterion checks it.",
+   "ownerDecisions": "Decisions 1–4 (cut approved). Owner direction 2026-12-11 that KI is forskningshuvudman (KI confirms Q-02 at G0, so one controller and one instance is the default).",
+   "humanActions": "KI's authorised representative confirms one controller for all sub-studies (Q-02, G0). The authorised representative and the PI confirm DBR-[B8] and DBR-[B12]. The PI decides by G2 (draft pilot texts, 2027-03-31) to include the B12 sentence. The owner adopts both entries. P-31 and SB-42 stay open fields for KI and the PI.",
+   "archiveCheck": "No: no storage, retention, record type or export kind changes; option (b) never existed in the system, and its archive question (JF-22 c) stays moot.",
+   "tripwireCheck": "T11: the cut removes a potential disclosure between controllers and adds no recipient, so not hit. T13: no retention change; the pilot-instance answer never exists, and JF-22 c stays moot. T9: before G2; the B12 sentence is a [PLATSHÅLLARE] for the PI. T19: no function is added. OSL 24 kap. 8 § is respected. The [ATT FYLLA I] fields P-31 and SB-42 are not filled in, and no checklist status, VER or sign-off cell is touched.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "15": {
+   "title": "One external pen test before G3, an internal delta review before G5, monthly automated security re-tests and a G6 granskning (C18)",
+   "disposition": "apply",
+   "why": "Approved under 'Approve all 77'. The binding direction column of report §(f) row 15 reads: 'Monthly re-tests and G6 granskning by owner choice (C18, −1–1.25)'. The owner chose C18 under OD-12 (progress.md 2026-12-11: 'monthly automated security re-tests from 2027 to 2029, and a review at G6'). No archive subject is clearly changed. The re-test reports are further instances of an existing record type (validation records, RDR-18 pt 11 row 28), handled under the existing routine. KI's arkivansvarig confirms their class through C18 (see archiveCheck). So the cut is applied with C18 drafted as proposed.",
+   "definition": "REQ-SEC-009: one external pen test of the pilot surface before G3, with high findings closed before G3. The pilot surface is the token pages, consent, feedback read, both 46elks webhooks, staff login with MFA, the review queue and the studyctl host access. Before G5 there is an internal delta review of the RCT additions, with high findings closed: unauthenticated and authenticated ZAP, plus one human review of the interest page, allocation and crossover routes. There is no second external test unless KI asks for one (a superseding entry, funded under Q-22). REQ-SEC-010: before G3, a threat model, an OWASP ZAP baseline plus an authenticated ZAP scan on staging, and a configuration review against MCFFS 2026:11 4 kap. 27 § points 1–3. C18: from G3 to G7, a scheduled monthly automated security re-test runs on staging: ZAP baseline and authenticated scan, Trivy image scan, dependency audit, patch level and configuration. The operator runs the production-host checks with the same checklist, never a Claude Code session (T16). Findings go to the patch log, and a critical finding goes to the incident runbook. The G6 gate snapshot records one granskning of whether the measures still meet the system's needs. The re-test reports are kept as validation records (RDR-18 pt 11 row 28). No new gate criterion is added beyond these.",
+   "ownerDecisions": "Applied under 'Approve all 77' and OD-12 (C18 chosen as a robust design). OD-9 was considered and is not triggered (see archiveCheck). OD-8: no flag is needed, because the re-test is a process job, not a participant function. Q-22 funding stays with the PI and KI's authorised representative.",
+   "humanActions": "The PI and KI's authorised representative settle funding for one external pen test and the re-tests (Q-22). The processor contracts the tester (WP18 Human 'Pen-test contracting'). The operator runs the production-host checks monthly from G3. KI's authorised representative may ask for a second external test before G5, which would be recorded as a superseding entry. The owner adopts DBR-[C18]. KI's authorised representative and arkivansvarig confirm it before G3.",
+   "archiveCheck": "No hold. The cut changes neither storage, retention, archive format, export kinds, gallring, the huvudman nor the operating arrangement. The monthly re-test reports are further instances of an existing record type: validation records, RDR-18 pt 11 row 28 (KI DHP 4.4 'Kvalitetskontroller, 10 år efter projektslut', inferred). They are handled under the existing routine for validation records, and the cut produces fewer external pen-test reports. fields-strict F11 (rows 35/46 and verifier row 128) writes 'archive check' for C18. The final report, however, gives C18's change control as 'Normal; T16 …; RDR-18 pt 11 row 28' with no archive check (§(l) group C; completeness row 28), and review correction M-12, which restored the archive check where it was dropped, does not list C18. So C18 does not clearly touch a records routine. KI's arkivansvarig confirms the row-28 class as a confirming role of C18 before the first production re-test (G3). If KI's arkivansvarig treats the series as a new records routine, the monthly-re-test part, but not the pen-test reduction, moves into CHG-0001 by a superseding entry.",
+   "tripwireCheck": "T16: the production-host checks are run by the operator and never by a Claude Code session, as stated in WP18-T03, WP20-T01, playbook §8, the WP18 starter prompt and the roles memo §10. T14: the external pen tester works on staging with synthetic data, so no new sub-processor touches study data. T19: security testing is not a system function, so no IPS row is needed; the intended purpose is unchanged. T10: no claims. T9: no participant text. OD-11: roles only. No new gate criterion beyond REQ-SEC-009/010 and the C18 granskning is added.",
+   "cluster": "c2-ops-security"
+  },
+  "16": {
+   "title": "Statute compendium (WP19-T08) cut",
+   "disposition": "apply",
+   "why": "Decision 4 approves cut 16. F10/F11: no requirement, gate or reviewer consumes regelverk-forskning.md; the source register and the checklist hold the citations. Its two conclusions are already recorded where they are used: no 6 a § exemption (plan §2; system description v1.0 §2) and KI's Art. 6(3) basis (plan §3, §4 pt 6, §8.1 study.controller.gdpr_task_basis, Q-02, RDR-12, roles memo, G0 pack, system description §7), so nothing needs to be added elsewhere. No register entry: no regulatory question is settled.",
+   "definition": "WP19-T08 is withdrawn: `regelverk-forskning.md` is not written and leaves §14 phase B. Its sources stay in traceability-matrix §2.2 and the checklist. The withdrawn task points to where its two conclusions are recorded: no 6 a § exemption is claimed (plan §2; system descriptions v1.0 and v2.0; W-09), and KI's Art. 6(3) basis is högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20; plan §4 pt 6, `study.controller.gdpr_task_basis`, RDR-12), with HSL 18 kap. 2 § (SRC-LAW-21) relied on only if a Region controller is ever named (RDR-12).",
+   "ownerDecisions": "Decision 4 (Approve all 77). No OD.",
+   "humanActions": "none",
+   "archiveCheck": "Not an archive change: a planned document that would have been a row-28 archive object is not written; no existing record, storage, records-handling routine, retention, archive format, export kind, gallring, huvudman or operating arrangement changes. No CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit: documentation only; no function, text or data changes. No therapeutic claim.",
+   "cluster": "c1-legal-process"
+  },
+  "17": {
+   "title": "G0 core with law flag and carry rule; five bundled fact e-mails",
+   "disposition": "apply-partly",
+   "why": "Decision 4 approves cut 17 ('Law flag (B25)'); OD-10 'Add the law flag': law-based gate conditions are never carried, and a human makes the gates.json schema change. The carry rule rests on a stricter reading (B25) and the e-mails' silence rule on another (B26), both proposed here (method §6; G0 batch). B25 governs carrying, not where the plan puts a criterion; the run-1 re-attachments of the G0 core (agents/34 item 40, upheld by F10 row 'G0 as a whole') are applied only where they rest on nothing unproposed and stay consistent with the rest of G0: the Q-21 licence moves to G3, before the DPA (the contracting chain stays at G0 because criterion 12 and PU-04 need the contracting party at G0, and the COI declarations stay because A35's jäv reading bars a tied person from any Klara decision, which begins at G0). Held for other entries or cuts: criterion 9 and criterion 1's hosting part rest on the staging premise A36, which review M-08 flagged for the fee test (facts not on file), so criterion 9 stays and the question goes to KI in e-mail 1; criterion 17 belongs to the supply-chain cut 62 (A15); criteria 3 and 16 stay as written (cut 1 flagged); criterion 12 stays with criterion 1 (processor chosen at G0). Criterion 13 is split so that the domain part, which rests on no law, can be carried. F11's 3–4 page G0 memo and F10's roles instrument are not specified here.",
+   "definition": "(a) Law flag and carry rule (B25): each G0 criterion in G0 pack §3 gets a column \"Lag\" (ja/nej); a criterion that rests on a statutory duty, an approval, a contract, a role assignment or a non-negotiable is \"ja\", and any criterion not flagged \"nej\" counts as \"ja\". Only a \"nej\" criterion (2, 6, 10, 13 a, 20) may be carried to a later gate, by a human record under the passed gate in docs/gates.json (criterion, later gate, the PI's reason, date); a CI guard (checkCarriedCriteria) refuses anything else and requires every G0 row to be flagged; later gates' criteria can be carried only once numbered and flagged. (b) G0 core: criteria 1–14 and 16–19 as now, except that criterion 11 keeps the contracting chain and the COI declarations at G0 and moves the code licence with its post-project clause to G3, before the DPA is signed; criterion 13 splits into 13 a (neutral domains; nej) and 13 b (46elks number ordered; ja); new criterion 20: the five bundled fact e-mails sent. (c) Five bundled fact e-mails in the first week of January (KI's functions; the PI; Klara Psykiatri; Afa FoU via letter E; 46elks via letter A), each question tagged 'tystnad = standard för bygget (endast utveckling och CI)' or 'svar krävs före' a named gate; silence never closes a Q row, confirms a DBR or settles a role, delegation, legal basis, contract, approval or a fact a legal duty turns on (B26). The guard and fixtures were verified in a scratch copy (guards pass, tsc clean).",
+   "ownerDecisions": "Decision 4 (Approve all 77). OD-10 'Add the law flag' (B25; gates.json schema change by a human). Method adopted (v0.2, v0.4), so B25 and B26 can be proposed; their adoption needs a later 'Adopts: DBR-nnn' clause.",
+   "humanActions": "A human changes the docs/gates.json note/schema to allow a per-gate 'carried' list (OD-10) and records any carried 'nej' criterion with the PI's reason. The PI (and the owner for e-mail 2; the contracting party for letter A, K-01) sends the five e-mails with reply-by dates (GB-42). The owner adopts DBR-[B25] and DBR-[B26] by an 'Adopts:' clause; the PI and KI's authorised representative confirm them (G0 batch). KI answers in e-mail 1 whether staging with staff test phones may run before the hosting provider is in the DPA and the registeranmälan (criterion 9). Signing the licence moves to G3 (owner, Klara, KI).",
+   "archiveCheck": "Not an archive change: criterion 14 (archive) stays a law-flagged G0 criterion; no storage, records-handling routine, retention, archive format, export kind, gallring, huvudman or operating arrangement changes. B25 and B26 cite no archive framework, so no RDR-18 pt 11 row. No CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit. docs/gates.json is not edited (the guard reads an optional field; a human makes the schema change, OD-10). No gate is recorded or passed. Criteria 3 and 16 untouched (cut 1 flagged). B25 and B26 only add protection (method §2); method §5 respected (Q rows and roles are never closed by silence; whether to carry a law criterion is never decided for KI). Moving the licence to G3 keeps it before the DPA and keeps the jäv declarations before any Klara decision. Swedish text with å, ä, ö; roles, not names (OD-11).",
+   "cluster": "c1-legal-process"
+  },
+  "20": {
+   "title": "MDR memo of 4–6 pages instead of the 797-line template (plus MD1)",
+   "disposition": "apply",
+   "why": "Approved (progress.md 2026-12-11 \"Owner direction (decisions 1–4 of the walk-through)\", Cut list: \"Approve all 77\"). No KI re-base note touches it. It rests on no Region archive rule and changes no storage, routine or retention. Run 1 found that only the memo's conclusion changes the system. Läkemedelsverket's reply prescribes no format, so depth is cut while the decision, the signature and the stop condition stay. The F05 stricter pass reversed run 1's cut of MK-26 (MD1: the p.2 categories are Art. 2(12) statements, read from the recipient's side), so MK-26 stays as one fact clause in the T-10 decision line. MD1 is drafted as a proposed entry (method §6).",
+   "definition": "The operator's template becomes a neutral outline of about 4–6 pages: (1) Läkemedelsverket's six intended-purpose questions answered with one decided wording (§3.1, §3.6); (2) one decision line per tension T-01 … T-13, keeping the table and condensing §3.4 and §3.5 into short paragraphs, with MK-08 and MK-09 answered and the T-10 decision cell recording, as a fact, how the p.2 categories were chosen (MK-26; MD1); (3) system functions adopted by reference from IPS §3/§3a and content from CONTENT-DESIGN.md (WP10-T05), replacing the re-walk in §4.1–§4.7 and §4.9; (4) one whole-intervention paragraph (§4.8, number kept) with the caution rule made permanent (its V-06 time limit removed); (5) a Recital 19 paragraph without the for/against table; (6) the conclusion and the route. §2.1–§2.8 (application quotes) are replaced by a pointer to the T-table and §1.5. MK-20 and MK-24 become optional (the §1.2 bullet and the §9 row follow); V-13, V-14, V-15 and V-17 go; D-01 allows KI's own format. RDR-01 option (c) and Decision item 2, WP19-T03, REQ-GOV-007, the G0 pack (documents list, criterion 4, FH-06 (a), checklist), the playbook and the README follow. The claims check (§6), the LMV letter (§8), the MDSW route (§1.1, §7.2) and F-16 (§7.1 item 4, D-03, V-16) are changed by cuts 68, 67, 21 and 38.",
+   "ownerDecisions": "Cut list approved (decision 4). Method adopted (v0.2, then v0.4), so MD1 can be proposed; it is adopted only by a later \"Adopts: DBR-nnn\" clause. OD-11: new outline text names roles, not people (the existing PI name in the header and the §9 signature table is left as it is). No other OD-1…OD-13 item is engaged.",
+   "humanActions": "KI as sponsor (authorised representative) and the PI accept the outline or substitute KI's own format (D-01, G0); the PI states the MK-26 fact in one line; the sponsor decides whether to use an independent reviewer (MK-20, now optional), fills in and signs the memo (G2); a human sets rdr-01-status.json at G1 and G2. The owner adopts MD1 by an \"Adopts:\" clause; the issuer with the PI confirms it before production.",
+   "archiveCheck": "Not held. The memo is a kept record (RDR-18 pt 11 row 2, MDR memo reference; row 28 project and regulatory documents, Bevaras); the cut changes its length and outline only, not its storage, format (signed original, PDF/A), retention, records routine or any export kind. No RDR-18 pt 11 row changes.",
+   "tripwireCheck": "T19: not hit. The memo outline is the sponsor's document; no intended purpose, claim, target group, intervention content or function changes; rdr-01-status.json and gates.json are untouched; the IPS is not edited. T10: new text makes no therapeutic or efficacy claim. Fields: no [ATT FYLLA I] field is filled (MK-04, MK-06, MK-07, MK-12, MK-14, MK-20, MK-26 markers kept; removed fields are deleted, not filled); no signature field touched (the §9 change is a role label only). OD-11: roles only. Swedish text checked for å, ä, ö. Method §5: the memo's conclusion, the eligibility criteria and the sponsor's intended-purpose wording stay the sponsor's; the outline presupposes no conclusion.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "22": {
+   "title": "In-system DSR register replaced by an SOP and an outcome code",
+   "disposition": "hold-archive-check",
+   "why": "Approved, but the cut moves the recording of data-subject requests out of the system into KI's diarium, which is a records-handling and registration routine (Q-38). It also removes the information type \"DSR register\" from RDR-18 pt 11 row 21 (KI DHP 2.7.2: \"Begäran om radering av personuppgifter … diarieförs\"). Under the archive rule (CLAUDE.md; plan §13; OD-9), it waits for CHG-0001. Until then the plan keeps the register, with hold notes.",
+   "definition": "Drop the in-system DSR register: `wdr.dsr`, its UI, deadline tracking and the per-request Art. 17(1)/17(3)/17(3)(d) decision fields. An SOP and a DPA clause require any study staff member, the PI included, to forward a rights request to KI's registrator within 2 working days (Art. 28(3)(e)). A request that arrives as an inbound SMS is closed on its review item with the outcome code `dsr_forwarded` and KI's diarienummer, one value in an existing code list. Erasure decision rows store that diarienummer, and the reasons sit in KI's decision (Art. 12(4)). Nothing is built for Art. 20. When applied, the cut needs an IPS F-24 wording change (\"a request register\") by the issuer with the PI, and an RDR-15 amendment.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 \"Keep the check under KI\".",
+   "humanActions": "KI's arkivansvarig answers CHG-0001. KI's registrator confirms the forwarding and diarisation routine. KI's authorised representative agrees the DPA forwarding clause at signature. When the cut is applied, the IPS issuer with the PI rewords F-24 (\"a request register\"), a human act.",
+   "archiveCheck": "Yes, clearly. The cut changes where requests from data subjects are recorded and registered, a records-handling routine (Q-38), and removes the \"DSR register\" type from RDR-18 pt 11 row 21. It is held for CHG-0001, and the plan keeps the register meanwhile.",
+   "tripwireCheck": "T13 / records routine: hit, so the cut is held for the archive check (CHG-0001). T12: the forwarding is an audited review-item outcome, so no audit write is removed. T19: no function is added; the IPS F-24 wording change is a human act of the issuer with the PI, recorded under humanActions. Before G2 the class is only Normal or Kritisk.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "23": {
+   "title": "Outbox leases, claim state, leader lock and two-leader suites out",
+   "disposition": "apply",
+   "why": "Approved in the cut list. This is a pure engineering simplification (fields-strict F08, simplify, no entry). One worker sends about 20 SMS per slot, and a conditional UPDATE plus the NOT NULL UNIQUE dedupe_key already gives at-most-once delivery. Not archive-held.",
+   "definition": "Drop the `claimed` state, `lease_until`, SKIP LOCKED, the keepalive leader lock and the two-leader suites. The claim (step A) becomes a conditional update from `scheduled` to `sending` that records a new `sending_at`. One worker runs. A session advisory lock taken at start refuses a second worker, and correctness never depends on that lock. Step B re-checks under FOR UPDATE the full REQ-SCH-007 set (phase, withdrawal, pause, scope, sub-study status) plus consent, serialised with withdrawal (I-10). The periodic job moves a `sending` row to `uncertain` once it is older than the stale limit, which is set above the provider-call timeout and measured from `sending_at`. Kept: dedupe_key, steps A and B, `uncertain`, crash-after-accept, both withdrawal interleavings and the 10,000-send property test. New tests: two concurrent claims of one row (one wins), a second worker refused at start, and suspending the sub-study stops the next due row. The dead-man alarm becomes \"due rows still `scheduled` more than 10 min after `due_at`\". The retired-term guard gains `claimed` (backticked) and lease_until, as it did for the earlier retired states (EC-12). The guard keeps the plan's vocabulary consistent and changes no design.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles.",
+   "humanActions": "none",
+   "archiveCheck": "Not held. `lease_until` and the claim state are technical scheduling fields with no record content (RDR-18 pt 11 row 11, \"purely technical columns\"). Removing them before any data exist changes no storage method, retention, archive format, export kind, gallring, huvudman or operating arrangement.",
+   "tripwireCheck": "T3: no send, cancellation or timing rule changes. The conditional update and dedupe_key keep at-most-once delivery. T12: no audit write is removed. T18: no grant change. `sched.claim_due()` stays SECURITY DEFINER, owned by `queue_owner`, and an advisory lock needs no grant. The wider step-B re-check strengthens the RSK-04 control (no send after withdrawal). T13: removing a technical column before any data exist is no change of storage method or retention. Pass. Guard check: with the doc edits and the guard change applied to a scratch copy, the vocabulary guard passes.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "27": {
+   "title": "Release-note and provenance generators",
+   "disposition": "apply",
+   "why": "Basis: the cut list 'Approve all 77' (decisions 1–4).\n\nfields-strict F06, F10 and F11 classify REQ-DOC-007/WP18-T05 and WP18-T07 as no-open-question (simplify):\n- a dated hand-kept table meets CONSORT 2025 item 10 and CONSORT-EHEALTH 3b-i and 5-iii;\n- a ten-row provenance table is easy to keep by hand.\n\nThere is no regulatory reading, so no entry, and no archive subject.",
+   "definition": "Both generators go.\n\nRelease notes:\n- CHANGELOG.md is updated in every PR. Each entry is marked 'Deltagarpåverkan: ja/nej' and, for a Kritisk-Studie change, cites its CHG. The tagged section is the release note.\n- From G2, CHANGELOG.md holds one hand-kept table, 'Ändringar efter studiestart', with the columns date, release or tag, CHG id, cohort affected, reason and ändringsansökan reference.\n- That table is the GC gate's CONSORT item-10 change log and carries the CONSORT-EHEALTH 3b-i and 5-iii notes. It is checked against the CHG list at G6 and G7, and the CHG records stay the source.\n- Signed tags and /version stay.\n\nProvenance:\n- The ported-module table (about ten rows, from plan §10.1) is kept by hand in system description §3.2.\n- It is checked against the tagged build at each release tag (REQ-GOV-010 unchanged).\n- Whether the table moves instead to a validation-plan annex (F01/F10) is left to the PI at G2.",
+   "ownerDecisions": "Cut list 'Approve all 77' (decisions 1–4).",
+   "humanActions": "- PI, at system description v1.0 approval (G2): decide whether the ported-module table stays in §3.2 (the plan default, REQ-GOV-010) or moves to a validation-plan annex referenced from §3.2. F01/F10 recommend the annex, so that EPM's approved baseline is not a list of code modules. Until the PI decides, it stays in §3.2.\n- PI or data manager: check the 'Ändringar efter studiestart' table against the CHG list at G6 and G7.",
+   "archiveCheck": "This cut touches none of storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The release notes and the provenance table remain system documentation (RDR-18 pt 11 row 28) with the same content; only the tooling that writes them goes. Not held.",
+   "tripwireCheck": "- T10/RC-09 (no claims in the changelog): unchanged.\n- The GC 'CONSORT item-10 change log' is kept, as a hand table.\n- The Kritisk-Studie CHGs and REQ-GOV-006 are unchanged.\n- The plan §13 emergency-advisory expiry test and the G4 runtime window are untouched.\n- T13, T19: n/a.\n\nResult: pass.",
+   "cluster": "c6-trial-methodology"
+  },
+  "28": {
+   "title": "Own WCAG review: the external accessibility audit before G3 becomes a recorded own review (egen granskning)",
+   "disposition": "apply",
+   "why": "The owner approved this cut on 2026-12-11 (decisions 1–4, \"Cut list: Approve all 77\"). It is not flagged, and the KI re-base does not make it moot: it rests on DOS-lagen and Digg guidance, not on Region archive rules. The binding direction column of report §(f) row 28 reads \"A29; staff routes if A26 chosen\". A29 is a practice entry (step 2): Digg's guidance on the statement is level 2 and strong, and it lists \"egen granskning\" as an evaluation method; MDFFS 2019:2 6 § p. 4 asks only that the method be stated. The owner chose A26 under OD-12 (decision 13), so the own review covers the staff routes too. The cut touches no storage, records, retention, format, export or huvudman subject, so there is no archive hold. HEAD still requires an external audit everywhere: plan §6 G3, WP17 Human, Q-22, the G0 pack, roles memo P-12, the system description, JF-12, RDR-22 and letter E.",
+   "definition": "The G3 accessibility criterion changes from a passed external WCAG audit (granskning av extern part, funded under Q-22) to a recorded own review (egen granskning, DBR-[A29]).\n\nNew task WP17-T04. The review runs on staging with synthetic data: before G3, at the rct-1.0 OQ, and then once a year until G7. During conduct the yearly review is in WP20-T01. The WP17-T01 axe job and the WP17-T02 manual checklist run over a defined sample:\n- every participant route and state: consent with ticks and the youth insert, each instrument layout, the checklist, goal choice, the send-time page if it exists, the feedback read page, withdrawal and receipt, and the statement and notice pages;\n- every staff route × role (DBR-[A26], cut 75).\n\nThe method, the date and the deficiencies are recorded in the existing artefact validation/a11y-manual.md. The record is signed by a reviewer who did not build the pages. KI as controller appoints the reviewer on the PI's proposal; the role is recorded in the repository and the signed original is kept at KI (OD-11). SB-44 is reworded, not filled. The review date is the statements' \"bedömning utförd\" (DBR-[A30]).\n\nThe audit is removed from Q-22, the G0 pack (ÄG-02 text, the Q-22 row, GB-16), roles memo P-12, RDR-22 pt 5, letter E (K-20), WP17 Human, JF-12 and the system description.\n\nKI's accessibility function is asked by G2 whether KI's policy accepts egen granskning. An external review is bought only if KI says no, after a complaint or on a supervisory request.\n\nThe HTML validator for 4.1.1 is not added here: it belongs to entry A28 (union build, JF-12 c, e), outside this cluster.",
+   "ownerDecisions": "- Decisions 1–4 (2026-12-11): the method adopted (v0.2, re-adopted at v0.4) and \"Approve all 77\".\n- Decision 13 (OD-12): all seven robust designs chosen, including A26 (the staff web meets DOS-lagen), so the own-review sample includes the staff routes.\n- OD-11 (roles only, forward): SB-44 and the review record name the reviewer's role. The name stays an [ATT FYLLA I] field and in KI's signed original.\n- No H-decision. KI's policy answer is a confirm-fact (fact 22).",
+   "humanActions": "- PI: send KI's accessibility function one e-mail by G2, with the JF-12 b statement questions (PI sheet item 32). It asks whether KI's policy accepts egen granskning, the address of KI's feedback function and the exact authority name.\n- PI: propose the own reviewer by G2, a person who did not build the pages. KI as controller appoints the reviewer (SB-44).\n- PI: approve the system description wording at G2 (FH-20).\n- Reviewer: run and sign the review before G3 and then yearly until G7. Real-device checks stay human.\n- Owner: adopt DBR-[A29] for dev and CI with an \"Adopts:\" clause in progress.md.\n- KI's authorised representative: confirm DBR-[A29] before G3. REQ-ACC-001 cites it, and a G3 release relies on that row.\n- If KI's policy requires an external review, the PI and KI's authorised representative fund it under Q-22.",
+   "archiveCheck": "Not held. The cut changes who performs the accessibility review and how it is funded. It does not change storage, records-handling routines, retention, archive format, export kinds (RDR-18 pt 11 rows), gallring, the huvudman or the operating arrangement.\n\nThe review record goes into the already planned validation artefact validation/a11y-manual.md, so there is no new record type. The statements and their captures stay under REQ-OPS-013 and RDR-18 pt 11 row 29 as written.",
+   "tripwireCheck": "- Non-negotiables: none touched (no interpretation, aggregation, AI, journal or recipient change).\n- T19: no new function and no change to the intended purpose, claims, target group or content; the IPS is untouched.\n- T9: before G2 and before any freeze; the system description is still a pre-G2 draft, and the PI approves its wording at G2.\n- T10: no claims.\n- T11 and T16: the review runs on staging with synthetic data; no new recipient and no production data.\n- T14: nothing added.\n- No edit to gates.json, rdr-01-status.json, CLAUDE.md or evidence/.\n- No VER, approval, ethics, registry or signature field is filled. SB-44 and the review signature stay unfilled [ATT FYLLA I] or human fields; only the question is reworded (OD-11), and the decider stays the controller.\n- Class Normal (documentation of a later Normal build).",
+   "cluster": "c8-access-recruitment"
+  },
+  "29": {
+   "title": "One PI-signed clinician handbook instead of a bespoke safety SOP (with A10)",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); not moved by the KI re-base (KI is not a care provider, which supports the non-care framing the handbook keeps). Run 1: standard emergency steps and employers' orosanmälan mechanics exist, and a wholesale care routine would frame the work as care (evidence against the research answer in JF-01). After the direction the cut carries A10 (JF-03 f: a fixed data scope per disclosure ground, the stricter reading that reversed run 1's lenient 'coded record is enough'), drafted as a proposed entry. The acute ground table is H3's default (A9 withdrawn, review M-05) and the non-acute cannot-consent case is H29; both stay controller decisions and are not entries.",
+   "definition": "The safety SOP of REQ-SAF-009 / RDR-10 pt 6 is written as one PI-signed clinician handbook, signed before G3. It has its own short research emergency route (direct the participant to 112, 1177 or akutpsykiatri, no assessment beyond that), refers to the clinicians' employer only for the mechanics of an orosanmälan, and also holds the feedback rules (the Q-29 decision, by default option 1; the phrase list; the PI's monthly sample), the review routine and SLA, the ground table, the deputy rota, pause/stop rules, the DMC decision and the caller's handover in the pre-consent call. The ground table fixes the data disclosed per ground (consent: identity, phone, reason for referral as told to the participant; emergency: identity, phone, nature of the acute concern; statutory report: what the duty requires); the code implies the scope, with no new column and no free text (A10). In the pre-consent call the caller (the delegated researcher), not 'the clinician', acts outside the system per the handbook (RDR-12 pt 3, RDR-10 pt 4, plan §9.2), and the JF-01 d question and the RDR-11 default bullet describe it so. 'Feedback SOP' references become the handbook. The term 'safety SOP' elsewhere stays valid because REQ-SAF-009 defines it as the handbook.",
+   "ownerDecisions": "Cut list approved (decision 4). H3 (grounds for safety measures, route B default) and H29 (non-acute disclosure without consent) remain decisions of KI's authorised representative and the PI; H8 (Q-29) remains the PI's; H12 (where a safety-call note is kept) remains KI's records decision with its own archive check. OD-11: handbook text names roles. A10 is adopted later by an \"Adopts:\" clause.",
+   "humanActions": "The PI, with the study clinicians, writes and signs the handbook before G3; the PI confirms Q-08 (employer and capacity) at G0 so that the orosanmälan mechanics can reference the right employer; the PI decides Q-29 (H8). KI's authorised representative decides H3 and H29 and confirms A10 (DPO consulted). Optionally, the IPS issuer with the PI aligns 'feedback SOP' in F-08 and 'safety SOP' in §3a Monitoring to 'clinician handbook' at the IPS v1.0 edit (a human edit). The owner adopts A10.",
+   "archiveCheck": "Not held. The handbook is the same kind of document as the SOP (RDR-18 pt 11 row 28 and the Bevaras list: project descriptions with SOPs); its form changes, not its storage, retention, format or a records routine. The ground table adds no data item or record. H12 (location of a safety-call note) is a records routine but is not part of this cut; it keeps its own archive check under KI.",
+   "tripwireCheck": "T7 (click-to-send) and RDR-07 unchanged. T8: no journal or clinical free-text field; the ground table is handbook text and adds no column. T11: no recipient added; disclosure becomes narrower. T19: the handbook is the sponsor's routine; no function or purpose changes. The IPS still says 'feedback SOP' (F-08) and 'safety SOP' (§3a Monitoring); both remain accurate because REQ-SAF-009 defines the safety SOP as the handbook, and any alignment is a human act (see humanActions), not planned here. Non-negotiable 'no journal, no clinical free text' kept. REQ-ENR-004 kept: nothing beyond `not_proceeding` is stored after a pre-consent handover. Method §5: legal bases (H3, H29) and the Q-29 option (H8) are not decided for the controller; the texts say 'the Q-29 decision', with option 1 only as the recommended default.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "32": {
+   "title": "Validation plan of five pages or fewer",
+   "disposition": "apply",
+   "why": "Basis: the cut list 'Approve all 77' (decisions 1–4); report §(f) 'After the direction': H25.\n\nfields-strict F11 (WP18-T01 row): the stricter reading, applying ICH E6(R3) as if binding, is not minor and adds a monitor, so criterion 3 fails and the simplification stands.\n\nThe 'GCP not binding' premise is a step-6 decision (report §k, 'Lenient defaults still relied on': WP18-T01 | GCP not binding | PI (H25)). It is routed to the PI as one G0 line with the recommended default 'no'. It is a huvudman decision, not a register entry (method §5).",
+   "definition": "WP18-T01's validation plan becomes risk-based and at most five pages long. It covers:\n\n(1) About ten trial-critical functions, ranked by risk, each with one OQ/UAT step:\n- at-most-once dispatch and quiet hours;\n- withdrawal stops sends;\n- allocation concealment (REQ-RND-005, kept);\n- token security;\n- the export and the blinded package;\n- the audit chain;\n- the ethics and registry gate (REQ-GOV-001, -005);\n- consent capture (per-scope ledger, ageOn(), the maturity record for 16–17-year-olds);\n- the deployed content hash matches the approved texts;\n- review-queue completeness (every inbound SMS and STOPP).\n\n(2) The CI suites, with their REQ IDs, as evidence.\n\n(3) The WP18 test runs: the soak and load runs (T02, T04) and the time-travel run (REQ-SCH-015). This is worded so it holds wherever cuts 33 and 59 place them.\n\n(4) Two UATs, walked by the research coordinator and a study clinician, not the developer:\n- the pilot UAT before G3;\n- the RCT UAT on staging before G5, which is also the staging OQ of the RCT-only paths and WP18-T08.\n\n(5) The pilot, as evidence for the pilot paths only.\n\nThe per-journey IQ/OQ/PQ protocols go. The acceptance criteria and the REQ-DOC-008 section stay. ICH E6(R3) is cited only as a voluntary benchmark, with no GCP claim (W-26).\n\nH25: the PI answers in one line, recommended at G0, whether KI's routines apply GCP or study monitoring. The recommended default is no, with the monitor role unassigned; the default holds until the PI answers.",
+   "ownerDecisions": "- Cut list 'Approve all 77' (decisions 1–4).\n- H25 is a huvudman decision for the PI at G0. It is recorded as a G0 pack line with its recommended default; it is not an owner decision.",
+   "humanActions": "- PI, recommended at G0 (H25): one line on whether KI's routines apply GCP (ICH E6(R3)) or study monitoring to this non-drug study. Recommended default: no, with the monitor role unassigned.\n- PI: sign the validation plan before G3.\n- Research coordinator and a study clinician: walk and sign the pilot UAT before G3 and the RCT UAT before G5.",
+   "archiveCheck": "This cut touches none of storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The validation records keep their class (RDR-18 pt 11 row 28, Kvalitetskontroller); fewer protocol documents are produced. Not held.",
+   "tripwireCheck": "- T16: the UATs and the OQ run on staging, walked by staff; Claude Code never touches production.\n- REQ-RND-005 is kept (the 10,000-allocation randomisation OQ, concurrency, leakage), so the I-07 evidence is unchanged.\n- The acceptance criteria (missed windows; no send after withdrawal) are kept.\n- No GCP-compliance claim (W-26) and no therapeutic claim.\n- No decision is made for the controller: H25 is put to the PI with a recommended default.\n- T19: none.\n\nResult: pass.",
+   "cluster": "c6-trial-methodology"
+  },
+  "33": {
+   "title": "Fake-clock path and staging 400-day run replaced by a CI simulation in the built image",
+   "disposition": "apply",
+   "why": "Approved in the cut list. Simplify, no entry (fields-strict F08, F06, F11). The Clock is already injected. A run inside the built image can be repeated on every tag and exercises the deployed artefact. The offset path, by contrast, is a dangerous runtime path in the production image. Not archive-held.",
+   "definition": "The 160 × 400-day time-travel simulation runs in CI inside the built worker image of each release tag, against postgres:18 pinned by digest, with the injected Clock and the fake provider. It is the OQ evidence for REQ-SCH-015, with the pass criteria unchanged: no out-of-window send, and each planned SMS sent exactly once. No image contains a fake-clock offset path. WP05-T08 is withdrawn, and REQ-GOV-008 asserts the absence of the path. Staging UAT uses backdated synthetic seeds (studyctl seed) plus one smoke run across a DST date. The G5 staging walkthrough (WP18-T08) uses backdated seeds. The load-test target (REQ-OPS-007) belongs to cut 59, not this cut.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles.",
+   "humanActions": "none",
+   "archiveCheck": "Not held. The cut concerns test evidence only (validation records, RDR-18 pt 11 row 28). No change to storage, retention, format, export kinds, gallring, the huvudman or the operating arrangement.",
+   "tripwireCheck": "T16: the simulation uses synthetic data in CI only, never production data or a production system. T9, T13 and T19 are not touched. REQ-GOV-008 (participant data only in production) is strengthened. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "35": {
+   "title": "RCT interest form deferred to the paid-ads choice",
+   "disposition": "apply",
+   "why": "Approved, with MD8. HEAD plans the RCT interest page as built after G3 (WP08-T07, REQ-ENR-002, RDR-12 pt 1, plan §5, §9.3, WP18, the roles memo F0 row and the playbook). The cut defers it to the paid-ads decision (Q-16), taken before the RCT application is filed. The IPS F-14 wording is a human act of the issuer with the PI, so it is listed under humanActions and not planned as an edit; MD8 records the robust wording.",
+   "definition": "Build WP08-T07, the RCT interest form, only if the PI, with the owner on budget, decides before the RCT application is filed (2027-11-01) that paid ads run (Q-16). The form keeps its design: honeypot, minimum fill time, rate limit, +46 7x only, phone-hash dedupe, Art. 13 notice, and the channel code as a path segment. If no paid ads run, the RCT uses a static study information page whose call to action is SMS or phone self-referral, as in the pilot, and REQ-ENR-002 is withdrawn. IPS v1.0 F-14 is worded \"static study information page; optional RCT interest form\", so that it holds either way (MD8, robust design). ALTCHA (cut 36) and the recruitment host (cut 37) are other clusters' cuts. The web-capture lists (REQ-OPS-013, WP20-T06) keep \"RCT interest page\", because they capture whichever public pages exist.",
+   "ownerDecisions": "Decisions 1–4 (cut approved; method adopted). No OD covers paid ads: Q-16 is the PI's.",
+   "humanActions": "The IPS issuer with the PI words F-14 in IPS v1.0 as \"static study information page; optional RCT interest form\". This is a human edit, and T19 is not triggered. The PI, with the owner on budget, answers Q-16 on paid ads before 2027-11-01. The owner adopts DBR-[MD8]. The issuer with the PI and KI's authorised representative confirm it.",
+   "archiveCheck": "No. Nothing is stored now. If the form is built, interest-form registrations stay in RDR-18 pt 11 row 5 as planned, and the public pages stay in the WARC captures (REQ-OPS-013, left unchanged).",
+   "tripwireCheck": "T19: this change set adds or removes no function in the IPS; the F-14 wording is the issuer's human edit with the PI. T14: no third-party scripts either way. T9: before G2; the RCT texts are G4 content. Building the form at G4 is Kritisk-Studie (public endpoint).",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "37": {
+   "title": "Recruitment/information host not built for the pilot (deferred to G4)",
+   "disposition": "apply",
+   "why": "The owner approved this cut in decisions 1–4 (\"Approve all 77\"); the direction column is \"—\".\n\nNo rule is read here. Fields-strict F09 calls it \"Not interpretive\", and EPM's attachment list is met by putting the page text in the G2 pack, so the cut needs no register entry. Under the KI re-base, the controller's communications function is KI's.\n\nThe cut is not held for the archive check. The public study-information page is still a web page under RDR-18 pt 11 row 29, captured by REQ-OPS-013 as written. The study system's storage, routines and operating arrangement do not change.\n\nAt HEAD, RDR-21 pt 6 and plan §7.6 still plan a recruitment/information host without a pilot deferral, and plan §7.6 counts only two hosts.",
+   "definition": "The recruitment/information host of RDR-21 pt 6 is not built for the pilot. Its domain is still registered at G0 with the link host (Q-24; G0 criterion 13), so that it gains history.\n\nFor the pilot, the study-information page is by default KI's standard research-recruitment page on KI's own website. Its text (information summary, contact routes, links to the privacy notice and the accessibility statement) is drafted under WP19-T07 and goes into the G2 pilot application. KI's communications function confirms by G1 that it can publish the page, and says which third-party scripts the page carries; that answer is DPIA input (WP19-T06). The page is outside the study system and outside REQ-PRV-002.\n\nIf KI cannot publish it, a static, form-less page is built on the recruitment host (1–2 PD), with its text in the G2 application.\n\nThe recruitment host is built at G4 only if Q-16 confirms paid ads or the RCT interest form is adopted (cut 35). It then serves as the ad landing page and later as the post-close notice.\n\nWherever the page is hosted, REQ-OPS-013 captures it as written (RDR-18 pt 11 row 29). Plan §7.6 is aligned with RDR-21 pt 6 (fields-strict keep row \"RDR-21 pt 6 / §7.6 (host separation)\").",
+   "ownerDecisions": "- Decisions 1–4 (2026-12-11): \"Approve all 77\".\n- Owner direction 2026-12-11: KI is forskningshuvudman, so by default KI's communications function hosts the pilot page.\n- Q-16 (PI, by G4) triggers the build. Q-24 (domains at G0) is unchanged.\n- No OD or H decision.",
+   "humanActions": "- PI: ask KI's communications function by G1 (G0 pack §4.1 row \"Studiesida\") whether KI can publish the pilot study-information page and which third-party scripts it carries.\n- PI: put the page text in the G2 pilot application.\n- The controller or the processor registers both participant domains at G0 (Q-24; G0 criterion 13, unchanged).\n- PI: decide Q-16 by G4. The answer triggers or skips the recruitment-host build.",
+   "archiveCheck": "Not held. Storage, records-handling routines, retention, archive format, export kinds, gallring, the huvudman and the study system's operating arrangement are unchanged.\n\nThe public study-information page is a web page under RDR-18 pt 11 row 29 (KI DHP 4.4 \"Webbsidor: Bevaras\") wherever it is hosted, and REQ-OPS-013 and WP20-T06 capture it as written. The page holds no study records, and the processor still runs the study system.",
+   "tripwireCheck": "- T19: IPS F-14 (recruitment, information and consent hosting) is unchanged; no function is added.\n- T14: no change to the study-system pages. The KI-hosted pilot page is KI's own publication, outside REQ-PRV-002. KI is asked which third-party scripts it carries, so that the DPIA input can state it (WP19-T06). The system description says the page is outside the study system. Report §(g) \"neutral domains, no trackers\" still holds for the study system's hosts, and SMS links still point only to the study's own hosts (RDR-21 pt 6; REQ-PRV-008).\n- T9: the page text goes into the G2 application, so its wording is Kritisk-Studie from G2 and under T9 after the freeze.\n- T11: no recipient is added.\n- Non-negotiables: none touched.\n- Class Normal.",
+   "cluster": "c8-access-recruitment"
+  },
+  "38": {
+   "title": "F-16 displayed sum: not built by default with ISI-only cut-offs",
+   "disposition": "apply-partly",
+   "why": "Approved (decision 4, \"Approve all 77\"); the KI re-base does not touch it. HEAD already makes the sum conditional on the PI (REQ-ELG-002, RDR-08 pt 3, WP13-T03, Q-07), so the plan only gains the recommended default and its control: with ISI-only cut-offs no displayed sum, a hand sum and an independent second hand sum, nothing but the decision recorded (H6). The final withdrawal of F-16 and REQ-ELG-002 waits for the PI's H6 decision and the issuer's IPS edit, so the cut is applied in part. The review withdrew the F-16 entry (MD4/G4; M-03, N-05): 'F-16 not built' is H6's default, not a register entry.",
+   "definition": "Q-07, RDR-08 pt 3, REQ-ELG-002, WP13-T03, plan §9.5, the playbook's WP13 prompt and the G0 pack state the recommended default: if the protocol's cut-offs are ISI-only, F-16 is not built; the reviewer sums by hand from the raw items and the codebook, with no notes outside the system, and a second delegated person sums independently from the same raw data in the system before the decision is recorded; neither sum, the distance to the cut-off nor the second check is recorded, only the decision per criterion with its reason code (≈1–2 min per review, ≈180 reviews). The hand-sum steps go in the enrolment SOP (WP19-T10). With a PSS-10 cut-off the PI chooses between that and the displayed sum under RDR-08. The memo's D-03 is dropped (the decision is the PI's under Q-07), and V-16 and W-27's manual check apply only if a sum is built. REQ-DEV-004 (monthly offline check) stays the main control. IPS F-16, IPS §2 and §3a, the system description (§1 MDR paragraph, SB-04) and JF §2 are aligned only after H6.",
+   "ownerDecisions": "Cut list approved (decision 4). H6 (Q-07: criteria, cut-offs, and whether a sum is displayed) is the PI's decision by G2; the plan states only the recommended default. No register entry (MD4 withdrawn by the review).",
+   "humanActions": "The PI decides Q-07 (H6) by G2: the cut-offs and whether a displayed sum is needed. If no sum: the IPS issuer with the PI edits F-16, §2 and the §3a Diagnosis and Decision-support lines (T19 human edit), REQ-ELG-002 is withdrawn by an owner edit, and the system description (§1 MDR paragraph, SB-04) and JF §2 are aligned; the PI signs the enrolment SOP with the two hand sums.",
+   "archiveCheck": "Not held: nothing new is stored (hand sums leave no record inside or outside the system); eligibility decisions stay in their RDR-18 pt 11 row; no retention, format or export change.",
+   "tripwireCheck": "T4: no score is shown to anyone under the default (stricter than HEAD). The non-negotiable's 'one exception: the bare eligibility sum' is unchanged and still available if the PI chooses it; the WP00-T10 eligibility-sum import guard stays. T19: IPS F-16 and §2 are not edited here; their change after H6 is a human act of the issuer with the PI. No new data item (hand sums are not recorded), no new flow or recipient. Method §5: the criteria and cut-offs stay the PI's (protocol content); no decision is made for the controller.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "39": {
+   "title": "Birth-year check out of the pilot",
+   "disposition": "apply",
+   "why": "Approved; no entry is needed, because the cut is a deferral: the PI decides Q-12(2) at G2 and Q-10 for the RCT by G4. At HEAD, web-staff writes a salted birth-year hash for every prospect (RDR-12 pt 2, WP08-T01, §8.1), although REQ-ASM-009 serves only T2–T4, which the pilot (T0, T1) does not have. Review N-22 confirms the item is \"no birth-year check in the pilot\".",
+   "definition": "No salted birth-year hash and no T2–T4 birth-year check in pilot-1.0. If the PI adopts REQ-ASM-009 for the RCT (Q-10, by G4), it ships in rct-1.0. The hash is then derived from the encrypted date of birth when the check is activated, so nothing new is collected. Second trigger: if the pilot protocol adds T2–T4 under Q-12(2) at G2, the check ships in pilot-1.0 (≈3 dev PD and a participant step). The pilot's number-confirmation control (RSK-18, REQ-ASM-006) belongs to cut 9 and is unchanged here.",
+   "ownerDecisions": "Decisions 1–4 (cut approved). No OD; Q-10 and Q-12(2) are the PI's.",
+   "humanActions": "The PI decides Q-12(2) (pilot timepoints) at G2 and Q-10 (the RCT birth-year check) by G4.",
+   "archiveCheck": "No: it stops collecting one hash in the pilot; no stored record type, retention row or archive format changes (RDR-18 pt 11 row 15 keeps the RCT check).",
+   "tripwireCheck": "T9: before G2; the data captured in the pilot shrink by one hash, and no step is added. T2/T3: the check stays content-independent. T19: IPS F-26 stays \"if adopted (Q-10)\", so no wording change is needed.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "41": {
+   "title": "Window-relative timing in the blinded package; distributional separation test dropped",
+   "disposition": "apply",
+   "why": "Approved in the cut list. Simplify, no entry (fields-strict F06). Blinding the analyst is the only blinding this trial allows. Timing relative to each window's opening removes the structural leak more cheaply than a distributional test does: under a Q-12 end-of-programme anchor, the offset from allocation differs by about 40 days between the arms. Not archive-held.",
+   "definition": "In the blinded outcomes package (RDR-18 pt 4; REQ-DAT-004; WP16-T02), each timepoint's day offset is measured from that timepoint's window opening, not from allocation. The known-arms golden-file test keeps only the presence assertion: no blinded variable may be present for only one arm. The distributional criterion (\"presence or timing alone separates the arms\") is dropped. The masked A/B label, the allowlist and the three package kinds stay. The process and unblinded packages keep offsets from allocation.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles.",
+   "humanActions": "The PI, with the trial statistician, confirms the blinded-package timing variable in the SAP hand-off and the unblinding plan (Q-34, G4), as F06 run 1 proposed (agents/29 item 23, decider \"PI with the trial statistician\").",
+   "archiveCheck": "Not held. The research packages stay the same export kinds under RDR-18 pt 11 row 24; only one variable's reference point changes. The archive extract keeps the original timestamps (RDR-18 pt 8 (h)). No change to storage, retention, format, gallring, the huvudman or the operating arrangement.",
+   "tripwireCheck": "T11: no new recipient or identifying field; the blinded package stays allowlisted. T1 and T4: no participant-facing or scored output. T13: no change of archive format or export kind. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "42": {
+   "title": "Lock dumps dropped",
+   "disposition": "hold-archive-check",
+   "why": "Approved (decisions 1–4); the KI re-base did not make it moot. Dropping the dumps changes what the processor stores and removes a record type that RDR-18 pt 11 row 24 holds as 'KI decision pending' (KA-02, KA-08). The field tables already route it through 'T13 plus the archive check, in the same CHG as item RDR-18 pt 3' (fields-strict F06), and the synthesis flags 'Archive-checked CHG'. Under the archive rule (CLAUDE.md; plan §13; OD-9) it is held for CHG-0001, and the plan keeps the dumps until KI's arkivansvarig answers.",
+   "definition": "Proposed (held): a lock, T1 or final, is a receipted, hashed lock export run with deviation counts by kind and arm, and no encrypted database dump is made. The ledgers, the hash-chained audit with its off-host anchors, and the lock export's SHA-256 and receipt are the integrity evidence. Once applied, row 24 loses 'lock dumps'; the decommissioning route (RDR-18 pt 8; G7) no longer covers dumps; the erasure register is no longer checked against dumps (WP05-T12; RDR-15 pt 5); and G6, §9.13, RSK-19, RDR-21 pt 4, KA-02, KA-08, JF-07 a, JF-14 a, b and d, JF-19 a, the roles memo, the SRC-LAW-19 row and W-19 lose their dump references. Now: short notes at the normative statements (RDR-18 pt 6, REQ-DAT-006, WP16-T05), and CHG-0001 row 42, which lists every consequential location for the edit after the answer.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 (archive check under KI, answered by KI's arkivansvarig).",
+   "humanActions": "KI's arkivansvarig answers CHG-0001 row 42, with KA-02 and KA-08, when the list is sent at G0 (WP19-T15).",
+   "archiveCheck": "Changes storage and records: RDR-18 pt 11 row 24 (lock dumps) and the decommissioning route of pt 8 (KA-02, KA-08). Not applied before CHG-0001 row 42 records KI's arkivansvarig's answer.",
+   "tripwireCheck": "T13 (storage method; retention map row 24): hit, so held. T12: no audit write weakened (the lock export run keeps its export_run and audit rows). T18: no grant change. T19: no new function (IPS F-23 'data locks' unchanged). Others not touched; no VER, approval or ATT FYLLA I field touched.",
+   "cluster": "c5-archive-records"
+  },
+  "43": {
+   "title": "Retention map of about 11 types; data-driven gallring; J and L active",
+   "disposition": "apply-partly",
+   "why": "Approved; the direction column says 'J, L active', and the KI re-base note says 'cut 43 is applied with DHP rows, J and L staying KI decisions'. The coarse map and the data-driven retention.apply() change the retention map and the gallring routine. T13 names the retention map explicitly (CLAUDE.md archive rule; plan §13; OD-9), so that part is held for CHG-0001 and the 31-row table stays. The 'J and L' part changes no retention. It makes KI decide the SMS provider's copies (row 12, former J) before the first participant SMS, and the allocation-list import file (row 10, former L) before the import. RDR-18 row 12 and RDR-21 pt 8 already require that for J, but KA-02, the G0 pack and plan Q-17(b) still give G4, so this alignment is applied now. J and L are KI decisions, so D1 is not drafted as an entry (KI re-base note: D1 and D2 become KI decisions).",
+   "definition": "Held for CHG-0001: the retention map keeps about 11 coarse information types instead of 31, each on one row of KI's dokumenthanteringsplan v1.11 or 'pending KI', in db/retention-map.yaml with the every-table-mapped catalogue test, rendered as CSV only; the 31-row table of RDR-18 pt 11 stays as background evidence, not a maintained artefact. retention.apply() is driven by the map (type to tables, columns and a selector) on one overwrite path with erasure.apply() (cut 7, OD-4). During conduct it runs only for prospects who never join (row 5), for erasure, and for the KI-decided types that act during conduct (rows 12 and 10); every other type is handled once at G7 under KI's decommissioning route. Short notes go at RDR-18 pt 11 (intro), REQ-DAT-015, WP02-T11 and WP16-T06. Applied now (J and L): RDR-18 pt 11 row 10 says the list file is decided before the import (G5); KA-02, the G0 pack (§4.4 row Q-17 b and §7 row Q-17 (b)) and plan Q-17(b) give row 12 a G3 deadline (before the first participant SMS) and row 10 'before the import'; the G3 criteria require KI's decision on row 12 before the first participant SMS.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 (archive check under KI); KI re-base note (applied with DHP rows; J and L are KI decisions); H34 unchanged (prospects decided before the first prospect).",
+   "humanActions": "KI's arkivansvarig answers CHG-0001 row 43 (with KA-01 and KA-02). KI decides row 12 before the first participant SMS (G3) and row 10 before the list import (G5).",
+   "archiveCheck": "Held part: every row of RDR-18 pt 11 (map granularity) and pt 7 (gallring execution), with KA-01 (mapping) and KA-02; not applied before CHG-0001 row 43 records KI's arkivansvarig's answer. Applied part: rows 12 and 10 only get the date by which KI decides; nothing is gallrad without a recorded KI decision, so no archive check is needed for it.",
+   "tripwireCheck": "T13 (retention map; gallring routine): hit by the coarse map and data-driven gallring, so held. The J/L alignment only asks KI earlier and deletes nothing, so T13 is not hit. T18: retention.apply stays the only destruction path, owned by retention_owner; no grant change. T19: none. No VER, approval or ATT FYLLA I field touched.",
+   "cluster": "c5-archive-records"
+  },
+  "46": {
+   "title": "Token-page WARC captures to PDF/A (reversed by D9)",
+   "disposition": "apply-partly",
+   "why": "The direction column reads 'Reversed (D9); OD-7 withdrawn': the cut (token-page captures replaced by the PDF/A export) is not made (the disposition 'apply-partly' covers only D9's small design addition and its entry, which are applied), and the stricter reading D9 keeps WARC 1.1 or WACZ 1.1.x captures of each release's participant pages. The KI re-base note says cut 46 rests on the strict format defaults pending KI and re-sources D9 to RA-FS 2009:1 and DHP rows. HEAD already keeps the captures (REQ-OPS-013, WP20-T06, RDR-18 pt 11 row 29 format). What remains is D9's record-header check and capture metadata, and the proposed entry that records the stricter reading (method §6; CLAUDE.md 'Regulatory questions…').",
+   "definition": "Keep REQ-OPS-013 as written: public pages at each published change and before the post-close redirect, and each release's participant pages on staging with synthetic tokens, captured as WARC 1.1 or WACZ 1.1.x (the strict default until KI confirms). Add: each capture records its URL, time, capture tool and version, release tag and SHA-256 in its warcinfo record and the CSV manifest (never JSON), and a CI check fails unless every WARC record header reads WARC/1.1 (wget writes WARC/1.0). Until KI's arkivansvarig accepts WACZ (KA-03), captures are delivered as uncompressed WARC 1.1 files, because a WACZ package is a ZIP container holding JSON index files (datapackage.json, pages.jsonl), which RDR-18 pt 8 (d) and (e) and the CLAUDE.md archive-format rule exclude until KI confirms. The basis is the stricter reading that the participant pages are the project's web pages under KI DHP 4.4 'Webbsidor: Bevaras', recorded as the proposed entry DBR-[D9] and cited back by REQ-OPS-013 and RDR-18 pt 11 row 29. Row 29 keeps 'token pages open' for KI to confirm through KA-01, which now names them. The playbook WP20 prompt and the system description (which named only the public pages) say the same. The cut itself (token pages as PDF/A instead of web captures) is not made.",
+   "ownerDecisions": "Decisions 1–4 (cut list approved; the after-direction column reverses this cut); OD-7 withdrawn; archive formats point at KI (strict until KI confirms).",
+   "humanActions": "Owner: adopt DBR-[D9] ('Adopts: DBR-nnn' in progress.md) before merge into main. KI's arkivansvarig: confirm DBR-[D9] through KA-01 before the archive delivery at G7, and state through KA-03 the web-archive format, including whether WACZ (a ZIP container with JSON index files) is accepted.",
+   "archiveCheck": "No change to storage, routine, retention or export kind: the captures and row 29 are already in the plan. The format stays within the strict default list (WARC 1.1 chosen within 'WARC 1.1 or WACZ 1.1.x' until KI accepts WACZ, as pt 8 (d) and (e) already require), so no archive check is needed. KI's arkivansvarig confirms DBR-[D9] through KA-01 (row 29) and states formats, WACZ included, through KA-03.",
+   "tripwireCheck": "T13: not hit (the plan already captures these pages; record set and retention unchanged; the header check and WARC-first delivery enforce the existing strict list, RDR-18 pt 8 (d), (e)). Archive-format non-negotiable (CLAUDE.md: no JSON or Markdown in archive exports until KI confirms): the drafted CI check would have accepted a WACZ package, which holds JSON index files; corrected so that WACZ waits for KI (KA-03) and the capture metadata are never JSON. T14: the capture tool runs in CI and on staging, not on participant pages, so it adds no third-party script there. T16: staging only, synthetic tokens. T19: no new function. Others not touched; no VER or approval field touched.",
+   "cluster": "c5-archive-records"
+  },
+  "50": {
+   "title": "Multi-match STOPP workflow replaced by a partial UNIQUE index plus a defensive pause",
+   "disposition": "apply",
+   "why": "Approved in the cut list. Report §(c) R40 reads \"Partial UNIQUE index plus pause | Kept; serves B28\", and synthesis R40 reads \"plus a defensive pause\". Simplify, no entry (fields-strict F02, F08). REQ-CON-003 already forbids two non-withdrawn participants on one number, so once the database enforces that, the case the workflow handles cannot arise. The pause primitive stays, and B28 (restrict_processing; OD-12; another cluster) relies on it. Not archive-held.",
+   "definition": "A partial UNIQUE index on identity.participant.phone_hmac for non-withdrawn participants (the set REQ-CON-003 checks), also enforced on a phone change, with a catalogue test (new line in invariant I-06). STOPP is matched against non-withdrawn participants only, so it matches at most one. A STOPP whose number matches only withdrawn participants has no STOPP effect (no withdrawal and no confirmation). It is stored and reviewed like any inbound SMS (REQ-SAF-006; cut 51), as F08 has it: \"A STOPP from inactive-only matches creates a review item\". The separate staff list and its per-participant staff-call flow go. A defensive branch keeps the pause-all of the matched participants and flags the review item for a staff call; leave_study is recorded only through a staff-recorded withdrawal. Predicate note: F08 run 1 wrote NOT IN ('withdrawn','excluded'). This specification uses \"non-withdrawn\" so that the index enforces exactly REQ-CON-003 (one number per non-withdrawn participant); the implementer confirms.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles. OD-12 chose B28 (restrict_processing), which uses the pause primitive this cut keeps.",
+   "humanActions": "None. The IPS F-20 and §2 wording stays accurate. Any tidying of that wording would be the IPS issuer's act with the PI, and none is needed.",
+   "archiveCheck": "Not held. The cut adds an integrity constraint on an existing column. No change to storage, retention, records routines, archive format, export kinds, gallring, the huvudman or the operating arrangement.",
+   "tripwireCheck": "EPL 19 § and the non-negotiable \"immediate withdrawal by link, STOPP or staff\": a STOPP from the participant's own number still withdraws at once, and REQ-WDR-010 still covers a STOPP from a recycled number. T2: matching reads phone hashes, not response values. STOPP keyword normalisation stays the only content parsing (F-21). T3: the defensive pause is a tier-B pause pending staff (F-20). T18: an index needs no grant. T19: F-20 still lists the multi-match pause. IPS §2 (\"multi-match pause pending a staff call\"; the confirmation \"follows the first staff-confirmed withdrawal\") stays accurate, so the IPS does not change. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "54": {
+   "title": "No weekly checklist review item; checklist entries reviewed at each feedback slot (MD7)",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); not affected by the KI re-base. The F04 stricter pass turned run 1's simplification into a robust design (MD7): the composer shows every checklist entry at each twice-weekly slot, sooner than a weekly item, and missed slots are detected, so it works under every reading of SRC-APP-06 and the IPS 'every incoming item'. It relies on method step 4, so MD7 is drafted as a proposed entry. The IPS wording is the issuer's with the PI (human act). F04's change control for this row is the IPS line edits and an RDR-10 edit, not an archive check.",
+   "definition": "RDR-10 pt 1 no longer creates one review item per participant per course week of daily checklists. Every checklist entry is shown in the feedback composer at each protocol slot (RDR-05 pt 3; REQ-FBK-004). A worker check compares the feedback calendar with the clinicians' sends and records each missed slot as a `missed_feedback_slot` deviation (an existing kind) with detected_by system, independent of responses. The T0 assessment item closes from the eligibility screen only through an explicit mark-reviewed by a holder of the review capability (audit row). The SLA exclusion of checklist weeks (RDR-10 pt 3, REQ-SAF-004, WP12-T03) falls away. REQ-SAF-001, REQ-SAF-004, RDR-10 (pt 1, pt 3, MDR reasoning), WP12-T01/T03, plan §9.9, the roles memo and the system description follow; the IPS §2, §3a Monitoring and F-10 wording is changed by the issuer with the PI before the G2 signature.",
+   "ownerDecisions": "Cut list approved (decision 4). MD7 is a robust design that works under every reading with negligible recurring cost, so it is not one of the seven OD-12 choices; it is adopted later by an \"Adopts:\" clause and confirmed by the PI and the issuer.",
+   "humanActions": "The PI confirms in writing that composer review at each slot meets SRC-APP-06 (MD7 confirmation). The IPS issuer with the PI rewords IPS §2 ('every incoming item'), §3a Monitoring and F-10 before the G2 signature (T19 human edit). The owner adopts MD7.",
+   "archiveCheck": "Not held. RDR-18 pt 11 row 17 (review items) keeps its information type; the weekly item never existed; checklist answers keep their row; `missed_feedback_slot` is a code of the existing deviation type (row 22). No storage, retention, format, export kind or records routine for existing records changes (F04's change control for this row names no archive check). If KI's arkivansvarig reads the dropped item type as a records-routine change, it can be listed in CHG-0001 for information.",
+   "tripwireCheck": "T2/T3: the missed-slot check reads only the calendar and the clinicians' send times, never response values or presence, and causes no send, cancellation or alert (a deviation row; F-25 covers system-detected deviations). I-05: the worker reads no answer values. T12: no existing audit write is weakened; the weekly item and its mark-reviewed row were never built, and each slot leaves either an audited feedback send or a system-detected deviation. T19: no function added; the IPS §2/§3a/F-10 wording is a human act, not planned here. Non-negotiable 'every incoming item reaches a named human' is kept through the composer.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "55": {
+   "title": "Phrase bank as a frozen content item; earlier-feedback list; rater export deferred (F8)",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); not affected by the KI re-base. Run 1: insertion was manual anyway, so a list in the handbook and the reviewer export gives the same control (no insertion UI); a feedback-history list gives deputies context and the PI the Q-29 check; the application mentions no fidelity rating, so the rater export waits for G4. After the direction the cut carries F8 (the stricter reading that EPM's attachment rule covers the phrase bank), drafted as a proposed entry. The history list shows clinician-authored bodies, which IPS F-07 ('individual raw entries since the last feedback') does not cover, so under T19 and REQ-MDR-004 it is built only once the issuer with the PI covers it in IPS §3 (IPS §5).",
+   "definition": "(a) The phrase bank, if the PI uses one (Q-29), is its own content-release item kind: frozen and hashed, under the RDR-06 pt 5 lint and the freeze guard, PI-approved, rendered in the reviewer export (PDF/A) and attached to the ethics application; clinicians copy from it by hand and the composer has no insertion feature (F8). (b) The composer lists the participant's earlier feedback bodies, newest first, raw text with no counts, for study_clinician and pi; it is built only after intended-purpose-statement §3 covers it (F-07 extended or a new row, by its issuer with the PI); the PI samples them monthly as the Q-29 check in the handbook. (c) The restricted content export for fidelity raters (RDR-05 pt 6, REQ-FBK-007) is deferred to G4 and built only if the protocol or SAP specifies rating of feedback content; the fidelity fields stay.",
+   "ownerDecisions": "Cut list approved (decision 4). H8 (Q-29 option 1, frozen phrase bank) stays the PI's decision. F8 is adopted later by an \"Adopts:\" clause. The earlier-feedback list waits for the IPS issuer with the PI (T19), not for an owner decision.",
+   "humanActions": "The PI decides Q-29 (whether a phrase bank is used and its content) and approves it in the release; the IPS issuer with the PI decides whether to cover the earlier-feedback list in IPS §3 (F-07 extended or a new row) before it is built (T19 human edit); the PI decides at G4 whether the protocol or SAP needs a rater export. The PI confirms F8; the owner adopts F8.",
+   "archiveCheck": "Not held. The phrase bank joins the content release (RDR-18 pt 11 row 3), already archived as PDF/A rendered at approval; format, retention and routine are unchanged (the owner's own example of a minor addition to material already archived). The rater export is not an archive export kind (RDR-18 pt 1 lists none for it); feedback bodies stay in row 19 either way, and no archive export kind changes.",
+   "tripwireCheck": "T7: strengthened (no insertion feature; every message is still one click by a named clinician). T9: the phrase bank is frozen per release (Kritisk-Studie from G2). T1/T4: the earlier-feedback list shows raw clinician text only, no counts. T11: deferring the rater export removes a recipient flow, adds none. T19: the earlier-feedback list is a display IPS F-07 does not cover, so it is not built (not merely not enabled) before the issuer with the PI covers it in IPS §3 (REQ-MDR-004; IPS §5); no IPS edit is planned here. Intervention content: the bank's text stays the PI's (Q-29); only its handling changes.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "57": {
+   "title": "PI deviation classification kept in the TMF instead of ops.deviation_assessment",
+   "disposition": "hold-archive-check",
+   "why": "Approved in decision 4, but it changes a records-handling routine: the PI's assessments would leave the system's append-only ledger and the archive package (RDR-18 pt 11 row 22 'Protocol deviations and PI assessments') for a controlled document outside the system. The F04 field table itself names the archive check in the CHG for this item. Under CLAUDE.md's archive rule and OD-9 (decision 10) such a change is not applied before its CHG records the answer of KI's arkivansvarig, so the cut is held for CHG-0001 and the plan keeps REQ-DEV-003 as written.",
+   "definition": "Proposed (held): the PI's major/minor classification of each deviation is recorded in the TMF deviation log keyed by deviation ID from the export; `ops.deviation_assessment`, its capability and its UI action are dropped; `ops.deviation` with its coded kinds stays. Until CHG-0001 records the arkivansvarig's answer, the plan keeps REQ-DEV-003, the §8.1 schema, WP02-T03, WP12-T06, WP20-T05 and RDR-18 pt 11 row 22 as they are, with a short held-for-archive-check note at the defining places.",
+   "ownerDecisions": "Cut list approved (decision 4); OD-9 \"Keep the check under KI\" (decision 10) makes the archive check operative, so the cut waits for KI's arkivansvarig.",
+   "humanActions": "KI's arkivansvarig answers the archive check in CHG-0001 (and whether Riksarkivet is consulted). If the answer allows it, a later change applies the cut, the PI keeps the TMF deviation log, and the IPS issuer with the PI rewords F-25.",
+   "archiveCheck": "Held. It changes a records-handling routine and the content of RDR-18 pt 11 row 22 (the PI assessments move out of the system's ledger and the archive export to the TMF). Consequence: not applied before CHG-0001 records KI's arkivansvarig's answer, including whether KI consults Riksarkivet first (arkivförordningen 6 §); the plan keeps REQ-DEV-003 and its tasks meanwhile.",
+   "tripwireCheck": "T13 and the archive non-negotiable: a records-routine change, held and not applied. T12 would need checking if applied (the classification rows are ledger writes leaving the system). IPS F-25 ('PI classification') unchanged; if the cut is later applied, its wording is a human act of the issuer with the PI.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "59": {
+   "title": "Load test folded into the soak test",
+   "disposition": "apply",
+   "why": "Approved under 'Approve all 77', with no direction note. It is a test-design simplification with no regulatory reading and no archive subject (fields-strict F07 row 124: 'none').",
+   "definition": "The separate load test is dropped, together with the k6/autocannon suite and tests/load. The WP18-T02 soak script gains three load steps: a peak-send step at 160 sends per minute against the fake provider, a webhook-burst step and a short concurrent-page step with 80 concurrent pages. The soak runs before G3 and again before G5, and its report is the G5 load evidence (REQ-OPS-007).",
+   "ownerDecisions": "Applied under 'Approve all 77'.",
+   "humanActions": "none",
+   "archiveCheck": "No hold. The cut makes no change to storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. Validation records stay under row 28.",
+   "tripwireCheck": "No tripwire is affected. The soak runs on staging with synthetic data and the fake provider, so T16 holds and T15 is not touched. T19: no function change.",
+   "cluster": "c2-ops-security"
+  },
+  "62": {
+   "title": "Supply-chain extras dropped (transitive ceiling, automated Node support-matrix check); DPA annex checklist and supply-chain table (A15)",
+   "disposition": "apply",
+   "why": "Approved under 'Approve all 77'. The direction column reads 'A15 table': the CI extras give way to the DPA annex checklist and supply-chain table of A15, which serve KI's own Q-27 (a) assessment. A15 is a robust contract proposal that KI decides at the DPA signature (report §(i) item 36), drafted as proposed. The CI changes are engineering choices with no regulatory reading. There is no archive subject.",
+   "definition": "Kept: the blocking `pnpm audit` at high, minimumReleaseAge, allowBuilds, Renovate (no automatic merge of majors), the direct-dependency budget test, digest-pinned base images, SBOM plus Trivy, and signed tags. Dropped: the transitive package-count ceiling test and the automated CI check of each framework's Node support matrix (WP01-T08). Instead, the runtime register (WP01-T06) carries one row per framework with its supported Node range, checked at G4, the only runtime major-upgrade window. The lockfile-diff review stays as a PR-template checkbox on every PR that changes `pnpm-lock.yaml`. A15: the DPA annex (WP19-T05) carries a checklist that takes every requirement and allmänt råd of MCFFS 2026:11 4 kap. 1–4 §§ as annex content, with flow-down to sub-processors and an audit clause. It also carries a supply-chain table of every supplier and software source (hosting, backup storage, 46elks, the external monitor, the alert relay, the npm registry, container base images, OS package and signature mirrors), giving role, data, location, certification under MCFFS 2026:11 4 kap. 3 §, sub-suppliers, fallback and incident contact. KI signs its own Q-27 (a) assessment on this basis (G0 criterion 17).",
+   "ownerDecisions": "Applied under 'Approve all 77'. H32 stays KI's decision: KI signs its own supply-chain assessment on A15's checklist and table, and sets the DPA figure.",
+   "humanActions": "KI's authorised representative signs KI's own Q-27 (a) supply-chain assessment on the table before the providers are chosen (G0 criterion 17; H32) and decides the annex at the DPA signature. The owner adopts DBR-[A15], and KI's authorised representative confirms it before the DPA signature. Reviewers tick the lockfile-diff checkbox on PRs. (Klara's own statement under cybersäkerhetslagen, KP-07, is not part of this cut; fields-strict F07 row 103 and F10 row 114 treat it under the G0-core cut.)",
+   "archiveCheck": "No hold. The cut makes no change to storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The DPA annex is an existing record (RDR-18 pt 11 row 28, 'Personuppgiftsbiträdesavtal - PUB, Bevaras').",
+   "tripwireCheck": "No tripwire is touched. The supply-chain baseline that guards BL-01 and BL-02 stays: the blocking audit, minimumReleaseAge, allowBuilds, the dependency budget and the deny-list (including AI packages, T6). T14: no new sub-processor, because the table only lists existing ones. T19: no function change. A15 is contract text decided by KI.",
+   "cluster": "c2-ops-security"
+  },
+  "63": {
+   "title": "CONSORT counter → SQL view",
+   "disposition": "apply",
+   "why": "Basis: the cut list 'Approve all 77' (decisions 1–4).\n\nfields-strict F06 classifies REQ-DAT-005/WP16-T04/F-22 as no-open-question (simplify). IPS F-22 already describes the function as counts per flow stage and reason code, shown to staff only, so no IPS wording changes.\n\nNo archive subject: the 'CONSORT counts' keep their RDR-18 pt 11 row 24 class.",
+   "definition": "One SQL view (or export query) replaces the separate pure CONSORT-counter module and its own characterisation suite.\n- The view reads study.phase_transition, the withdrawals and the reason codes.\n- One characterisation test covers pause versus leave_study by channel, and declined consent.\n- The mandatory exclusion reason codes (REQ-ELG-003) and the coded, non-identifying counts for declined and not_proceeding prospects (REQ-ENR-005) stay.\n- Counts split by arm appear only in the process or unblinded export. Any web-staff view shows only the flow before allocation and the allocation total (RDR-09: coordinator lists never show the arm).\n- The data manager draws the flow diagram offline.\n- WP20-T01's recruitment-rate check reads the same view.",
+   "ownerDecisions": "Cut list 'Approve all 77' (decisions 1–4).",
+   "humanActions": "none",
+   "archiveCheck": "This cut touches none of storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. CONSORT counts stay an output of the export runs (RDR-18 pt 11 row 24, Bearbetningar av data); only the implementation changes, from a module to a view. Not held.",
+   "tripwireCheck": "- No participant-facing aggregation: the counts are for staff and exports only.\n- No interpretation: the view counts phase states and reason codes, never answers (IPS F-22 unchanged).\n- I-05 untouched: the view reads no resp.* value.\n- RDR-09 arm masking is strengthened.\n- T1, T2, T4: n/a.\n- T19: no new function; F-22 is unchanged.\n\nResult: pass.",
+   "cluster": "c6-trial-methodology"
+  },
+  "64": {
+   "title": "Separate key-file export cut",
+   "disposition": "hold-archive-check",
+   "why": "Approved (decisions 1–4; report §(i) 5 'Key file. No separate export.'), and not touched by the KI re-base. It removes an export kind that RDR-18 pt 11 row 24 lists ('key file: Kodnyckel, 10 år efter projektslut, kept apart from the dataset') and changes how the Kodnyckel reaches KI (row 8). The task's archive subjects name export kinds explicitly, and fields-strict F06 routes it through 'T13 plus the archive check, in one CHG with item RDR-18 pt 6'. It is therefore held for CHG-0001, and the two-person key-file export stays until KI's arkivansvarig answers.",
+   "definition": "Proposed (held): no separate key-file export. Identity (study code to name, phone and date of birth) reaches KI only in the archive package, as the separate key table of the decrypted extract (RDR-18 pt 11 row 8: Kodnyckel, kept apart from the dataset it identifies). The two-person key-file export kind, REQ-DAT-003 and WP16-T03 go, and during conduct KI re-identifies through the system's staff roles. Once applied, the consequential wording changes (RDR-12 pt 4 'which holds the key file', RDR-18 pt 1, RDR-15 pt 5, RDR-21 pt 3 fallback list, REQ-DAT-001, plan §3, §6 G7, §7.1, §7.2, §7.6, §9.13, WP06-T02, WP16-T01 and Human list, playbook, ADR, roles memo, system description, KA-13, JF list §2, JF-02 c, JF-07 b (iv), JF-14 b, JF-20 e, matrix W-02) are listed in CHG-0001 row 64. Now: short notes at RDR-18 pt 3, REQ-DAT-003 and WP16-T03.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 (archive check under KI).",
+   "humanActions": "KI's arkivansvarig answers CHG-0001 row 64 (with KA-13). KI's authorised representative sees the row for information, because the key file is how KI re-identifies pseudonymised exports (RDR-12 pt 4), and approves RDR-18 with whichever pt 3 stands when it is approved.",
+   "archiveCheck": "Changes export kinds and records: RDR-18 pt 11 rows 24 (key file) and 8 (Kodnyckel), with KA-13. Not applied before CHG-0001 row 64 records KI's arkivansvarig's answer.",
+   "tripwireCheck": "T13 (export kinds; retention map rows 8 and 24): hit, so held. T11: identifying data leave the system less often once applied; nothing added. T12, T18, T19: not touched (IPS F-23 does not name the key file).",
+   "cluster": "c5-archive-records"
+  },
+  "69": {
+   "title": "Separate 10:2a document; register.extract (extract per E1)",
+   "disposition": "apply-partly",
+   "why": "Approved; the direction column adds 'Extract per E1'. The OSL 10 kap. 2 a § part is secrecy documentation, not an archive subject. It follows H4's recommended default (the AR's 10:2a section in the DPIA, preliminary at G0, signed by G3; the AR decides) and is applied now as that default, not as a decision for KI; the G3 'OSL outsourcing opinion received' clause stays, because cut 1 is flagged, not applied. The register-extract part changes the registration routine (who produces the extract, and the OSL 5 kap. 2 § fields the ledgers carry). Plan §13 lists records-handling routines, and review finding N-13 gives E1 the archive check and the arkivansvarig. So that part is held for CHG-0001, and E1 is drafted as an entry only when its row is applied.",
+   "definition": "Applied (10:2a), as H4's recommended default and not as a decision for KI: the controller's olämplighetsprövning under OSL 10 kap. 2 a § for the four recipients (IaaS host, backup provider, 46elks, operator assignment) is by default one section of KI's DPIA. It is drafted from the eSam checklist (SRC-GUIDE-13) in the DPIA input pack (WP19-T06), preliminary at G0 and signed with the DPIA by G3, and redone on a change of operator or provider through the §13 CHG; by default it is not a separate document. KI's authorised representative decides the assessment and its form. The G3 criterion becomes 'OSL outsourcing opinion received, and the controller's olämplighetsprövning recorded, by default as a section of the signed DPIA (RDR-21 pt 3)', so the gate requires the assessment, not its form. Held for CHG-0001 (register extract): REQ-DAT-014 built as an export profile under REQ-DAT-001, requested for KI's registrator and run by a named operator with an audit row, instead of a separate register.extract capability; until the registrator's yes (Q-38), the operator runs the same query on a recorded instruction; the ledgers carry the OSL 5 kap. 2 § fields for every record type, and the extract has no study code, phone hash or derived ID (E1). Notes at REQ-DAT-014 and WP16-T09. IPS F-31 is unchanged.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 (archive check, register part); H4 (KI's authorised representative decides the 10:2a assessment and its form, the DPIA section being the recommended default; a huvudman decision, not an entry); H28 and Q-38 (the registrator decides registration); cut 1 flagged (the opinion clause stays).",
+   "humanActions": "KI's authorised representative decides the OSL 10 kap. 2 a § assessment and its form (recommended default, H4: a section of KI's DPIA, preliminary at G0, signed with the DPIA by G3). KI's arkivansvarig answers CHG-0001 row 69. KI's registrator answers Q-38 (PU-10).",
+   "archiveCheck": "10:2a part: no archive subject. Register part: registration under OSL 5 kap. is a records-handling routine (RDR-18 pt 9; no type row, row 28 as the nearest), so it is not applied before CHG-0001 row 69 records KI's arkivansvarig's answer; KI's registrator still answers Q-38.",
+   "tripwireCheck": "10:2a part: documentation only, no tripwire. Register part: a records-handling routine (plan §13 archive check; not T13 itself), held. T12: the extract keeps its audit row in either form. T18: no grant change now. T19: IPS F-31 is unchanged and no function is added. No ATT FYLLA I field is filled (GB-36 keeps its field; only the text before it changes).",
+   "cluster": "c5-archive-records"
+  },
+  "75": {
+   "title": "Staff-web scope, statement re-dating and monitor role, as redefined by the direction column",
+   "disposition": "apply",
+   "why": "The owner approved this cut in decisions 1–4 (\"Approve all 77\"), with the binding direction column of report §(f) row 75: \"Staff web by owner choice (A26); re-dating (A30); H25\".\n\nRun 1 proposed the opposite on two points: the staff web outside DOS-lagen, and re-dating only on template or route changes. The direction reverses both:\n- the owner chose A26 under OD-12 (decision 13: \"A26: the staff web meets DOS-lagen\");\n- A30 is the stricter reading of MDFFS 6 §; all five criteria hold, at about 0.5 PD.\n\nThe monitor role is deferred until a monitoring plan names one (F09 strict: building a read-only monitor role now is \"Not adopted\"). Whether KI's routines need GCP or a monitor is the PI's decision H25 at G0, with default no. The plan routes that question to the PI through the G0 roles memo and does not decide it.\n\nThe cut is not moot under KI and touches no archive subject. HEAD has the staff web outside WP17, a single undated statement, and a `monitor` role in the capability matrix.",
+   "definition": "(a) Staff web (DBR-[A26], a robust design chosen by the owner). REQ-ACC-001 and WP17 cover the staff web:\n- staff routes × role are in the axe CI job and in the own-review sample (cut 28);\n- one desktop screen reader is used for the staff routes;\n- paste and password managers are allowed in the staff login and TOTP fields (WCAG 3.3.8);\n- a second accessibility statement covers the staff web, readable without login on the staff host.\n\n(b) Re-dating (DBR-[A30], stricter reading). Each statement carries two dates, stamped by the build from the release record:\n- \"senast uppdaterad\": the review at each production deployment (the blocking axe run plus a manual check of the pages that a CI diff of rendered output flags);\n- \"bedömning utförd\": the last full own review (G3, the rct-1.0 OQ, then yearly; DBR-[A29]).\nThe freeze guard exempts only the two date fields; any other statement change after a freeze goes through T9. Each re-dated statement is a published change that REQ-OPS-013 captures as written. The statements use Digg's template or KI's, and link to KI's existing feedback function; no form is built on the study hosts.\n\n(c) Monitor. The `monitor` role is removed from the planned capability matrix (REQ-STU-003, WP06-T02, the playbook role list). It is added later, only if a monitoring plan names a monitor, by a Kritisk CHG with one matrix row and one test row. Before the roles memo is signed at G0, the PI answers whether KI's routines require GCP (ICH E6(R3)) or a monitor for this non-drug behavioural study (H25; recommended default: no). The answer is recorded in G0 pack FH-08 and roles memo P-22. This line also replaces the W-26 GCP question (cut 5) and serves WP18-T01 (cut 32).",
+   "ownerDecisions": "- Decisions 1–4: \"Approve all 77\"; the method adopted, v0.4 re-adopted.\n- Decision 13 (OD-12): A26 chosen (\"the staff web meets DOS-lagen\"). Run 1's \"staff web outside the act\" part is reversed and built. OD-12 chooses what is built and adopts no entry, so DBR-[A26] still needs an \"Adopts:\" clause.\n- A30 needs no owner decision beyond the adopted method.\n- H25 (PI at G0, GCP and monitor; default \"not applied; role unassigned\") is a forskningshuvudman decision, not an entry.\n- OD-11: the monitor question names roles only, and P-22 stays an [ATT FYLLA I] field.",
+   "humanActions": "- PI: before the roles memo is signed at G0, answer whether KI's routines require GCP (ICH E6(R3)) or a monitor for this study (H25; recommended default: no). The answer goes in G0 pack FH-08, roles memo P-22 and PI sheet item 16. If yes, a monitoring plan names the monitor, and a Kritisk CHG adds the role before G3.\n- KI's authorised representative: publish both statements by G3 (G0 pack §4.4, Q-15 row).\n- KI's authorised representative: confirm DBR-[A26] and DBR-[A30] before G3. REQ-ACC-001 and REQ-ACC-002 cite them.\n- Owner: adopt DBR-[A26] and DBR-[A30] for dev and CI with an \"Adopts:\" clause in progress.md. OD-12 chose A26's design but adopted no entry.\n- A human runs the desktop screen-reader and real-device checks.",
+   "archiveCheck": "Not held.\n- Re-dating: each re-dated statement is a published change that REQ-OPS-013 already requires to be captured. The capture routine, archive format, export kinds and retention are unchanged (RDR-18 pt 11 row 29).\n- Staff-web statement: an accessibility statement, an item REQ-OPS-013 already lists, under the same row 29 (KI DHP 4.4 \"Webbsidor: Bevaras\"), so there is no new record type. The WP20-T06 CHG lists it among the captured pages.\n- Monitor role: no records or storage effect.\n- No storage, retention, gallring, huvudman or operating-arrangement change.",
+   "tripwireCheck": "- T11: the monitor role is not built now. Adding it later is a new reader role and needs a Kritisk CHG (access control) that records the T11 check.\n- T9: only the statements' two date fields are exempt from the freeze guard. Any other statement change after a freeze, and any participant-facing wording, still goes through T9.\n- T19: the staff-web statement is a static information page and the staff web is the existing function F-02, so there is no new IPS §3 row and no change to purpose, claims, target group or content.\n- T12, T14 and T18: none.\n- T16: reviews run on staging with synthetic data.\n- Non-negotiables: none touched.\n- No edit to gates.json, rdr-01-status.json, CLAUDE.md or evidence/. P-22 stays an unfilled [ATT FYLLA I] field. No VER, approval or signature field is filled.\n- Class Normal for the plan edits.",
+   "cluster": "c8-access-recruitment"
+  }
+ }
+}

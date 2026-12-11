@@ -2,18 +2,18 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.11 (draft)
+- **Plan:** `implementation-plan.md` v0.12 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
 ## How to resume
 
 1. `git branch --show-current`.
-2. Planning: the first Planning-status row that is not ✅ (now P10: a named human works through `verification/source-verification-checklist.md`, WP19-T01; Claude Code never sets VER).
+2. Planning: the first Planning-status row that is not ✅ (now P10: before each gate a named human verifies that gate's load-bearing sources in `verification/source-verification-checklist.md` (plan §6; WP19-T01); Claude Code never sets VER).
 3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
 4. Results from background workflows are kept under `evidence/` once they arrive.
 5. Forskningshuvudman: KI (owner direction 2026-12-11, below). The KI re-base was applied in e02c3c1 (plan v0.10, RDRs v0.10, matrix v0.11), and its consistency review followed (plan v0.11, RDRs v0.11, matrix v0.12; see the 2026-12-11 note "KI re-base applied (e02c3c1)" below). It needed no OD-0, because it applies a Q-02 answer, not a regulatory reading.
-6. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11), and the owner has taken every decision in its corrected report (`evidence/2026-12-10-design-simplification-analysis/report.md` §f): the method is adopted, all 77 cuts are approved and OD-1 to OD-13 are decided. See the owner directions of 2026-12-11 below, decisions 1–14 of the walk-through. Order of work: (a) the KI re-base (done in e02c3c1; consistency review applied); (b) apply the approved cuts, skipping the cuts that rest only on Region archive rules and flagging cuts 1 and 40; (c) draft the report's proposals as `proposed` register entries in the same PRs as their design changes, each then adopted by an "Adopts: DBR-nnn" clause in an owner direction; (d) the baseline change set before G0 (report §j step 3). For the PI meeting, read `frågor-till-PI.md` (same folder) together with the 2026-12-11 note "KI re-base applied (e02c3c1)", which lists the items that are moot or moved.
+6. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11), and the owner has taken every decision in its corrected report (`evidence/2026-12-10-design-simplification-analysis/report.md` §f): the method is adopted, all 77 cuts are approved and OD-1 to OD-13 are decided. See the owner directions of 2026-12-11 below, decisions 1–14 of the walk-through. Order of work: (a) the KI re-base (done in e02c3c1; consistency review applied); (b) apply the approved cuts, skipping the cuts that rest only on Region archive rules and flagging cuts 1 and 40; (c) draft the report's proposals as `proposed` register entries in the same PRs as their design changes, each then adopted by an "Adopts: DBR-nnn" clause in an owner direction; (d) the baseline change set before G0 (report §j step 3). For the PI meeting, read `frågor-till-PI.md` (same folder) together with the 2026-12-11 note "KI re-base applied (e02c3c1)", which lists the items that are moot or moved. Steps (b) and (c) were done on 2026-12-11 (entry "Design cuts applied" under Issues / decisions): 27 register entries (numbered 001 to 027) are `proposed`, and none is adopted. The owner adopts them with "Adopts: DBR-nnn" clauses. The held cuts wait in `changes/CHG-0001.md` for the answer of KI's arkivansvarig.
 
 ## Planning status
 
@@ -34,6 +34,7 @@
 | P9 | Round 3: owner direction on the age range, SFS 2026:1229 primary text, Region Stockholm archive rules, regulatory horizon scan, primary-source fetch notes, G0 consistency | ✅ done 2026-12-10 — guards green | 74f7b69 |
 | P10 | Citation check round 4: every SRC-LAW/SRC-GUIDE citation located and quoted against the primary texts (`verification/source-verification-checklist.md`); status code PRIM; confirmed corrections applied to the plan set and the Swedish G0 drafts; texts fetched in this round filed under `evidence/primary-sources/auto-2026-12-10b/`; guards treat PRIM like EXT; SRC-GUIDE-06 (CONSORT-EHEALTH) checked on 2026-12-10 against the owner-supplied article and V1.6.1 checklist and moved from EXT to PRIM | ◐ applied and committed 2026-12-10, guards green; VER by a named human pending (WP19-T01) | this commit |
 | P11 | Design simplification analysis (owner request 2026-12-10): run 1, the owner's stricter-reading direction, run 2, and a four-lens review of the final documents; design basis method and register v0.2 | ✅ done 2026-12-11 — `evidence/2026-12-10-design-simplification-analysis/` (README, ARCHIVE.md, review-of-final/); awaiting owner decisions (OD-0 first) | bd6c2e3, 32a475d, d638f33 |
+| P12 | Apply the 77 approved cuts (owner direction 2026-12-11, decisions 1–4): spec, edit and review runs; 27 register entries `proposed`; held cuts in `changes/CHG-0001.md` | ✅ done 2026-12-11 — `evidence/2026-12-11-cuts/`; questions for the owner, the IPS issuer, KI and the citation check in the entry "Design cuts applied" | this commit |
 
 ## Implementation status
 
@@ -43,7 +44,7 @@ Task checkboxes live in `implementation-plan.md` §11. This table shows which WP
 
 | WP | Branch | PR | Last commit | State | Date |
 |---|---|---|---|---|---|
-| WP00 | `claude/kind-newton-x64czl` | — | 4c2ed3b | ◐ T02b, T09 open | 2026-12-10 |
+| WP00 | `claude/kind-newton-x64czl` | — | this commit | ◐ T02b, T09, T13 open | 2026-12-11 |
 | WP01 | — | — | — | not started | — |
 | WP02 | — | — | — | not started | — |
 | WP03 | — | — | — | not started | — |
@@ -75,18 +76,20 @@ Task checkboxes live in `implementation-plan.md` §11. This table shows which WP
 | T02b | Merge `claude/kind-newton-x64czl` into `main` by PR before any WP branch is cut | ☐ human | — |
 | T03 | `tests/docs/study-traceability.test.ts` — matrix rules 1–5, plan ↔ matrix, ID existence, EXT list | ✅ done | this commit |
 | T04 | `tests/docs/regulatory-docs.test.ts` — version header + history row; internal links | ✅ done | this commit |
-| T05 | `tests/docs/terminology-lint.test.ts` — terms, claims, diacritics, exemptions | ✅ done (REQ-INT-008/REQ-MDR-005 stay in-progress until RDR-06 is approved) | this commit |
+| T05 | `tests/docs/terminology-lint.test.ts` — terms, claims, diacritics, exemptions | ✅ done (REQ-INT-008 and REQ-MDR-005 derive to in-progress while an RDR, a design-basis entry or rdr-01-status holds them; `pnpm trace:report` lists the holds) | this commit |
 | T06 | `tests/study/boundary-invariants.test.ts` — dependency/env deny-lists, import rules, tripwires | ✅ skeleton (grows per WP) | this commit |
 | T07 | `tests/docs/freeze-guard.test.ts` + `docs/freeze.json` | ✅ done | this commit |
 | T08 | PR template, CHG template, CODEOWNERS (informational) | ✅ done | this commit |
 | T09 | Dev environment: `scripts/setup-dev-env.sh`, `scripts/dev-db.sh` (Node 26.15.0, pnpm 11.29.0, PostgreSQL 18.7) | ◐ scripts verified locally; environment setup script not yet saved | this commit |
 | T10 | Guard extensions from the 2026-12-10 review (RDR-01 status gate, IPS function rows, shared wording, placeholder marker, trigger-bypass lint and others; see plan WP00-T10) | ✅ done 2026-12-10 | this commit |
+| T12 | Derived REQ status (OD-1): `deriveReqStatus`, rule 7(b) G1 check, `checkReqDbrGate` on derived status, `tests/lib/trace-report.ts`; matrix Status cells `—` | ✅ done 2026-12-11, in this change set | this commit |
+| T13 | Plan baseline tag `plan-baseline-g0` before G0 (plan §13; design simplification cut 18) | ☐ human | — |
 
-Every guard is proven by a broken fixture that must fail. 84 tests pass locally on Node 26.15.0.
+Every guard is proven by a broken fixture that must fail. The whole suite (`pnpm test`) passes locally on Node 26.15.0.
 
 ## Verification evidence
 
-Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, a date and "verified".
+Matrix rule 3: a REQ derives to `verified` only with a row here naming the checker, a date and "verified" (REQ status is derived, OD-1).
 
 | REQ | Evidence ref | Checked by | Date | Result |
 |---|---|---|---|---|
@@ -155,6 +158,56 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 - **2026-12-11** — A short summary of the study system for nontechnical researchers was written: `system-description/summary-for-researchers.md`, also kept as a shared doc. It describes the product only and makes no therapeutic claim. Against the plan and the intended-purpose statement, it was checked for accuracy, plain language and claims, and the corrections were applied. It states the age range as 16–25, which rests on the PI confirming 16–17-year-olds at G0 (Q-09).
 
 ## Issues / decisions
+
+- 2026-12-11 — **Design cuts applied.** The 77 cuts the owner approved (decisions 1–4, "Approve all 77") are applied to the plan set as follows. Run records: `evidence/2026-12-11-cuts/` (README).
+  - **Dispositions.**
+    - Applied: 54 cuts.
+    - Applied in part: 9 cuts (4, 8, 17, 26, 38, 43, 46, 69, 71).
+    - Held for the archive check: cuts 7, 22, 42, 48, 57, 60, 64 and 72, plus the held parts of 8, 43 and 69.
+    - Flagged, not applied: cuts 1 and 40.
+    - Moot under KI: cuts 34, 44 and 45.
+    - Not made: cut 61 (OD-13).
+
+    A held cut changes nothing yet. The plan keeps its requirement, with a note where the requirement is stated, and `changes/CHG-0001.md` lists each held cut with its archive subject and the places that change once KI's arkivansvarig has answered. Its answer columns, Ändringsansökan, Approved by and Release are blank.
+  - **Register.** There are 27 entries, numbered 001 to 027, all `proposed` and none adopted; each is cited back by its REQ, RDR, Q and JF rows. The drafts C2 (cut 7) and A19 (cut 60) belong to held cuts. They are kept in `evidence/2026-12-11-cuts/held-entry-drafts.md` and are filed when their CHG-0001 rows are applied.
+  - **Versions.**
+    - Bumped once each, each with one history row: plan 0.12, matrix 0.13, RDRs 0.12, playbook 0.10, checklist 0.8, ADR 1.6, G0 pack 0.8, roles memo 0.8, JF list 0.7, KI question list 0.3, letters 0.6, MDR template 0.5, system description 0.6, summary 0.2 and register 0.4.
+    - Binds-to only: IPS 0.7 and method 0.5. The method's wording is unchanged, so the owner's adoption of v0.4 covers it.
+    - Under cut 49, in-document versions of the working documents end at the G0 baseline tag (WP00-T13, human).
+  - **Guards and status.** Cut 12's code is in this change set (WP00-T12): REQ status is derived (`pnpm trace:report`), and the matrix Status cells read `—`. `pnpm test` passes 130 tests (ten shared-wording cases deleted by cut 49), and the typecheck is clean. `docs/gates.json`, `rdr-01-status.json` and `CLAUDE.md` are unchanged, and no field was filled in.
+  - **L-14.** The texts that said KI's page "Servrar och lagring" is not on file are corrected (matrix SRC-GUIDE-28, checklist, roles memo §5.1 and §13, G0 pack PU-02, §1 and §9). Q-04 stays open.
+  - **Questions for the owner** (none is applied; each has a recommended default):
+    - **(a) M1 and the DST leg.** Cut 33 removes the fake clock from every image, but M1 (2027-03-31), the ADR kill criterion and ÄG-06 still require 28 sends across a DST date on staging, which real time cannot do by 2027-03-31. Default: the clock-dependent legs (the 28 sends across a DST date and the compressed soak) run in the CI simulation in the tag's built image (REQ-SCH-015); staging runs the rest of the golden path in real time on backdated seeds.
+    - **(b) `studyctl seed`.** It now backdates staging data and ships in the production image, but no text refuses it in production as HEAD did for the fake clock. Default: the command refuses to run when the environment is prod, with a test, and the seeds use the production functions with explicit timestamps, not a clock offset.
+    - **(c) Where the RCT study page lives.** If Q-16 decides on no paid ads, the recruitment host is not built (cut 37), but cut 35 puts the RCT's static study page "on a neutral host" (RDR-12 pt 1, roles memo F0, RDR-21 pt 6, plan §7.6). Default: KI's own research-recruitment page, as for the pilot, with the text in the RCT application. The alternative is to build the recruitment host anyway (about 1–2 PD).
+    - **(d) Evidence convention under derived status.** `I:`/`D:` targets written relative to `docs/` or as globs never count as evidence, and an existing draft counts for a sign-off requirement (for example REQ-GOV-012). Separately, rule 3 counts any evidence line that contains "verified" (for example "not verified") and does not check the "Checked by" cell. Default: write repository-root paths without globs, accept a sign-off only through a Verification evidence row, and require the Result cell to read exactly "verified".
+    - **(e) CLAUDE.md Conventions line** (optional, named in cut 12's human actions). Reword it to "… updates progress.md, and the traceability matrix when a REQ's text, source or test path changes (REQ status is derived, OD-1)".
+    - **(f) Playbook §6 boundary audit.** Keep "Use the format of journalsystem docs/regulatory-review-2026-08-06.md" for the audit report only, or drop it.
+    - **(g) G3 and G4 gate rows.** Should they list the 7-point claims check that RDR-01 item 4 and DBR-025 set at G3 (if Q-18 registers the pilot) and at G4? Default: yes.
+    - **(h) Crisis-block activation record.** Cut 25 derives the crisis-block version a page showed from its activation history, but the data model has no such record. Default: a crisis-block item kind with its own approval and one activation row per version, decided in WP04 as a Kritisk change.
+  - **Pending IPS wording, for the issuer with the PI at v1.0 before G2 (T19).** None of these was edited here.
+    - Cut 13: "randomisation statistician" becomes "list generator" (§1 item 4 and the "By whom?" row; optionally the name of F-22).
+    - Cut 54: §2, §3a and F-10 say a human sees "every incoming item" in the queue; checklist entries are now read in the composer (RDR-10 pt 1, DBR-026).
+    - Cut 55: §3 must cover the earlier-feedback list before it is built.
+    - Cut 38: F-16 after the PI's H6 decision.
+    - Cut 35: F-14 (the RCT interest page).
+    - Cut 22: F-24, once its CHG-0001 row is answered.
+    - Cut 29 (optional): F-08 ("feedback SOP").
+  - **For KI.**
+    - H12: where a note of a safety call is kept (the vårdgivare's journal, or a brief note in KI's safety file outside the system), with the archive check by KI's arkivansvarig, before G3. No document asks it yet.
+    - Whether the no-medical-claims clause goes into the operator agreement (RDR-01 item 4, DBR-025, MDR template §6.2). No decision list asks KI yet; the natural place is the operator-agreement step at G3.
+    - Whether CHG-0001, which goes with the KI question list, is also needed in Swedish (for the PI).
+  - **For the open citation check** (follow-up below):
+    - SRC-LAW-13. Cut 5 closes W-13 as read, but six places and the two checklist rows still say MCFFS 2026:8, 2026:11 and 2026:12 are not read or not on file (JF-09 d and its source lines, G0 pack §9, roles memo §13, matrix SRC-LAW-13, checklist §3).
+    - The source cells that say a source "stays EXT" because W-02, W-11 or W-21 has no primary text.
+    - The SRC-GUIDE-15 Status cell.
+  - **Left as they are (low).**
+    - Five entries write evidence paths as `../evidence/…` (the guard accepts both forms).
+    - JF-14 e and G0 pack FH-14 do not point to DBR-010 and DBR-020.
+    - JF-02 g's default does not name H4's recommended form (a section of KI's DPIA).
+    - Draft A19 lists SRC-LAW-05 as EXT, but the matrix has it as PRIM; correct it when A19 is filed.
+    - The plan §7.6 CSP sentence covers only the two pilot hosts, not cut 37's fallback page; settle it with (c).
+    - The shared-doc copy of `system-description/summary-for-researchers.md` still says "an independent statistician"; the repo file now says "an independent person, the list generator" (cut 13). Update the shared doc the same way.
 
 - 2026-12-11 — **KI page "Servrar och lagring" filed (L-14).** On the owner's request, the page and its English version are in `evidence/primary-sources/auto-2026-12-11/ki-research-data/` (`sv-servrar-och-lagring.html`, `en-servers-and-storage.html`; both updated 2026-12-08), with quotes in `manifest.json`. It is ITA's service catalogue (PaaS virtual server, SciShare, GPU server, colocation, central storage, S3, single-site S3, MFT), not a list of systems approved for research data. Facts that bear on the KI-hosting alternative (Q-04): a PaaS server is backed up by daily snapshots kept 30 days; ITA does not run applications, the orderer does; administration only from the KI network or VPN, and external parties need a support consultant account; colocation does not cover storage of research data (villkor 3.6); S3 has versioning and mirroring between two data halls, and the page mentions no object lock. The plan text that still says the page is not on file (SRC-GUIDE-28, checklist, roles memo §5.1, G0 PU-02) is corrected in the next change set, together with the cuts, so that each document gets one version bump.
 
@@ -283,7 +336,7 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 - 2026-12-11 — **Open follow-ups (not started).**
   - The combined citation check of SRC-LAW-19, SRC-LAW-13, SRC-LAW-06, SRC-GUIDE-01, SRC-GUIDE-12 and SRC-GUIDE-15 against the texts filed in round 4.
-  - RDR-03 still says "TREND checklist not on file". The checklist and statement are filed in `evidence/primary-sources/manual/` (`trend-checklist-cdc-stacks-149677.pdf`, `trend-statement-des-jarlais-ajph-2004-94-3-361.pdf`), so the line needs correcting in a citation pass.
+  - Settled by design simplification cut 11 (2026-12-11): RDR-03 no longer says "TREND checklist not on file" and pins no TREND item; the PI chooses the pilot's reporting guideline, TREND being the plan's recommendation (RDR-03 pt 2; plan §14 phase C). The checklist and statement are filed in `evidence/primary-sources/manual/` (`trend-checklist-cdc-stacks-149677.pdf`, `trend-statement-des-jarlais-ajph-2004-94-3-361.pdf`); the SRC-GUIDE-15 Status cell, which still says they were not retrieved, is corrected in the citation check above.
   - `system-description/summary-for-researchers.md` is a copy of a shared doc. If the shared doc is edited, bring the repo copy into line.
   - No pull request to `main` has been opened; the owner has not asked for one.
 

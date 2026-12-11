@@ -8,6 +8,7 @@ import {
   checkReqDbrGate,
   checkVersionHistory,
   clauseIds,
+  dbrHolds,
   ownerDirections,
   parseDbrEntries,
   splitCells,
@@ -18,12 +19,15 @@ import { listMarkdown } from "../lib/docs.ts";
 import {
   checkIdsExist,
   containsWording,
+  deriveAllReqStatuses,
   parseRdrStatuses,
   parseReqRows,
   rdrSections,
   readRepoFile,
+  realFs,
   repoRoot,
   tableIds,
+  type FsAdapter,
 } from "../lib/trace.ts";
 
 /**
@@ -107,8 +111,20 @@ describe("REQ-DOC-010: the design basis is recorded so that a later inquiry can 
     expect(docs.flatMap((d) => checkDbrCitations(d, readRepoFile(d), ids))).toEqual([]);
   });
 
-  it("REQ-DOC-010: no REQ row is implemented or verified on an unconfirmed design-basis entry", () => {
-    expect(checkReqDbrGate(readRepoFile("docs/traceability-matrix.md"), readRepoFile(REGISTER))).toEqual([]);
+  it("REQ-DOC-010: no REQ row derives to implemented or verified on an unconfirmed design-basis entry (OD-1)", () => {
+    const matrix = readRepoFile("docs/traceability-matrix.md");
+    const register = readRepoFile(REGISTER);
+    const holds = dbrHolds(matrix, register);
+    const derived = deriveAllReqStatuses({
+      matrix,
+      rdrDoc: readRepoFile("docs/regulatory-decision-records.md"),
+      plan: readRepoFile("docs/implementation-plan.md"),
+      progress: readRepoFile("docs/progress.md"),
+      fs: realFs,
+      rdr01Status: (JSON.parse(readRepoFile("docs/regulatory/rdr-01-status.json")) as { status: string }).status,
+      dbrUnconfirmed: (id) => holds.get(id) ?? [],
+    });
+    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);
   });
 
   it("REQ-DOC-010: the method and the register cite only defined, well-formed REQ, RDR, Q, RC, BL, SRC and JF IDs", () => {
@@ -574,9 +590,24 @@ describe("REQ-DOC-010: register structure and citations (fixtures)", () => {
       'plan.md: DBR range "DBR-001…004" (list each ID)',
       'plan.md: DBR range "DBR-001 to DBR-003" (list each ID)',
     ]);
-    const matrix = "| REQ-DAT-016 | Keep the consent date (DBR-001) | SRC-LAW-05 | — | WP16 | T:x | implemented |\n| REQ-DAT-017 | x (DBR-001) | SRC-LAW-05 | — | WP16 | T:x | planned |";
-    expect(checkReqDbrGate(matrix, one())).toEqual(["REQ-DAT-016: is implemented but DBR-001 is not confirmed (design-basis-method §7)"]);
-    expect(checkReqDbrGate(matrix, one("DBR-001", CONFIRMED))).toEqual([]);
+    const matrix =
+      "| REQ-DAT-016 | Keep the consent date (DBR-001) | SRC-LAW-05 | — | WP16 | T:tests/x.test.ts | — |\n| REQ-DAT-017 | x (DBR-001) | SRC-LAW-05 | — | WP16 | T:tests/x.test.ts | — |";
+    const fakeFs: FsAdapter = { exists: (rel) => rel === "tests/x.test.ts", read: () => 'it("REQ-DAT-016 REQ-DAT-017: x", () => {})' };
+    // rdr01Status is not given, so rule 7(a) is off for the DAT rows.
+    const derive = (register: string) => {
+      const holds = dbrHolds(matrix, register);
+      return deriveAllReqStatuses({ matrix, rdrDoc: "", plan: "", progress: "", fs: fakeFs, dbrUnconfirmed: (id) => holds.get(id) ?? [] });
+    };
+    expect(Object.fromEntries(dbrHolds(matrix, one()))).toEqual({ "REQ-DAT-016": ["DBR-001"], "REQ-DAT-017": ["DBR-001"] });
+    const held = derive(one());
+    expect(held.get("REQ-DAT-016")).toEqual({ status: "in-progress", holds: ["DBR-001 not confirmed"] });
+    expect(held.get("REQ-DAT-017")).toEqual({ status: "in-progress", holds: ["DBR-001 not confirmed"] });
+    expect(checkReqDbrGate(matrix, one(), held)).toEqual([]);
+    const forced = new Map(held).set("REQ-DAT-016", { status: "implemented", holds: [] });
+    expect(checkReqDbrGate(matrix, one(), forced)).toEqual(["REQ-DAT-016: derives to implemented but DBR-001 is not confirmed (design-basis-method §7)"]);
+    const confirmed = derive(one("DBR-001", CONFIRMED));
+    expect([confirmed.get("REQ-DAT-016")?.status, confirmed.get("REQ-DAT-017")?.status]).toEqual(["implemented", "implemented"]);
+    expect(checkReqDbrGate(matrix, one("DBR-001", CONFIRMED), confirmed)).toEqual([]);
   });
 
   it("REQ-DOC-010: version labels in a History table never decrease and match the header", () => {

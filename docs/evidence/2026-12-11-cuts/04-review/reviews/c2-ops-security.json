@@ -1,0 +1,170 @@
+[
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "extern driftsövervakare (Q-04; enligt planen §7.8 får övervakaren bara räknare och tidsstämplar, inga personuppgifter)",
+  "newText": "extern driftsövervakare (Q-04; enligt planen §7.8 får övervakaren bara räknare och tidsstämplar och, för larmen, två telefonnummer till personalen, men inga deltagaruppgifter)",
+  "findingId": "C2-01",
+  "note": "Cut 3: the monitor now holds two staff phone numbers (plan §7.8); 'inga personuppgifter' contradicted the plan it cites."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": " | punkter, inga       |  | utanför VM:en            |  | nyckel; nyckelfil separat  | | checksummemanifest,       |\n | personuppgifter     |  |                          |  | (två personer)             | | kvittens                  |",
+  "newText": " | punkter, två tele-  |  | utanför VM:en            |  | nyckel; nyckelfil separat  | | checksummemanifest,       |\n | fonnummer till per- |  |                          |  | (två personer)             | | kvittens                  |\n | sonalen; inga del-  |  |                          |  |                            | |                           |\n | tagaruppgifter      |  |                          |  |                            | |                           |",
+  "findingId": "C2-02",
+  "note": "Cut 3: §11.3 diagram box for the external monitor said 'inga personuppgifter'; it now holds two staff phone numbers but no participant data (§7 row, plan §7.8). Box widths kept; two lines added to the row."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "lagens krav på biträdet är enligt uppgift \"utan onödigt dröjsmål\" (GDPR artikel 33.2; EXT — verifieras mot primärkälla). Spåret enligt artikel 33 hålls skilt;",
+  "newText": "lagens krav på biträdet är enligt uppgift \"utan onödigt dröjsmål\" (GDPR artikel 33.2; EXT — verifieras mot primärkälla). Enligt planens förslag ges en första underrättelse per telefon och e-post inom 1 timme från att en namngiven operatör misstänker en incident (ett obevakat larm startar inte fristen), och ett avbrott i deltagarsidorna eller utskicken över 1 timme räknas (DBR-013, DBR-014). Spåret enligt artikel 33 hålls skilt;",
+  "findingId": "C2-03",
+  "note": "Cut 3 (B27a/B27b): §5.2 listed only the 8-hour notice; §10 and plan WP05-T09 now carry the 1-hour first notice and the 1-hour outage trigger (follow-up g11)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "an outage of participant pages or the send path is notified to KI within the DPA-annex incident deadline (this response level is proposed closed by DBR-014)",
+  "newText": "an outage of participant pages or the send path over 1 h is notified to KI within the DPA-annex incident deadline (this response level is proposed closed by DBR-014)",
+  "findingId": "C2-04",
+  "note": "Cut 3: DBR-014, WP19-T05 and REQ-OPS-008 notify outages over 1 h only; the Q-23 default read as any outage."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och avbrott anmäls till KI inom bilagans incidentfrist (svarsnivån föreslås stängd genom DBR-014)",
+  "newText": "och avbrott i deltagarsidorna eller utskicken över 1 timme anmäls till KI inom bilagans incidentfrist (svarsnivån föreslås stängd genom DBR-014)",
+  "findingId": "C2-04",
+  "note": "Cut 3: align the §7 Q-23 default with DBR-014 (outages over 1 hour)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "och ett avbrott i deltagarsidorna eller utskicken anmäls till PUA inom bilagans incidentfrist (planen Q-23; DBR-014)",
+  "newText": "och ett avbrott i deltagarsidorna eller utskicken över 1 timme anmäls till PUA inom bilagans incidentfrist (planen Q-23; DBR-014)",
+  "findingId": "C2-04",
+  "note": "Cut 3: align the §10 staffing paragraph with DBR-014 (outages over 1 hour)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Principer för produktionsåtkomst och ersättare beslutade (KP-04).",
+  "newText": "- [ ] Principer för produktionsåtkomst och ersättare beslutade; PI har tagit ställning till om risken för avvikelser utan kvällsjour godtas (KP-04).",
+  "findingId": "C2-05",
+  "note": "Cut 3 (h): the PI is asked at G0 to accept the deviation risk of no evening cover (KP-04, plan Q-23); the G0 meeting checklist did not carry it."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Driftsättningar i produktion, återläsningsövningar, logguppföljning | Plattformsoperatören | Från G3 | KP-04 |",
+  "newText": "| Driftsättningar i produktion, återläsningsövningar, logguppföljning och månatliga säkerhetskontroller av produktionsvärden (REQ-SEC-010) | Plattformsoperatören | Från G3 | KP-04 |",
+  "findingId": "C2-06",
+  "note": "Cut 15 (C18, DBR-016): playbook §8 and roles memo §10 give the operator the monthly production-host checks (T16); the G0 pack's mirror of that table did not. Verifier: Swedish list ends with \"och\", indefinite form as in the roles memo §10 row."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "the G6 gate snapshot shall record a granskning of the re-test results (DBR-016)",
+  "newText": "the G6 gate snapshot shall record a granskning of the re-test results and of whether the security measures still meet the system's needs (DBR-016)",
+  "findingId": "C2-07",
+  "note": "Cut 15: the C18 granskning checks whether the measures still meet the system's needs (MCFFS 2026:11 4 kap. 27 §; plan §6 G6; DBR-016), not only the re-test results."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A provider switch must port the number (portability UNVERIFIED); otherwise it is a Kritisk-Studie change with re-onboarding and an updated vCard.",
+  "newText": "A provider switch must port the number (portability UNVERIFIED); if the number cannot be ported, the switch also needs re-onboarding, an updated vCard and ethics-approved texts, because the texts state the number (REQ-PRV-008).",
+  "findingId": "C2-09",
+  "note": "Cut 53 definition: an unportable number needs ethics-approved texts; the sentence also restated 'Kritisk-Studie', which the new pt 2 text already gives for every switch."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "behandlingsplats; eventuell andra SMS-leverantör |",
+  "newText": "behandlingsplats; KI:s beslut om planens standard att ingen andra SMS-leverantör hålls i beredskap (förenkling 53) |",
+  "findingId": "C2-10",
+  "note": "Cut 53: P-15 still asked for 'eventuell andra SMS-leverantör'; G0 pack GB-32 and PU-03 now ask for KI's decision on the no-standby default."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| P-07 | Klara Psykiatris namngivna förvaltare och skriftligt godkännande",
+  "newText": "| P-07 | Klara Psykiatris namngivna förvaltare och ersättare, varav minst en inte är ägaren, och skriftligt godkännande",
+  "findingId": "C2-11",
+  "note": "Cut 58: §5.1, the ADR and KP-02 require a maintainer and a deputy (follow-up g11). Description only; no field filled."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| GB-09 | Klaras namngivna förvaltare och datum för det skriftliga beskedet |",
+  "newText": "| GB-09 | Klaras namngivna förvaltare och ersättare, och datum för det skriftliga beskedet |",
+  "findingId": "C2-11",
+  "note": "Cut 58: align GB-09 with KP-02 and criterion 10 (follow-up g08). Description only; no field filled."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Klaras skriftliga besked om förvaltare och teknik mottaget,",
+  "newText": "- [ ] Klaras skriftliga besked om förvaltare, ersättare och teknik mottaget,",
+  "findingId": "C2-11",
+  "note": "Cut 58: align the §8 KP-02 line with criterion 10 (follow-up g08)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Klaras besked om förvaltare och TypeScript (kill-kriterium).",
+  "newText": "Klaras besked om förvaltare, ersättare och TypeScript (kill-kriterium).",
+  "findingId": "C2-11",
+  "note": "Cut 58: align the §2 G0 row with criterion 10 (follow-up g08)."
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "which would also remove the LOU question for the processor (Q-03, Q-26). |",
+  "newText": "which would also remove the LOU question for the processor (Q-03, Q-04). |",
+  "findingId": "C2-12",
+  "note": "Cut 58: Q-26 lost its hosting-alternative part; KI hosting is the ADR trigger under Q-04 (plan §7.4 Hosting row, roles memo §5.1)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Då blir ADR:ns alternativ med drift hos forskningshuvudmannen aktuellt (Q-26).",
+  "newText": "Då blir ADR:ns alternativ med drift hos forskningshuvudmannen aktuellt (Q-04).",
+  "findingId": "C2-12",
+  "note": "Cut 58: KI hosting sits under Q-04, not Q-26."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| Q-26, Q-04; JF-02, JF-08 | KI | G0 |",
+  "newText": "| Q-04; JF-02, JF-08 | KI | G0 |",
+  "findingId": "C2-12",
+  "note": "Cut 58: J-24 asks about KI hosting and KI approval, both Q-04 after cut 58. Source cell only; the J-24 field is not filled."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Q-24 (domäner registrerade och nummer beställt), Q-26, Q-27 a,",
+  "newText": "Q-24 (domäner registrerade och nummer beställt), Q-26 (driftformen), Q-27 a,",
+  "findingId": "C2-13",
+  "note": "Cut 58: Q-26's key-custody part is due 2027-05-10 (plan Q-26, G0 §7); only the hosting form is a G0 item (follow-up g08)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **M-DPIA (2027-05-10):** PU-06, slutsats om kvarstående risk.",
+  "newText": "- **M-DPIA (2027-05-10):** PU-06, slutsats om kvarstående risk; Q-26 (nyckelförvaring).",
+  "findingId": "C2-13",
+  "note": "Cut 58: key custody decided by KI's authorised representative in the DPIA by 2027-05-10."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(3) the WP18 test runs: the soak and load runs (T02, T04) and the time-travel run (REQ-SCH-015);",
+  "newText": "(3) the WP18 test runs: the soak run with its load steps (T02) and the time-travel run (REQ-SCH-015);",
+  "findingId": "C2-14",
+  "note": "Cut 59: WP18-T04 is folded into T02, so the validation plan cannot list a separate load run."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Q-25, Q-26, Q-27, Q-29",
+  "newText": "Q-25, Q-27, Q-29",
+  "findingId": "C2-12",
+  "note": "Verifier: after the JF-08 and J-24 fixes the JF list cites Q-26 nowhere but its Spårbarhet line (Q-26 is now key custody, which the JF list does not treat); the ID is struck there."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "(förenkling 31). Delfrågor som föreslås stängda",
+  "newText": "(förenkling 31). JF-08 och J-24: alternativet med drift hos KI hör till Q-04, och Q-26 är struken ur Spårbarhet (förenkling 58). Delfrågor som föreslås stängda",
+  "findingId": "C2-12",
+  "note": "Verifier: history row text for the cut-58 change, so the row stays true. The row's leading cut list should also gain 58; that list is edited by c7 (C7-05 adds 54), so the composer merges both there ('31, 54, 58, 62') instead of an overlapping edit here."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "(K-04, K-05; BL-39).\n  - **Vem:** KI som PUA, med biträdet.",
+  "newText": "(K-04, K-05; BL-39).\n    - Den externa driftsövervakaren får två telefonnummer till personalen för larmen och blir därmed troligen underbiträde för personaluppgifter. Den namnges med underbiträdena innan den får numren, senast vid G3, och bedömningen dokumenteras (planen §7.8; roll-PM:et §7 och P-17; förenkling 3).\n  - **Vem:** KI som PUA, med biträdet.",
+  "findingId": "C2-V01",
+  "note": "Verifier (missed): cut 3 (b) and its human actions put the external monitor among the sub-processors (Q-04) before it receives the two staff phone numbers, at G3 at the latest (plan §7.8, roles memo §7 row). PU-03, the G0 pack's Q-04 sub-processor item, did not mention it. Wording mirrors the roles memo §7 row; no decision taken, no field filled."
+ }
+]

@@ -31,8 +31,8 @@
  *   production gate).
  * - **Index and deliveries:** the index matches the entries; the delivery
  *   table is well formed.
- * - **Production gate:** no REQ row is `implemented` or `verified` on an
- *   unconfirmed entry.
+ * - **Production gate:** no REQ row derives to `implemented` or `verified`
+ *   on an unconfirmed entry (OD-1; the status is derived in trace.ts).
  */
 import { NOT_A_HUMAN, expandReqRefs, splitRow } from "./trace.ts";
 
@@ -617,11 +617,13 @@ export function checkDbrCitations(docName: string, text: string, ids: Set<string
 }
 
 /**
- * Production gate (method §7): a REQ row that cites a DBR entry is not
- * `implemented` or `verified` until the entry is `confirmed` (or superseded by
- * a confirmed entry), as an unapproved RDR blocks `implemented` (playbook §2.8).
+ * Production gate (method §7): a REQ row that cites a DBR entry does not
+ * derive to `implemented` or `verified` until the entry is `confirmed` (or
+ * superseded by a confirmed entry), as an unapproved RDR holds it (playbook §2.8).
+ * dbrHolds() feeds the derivation (trace.ts deriveReqStatus); checkReqDbrGate()
+ * checks the derived statuses and is what the G3/G5 criteria read (OD-1).
  */
-export function checkReqDbrGate(matrix: string, register: string): string[] {
+export function dbrHolds(matrix: string, register: string): Map<string, string[]> {
   const { entries } = parseDbrEntries(register);
   const status = new Map(entries.map((e) => [e.id, (e.fields.get("Status") ?? "").trim()]));
   const confirmed = (id: string, depth = 0): boolean => {
@@ -630,15 +632,23 @@ export function checkReqDbrGate(matrix: string, register: string): string[] {
     const m = /^superseded by (DBR-\d{3})$/.exec(s);
     return m !== null && depth < 50 && confirmed(m[1] as string, depth + 1);
   };
-  const v: string[] = [];
+  const holds = new Map<string, string[]>();
   for (const line of matrix.split("\n")) {
     if (!/^\| REQ-[A-Z]{3}-\d{3} \|/.test(line)) continue;
-    const cells = splitRow(line);
-    const st = cells[cells.length - 1] ?? "";
+    const id = splitRow(line)[0] ?? "";
+    const open = [...new Set(line.match(/\bDBR-\d{3}\b/g) ?? [])].filter((d) => !confirmed(d));
+    if (open.length > 0) holds.set(id, [...new Set([...(holds.get(id) ?? []), ...open])]);
+  }
+  return holds;
+}
+
+/** Rows that derive to `implemented` or `verified` while citing an unconfirmed entry (method §7; reads the derived status, OD-1). */
+export function checkReqDbrGate(matrix: string, register: string, derived: Map<string, { status: string }>): string[] {
+  const v: string[] = [];
+  for (const [id, dbrs] of dbrHolds(matrix, register)) {
+    const st = derived.get(id)?.status ?? "";
     if (st !== "implemented" && st !== "verified") continue;
-    for (const id of new Set(line.match(/\bDBR-\d{3}\b/g) ?? [])) {
-      if (!confirmed(id)) v.push(`${cells[0]}: is ${st} but ${id} is not confirmed (design-basis-method §7)`);
-    }
+    for (const dbr of dbrs) v.push(`${id}: derives to ${st} but ${dbr} is not confirmed (design-basis-method §7)`);
   }
   return v;
 }

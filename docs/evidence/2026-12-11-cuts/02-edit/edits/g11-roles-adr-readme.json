@@ -1,0 +1,720 @@
+[
+ {
+  "file": ".github/pull_request_template.md",
+  "oldText": "<!-- Tests whose titles carry the IDs; typecheck; unit; integration; e2e if participant-facing -->",
+  "newText": "<!-- Tests whose titles carry the IDs; typecheck; unit; integration; e2e if participant-facing -->\n- [ ] If `pnpm-lock.yaml` changed: lockfile diff reviewed (new or changed packages, install scripts, sources) (REQ-SEC-008)",
+  "cuts": [
+   62
+  ],
+  "note": "loc 0: lockfile review tick under Testing"
+ },
+ {
+  "file": ".github/pull_request_template.md",
+  "oldText": "<!-- Regulatory docs (version + history row), traceability matrix statuses, docs/progress.md -->",
+  "newText": "<!-- Regulatory docs (version + history row), traceability matrix rows whose text, source or test path changed (status is derived: pnpm trace:report), docs/progress.md -->",
+  "cuts": [
+   12
+  ],
+  "note": "loc 1: matrix status is derived"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.11 |\n| `adr/2026-12-10-study-system-architecture.md`",
+  "newText": "| draft v0.12 |\n| `adr/2026-12-10-study-system-architecture.md`",
+  "cuts": [],
+  "note": "plan state cell v0.11 -> v0.12 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| accepted by owner 2026-12-10 (v1.5) |",
+  "newText": "| accepted by owner 2026-12-10 (v1.6) |",
+  "cuts": [],
+  "note": "ADR state cell v1.5 -> v1.6 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "MDCG walk per function | draft v0.6 |",
+  "newText": "MDCG walk per function | draft v0.7 |",
+  "cuts": [],
+  "note": "IPS state cell v0.6 -> v0.7 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.12 |\n| `regulatory-decision-records.md`",
+  "newText": "| draft v0.13 |\n| `regulatory-decision-records.md`",
+  "cuts": [],
+  "note": "matrix state cell v0.12 -> v0.13 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.11 (all `proposed`) |",
+  "newText": "| draft v0.12 (all `proposed`) |",
+  "cuts": [],
+  "note": "RDR state cell v0.11 -> v0.12 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "human-only actions, per-WP starter prompts | draft v0.9 |",
+  "newText": "human-only actions, one generic starter prompt | draft v0.10 |",
+  "cuts": [
+   47
+  ],
+  "note": "loc 2: one generic starter prompt; playbook state cell v0.9 -> v0.10 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| `regulatory/` | Sponsor MDR memo template;",
+  "newText": "| `regulatory/` | Sponsor MDR memo outline (about 4–6 pages);",
+  "cuts": [
+   20
+  ],
+  "note": "loc 3: sponsor memo outline"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft template; status file; method v0.4 (rules adopted by the owner at v0.2, 2026-12-11; per its history, v0.3 and v0.4 change wording only); register v0.3 (no entry yet) |",
+  "newText": "| draft template; status file; method v0.5 (rules adopted by the owner at v0.2, 2026-12-11, and v0.4 adopted the same day; per its history, v0.3 and v0.4 change wording only and v0.5 only its Binds-to list); register v0.4 (27 entries, all `proposed`) |",
+  "cuts": [],
+  "note": "regulatory/ state cell: method v0.5 and register v0.4 (version references per versionMap; no cut)"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| `correspondence/` | Draft letters | drafts |",
+  "newText": "| `changes/` | Change records (CHG-nnnn, from `CHG-template.md`); `CHG-0001.md` holds the approved design cuts that wait for the archive check by KI's arkivansvarig | draft |\n| `correspondence/` | Draft letters | drafts |",
+  "cuts": [
+   8
+  ],
+  "note": "loc 4: changes/ row before correspondence/"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.7 (prepared by Claude Code; nothing verified) |",
+  "newText": "| draft v0.8 (prepared by Claude Code; nothing verified) |",
+  "cuts": [],
+  "note": "checklist state cell v0.7 -> v0.8 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "**Version:** 1.5",
+  "newText": "**Version:** 1.6",
+  "cuts": [
+   13,
+   21,
+   23,
+   31,
+   32,
+   58,
+   71
+  ],
+  "note": "header version 1.5 -> 1.6 (one bump for the change set)"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "`intended-purpose-statement.md` v0.6; RDR-02",
+  "newText": "`intended-purpose-statement.md` v0.7; RDR-02",
+  "cuts": [],
+  "note": "Related: IPS v0.6 -> v0.7 (version reference per versionMap; no cut)"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "| **Formal alternative.** Same architecture as the decision, in Python. Use it only if Klara Psykiatri's named maintainer requires Python in writing by 2027-01-31. |",
+  "newText": "| **Not kept ready** (cut 58 of the design simplification analysis, owner direction 2026-12-11). Same architecture as the decision, in Python; it was the formal alternative if Klara Psykiatri's named maintainer required Python in writing by 2027-01-31. If that happens, the owner re-plans; no Django variant is maintained in advance. |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 5: A3 outcome"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "Written questions to the KI and Karolinska REDCap teams are kept as cheap option value (Q-28).",
+  "newText": "Written questions to the KI and Karolinska REDCap teams are drafted but not sent by default (owner direction 2026-12-11, cut 71 of the design simplification analysis; the PI decides, Q-28); REDCap matters mainly if this ADR's G0 trigger fires.",
+  "cuts": [
+   71
+  ],
+  "note": "loc 6: REDCap letters not sent by default ('design analysis' written as 'design simplification analysis' as in the other ADR edits)"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "| **Deferred to G0 (Q-26).** Adopt only if the database service supports the role, grant and SECURITY DEFINER model of RDR-19. |",
+  "newText": "| **Dropped** (cut 58 of the design simplification analysis, owner direction 2026-12-11): the self-managed VM with the ported journalsystem chain is the hosting form; the role, grant and SECURITY DEFINER model of RDR-19 is a known friction point on managed database services. |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 7: managed PaaS/DBaaS dropped"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "Ask KTA as option value (Q-28).",
+  "newText": "KTA is asked only for a list file, as the list generator, if no independent person in the research group can take that role (Q-11; Q-28's KTA part is folded into Q-11); allocation in KTA's own tool is not proposed (I-07).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 8: KTA only as list-file supplier"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "zod; jose; otplib.",
+  "newText": "zod; otplib; jose only if the deferred BankID port is triggered (plan §7.4; cut 31 of the design simplification analysis).",
+  "cuts": [
+   31
+  ],
+  "note": "loc 9: jose only for the deferred BankID port"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "`worker`: single leader; no inbound port;",
+  "newText": "`worker`: one worker, which takes a session advisory lock at start and refuses to run beside a second; no inbound port;",
+  "cuts": [
+   23
+  ],
+  "note": "loc 10: one worker with an advisory lock; the 2027-02-19 kill row is unchanged"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "The pilot's performance qualification therefore covers pilot paths only. RCT-only paths are qualified by the staging OQ, the time-travel run and a G5 staging walkthrough (plan WP18).",
+  "newText": "The pilot therefore serves as validation evidence for pilot paths only. RCT-only paths are covered by the RCT UAT on staging before G5, which is also their staging OQ and the G5 walkthrough, and by the time-travel run (plan WP18-T01, T08; a risk-based validation plan of five pages or fewer).",
+  "cuts": [
+   32
+  ],
+  "note": "loc 11: pilot as validation evidence; RCT UAT"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "- Klara Psykiatri must name a maintainer and accept the TypeScript + PostgreSQL stack in writing by 2027-01-31 (Q-03).",
+  "newText": "- Klara Psykiatri must name a maintainer and a deputy, at least one of whom is not the owner, and accept the TypeScript + PostgreSQL stack in writing by 2027-01-31 (Q-03, Q-23). If the statement names no one besides the owner, the single-maintainer risk is stated in the G0 pack (KP-02).",
+  "cuts": [
+   58
+  ],
+  "note": "loc 12: maintainer and deputy"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "| 2027-01-31 | Klara Psykiatri's maintainer refuses TypeScript in writing | Switch to the A3 variant (Django) before WP02 starts (the WP00/WP01 guards are language-agnostic enough to port) |",
+  "newText": "| 2027-01-31 | Klara Psykiatri's maintainer refuses TypeScript in writing | The owner re-plans before WP02 starts; no pre-approved Django variant is kept (cut 58 of the design simplification analysis, owner direction 2026-12-11) |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 13: kill action re-plan; trigger unchanged"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "| Cut to pilot-minimum scope (e.g. BankID, export polish) |",
+  "newText": "| Cut to pilot-minimum scope (e.g. export polish) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 14: M1 cut example drops BankID"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "STOP; re-plan under the MDR Chapter VI clinical-investigation route that RC-27 states (today Art. 82 with lag 2021:600; the proposed COM(2025) 1023 if adopted)",
+  "newText": "STOP; re-plan: the RCT, and possibly the pilot, becomes a clinical investigation under MDR Chapter VI; the route is analysed at re-baseline (RC-27)",
+  "cuts": [
+   21
+  ],
+  "note": "loc 15: MDSW route analysed at re-baseline"
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "Related cites the intended-purpose statement v0.6. The decision and the owner's choices are unchanged |",
+  "newText": "Related cites the intended-purpose statement v0.6. The decision and the owner's choices are unchanged |\n| 2026-12-11 | 1.6 | Design simplification cuts 13, 21, 23, 31, 32, 58 and 71 applied (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). Cuts 31 and 58: the Django variant (A3) is no longer kept ready, so a written refusal of TypeScript means the owner re-plans before WP02 (the trigger is unchanged); the managed EU PaaS/DBaaS option is dropped; Klara Psykiatri names a maintainer and a deputy, at least one of whom is not the owner; the M1 cut example drops BankID; jose is listed only for the deferred BankID port. Cut 13: KTA is asked only for a list file, as list generator, if no independent person in the research group can take that role (Q-11). Cut 71: the REDCap questions are drafted but not sent by default; the PI decides (Q-28). Cut 23: one worker that takes a session advisory lock instead of a single leader. Cut 21: on an MDSW conclusion the route is analysed at re-baseline (RC-27). Cut 32: RCT-only paths are covered by the RCT UAT on staging and the time-travel run. Related cites the intended-purpose statement v0.7. The decision and the owner's choices are unchanged |",
+  "cuts": [
+   13,
+   21,
+   23,
+   31,
+   32,
+   58,
+   71
+  ],
+  "note": "ADR v1.6 history row; verifier: the managed PaaS/DBaaS option is described as dropped, as the options row says"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "**Version:** 0.7 (UTKAST)",
+  "newText": "**Version:** 0.8 (UTKAST)",
+  "cuts": [
+   3,
+   6,
+   7,
+   10,
+   13,
+   14,
+   15,
+   22,
+   28,
+   29,
+   30,
+   31,
+   35,
+   37,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   58,
+   66,
+   69,
+   73,
+   74,
+   75,
+   "L-14"
+  ],
+  "note": "header version 0.7 -> 0.8 (Datum already 2026-12-11)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "SMS-klienten och leveranswebhooken för 46elks, BankID via Idura, hantering av betrodd klient-IP,",
+  "newText": "SMS-klienten och leveranswebhooken för 46elks, hantering av betrodd klient-IP,",
+  "cuts": [
+   31
+  ],
+  "note": "loc 16: BankID via Idura not ported"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Underbiträden | Drift, backuplagring, Idura (om det används), extern driftsövervakare.",
+  "newText": "| Underbiträden | Drift, backuplagring, extern driftsövervakare (Idura bara om BankID införs).",
+  "cuts": [
+   31
+  ],
+  "note": "loc 17: Idura only if BankID is introduced"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Oberoende statistiker | Utses av PI; ingen roll i rekrytering, feedback eller uppföljning | Ej utsedd (Q-11) | §9 |",
+  "newText": "| Listframtagare (oberoende person eller KTA) | Utses av PI; ingen roll i rekrytering, behörighetsbedömning, feedback, uppföljning eller analys; behöver inte vara statistiker | Ej utsedd (Q-11) | §9 |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 18: list generator row"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "  - KI har en egen rad i `study.controller` med roll och grund för uppgiften enligt artikel 6.3. Fälten för reglemente och arrangemang enligt artikel 26 används bara om en regional nämnd blir personuppgiftsansvarig respektive om KI utser ytterligare en personuppgiftsansvarig (Q-02).",
+  "newText": "  - Varje delstudie har en ansvarspost i konfigurationen som anger KI, rollen och texten om grunden för uppgiften enligt artikel 6.3, för visning i informationen och i arkivmetadata. Själva bestämmelserna finns i KI:s registeranmälan och konsekvensbedömning. Text om ett arrangemang enligt artikel 26 läggs bara till om KI utser ytterligare en personuppgiftsansvarig (Q-02).",
+  "cuts": [
+   74
+  ],
+  "note": "loc 19: controller record per sub-study in the configuration"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Information till deltagare i vuxen- och ungdomsversion (artikel 13–14)",
+  "newText": "Information till deltagare i en version för alla åldrar, skriven för 15–17-åringar, med ett avsnitt för 16–17-åringar (artikel 13–14)",
+  "cuts": [
+   10
+  ],
+  "note": "loc 20: one information text for all ages"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "PUA dokumenterar en bedömning för var och en av de fyra mottagarna (driftleverantören, backupleverantören, 46elks och biträdets driftuppdrag), med stöd av ett rättsutlåtande som beställs vid G0 och ska ha kommit in före G3 (RSK-09; JF-02).",
+  "newText": "PUA dokumenterar en bedömning för var och en av de fyra mottagarna (driftleverantören, backupleverantören, 46elks och biträdets driftuppdrag), som standard i ett avsnitt i KI:s konsekvensbedömning (DPIA) utformat efter eSams checklista (SRC-GUIDE-13): preliminärt vid G0, undertecknat med konsekvensbedömningen före G3 och gjort på nytt vid byte av operatör eller leverantör (planen §13). KI:s behöriga företrädare avgör bedömningen och dess form. Bedömningen stöds av ett rättsutlåtande som beställs vid G0 och ska ha kommit in före G3 (RSK-09; JF-02).",
+  "cuts": [
+   69
+  ],
+  "note": "loc 21: 10:2a assessment by default a DPIA section (applied part of cut 69)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "11. **Tillgänglighet.** Publicering av tillgänglighetsredogörelsen (antaget i Q-15).",
+  "newText": "11. **Tillgänglighet.** Publicering av tillgänglighetsredogörelserna för deltagarsidorna och personalwebben (antaget i Q-15; DBR-003).",
+  "cuts": [
+   75
+  ],
+  "note": "loc 22: two accessibility statements"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Att en pilotdeltagare inte bjuds in till RCT:n är då en vanlig sökning på telefonhash (REQ-ENR-006; RDR-14 p. 7).",
+  "newText": "Att en pilotdeltagare inte bjuds in till RCT:n är då en vanlig sökning på telefonhash (REQ-ENR-006; RDR-14 p. 7). Pilotens informations- och samtyckestext nämner kontrollen (förslag till PI: DBR-008).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 23: pilot text mentions the hash check"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "För att pilotdeltagare inte ska tas med i RCT:n väljs före G2 en av två metoder (RDR-21 p. 11; Q-02) [ATT FYLLA I: P-31]:",
+  "newText": "För att pilotdeltagare inte ska tas med i RCT:n används bara deltagarens egen uppgift (RDR-21 p. 11; Q-02; DBR-007) [ATT FYLLA I: P-31]:",
+  "cuts": [
+   14
+  ],
+  "note": "loc 24: own statement only; P-31 marker kept unfilled"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "  - (a) deltagaren uppger själv i RCT:ns screeningsamtal om hen har deltagit i piloten, utan dataöverföring; eller\n  - (b) pilotens informations- och samtyckestext anger att det hashade telefonnumret kontrolleras, och ett skriftligt arrangemang mellan de personuppgiftsansvariga (artikel 26 eller ett avtal om uppgiftslämnande som anger grunden enligt OSL) reglerar en fråga som pilotinstansen besvarar med ja eller nej. Ingen hashlista delas.\n",
+  "newText": "  - deltagaren uppger själv i RCT:ns screeningsamtal om hen har deltagit i piloten, utan dataöverföring. En ja/nej-fråga till pilotinstansen byggs inte (förenkling 14).\n",
+  "cuts": [
+   14
+  ],
+  "note": "locs 25 and 26: option (a) kept without its letter, option (b) deleted with its line break"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Valet förs in i underlaget till registerförteckningen och konsekvensbedömningen (RDR-21 p. 11; JF-15).",
+  "newText": "Vägen förs in i underlaget till registerförteckningen och konsekvensbedömningen (RDR-21 p. 11; JF-15).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 27: Valet -> Vägen"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Klara Psykiatri ska senast 2027-01-31 skriftligen namnge en förvaltare och godta tekniken TypeScript och PostgreSQL. Om förvaltaren skriftligen avböjer TypeScript byts tekniken till planens alternativ (Python/Django) innan WP03 startar (ADR, kill-kriterium; RSK-16)",
+  "newText": "Klara Psykiatri ska senast 2027-01-31 skriftligen namnge en förvaltare och en ersättare, varav minst en inte är ägaren, och godta tekniken TypeScript och PostgreSQL. Någon färdig Python/Django-variant hålls inte längre (förenkling 58 i designanalysens rapport): avböjer förvaltaren skriftligen TypeScript planerar ägaren om innan WP02 startar (ADR, kill-kriterium; RSK-16)",
+  "cuts": [
+   58
+  ],
+  "note": "loc 28: maintainer and deputy; no Django variant ('nedskärning' written as 'förenkling', rules §4); P-07 marker untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "KI:s serverlösningar (sidan \"Servrar och lagring\", inte i underlaget), frågas KI (Q-04).",
+  "newText": "KI:s serverlösningar, frågas KI (Q-04). Sidan \"Servrar och lagring\" (uppdaterad 2026-12-08) finns nu i underlaget (SRC-GUIDE-28). Den är IT-avdelningens tjänstekatalog med användningsområden och kostnader, inte en lista över system som är godkända för forskningsdata, så frågan till KI kvarstår. Enligt sidan säkerhetskopieras en virtuell server (PaaS) en gång per dygn med ögonblicksbilder (snapshots), som sparas i 30 dagar; applikationerna på servern installeras, driftas och uppdateras av beställaren, inte av IT-avdelningen; och servern administreras bara från KI:s nätverk eller via VPN, där en extern part behöver ett supportkonsultkonto.",
+  "cuts": [
+   "L-14"
+  ],
+  "note": "L-14: KI page 'Servrar och lagring' now on file; Q-04 stays open"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Då ändras biträdeskedjan, och upphandlingsfrågan för biträdet kan falla bort (ADR; Q-26).",
+  "newText": "Då ändras biträdeskedjan, och upphandlingsfrågan för biträdet kan falla bort (ADR; Q-04).",
+  "cuts": [
+   58
+  ],
+  "note": "loc 29: Q-26 no longer covers the hosting alternative"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "för DSR-registret, vidarebefordrar begäranden till PUA inom två arbetsdagar (REQ-WDR-005)",
+  "newText": "för DSR-registret, vidarebefordrar begäranden till PUA inom två arbetsdagar (REQ-WDR-005; förenkling 22, utan DSR-register i systemet, är vilande i väntan på arkivkontrollen i CHG-0001)",
+  "cuts": [
+   22
+  ],
+  "note": "loc 30: hold note (merged into the existing parenthesis)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "PUA dokumenterar sin olämplighetsprövning (OSL 10 kap. 2 a §; prop. 2022/23:97; Q-03; JF-02).",
+  "newText": "PUA dokumenterar sin olämplighetsprövning, som standard i ett avsnitt i konsekvensbedömningen (OSL 10 kap. 2 a §; prop. 2022/23:97; Q-03; JF-02; RDR-21 p. 3).",
+  "cuts": [
+   69
+  ],
+  "note": "loc 31: by default a DPIA section"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "En hanterad EU-tjänst utvärderas (Q-26).",
+  "newText": "Driftformen är en egen VM; en hanterad EU-tjänst utvärderas inte (förenkling 58).",
+  "cuts": [
+   58
+  ],
+  "note": "loc 32: own VM; no managed EU service ('nedskärning' written as 'förenkling'); P-13 marker untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Idura | BankID för personalinloggning; möjlig reservväg för identifiering vid samtycke om etikbeslutet kräver det (RDR-12 p. 6) |",
+  "newText": "| Idura | Används inte. Bara om det utlöses: BankID för personalinloggning (om JF-01 finner vård eller PUA kräver e-legitimation för personal) eller identifiering vid samtycke om etikbeslutet kräver det (RDR-12 p. 6) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 33: Idura task cell"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Används inte ännu. Registreras som underbiträde före användning; TOTP är reserv.",
+  "newText": "Används inte; personalen loggar in med lösenord och TOTP som enda andra faktor (förenkling 31 i designanalysens rapport). Registreras som underbiträde före en eventuell användning.",
+  "cuts": [
+   31
+  ],
+  "note": "loc 34: Idura status cell ('nedskärning' written as 'förenkling'); P-16 markers untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Tar emot regelbundna livstecken (heartbeat) från worker och larmar om de uteblir | Enligt designen inga personuppgifter: endast antal och tidpunkter | EU, annan leverantör än driften | Ej vald. Tar tjänsten inte emot personuppgifter är den troligen inget underbiträde; bedömningen dokumenteras.",
+  "newText": "| Tar emot livstecken (heartbeat) och larmräkningar från worker och skickar larm till två namngivna telefoner i personalen; ingen kvällsjour | Inga deltagaruppgifter: endast antal och tidpunkter, och de två telefonnumren till personalen | EU, annan leverantör än driften och 46elks | Ej vald. Tjänsten får två telefonnummer till personalen och blir därmed troligen underbiträde för personaluppgifter; den namnges med underbiträdena innan den får numren, senast vid G3 (Q-04), och bedömningen dokumenteras.",
+  "cuts": [
+   3
+  ],
+  "note": "loc 35: monitor pushes alarms to two staff phones; P-17 marker untouched; word order fixed so that both the heartbeats and the alarm counts come from the worker (verifier)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Ett adaptergränssnitt gör det möjligt att byta till en granskad andra svensk SMS-leverantör som en Kritisk-Studie-ändring (RDR-21 p. 2; RSK-10; JF-16)",
+  "newText": "Ett adaptergränssnitt gör det möjligt att byta SMS-leverantör som en Kritisk-Studie-ändring med arkivkontroll. Ingen andra leverantör granskas eller avtalas i förväg; ett byte förbereds först vid en utlösare, till exempel ett avböjande från 46elks eller ett långt avbrott (RDR-21 p. 2; RSK-10; JF-16)",
+  "cuts": [
+   53
+  ],
+  "note": "loc 36: no standby second SMS provider; P-15 marker untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Kommer akut risk upp i samtalet före samtycke agerar klinikern utanför systemet enligt säkerhets-SOP:n",
+  "newText": "Kommer akut risk upp i samtalet före samtycke agerar den som ringer utanför systemet enligt klinikerhandboken (hänvisar till 112, 1177 eller akutpsykiatrin och lämnar, när det går, över per telefon till studiekliniker i tjänst)",
+  "cuts": [
+   29
+  ],
+  "note": "loc 37: the caller acts per the clinician handbook"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "i ungdomsversionen av informationstexten (RDR-10 p. 6; RDR-13 p. 5)",
+  "newText": "i informationstextens avsnitt för 16–17-åringar (RDR-10 p. 6; RDR-13 p. 5)",
+  "cuts": [
+   10
+  ],
+  "note": "loc 38: under-18 section; P-21 marker untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Systemet räknar redan om minderårigstatus varje dag (RDR-13 p. 6); personalen får händelsen i personalens arbetslista bara om etikbeslutet kräver en åtgärd.",
+  "newText": "Personalen ser en markering \"under 18\" som räknas fram när sidan visas (RDR-13 p. 6); ingen händelse i arbetslistan byggs, och en läggs till bara om etikbeslutet kräver en åtgärd.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 39: under-18 marker computed at display"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "och läslänken utan inloggning behöver ersättas (RDR-05).",
+  "newText": "och varje sida utan inloggning där deltagaren ser sina egna uppgifter, inte bara läslänken, behöver flerfaktorsautentisering eller ersättas (RDR-05 p. 8). Någon sådan lösning utformas eller byggs inte i förväg: den tas fram i en ny RDR bara om JF-01 finner vård eller PUA väljer vårdvägen för återkopplingen (Q-41), och båda avgörs före G2-texterna.",
+  "cuts": [
+   30
+  ],
+  "note": "loc 40: every login-free own-data page; nothing pre-built"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Förnyad autentisering krävs innan feedback skickas och innan export.",
+  "newText": "Förnyad autentisering krävs innan export. Den som kan skicka feedback loggas i stället ut efter kortare tids inaktivitet (15–30 minuter, standard 30), så att ingen ny inloggning behövs före varje utskick.",
+  "cuts": [
+   56
+  ],
+  "note": "loc 41: no step-up before feedback; shorter idle timeout"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "ser deltagarnas rådata (checklistor, formulär, inkommande SMS) i den gemensamma granskningskön och i feedbackverktyget.",
+  "newText": "ser deltagarnas rådata: formulär och inkommande SMS i den gemensamma granskningskön, och checklistsvaren i feedbackverktyget vid varje återkopplingstillfälle (RDR-10 p. 1).",
+  "cuts": [
+   54
+  ],
+  "note": "loc 42: checklists read in the feedback tool"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "- **Oberoende statistiker (`statistician`)** tar fram randomiseringslistan utanför systemet med dokumenterat skript och slumpfrö (seed), och lägger listans hashvärde i studiepärmen (trial master file) innan listan laddas upp. Statistikern får den blindade exporten, stämmer av använda platser mot tilldelningar varje månad och vid varje låsning, och har ingen åtkomst till personalwebbens deltagarvyer. Statistikern får aldrig nyckelfilen och får ingen roll i rekrytering, feedback eller uppföljning (RDR-14, RDR-18). Ansökan anger att en medsökande bidrar med statistisk kompetens (s. 6). Om den personen ska vara den oberoende statistikern gäller samma krav på oberoende [ATT FYLLA I: P-22].",
+  "newText": "- **Listframtagare (`list_generator`)** tar fram randomiseringslistan utanför systemet med dokumenterat skript och slumpfrö (seed), och lägger listans hashvärde i studiepärmen (trial master file) innan listan laddas upp. Listframtagaren behöver inte vara statistiker: det kan vara en person i forskargruppen utan roll i rekrytering, behörighetsbedömning, feedback, uppföljning eller analys, eller Karolinska Trial Alliance (KTA) om KTA bara levererar en listfil (Q-11). Listframtagaren får avstämningsrapporten vid de fasta tillfällena i RDR-14 p. 6 (efter de första cirka 20 tilldelningarna, efter varje driftsättning eller ändring under rekryteringen som rör tilldelning, behörighet eller strata, vid cirka 80 tilldelningar och vid båda låsningarna), aldrig den blindade exporten eller nyckelfilen, och har ingen åtkomst till personalwebbens deltagarvyer (RDR-14, RDR-18). Om KTA levererar listfilen får KTA ingen avstämningsrapport och inga studiedata; PI utser då en oberoende person i forskargruppen som tar emot rapporten. Studiens statistiker, som analyserar, är en annan person [ATT FYLLA I: P-22].",
+  "cuts": [
+   13,
+   6
+  ],
+  "note": "locs 43 and 44: list generator bullet (cut 13) with the event-triggered reconciliation points (cut 6); P-22 marker kept unfilled; KTA abbreviation defined (verifier)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "- **Monitor (`monitor`)** har endast läsbehörighet. Om en monitor behövs är inte bestämt [ATT FYLLA I: P-22].",
+  "newText": "- **Monitor (`monitor`)**, med endast läsbehörighet, byggs bara om en monitoreringsplan anger en monitor. PI svarar vid G0 på om KI:s rutiner kräver GCP (ICH E6(R3)) eller en monitor för denna beteendestudie utan läkemedel; standardantagandet är nej, och då finns rollen inte i behörighetsmatrisen (REQ-STU-003) [ATT FYLLA I: P-22].",
+  "cuts": [
+   75
+  ],
+  "note": "loc 45: monitor role only if a monitoring plan names one; P-22 unfilled"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Bemanningen ska täcka 2027–2029, även somrar och sändfönstret.",
+  "newText": "Bemanningen ska täcka 2027–2029, även somrar, med en morgonkontroll på högst 5 minuter före första utskicket varje dag med schemalagda utskick, även helger och helgdagar. Det finns ingen kvällsjour: larmen från den externa övervakaren går till två namngivna telefoner, ett avbrott åtgärdas nästa arbetsdag om det inte berör deltagarnas säkerhet, och ett avbrott i deltagarsidorna eller utskicken anmäls till PUA inom bilagans incidentfrist (planen Q-23; DBR-014).",
+  "cuts": [
+   3
+  ],
+  "note": "loc 46: no evening on-call; morning check"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Deltagarens datanyckel förstörs, raderna och hashkedjan finns kvar men blir oläsbara.",
+  "newText": "Deltagarens datanyckel förstörs, raderna och hashkedjan finns kvar men blir oläsbara. *Vilande: förenkling 7 (OD-4: en huvudnyckel, radering genom överskrivning, ett förstörelseregister; utkastet till registerposten C2) väntar på arkivkontrollen i CHG-0001; texten gäller till dess.*",
+  "cuts": [
+   7
+  ],
+  "note": "loc 47: hold note (draft C2 not filed, no DBR number)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Läsning av serverloggar | Operatör | Loggarna innehåller inte token-sökvägar eller query strings (REQ-PRV-006). |",
+  "newText": "| Läsning av serverloggar | Operatör | Loggarna innehåller inte token-sökvägar eller query strings (REQ-PRV-006). |\n| Månatlig säkerhetskontroll av produktionsvärden: patchnivå och vald konfiguration (REQ-SEC-010) | Operatör | Från G3 till G7, enligt checklistan i WP18-T03; aldrig från en Claude Code-session. Fynd förs in i patchloggen, och ett kritiskt fynd hanteras enligt incidentrutinen (DBR-016). |",
+  "cuts": [
+   15
+  ],
+  "note": "loc 48: monthly production-host check row"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Incidenthantering och personuppgiftsincidenter | Operatör | Anmälan till PUA utan onödigt dröjsmål och högst inom 8 timmar, tills PUA:s incidentrutin anger annat (REQ-OPS-008; Q-27). |",
+  "newText": "| Incidenthantering och personuppgiftsincidenter | Operatör | Första underrättelse till PUA per telefon och e-post inom 1 timme från att en namngiven operatör misstänker en incident (ett obevakat larm startar inte fristen); skriftlig anmälan utan onödigt dröjsmål och högst inom 8 timmar, eller den kortare frist som PUA:s incidentrutin anger; avbrott i deltagarsidorna eller utskicken över 1 timme räknas (REQ-OPS-008; Q-27; DBR-013). |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 49: 1-hour first notice"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "för deltagare används en datanyckel per deltagare, som i sin tur skyddas av en huvudnyckel (planen §7.4 och §8).",
+  "newText": "för deltagare används en datanyckel per deltagare, som i sin tur skyddas av en huvudnyckel (planen §7.4 och §8). Förenkling 7 (en huvudnyckel utan datanyckel per deltagare; utkastet till registerposten C2) är vilande i väntan på arkivkontrollen i CHG-0001.",
+  "cuts": [
+   7
+  ],
+  "note": "loc 50: hold note"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Det finns ingen publik registrering (REQ-ENR-001; RDR-12 p. 1).",
+  "newText": "Det finns ingen publik registrering (REQ-ENR-001; RDR-12 p. 1). Pilotens informationssida om studien är, som standardantagande, KI:s vanliga sida för forskningsrekrytering på KI:s webbplats, med texten i pilotansökan; studiens rekryteringsdomän registreras vid G0 men byggs först vid G4, och bara om betalda annonser eller intresseanmälningssidan beslutas (RDR-21 p. 6; Q-16).",
+  "cuts": [
+   37
+  ],
+  "note": "loc 51: pilot information page on KI's site"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "**RCT:** en statisk intresseanmälningssida på en neutral domän tillkommer; sidan skickar inga SMS (RDR-12 p. 1).",
+  "newText": "**RCT:** en statisk sida med information om studien på en neutral domän tillkommer, med ett intresseformulär bara om betalda annonser används (Q-16, beslut före RCT-ansökan 2027-11-01; DBR-027); annars hör den intresserade själv av sig per SMS eller telefon, som i piloten. Sidan skickar inga SMS (RDR-12 p. 1).",
+  "cuts": [
+   35
+  ],
+  "note": "loc 52: RCT static page, form only with paid ads; safeguards cell kept"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Ett inkommande SMS lagras krypterat, kopplas till alla deltagare med samma telefonhash och ger en granskningspost.",
+  "newText": "Ett inkommande SMS lagras en gång, krypterat, och ger en granskningspost. Det kopplas till högst en deltagare: den enda deltagare med samma telefonhash som inte har avbrutit, annars den som senast avbröt.",
+  "cuts": [
+   51
+  ],
+  "note": "loc 53: one copy, at most one matched participant ('högst en' carries the definition's unmatched case)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| IP-tillåtlista och hemlig sökväg, jämförelse i konstant tid |",
+  "newText": "| IP-tillåtlista; för leveransrapporter en slumpmässig referens per utskick i sökvägen, som måste stämma med det lagrade meddelande-id:t; för inkommande SMS en hemlig sökväg och kontroll av mottagarnumret; jämförelse i konstant tid |",
+  "cuts": [
+   52
+  ],
+  "note": "loc 54: per-send reference in the DLR path"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "En begränsad export av feedbacktext går till de fidelitetsbedömare som PI utsett (RDR-05 p. 6; REQ-FBK-007).",
+  "newText": "En begränsad export av feedbacktext till fidelitetsbedömare som PI utser byggs tidigast vid G4, och bara om RCT:ns protokoll eller analysplan anger en procedur för fidelitetsbedömning; piloten har ingen sådan export (RDR-05 p. 6; REQ-FBK-007).",
+  "cuts": [
+   73,
+   55
+  ],
+  "note": "locs 55 and 56: rater export deferred to G4 (cut 73's wording; cut 55 adds only to the history, per notes)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "vill PUA bevara en dump måste biträdesavtalet reglera deposition av huvudnyckeln och datanycklarna hos PUA:s arkiv.",
+  "newText": "vill PUA bevara en dump måste biträdesavtalet reglera deposition av huvudnyckeln och datanycklarna hos PUA:s arkiv. (Med förenkling 7, som liksom utkastet till registerposten C2 är vilande i väntan på arkivkontrollen i CHG-0001, deponeras bara huvudnyckeln.)",
+  "cuts": [
+   7
+  ],
+  "note": "loc 57: hold note"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| F9 | Registrerad → DSR-registret → PUA | Begäranden från registrerade | Vidarebefordras till PUA inom två arbetsdagar (RDR-15 p. 5; REQ-WDR-005).",
+  "newText": "| F9 | Registrerad → DSR-registret → PUA | Begäranden från registrerade | Vidarebefordras till PUA inom två arbetsdagar (RDR-15 p. 5; REQ-WDR-005). *Vilande: förenkling 22 (inget DSR-register i systemet; begäranden skickas till KI:s registrator) väntar på arkivkontrollen i CHG-0001; texten gäller till dess.*",
+  "cuts": [
+   22
+  ],
+  "note": "loc 58: hold note"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| F10 | Statistikern → randomiseringsansvarig → `studyctl alloc import` (RCT) |",
+  "newText": "| F10 | Listframtagaren → randomiseringsansvarig → `studyctl alloc import` (RCT) |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 59: F10 from the list generator"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "finansiering av penetrationstester, tillgänglighetsgranskning och drift",
+  "newText": "finansiering av ett externt penetrationstest, månatliga säkerhetstester och drift",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "locs 60 and 61 merged: one external pen test and monthly re-tests (cut 15), no external accessibility audit (cut 28)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| P-13 | Driftleverantör; egen VM eller hanterad EU-tjänst;",
+  "newText": "| P-13 | Driftleverantör (egen VM);",
+  "cuts": [
+   58
+  ],
+  "note": "loc 62: P-13 question narrowed, not filled"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| P-22 | Personer i rollerna datahanterare, forskningskoordinator, studiekliniker, randomiseringsansvarig och oberoende statistiker; om en monitor behövs | Q-11; planen §3 | PI | Roller före G3; statistiker före G4 |",
+  "newText": "| P-22 | Personer i rollerna datahanterare, forskningskoordinator, studiekliniker, randomiseringsansvarig, listframtagare och studiens statistiker; om KI:s rutiner kräver GCP (ICH E6(R3)) eller en monitor (standardantagande: nej, och då byggs ingen roll `monitor`) | Q-11; planen §3; REQ-STU-003 | PI | GCP- och monitorfrågan G0; roller före G3; listframtagare och statistiker före G4 |",
+  "cuts": [
+   13,
+   75
+  ],
+  "note": "locs 63 and 64 merged: list generator and trial statistician (cut 13), GCP/monitor question at G0 (cut 75); not filled"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "val av metod för att utesluta pilotdeltagare från RCT:n, (a) egen uppgift i screeningsamtalet eller (b) ja/nej-fråga till pilotinstansen under ett skriftligt arrangemang, och i fall (b) rättslig grund och reglering mellan parterna",
+  "newText": "bekräftelse att pilotdeltagare utesluts från RCT:n genom egen uppgift i screeningsamtalet, utan dataöverföring (DBR-007; ja/nej-frågan till pilotinstansen är struken)",
+  "cuts": [
+   14
+  ],
+  "note": "loc 65: P-31 question narrowed, not filled"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "P-04 och P-43 kompletterade. Inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "newText": "P-04 och P-43 kompletterade. Inget fält för underskrift, godkännande eller verifiering ifyllt. |\n| 2026-12-11 | 0.8 | Designförenklingarna 3, 6, 10, 13, 14, 15, 28, 29, 30, 31, 35, 37, 51, 52, 53, 54, 55, 56, 58, 66, 73, 74 och 75 tillämpade, och förenkling 69 i den del som gäller olämplighetsprövningen (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"); förenklingarna 7 och 22 är vilande i väntan på arkivkontrollen i CHG-0001, med noter i §5.2, §10 (`studyctl erase`), §11.1 och raderna F6 och F9. §1, §2 och §7: BankID via Idura portas inte, personalen loggar in med lösenord och TOTP, och Idura används bara om BankID införs (förenkling 31). §2, §9, F10 och P-22: en listframtagare i stället för en oberoende statistiker, med avstämningsrapporten vid de fasta tillfällena i RDR-14 p. 6, och studiens statistiker är en annan person (förenklingarna 13 och 6). §3.1: en ansvarspost per delstudie i konfigurationen i stället för en rad i `study.controller` (förenkling 74). §3.3 p. 3 och §8.3: en informationstext för alla åldrar med ett avsnitt för 16–17-åringar (förenkling 10). §3.3 p. 5 och §5.3: olämplighetsprövningen som standard ett avsnitt i konsekvensbedömningen (förenkling 69). §3.3 p. 11: tillgänglighetsredogörelser för deltagarsidorna och personalwebben (förenkling 75; DBR-003). §3.5 och P-31: pilotdeltagare utesluts bara genom egen uppgift, och ja/nej-frågan till pilotinstansen är struken (förenkling 14; DBR-007, DBR-008). §5.1, §7 och P-13: ingen färdig Python/Django-variant och ingen hanterad EU-tjänst, och Klara Psykiatri namnger en förvaltare och en ersättare (förenkling 58). §5.1: sidan \"Servrar och lagring\" finns nu i underlaget och är IT-avdelningens tjänstekatalog, inte en lista över godkända system; frågan till KI (Q-04) kvarstår (L-14). §7: den externa driftsövervakaren larmar två telefoner i personalen (förenkling 3), och ingen andra SMS-leverantör granskas i förväg (förenkling 53). §8.1: den som ringer agerar enligt klinikerhandboken (förenkling 29). §8.3: markeringen \"under 18\" räknas fram när sidan visas (förenkling 66), och flerfaktorsautentisering för sidor utan inloggning utformas bara om JF-01 finner vård eller PUA väljer vårdvägen (förenkling 30). §9: ingen förnyad autentisering före feedback (förenkling 56), checklistsvaren läses i feedbackverktyget (förenkling 54), och rollen `monitor` byggs bara om en monitoreringsplan anger en monitor (förenkling 75). §10: ingen kvällsjour, en morgonkontroll och en första underrättelse till PUA inom 1 timme (förenkling 3; DBR-013, DBR-014), och en månatlig säkerhetskontroll av produktionsvärdarna (förenkling 15; DBR-016). §11.2: F0 med pilotens informationssida på KI:s webbplats och ett intresseformulär för RCT:n bara vid betalda annonser (förenklingarna 37 och 35; DBR-027), F1b med en lagrad kopia och högst en deltagare per inkommande SMS och en slumpmässig referens per utskick (förenklingarna 51 och 52), F4 utan bedömarexport i piloten (förenklingarna 73 och 55). P-12: ett externt penetrationstest och månatliga säkerhetstester, ingen extern tillgänglighetsgranskning (förenklingarna 15 och 28). Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "cuts": [
+   3,
+   6,
+   7,
+   10,
+   13,
+   14,
+   15,
+   22,
+   28,
+   29,
+   30,
+   31,
+   35,
+   37,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   58,
+   66,
+   69,
+   73,
+   74,
+   75,
+   "L-14"
+  ],
+  "note": "roles memo v0.8 Versionshistorik row"
+ }
+]

@@ -1,0 +1,682 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Optional frozen phrase bank, inserted by hand.",
+  "newText": "No phrase insertion: clinicians copy by hand from the release's frozen phrase bank, if the PI uses one (Q-29; DBR-023). The earlier-feedback list (raw bodies, newest first, no counts; `study_clinician` and `pi` only) is built only after intended-purpose-statement §3 covers it (an edit by the statement's issuer with the PI; tripwire T19; REQ-MDR-004); until then the composer shows no earlier feedback.",
+  "cuts": [
+   55
+  ],
+  "note": "WP11-T02: no phrase insertion (F8 = DBR-023); earlier-feedback list only after IPS §3 covers it"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "a table-driven case: STOPP with trailing text gives one withdrawal, one confirmation and exactly one review item.",
+  "newText": "a table-driven case: STOPP with trailing text gives one withdrawal, one confirmation and exactly one review item. There is no per-course-week checklist item (RDR-10 pt 1; DBR-026). A worker check compares the protocol feedback calendar with the clinicians' sends and records each missed slot as a `missed_feedback_slot` deviation with `detected_by` system, independent of responses. The T0 assessment item closes from the eligibility screen only through an explicit mark-reviewed by a holder of the review capability (audit row). Tests: no checklist-week item is ever created; a slot with no send yields exactly one deviation.",
+  "cuts": [
+   54
+  ],
+  "note": "WP12-T01: appended at the end of the task; no checklist-week item, missed-slot deviation (MD7 = DBR-026)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** `safety_queue_sla` monitor: counts only. Checklist weeks are excluded from the SLA.",
+  "newText": "- [ ] **T03.** `safety_queue_sla` monitor: counts only.",
+  "cuts": [
+   54
+  ],
+  "note": "WP12-T03: checklist-week SLA exclusion removed"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and append-only `ops.deviation_assessment` rows for the PI's classification (REQ-DEV-001…003).",
+  "newText": "and append-only `ops.deviation_assessment` rows for the PI's classification (REQ-DEV-001…003). (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   57
+  ],
+  "note": "WP12-T06: hold note for cut 57 (task kept)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- The safety SOP.",
+  "newText": "- The clinician handbook (safety SOP, REQ-SAF-009).",
+  "cuts": [
+   29
+  ],
+  "note": "WP12 Human: safety SOP is the clinician handbook"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Only if the protocol cut-off exists and the PI wants a displayed sum (Q-07):",
+  "newText": "- [ ] **T03.** Only if the PI decides by G2 that a displayed sum is needed (Q-07; recommended default for ISI-only cut-offs: not built, with the hand sum and the independent second hand sum in the enrolment SOP, WP19-T10):",
+  "cuts": [
+   38
+  ],
+  "note": "WP13-T03 lead-in: H6 default stated; rest of task unchanged (apply-partly)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the coordinator confirms the number before each window;",
+  "newText": "the coordinator confirms the number per REQ-ASM-006 (pilot: before T1; RCT T2–T4: the control fixed in rct-1.0 at G4, recommended to be the birth-year check of T06 with confirmation on signal; RCT T1: confirmed unless KI's authorised representative decides otherwise in the DPIA; T4: at the contact attempt);",
+  "cuts": [
+   9
+  ],
+  "note": "WP13-T04: number confirmation per REQ-ASM-006"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T06.** If Q-10 adopts it: a birth-year identity check on T2–T4 start pages through a `pub_*` function against the salted hash written when the prospect was recorded.",
+  "newText": "- [ ] **T06.** If Q-10 adopts it (PI, by G4): a birth-year identity check on RCT T2–T4 start pages, built for rct-1.0, through a `pub_*` function against a salted hash derived from the encrypted date of birth. It is not in pilot-1.0, which has T0 and T1 only, unless the pilot protocol adds T2–T4 under Q-12(2) at G2.",
+  "cuts": [
+   39
+  ],
+  "note": "WP13-T06: birth-year check out of the pilot"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "monthly and at each lock, delivered to the randomisation statistician only; it includes days from baseline_complete to allocation by arm.",
+  "newText": "at the event points of REQ-RND-006 (after the first ≈20 RCT allocations; after any deploy or CHG during enrolment that touches allocation, eligibility or strata; at ≈80 allocations; at the T1 and final locks), delivered only to the list generator, or, if KTA supplied the list, to the research-group member the PI names (RDR-14 pt 6); it includes days from baseline_complete to allocation by arm.",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "WP14-T05: event-triggered reconciliation (cut 6) and list generator as recipient (cut 13), one merged edit; recipient states the KTA case of cut 13 (verifier)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Generating the sequence (randomisation statistician).",
+  "newText": "- Generating the sequence (the list generator, Q-11; a research-group member outside enrolment, eligibility, feedback, follow-up and analysis, or KTA supplying a list file only).",
+  "cuts": [
+   13
+  ],
+  "note": "WP14 Human: list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(cancels `scheduled`/`claimed` rows, revokes tokens)",
+  "newText": "(cancels `scheduled` rows, revokes tokens)",
+  "cuts": [
+   23
+  ],
+  "note": "WP15-T00: claim state retired"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "locks the participant's outbox rows FOR UPDATE (no SKIP LOCKED) so it serialises with dispatch step B; cancels `scheduled` and `claimed` rows;",
+  "newText": "locks the participant's outbox rows FOR UPDATE so it serialises with dispatch step B; cancels `scheduled` rows;",
+  "cuts": [
+   23
+  ],
+  "note": "WP15-T01: claim state and SKIP LOCKED retired"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "multi-match → pause all matched participants, list for staff (phone-hash metadata only), `leave_study` only after a staff call (REQ-WDR-009);",
+  "newText": "matching runs against non-withdrawn participants only, at most one per number (partial UNIQUE index on `identity.participant.phone_hmac`, also enforced on a phone change, with a catalogue test; REQ-WDR-009); a STOPP whose number matches only withdrawn participants → no STOPP effect and no confirmation (review item as for any inbound SMS); defensive multi-match → pause all matched participants and flag the review item for a staff call, with `leave_study` only through a staff-recorded withdrawal;",
+  "cuts": [
+   50
+  ],
+  "note": "WP15-T03: partial UNIQUE index, withdrawn-only STOPP, defensive pause"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** DSR register with a 2-working-day forwarding deadline to the controller.",
+  "newText": "- [ ] **T05.** DSR register with a 2-working-day forwarding deadline to the controller. *Held: cut 22 (no in-system DSR register; requests forwarded to KI's registrator) waits for the archive check in CHG-0001; this text applies until then.*",
+  "cuts": [
+   22
+  ],
+  "note": "WP15-T05: hold note for cut 22 (text kept)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "runs `erasure.apply(decision_id)` on a two-person-approved decision, destroys the participant's data key, and appends an entry",
+  "newText": "runs `erasure.apply(decision_id)` on a two-person-approved decision, destroys the participant's data key (cut 7, overwrite instead of key destruction, is held with its draft entry C2 for the archive check in CHG-0001), and appends an entry",
+  "cuts": [
+   7
+  ],
+  "note": "WP15-T06: hold note for cut 7; draft C2 not numbered"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with the timepoint and the day offset from allocation; mode of administration",
+  "newText": "with the timepoint and the day offset from that timepoint's window opening (not from allocation, so that no Q-12 anchor separates the arms); mode of administration",
+  "cuts": [
+   41
+  ],
+  "note": "WP16-T02 timing: same text as REQ-DAT-004"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm, or if its presence or timing alone separates the arms.",
+  "newText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm.",
+  "cuts": [
+   41
+  ],
+  "note": "WP16-T02 golden-file test: presence only, same text as REQ-DAT-004"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Key file as a separate two-person export, to the controller only, requested and approved through the two-person primitive.",
+  "newText": "Key file as a separate two-person export, to the controller only, requested and approved through the two-person primitive. Proposed cut 64 (no separate key-file export) is held for the archive check in `changes/CHG-0001.md`.",
+  "cuts": [
+   64
+  ],
+  "note": "WP16-T03: hold note for cut 64"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** CONSORT counter: one pure module with characterisation tests. It distinguishes discontinued intervention (pause) from withdrawal (leave_study) by channel, and records declined consent.",
+  "newText": "- [ ] **T04.** CONSORT counts: one SQL view (or export query) over `study.phase_transition`, the withdrawals and the reason codes, with one characterisation test covering pause versus leave_study by channel and declined consent. Counts split by arm appear only in the process or unblinded export; any web-staff view shows only the flow before allocation and the allocation total. The data manager draws the flow diagram offline.",
+  "cuts": [
+   63
+  ],
+  "note": "WP16-T04: CONSORT counts as one SQL view"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "lock dumps are processor-side evidence only.",
+  "newText": "lock dumps are processor-side evidence only (proposed cut 42, no dumps, is held for the archive check in `changes/CHG-0001.md`).",
+  "cuts": [
+   42
+  ],
+  "note": "WP16-T05: hold note for cut 42"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "a catalogue test proves that only `retention.apply` and `erasure.apply`, as owner, can change `dek_wrapped`, and only with a non-null gallring reference.",
+  "newText": "a catalogue test proves that only `retention.apply` and `erasure.apply`, as owner, can change `dek_wrapped`, and only with a non-null gallring reference. (Under cut 7, held with its draft entry C2 for the archive check in CHG-0001, this test becomes a completeness test that every column holding participant-linked personal data is in the participant-scoped overwrite map.)",
+  "cuts": [
+   7
+  ],
+  "note": "WP16-T06: hold note for cut 7 (dek_wrapped test); draft C2 not numbered"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "unless the decision names the coded fields that remain; who executes follows Q-17(e).",
+  "newText": "unless the decision names the coded fields that remain; who executes follows Q-17(e). Proposed cut 43 (`retention.apply()` driven by the retention map, run during conduct only for the types KI has decided) is held for the archive check in `changes/CHG-0001.md`.",
+  "cuts": [
+   43
+  ],
+  "note": "WP16-T06: hold note for the held part of cut 43"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Format tests in `tests/study/archive-formats.test.ts` (veraPDF on every PDF/A, schema validation, separator and column checks)",
+  "newText": "Format tests in `tests/study/archive-formats.test.ts` (veraPDF on every PDF/A, schema validation, separator and column checks; proposed cut 8, vertical-bar CSV only and fewer PDF/A documents, is held for the archive check in `changes/CHG-0001.md`)",
+  "cuts": [
+   8
+  ],
+  "note": "WP16-T07: hold note for the held format part of cut 8"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "fails if any blinded-package variable is present for only one arm, or if its presence or timing separates the arms.",
+  "newText": "fails if any blinded-package variable is present for only one arm (a presence-only assertion; blinded timing is relative to each window's opening, REQ-DAT-004).",
+  "cuts": [
+   41
+  ],
+  "note": "WP16-T08: presence-only golden-file test"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with no content or identity; each extract writes an audit row (REQ-DAT-014; IPS F-31).",
+  "newText": "with no content or identity; each extract writes an audit row (REQ-DAT-014; IPS F-31). Proposed cut 69 (an export profile under REQ-DAT-001 instead of the `register.extract` capability) is held for the archive check in `changes/CHG-0001.md`.",
+  "cuts": [
+   69
+  ],
+  "note": "WP16-T09: hold note for the register-extract part of cut 69"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with the approved texts as separate PDF/A files from the release rendering (REQ-DAT-016; rendering time per Q-17(d)).",
+  "newText": "with the approved texts as separate PDF/A files from the release rendering (REQ-DAT-016). The renderer also has a consent-time trigger behind a default-off flag, switched on only if KI's archive requires it (Q-17(d), KA-04; owner direction 2026-12-11, OD-12); a veraPDF golden test covers both paths (DBR-015).",
+  "cuts": [
+   8
+  ],
+  "note": "WP16-T10: consent-time trigger behind default-off flag (C16 = DBR-015)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "built to WCAG 2.2 AA, on every participant page.",
+  "newText": "built to WCAG 2.2 AA, on every participant page and on the staff web (DBR-003).",
+  "cuts": [
+   75
+  ],
+  "note": "WP17 Goal: staff web in scope (A26 = DBR-003)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- **Depends on:** WP04, WP08, WP10.",
+  "newText": "- **Depends on:** WP04, WP06, WP08, WP10.",
+  "cuts": [
+   75
+  ],
+  "note": "WP17 Depends on: WP06 builds the staff web"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01.** axe checks with the `wcag22aa` rule set in Playwright CI over all participant routes and states.",
+  "newText": "- [ ] **T01.** axe checks with the `wcag22aa` rule set in Playwright CI over all participant routes and states and every staff route × role (DBR-003). A CI diff of rendered output flags the pages that need the manual check at each production deployment (DBR-005).",
+  "cuts": [
+   75
+  ],
+  "note": "WP17-T01: staff routes x role; rendered-output diff (A30 = DBR-005)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The manual checklist covers the six success criteria new in WCAG 2.2.",
+  "newText": "The manual checklist covers the six success criteria new in WCAG 2.2, including 3.3.8 on the staff login and TOTP fields (paste allowed), and one desktop screen reader is used for the staff routes (DBR-003).",
+  "cuts": [
+   75
+  ],
+  "note": "WP17-T02 last sentence (the BankID sentence before it untouched)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Draft the accessibility statement for the controller to publish. It names Digitaliseringsmyndigheten as the supervisory authority from 2027-01-01 and links to its procedure.",
+  "newText": "- [ ] **T03.** Draft two accessibility statements for the controller to publish, from Digg's template or KI's own: one for the participant hosts and one for the staff web, readable without login (DBR-003). Each names Digitaliseringsmyndigheten as the supervisory authority from 2027-01-01, links to its procedure and to KI's existing feedback function (no form is built on the study hosts), and states the evaluation method, egen granskning (DBR-004). The build stamps two dates from the release record: \"senast uppdaterad\", set by each production deployment's review (the blocking axe run plus a manual check of the pages the T01 diff flags), and \"bedömning utförd\", the date of the last T04 own review (DBR-005). Each re-dated statement is a published change that REQ-OPS-013 captures as written.\n- [ ] **T04.** Own accessibility review (egen granskning; DBR-004) on staging with synthetic data, before G3, at the rct-1.0 OQ and then once a year until G7 (WP20-T01). The sample covers every participant route and state (consent with its ticks and the youth insert, each instrument layout, the checklist, goal choice, the send-time page if it exists, the feedback read page, withdrawal and receipt, the statement and notice pages) and every staff route × role (DBR-003). The T01 axe job and the T02 manual checklist run over the sample. The method, the date and the deficiencies found are recorded in `validation/a11y-manual.md` and signed by a reviewer who did not build the pages (the role is recorded; the signed original is kept by KI). The review date is the statements' \"bedömning utförd\" (DBR-005). An external review is bought only if KI's policy requires one, after a complaint, or on a supervisory request (Q-22).",
+  "cuts": [
+   75,
+   28
+  ],
+  "note": "WP17-T03 two statements and two dates (cut 75; A26, A29, A30); new T04 own review directly after T03 (cut 28; A29 = DBR-004)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Acceptance:** axe green on every participant route and state in CI; manual device checks recorded for a human; statement draft ready for the controller.",
+  "newText": "**Acceptance:** axe green on every participant route and state and every staff route × role in CI; manual device checks and the signed own review recorded; participant and staff-web statement drafts, with both dates, ready for the controller.",
+  "cuts": [
+   28,
+   75
+  ],
+  "note": "WP17 Acceptance"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- The external audit.",
+  "newText": "- Signing the own review (T04), by a reviewer who did not build the pages.",
+  "cuts": [
+   28
+  ],
+  "note": "WP17 Human: external audit replaced by signing the own review"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Publishing the statement.",
+  "newText": "- Publishing the statements (participant hosts and staff web).",
+  "cuts": [
+   75
+  ],
+  "note": "WP17 Human: two statements"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01.** `docs/validation/validation-plan.md`: OQ scripts per journey; the pilot as performance qualification of pilot paths only; RCT-only paths (`alloc.assign`, allocation notice, wait-list and crossover plans, T2–T4 windows, interest page) qualified by the staging OQ, time-travel and T08 before G5; acceptance criteria (fewer than 2 system-caused missed windows per 100 sends; no provider request after a withdrawal commit); a \"Development method and review evidence\" section (REQ-DOC-008).",
+  "newText": "- [ ] **T01.** `docs/validation/validation-plan.md`, five pages or fewer and risk-based (ICH E6(R3) cited only as a voluntary benchmark, with no GCP claim, W-26; whether KI's routines apply GCP or monitoring is the PI's answer at G0 (H25; roles memo P-22), default no): (1) about ten trial-critical functions ranked by risk, each with one OQ/UAT step: at-most-once dispatch and quiet hours; withdrawal stops sends; allocation concealment (REQ-RND-005); token security; the export and the blinded package; the audit chain; the ethics and registry gate (REQ-GOV-001, -005); consent capture (per-scope ledger, `ageOn()` and the maturity record for 16–17-year-olds); the deployed content hash matches the approved texts; review-queue completeness (every inbound SMS and STOPP); (2) the CI suites, with their REQ IDs, as evidence; (3) the WP18 test runs: the soak and load runs (T02, T04) and the time-travel run (REQ-SCH-015); (4) two UATs walked by the research coordinator and a study clinician, not the developer: the pilot UAT before G3, and the RCT UAT on staging before G5, which is also the staging OQ of the RCT-only paths (`alloc.assign`, allocation notice, wait-list and crossover plans, T2–T4 windows, interest form if built) and T08; (5) the pilot as evidence for the pilot paths only. The plan also holds the acceptance criteria (fewer than 2 system-caused missed windows per 100 sends; no provider request after a withdrawal commit) and a \"Development method and review evidence\" section (REQ-DOC-008). No per-journey IQ/OQ/PQ protocols.",
+  "cuts": [
+   32,
+   35
+  ],
+  "note": "WP18-T01: risk-based validation plan of five pages or fewer (cut 32) with \"interest form if built\" (cut 35); acceptance criteria and REQ-DOC-008 section kept"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock, the worker killed mid-send, both DST dates. Zero duplicates and zero unexplained misses.",
+  "newText": "- [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock, the worker killed mid-send, both DST dates, plus load steps: 160 sends/min against the fake provider, a webhook burst and 80 concurrent pages. Zero duplicates and zero unexplained misses. Run before G3 and again before G5; the report is the G5 load evidence (REQ-OPS-007).",
+  "cuts": [
+   59
+  ],
+  "note": "WP18-T02: load steps folded into the soak"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Threat model and OWASP ZAP baseline before G3. External pen test before G3 (pilot surface) and G5 (full).",
+  "newText": "- [ ] **T03.** Threat model, OWASP ZAP baseline and an authenticated ZAP scan on staging, and a configuration review against MCFFS 2026:11 4 kap. 27 § points 1–3, before G3 (REQ-SEC-010). One external pen test before G3 on the pilot surface: token pages, consent, feedback read, both 46elks webhooks, staff login with MFA, the review queue and the studyctl host access; high findings closed before G3 (REQ-SEC-009). Before G5, an internal delta review of the RCT additions: unauthenticated and authenticated ZAP, plus one human review of the interest page, allocation and crossover routes; high findings closed before G5. A scheduled monthly re-test job on staging from G3 to G7 (ZAP baseline and authenticated scan, Trivy image scan, dependency audit, patch level and configuration), with a checklist the operator follows for the production-host checks, never a Claude Code session (tripwire T16); findings go to the patch log, a critical one to the incident runbook; the G6 snapshot records a granskning (REQ-SEC-010; DBR-016).",
+  "cuts": [
+   15
+  ],
+  "note": "WP18-T03: one external pen test, internal delta review, monthly re-test (C18 = DBR-016)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Load test before G5: 160 sends/min, webhook burst, 80 concurrent pages.",
+  "newText": "- **T04.** *Folded into T02 2026-12-11 (owner direction; cut 59 of the design simplification analysis): the load steps run in the soak script, and G5 cites the soak report.*",
+  "cuts": [
+   59
+  ],
+  "note": "WP18-T04: folded into T02"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** Release notes generated from CHG records, with CONSORT-EHEALTH change notes. Signed tags. `/version`.",
+  "newText": "- [ ] **T05.** `CHANGELOG.md` updated in every PR, each entry marked \"Deltagarpåverkan: ja/nej\" and, for a Kritisk-Studie change, citing its CHG; the tagged section is the release note. From G2 it holds one hand-kept table \"Ändringar efter studiestart\" (date, release or tag, CHG id, cohort affected, reason, ändringsansökan reference): the CONSORT item-10 change log and the CONSORT-EHEALTH 3b-i and 5-iii change notes (REQ-DOC-007), checked against the CHG list at G6 and G7. No generator. Signed tags. `/version`.",
+  "cuts": [
+   27
+  ],
+  "note": "WP18-T05: hand-kept CHANGELOG instead of a release-note generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T07.** Generate the ported-module provenance table for the system description from plan §10.1.",
+  "newText": "- [ ] **T07.** Keep the ported-module provenance table (about ten rows, from plan §10.1) by hand in the system description §3.2, and check it against the tagged build at each release tag; no generator.",
+  "cuts": [
+   27
+  ],
+  "note": "WP18-T07 first sentence; \"For each module: ...\" kept"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T08.** End-to-end staging walkthrough of the RCT journey on the post-upgrade build",
+  "newText": "- [ ] **T08.** The RCT UAT (T01 item 4), walked by the research coordinator and a study clinician — an end-to-end staging walkthrough of the RCT journey on the post-upgrade build",
+  "cuts": [
+   32
+  ],
+  "note": "WP18-T08 opening: the RCT UAT (dash instead of a second colon before the journey list)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with staff test phones: interest page, call, consent,",
+  "newText": "with staff test phones: interest form (if built) or study information page, call, consent,",
+  "cuts": [
+   35
+  ],
+  "note": "WP18-T08: interest form only if built"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "T1–T4 windows on a time-shifted clock",
+  "newText": "T1–T4 windows on backdated synthetic seeds",
+  "cuts": [
+   33
+  ],
+  "note": "WP18-T08: backdated synthetic seeds instead of a shifted clock"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Acceptance:** validation plan drafted; soak, chaos and load scripts green on staging; release notes generated from CHG records; provenance table generated.",
+  "newText": "**Acceptance:** validation plan (five pages or fewer) signed by the PI; pilot and RCT UATs walked by staff and signed; soak (with its load steps) and chaos scripts green on staging; the monthly security re-test job green on staging (T03); a `CHANGELOG.md` section per tag, with the \"Ändringar efter studiestart\" table from G2; provenance table checked at each tag.",
+  "cuts": [
+   32,
+   59,
+   15,
+   27
+  ],
+  "note": "WP18 Acceptance: cuts 32, 59 (with cut 15 re-test job) and 27 merged in one edit"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- UAT sign-off.",
+  "newText": "- UAT walks by the research coordinator and a study clinician, and their sign-off; the PI signs the validation plan.",
+  "cuts": [
+   32
+  ],
+  "note": "WP18 Human: UAT walks and sign-off"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01 (human, G0–G2).** Verify every EXT source cited in the system description against the primary text, and set the status to VER with name and date.",
+  "newText": "- [ ] **T01 (human, before each gate).** A named human verifies against the primary text every source that is load-bearing at the coming gate (§6; REQ-DOC-005) and sets VER with name, role and date in traceability-matrix §2 and the checklist sign-off; the gate snapshot lists those sources, and the human who records the gate lists them under `reliesOn` in `docs/gates.json`. Other sources stay PRIM or EXT as planning readings.",
+  "cuts": [
+   2
+  ],
+  "note": "WP19-T01: VER only for load-bearing sources, per gate"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Sponsor MDR qualification memo template (RDR-01).",
+  "newText": "- [ ] **T03.** Sponsor MDR qualification memo outline of about 4–6 pages (RDR-01): the six intended-purpose answers with one decided wording; one decision line per tension T-01 … T-13, with the fact of how the application's p.2 categories were chosen (DBR-024); the system functions and the content adopted by reference from intended-purpose-statement §3 and §3a and `CONTENT-DESIGN.md` (WP10-T05); one whole-intervention paragraph with the permanent caution rule; a Recital 19 paragraph; the 7-point claims check and the claims-check SOP for other written texts the project issues (DBR-025); the conclusion and the route that follows. If KI or the PI's group has its own format, it is used instead.",
+  "cuts": [
+   20
+  ],
+  "note": "WP19-T03: 4-6 page memo outline (MD1 = DBR-024, MD2 = DBR-025)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** System description v1.0 for the pilot application, generated from the REQ and RDR set and tagged. Records that the system is new and reuses journalsystem components (RDR-22).",
+  "newText": "- [ ] **T04.** System description v1.0 for the pilot application, generated from the REQ and RDR set and tagged. Records that the system is new and reuses journalsystem components (RDR-22). It carries no legal-source table: the provisions it relies on are named in the text and are verified as load-bearing sources before G2 (T01; design simplification cut 2).",
+  "cuts": [
+   2
+  ],
+  "note": "WP19-T04: no legal-source table"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** DPA v1.3-equivalent for the study plus study annex; sub-processor list; Object Lock and erasure clause.",
+  "newText": "- [ ] **T05.** The study annex to KI's own personuppgiftsbiträdesavtal (PUB-avtal) template if KI requires one, otherwise the adapted Egenvård DPA v1.3; the sub-processor list adapted from journalsystem's sub-processor register; Object Lock and erasure clause. The archive clauses below go into the annex word for word as a fixed archive annex, whichever template is used (design simplification cut 4).",
+  "cuts": [
+   4
+  ],
+  "note": "WP19-T05 first sentence: KI template first (rest of T05 unchanged)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Breach notification refers to Art. 33 as in force (W-02).",
+  "newText": "Breach notification refers to Art. 33 as in force (W-02). Incident clauses, mirrored in the operator agreement: the operator notifies KI's named contact of any suspected confidentiality or integrity incident and of any outage of participant pages or the send path over 1 h within the annex deadline (the shorter of 8 h and KI's own figure), counted from when a named operator sees it and at the latest at the daily morning check; the notice reference goes into the incident and outage log (REQ-OPS-014); whether it is a personal data breach, and any Art. 33 or 34 notification, stay KI's decision; repair is best effort, the next working day for outages that do not affect participant safety, with no paid on-call (DBR-014).",
+  "cuts": [
+   3
+  ],
+  "note": "WP19-T05: incident clauses (B27b = DBR-014)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(3 kap. 3–8 §§; the audits and scans are the supervisor's powers, not the controller's) (SRC-LAW-13, EXT).",
+  "newText": "(3 kap. 3–8 §§; the audits and scans are the supervisor's powers, not the controller's) (SRC-LAW-13, EXT). The annex also carries a checklist that takes every requirement and allmänt råd of MCFFS 2026:11 4 kap. 1–4 §§ as annex content, with flow-down to sub-processors and an audit clause (GDPR Art. 28(3)(h)), and a supply-chain table of every supplier and software source (hosting, backup storage, 46elks, the external monitor, the alert relay, the npm registry, container base images, OS package and signature mirrors) with role, data, location, certification under MCFFS 2026:11 4 kap. 3 §, sub-suppliers, fallback and incident contact, as input to KI's own Q-27 (a) assessment (DBR-002).",
+  "cuts": [
+   62
+  ],
+  "note": "WP19-T05: MCFFS checklist and supply-chain table (A15 = DBR-002)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "inbound text at 46elks, recruitment ads;",
+  "newText": "inbound text at 46elks, recruitment ads; the third-party scripts on KI's pilot study-information page, as KI's communications function states them (RDR-21 pt 6);",
+  "cuts": [
+   37
+  ],
+  "note": "WP19-T06: KI's page scripts as DPIA input"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "46elks account controls; harms ascertainment asymmetry;",
+  "newText": "46elks account controls; harms ascertainment asymmetry; a draft section for the controller's olämplighetsprövning under OSL 10 kap. 2 a § for the IaaS host, the backup provider, 46elks and the operator assignment, filled from the eSam checklist (SRC-GUIDE-13, EXT; RDR-21 pt 3), for KI's authorised representative to complete or replace (preliminary at G0, signed with the DPIA by G3);",
+  "cuts": [
+   69
+  ],
+  "note": "WP19-T06: 10:2a section as default DPIA section (applied part of cut 69)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "otherwise (a) self-declaration in the RCT screening call or (b) a one-bit query answered by the pilot instance under a written inter-controller arrangement;",
+  "newText": "otherwise self-declaration in the RCT screening call, with no data transfer (DBR-007);",
+  "cuts": [
+   14
+  ],
+  "note": "WP19-T06: option (b) removed (B8 = DBR-007)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "crypto-shredding and the holders of the KEK and backup key (SRC-GUIDE-19, EXT; W-05);",
+  "newText": "crypto-shredding and the holders of the KEK and backup key (SRC-GUIDE-19, EXT; W-05; cut 7, overwrite erasure under a single KEK, is held with its draft entry C2 for the archive check in CHG-0001);",
+  "cuts": [
+   7
+  ],
+  "note": "WP19-T06: hold note for cut 7; draft C2 not numbered"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "including the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02; for option (b), the inter-controller arrangement and its OSL ground).",
+  "newText": "including the pilot↔RCT exclusion route under RDR-21 pt 11 (Q-02): the phone-hash lookup on the shared instance, or self-declaration if the controllers differ.",
+  "cuts": [
+   14
+  ],
+  "note": "WP19-T07: exclusion route without option (b)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Adult and youth participant privacy notices (6(1)(e) + 9(2)(j) + 89), naming KI as controller",
+  "newText": "One participant privacy-notice page (6(1)(e) + 9(2)(j) + 89) at a 15–17 reading level, linked from the information text and hashed at consent, naming KI as controller (DBR-006)",
+  "cuts": [
+   10
+  ],
+  "note": "WP19-T07: one notice page (B1 = DBR-006)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The adult and youth information texts state the disclosure rules of RDR-10 pt 5, as listed in T06:",
+  "newText": "The information text and its under-18 section state the disclosure rules of RDR-10 pt 5, as listed in T06:",
+  "cuts": [
+   10
+  ],
+  "note": "WP19-T07: one information text with an under-18 section"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "If option (b) is chosen, the pilot information and consent text states that the hashed number will be checked to exclude the participant from the later RCT.",
+  "newText": "The pilot information and consent text carries a [PLATSHÅLLARE] sentence for the PI that the hashed number is checked at later enrolment to exclude pilot participants from the RCT and to keep one number per participant (DBR-008).",
+  "cuts": [
+   14
+  ],
+  "note": "WP19-T07: phone-hash sentence on the shared instance (B12 = DBR-008)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Once JF-06 (e) is answered, they add one layered sentence that erasure requests are assessed case by case. They promise nothing",
+  "newText": "The notice template carries four clauses, each drafted as a [PLATSHÅLLARE] for the PI: both bases (the ethics approval and KI's Art. 6(3) provision); that erasure requests are assessed case by case; that restriction of processing can be requested and is assessed per request; and that copies in protected backups are deleted at the latest when the lock period ends (Q-17(a)). A template element test checks all four against the EPM stödmall paragraph (DBR-010). The notices promise nothing",
+  "cuts": [
+   10
+  ],
+  "note": "WP19-T07: four notice clauses (B23 = DBR-010); the next sentence's \"They\" becomes \"The notices\" so the pronoun does not attach to the test"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Whether either group falls under the statute's second limb is for JF-05 j. Checked at G2 (draft texts) and G3 (published texts).",
+  "newText": "Whether either group falls under the statute's second limb is for JF-05 j. The pilot study-information page text (information summary, contact routes, links to the privacy notice and the accessibility statement) is drafted for KI to publish on its own website, or on the recruitment host if KI cannot, and goes into the G2 pilot application (RDR-21 pt 6). Checked at G2 (draft texts) and G3 (published texts).",
+  "cuts": [
+   37
+  ],
+  "note": "WP19-T07: pilot study-information page text drafted for KI"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T08.** Research statute section, `regelverk-forskning.md`: EPL with SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 26(3) and 28(2), NIS2 (Cybersäkerhetslagen 2025:1506); PDL, SoL (2025:400), TF, OSL 10 and 12 kap., LOU, lag (2020:914), and högskolelagen as KI's Art. 6(3) basis (SRC-LAW-07, SRC-LAW-13, SRC-LAW-14, SRC-LAW-15, SRC-LAW-16, SRC-LAW-17, SRC-LAW-18, SRC-LAW-19, SRC-LAW-20; none yet VER), with HSL noted as not relied on (SRC-LAW-21); dataskyddslagen 4 kap. 3 §, HSLF-FS 2016:40 as amended by HSLF-FS 2025:57, arkivlagen, arkivförordningen, RA-FS and KI's dokumenthanteringsplan v1.11 (SRC-LAW-03, SRC-LAW-05, SRC-LAW-11, SRC-LAW-25, SRC-LAW-29), lag (2019:504) om ansvar för god forskningssed (SRC-LAW-33), förvaltningslagen 16 § on jäv, which applies to KI as a state authority while kommunallagen 6 kap. 28 § does not (SRC-LAW-31), patientskadelagen for the insurance question (SRC-LAW-32; Q-19), brottsbalken 24 kap. 4 § (nöd) for the emergency-disclosure question (SRC-LAW-30; JF-03), TTPA (SRC-LAW-26), EHDS as a watch item (SRC-LAW-27; none yet VER); it records that no 6 a § exemption is claimed (W-09).",
+  "newText": "- **T08.** *Withdrawn 2026-12-11 (design simplification cut 16): the statute compendium `regelverk-forskning.md` is not written, because no gate, requirement or reviewer uses it. Its sources stay in the source register (traceability-matrix §2.2) and the checklist. Its two conclusions are recorded where they are used: no 6 a § exemption is claimed (§2; system descriptions v1.0 and v2.0, T04 and T12; W-09), and KI's Art. 6(3) basis is högskolelagen 1 kap. 2 § första stycket 2 (SRC-LAW-20; §4 pt 6, `study.controller.gdpr_task_basis`, RDR-12), with HSL 18 kap. 2 § (SRC-LAW-21) relied on only if a Region controller is ever named (RDR-12).*",
+  "cuts": [
+   16
+  ],
+  "note": "WP19-T08 withdrawn (whole bullet)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T10.** Safety and enrolment SOP drafts. Breach procedure with the processor → controller step within the deadline set in the DPA annex (Q-27); until set, without undue delay and at most 8 h.",
+  "newText": "- [ ] **T10.** Clinician handbook draft (the safety SOP, REQ-SAF-009: research emergency route, feedback rules and phrase list, review routine and SLA, deputy rota, the ground table of RDR-10 pt 5 with its data scope per ground (DBR-001), and the caller's handover in the pre-consent call) and enrolment SOP draft (with the Q-07 hand-sum steps if no sum is displayed). Breach procedure with the processor → controller step within the deadline set in the DPA annex (Q-27); until set, without undue delay and at most 8 h. The procedure carries the runbook triggers and timing of DBR-013 and the annex and operator-agreement clauses of DBR-014. The breach procedure and runbook are adapted from the journalsystem and Egenvård breach documents to KI's own incident routine and form, if KI has them (asked in the bundled e-mail to KI, G0 pack §8 a; design simplification cut 4).",
+  "cuts": [
+   29,
+   3,
+   4
+  ],
+  "note": "WP19-T10: clinician handbook (cut 29; A10 = DBR-001), breach sentence kept, then B27a/B27b (cut 3) and donor templates (cut 4)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T12.** System description v2.0 (G4), archive plan",
+  "newText": "- [ ] **T12.** System description v2.0 (G4; no legal-source table, as T04), archive plan",
+  "cuts": [
+   2
+  ],
+  "note": "WP19-T12: no legal-source table"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T14.** `coi-and-ip-memo.md` (phase A): code ownership and licence, the post-project clause, the contracting chain, COI declarations, the Q-03 procurement route (Q-21).",
+  "newText": "- [ ] **T14.** `coi-and-ip-memo.md` (phase A): code ownership and licence, the post-project clause, the contracting chain, COI declarations, the Q-03 procurement route (Q-21). The contracting chain and the COI declarations are due at G0; the signed licence with the post-project clause is due at G3, before the DPA is signed (design simplification cut 17).",
+  "cuts": [
+   17
+  ],
+  "note": "WP19-T14: licence at G3, chain and COI at G0"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the answers are recorded in its §4 answer register and, for KA rows that settle a Q row, in the G0 pack §7 (human action).",
+  "newText": "the answers are recorded in its §4 answer register and, for KA rows that settle a Q row, in the G0 pack §7 (human action). The design cuts held for the archive check (`changes/CHG-0001.md`) go with the list; KI's arkivansvarig answers each row there before that cut is applied (§13; OD-9).",
+  "cuts": [
+   8
+  ],
+  "note": "WP19-T15: held cuts go with the KI archive list (\"plan §13\" written \"§13\" inside the plan)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  - re-check each watch-list row (traceability-matrix §2.4) by its date and before its gate, and update the row;",
+  "newText": "  - re-check each active watch-list row, and each conditional row whose condition holds (traceability-matrix §2.4), by its date and before its gate, and update the row; a cut row is not re-checked;",
+  "cuts": [
+   5
+  ],
+  "note": "WP19-T17: active and conditional watch rows only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Contributes to: REQ-DAT-006; REQ-OPS-008; REQ-DEV-003 (PI classification rows, T05).",
+  "newText": "Contributes to: REQ-DAT-006; REQ-OPS-008; REQ-DEV-003 (PI classification rows, T05); REQ-SEC-010 (monthly security re-test, T01).",
+  "cuts": [
+   15
+  ],
+  "note": "WP20 Traces: REQ-SEC-010"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01.** Daily dispatch check, weekly deviation review, monthly allocation reconciliation, and quarterly logguppföljning, each with a runbook and evidence record. Also a monthly recruitment-rate check against 22 per month using the CONSORT counter, with a decision rule pre-specified at G4; STOPP and pause rates by phase and arm (REQ-OPS-012);",
+  "newText": "- [ ] **T01.** Daily dispatch check (a morning check of at most 5 minutes by the operator or deputy before the first slot, every day with scheduled sends, weekends and holidays included; there is no evening on-call; the check's dated evidence record is the automated daily metric with the operator's confirmation, signed off in the monthly conduct record); one monthly conduct record holding new deviations with the PI's classification (T05), the recruitment count against 22 per month from the CONSORT counts view (WP16-T04) with a decision rule pre-specified at G4 (recommended default: two months in a row below 18 → the PI contacts Afa), the monthly offline eligibility audit (T05) and the incident-log review (T08); allocation reconciliation at the event points of REQ-RND-006; STOPP and pause counts by arm from the process export, once after ≈40 RCT allocations and again at the T1 lock, for the recipient of the reconciliation report (RDR-14 pt 6: the list generator, or the research-group member the PI names if KTA supplied the list) and the PI only; and quarterly logguppföljning; each with a runbook and evidence record (REQ-OPS-012);",
+  "cuts": [
+   3,
+   6,
+   63,
+   13
+  ],
+  "note": "WP20-T01: daily check form (cut 3), one monthly conduct record (cut 6), CONSORT counts view (cut 63), list generator (cut 13); see integrator notes on the sign-off venue"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "logguppföljning includes systematic sample checks and suspicion-triggered log controls if JF-01 finds care (REQ-OPS-009).",
+  "newText": "logguppföljning includes systematic sample checks and suspicion-triggered log controls if JF-01 finds care (REQ-OPS-009). From G3 to G7, the monthly security re-test of REQ-SEC-010 runs on staging, the operator runs its production-host checks (never a Claude Code session, tripwire T16), and its findings go to the patch log (DBR-016). Once a year from G3 until G7, the own accessibility review of WP17-T04 is repeated and recorded (DBR-004).",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "WP20-T01 end: monthly security re-test (cut 15; C18 = DBR-016) and yearly own accessibility review (cut 28; A29 = DBR-004)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Summer operator and clinician rota (Q-23) — signed before G5 (target 2027-12-15).",
+  "newText": "- [ ] **T03.** Summer operator and clinician rota (Q-23), covering the daily morning dispatch check on every day with scheduled sends (no evening on-call) — signed before G5 (target 2027-12-15).",
+  "cuts": [
+   3
+  ],
+  "note": "WP20-T03: rota covers the morning check"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** Weekly deviation review with PI classification rows, and the monthly offline eligibility audit: exported raw T0 answers checked against the cut-offs outside the system, with findings recorded as deviations (REQ-DEV-003, REQ-DEV-004).",
+  "newText": "- [ ] **T05.** PI classification rows for new deviations in the monthly conduct record (deviation kinds that concern safety go to the PI at once; breaches at once under REQ-OPS-008), and the offline eligibility audit, kept monthly while enrolment is open: exported raw T0 answers checked against the cut-offs outside the system, with findings recorded as deviations (REQ-DEV-003, REQ-DEV-004). (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   6,
+   57
+  ],
+  "note": "WP20-T05: monthly conduct record (cut 6) plus hold note for cut 57; \"monthly ... kept monthly\" de-duplicated"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "captures go into the archive package (REQ-OPS-013; KI's dokumenthanteringsplan 4.4 \"Webbsidor: Bevaras\", SRC-LAW-29; WARC/WACZ as the strict default format until KI's arkivansvarig confirms).",
+  "newText": "captures go into the archive package (REQ-OPS-013; KI's dokumenthanteringsplan 4.4 \"Webbsidor: Bevaras\", SRC-LAW-29; WARC/WACZ as the strict default format until KI's arkivansvarig confirms). Each capture records its URL, time, capture tool and version, release tag and SHA-256 in its warcinfo record and the CSV manifest, never in JSON; a CI check fails unless every WARC record header reads `WARC/1.1` (wget writes WARC/1.0). Until KI's arkivansvarig accepts WACZ (KA-03), captures are delivered as uncompressed WARC 1.1 files, because a WACZ package is a ZIP container with JSON index files (RDR-18 pt 8 (d), (e)). The participant pages are captured on the stricter reading that they are the project's web pages (DBR-017).",
+  "cuts": [
+   46
+  ],
+  "note": "WP20-T06: capture metadata, WARC 1.1 check, uncompressed WARC until KA-03 (D9 = DBR-017)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Review the log in the weekly deviation review",
+  "newText": "Review the log in the monthly conduct record",
+  "cuts": [
+   6
+  ],
+  "note": "WP20-T08: incident-log review in the monthly conduct record"
+ }
+]

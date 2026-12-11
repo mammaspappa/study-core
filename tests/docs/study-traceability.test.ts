@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { checkReqDbrGate, dbrHolds } from "../lib/basis.ts";
+import { traceReport } from "../lib/trace-report.ts";
 import {
+  RDR01_AREAS,
+  RDR01_NOT_MDSW,
+  REQ_HAND_STATUSES,
   checkApprovalTable,
+  checkCarriedCriteria,
   checkGateSources,
   checkIdsExist,
   checkMatrix,
@@ -11,9 +17,12 @@ import {
   checkWatchList,
   checkWpStructure,
   checklistSections,
+  deriveAllReqStatuses,
+  deriveReqStatus,
   expandReqRefs,
   extSources,
   isVerified,
+  listTestFiles,
   parseReqRows,
   parseSignOff,
   parseSourceRows,
@@ -37,6 +46,12 @@ const adr = readRepoFile("docs/adr/2026-12-10-study-system-architecture.md");
 const rdr01Status = (JSON.parse(readRepoFile("docs/regulatory/rdr-01-status.json")) as { status: string }).status;
 const checklist = readRepoFile("docs/verification/source-verification-checklist.md");
 const gates = JSON.parse(readRepoFile("docs/gates.json")) as { passed: GateEntry[] };
+const register = readRepoFile("docs/regulatory/design-basis-register.md");
+
+/** The real plan set with the inputs of the derived status (OD-1) and of rule 7(b). */
+const dbr = dbrHolds(matrix, register);
+const real = { matrix, rdrDoc, plan, progress, fs: realFs, rdr01Status, testFiles: listTestFiles(), dbrUnconfirmed: (id: string) => dbr.get(id) ?? [] };
+const DONE = new Set(["implemented", "verified"]);
 
 /** Source rows added in round 3 (2026-12-10): SRC-LAW-22…28 and SRC-GUIDE-14…23. */
 const ROUND3_SRC = [
@@ -45,12 +60,36 @@ const ROUND3_SRC = [
 ];
 
 describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () => {
-  it("REQ-DOC-001: the real plan set satisfies rules 1–5, 7, 8 and plan ↔ matrix consistency", () => {
-    expect(checkMatrix({ matrix, rdrDoc, plan, progress, fs: realFs })).toEqual([]);
+  it("REQ-DOC-001: the real plan set satisfies rules 1, 5, 7(b), the hand-status rule and plan ↔ matrix consistency", () => {
+    expect(checkMatrix(real)).toEqual([]);
   });
 
-  it("REQ-DOC-001 REQ-GOV-007: rule 7 — no REQ in an RDR-01 area is implemented while rdr-01-status is not a not-MDSW position", () => {
-    expect(checkMatrix({ matrix, rdrDoc, plan, progress, fs: realFs, rdr01Status })).toEqual([]);
+  it("REQ-DOC-001 REQ-GOV-007: rule 7 — no REQ in an RDR-01 area derives to implemented, and no study-feature test carries such a REQ's ID, while rdr-01-status is not a not-MDSW position", () => {
+    expect(checkMatrix(real)).toEqual([]);
+    const derived = deriveAllReqStatuses(real);
+    const held = parseReqRows(matrix).filter((r) => RDR01_AREAS.has(r.id.slice(4, 7)) && DONE.has(derived.get(r.id)?.status ?? ""));
+    expect(RDR01_NOT_MDSW.has(rdr01Status) ? [] : held.map((r) => r.id)).toEqual([]);
+    // Rule 7(b) scans the study tests and never the helpers in tests/lib/.
+    expect(real.testFiles).toContain("tests/study/boundary-invariants.test.ts");
+    expect(real.testFiles.filter((f) => f.startsWith("tests/lib/") || !/\.(?:test\.tsx?|spec\.ts|sql)$/.test(f))).toEqual([]);
+  });
+
+  it("REQ-DOC-001: pnpm trace:report prints every REQ row with its WP and derived status, headed by the commit", () => {
+    const out = traceReport();
+    const derived = deriveAllReqStatuses(real);
+    const rows = parseReqRows(matrix);
+    expect(rows.filter((r) => !out.includes(`| ${r.id} | ${r.wp} | ${derived.get(r.id)?.status} |`)).map((r) => r.id)).toEqual([]);
+    expect(out).toMatch(/^Commit: \S+ \(commit date /m);
+  });
+
+  it('REQ-DOC-001 REQ-DOC-010: every live REQ row\'s Status cell is "—", and the derived statuses at HEAD hold no row at implemented on an unapproved RDR or unconfirmed DBR', () => {
+    const rows = parseReqRows(matrix);
+    expect(rows.filter((r) => !REQ_HAND_STATUSES.has(r.status)).map((r) => `${r.id}: ${r.status}`)).toEqual([]);
+    const derived = deriveAllReqStatuses(real);
+    const rdrs = parseRdrStatuses(rdrDoc);
+    const unapproved = rows.filter((r) => DONE.has(derived.get(r.id)?.status ?? "") && (r.rdr.match(/RDR-\d\d/g) ?? []).some((id) => rdrs.get(id) !== "approved"));
+    expect(unapproved.map((r) => r.id)).toEqual([]);
+    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);
   });
 
   it("REQ-DOC-001: rule 6 — every SRC-APP/SRC-FLOW source is covered or marked out of scope", () => {
@@ -225,6 +264,57 @@ describe("REQ-DOC-005: source verification status (traceability-matrix §2 legen
   });
 });
 
+describe("REQ-DOC-005: carried gate criteria (plan §6; DBR-011)", () => {
+  it("REQ-DOC-005: the G0 criteria carry a Lag flag and no recorded gate carries a law-based criterion", () => {
+    expect(checkCarriedCriteria(gates, readRepoFile("docs/governance/g0-beslutsunderlag.md"))).toEqual([]);
+  });
+
+  const pack = [
+    "## 3. G0:s ingångskriterier",
+    "",
+    "| # | Kriterium | Uppfyllt när | Punkter | Läge | Lag |",
+    "|---|---|---|---|---|---|",
+    "| 1 | Roll-PM | x | y | z | ja (roll) |",
+    "| 10 | Klaras besked | x | y | z | nej |",
+    "| 13 a | Domäner | x | y | z | nej |",
+    "",
+    "## 4. Nästa",
+  ].join("\n");
+
+  it("REQ-DOC-005: accepts a G0 criterion flagged nej, carried to a later gate with a reason and a date (fixture)", () => {
+    const g = { passed: [{ gate: "G0", carried: [{ criterion: "G0-13a", to: "G2", reason: "Registrarens handläggning", date: "2027-01-31" }] }] };
+    expect(checkCarriedCriteria(g, pack)).toEqual([]);
+  });
+
+  it("REQ-DOC-005: refuses a law-based or unflagged criterion, a backward carry, a missing reason or date, and another gate's criterion, and flags a G0 row with no Lag flag (fixture)", () => {
+    const g = {
+      passed: [
+        {
+          gate: "G0",
+          carried: [
+            { criterion: "G0-1", to: "G1", reason: "x", date: "2027-01-31" },
+            { criterion: "G0-99", to: "G1", reason: "x", date: "2027-01-31" },
+            { criterion: "G0-10", to: "G0", reason: "", date: "" },
+          ],
+        },
+        { gate: "G2", carried: [{ criterion: "G2-1", to: "G3", reason: "x", date: "2027-03-31" }] },
+      ],
+    };
+    expect(checkCarriedCriteria(g, pack)).toEqual([
+      'G0: carries G0-1, which is not flagged "Lag: nej" (DBR-011)',
+      'G0: carries G0-99, which is not flagged "Lag: nej" (DBR-011)',
+      'G0: carried G0-10 must move to a later gate, not "G0"',
+      "G0: carried G0-10 has no reason",
+      "G0: carried G0-10 has no date",
+      "G2: carries G2-1, but only G0's criteria are flagged (DBR-011)",
+    ]);
+    expect(checkCarriedCriteria({ passed: [] }, pack.replace("| 10 | Klaras besked | x | y | z | nej |", "| 10 | Klaras besked | x | y | z |  |"))).toEqual([
+      'G0 pack §3 G0-10: Lag cell "" is neither ja nor nej',
+    ]);
+    expect(checkCarriedCriteria({ passed: [] }, "## 3. G0:s ingångskriterier\n\nNo table.\n")).toEqual(["G0 pack §3: no criteria table with a Lag column"]);
+  });
+});
+
 describe("REQ-DOC-001 REQ-DOC-005: RDR sources and approval table (traceability-matrix rule 9)", () => {
   it("REQ-DOC-001 REQ-DOC-005: rule 9 — every SRC-LAW/SRC-GUIDE ID an RDR cites is on its **Sources:** line, and every RDR with (EXT lists one", () => {
     expect(checkRdrSources(rdrDoc)).toEqual([]);
@@ -333,6 +423,14 @@ describe("REQ-DOC-005: regulatory watch list (traceability-matrix §2.4)", () =>
     ]);
   });
 
+  it("REQ-DOC-005: a cut watch row keeps its ID and needs no date or gate (fixture)", () => {
+    const cut = "| W-02 | Item | Cut 2026-12-11 (design simplification cut 5): no re-check | none | none | Re-check | SRC-LAW-01 |";
+    expect(checkWatchList(watch([w("W-01", "2027-01-15", "G2"), cut, w("W-03", "2027-03-01", "G3")]))).toEqual([]);
+    expect(checkWatchList(watch([w("W-01", "2027-01-15", "G2"), w("W-02", "none", "none")]))).toEqual([
+      'traceability-matrix §2.4 W-02: "Before gate" cell "none" names no gate (G0…G7, G2b, M-DPIA) or annual review',
+    ]);
+  });
+
   it("REQ-DOC-005: flags a missing §2.4 section or a table without the Re-check on and Before gate columns (fixture)", () => {
     const msg = "traceability-matrix §2.4: no watch-list table with Re-check on and Before gate columns";
     expect(checkWatchList("### 2.3 Baseline\n\n| ID | x |\n|---|---|\n| W-01 | y |\n")).toEqual([msg]);
@@ -357,34 +455,53 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
   const row = (id: string, src: string, rdr: string, wp: string, ver: string, status: string) =>
     `| ${id} | The system shall do X. | ${src} | ${rdr} | ${wp} | ${ver} | ${status} |`;
 
-  it("REQ-DOC-001: accepts a consistent fixture", () => {
+  it("REQ-DOC-001: accepts a consistent fixture and derives each row's status", () => {
     const m = [
-      row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "implemented"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "planned"),
-      row("REQ-AAA-003", "BL-01", "RDR-01", "WP01", "T:tests/none.test.ts", "planned"),
+      row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "—"),
+      row("REQ-AAA-003", "BL-01", "RDR-01", "WP01", "T:tests/none.test.ts", "—"),
+      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:doc", "withdrawn"),
     ].join("\n");
-    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: "", fs: fakeFs })).toEqual([]);
+    const input = { matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: "", fs: fakeFs };
+    expect(checkMatrix(input)).toEqual([]);
+    expect(Object.fromEntries(deriveAllReqStatuses(input))).toEqual({
+      "REQ-AAA-001": { status: "implemented", holds: [] }, // RDR-02 approved; tests/x.test.ts proves it
+      "REQ-AAA-002": { status: "planned", holds: [] }, // I:doc is not a path
+      "REQ-AAA-003": { status: "planned", holds: ['RDR-01 is "proposed"'] }, // the test file is missing
+      "REQ-AAA-004": { status: "withdrawn", holds: [] },
+    });
   });
 
   it("REQ-DOC-001: flags every rule violation", () => {
     const m = [
-      row("REQ-AAA-001", "nothing", "RDR-01", "WP01", "T:tests/y.test.ts", "implemented"), // r1 src, r4 RDR, r2 title
-      row("REQ-AAA-002", "RC-01", "RDR-09", "WP01, WP02", "T:tests/missing.test.ts", "verified"), // unknown RDR, 2 WPs, missing file, r3
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "done"), // duplicate, bad status
-      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:doc", "planned"), // not traced by WP01
+      row("REQ-AAA-001", "nothing", "RDR-01", "WP01", "T:tests/y.test.ts", "—"), // r1 src; derives to planned, held by RDR-01
+      row("REQ-AAA-002", "RC-01", "RDR-09", "WP01, WP02", "T:tests/missing.test.ts", "—"), // unknown RDR, 2 WPs
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "done"), // duplicate, status set by hand
+      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:doc", "implemented"), // status set by hand; not traced by WP01
     ].join("\n");
     const v = checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: "", fs: fakeFs });
     const joined = v.join("\n");
     expect(joined).toContain("REQ-AAA-001: names no SRC-/RC-/BL-/Q- source");
-    expect(joined).toContain('REQ-AAA-001: is implemented but RDR-01 is "proposed", not approved');
-    expect(joined).toContain("REQ-AAA-001: is implemented but tests/y.test.ts has no test titled with REQ-AAA-001");
     expect(joined).toContain("REQ-AAA-002: cites unknown RDR-09");
     expect(joined).toContain('REQ-AAA-002: WP cell must be exactly one WPnn, got "WP01, WP02"');
-    expect(joined).toContain("REQ-AAA-002: is verified but test file tests/missing.test.ts does not exist");
-    expect(joined).toContain("REQ-AAA-002: is verified but progress.md has no dated verification line");
     expect(joined).toContain("REQ-AAA-002: duplicate requirement ID");
-    expect(joined).toContain('REQ-AAA-002: unknown status "done"');
+    expect(joined).toContain('REQ-AAA-002: Status cell "done" is set by hand; only "—", "withdrawn" or "n/a" are allowed (status is derived, traceability-matrix §1; OD-1)');
+    expect(joined).toContain('REQ-AAA-004: Status cell "implemented" is set by hand; only "—", "withdrawn" or "n/a" are allowed');
     expect(joined).toContain("REQ-AAA-004: primary WP01 does not list it under **Traces:** Implements");
+    // Missing evidence and unapproved RDRs hold the derived status instead of failing CI.
+    expect(joined).not.toMatch(/is (?:implemented|verified) but/);
+    const ctx = { rdrStatus: parseRdrStatuses(fixtureRdr), fs: fakeFs, evidence: [] };
+    const [noTitle, proven] = parseReqRows(
+      [row("REQ-AAA-001", "RC-01", "RDR-01", "WP01", "T:tests/y.test.ts", "—"), row("REQ-AAA-001", "RC-01", "RDR-01", "WP01", "T:tests/x.test.ts", "—")].join("\n"),
+    );
+    expect(deriveReqStatus(noTitle!, ctx)).toEqual({ status: "planned", holds: ['RDR-01 is "proposed"'] });
+    expect(deriveReqStatus(proven!, ctx)).toEqual({ status: "in-progress", holds: ['RDR-01 is "proposed"'] });
+    // Rule 2: every T: test file a row names must exist and prove the ID; one proving file is not enough.
+    const [oneMissing, oneUnproven] = parseReqRows(
+      [row("REQ-AAA-001", "RC-01", "RDR-02", "WP01", "T:tests/x.test.ts; T:tests/missing.test.ts", "—"), row("REQ-AAA-001", "RC-01", "RDR-02", "WP01", "T:tests/x.test.ts; T:tests/y.test.ts", "—")].join("\n"),
+    );
+    expect(deriveReqStatus(oneMissing!, ctx)).toEqual({ status: "in-progress", holds: [] });
+    expect(deriveReqStatus(oneUnproven!, ctx)).toEqual({ status: "in-progress", holds: [] });
   });
 
   it("REQ-DOC-001: splits **Traces:** into Implements and Contributes to (and reads an old one-part line as Implements)", () => {
@@ -401,9 +518,9 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
       "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001, -002. Contributes to: REQ-AAA-003, REQ-AAA-009.\n\n" +
       "### WP02 — Y\n\n- **Traces:** Implements: REQ-AAA-003, REQ-AAA-001. Contributes to: none.\n";
     const m = [
-      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:doc", "planned"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "planned"),
-      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:doc", "planned"),
+      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:doc", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "—"),
+      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:doc", "—"),
     ].join("\n");
     const v = checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: fakeFs });
     expect(v).toEqual([
@@ -414,50 +531,85 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
     ]);
   });
 
-  it("REQ-DOC-001 REQ-GOV-007: rule 7 — an implemented ENR row fails while rdr-01-status is none; a GOV row is unaffected", () => {
+  it("REQ-DOC-001 REQ-GOV-007: rule 7(a) — an ENR row with complete evidence derives to in-progress while rdr-01-status is none or MDSW and to implemented under preliminary-/final-not-MDSW; a GOV row is unaffected", () => {
     const f: FsAdapter = {
       exists: (rel) => rel === "tests/enr.test.ts" || rel === "tests/gov.test.ts",
       read: (rel) => (rel === "tests/enr.test.ts" ? 'it("REQ-ENR-001: x", () => {})' : 'it("REQ-GOV-001: x", () => {})'),
     };
     const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-ENR-001; REQ-GOV-001. Contributes to: none.\n";
     const m = [
-      row("REQ-ENR-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/enr.test.ts", "implemented"),
-      row("REQ-GOV-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/gov.test.ts", "implemented"),
+      row("REQ-ENR-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/enr.test.ts", "—"),
+      row("REQ-GOV-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/gov.test.ts", "—"),
     ].join("\n");
     const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f };
-    expect(checkMatrix({ ...base, rdr01Status: "none" })).toEqual([
-      'REQ-ENR-001: is implemented but rdr-01-status is "none" (RDR-01 stop condition)',
-    ]);
-    expect(checkMatrix({ ...base, rdr01Status: "MDSW" })).toHaveLength(1);
-    expect(checkMatrix({ ...base, rdr01Status: "preliminary-not-MDSW" })).toEqual([]);
-    expect(checkMatrix({ ...base, rdr01Status: "final-not-MDSW" })).toEqual([]);
+    const derive = (rdr01Status: string) => deriveAllReqStatuses({ ...base, rdr01Status });
+    expect(derive("none").get("REQ-ENR-001")).toEqual({ status: "in-progress", holds: ['rdr-01-status is "none"'] });
+    expect(derive("none").get("REQ-GOV-001")).toEqual({ status: "implemented", holds: [] });
+    expect(derive("MDSW").get("REQ-ENR-001")).toEqual({ status: "in-progress", holds: ['rdr-01-status is "MDSW"'] });
+    expect(derive("preliminary-not-MDSW").get("REQ-ENR-001")).toEqual({ status: "implemented", holds: [] });
+    expect(derive("final-not-MDSW").get("REQ-ENR-001")).toEqual({ status: "implemented", holds: [] });
+    // The hold never fails CI; without testFiles, rule 7(b) is off.
+    expect(checkMatrix({ ...base, rdr01Status: "none" })).toEqual([]);
   });
 
-  it("REQ-DOC-001: rule 8 — an implemented row without T: needs an existing I:/D: repository path", () => {
-    const f: FsAdapter = { exists: (rel) => rel === "docs/present.md" || rel === ".github/tpl.md", read: () => "" };
-    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…004. Contributes to: none.\n";
+  it("REQ-DOC-001 REQ-GOV-007: rule 7(b) — a study-feature test carrying an ENR ID (primary WP not WP00) fails CI while rdr-01-status is none or MDSW; the same ID in tests/docs/ or in a file a WP00 row names does not, nor does the ID of an RDR-01-area REQ whose primary WP is WP00", () => {
+    const files: Record<string, string> = {
+      "tests/study/enr.test.ts": 'it("REQ-ENR-001 REQ-INT-008: x", () => {})',
+      "tests/docs/guard.test.ts": 'it("REQ-DOC-001 REQ-ENR-001: x", () => {})',
+      "tests/study/boundary-invariants.test.ts": 'it("REQ-MDR-001 REQ-ENR-001: x", () => {})',
+    };
+    const f: FsAdapter = { exists: (rel) => rel in files, read: (rel) => files[rel] ?? "" };
+    const p =
+      "### WP00 — G\n\n- **Traces:** Implements: REQ-MDR-001; REQ-INT-008. Contributes to: none.\n\n" +
+      "### WP08 — X\n\n- **Traces:** Implements: REQ-ENR-001. Contributes to: none.\n";
     const m = [
-      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:docs/missing.md", "implemented"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "D:UAT walkthrough", "implemented"),
-      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:docs/present.md", "implemented"),
-      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:docs/missing.md; I:.github/tpl.md", "implemented"),
+      row("REQ-MDR-001", "RC-01", "—", "WP00", "T:tests/study/boundary-invariants.test.ts", "—"),
+      row("REQ-ENR-001", "SRC-APP-01", "RDR-02", "WP08", "T:tests/study/enr.test.ts", "—"),
+      row("REQ-INT-008", "RC-01", "—", "WP00", "T:tests/docs/terminology-lint.test.ts", "—"),
     ].join("\n");
-    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f })).toEqual([
-      "REQ-AAA-001: is implemented with only I:/D: evidence and no existing evidence path",
-      "REQ-AAA-002: is implemented with only I:/D: evidence and no existing evidence path",
+    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f, testFiles: Object.keys(files) };
+    expect(checkMatrix({ ...base, rdr01Status: "none" })).toEqual([
+      'REQ-ENR-001: a study-feature test (tests/study/enr.test.ts) carries the ID while rdr-01-status is "none" (RDR-01 stop condition; G1)',
+    ]);
+    expect(checkMatrix({ ...base, rdr01Status: "MDSW" })).toEqual([
+      'REQ-ENR-001: a study-feature test (tests/study/enr.test.ts) carries the ID while rdr-01-status is "MDSW" (RDR-01 stop condition; G1)',
+    ]);
+    expect(checkMatrix({ ...base, rdr01Status: "preliminary-not-MDSW" })).toEqual([]);
+  });
+
+  it("REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an existing I:/D: repository path", () => {
+    const f: FsAdapter = { exists: (rel) => rel === "docs/present.md" || rel === ".github/tpl.md", read: () => "" };
+    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…006. Contributes to: none.\n";
+    const m = [
+      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:docs/missing.md", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "D:UAT walkthrough", "—"),
+      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:docs/present.md", "—"),
+      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:docs/missing.md; I:.github/tpl.md", "—"),
+      row("REQ-AAA-005", "RC-01", "—", "WP01", "T:CI audit job", "—"),
+      row("REQ-AAA-006", "RC-01", "—", "WP01", "T:CI audit job; I:docs/present.md", "—"),
+    ].join("\n");
+    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f };
+    expect(checkMatrix(input)).toEqual([]);
+    const derived = deriveAllReqStatuses(input);
+    expect([...derived].map(([id, d]) => `${id} ${d.status}`)).toEqual([
+      "REQ-AAA-001 planned",
+      "REQ-AAA-002 planned",
+      "REQ-AAA-003 implemented",
+      "REQ-AAA-004 implemented",
+      "REQ-AAA-005 planned", // a T: entry that names no test file is not evidence
+      "REQ-AAA-006 implemented", // ... and the row is judged by rule 8
     ]);
   });
 
-  it("REQ-DOC-001: rule 3 — a verified row needs a dated row in the progress.md Verification evidence table", () => {
-    const m = row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "verified");
+  it("REQ-DOC-001: rule 3 — a row derives to verified only with a dated row in the progress.md Verification evidence table", () => {
+    const m = row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "—");
     const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001. Contributes to: none.\n";
-    const run = (progress: string) => checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress, fs: fakeFs });
+    const run = (progress: string) => deriveAllReqStatuses({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress, fs: fakeFs }).get("REQ-AAA-001")?.status;
     const table = "## Verification evidence\n\n| REQ | Evidence ref | Checked by | Date | Result |\n|---|---|---|---|---|\n";
-    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified |\n\n## Log\n`)).toEqual([]);
-    expect(run(`## Log\n\n- 2027-05-01 REQ-AAA-001 verified by A. Person\n\n${table}`)).toEqual([
-      "REQ-AAA-001: is verified but progress.md has no dated verification line",
-    ]);
-    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\n`)).toHaveLength(1);
+    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified |\n\n## Log\n`)).toBe("verified");
+    expect(run(`## Log\n\n- 2027-05-01 REQ-AAA-001 verified by A. Person\n\n${table}`)).toBe("implemented");
+    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\n`)).toBe("implemented");
+    expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: fakeFs })).toEqual([]);
   });
 
   it("REQ-DOC-001: rule 6 — flags an uncited SRC-APP row and honours out of scope, PEND and the no-digit lookahead", () => {
@@ -508,12 +660,14 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
   });
 
   it("REQ-DOC-001 REQ-SCH-005: flags retired outbox-state terms", () => {
-    const text = "The row moves to failed_unknown.\nmissed_window rows\nnotAfter is set\nrows in pending and sending\nstate `sent`";
+    const text = "The row moves to failed_unknown.\nmissed_window rows\nnotAfter is set\nrows in pending and sending\nstate `sent`\nrows in `claimed`\nlease_until is set";
     expect(checkOutboxVocabulary("plan.md", text)).toEqual([
       'plan.md:1: uses retired outbox term "failed_unknown" (see plan §8.4)',
       'plan.md:2: uses retired outbox term "missed_window" (see plan §8.4)',
       'plan.md:3: uses retired outbox term "notAfter" (see plan §8.4)',
       'plan.md:4: uses retired outbox term "pending and sending" (see plan §8.4)',
+      'plan.md:6: uses retired outbox term "`claimed`" (see plan §8.4)',
+      'plan.md:7: uses retired outbox term "lease_until" (see plan §8.4)',
     ]);
   });
 

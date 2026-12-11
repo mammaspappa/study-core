@@ -1,0 +1,261 @@
+[
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "PI kontrollerar vid G2 (pilot), vid G3 om piloten registreras (Q-18) och vid G4 forskningsplanen, forskningspersonsinformationen för vuxna och unga, texten i Ethix-formuläret, registerposten, annonserna och systembeskrivningen:",
+  "newText": "PI kontrollerar forskningsplanen, forskningspersonsinformationen med dess avsnitt för 16–17-åringar, texten i Ethix-formuläret, registerposten, annonserna och systembeskrivningen vid G2 (pilot), vid G3 om piloten registreras (Q-18) och vid G4:",
+  "findingId": "C7-01",
+  "note": "Cuts 68 and 10: the 7-point check covers the one information text with its under-18 section, as RDR-01 item 4 says; the gate list now reads unambiguously (all three gates)."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "| Forskningspersonsinformation, vuxen | [ATT FYLLA I: MK-15] | | | | | |\n| Forskningspersonsinformation, ung | [ATT FYLLA I: MK-15] | | | | | |",
+  "newText": "| Forskningspersonsinformation | [ATT FYLLA I: MK-15] | | | | | |\n| Forskningspersonsinformation, avsnittet för 16–17-åringar (eller en separat version för unga, om Etikprövningsmyndigheten begär en) | [ATT FYLLA I: MK-15] | | | | | |",
+  "findingId": "C7-01",
+  "note": "Cut 10: no separate adult and youth texts by default; both MK-15 fields are kept unfilled."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "| Forskningspersonsinformation, vuxen och ung (SRC-FPI-01) |",
+  "newText": "| Forskningspersonsinformation med avsnittet för 16–17-åringar (SRC-FPI-01) |",
+  "findingId": "C7-01",
+  "note": "Cut 10: label only; the MK-03 field stays unfilled."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "forskningspersonsinformation v[ ] (vuxen) och v[ ] (ung)",
+  "newText": "forskningspersonsinformation v[ ] (med avsnittet för 16–17-åringar; en eventuell separat version för unga v[ ])",
+  "findingId": "C7-01",
+  "note": "Cut 10: both blanks kept, unfilled."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "förenkling 2, 5, 11, 12, 13, 20, 21, 31, 38, 67 och 68.",
+  "newText": "förenkling 2, 5, 10, 11, 12, 13, 20, 21, 31, 38, 67 och 68.",
+  "findingId": "C7-01",
+  "note": "History row lists cut 10 for the alignment above."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Bärande källor före G2 i lista C (förenkling 2).",
+  "newText": "Bärande källor före G2 i lista C (förenkling 2). En informationstext med ett avsnitt för 16–17-åringar i §1.5, §3.6, §6.1 och §6.3 (förenkling 10).",
+  "findingId": "C7-01",
+  "note": "History row records the cut-10 alignment."
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "(protocol, adult and youth information texts, the Ethix form text",
+  "newText": "(protocol, the information text and its under-18 section, the Ethix form text",
+  "findingId": "C7-01",
+  "note": "DBR-025 Question matches RDR-01 item 4 and cut 10."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Operatörens texter omfattas av en klausul i operatörsavtalet om att inga medicinska påståenden görs.",
+  "newText": "Operatörens texter omfattas av en klausul i operatörsavtalet om att inga medicinska påståenden görs, om forskningshuvudmannens behöriga företrädare tar in den i avtalet (rekommenderat).",
+  "findingId": "C7-02",
+  "note": "Cut 68: KI's authorised representative decides whether the clause goes into the operator agreement; stated as a recommendation, not as decided."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "operator texts by a no-medical-claims clause in the operator agreement.",
+  "newText": "operator texts by a no-medical-claims clause in the operator agreement, if KI's authorised representative takes it into the agreement (recommended).",
+  "findingId": "C7-02",
+  "note": "Cut 68: same as the template."
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "and operator texts are reached through a no-medical-claims clause in the operator agreement.",
+  "newText": "and operator texts are reached through a no-medical-claims clause in the operator agreement, if KI's authorised representative takes it into the agreement (recommended).",
+  "findingId": "C7-02",
+  "note": "Cut 68: DBR-025 Adopted says the same."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Does a clinician's acute-risk assessment of a prospect (pre-consent call) or of a participant at eligibility count as care?",
+  "newText": "Does a clinician's acute-risk assessment of a participant at eligibility count as care, and what follows when acute risk comes up in the pre-consent call, where the caller acts outside the platform per the clinician handbook (RDR-10 pt 4)?",
+  "findingId": "C7-03",
+  "note": "Cut 29: matches RDR-11 and JF-01 d."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "journal duty, including a clinician's acute-risk assessment of a prospect;",
+  "newText": "journal duty, including what happens when acute risk comes up in the pre-consent call (RDR-10 pt 4);",
+  "findingId": "C7-03",
+  "note": "Cut 29: the G0 row describes JF-01 d as it now reads; what is ordered is unchanged (cut 1 stays flagged)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "journalföringsplikt, inklusive en klinikers bedömning av akut risk hos en person som anmält intresse;",
+  "newText": "journalföringsplikt, inklusive vad som sker om akut risk kommer upp i samtalet före samtycke (RDR-10 p. 4);",
+  "findingId": "C7-03",
+  "note": "Cut 29: criterion 3 describes JF-01 d as it now reads; the order is unchanged."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "inklusive en klinikers bedömning av akut risk före samtycke och vid behörighetsbedömningen och frågan om flerfaktorsautentisering; RDR-11",
+  "newText": "inklusive vad som sker om akut risk kommer upp i samtalet före samtycke, en klinikers bedömning av akut risk vid behörighetsbedömningen och frågan om flerfaktorsautentisering; RDR-11",
+  "findingId": "C7-03",
+  "note": "Cut 29: FH-04 matches JF-01 d."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "Utlåtandet omfattar också klinikerns bedömning av akut risk hos ett prospekt i samtalet före samtycke och hos en deltagare vid behörighetsprövningen (RDR-11).",
+  "newText": "Utlåtandet omfattar också vad som sker om akut risk kommer upp i samtalet före samtycke, där den som ringer agerar utanför systemet enligt klinikerhandboken (RDR-10 p. 4), och klinikerns bedömning av akut risk hos en deltagare vid behörighetsprövningen (RDR-11).",
+  "findingId": "C7-03",
+  "note": "Cut 29: matches §8.1 of the same memo and RDR-11."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "checklist submit → review queue → feedback send/read → STOPP cancelling everything.",
+  "newText": "checklist submit → checklist shown in the feedback composer → feedback send/read → STOPP, with its review item, cancelling everything.",
+  "findingId": "C7-04",
+  "note": "Cut 54: no checklist review item (WP12-T01 test: none is ever created); the queue stays on the path through STOPP's review item."
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "checklist submit → review queue → feedback → STOPP cancelling all sends)",
+  "newText": "checklist submit → checklist shown in the feedback composer → feedback → STOPP, with its review item, cancelling all sends)",
+  "findingId": "C7-04",
+  "note": "Cut 54: kill-criterion path matches plan M1."
+ },
+ {
+  "file": "docs/adr/2026-12-10-study-system-architecture.md",
+  "oldText": "Design simplification cuts 13, 21, 23, 31, 32, 58 and 71 applied (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\").",
+  "newText": "Design simplification cuts 13, 21, 23, 31, 32, 54, 58 and 71 applied (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). Cut 54: on the M1 golden path the checklist is read in the feedback composer, not in the review queue.",
+  "findingId": "C7-04",
+  "note": "History row records the cut-54 alignment."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "    - inskickad checklista, granskningskö, återkoppling och STOPP som avbryter alla utskick.",
+  "newText": "    - inskickad checklista som visas i skrivvyn, återkoppling och STOPP, med sin granskningspost, som avbryter alla utskick.",
+  "findingId": "C7-04",
+  "note": "Cut 54: ÄG-06 golden path matches plan M1."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "37, 47, 53, 58, 62, 66, 67, 68 och 75 tillämpade",
+  "newText": "37, 47, 53, 54, 58, 62, 66, 67, 68 och 75 tillämpade",
+  "findingId": "C7-04",
+  "note": "History row lists cut 54 (ÄG-06)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Klinikern läser alla inkommande poster i en granskningskö och registrerar",
+  "newText": "Klinikern läser formulärsvar och inkommande SMS i en granskningskö och checklistsvaren i skrivvyn vid varje återkopplingstillfälle (DBR-026). Klinikern registrerar också",
+  "findingId": "C7-05",
+  "note": "Cut 54: JF-01 background (sent to the lawyer) no longer says every entry is a queue item."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "21, 26, 28, 29, 31, 62, 66, 74, 75 och 77 tillämpade",
+  "newText": "21, 26, 28, 29, 31, 54, 62, 66, 74, 75 och 77 tillämpade",
+  "findingId": "C7-05",
+  "note": "History row lists cut 54."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "JF-01: samtalet före samtycket enligt klinikerhandboken (förenkling 29),",
+  "newText": "JF-01: checklistsvaren läses i skrivvyn vid varje återkopplingstillfälle (förenkling 54; DBR-026), samtalet före samtycket enligt klinikerhandboken (förenkling 29),",
+  "findingId": "C7-05",
+  "note": "History row records the JF-01 change."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "- Om rättsutlåtandet säger att rutinmässig feedback är vård tas en ny RDR fram (RDR-11, villkor för omprövning).",
+  "newText": "- Om rättsutlåtandet säger att rutinmässig feedback är vård dokumenteras vården i en patientjournal utanför studiesystemet: i vårdgivarens befintliga journal eller, om vården sker i KI:s egen verksamhet, där KI bestämmer. Studiesystemet får ingen journalmodul (RDR-11, villkor för omprövning).",
+  "findingId": "C7-06",
+  "note": "Cut 77: matches RDR-11 Revisit when and JF-01."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "56, 58, 66, 73, 74 och 75 tillämpade",
+  "newText": "56, 58, 66, 73, 74, 75 och 77 tillämpade",
+  "findingId": "C7-06",
+  "note": "History row lists cut 77."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "\"medication error\" (V-13, K-14);",
+  "newText": "\"medication error\" (sponsor MDR memo §6.1, point 1);",
+  "findingId": "C7-07",
+  "note": "Cuts 20 and 68: V-13 and K-14 no longer exist; the registry-field check is point 1 of the 7-point check."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Punkt 22, 28, 44 och 45 i domen i mål C-427/24, som finns i evidence",
+  "newText": "Punkt 22, 23, 26–28, 44 och 45 i domen i mål C-427/24 (punkt 23 och 26–28 bär DBR-024 och DBR-025), som finns i evidence",
+  "findingId": "C7-08",
+  "note": "Cuts 20 and 68: the V-06 row now lists the paragraphs the list C intro and DBR-024/025 rely on."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "används det i stället (D-01).",
+  "newText": "kan det användas i stället (D-01).",
+  "findingId": "C7-09",
+  "note": "Cut 20: D-01 is the forskningshuvudman's choice, not an automatic switch."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "If KI or the PI's group has its own format, it is used instead.",
+  "newText": "If KI or the PI's group has its own format, it may be used instead (memo outline D-01).",
+  "findingId": "C7-09",
+  "note": "Cut 20: same in WP19-T03."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Sponsorn antar genom hänvisning genomgången",
+  "newText": "Promemorian antar genom hänvisning genomgången",
+  "findingId": "C7-09",
+  "note": "Cut 20: matches MK-12 ('som promemorian antar genom hänvisning'); the sponsor's agreement is the tick box below."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "| Före RCT-ansökan (G4) | Omprövning, se §7.3 |",
+  "newText": "| Före RCT-ansökan (G4) | Avstämning; full omprövning bara om något har ändrats, se §7.3 |",
+  "findingId": "C7-10",
+  "note": "Cut 67: §1.4 matches §7.3 (G4 check, full re-assessment only on change)."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Om Afa behöver informeras om ändrad tidsplan avgör sponsorn [ATT FYLLA I: MK-17].",
+  "newText": "Vem som äger omplaneringen, och om Afa behöver informeras om ändrad tidsplan, avgör sponsorn [ATT FYLLA I: MK-17].",
+  "findingId": "C7-11",
+  "note": "Cut 21: the MK-17 row asks who owns the re-baseline and whether Afa is told; the field now asks both. Not filled."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "Sponsorn kan, om den vill, låta en person",
+  "newText": "Sponsorn kan låta en person",
+  "findingId": "C7-12",
+  "note": "Cut 20 wording: 'om den vill' duplicated '(frivilligt)'."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "(C-427/24 punkt 23 och 28; SRC-GUIDE-16). Sanningsenlig",
+  "newText": "(C-427/24 punkt 23 och 28; SRC-GUIDE-16, EXT). Sanningsenlig",
+  "findingId": "C7-12",
+  "note": "Cut 68 wording: source status marked as elsewhere in the memo (§1.6)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "It covers the definition of \"allvarlig psykisk försämring\", the SLA, a deputy rota, escalation, the emergency route, the duty to report",
+  "newText": "It also covers the definition of \"allvarlig psykisk försämring\", escalation, the duty to report",
+  "findingId": "C7-13",
+  "note": "Cut 29: the SLA, deputy rota, emergency route and pre-consent call are already listed in the handbook sentence before."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "what to do if acute risk comes up during a pre-consent call, study-level pause",
+  "newText": "study-level pause",
+  "findingId": "C7-13",
+  "note": "Cut 29: duplicate of 'the caller's handover in the pre-consent call (pt 4)'."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "· BL-28, BL-39 ·",
+  "newText": "· BL-39 ·",
+  "findingId": "C7-06",
+  "note": "Cut 77: the JF body no longer cites BL-28 (JF-01 bullet 3 rewritten); RDR-11 keeps it."
+ }
+]

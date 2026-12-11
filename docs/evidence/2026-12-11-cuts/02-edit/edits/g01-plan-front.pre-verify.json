@@ -1,0 +1,1106 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Version:** 0.11 (DRAFT)",
+  "newText": "**Version:** 0.12 (DRAFT) — in-document versions end at the G0 baseline tag (§13); from then on this working document is versioned by git commit and tag (design simplification cut 49)",
+  "cuts": [
+   49
+  ],
+  "note": "loc 0: version bump 0.11 -> 0.12 (owns header; Date already 2026-12-11) plus cut 49 note"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  - SFS 2026:1229 transitional rule (primary text on file; EXT until a named human verifies): the amended Etikprövningslagen enters into force on 2027-07-01. Research approved before that date keeps the older provisions, except that the new 27 and 35 §§ and the new 35 a § apply. Research whose application was submitted to Etikprövningsmyndigheten before that date also keeps the older provisions, except that the new 18, 27 and 35 §§ and the new 35 a § apply. The trigger is the date the ethics application is submitted and, for approved research, the approval date, not the consent date or the start of the research. The pilot application (G2, target 2027-03-31) therefore falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01. The RCT application (G4, 2027-10 to 2027-12) falls under the new law in full. An ändringsansökan for the pilot stays under the pilot's rules.",
+  "newText": "  - SFS 2026:1229 transitional rule: as stated in RDR-13 pt 7 (primary text on file; EXT until a named human verifies). The pilot application (G2) falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01; the RCT application (G4) falls under the new law in full.",
+  "cuts": [
+   49
+  ],
+  "note": "loc 1: TRANSITIONAL_RULE copy becomes a reference to RDR-13 pt 7 keeping the operative content"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "RDR-01 item 5 records which entity would act as manufacturer if the sponsor's memo concludes MDSW",
+  "newText": "If the sponsor's memo concludes MDSW, which entity would act as manufacturer is analysed at re-baseline (RDR-01 item 5).",
+  "cuts": [
+   21
+  ],
+  "note": "loc 2: manufacturer role analysed at re-baseline; full stop separates it from 'Confirms design-basis entries'"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Randomisation statistician (unblinded) | *PI-appointed (Q-11)*; no enrolment, feedback, follow-up or analysis role | Generates the allocation list offline, writes the randomisation plan, receives the monthly and lock reconciliation report (RDR-14) |",
+  "newText": "| List generator (unblinded; need not be a statistician) | *PI-appointed (Q-11)*: an independent member of the research group with no enrolment, eligibility, feedback, follow-up or analysis role, or Karolinska Trial Alliance if it supplies a list file only | Generates the allocation list offline with a documented script and seed, writes the randomisation plan, files the list's SHA-256 in the TMF before upload, receives the reconciliation report at the event points of RDR-14 pt 6 (REQ-RND-006); if KTA supplies the list, KTA receives nothing back and the PI names an independent research-group member to receive the report |",
+  "cuts": [
+   13,
+   6
+  ],
+  "note": "locs 3+4 (overlap): cut 13 role rename and duties, carrying cut 6's event-point cadence"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and the final MDR qualification memo with its claims audit before the pilot application (G2)",
+  "newText": "and the final MDR qualification memo with its claims check (RDR-01 item 4) before the pilot application (G2)",
+  "cuts": [
+   68
+  ],
+  "note": "loc 5: claims audit -> claims check"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "re-baselined onto the MDR Chapter VI clinical-investigation route (RC-27 states today's route and the proposed one; RDR-01)",
+  "newText": "re-baselined onto the MDR Chapter VI clinical-investigation route, which is analysed only then (RC-27; RDR-01)",
+  "cuts": [
+   21
+  ],
+  "note": "loc 6: route detail deferred to re-baseline"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "recorded per controller in `study.controller.gdpr_task_basis` (one row per controller; ",
+  "newText": "shown in the notices from one controller record per sub-study (",
+  "cuts": [
+   74
+  ],
+  "note": "loc 7: no study.controller table; one controller record per sub-study"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and the regulatory watch list (traceability-matrix §2.4, W-01…W-30) is re-checked before each gate (WP19-T17).",
+  "newText": "and the active and conditional rows of the regulatory watch list (traceability-matrix §2.4, W-01…W-31; cut rows keep their IDs) are re-checked before their gates (WP19-T17).",
+  "cuts": [
+   5
+  ],
+  "note": "loc 8: watch list cut to active and conditional rows"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A gate cannot pass while it relies on an unverified source (REQ-DOC-005).",
+  "newText": "A gate cannot pass while it relies on an unverified load-bearing source (§6; REQ-DOC-005).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 9: VER only for load-bearing sources"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "   - Until confirmation, no REQ row that cites the entry is set to `implemented`, and the function it shapes stays off outside dev and CI, as with an unapproved RDR.",
+  "newText": "   - Until confirmation, no REQ row that cites the entry derives to `implemented` (matrix §1), and the function it shapes stays off outside dev and CI, as with an unapproved RDR.",
+  "cuts": [
+   12
+  ],
+  "note": "loc 10: derived REQ status"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Age from date of birth, maturity assessment, exclusion or guardian path per approval;",
+  "newText": "Age from date of birth, maturity assessment, exclusion of a 16–17-year-old judged not mature (no guardian path; DBR-018);",
+  "cuts": [
+   26
+  ],
+  "note": "loc 11: guardian path removed (F1 = DBR-018)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "static interest page with no SMS and no trackers (RCT);",
+  "newText": "(RCT) a static study information page with no SMS and no trackers, and an interest form only if paid ads run (Q-16, decided before the RCT application, 2027-11-01; DBR-027);",
+  "cuts": [
+   35
+  ],
+  "note": "loc 12: interest form only if paid ads run (MD8 = DBR-027)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "At each gate, a dated review snapshot (`reviews/gate-GN-YYYY-MM-DD.md`) and a human-review checklist are produced.",
+  "newText": "At each gate, a dated one-page review snapshot (`reviews/gate-GN-YYYY-MM-DD.md`: the `pnpm trace:report` output, the CI run link and the gate criteria ticked against the signed documents) and a human-review checklist are produced. The repository-wide boundary audit runs only before G3 (pilot-1.0), at the rct-1.0 freeze and, after G4, for each Kritisk-Studie release that changes participant-facing code (playbook §6).",
+  "cuts": [
+   19
+  ],
+  "note": "loc 13: one-page snapshot; fewer boundary audits"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A gate cannot pass while a requirement or document it relies on cites an EXT source that no named human has verified.",
+  "newText": "A gate cannot pass while it relies on a load-bearing source that no named human has verified (VER). A source is load-bearing at a gate when a signed instrument or submitted document of that gate (the roles memo, the sponsor MDR memo, the intended-purpose statement, the system description, the DPA annex, the DPIA input), a participant-facing text or a code gate relies on it, or when a design-basis entry the gate relies on cites it (`regulatory/design-basis-method.md` §6). The snapshot lists the gate's load-bearing sources, and the human who records the gate in `docs/gates.json` lists them under `reliesOn`. Other sources keep their PRIM or EXT status as planning readings and block no gate (REQ-DOC-005; design simplification cut 2).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 14: load-bearing source rule"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The snapshot also records the re-check of every watch-list row due before the gate (traceability-matrix §2.4)",
+  "newText": "The snapshot also records the re-check of every active watch-list row, and every conditional row whose condition holds, due before the gate (traceability-matrix §2.4; cut rows are not re-checked)",
+  "cuts": [
+   5
+  ],
+  "note": "loc 15: snapshot re-checks only active and holding conditional watch rows"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The design-basis method, the register and the owner-direction entries of `progress.md` go to the controller as PDF/A with each snapshot (`regulatory/design-basis-method.md` §7).",
+  "newText": "The design-basis method, the register and the owner-direction entries of `progress.md` go to the controller as PDF/A with each snapshot (`regulatory/design-basis-method.md` §7).\n\n**Carried criteria (design simplification cut 17; DBR-011; OD-10).** A gate criterion that rests on no statutory duty, approval, contract, role assignment or non-negotiable, and that its gate's criteria table flags \"Lag: nej\", may be carried to a named later gate: the human who records the gate in `docs/gates.json` lists it under `carried` with the later gate, the PI's reason and the date, and CI refuses any other carried criterion. Only G0's criteria are numbered and flagged so far (G0 pack §3); a later gate's criteria can be carried only once they are flagged the same way. A human makes the `docs/gates.json` schema change.",
+  "cuts": [
+   17
+  ],
+  "note": "loc 16: carry rule (B25 = DBR-011), set as its own paragraph after the preamble because it opens with a bold lead-in"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Architecture ADR approved.",
+  "newText": "Architecture ADR approved. Plan baseline tagged by the owner (`plan-baseline-g0`, §13), with the tag and its commit cited in the G0 snapshot.",
+  "cuts": [
+   18
+  ],
+  "note": "loc 17: baseline tag at G0"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Q-21 answered in writing: code ownership and licence to Klara Psykiatri and the forskningshuvudman signed, including the post-project clause (RDR-02); contracting chain recorded (who signs the DPA, and who pays and contracts Klara Psykiatri and hosting, Q-22; sub-processor status of the owner's company); COI declarations from the owner and Klara Psykiatri (and any applicant with a Klara relationship) on file;",
+  "newText": "Q-21 answered in writing for G0: contracting chain recorded (who signs the DPA, and who pays and contracts Klara Psykiatri and hosting, Q-22; sub-processor status of the owner's company); COI declarations from the owner and Klara Psykiatri (and any applicant with a Klara relationship) on file; the code licence follows at G3, before the DPA is signed (design simplification cut 17);",
+  "cuts": [
+   17
+  ],
+  "note": "loc 18: code licence moves to G3; contracting chain and COI stay at G0"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "KI's archive question list sent to KI's arkivansvarig (WP19-T15).",
+  "newText": "KI's archive question list sent to KI's arkivansvarig (WP19-T15). The five bundled fact e-mails sent with reply-by dates, each question tagged so that silence never closes a Q row or settles a role, a legal basis, a contract, an approval or a fact a legal duty turns on (G0 pack §8 a and criterion 20; DBR-012).",
+  "cuts": [
+   17
+  ],
+  "note": "loc 19: five bundled fact e-mails (B26 = DBR-012)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Legal opinions are not ordered for JF sub-questions that a confirmed design-basis entry closes (`regulatory/design-basis-method.md` §3).",
+  "newText": "Legal opinions are not ordered for JF sub-questions that a confirmed design-basis entry closes (`regulatory/design-basis-method.md` §3). Design simplification cut 1 would also let KI's authorised representative record in the JF answer register, per sub-question and dated, a decision not to order an opinion for a sub-question routed to a proposed design-basis entry, a decision of the forskningshuvudman, a fact or a source that already settles it. It needs KI to accept an amendment of this criterion, G0 pack criteria 3 and 16 and the JF list §5, and is flagged, not applied (owner direction 2026-12-11); until KI accepts, opinions are ordered as stated here.",
+  "cuts": [
+   1
+  ],
+  "note": "loc 20: cut 1 flag note only (flag-not-applied)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Trace, boundary and freeze guards live. No study feature merged before G1.",
+  "newText": "Trace, boundary and freeze guards live. No study feature merged before G1 (enforced by matrix rule 7(b) on derived evidence, OD-1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 21: G1 enforced by matrix rule 7(b)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Sponsor MDR memo signed, with its claims audit (RDR-01); an MDSW conclusion means STOP.",
+  "newText": "Sponsor MDR memo signed, with its 7-point claims check on the gate documents (RDR-01 item 4); an MDSW conclusion means STOP. Claims-check SOP for other written texts the project issues adopted by the PI (DBR-025).",
+  "cuts": [
+   68
+  ],
+  "note": "loc 22: 7-point claims check and claims-check SOP (MD2 = DBR-025)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "System description v1.0 PI-approved and tagged, with every cited source verified.",
+  "newText": "System description v1.0 PI-approved and tagged, with no legal-source table and every load-bearing source it relies on verified (REQ-DOC-005; WP19-T04).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 23: system description without legal-source table"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Draft adult and youth information texts, stating the disclosure rules of RDR-10 pt 5 (WP19-T07).",
+  "newText": "Draft information text (one base text at a 15–17 reading level with an under-18 section) and privacy notice, stating the disclosure rules of RDR-10 pt 5 (WP19-T07; DBR-006, DBR-010).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 24: one base text with an under-18 section (B1 = DBR-006, B23 = DBR-010)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": ", with `ethics_approval.law_version` derived from the application-submission and approval dates (RDR-13 pt 7; documentary only)",
+  "newText": " (RDR-13 pt 7: the 2027 wording of 18 § governs every consent by design, so no law-version field is kept; DBR-019)",
+  "cuts": [
+   26
+  ],
+  "note": "loc 25: law_version removed (F2 = DBR-019); the VER sentence before it untouched"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| G2b Focus group | after its approval | Approval recorded. No participant data on the platform. Co-design log ready. |",
+  "newText": "| G2b Focus group (a PI checklist item, not a platform gate) | after its approval | Focus-group approval filed in the TMF and noted in a paper gate snapshot; no `sub_study` row and no record in `docs/gates.json`. No participant data on the platform. Co-design log ready. |",
+  "cuts": [
+   70
+  ],
+  "note": "loc 26: G2b as a PI checklist item"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "DPA, annex and hosting signed;",
+  "newText": "Q-21 code licence signed before the DPA is signed: code ownership and licence to Klara Psykiatri and the forskningshuvudman, including the post-project clause (RDR-02; moved from G0 by design simplification cut 17). DPA, annex and hosting signed;",
+  "cuts": [
+   17
+  ],
+  "note": "loc 27: code licence at G3 (adjacent brackets merged)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Adult and youth notices published, stating",
+  "newText": "The privacy notice published, stating",
+  "cuts": [
+   10
+  ],
+  "note": "loc 28: one privacy notice"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the Art. 6(3) task basis (`study.controller.gdpr_task_basis`),",
+  "newText": "the Art. 6(3) task basis (from the sub-study's controller record),",
+  "cuts": [
+   74
+  ],
+  "note": "loc 29: task basis from the controller record"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The published adult and youth information texts state the disclosure rules of RDR-10 pt 5 and,",
+  "newText": "The published information text and its under-18 section state the disclosure rules of RDR-10 pt 5 and,",
+  "cuts": [
+   10
+  ],
+  "note": "loc 30: one information text with an under-18 section"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "if RDR-21 pt 11 option (b) is chosen, the hashed-number check (WP19-T07).",
+  "newText": "in the pilot texts, the hashed-number check (WP19-T07; DBR-008).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 31: option (b) removed; hashed-number check in the pilot texts (B12 = DBR-008)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Q-17(b): a KI decision on the data of prospects who never join is recorded before the first prospect, or the notices give a criterion tied to a study milestone (as a last resort, that prospect data are kept until KI decides).",
+  "newText": "Q-17(b): a KI decision on the data of prospects who never join is recorded before the first prospect, or the notices give a criterion tied to a study milestone (as a last resort, that prospect data are kept until KI decides). KI's decision on the SMS provider's copies (RDR-18 pt 11 row 12; RDR-21 pt 8) is recorded before the first participant SMS.",
+  "cuts": [
+   43
+  ],
+  "note": "loc 32: J/L timing (applied part of cut 43)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "PITR drills on staging and prod.",
+  "newText": "PITR drills on staging and prod. (A proposed cut is held for the archive check in CHG-0001: a staging PITR drill plus a production configuration check before G3, the first real-data restore drill within 30 days after G3, and quarterly real-data drills to a scratch copy that is deleted afterwards, as draft entry A19 proposes; until KI's arkivansvarig answers, this requirement stands.)",
+  "cuts": [
+   60
+  ],
+  "note": "loc 33: hold note only (hold-archive-check); A19 named as a draft entry without a DBR number, nested brackets smoothed"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Monitoring and dead-man switch live.",
+  "newText": "Monitoring and dead-man switch live. Threat model, ZAP baseline and authenticated scan done, and the one external pen test of the pilot surface done with its high findings closed (REQ-SEC-009, REQ-SEC-010).",
+  "cuts": [
+   15
+  ],
+  "note": "loc 34: one external pen test before G3"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "WCAG audit passed at the level the föreskrifter under lag (2018:1937) require (SRC-LAW-06, EXT), built to WCAG 2.2 AA, and the statement published naming Digitaliseringsmyndigheten.",
+  "newText": "Own accessibility review (egen granskning; DBR-004) over the WP17-T04 sample of every participant route and state and every staff route × role (DBR-003), recorded and signed by a reviewer who did not build the pages and showing the pages at the level the föreskrifter under lag (2018:1937) require (SRC-LAW-06, EXT), built to WCAG 2.2 AA. The participant and staff-web accessibility statements published, each naming Digitaliseringsmyndigheten, the evaluation method and both dates (DBR-005).",
+  "cuts": [
+   28,
+   75
+  ],
+  "note": "loc 35: own review (A29 = DBR-004, A26 = DBR-003); carries cut 75's staff-web statement and two dates (A30 = DBR-005)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Safety SOP signed. MFA enrolled.",
+  "newText": "Safety SOP (the clinician handbook, REQ-SAF-009) signed. MFA enrolled.",
+  "cuts": [
+   29
+  ],
+  "note": "loc 36: safety SOP is the clinician handbook"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "OQ/UAT signed.",
+  "newText": "Validation plan signed by the PI, and the pilot UAT walked by the research coordinator and a study clinician and signed (WP18-T01).",
+  "cuts": [
+   32
+  ],
+  "note": "loc 37: validation plan and pilot UAT"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "OSL outsourcing opinion received and RDR-21 pt 3 documented.",
+  "newText": "OSL outsourcing opinion received, and the controller's olämplighetsprövning recorded, by default as a section of the signed DPIA (RDR-21 pt 3).",
+  "cuts": [
+   69
+  ],
+  "note": "loc 38: 10:2a assessment by default in the DPIA (applied part of cut 69)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A short confirmation that the pilot information, consent and youth texts do not rely on the married-minor paragraph that SFS 2026:1229 removes from 18 § (SRC-LAW-01, EXT). ",
+  "newText": "",
+  "cuts": [
+   26
+  ],
+  "note": "loc 39: married-minor confirmation deleted (the 2027 wording governs every consent, DBR-019)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Randomisation statistician's randomisation plan.",
+  "newText": "The list generator's randomisation plan (Q-11).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 40: list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "RDR-09b decision taken from pilot data (RDR-09 pt 5).",
+  "newText": "RDR-09b decision taken from pilot data (RDR-09 pt 5). F-29 build or no-build decision for rct-1.0, by the PI and the owner (REQ-SCH-018; WP09-T08).",
+  "cuts": [
+   25
+  ],
+  "note": "loc 41: F-29 migration decision at G4"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Each platform's EU ad policy recorded as dated evidence,",
+  "newText": "The interest-form choice recorded: a form only if paid ads run (Q-16; DBR-027). Each platform's EU ad policy recorded as dated evidence,",
+  "cuts": [
+   35
+  ],
+  "note": "loc 42: interest-form choice at G4"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "staging OQ, two-person activation.",
+  "newText": "randomisation OQ (REQ-RND-005), two-person activation.",
+  "cuts": [
+   32
+  ],
+  "note": "loc 43: randomisation OQ"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Pen-test highs closed.",
+  "newText": "Internal delta review of the RCT additions done, with its high findings closed (REQ-SEC-009).",
+  "cuts": [
+   15
+  ],
+  "note": "loc 44: internal delta review before G5"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Load test, time-travel/DST suite and second restore drill passed.",
+  "newText": "Soak report with its load steps (REQ-OPS-007), time-travel/DST suite (the CI simulation on the rct-1.0 tag, REQ-SCH-015) and second restore drill passed (a proposal to let the latest quarterly real-data drill meet this is held for the archive check in CHG-0001).",
+  "cuts": [
+   59,
+   33,
+   60
+  ],
+  "note": "locs 45+46+47 (overlap): cut 59 soak load steps, cut 33 CI simulation, cut 60 hold note (requirement kept)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "End-to-end staging walkthrough on the post-upgrade build",
+  "newText": "The RCT UAT (WP18-T01), walked by the research coordinator and a study clinician: an end-to-end staging walkthrough on the post-upgrade build",
+  "cuts": [
+   32
+  ],
+  "note": "loc 48: RCT UAT; 'T08' left to the existing '(WP18-T08)' at the end of the sentence to avoid a duplicated reference"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "CONSORT item-10 change log. Change-control layers per §13.",
+  "newText": "CONSORT item-10 change log (the \"Ändringar efter studiestart\" table in `CHANGELOG.md`, REQ-DOC-007). Change-control layers per §13.",
+  "cuts": [
+   27
+  ],
+  "note": "loc 49: change log is the CHANGELOG table"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Deviations assessed.",
+  "newText": "Deviations assessed. Granskning of the monthly security re-test record and of whether the security measures still meet the system's needs (REQ-SEC-010; DBR-016).",
+  "cuts": [
+   15
+  ],
+  "note": "loc 50: G6 granskning (C18 = DBR-016)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Archive points.** Under the owner direction of 2026-12-11 (Karolinska Institutet is forskningshuvudman; KI confirms at G0, Q-02), the study records are treated as KI's allmänna handlingar in KI's own archive (arkivlagen 3 and 4 §§, SRC-LAW-05; JF-07 a). Region Stockholm, the medelsförvaltare named in the application, is not their huvudman, so Region Stockholm's archive rules, a samråd with Regionarkivet and its tillstyrkan, a gallringsframställan and an informationsredovisning do not apply. KI may gallra the records only under Riksarkivet's föreskrifter or decisions, unless a lag or förordning has special gallring rules (arkivförordningen 14 §). For research records that is RA-FS 1999:1 (SRC-LAW-25): KI sets the time or frist for gallring itself, always keeps the records that hold the basic facts on the project's purpose, method and results, executes no gallring before it has tried whether records must be kept for continued scientific value in the field or another field, great value for the history of science, cultural history or personal history, or great public interest, and, when setting a frist, takes into account that records are not gallrade before the results are reported and published or otherwise made public, a reasonable time for verifying them has passed and the financial account is done (5–8 §§). KI applies these rules through its dokumenthanteringsplan v1.11, whose starting point is that a record is kept and otherwise needs a särskilt gallringsbeslut (Läsanvisningar, p. 5); research records are process 4.4 (SRC-LAW-29); KI's arkivansvarig confirms how each study record type maps to it (RDR-18 pt 11). Before KI procures or takes the system into operation, KI makes sure that the system allows records to be transferred to other systems and gallrade (arkivförordningen 19 a §), and KI's preservation strategy states the formats before operation (RA-FS 2009:1 3 kap. 2 §); the archive export shows the transfer and the formats on synthetic data before G3 (WP16-T07). A change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records the answer of KI's arkivansvarig, who decides whether KI consults Riksarkivet first (arkivförordningen 6 §: samråd bör precede a change of organisation or working methods, and ska take place in good time if activity is to be transferred to a private body; plan §13). No record is gallrad without a recorded KI decision, and until KI's arkivansvarig confirms the accepted formats, archive exports contain no JSON or Markdown.",
+  "newText": "**Archive points.** As stated in RDR-18 pt 12 (owner direction 2026-12-11: Karolinska Institutet is forskningshuvudman; KI confirms at G0, Q-02): the study records are treated as KI's allmänna handlingar in KI's own archive, and Region Stockholm's archive rules do not apply; KI gallrar only under Riksarkivet's föreskrifter or decisions (arkivförordningen 14 §; for research records RA-FS 1999:1), through its dokumenthanteringsplan v1.11 and only on a recorded KI decision; the archive export shows the transfer and the formats on synthetic data before G3 (WP16-T07); a change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records the answer of KI's arkivansvarig (§13); and until KI's arkivansvarig confirms the accepted formats, archive exports contain no JSON or Markdown.",
+  "cuts": [
+   49
+  ],
+  "note": "loc 51: ARCHIVE_POINTS copy becomes a reference to RDR-18 pt 12 keeping the operative content"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(IP allowlist + per-dispatch HMAC or path secret,",
+  "newText": "(IP allowlist + per-dispatch path reference or path secret,",
+  "cuts": [
+   52
+  ],
+  "note": "loc 52: diagram label, right of the box"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "│ single leader,  │",
+  "newText": "│ single worker,  │",
+  "cuts": [
+   23
+  ],
+  "note": "loc 53: same width"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "crisis block, (RCT) interest page;",
+  "newText": "crisis block, (RCT, if built under Q-16) interest form;",
+  "cuts": [
+   35
+  ],
+  "note": "loc 54"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Phone-HMAC key; `whendelivered` HMAC key (verify); inbound-webhook path secret;",
+  "newText": "Phone-HMAC key; inbound-webhook path secret;",
+  "cuts": [
+   52
+  ],
+  "note": "loc 55: whendelivered HMAC key gone"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Field KEK, phone-HMAC key, TOTP-secret key (under the KEK), session key, Idura client secret |",
+  "newText": "Field KEK, phone-HMAC key, TOTP-secret key (under the KEK), session key |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 56: no Idura client secret"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "outbox claim and dispatch, reconciliation, missed-window detection",
+  "newText": "outbox claim and dispatch, the periodic check that moves stale `sending` rows to `uncertain` (REQ-SCH-005), missed-window detection",
+  "cuts": [
+   24,
+   23
+  ],
+  "note": "loc 57: no history reconciliation; stale-row check (cut 23)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "daily metric, minor-status recompute, heartbeat",
+  "newText": "daily metric, heartbeat",
+  "cuts": [
+   66
+  ],
+  "note": "loc 58: minor status computed on read"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "46elks credentials, token-derivation key, `whendelivered` HMAC key, field KEK",
+  "newText": "46elks credentials, token-derivation key, field KEK",
+  "cuts": [
+   52
+  ],
+  "note": "loc 59"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| `whendelivered` HMAC key | yes (verify) | no | yes (create) | no | Per-dispatch MAC in the callback URL |\n",
+  "newText": "",
+  "cuts": [
+   52
+  ],
+  "note": "loc 60: key-custody row deleted (the outbox reference is a stored random value, not a key)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Session key, Idura client secret | no | yes | no | no | |",
+  "newText": "| Session key | no | yes | no | no | An Idura client secret joins this row only if the deferred BankID port is triggered (§7.4) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 61"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "This table shows the recommended design.",
+  "newText": "This table shows the recommended design. *Held: cut 7 (OD-4: single KEK, erasure by overwrite, one destruction register; draft entry C2) waits for the archive check in CHG-0001; this text applies until then.*",
+  "cuts": [
+   7
+  ],
+  "note": "loc 62: hold note only; C2 named as a draft entry without a DBR number, nested brackets smoothed"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "STOPP normaliser, GSM-7 counter, codebook generator, CONSORT counter",
+  "newText": "STOPP normaliser, GSM-7 counter, codebook generator (CONSORT counts: an SQL view in db/migrations)",
+  "cuts": [
+   63
+  ],
+  "note": "loc 63: tree prefix untouched"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "├─ packages/auth                 sessions, TOTP, Idura OIDC (ported), capability checks",
+  "newText": "├─ packages/auth                 sessions, TOTP, capability checks",
+  "cuts": [
+   31
+  ],
+  "note": "loc 64"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "└─ tests/e2e · tests/load · tests/time-travel",
+  "newText": "└─ tests/e2e · tests/time-travel",
+  "cuts": [
+   59
+  ],
+  "note": "loc 65"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "DB-backed hashed sessions (8 h absolute, 60 min idle; `__Host-` cookie",
+  "newText": "DB-backed hashed sessions (8 h absolute, 60 min idle, or a 15–30 min idle timeout, default 30, for sessions that hold `feedback.send`; `__Host-` cookie",
+  "cuts": [
+   56
+  ],
+  "note": "loc 66: nested bracket around 'default 30' smoothed"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "attempt limits; BankID via Idura OIDC (PKCE, nonce, JWKS via jose), ported from journalsystem (REQ-SEC-011) |",
+  "newText": "attempt limits (REQ-SEC-011). TOTP is the only staff second factor; KI's authorised representative confirms at G0 that password plus TOTP is acceptable staff MFA (recommended default: yes; G0 pack PU-02). The BankID login via Idura OIDC (PKCE, nonce, JWKS via jose) is not ported now (cut 31 of the design simplification analysis): its triggers are the JF-01 core answer 'care' or KI requiring e-legitimation for staff, and then the port (about 2–3 PD), the Idura contract and the sub-processor registration (T14) follow |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 67"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "per-person data keys wrapped by a KEK",
+  "newText": "per-person data keys wrapped by a KEK (cut 7, a single KEK, is held for the archive check in CHG-0001, as is draft entry C2)",
+  "cuts": [
+   7
+  ],
+  "note": "loc 68: hold note only; placed right after 'per-person data keys wrapped by a KEK' (unique), the clause it qualifies, rather than after 'HMAC token derivation'"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Playwright (e2e, axe), k6 or autocannon (load) |",
+  "newText": "Playwright (e2e, axe); load steps inside the soak script (no separate load tool) |",
+  "cuts": [
+   59
+  ],
+  "note": "loc 69"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "signed tags, a transitive package-count ceiling, lockfile-diff review on every PR that changes `pnpm-lock.yaml` |",
+  "newText": "signed tags, lockfile-diff review (a PR-template checkbox) on every PR that changes `pnpm-lock.yaml`; no transitive package-count ceiling and no automated framework support-matrix check (cut 62): the runtime register row is checked at G4; the DPA annex's supply-chain table lists every software source (DBR-002) |",
+  "cuts": [
+   62
+  ],
+  "note": "loc 70 (A15 = DBR-002)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| A managed EU DBaaS is evaluated at G0 (Q-26) and adopted only if it supports RDR-19's role model. |",
+  "newText": "| Self-managed VM with the ported journalsystem chain. No managed DBaaS or PaaS is evaluated (cut 58 of the design simplification analysis, owner direction 2026-12-11); KI hosting stays the ADR trigger under Q-04. |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 71"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Erasure destroys the participant's data key (crypto-shredding); what survives is listed in RDR-15's erasure-footprint table (Q-36).",
+  "newText": "Erasure destroys the participant's data key (crypto-shredding); what survives is listed in RDR-15's erasure-footprint table (Q-36). *Held: cut 7 (OD-4: single KEK, erasure by overwrite, one destruction register; draft entry C2) waits for the archive check in CHG-0001; this text applies until then.*",
+  "cuts": [
+   7
+  ],
+  "note": "loc 72: hold note only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the randomisation statistician's reconciliation against the commitment is the detective control.",
+  "newText": "the list generator's reconciliation against the commitment is the detective control.",
+  "cuts": [
+   13
+  ],
+  "note": "loc 73"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Two neutral hostnames: participant/link and staff.",
+  "newText": "Two neutral hostnames are built for the pilot: participant/link and staff. The recruitment/information host of RDR-21 pt 6 is registered at G0 and built only at G4, if Q-16 confirms paid ads or the interest form is adopted; until then the pilot's study-information page is KI's own page (RDR-21 pt 6).",
+  "cuts": [
+   37
+  ],
+  "note": "loc 74"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "'none'` (separate policy for the ALTCHA page)",
+  "newText": "'none'`",
+  "cuts": [
+   36
+  ],
+  "note": "loc 75: CSP applies to every page of both hosts"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the `whendelivered` HMAC or query strings",
+  "newText": "the `whendelivered` outbox reference or query strings",
+  "cuts": [
+   52
+  ],
+  "note": "loc 76"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Re-authentication is required before feedback sends and exports.",
+  "newText": "Re-authentication is required before exports (REQ-DAT-001). Feedback sends need no per-send re-authentication: a session that holds `feedback.send` has a shorter idle timeout, set in configuration between 15 and 30 minutes (default 30), instead (REQ-SEC-011).",
+  "cuts": [
+   56
+  ],
+  "note": "loc 77"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "ALTCHA (self-hosted proof-of-work with an accessible fallback) on the RCT interest page only.",
+  "newText": "No challenge script (no ALTCHA or other proof-of-work), so every page works without JavaScript. If the RCT interest form is built (WP08-T07), it relies on the controls of REQ-ENR-002 (honeypot, minimum fill time, rate limit, +46 7x only, phone-hash dedupe). The CHG that builds it adds a count of rejected submissions to the weekly deviation review (REQ-OPS-012), and a challenge is reconsidered only through a CHG if junk exceeds what staff can handle.",
+  "cuts": [
+   36
+  ],
+  "note": "loc 78"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| staging | UAT, OQ, time-travel runs, focus-group static prototypes, pen test | Synthetic + staff test phones | Same image tag and configuration as prod; the only place a fake-clock offset is honoured |",
+  "newText": "| staging | UAT on backdated synthetic seeds (`studyctl seed`) with one smoke run across a DST date, OQ, focus-group static prototypes, pen test | Synthetic + staff test phones | Same image tag and configuration as prod; no clock offset anywhere (the time-travel run is a CI simulation in the built image, REQ-SCH-015) |",
+  "cuts": [
+   33
+  ],
+  "note": "loc 79"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "pilot participants are kept out of the RCT by self-declaration or a one-bit query answered by the pilot instance (RDR-21 pt 11, Q-02)",
+  "newText": "pilot participants are kept out of the RCT by self-declaration in the RCT screening call, with no data transfer (RDR-21 pt 11, Q-02; DBR-007)",
+  "cuts": [
+   14
+  ],
+  "note": "loc 80 (B8 = DBR-007)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Idura | BankID for staff (and optionally participants) | Register as a sub-processor before use; TOTP fallback |",
+  "newText": "| Idura | Not used. Only if triggered: BankID login for staff (§7.4), or BankID at consent if the ethics decision demands it (RDR-12 pt 6) | Not a sub-processor unless triggered; registered as one before any use (T14) |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 81"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| External uptime / dead-man monitor (EU) | Heartbeats | Counts and timestamps only, no personal data |",
+  "newText": "| External uptime / dead-man monitor (EU) | Heartbeats; push of `dispatch_alarm` and missed heartbeats to two named staff phones (no evening on-call, Q-23) | Counts and timestamps only, no participant data; it holds the two staff phone numbers (staff contact data only), so it is named with the sub-processors (Q-04) before it receives them, at G3 at the latest; independent of the study VM and of 46elks |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 82"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "which web-staff creates when the prospect is recorded and which carries over to the participant (participant-side writes per the key-custody ADR, WP02-T10).",
+  "newText": "which web-staff creates when the prospect is recorded and which carries over to the participant (participant-side writes per the key-custody ADR, WP02-T10). Cut 7 (a single KEK and overwrite erasure; draft entry C2) is held for the archive check in CHG-0001 and is decided in the key-custody ADR (WP02-T10).",
+  "cuts": [
+   7
+  ],
+  "note": "loc 83: hold note only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`controller` (study, legal_entity, role forskningshuvudman/controller/joint_controller, gdpr_task_basis (the Art. 6(3) provision this controller relies on; for KI, högskolelagen 1 kap. 2 § första stycket 2), reglemente_ref and art26_ref (nullable: reglemente_ref only for a Region controller, art26_ref only under an Art. 26 arrangement; REQ-CON-006); one row per controller).",
+  "newText": "(No `controller` table: one controller record per sub-study is held in the release configuration, with the controller name and role and the display texts of both bases, the ethics approval and the controller's Art. 6(3) provision, for KI högskolelagen 1 kap. 2 § första stycket 2, for notices and archive metadata; REQ-CON-006.)",
+  "cuts": [
+   74
+  ],
+  "note": "loc 84"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`sub_study` (kind focus_group/pilot/rct,",
+  "newText": "`sub_study` (kind pilot/rct (the focus group puts no data on the platform and has no row),",
+  "cuts": [
+   70
+  ],
+  "note": "loc 85"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "final_on (laga kraft), research_started_on",
+  "newText": "research_started_on",
+  "cuts": [
+   26
+  ],
+  "note": "loc 86: laga-kraft date removed (F5)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "law_version (derived from the application-submission and approval dates under the SFS 2026:1229 transitional rule; documentary only), ",
+  "newText": "",
+  "cuts": [
+   26
+  ],
+  "note": "loc 87: law_version removed (F2)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "mdr_memo_sha256, minor_consent_rule, entered_by",
+  "newText": "mdr_memo_sha256, entered_by",
+  "cuts": [
+   26
+  ],
+  "note": "loc 88: minors' rule removed (F1)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "dob_enc, birth_year_hash (salted), works_in_retail,",
+  "newText": "dob_enc, birth_year_hash (salted; RCT only, derived from dob_enc when REQ-ASM-009 is activated in rct-1.0, never written in the pilot unless Q-12(2) adds T2–T4), works_in_retail,",
+  "cuts": [
+   39
+  ],
+  "note": "loc 89"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`phone_block` (per Q-36(b)).",
+  "newText": "`phone_block` (per Q-36(b)). (Cut 72 would drop this side table; held for the archive check in CHG-0001 and for KI's decision on Q-36 (b).)",
+  "cuts": [
+   72
+  ],
+  "note": "loc 90: hold note only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`art13_notice` (Art. 13 notice log)",
+  "newText": "No separate notice table: the Art. 13 notice version, time and staff member are columns on `prospect` (first-recording notice) and on `consent.oral_information` (full notice), mapped as one column group to RDR-18 pt 11 row 5.",
+  "cuts": [
+   74
+  ],
+  "note": "loc 91: written as a sentence (not a parenthesis) because it follows the cut-72 parenthetical hold note"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "scope, `scope_kind` (required/optional), granted,",
+  "newText": "scope (from the fixed release list: `participation`, required; `interview`, optional; DBR-022), granted,",
+  "cuts": [
+   65
+  ],
+  "note": "loc 92 (F6 = DBR-022)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "status per §8.4, lease_until, attempt,",
+  "newText": "status per §8.4, sending_at (set by the step-A claim; read by the stale-row check), attempt,",
+  "cuts": [
+   23
+  ],
+  "note": "loc 93: lease column replaced"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`inbound_message` (provider_message_id UNIQUE, phone_hmac, received_at, matched_participants[]). `inbound_body` (inbound_message, participant, body_enc; one copy per matched participant)",
+  "newText": "`inbound_message` (provider_message_id UNIQUE, null only when a callback carried no id, which raises an ops alarm; phone_hmac, received_at, matched_participant (nullable)). `inbound_body` (inbound_message, participant, body_enc; one copy)",
+  "cuts": [
+   51
+  ],
+  "note": "loc 94"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`dsr` (kind, received_at, forwarded_at, decision_ref, gallring_ref, erasure_ground, exception_relied_on, impairment_reason_code, executed_at).",
+  "newText": "`dsr` (kind, received_at, forwarded_at, decision_ref, gallring_ref, erasure_ground, exception_relied_on, impairment_reason_code, executed_at). (Cut 22 would drop `wdr.dsr`; held for the archive check in CHG-0001.)",
+  "cuts": [
+   22
+  ],
+  "note": "loc 95: hold note only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`deviation_assessment` (append-only).",
+  "newText": "`deviation_assessment` (append-only). (Proposed cut 57, which would drop it for the TMF deviation log, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   57
+  ],
+  "note": "loc 96: hold note only (oldText is the unique tail of the location anchor)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`stopp:<inbound_id>`",
+  "newText": "`stopp:<withdrawal_id>` (one confirmation per withdrawal, even if a message without a provider id is stored twice)",
+  "cuts": [
+   51
+  ],
+  "note": "loc 97"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The PI's classification (major/minor) is an append-only `ops.deviation_assessment` row.",
+  "newText": "The PI's classification (major/minor) is an append-only `ops.deviation_assessment` row. (Proposed cut 57, which keeps the PI's classification in the TMF deviation log instead, is held for the archive check in CHG-0001.)",
+  "cuts": [
+   57
+  ],
+  "note": "loc 98: hold note only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`fb.feedback_message.compose_key` UNIQUE | REQ-SCH-004, REQ-ASM-003, REQ-FBK-001 |",
+  "newText": "`fb.feedback_message.compose_key` UNIQUE; `identity.participant.phone_hmac` UNIQUE for non-withdrawn participants (partial index) | REQ-SCH-004, REQ-ASM-003, REQ-FBK-001, REQ-WDR-009 |",
+  "cuts": [
+   50
+  ],
+  "note": "loc 99"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| I-10 | No outbox row is claimed or sent for a withdrawn or paused participant (claim and dispatch step B re-check under lock) |",
+  "newText": "| I-10 | No provider call is made for a withdrawn or paused participant (dispatch step B re-checks the full REQ-SCH-007 set and consent under FOR UPDATE, serialised with withdrawal) |",
+  "cuts": [
+   23
+  ],
+  "note": "loc 100: REQ column unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "States: `scheduled` → `claimed` → `sending` → `accepted`",
+  "newText": "States: `scheduled` → `sending` → `accepted`",
+  "cuts": [
+   23
+  ],
+  "note": "loc 101"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- The worker claims due `scheduled` rows (SKIP LOCKED, lease) → `claimed`.",
+  "newText": "- Step A: the worker claims a due `scheduled` row by a conditional update to `sending` that records `sending_at` (`… WHERE status = 'scheduled'`), so a row is claimed at most once. A session advisory lock refuses a second worker at start.",
+  "cuts": [
+   23
+  ],
+  "note": "loc 102"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Step A commits `claimed` → `sending`. Step B, in a new transaction, locks the row `FOR UPDATE` and re-checks withdrawal, pause, phase and status.",
+  "newText": "- Step B, in a new transaction, locks the row `FOR UPDATE` and re-checks the full REQ-SCH-007 set (phase, withdrawal, pause, scope, sub-study status) and consent.",
+  "cuts": [
+   23
+  ],
+  "note": "loc 103: rest of the bullet unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- An expired lease on a `sending` row moves it to `uncertain`, never back to claimable.",
+  "newText": "- The periodic job moves a `sending` row older than the stale limit (set above the provider-call timeout, measured from `sending_at`) to `uncertain`, never back to claimable.",
+  "cuts": [
+   23
+  ],
+  "note": "loc 104"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Reconciliation resolves `uncertain` in this order: delivery report by dispatch id → provider history by recipient and window → operator queue.",
+  "newText": "- A late delivery report matched through the outbox reference in the `whendelivered` path resolves an `uncertain` row. Otherwise the row goes on the operator's list, and the operator checks the 46elks dashboard within the account-history period and records the outcome (REQ-SCH-017). There is no history client.",
+  "cuts": [
+   24
+  ],
+  "note": "loc 105: next sentence (at most one resend) unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Withdrawal (and pause, within its scope) moves `scheduled` and `claimed` rows to `cancelled`.",
+  "newText": "- Withdrawal (and pause, within its scope) moves `scheduled` rows to `cancelled`.",
+  "cuts": [
+   23
+  ],
+  "note": "loc 106"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and log the short Art. 13 notice given at first contact.",
+  "newText": "and record the short Art. 13 notice given at first contact on the prospect row.",
+  "cuts": [
+   74
+  ],
+  "note": "loc 107"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "If it comes up, the clinician acts outside the platform per the safety SOP",
+  "newText": "If it comes up, the caller acts outside the platform per the clinician handbook (directs the person to 112, 1177 or akutpsykiatri and, where possible, hands over by phone to the on-duty study clinician)",
+  "cuts": [
+   29
+  ],
+  "note": "loc 108"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Adds the static interest page (channel code as a path segment from a fixed list; no SMS, no third parties, abuse controls).",
+  "newText": "Adds a static study information page and, only if paid ads run (Q-16; DBR-027), the interest form (channel code as a path segment from a fixed list; no SMS, no third parties, abuse controls); otherwise prospects self-refer by SMS or phone, as in the pilot.",
+  "cuts": [
+   35
+  ],
+  "note": "loc 109"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The page shows the approved texts (adult or youth) and their hashes.",
+  "newText": "The page shows the approved information text (one base text with its under-18 section) and the linked privacy notice, with their hashes (DBR-006).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 110"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Each scope is `required` or `optional` and has its own tick, then \"Jag samtycker\".",
+  "newText": "Two fixed scopes, participation (required) and the qualitative interview (optional), each with its own tick, then \"Jag samtycker\" (DBR-022).",
+  "cuts": [
+   65
+  ],
+  "note": "loc 111"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A bare sum is shown to the reviewer only if the protocol has a cut-off and the PI wants it shown (RDR-08, Q-07).",
+  "newText": "A bare sum is shown to the reviewer only if the protocol has a cut-off and the PI wants it shown (RDR-08, Q-07). The recommended default for ISI-only cut-offs is no displayed sum, with a hand sum and an independent second hand sum (Q-07).",
+  "cuts": [
+   38
+  ],
+  "note": "loc 112: default stated (apply-partly)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The allocation notice is queued inside the send window and carries the send-time link (RDR-14, RDR-03).",
+  "newText": "The allocation notice is queued inside the send window (RDR-14, RDR-03).",
+  "cuts": [
+   76
+  ],
+  "note": "loc 113"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The participant may choose a send time (15-minute steps within the window) through the allocation-notice link; until then, the ProtocolConfig default applies.",
+  "newText": "Staff record the send time the participant chooses (15-minute steps within the window) on the participant record, asking by phone or at eligibility confirmation, and change it when the participant asks. Until a time is recorded, the ProtocolConfig default applies.",
+  "cuts": [
+   76
+  ],
+  "note": "loc 114"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The composer shows one block per submission or inbound message since the last feedback, with raw values only and no counts or grids.",
+  "newText": "The composer shows one block per submission or inbound message since the last feedback, with raw values only and no counts or grids. Phrases are copied by hand from the release's frozen phrase bank; there is no insertion feature. Once intended-purpose-statement §3 covers it, the composer also lists the participant's earlier feedback as raw text, newest first.",
+  "cuts": [
+   55
+  ],
+  "note": "loc 115"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Every inbound SMS, STOPP included, is stored once (deduplicated by the provider's message id), encrypted per matched participant, and matched to all participants with that phone hash.",
+  "newText": "Every inbound SMS, STOPP included, is stored once (deduplicated by the provider's message id), encrypted, and matched to one participant: the single non-withdrawn holder of that phone hash, otherwise the most recently withdrawn one.",
+  "cuts": [
+   51
+  ],
+  "note": "loc 116"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Review items for every questionnaire, inbound message, withdrawal note and checklist week.",
+  "newText": "Review items for every questionnaire, inbound message and withdrawal note; daily checklist entries are reviewed in the composer at each feedback slot, and a missed slot is a system-detected deviation.",
+  "cuts": [
+   54
+  ],
+  "note": "loc 117"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and confirm the number before each follow-up window.",
+  "newText": "and confirm the number as REQ-ASM-006 sets out (pilot: before T1; RCT: the control fixed in rct-1.0, and before T1 unless KI's authorised representative decides otherwise).",
+  "cuts": [
+   9
+  ],
+  "note": "loc 118"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A multi-match STOPP pauses every matched participant until a staff call.",
+  "newText": "STOPP is matched against non-withdrawn participants, at most one per number (a partial UNIQUE index). A defensive pause covers any multi-match until a staff call.",
+  "cuts": [
+   50
+  ],
+  "note": "loc 119"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Frozen arm-specific text with the send-time link, inside the send window",
+  "newText": "Frozen arm-specific text, inside the send window",
+  "cuts": [
+   76
+  ],
+  "note": "loc 120"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| `dispatch_alarm` | Due rows unclaimed > 10 min; the 21:45 send audit; a missing heartbeat; if the owner adopts it, a daily undelivered rate above a set threshold |",
+  "newText": "| `dispatch_alarm` | Due rows still `scheduled` > 10 min after `due_at`; a missing heartbeat; any `failed` row, or a daily undelivered share above a pre-set threshold (this also covers provider blocking and an empty 46elks balance). Pushed, with the dead-man switch, to two named staff phones through the external EU monitor, which is independent of the study VM and of 46elks; there is no 21:45 send audit and no evening on-call (Q-23) |",
+  "cuts": [
+   3,
+   23
+  ],
+  "note": "locs 121+122 (overlap): cut 3 trigger cell carrying cut 23's 'still scheduled > 10 min after due_at'; remaining cells unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Idura OIDC with PKCE, nonce, JWKS | `packages/auth` (staff login; optional participant consent) |",
+  "newText": "| Idura OIDC with PKCE, nonce, JWKS | Deferred (cut 31): ported into `packages/auth` only if the BankID trigger of §7.4 fires, or for consent under RDR-12 pt 6 |",
+  "cuts": [
+   31
+  ],
+  "note": "loc 123"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "document formats of the IUD, the AI memo (MDCG walk), `adhd-parent-material-design.md` (per-item boundary tests), DPIA and Art. 30.",
+  "newText": "document formats of the IUD, the AI memo (MDCG walk) and `adhd-parent-material-design.md` (per-item boundary tests); the DPIA and Art. 30 texts as input to KI's DPIA template and registeranmälan, not as formats (WP19-T06, T07; design simplification cut 4).",
+  "cuts": [
+   4
+  ],
+  "note": "loc 124: applied part of cut 4"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "; daily minor recompute (concept of `scripts/recompute-isminor.ts`) in the worker.",
+  "newText": "; \"under 18 today\" is computed on read in web-staff (RDR-13 pt 6; `scripts/recompute-isminor.ts` is not used).",
+  "cuts": [
+   66
+  ],
+  "note": "loc 125"
+ }
+]

@@ -1,0 +1,465 @@
+[
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "New rows start as `planned`.",
+  "newText": "New rows get the Status cell `—`; their status is derived (§1).",
+  "cuts": [
+   12
+  ],
+  "note": "§4 intro: new rows get Status `—`; status is derived (loc 0)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "covers the protocol version and information texts in use.",
+  "newText": "covers the protocol version and information texts in use. Under an original approval with no research consent yet, it shall also refuse them once today (Europe/Stockholm) is past the decision date plus two years (EPL 6 §, counted from the decision date; DBR-021).",
+  "cuts": [
+   26
+  ],
+  "note": "REQ-GOV-001: two-year lapse refusal, F5 back-citation (loc 1)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "the decision date, the date the decision became final (laga kraft) and the research start date; the approval conditions (villkor), shown to staff on the sub-study page; the law version, derived from the application-submission and approval dates under the SFS 2026:1229 transitional rule (documentary only: no consent logic branches on it);",
+  "newText": "the decision date and the research start date (no laga-kraft date: the lapse counts from the decision date, DBR-021); the approval conditions (villkor), shown to staff on the sub-study page (no law-version field: the 2027 wording of 18 § governs every consent, DBR-019);",
+  "cuts": [
+   26
+  ],
+  "note": "REQ-GOV-003: no laga-kraft date (F5), no law-version field (F2) (loc 2)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "SHA-256 of the signed sponsor MDR memo; and the minors' consent rule.",
+  "newText": "and SHA-256 of the signed sponsor MDR memo. There is no minors' consent rule (no guardian path; DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "REQ-GOV-003: minors' consent rule dropped, F1 back-citation (loc 3)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and the final memo with its claims audit before G2.",
+  "newText": "and the final memo with its claims check (RDR-01 item 4; DBR-025) before G2.",
+  "cuts": [
+   68
+  ],
+  "note": "REQ-GOV-007: claims check, MD2 back-citation (loc 4)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "`docs/regulatory/rdr-01-status.json` records the state.",
+  "newText": "The memo follows the RDR-01 outline of about 4–6 pages, whose T-10 line records how the application's p.2 categories were chosen (DBR-024). `docs/regulatory/rdr-01-status.json` records the state.",
+  "cuts": [
+   20
+  ],
+  "note": "REQ-GOV-007: 4–6 page outline, MD1 back-citation (loc 5)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": ", and refuses `implemented` on REQs in the areas RDR-01 lists unless it says `preliminary-not-MDSW` or `final-not-MDSW`.",
+  "newText": ". Unless `rdr-01-status.json` says `preliminary-not-MDSW` or `final-not-MDSW`, REQs in the areas RDR-01 lists derive to `in-progress` at most, and CI fails when a test outside the WP00 guard set carries the ID of such a REQ whose primary WP is not WP00 (matrix rule 7; OD-1).",
+  "cuts": [
+   12
+  ],
+  "note": "REQ-GOV-007: derived-status form of the RDR-01 gate (loc 6)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| SRC-LAW-08, SRC-LAW-09 / RC-13, RC-27 | RDR-01 | WP19 |",
+  "newText": "| SRC-LAW-08 / RC-13, RC-27 | RDR-01 | WP19 |",
+  "cuts": [
+   21
+  ],
+  "note": "REQ-GOV-007 Sources cell: SRC-LAW-09 dropped (loc 7)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and a fake-clock offset shall be refused at startup in production.",
+  "newText": "and no image contains a fake-clock offset path (the time-travel run injects the Clock in CI, REQ-SCH-015; a test asserts that no clock-offset setting is read).",
+  "cuts": [
+   33
+  ],
+  "note": "REQ-GOV-008: no clock-offset path in any image (loc 8)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "an argument per MDR Art. 2(1) indent and the honest limit stated.",
+  "newText": "an argument per MDR Art. 2(1) indent and the honest limit stated. Its row F-14 shall be worded for a static study information page and an optional RCT interest form (DBR-027).",
+  "cuts": [
+   35
+  ],
+  "note": "REQ-GOV-009: F-14 wording, MD8 back-citation (loc 9)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "SubStudy (focus_group, pilot, rct)",
+  "newText": "SubStudy (pilot, rct; the focus group is held outside the platform and has no sub-study record)",
+  "cuts": [
+   70
+  ],
+  "note": "REQ-STU-001: no focus-group sub-study (loc 10)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "`randomisation_statistician` (unblinded; no analysis role)",
+  "newText": "`list_generator` (unblinded; no enrolment, eligibility, feedback, follow-up or analysis role)",
+  "cuts": [
+   13
+  ],
+  "note": "REQ-STU-003: role renamed list_generator (loc 11)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "`monitor` and `operator`.",
+  "newText": "and `operator`. A read-only `monitor` role is added only if a monitoring plan names a monitor, by a CHG with its capability-matrix row and test row; the PI answers at G0 whether KI's routines require GCP (ICH E6(R3)) or a monitor (recommended default: no).",
+  "cuts": [
+   75
+  ],
+  "note": "REQ-STU-003: monitor role deferred; H25 question at G0 (loc 12)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-ENR-002 | The RCT interest page shall be static,",
+  "newText": "| REQ-ENR-002 | An RCT interest form is built only if the PI, before the RCT application is filed (2027-11-01), chooses one because paid ads run (Q-16; DBR-027). The form shall be static,",
+  "cuts": [
+   35
+  ],
+  "note": "REQ-ENR-002: form conditional on paid ads, MD8 back-citation (loc 13)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "+46 7x only, phone-hash dedupe).",
+  "newText": "+46 7x only, phone-hash dedupe). If no paid ads run, no form is built: a static study information page directs prospects to contact the study by SMS or phone (self-referral, as in the pilot), and this row is withdrawn.",
+  "cuts": [
+   35
+  ],
+  "note": "REQ-ENR-002: static page fallback, row withdrawn (loc 14)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and that the Art. 13 notice was given.",
+  "newText": "and the Art. 13 notice given (notice version and time, as columns on the record).",
+  "cuts": [
+   74
+  ],
+  "note": "REQ-ENR-004: notice columns on the oral-information record (loc 15)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "otherwise self-declaration in the RCT call or a one-bit query answered by the pilot instance, with no shared hash list.",
+  "newText": "otherwise self-declaration in the RCT screening call, with no data transfer between instances (DBR-007). On the shared instance the pilot information and consent text mentions the check (DBR-008). The RCT screening call asks about pilot participation in either case.",
+  "cuts": [
+   14
+  ],
+  "note": "REQ-ENR-006: self-declaration only, no one-bit query; B8, B12 back-citations (loc 16)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The Art. 13 notice given at first recording shall be logged.",
+  "newText": "The Art. 13 notice given at first recording shall be recorded as columns on the prospect row (notice version, time, staff member); there is no separate notice table.",
+  "cuts": [
+   74
+  ],
+  "note": "REQ-ENR-007: notice columns on the prospect row (loc 17)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "with an adult and a youth variant, each as a layered summary plus full text.",
+  "newText": "as one base information text at a 15–17 reading level, used for all ages and presented to EPM as the age-adapted 15–17 text, with a short under-18 section (own consent after the maturity assessment; guardians are not contacted; the staff's duty to report concern for a child) and one linked privacy-notice page whose version is hashed at consent (DBR-006). A separate youth text, if EPM asks for one, is a content variant that needs no code change, and a layered summary is added only if the PI chooses one. The notice template carries the four clauses of DBR-010, checked by a template element test.",
+  "cuts": [
+   10
+  ],
+  "note": "REQ-CON-001: one base text, B1 and B23 back-citations (loc 18)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| SRC-LAW-01 16 §, SRC-GUIDE-06 4a-iii / RC-15 |",
+  "newText": "On the shared instance the pilot information and consent text also carries the hashed-number sentence of DBR-008. | SRC-LAW-01 16 §, SRC-GUIDE-06 4a-iii / RC-15 |",
+  "cuts": [
+   14
+  ],
+  "note": "REQ-CON-001: B12 back-citation at the end of the Requirement cell, after cut 10's text (loc 19)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Each scope is classified `required` or `optional` in the approved text configuration and has its own tick plus an affirmative act;",
+  "newText": "The scopes are fixed in the release configuration: participation (required; it covers the programme SMS, the checklist, the questionnaires and follow-up to 12 months) and the qualitative interview (optional), each with its own tick, then one affirmative \"Jag samtycker\" (DBR-022);",
+  "cuts": [
+   65
+  ],
+  "note": "REQ-CON-002: two fixed scopes, F6 back-citation; 'Refusals are recorded.' kept (loc 20)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "It shall be refused for a phone hash already held by a non-withdrawn participant (one number per participant).",
+  "newText": "It shall be refused for a phone hash already held by a non-withdrawn participant (one number per participant). A partial UNIQUE index on `identity.participant.phone_hmac` enforces it in the database, also on a phone change (REQ-WDR-009). The pilot information and consent text mentions this check together with the RCT exclusion lookup (DBR-008).",
+  "cuts": [
+   50,
+   14
+  ],
+  "note": "REQ-CON-003: partial UNIQUE index (cut 50, loc 21), then B12 back-citation (cut 14, loc 22); one edit for the overlap"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "take over the data key created when the prospect was recorded.",
+  "newText": "take over the data key created when the prospect was recorded. (Cut 7, a single KEK with no per-person key, is held for the archive check in CHG-0001, with its draft entry C2.)",
+  "cuts": [
+   7
+  ],
+  "note": "REQ-CON-004: hold note only; C2 not filed (loc 23)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and each controller shall have its own `study.controller` row recording its role, the Art. 6(3) national provision it relies on (SRC-LAW-20 for KI; SRC-LAW-21 only for a Region controller; EXT),",
+  "newText": "and each sub-study shall have one controller record in the release configuration naming the controller (KI) and its role, with the display texts of both bases, the ethics approval and the controller's Art. 6(3) provision (SRC-LAW-20 for KI; SRC-LAW-21 only for a Region controller; EXT), used in the notices and in the archive metadata.",
+  "cuts": [
+   74
+  ],
+  "note": "REQ-CON-006: one controller record in the release configuration (loc 24)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "its reglemente reference (SRC-LAW-28; nullable, required only for a Region controller) and its Art. 26 arrangement reference (`art26_ref`; SRC-LAW-02 Art. 26, EXT; nullable when there is no joint controller); a test proves that every controller of a sub-study has such a row.",
+  "newText": "The legal provisions themselves are kept in KI's Art. 30 record (registeranmälan) and the DPIA, not as columns; text on an Art. 26 arrangement (SRC-LAW-02 Art. 26, EXT) is added only if one exists, and a reglemente reference (SRC-LAW-28) only for a Region controller. A consent-wording test proves that ticks are never consent to processing.",
+  "cuts": [
+   74
+  ],
+  "note": "REQ-CON-006: legal-reference columns and their test dropped; consent-wording test kept (loc 25)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A person assessed as not mature shall be excluded, unless the approval's minors' rule is `guardian_path`.",
+  "newText": "A person assessed as not mature shall be excluded; there is no guardian path (DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "REQ-CON-008: no guardian path, F1 back-citation (loc 26)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-CON-009 | Minor status shall be recomputed daily from date of birth. |",
+  "newText": "| REQ-CON-009 | Web-staff shall compute \"under 18 today\" on read from the encrypted date of birth with the injected Europe/Stockholm clock, and show an \"under 18\" marker on the participant page, on the review-item detail and in the feedback-composer header, never in the queue list. No worker job recomputes minor status, and the worker does not read the date of birth for it. Turning 18 triggers no action (DBR-020). |",
+  "cuts": [
+   66
+  ],
+  "note": "REQ-CON-009: on-read computation, F4 back-citation; other cells unchanged (loc 27)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "If the PI decides no sum is needed, this row is withdrawn.",
+  "newText": "If the PI decides no sum is needed, this row is withdrawn. Recommended default (Q-07): with ISI-only cut-offs no sum is displayed; a hand sum and an independent second hand sum by another delegated person precede the recorded decision (enrolment SOP, WP19-T10).",
+  "cuts": [
+   38
+  ],
+  "note": "REQ-ELG-002: H6 recommended default (loc 28)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "for the randomisation statistician (never the trial statistician), monthly and at each lock,",
+  "newText": "for the list generator (or, if KTA supplied the list, the research-group member the PI names; never the trial statistician), at fixed event points (after the first ≈20 RCT allocations; after any deploy or CHG during enrolment that touches allocation, eligibility or strata; at ≈80 allocations; at the T1 and final locks),",
+  "cuts": [
+   13,
+   6
+  ],
+  "note": "REQ-RND-006: list generator (cut 13, loc 29) and event-point cadence (cut 6, loc 30); one edit for the overlap"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Due outbox rows shall be claimed atomically (SKIP LOCKED with a lease). Leader-only jobs hold the leader lock on a dedicated connection outside the pool (or take `pg_try_advisory_xact_lock` inside each job transaction), and correctness never depends on leadership.",
+  "newText": "Due outbox rows shall be claimed by a conditional update that moves a row from `scheduled` to `sending` and records `sending_at` (`UPDATE … SET status = 'sending', sending_at = now() WHERE id = $1 AND status = 'scheduled' RETURNING`). A row is thus claimed at most once, with no separate claim state, lease or leader lock. One worker runs: it takes a session advisory lock at start and refuses to start if another worker holds it. Correctness never depends on that lock.",
+  "cuts": [
+   23
+  ],
+  "note": "REQ-SCH-004: conditional-update claim, one worker (loc 31)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "re-checks withdrawal, pause, phase and status, and only then calls the provider. A timeout or 5xx, or an expired lease on a `sending` row, makes the row `uncertain` plus a deviation; it is never claimable again.",
+  "newText": "re-checks the full REQ-SCH-007 set and consent, and only then calls the provider. A timeout or 5xx makes the row `uncertain` plus a deviation. So does a `sending` row older than the stale limit, which is set above the provider-call timeout, measured from `sending_at` and checked by the periodic job. An `uncertain` row is never claimable again.",
+  "cuts": [
+   23
+  ],
+  "note": "REQ-SCH-005: stale `sending` limit instead of a lease (loc 32)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Before every send, the dispatcher shall re-check phase, withdrawal, scope and sub-study status.",
+  "newText": "Before every send, dispatch step B shall re-check phase, withdrawal, pause, scope, sub-study status and consent, under FOR UPDATE and serialised with withdrawal (I-10). A failed re-check cancels the row with no provider call. A test shows that suspending the sub-study stops the next due row.",
+  "cuts": [
+   23
+  ],
+  "note": "REQ-SCH-007: full re-check set in step B (loc 33)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SCH-010 | When a participant changes their send time, pending rows shall be rewritten from the next local day, with an audit row. |",
+  "newText": "| REQ-SCH-010 | Staff shall record the send time the participant chooses (15-minute steps within the send window) on the participant record, asking by phone or at eligibility confirmation, and change it when the participant asks. A change rewrites pending rows from the next local day, with an audit row. Until a time is recorded, the ProtocolConfig default applies. There is no participant send-time page unless co-design asks for one (Q-14), which would be a Kritisk-Studie change. |",
+  "cuts": [
+   76
+  ],
+  "note": "REQ-SCH-010: staff-recorded send time (loc 34)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SCH-012 | A daily due/sent/delivered/missed metric and a dead-man alarm (due rows unclaimed for more than 10 minutes) shall exist. |",
+  "newText": "| REQ-SCH-012 | A daily due/sent/delivered/missed metric and a dead-man alarm (due rows still `scheduled` more than 10 minutes after `due_at`) shall exist, with one count-only failure alarm (any `failed` row, or a daily undelivered share above a pre-set threshold). The alarms are pushed to two named staff phones through an external monitor independent of the study VM and of 46elks; there is no evening on-call. |",
+  "cuts": [
+   3,
+   23
+  ],
+  "note": "REQ-SCH-012: failure alarm and push to two staff phones (cut 3, loc 35), dead-man wording (cut 23, loc 36); one edit for the overlap"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Delivery-report callbacks shall authenticate by the 46elks IP allowlist (trusted last proxy hop) plus a per-dispatch HMAC carried in the `whendelivered` URL. Inbound-SMS callbacks shall authenticate by the IP allowlist plus a static path secret configured on the number.",
+  "newText": "Delivery-report callbacks shall authenticate by the 46elks IP allowlist (trusted last proxy hop, `ELKS_TRUSTED_IPS`) plus a random per-dispatch outbox reference (UUID) in the `whendelivered` path. A report is accepted only if its body `id` equals the stored `provider_message_id`; for an `uncertain` row, the reported id and status are recorded (REQ-SCH-017). Inbound-SMS callbacks shall authenticate by the IP allowlist plus a static secret path segment configured on the number, and are rejected if `to` is not the study number. Both return an empty 200 and never reply inline. Callbacks carry no HMAC key.",
+  "cuts": [
+   52
+  ],
+  "note": "REQ-SCH-013: no HMAC; outbox reference and id match (loc 37)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SCH-014 | SMS sending shall go through an adapter interface, with a fake for tests and a switchable second provider. |",
+  "newText": "| REQ-SCH-014 | SMS sending shall go through a provider-neutral adapter interface, with a fake for tests and one live adapter. No second provider is vetted, contracted or integrated in advance; a switch on a trigger of RDR-21 pt 2 is a Kritisk-Studie change with the archive check. |",
+  "cuts": [
+   53
+  ],
+  "note": "REQ-SCH-014: one live adapter, no second provider in advance (loc 38)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SCH-015 | Before G5, a staging time-travel run of the full journey for at least 160 synthetic participants shall pass with no out-of-window send and every planned SMS sent exactly once. |",
+  "newText": "| REQ-SCH-015 | Before G5, and again on every release tag, a time-travel simulation of the full 400-day journey for at least 160 synthetic participants shall pass with no out-of-window send and every planned SMS sent exactly once. It runs in CI inside the built worker image of the tag, against postgres:18 pinned by digest, with the injected Clock and the fake provider. No image contains a clock-offset path. |",
+  "cuts": [
+   33
+  ],
+  "note": "REQ-SCH-015: CI time-travel simulation on every tag; Verification unchanged (loc 39)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Uncertain sends shall be reconciled in order: delivery report by dispatch id → provider history by recipient and window → operator queue. At most one resend inside the window, and only when non-acceptance is positively established. Attempts are rows in `sched.send_attempt` with UNIQUE (outbox, attempt) and CHECK (attempt ≤ 2); a two-leader test proves no duplicate provider call.",
+  "newText": "Uncertain sends shall be resolved without a history client or an automated resend. A late delivery report matched through the outbox reference in the `whendelivered` path resolves the row (REQ-SCH-013). Otherwise the row stays `uncertain`, with an `uncertain_send` deviation on the operator's list. The operator checks the 46elks dashboard for it within the account-history period of RDR-21 pt 8 and records the outcome with an audited `studyctl` command. A manual resend is allowed at most once, only if the dashboard shows no message and `valid_until` has not passed. It goes through the dispatch path as a row in `sched.send_attempt` with UNIQUE (outbox, attempt) and CHECK (attempt ≤ 2). If the history is off or the period has passed, the row stays a recorded deviation. If 46elks offers an idempotency key (letter A question 5 a), the adapter uses it.",
+  "cuts": [
+   24
+  ],
+  "note": "REQ-SCH-017: operator dashboard check, no history client; two-leader test goes with cut 23 (loc 40)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SCH-018 | A newly activated release or protocol version shall reach already-active participants only by migrating their pending (unsent) rows,",
+  "newText": "| REQ-SCH-018 | Until WP09-T08 is built, a newly activated release or protocol version applies to new activations only. WP09-T08 is built only when an approved Kritisk-Studie CHG must reach participants who are already active, and the PI and the owner record a build or no-build decision for rct-1.0 at G4. Once built, a newly activated release or protocol version shall reach already-active participants only by migrating their pending (unsent) rows,",
+  "cuts": [
+   25
+  ],
+  "note": "REQ-SCH-018: migration deferred until WP09-T08 is built (loc 41)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "The PI approves releases in staff-web.",
+  "newText": "The PI approves releases in staff-web. A release may hold the phrase bank as its own item kind, frozen, hashed and linted like other content (DBR-023).",
+  "cuts": [
+   55
+  ],
+  "note": "REQ-INT-001: phrase bank as a release item kind, F8 back-citation (loc 42)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Participant pages shall render only the frozen release.",
+  "newText": "Participant pages shall render only the frozen release of their token, except the crisis block, which follows REQ-INT-012.",
+  "cuts": [
+   25
+  ],
+  "note": "REQ-INT-002: crisis-block exception (loc 43)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-INT-012 | A versioned crisis-information block shall appear on every participant page. |",
+  "newText": "| REQ-INT-012 | A versioned crisis-information block shall appear on every participant page. It is versioned apart from the content release: every page renders the latest PI-approved, activated version. The version a page showed is derived from `sched.token_open.at` and the block's activation history. Each new version is a Kritisk-Studie change (T9 after a freeze). |",
+  "cuts": [
+   25
+  ],
+  "note": "REQ-INT-012: crisis block versioned apart from the release (R17) (loc 44)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A frozen phrase bank may be inserted by hand only.",
+  "newText": "Phrases come only from the release's frozen phrase bank (DBR-023) and are copied by hand; the composer has no insertion feature. Once intended-purpose-statement §3 covers it (by its issuer with the PI), the composer also lists the participant's earlier feedback bodies, newest first, as raw text with no counts, visible to `study_clinician` and `pi` only.",
+  "cuts": [
+   55
+  ],
+  "note": "REQ-FBK-004: phrase bank copied by hand; earlier-feedback list after IPS §3 covers it; F8 back-citation (loc 45)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| RDR-07 | WP06 | T:tests/study/ai-absent.test.ts |",
+  "newText": "| RDR-07 | WP06 | T:tests/study/ai-absent.test.ts; T:tests/study/boundary-invariants.test.ts (deny-list) |",
+  "cuts": [
+   12
+  ],
+  "note": "REQ-FBK-006 Verification cell names the deny-list tests; Status cell untouched (loc 46)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A restricted content export shall be available to designated raters.",
+  "newText": "A restricted content export to PI-designated raters is deferred to G4: it is built only if the RCT protocol or the SAP names a fidelity-rating procedure, as a Kritisk export change; the pilot has no content export to raters.",
+  "cuts": [
+   73,
+   55
+  ],
+  "note": "REQ-FBK-007: rater export deferred to G4; cut 73's wording carries cut 55's intent (notes c6 item 3) (locs 47, 48)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "participant), every withdrawal note, and each participant's course week of checklists. There shall be exactly one per source.",
+  "newText": "participant), and every withdrawal note. There shall be exactly one per source. Daily checklist entries get no review item; they are reviewed in the feedback composer at each protocol slot, and a missed slot is a system-detected `missed_feedback_slot` deviation (DBR-026).",
+  "cuts": [
+   54
+  ],
+  "note": "REQ-SAF-001: no checklist-week review items, MD7 back-citation; 'and' moved for the shortened list (loc 49)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Checklist weeks shall be excluded from the SLA.",
+  "newText": "Daily checklist entries are not review items, so they never enter the SLA (DBR-026).",
+  "cuts": [
+   54
+  ],
+  "note": "REQ-SAF-004: MD7 back-citation (loc 50)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A referral never implies withdrawal.",
+  "newText": "A referral never implies withdrawal. The disclosure code implies the data scope that the clinician handbook's ground table fixes for that ground (DBR-001).",
+  "cuts": [
+   29
+  ],
+  "note": "REQ-SAF-005: A10 back-citation (loc 51)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Inbound SMS shall be stored encrypted (once per matched participant's data key; unmatched numbers per the key-custody ADR, `docs/adr/2027-02-key-custody.md`, WP02-T10), matched to every participant with that phone hash, audited, and deduplicated by `provider_message_id` (UNIQUE).",
+  "newText": "Inbound SMS shall be stored once, encrypted as the key-custody ADR sets out (`docs/adr/2027-02-key-custody.md`, WP02-T10). Each message is matched to the single non-withdrawn participant holding that phone hash (REQ-WDR-009), otherwise to the most recently withdrawn participant with that hash, otherwise left unmatched. Each message is audited and deduplicated by `provider_message_id` (UNIQUE). A callback without an id is stored anyway, never dropped, and raises an ops alarm.",
+  "cuts": [
+   51
+  ],
+  "note": "REQ-SAF-006: stored once, single match (loc 52)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "A replayed callback creates no second row, review item, STOPP effect or outbound message.",
+  "newText": "A replayed callback that carries an id creates no second row, review item, STOPP effect or outbound message. An id-less replay can at worst add a second row and review item, never a second STOPP confirmation (dedupe key `stopp:<withdrawal_id>`).",
+  "cuts": [
+   51
+  ],
+  "note": "REQ-SAF-006: replay claim limited to callbacks with an id (loc 53)"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| REQ-SAF-009 | A sponsor safety SOP shall be signed before G3. It covers:",
+  "newText": "| REQ-SAF-009 | A sponsor safety SOP, written as one PI-signed clinician handbook, shall be signed before G3. The handbook has its own short research emergency route (direct the participant to 112, 1177 or akutpsykiatri, with no assessment beyond that), refers to the clinicians' employer's routines only for the mechanics of an orosanmälan, holds the feedback rules (the Q-29 decision and the phrase list) and fixes in its ground table the data disclosed for each ground (DBR-001). It covers:",
+  "cuts": [
+   29
+  ],
+  "note": "REQ-SAF-009: clinician handbook, A10 back-citation (loc 54)"
+ }
+]

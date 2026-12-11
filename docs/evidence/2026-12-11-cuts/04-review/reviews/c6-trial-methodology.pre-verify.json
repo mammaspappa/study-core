@@ -1,0 +1,142 @@
+[
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "the recruitment count against 22 per month from the CONSORT counter, with the decision rule",
+  "newText": "the recruitment count against 22 per month from the CONSORT counts view (REQ-DAT-005), with the decision rule",
+  "findingId": "C6-01",
+  "note": "Cut 63: the CONSORT counter is now one SQL view; WP20-T01 already reads 'the CONSORT counts view (WP16-T04)'."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "They go to the randomisation statistician and the PI only, never to a coordinator view.",
+  "newText": "They go to the recipient of the reconciliation report (RDR-14 pt 6: the list generator, or the research-group member the PI names if KTA supplied the list) and the PI only, never to a coordinator view.",
+  "findingId": "C6-01",
+  "note": "Cut 13: role renamed; same wording as plan WP20-T01 and RSK-21 (follow-ups g03, g04, g12)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "(RDR-14 p. 3, kvarstående risk); statistikerns avstämning mot listans hashvärde upptäcker manipulation.",
+  "newText": "(RDR-14 p. 3, kvarstående risk); avstämningen mot listans hashvärde vid de fasta tillfällena i RDR-14 p. 6, som listframtagaren gör (eller den person i forskargruppen som PI utser, om KTA levererar listan), upptäcker manipulation.",
+  "findingId": "C6-02",
+  "note": "Cuts 13 and 6: the statistician no longer reconciles; matches RDR-14 pt 3 and pt 6 and memo §9 (follow-up g11)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "§2, §9, F10 och P-22: en listframtagare i stället för en oberoende statistiker",
+  "newText": "§2, §5.3, §9, F10 och P-22: en listframtagare i stället för en oberoende statistiker",
+  "findingId": "C6-02",
+  "note": "History row 0.8 lists §5.3 with the cut-13 change."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the CONSORT counter separates discontinued intervention from withdrawal",
+  "newText": "the CONSORT counts view (REQ-DAT-005) separates discontinued intervention from withdrawal",
+  "findingId": "C6-03",
+  "note": "Cut 63: no separate CONSORT-counter module any more."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T12.** Derive REQ status from evidence",
+  "newText": "- [x] **T12.** Derive REQ status from evidence",
+  "findingId": "C6-04",
+  "note": "Cut 12 code landed in this change set; progress.md marks WP00 T12 done and drops it from the open tasks."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and EXT/PRIM sources per gate, for the gate snapshot. Broken fixtures prove each rule.",
+  "newText": "and EXT/PRIM sources per gate, for the gate snapshot. Broken fixtures prove each rule. *Done 2026-12-11 in the design-cut change set (cut 12).*",
+  "findingId": "C6-04",
+  "note": "Same done-note pattern as T10 and T11."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Pilot PQ on pilot paths (WP18);",
+  "newText": "| The pilot as validation evidence for the pilot paths only (WP18-T01);",
+  "findingId": "C6-05",
+  "note": "Cut 32: no per-journey IQ/OQ/PQ protocols; the pilot is evidence for the pilot paths only."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The study system's validation evidence is its own WP18 OQ/PQ.",
+  "newText": "The study system's validation evidence is its own WP18 validation (WP18-T01).",
+  "findingId": "C6-06",
+  "note": "Cut 32: OQ/PQ protocols replaced by the risk-based validation plan."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "studiesystemet valideras för sig (WP18, OQ/PQ; RDR-22)",
+  "newText": "studiesystemet valideras för sig (WP18-T01: en riskbaserad valideringsplan och användaracceptans; RDR-22)",
+  "findingId": "C6-06",
+  "note": "Cut 32, Swedish side."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "listframtagaren får bara avstämningsrapporten (RDR-14 p. 6).",
+  "newText": "listframtagaren får bara avstämningsrapporten (RDR-14 p. 6); om KTA levererar listfilen får KTA ingenting tillbaka, och rapporten går till den person i forskargruppen som PI utser (RDR-14 p. 2).",
+  "findingId": "C6-07",
+  "note": "Cut 13: the KTA case (T11) matters for the export-flow question; matches RDR-14 pt 2 and letters D.3."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "och eventuellt en åldersgrupp (16–19 / 20–25 år); block om 2, 4 och 6 (RDR-14 p. 1).",
+  "newText": "och eventuellt en åldersgrupp (16–19 / 20–25 år); slumpmässigt varierande blockstorlekar som listframtagaren anger i randomiseringsplanen, aldrig storlek 2 (RDR-14 p. 1).",
+  "findingId": "C6-08",
+  "note": "Pre-existing contradiction with RDR-14 pt 1 and the pack's own Q-11 row ('storlek 2 används inte')."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "block sizes, `max_t0_to_allocation_days`, and who is the independent list generator",
+  "newText": "block sizes and `max_t0_to_allocation_days`; who is the independent list generator",
+  "findingId": "C6-09",
+  "note": "Two 'and's in one list (g04 verifier nit)."
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "oldText": "CHG record in `docs/changes/` plus a release-notes entry; new tagged release; CONSORT-EHEALTH change note",
+  "newText": "CHG record in `docs/changes/` plus a `CHANGELOG.md` entry citing the CHG and its row in the \"Ändringar efter studiestart\" table (REQ-DOC-007); new tagged release; CONSORT-EHEALTH change note",
+  "findingId": "C6-10",
+  "note": "Cut 27: release notes are the CHANGELOG's tagged sections; no generator."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  - a blocking `pnpm audit --audit-level=high`;",
+  "newText": "  - a blocking `pnpm audit --audit-level=high`, with a test that checks the workflow for it, named as a `T:` file in REQ-SEC-008's Verification cell (\"T:CI audit job\" names no file and is not evidence, so the row derives to `planned` until then; matrix §1 rule 2);",
+  "findingId": "C6-11",
+  "note": "Cut 12 consequence the spec notes flagged (WP01 should give REQ-SEC-008 a file path); no location carried it."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT eller PRV får då status `implemented` (RDR-01).",
+  "newText": "Inget krav i områdena ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT, PRV eller DEV får då status `implemented` (RDR-01).",
+  "findingId": "C6-12",
+  "note": "Matrix rule 7, RDR-01 and RDR01_AREAS include DEV."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "inga krav i områdena ENR … PRV får status `implemented`",
+  "newText": "inga krav i områdena ENR … DEV får status `implemented`",
+  "findingId": "C6-12",
+  "note": "Same list; DEV is last in matrix rule 7."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "INT, FBK, SAF, ASM, WDR, DAT och PRV status `implemented`",
+  "newText": "INT, FBK, SAF, ASM, WDR, DAT, PRV och DEV status `implemented`",
+  "findingId": "C6-12",
+  "note": "Same list, MDR template G1 paragraph (rule 7 b)."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "INT, FBK, SAF, ASM, WDR, DAT och PRV på grund av RDR-01",
+  "newText": "INT, FBK, SAF, ASM, WDR, DAT, PRV och DEV på grund av RDR-01",
+  "findingId": "C6-12",
+  "note": "Same list, MDR template §7."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Rules 1, 5, 6, 7(b) and 9 and the Status-cell rule below fail CI; rules 2, 3, 4, 7(a) and 8 derive each row's status",
+  "newText": "Rules 1, 5, 6, 7(b) and 9, the first sentence of rule 4 (a cited RDR exists) and the Status-cell rule below fail CI; rules 2, 3, the rest of rule 4, 7(a) and 8 derive each row's status",
+  "findingId": "C6-13",
+  "note": "checkMatrix still fails CI on a cited RDR that does not exist ('cites unknown')."
+ }
+]

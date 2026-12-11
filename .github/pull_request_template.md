@@ -5,6 +5,7 @@
 
 ## Testing
 <!-- Tests whose titles carry the IDs; typecheck; unit; integration; e2e if participant-facing -->
+- [ ] If `pnpm-lock.yaml` changed: lockfile diff reviewed (new or changed packages, install scripts, sources) (REQ-SEC-008)
 
 ## Change class
 <!-- Standard | Normal | Kritisk | Kritisk-Studie — link the risk assessment / CHG record for Kritisk and Kritisk-Studie -->
@@ -26,6 +27,6 @@
 - [ ] Rests on a regulatory reading that no source row, approved RDR or approval settles → a `proposed` design-basis entry in this PR, cited back from its REQ rows; not merged before the owner's adoption (playbook §2.9)
 
 ## Docs updated
-<!-- Regulatory docs (version + history row), traceability matrix statuses, docs/progress.md -->
+<!-- Regulatory docs (version + history row), traceability matrix rows whose text, source or test path changed (status is derived: pnpm trace:report), docs/progress.md -->
 
 ## Deployment notes

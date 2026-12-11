@@ -1,0 +1,1138 @@
+[
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Version:** 0.11 (DRAFT",
+  "newText": "**Version:** 0.12 (DRAFT",
+  "cuts": [
+   2,
+   49
+  ],
+  "note": "version bump 0.11 -> 0.12 (one per change set); Date line already 2026-12-11"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Binds to:** `traceability-matrix.md` v0.12 (SRC, RC, BL registers); `regulatory/design-basis-method.md` v0.4 and `regulatory/design-basis-register.md` v0.3; `intended-purpose-statement.md` v0.6; root `CLAUDE.md`.",
+  "newText": "**Binds to:** `traceability-matrix.md` (SRC, RC, BL registers) and `intended-purpose-statement.md` at the git commit or tag named in each approval; `regulatory/design-basis-method.md` and `regulatory/design-basis-register.md` at the versions an approval or confirmation names; root `CLAUDE.md`.",
+  "cuts": [
+   49
+  ],
+  "note": "loc 0: Binds-to bound to the commit, tag or version an approval names; Egenvård sentence kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "1. A requirement (REQ) that cites an RDR may not be set to `implemented` until the RDR is `approved` (traceability rule 4).",
+  "newText": "1. A requirement (REQ) that cites an RDR does not derive to `implemented` until the RDR is `approved` (traceability rule 4; REQ status is derived, OD-1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 1: rule 1, derived REQ status"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "and must be verified against the primary text before the RDR is approved (traceability-matrix §2; task WP19-T01).",
+  "newText": "and, where the RDR's decision rests on it and it is load-bearing at the RDR's gate (relied on by a signed instrument or submitted document of that gate, a participant-facing text or a code gate, or cited by a design-basis entry the gate relies on; plan §6), must be verified against the primary text before the RDR is approved (traceability-matrix §2; task WP19-T01). RDR-11, -15, -18 and -21 are approved by the controller signatory only on provisions VER-verified in the answering legal opinion or by the confirming role of a confirmed design-basis entry, never on an entry alone (`regulatory/design-basis-method.md` §6). Other citations stay PRIM or EXT as planning readings and do not hold back approval.",
+  "cuts": [
+   2
+  ],
+  "note": "loc 2: rule 4, VER only for load-bearing citations (comma before \"or by the confirming role\" dropped, as in the cut definition)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| RDR-11 | Research record vs patient journal; journal module off |",
+  "newText": "| RDR-11 | Research record vs patient journal; no journal module |",
+  "cuts": [
+   77
+  ],
+  "note": "loc 3: index title"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "SRC-LAW-08 (EXT), SRC-LAW-09 (EXT), SRC-GUIDE-01 (EXT), SRC-GUIDE-02 (INT), SRC-GUIDE-10 (EXT), SRC-GUIDE-16 (EXT)",
+  "newText": "SRC-LAW-08 (EXT), SRC-GUIDE-01 (EXT), SRC-GUIDE-02 (INT), SRC-GUIDE-16 (EXT)",
+  "cuts": [
+   21
+  ],
+  "note": "loc 4: Sources line; after the other cut-21 edits RDR-01 cites neither SRC-LAW-09 nor SRC-GUIDE-10"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "if the intervention is MDSW, the RCT is a clinical investigation on the MDR Chapter VI clinical-investigation route: today MDR Art. 82 under lag (2021:600) 2 kap. 6 § (main rule: tillstånd under Art. 70.7 b; under the exceptions in HSLF-FS 2021:32 6 kap., for a non-CE class I or non-invasive class IIa/IIb device, or such a CE-marked device used outside its intended purpose, the sponsor may instead start under Art. 70.7 a immediately after validation on a positive opinion, otherwise 40 days after validation unless Etikprövningsmyndigheten has given a negative opinion (6 kap. 1 §); a CE-marked device used within its intended purpose with no additional burdensome or invasive procedures is notified to Läkemedelsverket at least 30 days before start (6 kap. 3 §)), excluded from the ordinary ethics route by EPL 4 a § p.2, with ethical review under lag (2021:603) 4–5 §§; under the proposed MDR revision COM(2025) 1023, if adopted: Art. 62 with its new introductory wording (proposal Art. 1 point (53): investigations \"carried out to assess an investigational device that has not been placed on the market or put into service in accordance with this Regulation\" for the Art. 62(1) purposes), with the application under Art. 70, which the proposal does not amend; Art. 82 deleted (point (64)) (EPL 4 a § p.1), with Swedish consequential changes to come (legislative status unverified; W-01). Ethical review then runs under lag (2021:603), and 16–17-year-olds need guardian consent as well as their own (lag 2021:600 2 kap. 2 §), replacing the EPL 18 § route of RDR-13 (SRC-LAW-01, SRC-LAW-09, EXT).",
+  "newText": "if the intervention is MDSW, the RCT, and possibly the pilot, is a clinical investigation under MDR Chapter VI with an application through Läkemedelsverket, not ordinary ethics review (RC-27). The route, minors' consent, the manufacturer role and the timeline are analysed at re-baseline (SRC-LAW-08, EXT).",
+  "cuts": [
+   21
+  ],
+  "note": "loc 5: option (a) route detail replaced by the one-sentence pointer"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the conclusion is MDSW, the memo states which legal entity would act as manufacturer (item 5 below; MK-17) (SRC-LAW-08, EXT).",
+  "newText": "If the conclusion is MDSW, which legal entity would act as manufacturer is analysed at re-baseline (SRC-LAW-08, EXT).",
+  "cuts": [
+   21
+  ],
+  "note": "loc 6: option (b) last sentence"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The operator supplies only a neutral template (`regulatory/sponsor-mdr-kvalificering-mall.md`). The template must not presuppose the conclusion.",
+  "newText": "The operator supplies only a neutral outline of about 4–6 pages (`regulatory/sponsor-mdr-kvalificering-mall.md`), unless the forskningshuvudman uses its own format. The outline must not presuppose the conclusion.",
+  "cuts": [
+   20
+  ],
+  "note": "loc 7: option (c), 4–6-page outline"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "2. An MDCG 2019-11 rev.1 walk covering the **whole intervention as delivered**:\n   - the system functions as listed in intended-purpose-statement §3 (every row, F-01 … F-31 in IPS v0.3), including fixed-schedule SMS, login-free checklist storage, clinician-authored messages, questionnaire storage, human-confirmed eligibility with a bare sum, and administrative randomisation;\n   - the intervention content (CBT-I principles, checklist items, goal catalogue);",
+  "newText": "2. An MDCG 2019-11 rev.1 assessment of the **whole intervention as delivered**:\n   - the system functions, adopted by reference from intended-purpose-statement §3 and §3a (every row, F-01 … F-31), not walked again;\n   - the intervention content (CBT-I principles, checklist items, goal catalogue), adopted by reference from `content/afa-20260248/CONTENT-DESIGN.md` and its per-item tests (WP10-T05);",
+  "cuts": [
+   20
+  ],
+  "note": "loc 8: Decision item 2 lead line and first two sub-bullets; third sub-bullet and the C-427/24 sentence kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "For each sponsor statement listed under Context, quoted with its page, the memo states why it is or is not a medical intended purpose.",
+  "newText": "For each sponsor statement listed under Context, quoted with its page, the memo states why it is or is not a medical intended purpose. For the application's p.2 categories the memo also records, as a fact, how they were chosen (MK-26; DBR-024).",
+  "cuts": [
+   20
+  ],
+  "note": "loc 9: MD1 back-citation (DBR-024)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "4. A claims audit covering:\n   - the grant application;\n   - the protocol / forskningsplan and the ethics applications;\n   - the system descriptions;\n   - the registry text;\n   - ads;\n   - dissemination and media material (the application plans media and podcasts, p.7);\n   - funder and reference-group reports;\n   - post-project material.",
+  "newText": "4. A claims check (DBR-025). The PI runs seven points at G2, at G3 if Q-18 registers the pilot, and at G4, on the protocol, the information text and its under-18 section, the Ethix form text, the registry text, the ads and the system description: (1) the decided intended-purpose wording is used, including in the registry field for the condition studied; (2) no claim to prevent, treat or alleviate a disease; (3) no efficacy promise; (4) the CBT-I origin is described as decided; (5) ISI is described as a measure; (6) the clinician's role is not described as the system monitoring; (7) the RC-08 terms are used, and what people who are not included are told is neutral. A claims-check SOP applies the same seven points to every other written text the project issues (popular-science texts, reports to Afa and the reference group, post-project method material) before it is issued. Pieces that individual researchers write and publish, and oral media (media, podcasts), are covered by one briefing of the PI and co-applicants; operator texts by a no-medical-claims clause in the operator agreement. The system-description points (new system, links, pseudonymisation) stay with REQ-GOV-010.",
+  "cuts": [
+   68
+  ],
+  "note": "loc 10: item 4 and its eight sub-bullets replaced by the seven-point claims check (DBR-025); \"the adult and youth information texts\" written as \"the information text and its under-18 section\" to agree with cut 10; duplicated \"the project issues\" dropped"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "5. The conclusion, signed and dated. If the conclusion is MDSW: which legal entity would act as manufacturer and which as sponsor of the investigational device. It also states whether an MDSW conclusion would already make the RCT an investigation under Art. 62(1).",
+  "newText": "5. The conclusion, signed and dated, and the route that follows: ordinary ethics review if not MDSW; if MDSW, STOP and re-baseline (RC-27), where the route, the manufacturer and sponsor roles and minors' consent are analysed. Two informational lines, not relied on, state that the re-baseline is estimated at 3–6 months and that 16–17-year-olds would then need guardian consent as well as their own.",
+  "cuts": [
+   21
+  ],
+  "note": "loc 11: item 5; the Art. 62(1) question moves to the re-baseline list (loc 14)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "An optional informal letter to Läkemedelsverket may follow.",
+  "newText": "No letter to Läkemedelsverket is planned, because Läkemedelsverket gives no förhandsbesked outside a tillsynsärende (SRC-GUIDE-02). The sponsor may still write at any time; any reply is non-binding guidance for the sponsor to weigh.",
+  "cuts": [
+   67
+  ],
+  "note": "loc 12: no LMV letter planned"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The traceability guard refuses `implemented` on any REQ in areas ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT, PRV or DEV unless the status is `preliminary-not-MDSW` or `final-not-MDSW`.",
+  "newText": "The traceability guard derives REQ status from evidence (matrix §1; owner direction 2026-12-11, OD-1). Unless the RDR-01 status is `preliminary-not-MDSW` or `final-not-MDSW`, no REQ in areas ENR, CON, ELG, RND, SCH, INT, FBK, SAF, ASM, WDR, DAT, PRV or DEV derives to `implemented`, and CI fails when a test outside the WP00 guard set carries the ID of such a REQ whose primary WP is not WP00 (G1: no study feature merged before G1).",
+  "cuts": [
+   12
+  ],
+  "note": "loc 13: guard sentence under derived status; \"the status\" written \"the RDR-01 status\" so it is not read as the REQ status"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the conclusion is MDSW, the plan is re-baselined. The new baseline would add:\n\n- the route that RC-27 states (today Art. 82 with lag 2021:600 2 kap. 6 §; COM(2025) 1023 if adopted);\n- a clinical investigation plan;\n- ISO 14155 practice;\n- MDR Annex XV documentation;\n- device identification (release + tag);\n- AE/SAE classification;\n- no in-house exemption: Art. 5(5) covers only devices \"manufactured and used only within health institutions established in the Union\" that \"are not transferred to another legal entity\" (MDR Art. 5(5) first subparagraph and point (a), SRC-LAW-08, EXT; MDCG 2023-1 §§3.2, 3.2.2 and 3.4, SRC-GUIDE-10, EXT). The system is developed and operated outside the forskningshuvudman (operator Klara Psykiatri AB; post-project maintenance with Klara Psykiatri, SRC-APP-24), so the plan reads the exemption as unavailable (plan's application). MDCG 2023-1 does not address maintenance by an external party as such; whether these facts amount to transfer or use outside the institution is the sponsor's assessment.",
+  "newText": "If the conclusion is MDSW, the plan is re-baselined. The re-baseline analyses the route (RC-27), including whether the RCT falls under Art. 62(1) or Art. 82 and the consent of 16–17-year-olds; the clinical investigation plan and Annex XV documentation; ISO 14155 practice; device identification (release + tag); AE/SAE classification; the manufacturer and sponsor roles; and whether the in-house exemption (Art. 5(5)) is available. None of this is analysed before the trigger: the status is set to `MDSW`, or the sponsor cannot exclude MDSW at G1 or G2.",
+  "cuts": [
+   21
+  ],
+  "note": "loc 14: re-baseline list replaced; \"The timeline impact is estimated at 3–6 months (unverified).\" kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Läkemedelsverket replies to a qualification question; ",
+  "newText": "",
+  "cuts": [
+   67
+  ],
+  "note": "loc 15: Revisit-if clause deleted"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The participant may choose a send time through the allocation-notice link. Until they do, the ProtocolConfig default send time applies, so programme start never waits for a participant action. The maximum crossover postponement",
+  "newText": "Staff record the send time the participant chooses (15-minute steps within the send window) on the participant record, asking by phone or at eligibility confirmation, and change it when the participant asks (pt 2(a)). Until one is recorded, the ProtocolConfig default send time applies, so programme start never waits for a participant action. The maximum crossover postponement",
+  "cuts": [
+   76
+  ],
+  "note": "loc 16: send time recorded by staff on the participant record"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "(a) a send-time change the participant asks for, which rewrites pending rows from the next local day and is audited;",
+  "newText": "(a) a send-time change the participant asks for, recorded by staff, which rewrites pending rows from the next local day and is audited;",
+  "cuts": [
+   76
+  ],
+  "note": "loc 17: pt 2(a)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Sent rows, consumed tokens, submissions and consents keep their original release (REQ-SCH-018).",
+  "newText": "Sent rows, consumed tokens, submissions and consents keep their original release (REQ-SCH-018). WP09-T08 builds this only when an approved Kritisk-Studie CHG needs it, and the PI and the owner record a build or no-build decision for rct-1.0 at G4. Until then a new release reaches new activations only. The crisis block is versioned apart from the release, so its current version reaches every page without migration (REQ-INT-012).",
+  "cuts": [
+   25
+  ],
+  "note": "loc 18: pt 2(d) migration built only on need; crisis block versioned apart"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "for reporting changes after commencement (CONSORT 2025 items 10 and 24a, SRC-GUIDE-05; CONSORT-EHEALTH 5-iii, SRC-GUIDE-06; both EXT); the pilot report follows TREND (SRC-GUIDE-15, EXT; TREND checklist not on file, the item on intervention delivery to be pinned once a human obtains it).",
+  "newText": "for reporting changes after commencement (SRC-GUIDE-05, SRC-GUIDE-06; both EXT); the PI chooses the pilot's reporting guideline in the protocol work, TREND being the plan's recommendation (SRC-GUIDE-15, EXT; plan §14 phase C).",
+  "cuts": [
+   11
+  ],
+  "note": "loc 19: reporting guideline is the PI's choice; settles the progress.md follow-up on the TREND checklist; Sources line unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "a timeout or 5xx, or an expired lease, sets `uncertain`; reconciliation runs delivery report by dispatch id → 46elks history by recipient and time window → operator queue; at most one resend inside the window, only when non-acceptance is positively established",
+  "newText": "a timeout or 5xx, or a `sending` row past the stale limit, sets `uncertain`. A late delivery report matched through the outbox reference in the `whendelivered` path resolves it. Otherwise the operator checks the 46elks dashboard within the account-history period and records the outcome. There is no history client and no automated resend; at most one manual resend inside the window, only when the dashboard shows no message",
+  "cuts": [
+   24,
+   23
+  ],
+  "note": "loc 20: no history client, manual dashboard check; the lease is gone (cut 23); the sched.send_attempt clause after it is unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- Integration test (REQ-SCH-018): migration of pending rows never touches sent rows, consumed tokens, submissions or consents, and never depends on responses.",
+  "newText": "- Integration test (REQ-SCH-018): migration of pending rows never touches sent rows, consumed tokens, submissions or consents, and never depends on responses (once WP09-T08 is built).",
+  "cuts": [
+   25
+  ],
+  "note": "loc 21: migration test only once WP09-T08 is built"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- 400-day time-travel run with at least 160 synthetic participants in staging.",
+  "newText": "- 400-day time-travel simulation with at least 160 synthetic participants, run in CI inside the built worker image on every release tag (REQ-SCH-015).",
+  "cuts": [
+   33
+  ],
+  "note": "loc 22: time-travel run as a CI simulation"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Sources:** SRC-APP-06, SRC-APP-15 · **Constraints:** RC-03, RC-10, RC-22 · **Baseline:** BL-13",
+  "newText": "**Sources:** SRC-APP-06, SRC-APP-15, SRC-GUIDE-29 (EXT) · **Constraints:** RC-03, RC-10, RC-22 · **Baseline:** BL-13",
+  "cuts": [
+   51
+  ],
+  "note": "loc 23: SRC-GUIDE-29 on the Sources line (matrix rule 9; cited by the third bullet)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "It is matched to **all** participants with that phone hash, audited, and turned into a review item that shows the full text (RDR-10).",
+  "newText": "It is matched to one participant (the single non-withdrawn holder of that phone hash, otherwise the most recently withdrawn one; RDR-15 pt 3), audited, and turned into a review item that shows the full text (RDR-10).",
+  "cuts": [
+   51
+  ],
+  "note": "loc 24: one matched participant"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "(`provider_message_id`, UNIQUE; the field is UNVERIFIED, otherwise a SHA-256 of from, to, created and message). A replayed callback creates no second row, review item, STOPP effect or outbound message. The body is encrypted once per matched participant's data key.",
+  "newText": "(`provider_message_id`, UNIQUE; 46elks documents `id` as the unique id of the message in its systems, SRC-GUIDE-29, EXT, and the first staging inbound message confirms it). A callback without an id is stored anyway, never dropped, and raises an ops alarm. A replayed callback that carries an id creates no second row, review item, STOPP effect or outbound message. An id-less replay can at worst add a second row and review item, never a second STOPP confirmation. The body is encrypted once, as the key-custody ADR sets out (WP02-T10).",
+  "cuts": [
+   51
+  ],
+  "note": "loc 25: provider id documented; id-less callbacks stored; key-neutral wording (cut 7 held)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- Replay test: a duplicate callback creates nothing.",
+  "newText": "- Replay test: a duplicate callback that carries an id creates nothing.",
+  "cuts": [
+   51
+  ],
+  "note": "verifier: RDR-04 invariant aligned with the cut-51 decision text (an id-less replay may add a second row and review item); not a listed location, but left as it was it contradicted the third Decision bullet"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "An optional phrase bank, approved by the PI and frozen in the release, can be inserted by hand.",
+  "newText": "An optional phrase bank, approved by the PI, is its own content-release item kind: frozen and hashed in the release, under the RDR-06 pt 5 lint, rendered in the release's reviewer export and attached to the ethics application (DBR-023). Clinicians copy from it by hand; the composer has no insertion feature (T7). Once intended-purpose-statement §3 covers it (F-07 extended or a new row, by its issuer with the PI; IPS §5), the composer also lists the participant's earlier feedback bodies, newest first, as raw text with no counts, for `study_clinician` and `pi`; the PI samples them monthly as the Q-29 check recorded in the clinician handbook.",
+  "cuts": [
+   55
+  ],
+  "note": "loc 26: phrase bank as a content item (DBR-023); earlier-feedback list only once IPS §3 covers it"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A restricted content export is available to PI-designated fidelity raters.",
+  "newText": "A restricted content export to PI-designated fidelity raters is deferred to G4 and built only if the RCT protocol or SAP names a fidelity-rating procedure (a Kritisk export change; the RCT texts and system description v2.0 then name the raters); the pilot has none.",
+  "cuts": [
+   73,
+   55
+  ],
+  "note": "locs 27 and 28 (same anchor): cut 73's wording, as the notes direct; cut 55 adds only its history entry"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Pre-drafted fallback, which needs a new RDR: an eID/BankID-gated read page (guardian rules for 16–17-year-olds checked) or delivery through the vårdgivare's own channel.",
+  "newText": "Deferred (cut 30 of the design simplification analysis, owner direction 2026-12-11): nothing is designed or built in advance. The trigger is the JF-01 core answer that feedback or review is care, or KI's authorised representative choosing the care route (Art. 9(2)(h)) for feedback under Q-41 (JF-23); both are decided before the G2 texts. If triggered, a new RDR scopes multi-factor authentication to every login-free page that shows participants their own data (the read page, the checklist page with the goal echo, the assessment and self-service pages), not only the read page, with an eID/BankID gate (guardian rules for 16–17-year-olds checked) or delivery through the vårdgivare's own channel as the options; a typed birth year plus possession of the phone is not treated as multi-factor authentication. That change needs an intended-purpose review (T19), T14 (an eID sub-processor), a CHG (Kritisk-Studie once G2 has passed) and the ethics texts: in the pilot application if decided before it, otherwise a komplettering or an ändringsansökan.",
+  "cuts": [
+   30
+  ],
+  "note": "loc 29: pt 8 fallback deferred to a trigger; the Q-29 sentence after it stays"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Covers content, SMS templates and the study i18n namespace, and also checks Swedish diacritics.",
+  "newText": "Covers content, SMS templates, the phrase bank (DBR-023) and the study i18n namespace, and also checks Swedish diacritics.",
+  "cuts": [
+   55
+  ],
+  "note": "loc 30: lint covers the phrase bank (DBR-023)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- **The PI decides (Q-07) whether a displayed sum is needed at all.** The alternative is that the reviewer sums the displayed raw items from the codebook. If the sum is not needed, REQ-ELG-002 is withdrawn.",
+  "newText": "- **The PI decides (Q-07) whether a displayed sum is needed at all.** The recommended default for ISI-only cut-offs is no displayed sum: the reviewer sums the displayed raw items from the codebook, with no notes outside the system, and a second delegated person sums independently from the same raw data before the decision is recorded; only the decision per criterion with its reason code is recorded. For a PSS-10 cut-off the PI chooses between that and the displayed sum. If the sum is not needed, REQ-ELG-002 is withdrawn, and the intended-purpose statement's F-16 row is changed by its issuer with the PI (tripwire T19).",
+  "cuts": [
+   38
+  ],
+  "note": "loc 31 (apply-partly): H6 default stated; the withdrawal waits for the PI and the IPS issuer"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Before each follow-up window and at the T4 contact attempt, the coordinator confirms the number is still the participant's.",
+  "newText": "Before the pilot follow-up window (T1 under the Q-12 default) and at the T4 contact attempt, the coordinator confirms the number is still the participant's. In the RCT, at least one control against reassigned numbers (RSK-18) is fixed in rct-1.0 at G4 (DBR-009). Recommended: the birth-year check of pt 6 with confirmation on signal (a provider non-delivery report or a participant-reported change, seen by staff; no system flag from inbound content). Otherwise the number is confirmed before the T2, T3 and T4 windows. The number is confirmed before the RCT T1 window unless KI's authorised representative decides in the DPIA that the window may rely on a signal only.",
+  "cuts": [
+   9
+  ],
+  "note": "loc 32: number confirmation; DBR-009 back-citation the guard requires"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "6. **Identity check** (REQ-ASM-009, if adopted under Q-10): T2–T4 start pages ask for a typed birth year and never display name, age or study details.",
+  "newText": "6. **Identity check** (REQ-ASM-009, if adopted under Q-10, PI by G4): RCT T2–T4 start pages, from rct-1.0, ask for a typed birth year and never display name, age or study details. It is not built in the pilot, which has T0 and T1 only, unless Q-12(2) adds T2–T4, and no birth-year hash is written before it is activated.",
+  "cuts": [
+   39
+  ],
+  "note": "loc 33: birth-year check out of the pilot"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - every withdrawal note;\n   - one item per participant per course week for daily checklists.\n",
+  "newText": "   - every withdrawal note.\n\n   Daily checklist entries get no review item of their own (DBR-026). Every entry is shown in the feedback composer at each twice-weekly protocol slot (RDR-05 pt 3), which is sooner than a weekly item. A missed slot is recorded as a `missed_feedback_slot` deviation that the system detects from the feedback calendar against the clinicians' sends, independent of any response. The T0 assessment item is closed from the eligibility screen only by an explicit mark-reviewed by a holder of the review capability, with its audit row.\n",
+  "cuts": [
+   54
+  ],
+  "note": "loc 34: weekly checklist bullet deleted (the list now ends with \"every withdrawal note.\") and the closing paragraph of pt 1 added before \"2. **Queue.**\" (DBR-026)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": " Daily-checklist weeks are not SLA items, to avoid burying inbound messages under routine ticks.",
+  "newText": "",
+  "cuts": [
+   54
+  ],
+  "note": "loc 35: sentence deleted (no checklist-week items)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If acute risk comes up during the pre-consent call, the clinician acts outside the platform per the SOP",
+  "newText": "If acute risk comes up during the pre-consent call, the caller acts outside the platform per the clinician handbook (pt 6): directs the person to 112, 1177 or akutpsykiatri and, where possible, hands over by phone to the on-duty study clinician outside the system",
+  "cuts": [
+   29
+  ],
+  "note": "loc 36: the caller acts per the handbook; \", and the prospect is recorded only as `not_proceeding`\" follows unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Crisis information is a versioned text in every page footer, the information sheet, the consent page and the inbound receipt (RDR-04).",
+  "newText": "Crisis information is a versioned text in every page footer, the information sheet, the consent page and the inbound receipt (RDR-04). In the page footer the block is versioned apart from the content release. Every page renders the latest PI-approved, activated version, and the version a page showed is derived from `sched.token_open.at` and the block's activation history. Each new version is a Kritisk-Studie change (REQ-INT-012).",
+  "cuts": [
+   25
+  ],
+  "note": "loc 37: crisis block versioned apart from the release (R17)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "These are restored from the design panel and stated in the adult and youth information texts:",
+  "newText": "These are restored from the design panel and stated in the information text and its under-18 section:",
+  "cuts": [
+   10
+  ],
+  "note": "loc 38: one information text with an under-18 section"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- Nothing ever goes to an employer, union, reference group or the funder.",
+  "newText": "- Nothing ever goes to an employer, union, reference group or the funder.\n   - Each disclosure ground has a fixed data scope, set in the clinician handbook's ground table: consent: the participant's identity, phone number and the reason for the referral as told to the participant; emergency: identity, phone number and the nature of the acute concern; a statutory report: what the duty requires. The coded record (ground, recipient category, date, named actor) implies that scope; there is no new column and no free text (DBR-001).",
+  "cuts": [
+   29
+  ],
+  "note": "loc 39: new disclosure-scope bullet (A10, DBR-001); colons after each ground for readability"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "6. **Safety SOP.** Signed by the PI; a G3 gate item.",
+  "newText": "6. **Safety SOP, written as one clinician handbook.** Signed by the PI; a G3 gate item. One PI-signed clinician handbook replaces a bespoke SOP. It has a short research-specific emergency route of its own (direct the participant to 112, 1177 or akutpsykiatri, with no assessment beyond that) and refers to the clinicians' employer's routines only for the mechanics of an orosanmälan, so that it does not frame the study's routine work as care (JF-01). It also holds the feedback rules (the Q-29 decision, recommended option 1; the phrase list; and the PI's monthly sample of sent feedback, RDR-05 pt 3), the review routine and the SLA, the ground table of pt 5 (DBR-001), the deputy rota and the caller's handover in the pre-consent call (pt 4).",
+  "cuts": [
+   29
+  ],
+  "note": "loc 40: pt 6 as one clinician handbook; the rest of pt 6 kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**MDR reasoning.** The platform guarantees that humans see all raw data.",
+  "newText": "**MDR reasoning.** The platform guarantees that humans see all raw data: review items for assessments, inbound messages and withdrawal notes, and the composer at each feedback slot for daily checklist entries.",
+  "cuts": [
+   54
+  ],
+  "note": "loc 41: MDR reasoning names the two review paths"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "## RDR-11 — Research record vs patient journal; journal module off",
+  "newText": "## RDR-11 — Research record vs patient journal; no journal module",
+  "cuts": [
+   77
+  ],
+  "note": "loc 42: heading (no document links to the old heading slug)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- The legal opinion also covers a clinician's acute-risk assessment of a prospect in the pre-consent call, and of a participant at eligibility.",
+  "newText": "- The legal opinion also covers what happens when acute risk comes up in the pre-consent call (the caller directs the person to 112, 1177 or akutpsykiatri and, where possible, hands over by phone to the on-duty study clinician; RDR-10 pt 4), and a clinician's acute-risk assessment of a participant at eligibility.",
+  "cuts": [
+   29
+  ],
+  "note": "loc 43: default bullet on the opinion's scope"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the journal-duty opinion says routine feedback is care, a new RDR decides between documenting in the vårdgivare's journal and enabling the journal module, with spärr, aktivt val and break-glass fixed first (BL-28).",
+  "newText": "If the journal-duty opinion says routine feedback is care, the care is documented in a patient journal outside the study system: the vårdgivare's own existing journal, where the clinician writes directly or copies from the study system's feedback record; if the opinion places care in KI's own activity (JF-01 e), KI decides where that journal is kept, outside the study system. The study system gets no journal module; adding one would be an owner decision under the No-journal non-negotiable (tripwire T8), and the donor defect BL-28 is never ported.",
+  "cuts": [
+   77
+  ],
+  "note": "loc 44: journal-module contingency removed; the HSLF-FS sentence after it kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "a scripted reply, or an oral notice in the first contact, logged.",
+  "newText": "a scripted reply, or an oral notice in the first contact, recorded as columns on the prospect row (notice version, time, staff member).",
+  "cuts": [
+   74
+  ],
+  "note": "loc 45: notice columns on the prospect row"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - RCT: adds one static interest page on a neutral host. It has no third-party scripts,",
+  "newText": "   - RCT: adds one static study information page on a neutral host. It carries an interest form only if the PI, before the RCT application is filed (2027-11-01), chooses one because paid ads run (Q-16; DBR-027); otherwise prospects self-refer by SMS or phone, as in the pilot. The page and any form have no third-party scripts,",
+  "cuts": [
+   35
+  ],
+  "note": "loc 46: RCT study information page, interest form only on the paid-ads choice (DBR-027)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "the Art. 6(3) task basis recorded on each controller's `study.controller` row (`gdpr_task_basis`; ",
+  "newText": "the Art. 6(3) task basis shown from the sub-study's controller record (",
+  "cuts": [
+   74
+  ],
+  "note": "loc 47: task basis from the controller record in the release configuration"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Web-staff creates the prospect's data key and a salted birth-year hash when the prospect is recorded (RCT interest-page prospects per the key-custody ADR, WP02-T10).",
+  "newText": "Web-staff creates the prospect's data key when the prospect is recorded (RCT interest-page prospects per the key-custody ADR, WP02-T10); no birth-year hash is written in the pilot (RDR-09 pt 6).",
+  "cuts": [
+   39
+  ],
+  "note": "loc 48: no birth-year hash in the pilot; data-key wording kept (cut 7 held)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If it comes up in the call, the clinician acts outside the platform per the safety SOP (RDR-10).",
+  "newText": "If it comes up in the call, the caller acts outside the platform per the clinician handbook (RDR-10 pt 4 and pt 6).",
+  "cuts": [
+   29
+  ],
+  "note": "loc 49: the caller acts per the handbook"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The page shows the exact EPM-approved information text: layered summary plus full text, with a youth version for 16–17, and their hashes.",
+  "newText": "The page shows the exact EPM-approved information text, one base text at a 15–17 reading level used for all ages with its under-18 section, and the linked privacy notice, with their hashes (DBR-006). A layered summary is added only if the PI chooses one; a separate youth text, if EPM asks for one, is a content variant.",
+  "cuts": [
+   10
+  ],
+  "note": "loc 50: one base text with an under-18 section and one privacy notice (DBR-006)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Each scope is classified in the approved text configuration as `required` or `optional`.",
+  "newText": "The scopes are fixed in the release configuration (DBR-022):",
+  "cuts": [
+   65
+  ],
+  "note": "loc 51: scopes fixed in the release configuration (DBR-022)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Optional: the qualitative interview, and any further use the protocol defines.",
+  "newText": "Optional: the qualitative interview. A further optional scope is added only if the protocol and the approved texts define one, as a configuration entry.",
+  "cuts": [
+   65
+  ],
+  "note": "loc 52: optional scope"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A consent invite is refused to a phone hash already held by a non-withdrawn participant (one number per participant).",
+  "newText": "A consent invite is refused to a phone hash already held by a non-withdrawn participant (one number per participant). A partial UNIQUE index on `identity.participant.phone_hmac` enforces this in the database, also on a phone change (REQ-WDR-009).",
+  "cuts": [
+   50
+  ],
+  "note": "loc 53: partial UNIQUE index"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Screen failures become \"excluded after consent\", with minimal CONSORT fields.",
+  "newText": "Screen failures become \"excluded after consent\", with minimal CONSORT fields. What the study tells a person who is not included is neutral and carries no health information or \"result\"; this governs only that unprompted notice, never an Art. 15 access request. Point 7 of the claims check (RDR-01 item 4) checks it.",
+  "cuts": [
+   68
+  ],
+  "note": "loc 54: appended to the end of pt 5 (oldText is pt 5's last sentence, since the anchor is its first)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "An approval lapses if the research has not started within two years after the decision became final (6 §).",
+  "newText": "An approval lapses if the research has not started within two years after the decision became final (6 §). The gates count the two years from the decision date, which is never later than laga kraft, and refuse new prospects, consent invitations, consents, participants and participant SMS under an original approval with no research consent once the two years have passed (REQ-GOV-001; DBR-021).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 55 (apply-partly): lapse counted from the decision date (DBR-021); \"once that date has passed\" written \"once the two years have passed\" for clarity"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "3. 16–17-year-olds judged not mature enough are **excluded** by default. A guardian path (\"vårdnadshavarna\" inform and consent) is built only if the ethics decision requires it. If so, it is **built new** from `EthicsApproval.minorConsentRule`, which states which guardians are informed or must consent under EPL 18 § as in force. The path fails closed when guardian data is missing or incomplete.",
+  "newText": "3. 16–17-year-olds judged not mature enough are **excluded**, and no guardian path is built (EPM Vägledning om etikprövning 2023, p. 39, and FAQ \"Vem ska lämna samtycke till forskning på barn och unga?\", SRC-GUIDE-03, EXT; DBR-018). An ethics-decision condition requiring guardian information or consent would need a new RDR; the path would then be **built new**, state which guardians are informed or must consent under EPL 18 § as in force, and fail closed when guardian data is missing or incomplete.",
+  "cuts": [
+   26
+  ],
+  "note": "loc 56 (apply-partly): no guardian path (DBR-018); the never-port sentences of pt 3 stay"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "4. Guardians are not contacted by default.",
+  "newText": "4. Guardians are not contacted (DBR-018).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 57: pt 4"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "5. The youth information text is EPM-approved. It explains withdrawal, what STOPP does, and the staff's duty to report concern for a child (RDR-10).",
+  "newText": "5. The under-18 section of the single information text (RDR-12 pt 4; DBR-006) is EPM-approved. It states that a 16–17-year-old consents alone after the maturity assessment and that guardians are not contacted, and it explains withdrawal, what STOPP does, and the staff's duty to report concern for a child (RDR-10).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 58: under-18 section (DBR-006)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "6. `isMinor` is recomputed daily as participants turn 18. This follows the concept of journalsystem `scripts/recompute-isminor.ts`; the code is not ported.",
+  "newText": "6. Minor status is computed on read, not stored or recomputed by a job. Web-staff shows an \"under 18\" marker on the participant page, on the review-item detail and in the feedback-composer header, never in the queue list, because the duty to report concern for a child depends on it and concern usually surfaces in inbound SMS and feedback replies. The marker is an aid only: the duty also covers children that adult participants mention (RDR-10). journalsystem `scripts/recompute-isminor.ts` is not used, because no logic branches on minor status after consent.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 59: minor status computed on read"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The worker decrypts the date of birth and computes age with `ageOn(dob, today)`,",
+  "newText": "Web-staff computes age with `ageOn(dob, today)`,",
+  "cuts": [
+   66
+  ],
+  "note": "loc 60: web-staff, not the worker"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "`EthicsApproval.lawVersion` is derived from the application-submission and approval dates and is documentary only; no consent logic branches on it (REQ-GOV-003).",
+  "newText": "Stricter reading by design: the 2027 wording of 18 § governs every consent, whichever wording transitional points 2–3 select, so every 16–17-year-old gets the maturity assessment and no law-version field is kept (REQ-GOV-003; DBR-019).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 61: no law-version field (DBR-019); the shared transitional-rule paragraph above stays verbatim"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "So G3 needs only a short confirmation that the pilot texts do not rely on that paragraph, and G4 checks the 19 § wording and SFSR for later amendments.",
+  "newText": "G3 therefore needs no married-minor confirmation; G4 checks the 19 § wording and SFSR for later amendments (W-08).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 62: G3 married-minor confirmation goes; W-08 stays active under cut 5"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Default: no automatic action.",
+  "newText": "Default: no automatic action (DBR-020).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 63: DBR-020"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The system already recomputes minor status daily (RDR-13 pt 6); staff get the birthday event in the staff worklist only if the ethics decision requires an action.",
+  "newText": "Staff see an \"under 18\" marker computed on read (RDR-13 pt 6); no birthday worklist event is built, and one is added only if the ethics decision requires an action.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 64: no birthday worklist event"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "10. The RCT protocol follows SPIRIT-C 2026 and the RCT report follows CONSORT-C 2026, because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14, EXT).",
+  "newText": "10. The PI decides in the protocol work whether the RCT protocol and report follow SPIRIT-C 2026 and CONSORT-C 2026; the plan recommends them because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14, EXT; plan §14 phase C).",
+  "cuts": [
+   11
+  ],
+  "note": "loc 65: SPIRIT-C/CONSORT-C the PI's choice"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Status:** proposed · **Owner:** PI + randomisation statistician ·",
+  "newText": "**Status:** proposed · **Owner:** PI + list generator ·",
+  "cuts": [
+   13
+  ],
+  "note": "loc 66: owner"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "SRC-GUIDE-05 items 17a, 17b, 18, 19 (EXT), SRC-GUIDE-07 items 21a, 21b, 22, 23 (EXT)",
+  "newText": "SRC-GUIDE-05 (EXT), SRC-GUIDE-07 (EXT)",
+  "cuts": [
+   11
+  ],
+  "note": "loc 67: Sources without item pinpoints"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The randomisation statistician sets the block sizes in the randomisation plan",
+  "newText": "The list generator sets the block sizes in the randomisation plan",
+  "cuts": [
+   13
+  ],
+  "note": "loc 68: pt 1 block sizes"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "(SPIRIT 2025 item 21b, SRC-GUIDE-07, EXT; CONSORT 2025 expanded item 17b asks whether trialists were or became aware of block sizes; Q-11)",
+  "newText": "(SPIRIT 2025 and CONSORT 2025, SRC-GUIDE-07 and SRC-GUIDE-05, EXT; Q-11)",
+  "cuts": [
+   11
+  ],
+  "note": "loc 69: pt 1 citation without item pinpoints"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The randomisation statistician sets the strata, supplies at least twice the expected slots per stratum",
+  "newText": "The list generator sets the strata, supplies at least twice the expected slots per stratum",
+  "cuts": [
+   13
+  ],
+  "note": "loc 70: pt 1 strata"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "2. A **randomisation statistician** (unblinded) with no enrolment, feedback, follow-up or analysis role generates the list offline with a documented script and seed. Before upload, its SHA-256 is placed in the trial master file. The trial statistician, who analyses, is a different person and stays blinded (RDR-18 point 4).",
+  "newText": "2. A **list generator** (unblinded), appointed by the PI (Q-11), generates the list offline with a documented script and seed. The list generator is an independent member of the research group with no enrolment, eligibility, feedback, follow-up or analysis role, or Karolinska Trial Alliance if it supplies a list file only. The list generator need not be a statistician, and no second statistician is needed (CONSORT 2025 item 17a asks only who generated the sequence and how; SRC-GUIDE-05, EXT). If KTA supplies the list file, KTA receives no reconciliation report and no study data, and the PI names an independent member of the research group to receive the report (pt 6). Allocation in KTA's own tool is not proposed (I-07). Before upload, the list's SHA-256 is placed in the trial master file. The trial statistician, who analyses, is a different person and stays blinded as the unblinding plan says (Q-34; RDR-18 point 4).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 71: pt 2 list generator"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The randomisation statistician's reconciliation against the commitment detects tampering.",
+  "newText": "The list generator's reconciliation against the commitment, run at the event points of pt 6, detects tampering. While enrolment is open, a fault between two points is found at the next one.",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "locs 72 and 73 (same anchor): cut 13's role name with cut 6's event points"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "6. The randomisation statistician reconciles slots against allocations monthly and at each lock, through an `alloc_owner` function (`alloc.reconcile()`)",
+  "newText": "6. The list generator (or, if KTA supplied the list, the research-group member the PI names; pt 2) reconciles slots against allocations at fixed event points: after the first ≈20 RCT allocations, after any deploy or CHG during enrolment that touches allocation, eligibility or strata, at ≈80 allocations, and at the T1 and final locks (REQ-RND-006), through an `alloc_owner` function (`alloc.reconcile()`)",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "locs 74 and 75 (overlapping anchors): role from cut 13, cadence from cut 6; the rest of pt 6 unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Age-group reporting follows CONSORT-C 2026 items 25.1 and 28.1 (SRC-GUIDE-14, EXT).",
+  "newText": "Counts by age group are available for the reporting guideline the PI chooses (CONSORT-C 2026 recommended; SRC-GUIDE-14, EXT).",
+  "cuts": [
+   11
+  ],
+  "note": "loc 76: age-group counts for the guideline the PI chooses"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "otherwise self-declaration or a one-bit query.",
+  "newText": "otherwise self-declaration in the RCT screening call, with no data transfer (DBR-007). On the shared instance the pilot texts mention the lookup (DBR-008).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 77: pt 7 (DBR-007, DBR-008)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "the randomisation statistician's reconciliation is the detective control.",
+  "newText": "the list generator's reconciliation, at the event points of pt 6, is the detective control. The DPIA input names these points.",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "locs 78 and 79 (same anchor): residual-risk paragraph"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "moves `scheduled` and `claimed` rows in scope to `cancelled`",
+  "newText": "moves `scheduled` rows in scope to `cancelled`",
+  "cuts": [
+   23
+  ],
+  "note": "loc 80: the claim state is gone"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Because one number belongs to one participant (RDR-12), a STOPP normally matches exactly one participant;",
+  "newText": "Because one number belongs to one non-withdrawn participant (RDR-12), which a partial UNIQUE index on `identity.participant.phone_hmac` enforces, a STOPP is matched against non-withdrawn participants and matches at most one;",
+  "cuts": [
+   50
+  ],
+  "note": "loc 81: STOPP matched against non-withdrawn participants"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- **Multi-match** (an error case, for example a recycled number, RSK-18): all sends to every matched participant are paused at once, and the case goes to a staff list showing phone-hash metadata only. `leave_study` is recorded only for participants a staff call confirms. The confirmation SMS is sent once the first withdrawal is recorded (REQ-WDR-009).",
+  "newText": "- **Multi-match** (defensive; the index makes it impossible among non-withdrawn participants): all sends to every matched participant are paused at once and the review item is flagged for a staff call. `leave_study` is recorded only through a staff-recorded withdrawal that the call confirms, and the confirmation SMS is sent once the first withdrawal is recorded. A STOPP whose number matches only withdrawn participants has no STOPP effect and gets no confirmation. It is stored and reviewed like any inbound SMS (REQ-WDR-009).",
+  "cuts": [
+   50
+  ],
+  "note": "loc 82: defensive multi-match; STOPP from a withdrawn number has no effect"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "5. **Data-subject requests** go to a register and are forwarded to the controller within two working days.",
+  "newText": "5. **Data-subject requests** go to a register and are forwarded to the controller within two working days. *Held: cut 22 (no in-system DSR register; requests forwarded to KI's registrator) waits for the archive check in CHG-0001; this text applies until then.*",
+  "cuts": [
+   22
+  ],
+  "note": "loc 83: hold note only; the DSR register stays"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Erasure destroys the participant's data key (crypto-shredding). Ledger rows and the audit hash chain stay intact;",
+  "newText": "*Held: cut 7 (OD-4: single KEK, erasure by overwrite, one destruction register), with its draft entry C2, waits for the archive check in CHG-0001; this text applies until then.* Erasure destroys the participant's data key (crypto-shredding). Ledger rows and the audit hash chain stay intact;",
+  "cuts": [
+   7
+  ],
+  "note": "loc 84: hold note only; draft entry C2 not filed and given no DBR number (nested brackets smoothed)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Q-36(b): default kept only in `identity.phone_block`, which `studyctl erase` overwrites |",
+  "newText": "Q-36(b): default kept only in `identity.phone_block`, which `studyctl erase` overwrites (cut 72, no side table and self-declaration at RCT screening, is held for the archive check in CHG-0001 and for KI's decision on Q-36(b)) |",
+  "cuts": [
+   72
+  ],
+  "note": "loc 85: hold note in the erasure-footprint Phone hash row; written Q-36(b), as in the same cell and the rest of the document"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| Inbound bodies | `inbound.inbound_body`, one copy per matched participant | That participant's copy is unreadable; other matched participants' copies are unaffected |",
+  "newText": "| Inbound bodies | `inbound.inbound_body`, one copy, matched to one participant | Unreadable when it is matched to that participant |",
+  "cuts": [
+   51
+  ],
+  "note": "loc 86: one inbound copy (key-neutral; cut 7 held)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "including the multi-match pause, staff-confirmed withdrawal and `reinstate_erroneous_withdrawal` cases.",
+  "newText": "including the defensive multi-match pause, a STOPP whose number matches only withdrawn participants, and `reinstate_erroneous_withdrawal` cases; a catalogue test proves the partial UNIQUE index on `phone_hmac`.",
+  "cuts": [
+   50
+  ],
+  "note": "loc 87: STOPP invariants"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Option 1 (recommended):** the feedback SOP and phrase bank forbid individual sleep-window prescriptions.",
+  "newText": "**Option 1 (recommended):** the clinician handbook and the frozen phrase bank forbid individual sleep-window prescriptions.",
+  "cuts": [
+   29
+  ],
+  "note": "loc 88: handbook wording"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Calendar dates become day offsets** from randomisation (or consent), plus year-month for season",
+  "newText": "**Calendar dates become day offsets** from randomisation (or consent), plus year-month for season; in the blinded outcomes package each timepoint's day offset is measured from its window opening instead, as pt 4 says",
+  "cuts": [
+   41
+  ],
+  "note": "loc 89: blinded day offsets from window opening; \"(pt 4)\" written \"as pt 4 says\" so that two parentheses do not follow each other; the parenthesis after it is unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "3. **Key file.** Study code ↔ name, phone and date of birth. Exported separately, approved by two people, delivered to the controller and never to either statistician.",
+  "newText": "3. **Key file.** Study code ↔ name, phone and date of birth. Exported separately, approved by two people, delivered to the controller and never to the trial statistician or the list generator. Proposed cut 64 of the design analysis (no separate key-file export; identity reaches KI only as the separate key table of the archive package) is held for the archive check in `changes/CHG-0001.md`.",
+  "cuts": [
+   64,
+   13
+  ],
+  "note": "locs 90 and 91 (overlapping anchors): cut 64 hold note with cut 13's role names carried into it"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "with the timepoint and the day offset from allocation; mode of administration",
+  "newText": "with the timepoint and the day offset from that timepoint's window opening (not from allocation, so that no Q-12 anchor separates the arms); mode of administration",
+  "cuts": [
+   41
+  ],
+  "note": "loc 92: same text as REQ-DAT-004"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm, or if its presence or timing alone separates the arms.",
+  "newText": "A golden-file test on a synthetic study with known arms fails if any blinded-package variable is present for only one arm.",
+  "cuts": [
+   41
+  ],
+  "note": "loc 93: same text as REQ-DAT-004"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The randomisation statistician and the trial statistician are different people (RDR-14).",
+  "newText": "The list generator and the trial statistician are different people (RDR-14).",
+  "cuts": [
+   13
+  ],
+  "note": "verifier: RDR-18 pt 4, the last occurrence of the retired role; cut 13 renames the randomisation statistician the list generator, and RDR-14 no longer defines the old role; not a listed location (spec miss)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   Reporting and protocol standards: the RCT protocol follows SPIRIT 2025 (SRC-GUIDE-07) with SPIRIT-C 2026, and the RCT report as a whole follows CONSORT 2025 (SRC-GUIDE-05) with CONSORT-C 2026, including the age-group items 25.1 and 28.1, because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14); the non-randomised pilot reports with TREND (SRC-GUIDE-15), not the CONSORT extension for randomised pilot trials; all EXT.",
+  "newText": "   Reporting and protocol standards are the PI's choice in the protocol and manuscript work (plan §14 phase C; SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-14 and SRC-GUIDE-15, EXT); the export supplies the data elements listed above.",
+  "cuts": [
+   11
+  ],
+  "note": "loc 94: reporting standards the PI's choice; the Q-18 sentence after it kept"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A primary T1 lock and a final lock, each with a lock export and an encrypted, hashed dump.",
+  "newText": "A primary T1 lock and a final lock, each with a lock export and an encrypted, hashed dump (proposed cut 42 of the design analysis, a lock as a receipted, hashed lock export only, with no dump, is held for the archive check in `changes/CHG-0001.md`).",
+  "cuts": [
+   42
+  ],
+  "note": "loc 95: hold note only"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "data-key destruction alone is erasure (RDR-15), not gallring.",
+  "newText": "data-key destruction alone is erasure (RDR-15), not gallring. Cut 7 (erasure by overwrite on the same participant-scoped path, one destruction register) is held, with its draft entry C2, for the archive check in CHG-0001.",
+  "cuts": [
+   7
+  ],
+  "note": "loc 96: hold note only (nested brackets smoothed; C2 not filed)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - (h) original timestamps (ISO 8601 with UTC offset) and creation metadata kept, with day offsets used only in research datasets.",
+  "newText": "   - (h) original timestamps (ISO 8601 with UTC offset) and creation metadata kept, with day offsets used only in research datasets.\n\n   Proposed cut 8 of the design analysis (structured data only as vertical-bar CSV, without the XML option; the codebook, retention map, schema document, dry-run reports and decisions as CSV or UTF-8 text rather than PDF/A rendered in the system) is held for the archive check in `changes/CHG-0001.md`; the list above applies until KI's arkivansvarig has answered (plan §13; OD-9).",
+  "cuts": [
+   8
+  ],
+  "note": "loc 97 (apply-partly): hold note for the format part of cut 8"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "the per-participant consent records (REQ-DAT-016)",
+  "newText": "the per-participant consent records (REQ-DAT-016; rendered at export, or at consent if KI's archive requires it, DBR-015)",
+  "cuts": [
+   8
+  ],
+  "note": "loc 98 (apply-partly): C16 back-citation (DBR-015)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the controller wants a dump preserved as well, the DPA must specify escrow of the KEK and data keys to the controller's archive.",
+  "newText": "If the controller wants a dump preserved as well, the DPA must specify escrow of the KEK and data keys to the controller's archive. (Under cut 7, held with its draft entry C2 for the archive check in CHG-0001, only the KEK would be escrowed.)",
+  "cuts": [
+   7
+  ],
+  "note": "loc 99: hold note only (nested brackets smoothed; C2 not filed)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A type that no row of the plan names reads \"KI decision pending\": its proposal is the former row of `governance/gallringsframställan.md` (rows A–N, not filed under KI), and the type is kept until KI decides. Page numbers are those of the filed PDF.",
+  "newText": "A type that no row of the plan names reads \"KI decision pending\": its proposal is the former row of `governance/gallringsframställan.md` (rows A–N, not filed under KI), and the type is kept until KI decides. Page numbers are those of the filed PDF. Proposed cut 43 of the design analysis (about 11 coarse information types, each on one row of KI's dokumenthanteringsplan or pending a KI decision, rendered as CSV only, with `retention.apply()` driven by the map) is held for the archive check in `changes/CHG-0001.md`; this table applies until KI's arkivansvarig has answered.",
+  "cuts": [
+   43
+  ],
+  "note": "loc 100 (apply-partly): hold note for the coarse map and data-driven gallring"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "list file: KI decision pending (särskilt gallringsbeslut; KI question list); proposal as former row L; kept until decided",
+  "newText": "list file: KI decision pending (särskilt gallringsbeslut; KI question list); proposal as former row L; kept until decided, and decided before the list is imported (G5), when former row L would act",
+  "cuts": [
+   43
+  ],
+  "note": "loc 101 (apply-partly): row 10 list-file decision before the import"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| 22 | Protocol deviations and PI assessments |",
+  "newText": "| 22 | Protocol deviations and PI assessments (moving the PI assessments out of the system to the TMF, proposed cut 57, is held for the archive check in CHG-0001) |",
+  "cuts": [
+   57
+  ],
+  "note": "loc 102: hold note in row 22's information-type cell"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Webbsidor, Bevaras (p. 43); token pages open | WARC 1.1 or WACZ 1.1.x; data behind token pages through the extract (inferred)",
+  "newText": "Webbsidor, Bevaras (p. 43); token pages open, captured per release on the stricter reading that they are the project's web pages (DBR-017; KI confirms, KA-01) | WARC 1.1 or WACZ 1.1.x; uncompressed WARC 1.1 until KI's arkivansvarig accepts WACZ, whose ZIP container and JSON index files pt 8 (d) and (e) exclude (KA-03); data behind token pages through the extract (inferred)",
+  "cuts": [
+   46
+  ],
+  "note": "loc 103 (apply-partly): row 29 (DBR-017); cut 46 itself not made"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "with SPIRIT-C and CONSORT-C 2026, which apply because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14); all EXT.",
+  "newText": "with SPIRIT-C and CONSORT-C 2026 if the PI applies them, as the plan recommends because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14; plan §14 phase C); all EXT.",
+  "cuts": [
+   11
+  ],
+  "note": "loc 104: Context last sentence"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "An SMS adapter interface allows a vetted second Swedish provider to be switched in as a Kritisk-Studie change.",
+  "newText": "An SMS adapter interface (a fake and one live adapter) lets the provider be switched as a Kritisk-Studie change with the archive check (plan §13) and T14; if the new provider is a sub-processor, KI's prior written authorisation (Art. 28(2)) comes first. No second provider is vetted, contracted or integrated in advance (cut 53 of the design simplification analysis, owner direction 2026-12-11; KI's authorised representative decides this default under Q-04). A switch is prepared only on a trigger: a refusal or no answer under the role decision above, when the fallback order of the 2026-12-11 SMS provider comparison (analysis, not a decision: KI's SMS Teknik \"SMS Connect\" arrangement first, then an EU-only provider with a processor DPA) is put to KI's authorised representative; an outage longer than 24 hours; or two outages in a quarter in the incident and outage log (REQ-OPS-014). Letter A asks whether the number can be ported out.",
+  "cuts": [
+   53
+  ],
+  "note": "loc 105: no second provider in advance; the porting sentence after it stays; \"SMS Connect\" in double quotes as in the plan"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - The roles memo and the DPA keep the operator role contractually and organisationally separate, limit plaintext access to what is necessary, and record the controller's olämplighetsprövning.",
+  "newText": "   - The roles memo and the DPA keep the operator role contractually and organisationally separate and limit plaintext access to what is necessary. By default the controller records its olämplighetsprövning for the four recipients as one section of its DPIA, drafted from the eSam checklist (SRC-GUIDE-13, EXT) in the DPIA input pack (WP19-T06), preliminary at G0 and signed with the DPIA by G3, rather than as a separate document, and redoes it on a change of operator, hosting, backup or SMS provider through the plan §13 CHG. KI's authorised representative decides the assessment and its form.",
+  "cuts": [
+   69
+  ],
+  "note": "loc 106 (apply-partly): 10:2a assessment by default as a DPIA section"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - \"OSL outsourcing opinion received and this point documented\" is a G3 entry criterion (RSK-09).",
+  "newText": "   - \"OSL outsourcing opinion received, and the controller's olämplighetsprövning recorded (by default as a section of its signed DPIA)\" is a G3 entry criterion (RSK-09).",
+  "cuts": [
+   69
+  ],
+  "note": "loc 107 (apply-partly): G3 criterion"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "An off-host, append-only erasure register in the Object Lock bucket is the control that stops a restore or PITR from bringing an erased participant back (REQ-OPS-011).",
+  "newText": "An off-host, append-only erasure register in the Object Lock bucket is the control that stops a restore or PITR from bringing an erased participant back (REQ-OPS-011). Cut 7 would widen it to a destruction register for every executed erasure and gallring; the cut and its draft entry C2 are held for the archive check in CHG-0001.",
+  "cuts": [
+   7
+  ],
+  "note": "loc 108: hold note only (nested brackets smoothed; C2 not filed)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "One recruitment/information host and one short SMS-link host.",
+  "newText": "One recruitment/information host and one short SMS-link host; both domains are registered at G0 (Q-24). The recruitment/information host is not built for the pilot. The pilot's study-information page is, by default, KI's standard research-recruitment page on KI's own website, with its text (information summary, contact routes, links to the privacy notice and the accessibility statement) in the G2 pilot application (WP19-T07). KI's communications function confirms by G1 that it can publish the page and states which third-party scripts it carries (input to the DPIA input pack, WP19-T06). If KI cannot publish it, a static, form-less page is built on the recruitment host, with its text in the G2 application. The recruitment host is built at G4 only if Q-16 confirms paid ads or the RCT interest form is adopted (WP08-T07); it then serves as the ad landing page and later as the post-close notice. Wherever the page is hosted, REQ-OPS-013 captures it as written (RDR-18 pt 11 row 29).",
+  "cuts": [
+   37
+  ],
+  "note": "loc 109: recruitment host deferred; KI's page by default"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the pilot and the RCT have the same controller, they run on one instance and REQ-ENR-006 (pilot participants excluded from the RCT) is an ordinary lookup.",
+  "newText": "If the pilot and the RCT have the same controller, they run on one instance and REQ-ENR-006 (pilot participants excluded from the RCT) is an ordinary lookup. The pilot information and consent text carries a sentence, drafted as a [PLATSHÅLLARE] for the PI, that the hashed number is checked at later enrolment to exclude pilot participants from the RCT and to keep one number per participant (DBR-008); the same-instance lookup and REQ-CON-003 rest on that sentence.",
+  "cuts": [
+   14
+  ],
+  "note": "loc 110: pilot-text sentence (DBR-008)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "If the controllers differ, they run on separate instances that share **no** keys or data, and one of these is chosen by G2 (Q-02):",
+  "newText": "If the controllers differ, they run on separate instances that share **no** keys or data, and pilot participants are kept out of the RCT only by self-declaration (Q-02; DBR-007):",
+  "cuts": [
+   14
+  ],
+  "note": "loc 111: self-declaration only (DBR-007)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "    - (a) self-declaration of pilot participation in the RCT screening call, with no data transfer; or",
+  "newText": "    - self-declaration of pilot participation in the RCT screening call, with no data transfer. A one-bit query between instances under an inter-controller arrangement (former option (b)) is not built (cut 14).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 112: former option (a)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "    - (b) the pilot information and consent text states that the hashed number will be checked to exclude the participant from the later RCT, and a written arrangement between the controllers (Art. 26 or a disclosure agreement recording the OSL ground) governs a one-bit query that the pilot instance answers. No hash list is shared.",
+  "newText": "",
+  "cuts": [
+   14
+  ],
+  "note": "loc 113: first half of option (b) deleted"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": " The one-bit query needs a named ground: consent (OSL 12 kap. 2 §), self-declaration (option a) or another ground in the arrangement; OSL 10 kap. 15 a § and 27 § do not apply to 24 kap. 8 § records (SRC-LAW-17, EXT).\n",
+  "newText": "",
+  "cuts": [
+   14
+  ],
+  "note": "loc 114: rest of option (b) deleted with the space before it and the line break after it; the blank line before the closing paragraph stays; SRC-LAW-17 stays on the Sources line (pt 3 cites it)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The choice goes into the Art. 30 and DPIA input; plan §7.7 follows it.",
+  "newText": "The route goes into the Art. 30 and DPIA input; plan §7.7 follows it.",
+  "cuts": [
+   14
+  ],
+  "note": "loc 115: \"The route\""
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "With KI as controller of every sub-study (default, for KI's authorised representative to confirm), one instance; options (a) and (b) apply only if KI says otherwise.",
+  "newText": "With KI as controller of every sub-study (default, for KI's authorised representative to confirm), one instance; self-declaration applies only if KI says otherwise. The RCT screening call asks about pilot participation in either case (DBR-007).",
+  "cuts": [
+   14
+  ],
+  "note": "loc 116: closing paragraph (DBR-007)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "A WP18 task generates the table from plan §10.1 (WP18-T07, REQ-GOV-010).",
+  "newText": "A WP18 task keeps the table by hand from plan §10.1 and checks it against the tagged build at each release tag (WP18-T07, REQ-GOV-010).",
+  "cuts": [
+   27
+  ],
+  "note": "loc 117: provenance table kept by hand, checked at each release tag"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "n<5 suppression alone is not that test; re-checked at G4 (W-04).",
+  "newText": "n<5 suppression alone is not that test.",
+  "cuts": [
+   5
+  ],
+  "note": "loc 118: W-04 is cut; the in-force reading stands"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Development, hosting, pen tests and the accessibility audit need funding",
+  "newText": "Development, hosting and pen tests need funding (the accessibility review is an own review, REQ-ACC-001)",
+  "cuts": [
+   28
+  ],
+  "note": "loc 119: departures table, unbudgeted IT costs"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Filled in by the named humans only. One row per RDR approval event.",
+  "newText": "Filled in by the named humans only. One row per RDR approval event. *Proposed and held (design simplification cut 48): one signature page per gate approving the RDRs listed for that gate at a named commit, signed by the PI, the operator and, for RDR-11, -15, -18 and -21, the controller signatory, with a clause map from each operative point of those four RDRs to the signed DPA annex, DPIA, gallringsbeslut or safety SOP, and carrying the batched design-basis confirmations; KI would register the page, and this table would keep its KI reference and SHA-256. It changes a records-handling routine, so it is held for the archive check in `changes/CHG-0001.md`; until KI's arkivansvarig has answered, the table below is used as written.*",
+  "cuts": [
+   48
+  ],
+  "note": "loc 120: hold note only; the approval table is unchanged"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "register v0.3 and IPS v0.6. Every RDR stays `proposed`; no approval field is touched. |\n",
+  "newText": "register v0.3 and IPS v0.6. Every RDR stays `proposed`; no approval field is touched. |\n| 2026-12-11 | 0.12 | Design simplification cuts (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). Applied: cuts 2, 5, 6, 9, 10, 11, 12, 13, 14, 20, 21, 23, 24, 25, 27, 28, 29, 30, 33, 35, 37, 39, 41, 49, 50, 51, 53, 54, 55, 65, 66, 67, 68, 73, 74, 76 and 77, and in part cuts 8 (the C16 consent-record trigger), 26 (the parts not already in place), 38 (the Q-07 default), 43 (the list-file timing of row 10), 46 (DBR-017 and uncompressed WARC 1.1 until KI accepts WACZ; the cut itself is not made) and 69 (the olämplighetsprövning as a DPIA section). Rules 1 and 4: REQ status is derived (OD-1), and a citation must be VER before approval only where it is load-bearing at the RDR's gate; RDR-11, -15, -18 and -21 are approved only on provisions VER-verified in the legal opinion or by the confirming role of a confirmed entry. Header binds to the matrix and the IPS at the commit or tag an approval names, and to the method and register at the versions an approval names. RDR-01: the MDSW route is one sentence with the analysis at re-baseline, the template is a 4–6-page outline that adopts IPS §3/§3a and the content design by reference, the claims audit is a seven-point claims check (DBR-025), the p.2 categories are recorded (DBR-024), no letter to Läkemedelsverket is planned, and the guard sentence follows the derived status. RDR-03: staff record the send time; pending-row migration only on a Kritisk-Studie CHG; no history client and no automated resend; time-travel simulation in CI; the pilot's reporting guideline is the PI's choice (the TREND follow-up is settled). RDR-04: one matched participant, id-less callbacks stored, the replay test limited to callbacks that carry an id, SRC-GUIDE-29 cited. RDR-05: phrase bank as a frozen content item (DBR-023), the earlier-feedback list once IPS §3 covers it, rater export deferred to G4, and the read-page MFA fallback deferred to its trigger. RDR-06: the lint covers the phrase bank. RDR-08: the Q-07 default of no displayed sum for ISI-only cut-offs. RDR-09: number confirmation before the pilot follow-up window and an RCT control fixed at G4 (DBR-009); the identity check is RCT-only. RDR-10: no weekly checklist item (DBR-026), the crisis block versioned apart from the release, the safety SOP written as one clinician handbook with the ground table (DBR-001), and the caller's handover in the pre-consent call. RDR-11: no journal module. RDR-12: notice columns on the prospect row, an RCT study information page with an optional interest form (DBR-027), the task basis from the controller record, no birth-year hash in the pilot, one information text with an under-18 section (DBR-006), scopes fixed in the release configuration (DBR-022), a partial UNIQUE phone index, a neutral notice to people not included, and the two-year lapse counted from the decision date (DBR-021). RDR-13: no guardian path (DBR-018), the 2027 wording of 18 § for every consent (DBR-019), minor status computed on read, no birthday event (DBR-020), SPIRIT-C and CONSORT-C the PI's choice. RDR-14: the list generator replaces the randomisation statistician, reconciliation at event points, self-declaration (DBR-007) and the pilot-text sentence (DBR-008). RDR-15: STOPP matched against non-withdrawn participants, one inbound copy, the claim state removed. RDR-16: the clinician handbook. RDR-18: the list generator named in pts 3 and 4, blinded day offsets from window opening, reporting standards the PI's choice, consent records rendered at export or at consent (DBR-015), the list-file decision before the import, and token pages captured per release (DBR-017), as uncompressed WARC 1.1 until KI accepts WACZ. RDR-20: SPIRIT-C and CONSORT-C if the PI applies them. RDR-21: an SMS provider switch only on a trigger, the recruitment host deferred with KI's page as the default, and option (b) of pt 11 removed. RDR-22: the provenance table kept by hand, W-04 removed, the accessibility review an own review. Held for the archive check in `changes/CHG-0001.md`, as notes only: cuts 7 (with its draft entry C2, not filed), 22, 42, 48, 57, 64 and 72, and the held parts of cuts 8 and 43. Every RDR stays `proposed`; no approval field is touched. |\n",
+  "cuts": [
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   33,
+   35,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43,
+   46,
+   48,
+   49,
+   50,
+   51,
+   53,
+   54,
+   55,
+   57,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   72,
+   73,
+   74,
+   76,
+   77
+  ],
+  "note": "history row 0.12 (combined, all historyCuts); oldText is the end of the 0.11 row, kept unchanged"
+ }
+]

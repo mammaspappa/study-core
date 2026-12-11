@@ -1,0 +1,100 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "asserts that no token, secret or HMAC appears",
+  "newText": "asserts that no token, secret or `whendelivered` outbox reference appears",
+  "findingId": "C3-01",
+  "note": "Cut 52: the whendelivered HMAC is gone; the logged secret is the outbox reference, as REQ-PRV-006 and plan §7.6 now say."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Captured app logs contain no token, webhook secret or HMAC.",
+  "newText": "Captured app logs contain no token, webhook secret or `whendelivered` outbox reference.",
+  "findingId": "C3-01",
+  "note": "Cut 52: same rename in the WP04 acceptance line."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "controller-decided erasure | `app_export` (exports, key file); EXECUTE on `retention.apply()` and `erasure.apply()` (owned by `retention_owner`); nothing else |",
+  "newText": "controller-decided erasure, the audited outcome record of an uncertain send (REQ-SCH-017) | `app_export` (exports, key file); EXECUTE on `retention.apply()` and `erasure.apply()` (owned by `retention_owner`) and on the function that records an uncertain send's outcome (REQ-SCH-017); nothing else |",
+  "findingId": "C3-02",
+  "note": "Cut 24 gives studyctl an audited command that records the operator's dashboard check (REQ-SCH-017, WP03-T04); the processes table said 'nothing else'. EXECUTE on a function only; no table grant (T18)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "There is no history client. At most one resend inside the window, and only when non-acceptance is positively established (",
+  "newText": "There is no history client and no automated resend. At most one manual resend inside the window, and only when non-acceptance is positively established (the dashboard shows no message; ",
+  "findingId": "C3-03",
+  "note": "Cut 24: the single resend is a manual operator action after the dashboard check (REQ-SCH-017, RDR-03 pt 5)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "No history-API client and no automated resend. At most one resend inside the window, and only when non-acceptance is positively established, recorded in",
+  "newText": "No history-API client and no automated resend. At most one manual resend inside the window, and only when non-acceptance is positively established (the dashboard shows no message), recorded in",
+  "findingId": "C3-03",
+  "note": "Cut 24 (g02 follow-up): 'manual' removes the apparent tension with 'no automated resend'."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(ON CONFLICT DO NOTHING; a replay creates no row, review item, STOPP effect or SMS)",
+  "newText": "(ON CONFLICT DO NOTHING; a replay that carries an id creates no row, review item, STOPP effect or SMS)",
+  "findingId": "C3-04",
+  "note": "Cut 51: an id-less replay can add a second row and review item (REQ-SAF-006, RDR-04 invariant)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| `stopp_confirmation` | STOPP from a matched participant |",
+  "newText": "| `stopp_confirmation` | STOPP from a matched non-withdrawn participant (REQ-WDR-009) |",
+  "findingId": "C3-05",
+  "note": "Cuts 50 and 51: an inbound STOPP is now matched to the most recently withdrawn holder when no non-withdrawn holder exists, and then has no STOPP effect and no confirmation."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the pilot coordinator confirms the number before T1;",
+  "newText": "in the pilot, the coordinator confirms the number before each follow-up window (T1 only under the Q-12 default);",
+  "findingId": "C3-06",
+  "note": "Cut 9 (g04 follow-up): match REQ-ASM-006 and RDR-09 pt 4 ('before each follow-up window (T1 only under the Q-12 default)'); 'pilot coordinator' is not a role, and Q-12(2) may add pilot windows."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Before the pilot follow-up window (T1 under the Q-12 default) and at the T4 contact attempt",
+  "newText": "Before each pilot follow-up window (T1 only under the Q-12 default) and at the T4 contact attempt",
+  "findingId": "C3-07",
+  "note": "Cut 9: same wording as REQ-ASM-006 ('before each follow-up window (T1 only under the Q-12 default)')."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the key-custody residual risk; coordinator-route residual risk (RSK-23);",
+  "newText": "the key-custody residual risk; the allocation-list residual risk (an operator with database-owner access could read the list), with the list generator's reconciliation at the event points of RDR-14 pt 6 as the detective control; coordinator-route residual risk (RSK-23);",
+  "findingId": "C3-08",
+  "note": "Cut 6: 'the DPIA input names these points' (RDR-14 residual risk); WP19-T06 had no item for it (g03 follow-up)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the list generator's reconciliation against the commitment is the detective control.",
+  "newText": "the list generator's reconciliation against the commitment, at the event points of RDR-14 pt 6, is the detective control.",
+  "findingId": "C3-08",
+  "note": "Cut 6: plan §7.5 restates the RDR-14 residual risk; align it with RDR-14 pt 3 and the residual-risk paragraph."
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "REQ-GOV-007, REQ-SCH-005,",
+  "newText": "REQ-GOV-007, REQ-ASM-006, REQ-SCH-005,",
+  "findingId": "C3-10",
+  "note": "Förenkling 9: fråga 13 i brev A tjänar REQ-ASM-006 (A.4 rad 13); g09-uppföljning."
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "RSK-10, RSK-17, RSK-25",
+  "newText": "RSK-10, RSK-17, RSK-18, RSK-25",
+  "findingId": "C3-10",
+  "note": "Förenkling 9: fråga 13 i brev A tjänar RSK-18 (A.4 rad 13)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "46elks account controls; harms ascertainment asymmetry;",
+  "newText": "46elks account controls; reassigned numbers: whether the RCT T1 window may rely on a signal only, for KI's authorised representative to decide (RSK-18, REQ-ASM-006); harms ascertainment asymmetry;",
+  "findingId": "C3V-M1",
+  "note": "Cut 9 ('The DPIA input pack lists the RCT T1 decision'): §14 phase B lists it, but WP19-T06, the task that builds the pack, did not. Same wording as §14 phase B."
+ }
+]

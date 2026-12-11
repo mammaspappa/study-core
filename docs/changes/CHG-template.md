@@ -15,6 +15,6 @@ Copy this file to `docs/changes/CHG-nnnn.md` (next free number) for every Kritis
 | Readability check | Only for a database major-version migration or a hosting move: readability check and risk assessment (RA-FS 2009:1 4 kap. 1 and 9 §§, 11 §, 13 § andra stycket; 6 kap. 3 § for a hosting move, which is a new uppdrag, and for a migration that KI's arkivansvarig treats as a driftsättning; SRC-LAW-25) |
 | EPM amendment reference | Dnr, if an amendment was needed (code blocks activation until it is verified) |
 | Verification | Tests (IDs), UAT/OQ evidence |
-| CONSORT-EHEALTH change note | Text for the release notes (date, what changed, why) |
+| CONSORT-EHEALTH change note | Text for the CHANGELOG entry and, for a Kritisk-Studie change, its row in the "Ändringar efter studiestart" table (date, release or tag, what changed, why, cohort affected, ändringsansökan reference) |
 | Approved by | Name, role, date (humans only) |
 | Release | Tag the change ships in |

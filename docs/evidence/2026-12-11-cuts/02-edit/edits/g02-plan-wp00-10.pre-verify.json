@@ -1,0 +1,563 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Code tasks are test-first: write the failing test (its title carries the REQ/BL IDs), run it, implement, run it again, update the matrix and `progress.md`, then commit (`claude-code-playbook.md` §2).",
+  "newText": "- Code tasks are test-first: write the failing test (its title carries the REQ/BL IDs), run it, implement, run it again, update `progress.md` (and the matrix only when a REQ's text, source or test path changes; REQ status is derived, matrix §1, OD-1), then commit (`claude-code-playbook.md` §2).",
+  "cuts": [
+   12
+  ],
+  "note": "Conventions: matrix updated only when a REQ's text, source or test path changes; status derived (OD-1)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(1) \"RDR-nn must be approved\" in a WP's Traces gates only (a) setting a REQ to `implemented` and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ stays `in-progress` meanwhile.",
+  "newText": "(1) \"RDR-nn must be approved\" in a WP's Traces gates only (a) a REQ's derived status reaching `implemented` (matrix §1) and (b) enabling the function outside dev and CI. It does not gate writing or merging code and tests, and the REQ derives to `in-progress` meanwhile.",
+  "cuts": [
+   12
+  ],
+  "note": "RDR approval bullet (1): derived status wording; (2) and (3) unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| WP17 | Accessibility | audit 2027-06-30 | G3 |",
+  "newText": "| WP17 | Accessibility | own review 2027-06-30 | G3 |",
+  "cuts": [
+   28
+  ],
+  "note": "WP table: WP17 external audit -> own review"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| WP18 | Validation and release management | OQ/UAT 2027-07-15; RCT 2027-12-15 | G3 / G5 |",
+  "newText": "| WP18 | Validation and release management | pilot UAT 2027-07-15; RCT UAT 2027-12-15 | G3 / G5 |",
+  "cuts": [
+   32
+  ],
+  "note": "WP table: WP18 targets as the two UATs"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [x] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every file under `docs/regulatory/` and every RDR, ADR and system description has a version header and a history row, and that internal links resolve.",
+  "newText": "- [x] **T04.** Write `tests/docs/regulatory-docs.test.ts`. It checks that every document that is signed, submitted or delivered to the controller (every file under `docs/regulatory/`, `docs/governance/`, `docs/system-description/` and `docs/correspondence/`, every RDR and ADR, and the intended-purpose statement) has a version header and a history row, and that internal links resolve; working documents are versioned by git commit and tag (design simplification cut 49).",
+  "cuts": [
+   49
+  ],
+  "note": "WP00-T04 scope: version headers only on documents signed, submitted or delivered; third sentence kept"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  *Done 2026-12-10 on the owner's direction to document the design basis; revised twice after review the same day.*",
+  "newText": "  *Done 2026-12-10 on the owner's direction to document the design basis; revised twice after review the same day.*\n- [ ] **T12.** Derive REQ status from evidence (owner direction 2026-12-11, OD-1; REQ-DOC-001). In `tests/lib/trace.ts`, `deriveReqStatus` derives planned → in-progress → implemented → verified from the T:/I:/D: evidence (rules 2, 3, 8; a T: entry naming no test file is not evidence). A row is held at in-progress by an RDR that is not approved (rule 4), by a DBR that is not confirmed (`tests/lib/basis.ts` `dbrHolds`; method §7) or, in the RDR-01 areas, by an rdr-01-status that is not a not-MDSW position (rule 7(a)). The matrix Status cell holds only `—`, `withdrawn` or `n/a`, and CI fails on any other value. Rule 7(b) fails CI when a test outside the WP00 guard set carries the ID of an RDR-01-area REQ whose primary WP is not WP00 while rdr-01-status is not a not-MDSW position (G1). `checkReqDbrGate` reads the derived status. Write `tests/lib/trace-report.ts` (`pnpm trace:report`): derived status and holds per REQ, and EXT/PRIM sources per gate, for the gate snapshot. Broken fixtures prove each rule.\n- [ ] **T13 (human).** Before G0, the owner sets the plan baseline tag `plan-baseline-g0` (§13); the G0 snapshot cites the tag and its commit. Claude Code prepares the baseline change set.",
+  "cuts": [
+   12,
+   18
+  ],
+  "note": "WP00: new T12 (cut 12, derived REQ status) and T13 (cut 18, baseline tag; numbered T13 because both cuts specified T12)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- T02b.\n- Approving the environment change.",
+  "newText": "- T02b.\n- T13.\n- Approving the environment change.",
+  "cuts": [
+   18
+  ],
+  "note": "WP00 Human: the baseline-tag task (T13, cut 18)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T06.** Write `docs/runtime-register.md`:",
+  "newText": "- [ ] **T06.** Write `docs/runtime-register.md` (checked at G4, the only runtime major-upgrade window; it replaces an automated support-matrix check):",
+  "cuts": [
+   62
+  ],
+  "note": "WP01-T06 lead-in: register checked at G4"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "for Fastify, Kysely, pg, otplib and jose,",
+  "newText": "for Fastify, Kysely, pg and otplib (jose only if the deferred Idura port is triggered),",
+  "cuts": [
+   31
+  ],
+  "note": "WP01-T06: jose only with the deferred Idura port"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T08.** CI checks: the deployed Node major is in every framework's declared support matrix; a transitive package-count ceiling holds; a PR that changes `pnpm-lock.yaml` must carry a lockfile-diff review.",
+  "newText": "- [ ] **T08.** Lockfile-diff review: a PR that changes `pnpm-lock.yaml` carries a ticked lockfile-diff checkbox in the PR template (new or changed packages, install scripts, sources). The automated Node support-matrix check and the transitive package-count ceiling are not built (cut 62 of the design simplification analysis, owner direction 2026-12-11); T06's runtime register is checked at G4 instead.",
+  "cuts": [
+   62
+  ],
+  "note": "WP01-T08: lockfile-diff checkbox only; support-matrix check and package ceiling not built"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "run veraPDF in CI on golden archive files as a development-only tool, never a runtime dependency (REQ-DAT-012).",
+  "newText": "run veraPDF in CI on golden archive files as a development-only tool, never a runtime dependency (REQ-DAT-012). The PDF library counts against the dependency budget (T05) of `studyctl` and of the worker, which carries the consent-time trigger of REQ-DAT-016 behind its default-off flag (DBR-015).",
+  "cuts": [
+   8
+  ],
+  "note": "WP01-T09: PDF library in the worker's budget too (C16 = DBR-015); format simplification held (CHG-0001)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  - journalsystem `src/lib/security/request-ip.ts`, `src/lib/security/api-key-compare.ts`, `src/lib/bankid/*`, `src/lib/auth/bankid-state-cookie.ts`.",
+  "newText": "  - journalsystem `src/lib/security/request-ip.ts`, `src/lib/security/api-key-compare.ts` (the `src/lib/bankid/*` and `src/lib/auth/bankid-state-cookie.ts` port is deferred, §7.4).",
+  "cuts": [
+   31
+  ],
+  "note": "WP02 Reuse: BankID port deferred"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** In `packages/crypto`: AES-256-GCM, per-person DEK wrapped by a KEK, HMAC phone index, token derivation.",
+  "newText": "- [ ] **T05.** In `packages/crypto`: AES-256-GCM, per-person DEK wrapped by a KEK, HMAC phone index, token derivation. (Cut 7, a single KEK with no per-person DEK under OD-4, is held for the archive check in CHG-0001, as is draft entry C2. Until then the per-person DEK design stands.)",
+  "cuts": [
+   7
+  ],
+  "note": "WP02-T05 hold note for cut 7 (C2 not filed, no DBR number)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T06.** Staff accounts and DB-backed sessions (8 h absolute, 60 min idle).",
+  "newText": "- [ ] **T06.** Staff accounts and DB-backed sessions (8 h absolute, 60 min idle; 15–30 min idle, default 30, for sessions that hold `feedback.send`).",
+  "cuts": [
+   56
+  ],
+  "note": "WP02-T06: shorter idle timeout for feedback.send sessions"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Mandatory TOTP before any data route. Port Idura OIDC with its tests.",
+  "newText": "Mandatory TOTP before any data route, the only second factor: enrolment (QR code and code entry) built new, reusing only the otplib verify path; the Idura OIDC port is deferred (§7.4).",
+  "cuts": [
+   31
+  ],
+  "note": "WP02-T06: TOTP the only second factor; Idura port deferred"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Re-authentication before sends and exports.",
+  "newText": "Re-authentication before exports; no per-send re-authentication for feedback.",
+  "cuts": [
+   56
+  ],
+  "note": "WP02-T06: no per-send re-authentication"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "participant-side `_enc` writes (recommended: per-person X25519 key pairs, with web-participant holding public halves only)",
+  "newText": "participant-side `_enc` writes (current plan: per-person X25519 key pairs, with web-participant holding public halves only; this ADR also records the owner's OD-4 decision, applied only after KI's arkivansvarig has answered the archive check in CHG-0001, where it is held with draft entry C2: a single KEK, one study-wide X25519 participant-write key pair whose private half sits under the KEK, and erasure by overwrite with a completeness test and one destruction register)",
+  "cuts": [
+   7
+  ],
+  "note": "WP02-T10 hold note for cut 7: OD-4 recorded in the ADR, applied only after the archive check (C2 not filed)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and catalogue tests that fail if a table lacks a mapping or a table or column lacks a COMMENT (REQ-DAT-015, REQ-DOC-009).",
+  "newText": "and catalogue tests that fail if a table lacks a mapping or a table or column lacks a COMMENT (REQ-DAT-015, REQ-DOC-009). Proposed cut 43 (about 11 coarse types, rendered as CSV only) is held for the archive check in `changes/CHG-0001.md`.",
+  "cuts": [
+   43
+  ],
+  "note": "WP02-T11 hold note for the held part of cut 43"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Idura tenant contract and sub-processor registration before Idura is used.",
+  "newText": "- Only if the deferred BankID port is triggered (§7.4): Idura tenant contract and sub-processor registration before Idura is used.",
+  "cuts": [
+   31
+  ],
+  "note": "WP02 Human: Idura contract only if the BankID port is triggered"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`whendelivered` URL carrying the dispatch id plus a per-dispatch HMAC",
+  "newText": "`whendelivered` URL carrying a random per-dispatch outbox reference (UUID) in the path",
+  "cuts": [
+   52
+  ],
+  "note": "WP03-T01: outbox reference instead of HMAC"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with SKIP LOCKED and a lease, and a gate re-check at claim time (phase, withdrawal, scope, sub-study, consent). Leader-only jobs hold the leader lock on a dedicated `pg.Client` outside the pool, with keepalive and a re-check each loop (or take `pg_try_advisory_xact_lock` inside each job transaction).",
+  "newText": "with a conditional update from `scheduled` to `sending` that records `sending_at`, so a row is claimed at most once. The gate re-check (phase, withdrawal, pause, scope, sub-study, consent) runs in step B under FOR UPDATE (REQ-SCH-007). A session advisory lock taken at worker start refuses a second worker.",
+  "cuts": [
+   23
+  ],
+  "note": "WP03-T02: conditional-update claim, no lease, no leader lock"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Correctness never depends on leadership.",
+  "newText": "Correctness never depends on that lock.",
+  "cuts": [
+   23
+  ],
+  "note": "WP03-T02: lock wording"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Tests: two workers; two leaders through reconciliation and missed marking with no duplicate provider call.",
+  "newText": "Tests: two concurrent claims of one row, of which exactly one wins; a second worker refused at start; suspending the sub-study stops the next due row.",
+  "cuts": [
+   23
+  ],
+  "note": "WP03-T02: new tests replace the two-worker/two-leader suites"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "An expired lease on a `sending` row → `uncertain`.",
+  "newText": "A `sending` row past the stale limit → `uncertain` (periodic job).",
+  "cuts": [
+   23
+  ],
+  "note": "WP03-T03: stale limit replaces the lease"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Reconciliation, in order: delivery report by dispatch id → 46elks history by recipient and time window → operator queue.",
+  "newText": "- [ ] **T04.** Uncertain sends (REQ-SCH-017): a late delivery report resolves the row through its outbox reference. Otherwise the row goes on the operator's list with an `uncertain_send` deviation, and an audited `studyctl` command records the outcome of the operator's 46elks dashboard check. No history-API client and no automated resend.",
+  "cuts": [
+   24
+  ],
+  "note": "WP03-T04 first sentence: no history-API reconciliation; rest of T04 unchanged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Delivery-report callbacks authenticate by the 46elks IP allowlist (trusted last proxy hop) plus a per-dispatch HMAC carried in the `whendelivered` URL. Inbound-SMS callbacks authenticate by the IP allowlist plus a static path secret configured on the number.",
+  "newText": "Delivery-report callbacks authenticate by the 46elks IP allowlist (trusted last proxy hop) plus a random per-dispatch outbox reference (UUID) in the `whendelivered` path. A report is accepted only if its body `id` equals the stored `provider_message_id`; for an `uncertain` row, the reported id and status are recorded. Inbound-SMS callbacks authenticate by the IP allowlist plus a static secret path segment configured on the number, and are rejected if `to` is not the study number.",
+  "cuts": [
+   52
+  ],
+  "note": "WP03-T06 authentication: path reference bound to the provider id"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(UNVERIFIED option to check in WP03 Human: HTTP Basic credentials in the callback URL, if 46elks sends them as an Authorization header on both callbacks.)",
+  "newText": "Both handlers return an empty 200 and never reply inline. The first staging delivery report and inbound message prove the paths.",
+  "cuts": [
+   52
+  ],
+  "note": "WP03-T06: HTTP Basic option dropped"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "stored encrypted per matched participant, matched to all participants with that phone hash, and each creates a review item in the same transaction",
+  "newText": "stored once, encrypted, matched to one participant per REQ-SAF-006 (a callback without an id is stored anyway and raises an ops alarm), and each creates a review item in the same transaction",
+  "cuts": [
+   51
+  ],
+  "note": "WP03-T06: one inbound copy; 'each creates' kept so the plural subject agrees"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Expect no duplicate and a correct reconciliation outcome.",
+  "newText": "Expect no duplicate. The row stays `uncertain` until a late delivery report resolves it through its outbox reference; otherwise it goes on the operator's list.",
+  "cuts": [
+   24
+  ],
+  "note": "WP03-T08: outcome without history reconciliation"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Verifying on a staff phone that 46elks keeps query parameters on `whendelivered` (UNVERIFIED).\n",
+  "newText": "",
+  "cuts": [
+   52
+  ],
+  "note": "WP03 Human: query-parameter check deleted"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Verify (UNVERIFIED) whether HTTP Basic credentials in the callback URL reach the app as an Authorization header on both callbacks.\n",
+  "newText": "",
+  "cuts": [
+   52
+  ],
+  "note": "WP03 Human: HTTP Basic check deleted"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Verify the 46elks inbound message `id` field (UNVERIFIED; otherwise SHA-256 of from, to, created and message).",
+  "newText": "- On the first staging inbound message, confirm that 46elks sends its documented `id` field (SRC-GUIDE-29); there is no SHA-256 fallback (REQ-SAF-006).",
+  "cuts": [
+   51
+  ],
+  "note": "WP03 Human: inbound id confirmed on staging, no fallback"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01.** Content schema (Markdown plus YAML with item and option codes) and `studyctl content import`",
+  "newText": "- [ ] **T01.** Content schema (Markdown plus YAML with item and option codes) and `studyctl content import`, with the phrase bank as its own item kind (DBR-023)",
+  "cuts": [
+   55
+  ],
+  "note": "WP04-T01: phrase bank item kind (F8 = DBR-023)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Base layout: versioned crisis block,",
+  "newText": "- [ ] **T04.** Base layout: crisis block versioned apart from the content release (every page renders the latest PI-approved, activated version; REQ-INT-012),",
+  "cuts": [
+   25
+  ],
+  "note": "WP04-T04: crisis block versioned apart (R17)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T02.** Port the backup chain: daily dump, weekly base backup, encrypted WAL archive to EU Object Lock storage, PITR restore, restore drills, WAL cleanup.",
+  "newText": "- [ ] **T02.** Port the backup chain: daily dump, weekly base backup, encrypted WAL archive to EU Object Lock storage, PITR restore, restore drills, WAL cleanup. (Held for the archive check in CHG-0001: the proposed port of `full-dr-drill.sh` and `s3-download-drill.sh`, run on staging with synthetic data and staging keys, together with the real-data drill schedule of draft entry A19.)",
+  "cuts": [
+   60
+  ],
+  "note": "WP05-T02 hold note for cut 60 (A19 not filed, no DBR number)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** A daily due/sent/delivered/missed metric and a 21:45 send audit that pages the operator. If the owner adopts it, a count-only alarm when the daily undelivered rate exceeds a set threshold, as part of `dispatch_alarm`.",
+  "newText": "- [ ] **T04.** A daily due/sent/delivered/missed metric, written as the dated record of the daily dispatch check (REQ-OPS-012), and one count-only failure alarm in the daily-metric job, as part of `dispatch_alarm`: any `failed` row, or a daily undelivered share above a pre-set threshold (this also covers provider blocking and an empty 46elks balance). `dispatch_alarm` and the dead-man switch push to two named staff phones through the external EU monitor, which is independent of the study VM and of 46elks (§7.8). There is no 21:45 send audit and no evening on-call (Q-23).",
+  "cuts": [
+   3
+  ],
+  "note": "WP05-T04: no 21:45 audit; one count-only failure alarm; push to two staff phones"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T08.** Fake-clock offset is honoured only when `STUDY_ENV=staging`. Startup refuses it in prod.",
+  "newText": "- **T08.** *Withdrawn 2026-12-11 (owner direction, cut list approved; design simplification cut 33): no image has a fake-clock offset path; the time-travel run is the CI simulation of WP09-T07 (REQ-SCH-015, REQ-GOV-008).*",
+  "cuts": [
+   33
+  ],
+  "note": "WP05-T08 withdrawn (format of WP19-T16, WP20-T07)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "incident/breach (processor → controller within the deadline set in the DPA annex, Q-27; until set, without undue delay and at most 8 h, stating what the controller needs for its 24-hour upplysning to the FRA CSIRT (NCSC; SRC-LAW-13, EXT); the GDPR Art. 33 track kept separate).",
+  "newText": "incident/breach (processor → controller within the deadline set in the DPA annex, Q-27; until set, without undue delay and at most 8 h, stating what the controller needs for its 24-hour upplysning to the FRA CSIRT (NCSC; SRC-LAW-13, EXT); the GDPR Art. 33 track kept separate; a first notice by phone and e-mail within 1 h of a named operator's suspicion, where an unattended alarm alone does not start the clock; triggers: every suspected confidentiality or integrity incident, incidents at sub-suppliers, any outage of participant pages or the send path over 1 h, an exploited vulnerability, and a critical one not mitigated within 72 h of a fix being available; other vulnerabilities and system changes in a monthly summary generated from the patch log; DBR-013). The SMS-outage runbook states the response level: no evening or weekend on-call; repair is best effort, the next working day for outages that do not affect participant safety; missed sends are coded deviations and are never caught up (RDR-03).",
+  "cuts": [
+   3
+  ],
+  "note": "WP05-T09: incident runbook triggers and first notice (B27a = DBR-013); SMS-outage response level"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T12.** Off-host erasure register (append-only, in the Object Lock bucket).",
+  "newText": "- [ ] **T12.** Off-host erasure register (append-only, in the Object Lock bucket). (Cut 7 would widen it to a destruction register for every executed erasure and gallring decision; held for the archive check in CHG-0001 with draft entry C2.)",
+  "cuts": [
+   7
+  ],
+  "note": "WP05-T12 hold note for cut 7 (C2 not filed)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "A recorded PITR drill on staging, and later on prod, meets RPO ≤ 5 min and RTO ≤ 4 h.",
+  "newText": "A recorded PITR drill on staging, and later on prod, meets RPO ≤ 5 min and RTO ≤ 4 h. (Held for the archive check in CHG-0001: the proposed staging drill with a production configuration check before G3, and real-data drills within 30 days after G3 and then quarterly, as in draft entry A19.)",
+  "cuts": [
+   60
+  ],
+  "note": "WP05 Acceptance hold note for cut 60; requirement kept"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`randomisation_statistician` (unblinded; receives the reconciliation report; no analysis role), `trial_statistician` (blinded; never receives the list, the reconciliation report or the key file), `qualitative_researcher` (capability `interview.list` only), `registrator` (controller staff; capability `register.extract` only; only if Q-38 adopts the register extract), `monitor`, `operator`. Database roles:",
+  "newText": "`list_generator` (unblinded; receives the reconciliation report; no enrolment, eligibility, feedback, follow-up or analysis role), `trial_statistician` (blinded; never receives the list, the reconciliation report or the key file), `qualitative_researcher` (capability `interview.list` only), `registrator` (controller staff; capability `register.extract` only; only if Q-38 adopts the register extract), `operator`, and a read-only `monitor` role only if a monitoring plan names a monitor (the PI answers at G0; REQ-STU-003). Database roles:",
+  "cuts": [
+   13,
+   75
+  ],
+  "note": "WP06-T02: list_generator (cut 13) and monitor role deferred (cut 75), one edit for the overlap"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Optional hardening, not required: NOLOGIN roles per study role granted to `app_staff` WITH INHERIT FALSE, SET TRUE, used through `SET LOCAL ROLE` per request.",
+  "newText": "Per-role database roles (NOLOGIN roles per study role used through `SET LOCAL ROLE`) are not built (cut 58 of the design simplification analysis, owner direction 2026-12-11).",
+  "cuts": [
+   58
+  ],
+  "note": "WP06 closing paragraph: optional per-role DB roles not built"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "one `study.controller` row per controller holds its role, legal entity, `gdpr_task_basis` (for KI, högskolelagen 1 kap. 2 § första stycket 2) and, where they apply, the reglemente and Art. 26 references (nullable; REQ-CON-006).",
+  "newText": "each sub-study has one controller record in the release configuration (controller, role and the display texts of both bases; for KI, högskolelagen 1 kap. 2 § första stycket 2; REQ-CON-006).",
+  "cuts": [
+   74
+  ],
+  "note": "WP07-T01: controller record in the release configuration"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Stores the application-submission date, decision date, the date the decision became final (laga kraft) and the research start date;",
+  "newText": "Stores the application-submission date, the decision date and the research start date (no laga-kraft field: the lapse counts from the decision date, DBR-021);",
+  "cuts": [
+   26
+  ],
+  "note": "WP07-T02: no laga-kraft field (F5 = DBR-021)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the law version derived from the application-submission and approval dates under the SFS 2026:1229 transitional rule (documentary only: no consent logic branches on it); and the minors' rule (REQ-GOV-003).",
+  "newText": "no law-version field, because the 2027 wording of 18 § governs every consent (DBR-019); and no minors' rule, because there is no guardian path (DBR-018; REQ-GOV-003).",
+  "cuts": [
+   26
+  ],
+  "note": "WP07-T02: no law version (F2 = DBR-019), no minors' rule (F1 = DBR-018); adjacent brackets merged"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Gate triggers (I-01, I-02) and the two-person opening of enrolment.",
+  "newText": "- [ ] **T03.** Gate triggers (I-01, I-02) and the two-person opening of enrolment. Under an original approval with no research consent yet, the gates also refuse new prospects, consent invitations, consents, participants and participant SMS once today (Europe/Stockholm) is past the decision date plus two years; the law counts from laga kraft, which is never earlier (EPL 6 §; DBR-021). Boundary tests in `tests/study/gates.test.ts`.",
+  "cuts": [
+   26
+  ],
+  "note": "WP07-T03: two-year lapse enforced from the decision date (F5 = DBR-021)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(`ageOn(dob, today)` with the injected clock) and of `scripts/recompute-isminor.ts`.",
+  "newText": "(`ageOn(dob, today)` with the injected clock); `scripts/recompute-isminor.ts` is not used (minor status is computed on read, RDR-13 pt 6).",
+  "cuts": [
+   66
+  ],
+  "note": "WP08 Reuse: recompute-isminor not used"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "no bulk-import path, Art. 13 notice logged;",
+  "newText": "no bulk-import path, the Art. 13 notice recorded as columns on the prospect row (version, time, staff member);",
+  "cuts": [
+   74
+  ],
+  "note": "WP08-T01: notice as prospect-row columns"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "web-staff creates the prospect's data key and the salted birth-year hash.",
+  "newText": "web-staff creates the prospect's data key. No salted birth-year hash is created in the pilot; if the PI adopts the check for the RCT (Q-10, by G4), the hash is derived from the encrypted date of birth in rct-1.0, so nothing new is collected (if Q-12(2) adds T2–T4 to the pilot at G2, the check ships in pilot-1.0).",
+  "cuts": [
+   39
+  ],
+  "note": "WP08-T01: no birth-year hash in the pilot; data-key wording kept while cut 7 is held"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "adult or youth text with its hash, layered summary and full text,",
+  "newText": "the information text (one base text at a 15–17 reading level with its under-18 section) and the linked privacy notice, each with its hash (DBR-006),",
+  "cuts": [
+   10
+  ],
+  "note": "WP08-T04: one base text and one notice (B1 = DBR-006)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "per-scope ticks classified `required`/`optional`,",
+  "newText": "ticks for the two fixed scopes (participation required, interview optional; DBR-022),",
+  "cuts": [
+   65
+  ],
+  "note": "WP08-T04: two fixed scopes (F6 = DBR-022)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the minors' rule comes from the approval; ",
+  "newText": "a 16–17-year-old judged not mature is excluded, with no guardian path (DBR-018); ",
+  "cuts": [
+   26
+  ],
+  "note": "WP08-T05: no guardian path (F1 = DBR-018)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "daily `isMinor` recompute. ",
+  "newText": "an \"under 18\" marker computed on read in web-staff on the participant page, the review-item detail and the composer header, never in the queue list, shown for a 17-year-old and gone from the day they turn 18 (no worker job; REQ-CON-009). ",
+  "cuts": [
+   66
+  ],
+  "note": "WP08-T05: minor status on read, with its test"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "At 18 no automatic action follows; a staff-worklist event is added only if the ethics decision requires an action (Q-09; RDR-13 pt 8).",
+  "newText": "At 18 no automatic action follows and no worklist event is built; one is added (about 0.5 PD) only if the ethics decision requires an action (Q-09; RDR-13 pt 8; DBR-020).",
+  "cuts": [
+   26
+  ],
+  "note": "WP08-T05: no event at 18 (F4 = DBR-020)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T07 (RCT, after G3).** Static interest page: no SMS, ALTCHA, rate limit, +46 7x only",
+  "newText": "- [ ] **T07 (RCT, only if chosen before the RCT application, 2027-11-01; Q-16).** Built only if paid ads run; otherwise the RCT uses a static study information page with SMS or phone self-referral and no form, and REQ-ENR-002 is withdrawn (DBR-027). Static interest form: no SMS, no challenge script (no ALTCHA), honeypot and minimum fill time (REQ-ENR-002), rate limit, +46 7x only",
+  "cuts": [
+   35,
+   36
+  ],
+  "note": "WP08-T07: interest form only on the paid-ads choice (MD8 = DBR-027, cut 35) carrying cut 36's no-ALTCHA wording; one edit for the overlap"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The participant may choose a send time through the allocation-notice link. Until they do, the ProtocolConfig default send time applies, so programme start never waits for a participant action.",
+  "newText": "Staff record the send time the participant chooses on the participant record (T04). Until one is recorded, the ProtocolConfig default send time applies, so programme start never waits for a participant action.",
+  "cuts": [
+   76
+  ],
+  "note": "WP09-T01: staff record the send time"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Participant send-time change, which rewrites only pending rows from the next local day, with an audit row. The send time can be chosen through the allocation-notice link; the ProtocolConfig default applies until then.",
+  "newText": "- [ ] **T04.** Send-time field in web-staff. Staff record the participant's choice (15-minute steps within the send window) on the participant record, asking by phone or at eligibility confirmation, and change it when the participant asks. A change rewrites only pending rows from the next local day, with an audit row (REQ-SCH-010). No participant send-time page unless co-design asks for one (Q-14). The ProtocolConfig default applies until a time is recorded.",
+  "cuts": [
+   76
+  ],
+  "note": "WP09-T04: send-time field in web-staff, no participant page"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T07.** Time-travel harness (staging): 160 or more synthetic participants over 400 days (used in WP18).",
+  "newText": "- [ ] **T07.** Time-travel harness: 160 or more synthetic participants over 400 days. It runs in CI inside the built worker image of each release tag, against postgres:18 pinned by digest, with the injected Clock and the fake provider (REQ-SCH-015; the OQ evidence used in WP18). Staging UAT uses backdated synthetic seeds (`studyctl seed`) plus one smoke run across a DST date.",
+  "cuts": [
+   33
+  ],
+  "note": "WP09-T07: CI simulation in the built image"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T08.** Release migration (RDR-03 §2(d)):",
+  "newText": "- [ ] **T08 (deferred: built only when an approved Kritisk-Studie CHG needs it; build or no-build decision for rct-1.0 at G4).** Release migration (RDR-03 §2(d)):",
+  "cuts": [
+   25
+  ],
+  "note": "WP09-T08 deferred to a G4 decision"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Migration never touches sent rows, consumed tokens, submissions or consents.",
+  "newText": "Once T08 is built, migration never touches sent rows, consumed tokens, submissions or consents.",
+  "cuts": [
+   25
+  ],
+  "note": "WP09 Acceptance: conditional on T08"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Reviewer export (HTML/PDF) of each release, for the PI, the ethics annex and the reference group (content only, no data)",
+  "newText": "- [ ] **T04.** Reviewer export (HTML/PDF) of each release, for the PI, the ethics annex and the reference group (content only, no data; the phrase bank included)",
+  "cuts": [
+   55
+  ],
+  "note": "WP10-T04: phrase bank in the reviewer export"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T06.** Freeze pilot-1.0 by 2027-06-15 and rct-1.0 by 2027-12-15. Freeze guard on.",
+  "newText": "- [ ] **T06.** Freeze pilot-1.0 by 2027-06-15 and rct-1.0 by 2027-12-15. Freeze guard on. The freeze guard exempts only the two date fields of the accessibility statements, which the build stamps from the release record (DBR-005); any other change to a statement after a freeze, such as its list of deficiencies, goes through T9.",
+  "cuts": [
+   75
+  ],
+  "note": "WP10-T06: freeze-guard exemption for the statement dates (A30 = DBR-005)"
+ }
+]

@@ -1,0 +1,724 @@
+{
+  "summary": "Adversarial review of the merged cut change set: one reviewer per cut cluster (or code/register lens) writes findings and exact fixes, a refuting verifier checks each finding; writes only scratch files",
+  "agentCount": 6,
+  "logs": [],
+  "result": [
+    {
+      "name": "c7-care-mdr-safety",
+      "review": {
+        "name": "c7-care-mdr-safety",
+        "findings": [
+          {
+            "id": "C7-04",
+            "severity": "high",
+            "cuts": "54",
+            "file": "docs/implementation-plan.md; docs/adr/2026-12-10-study-system-architecture.md; docs/governance/g0-beslutsunderlag.md",
+            "place": "plan §11 'Milestone M1' golden path; ADR kill-criteria row 2027-03-31 and history row 1.6; G0 pack ÄG-06 (path bullets) and history row 0.8",
+            "problem": "The M1 golden path (a kill criterion, same date as G2) still reads 'checklist submit → review queue → feedback'. Under cut 54 a daily checklist entry creates no review item: REQ-SAF-001, RDR-10 pt 1 and the WP12-T01 test ('no checklist-week item is ever created') say so. An implementer following M1 would expect the checklist in the queue. The fix routes the path through the composer and keeps the queue on the path through STOPP's review item. Cut 54 is added to the ADR and G0 history rows.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-03",
+            "severity": "medium",
+            "cuts": "29 (cut 1 flagged: what is ordered is unchanged)",
+            "file": "docs/implementation-plan.md; docs/governance/g0-beslutsunderlag.md; docs/governance/roller-och-dataflöden.md",
+            "place": "plan §15 Q-08 question; plan §6 G0 row ('journal duty, including …'); G0 pack criterion 3 and FH-04 Vad; roles memo §8.2 last sentence",
+            "problem": "After cut 29, in the pre-consent call the caller (the delegated researcher) acts outside the platform per the clinician handbook. JF-01 d, RDR-11 and RDR-10 pt 4 now say so. Five places still describe 'a clinician's acute-risk assessment of a prospect' as part of the journal-duty opinion, so the gate criterion describing the legal order no longer matches the order's own sub-question. The wording is aligned with JF-01 d. The scope of what is ordered does not change, so cut 1's flag is respected.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-01",
+            "severity": "medium",
+            "cuts": "68, 10",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md; docs/regulatory/design-basis-register.md",
+            "place": "template §6.1 lead sentence, §6.3 rows, §1.5 row, §3.6 usage line, history row 0.5; DBR-025 Question",
+            "problem": "The 7-point claims check covers different documents in different places. RDR-01 item 4 says 'the information text and its under-18 section' (cut 10: one text for all ages). The template §6.1/§6.3 and DBR-025 still say separate adult and youth texts, and the template §1.5 and §3.6 do too. The §6.1 sentence also read as if the document list applied only at G4. The template is aligned without removing any MK-03, MK-05 or MK-15 field: both §6.3 rows and both v[ ] blanks are kept, unfilled. DBR-025 Question is aligned, and cut 10 is added to the template history row.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-02",
+            "severity": "medium",
+            "cuts": "68",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md; docs/regulatory-decision-records.md; docs/regulatory/design-basis-register.md",
+            "place": "template §6.2; RDR-01 Decision item 4; DBR-025 Adopted",
+            "problem": "Cut 68's human actions route a decision to KI's authorised representative: whether the no-medical-claims clause goes into the operator agreement. The merged text states the clause as settled in all three places, which takes a decision for KI (method §5). It now reads as a recommendation that applies if KI's authorised representative takes the clause into the agreement.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-05",
+            "severity": "medium",
+            "cuts": "54",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "JF-01 Bakgrund ('Klinikern läser alla inkommande poster i en granskningskö'); history row 0.7",
+            "problem": "The lawyer-facing background still says every incoming entry goes through the review queue. After cut 54, checklist answers are read in the composer at each feedback slot (DBR-026). Only forms and inbound SMS are queue items, as JF-01 b already says. The sentence is corrected, and cut 54 is added to the history row.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-06",
+            "severity": "medium",
+            "cuts": "77",
+            "file": "docs/governance/roller-och-dataflöden.md; docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "roles memo §8.3 last bullet ('tas en ny RDR fram') and history row 0.8; JF list Spårbarhet ('BL-28, BL-39')",
+            "problem": "The roles memo still says a care finding leads to a new RDR (the old choice between a vårdgivare journal and a journal module). RDR-11 'Revisit when' and JF-01 now say the care is documented outside the study system and the system gets no journal module. BL-28 also remained in the JF Spårbarhet line after cut 77 removed it from the body. Both are fixed, and cut 77 is added to the roles memo history row.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-07",
+            "severity": "medium",
+            "cuts": "20, 68",
+            "file": "docs/traceability-matrix.md",
+            "place": "§2 source register row SRC-GUIDE-08 ('\"medication error\" (V-13, K-14)')",
+            "problem": "The row cites template IDs that no longer exist: cut 20 deleted V-13, and cut 68 replaced the K checklist, so K-14 is gone. The registry-field check is now point 1 of the 7-point check in memo §6.1, and the citation now points there.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-08",
+            "severity": "low",
+            "cuts": "20, 68",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+            "place": "list C, row V-06",
+            "problem": "The V-06 row lists only paras 22, 28, 44 and 45. The list C intro, DBR-024 and DBR-025 rely on paras 23 and 26–28 as well (follow-up g10). The row now lists them.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-09",
+            "severity": "low",
+            "cuts": "20",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md; docs/implementation-plan.md",
+            "place": "template Omfång ('används det i stället (D-01)') and §4.1 first sentence ('Sponsorn antar'); plan WP19-T03 last sentence",
+            "problem": "The text presumed the sponsor's choices. A format of its own was 'used instead', though D-01 is KI's and the PI's choice. 'Sponsorn antar genom hänvisning' was stated even though the sponsor ticks 'instämmer / instämmer inte' below it, and MK-12 says 'som promemorian antar'. Now: 'kan det användas', 'may be used instead (memo outline D-01)', and 'Promemorian antar'. Nothing decides the sponsor's MDR position: §7 has no preselection and every [ATT FYLLA I] field is unfilled.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-10",
+            "severity": "low",
+            "cuts": "67",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+            "place": "§1.4 table, row 'Före RCT-ansökan (G4)'",
+            "problem": "The row said 'Omprövning', but §7.3 now makes G4 a check-in, with a full re-assessment only if something has changed. The row is aligned with §7.3.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-11",
+            "severity": "low",
+            "cuts": "21",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+            "place": "§7.2 Tidsplan och budget, MK-17 sentence",
+            "problem": "The MK-17 row asks who owns the re-baseline and whether Afa is told. Since cut 21 removed the manufacturer-role field, the only MK-17 field in the body asks about Afa alone. The sentence now asks both questions. The field stays unfilled.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-12",
+            "severity": "low",
+            "cuts": "20, 68",
+            "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+            "place": "§1.2 MK-20 sentence; §6 'Varför'",
+            "problem": "Wording: 'om den vill' duplicated '(frivilligt)'. In §6, SRC-GUIDE-16 lacked the EXT mark the memo uses everywhere else (§1.6).",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-13",
+            "severity": "low",
+            "cuts": "29",
+            "file": "docs/regulatory-decision-records.md",
+            "place": "RDR-10 pt 6, second list ('It covers …')",
+            "problem": "After the cut-29 handbook sentence, the list repeats the SLA, the deputy rota, the emergency route and the pre-consent call. The duplicates are removed; the remaining items are kept as 'It also covers …'.",
+            "fixInFile": true
+          },
+          {
+            "id": "C7-14",
+            "severity": "low",
+            "cuts": "68",
+            "file": "docs/implementation-plan.md",
+            "place": "§6 gate table, rows G3 and G4",
+            "problem": "RDR-01 item 4 and DBR-025 have the PI run the 7-point check at G3 (if Q-18 registers the pilot) and at G4. Only the G2 row lists it, so a G3 or G4 snapshot built from the plan rows would miss it. This is not a contradiction, and the spec edited G2 only. Adding a gate-row item is left to the integrator or owner.",
+            "fixInFile": false,
+            "needsHuman": "Integrator or owner: decide whether the G3 and G4 rows list the claims check (gate-row wording)."
+          },
+          {
+            "id": "C7-15",
+            "severity": "low",
+            "cuts": "54, 55, 38, 29",
+            "file": "docs/intended-purpose-statement.md; docs/progress.md",
+            "place": "IPS §2, §3a Monitoring, F-08, F-10, F-16 (unchanged under T19); no tracking entry",
+            "problem": "The IPS still says a named human sees 'every incoming item' through the F-10 queue. Under cut 54 checklist entries are reviewed in the composer instead, so the IPS and RDR-10 differ until the issuer and the PI reword the IPS before the G2 signature. The pending human IPS edits are recorded only in DBR-026, RDR-05, REQ-FBK-004 and the run notes, with no task or progress entry: cut 54 (§2, §3a, F-10), cut 55 (§3 coverage before the earlier-feedback list is built), cut 38 (F-16 after H6) and, optionally, cut 29 (F-08 'feedback SOP'). T19 forbids an edit here.",
+            "fixInFile": false,
+            "needsHuman": "The IPS issuer with the PI makes these edits at the IPS v1.0 edit before G2. The integrator lists them in the change-set entry in progress.md."
+          },
+          {
+            "id": "C7-16",
+            "severity": "low",
+            "cuts": "29",
+            "file": "docs/changes/CHG-0001.md; docs/governance/frågor-till-KI-arkivansvarig.md",
+            "place": "not recorded anywhere",
+            "problem": "The run notes say H12 (where a note of a safety call is kept: the vårdgivare's journal, or a brief note in KI's safety file outside the system) is a KI records decision outside cut 29 that needs its own archive check. No document in the plan set records the question. Recording it would be a new records question, which is outside the edits a review may make.",
+            "fixInFile": false,
+            "needsHuman": "KI (forskningshuvudman) decides H12 before G3, with the archive check by KI's arkivansvarig. The integrator decides whether to add it to the KA list or to CHG-0001."
+          }
+        ],
+        "followupsDecided": [
+          "g10 verifier, template V-06 row still lists paras 22, 28, 44 and 45: fixed (C7-08, cuts 20 and 68).",
+          "g10 edit agent i=48 (list C adapted to cuts 20, 21 and 38): checked and correct; only the V-06 row needed aligning (C7-08).",
+          "g10, template Spårbarhet keeps W-01: left. W-01 tracks COM(2025) 1023, which §7.3 still names as a trigger through RDR-01 'Revisit if (W-01)', so the trace is still true.",
+          "g10, system description Spårbarhet keeps W-01/W-09/W-10/W-11 and lacks DBR-007/008/018/022: left. These are cuts 2 and 5 and other clusters' DBRs, no rule requires the line to be exhaustive, and the guards pass.",
+          "g08, FH-06 Vem/Standardantagande and FH-13 say 'mallen'/'MDR-mallen', and the file name ends in -mall: left. The header still says 'Dokumenttyp: MALL', the file name is unchanged and D-07 still exists, so the wording is true.",
+          "g08, FH-06 heading still has 'metod': already resolved in the merged text (the heading reads 'disposition, utkast och preliminär ståndpunkt').",
+          "g09 (b), BL-28 in the JF Spårbarhet line after cut 77: fixed (C7-06).",
+          "g09 (a), four JF-04 mentions of 'informationstexten för unga': not one of my cuts (cut 10, c4 reviewer). The template's own cut-10 drift is fixed in C7-01.",
+          "g11 (d), roles memo §4, §8.1 and §8.3 still say 'säkerhets-SOP:n': left. It is still accurate, because REQ-SAF-009 defines the safety SOP as the clinician handbook (cut 29).",
+          "g12 verifier, playbook human-action row ends 'WP19 memo §6': checked and correct (memo §6 is Påståendekontroll; MK-15b exists).",
+          "g13 verifier, DBR entries with Change control 'n/a (CHG opened in the design PR …)' (DBR-001, 023, 024, 025, 026 in my scope): left as verified upstream. This does not break rules 1–5. DBR-026's one-off 0.25 PD against report §l's 0 is kept, as the c7 notes say.",
+          "Not a followups.md item, left with reason: plan WP19-T11 'Copy the Läkemedelsverket reply into docs/evidence/' is still true after cut 67 (the earlier reply, SRC-GUIDE-02, is kept as evidence), so no edit was made."
+        ],
+        "applyCheck": "python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py <fresh copy of work/merge/repo at /tmp/claude-0/s/347011750638/scratchpad/c7rev/apply/repo> /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c7-care-mdr-safety.json --head-check → \"applied 37 edits to 9 files (0 created)\". Each oldText occurs exactly once in the merged file, and no two edits overlap.",
+        "testRun": "In the applied copy: vitest run gives 9 files, 129/129 tests passed; tsc --noEmit is clean (exit 0)."
+      },
+      "verify": {
+        "name": "c7-care-mdr-safety",
+        "verdicts": [
+          {
+            "id": "C7-04",
+            "verdict": "upheld-modified",
+            "reason": "Real. Plan §11 M1, the ADR kill-criteria row and G0 pack ÄG-06 still route 'checklist submit → review queue'. That contradicts REQ-SAF-001, RDR-10 pt 1 and the WP12-T01 test ('no checklist-week item is ever created'), and M1 is a kill criterion, so high is justified. Fix kept, reworded for clarity: 'STOPP cancelling everything and reaching the review queue' (ADR: 'cancelling all sends and reaching the review queue'). Swedish now reads 'STOPP som avbryter alla utskick och hamnar i granskningskön', replacing the ambiguous 'STOPP, med sin granskningspost, som avbryter'. The ADR history sentence was reworded to match. Cut 54 is added to the ADR and G0 history lists; that is a true-making fix with no new row."
+          },
+          {
+            "id": "C7-03",
+            "verdict": "upheld",
+            "reason": "Real. Cut 29 changed RDR-11 and JF-01 d to 'what happens when acute risk comes up in the pre-consent call' (the caller is the delegated researcher). Plan Q-08, the plan §6 G0 row, G0 criterion 3, FH-04 and roles memo §8.2 still said 'a clinician's acute-risk assessment of a prospect'. The new wording mirrors RDR-11 and JF-01 d one for one. What is ordered is unchanged, so flagged cut 1 is respected. gates.json holds no criteria text, so nothing there drifts."
+          },
+          {
+            "id": "C7-01",
+            "verdict": "upheld-modified",
+            "reason": "Real. RDR-01 item 4 (cut 10, one text with an under-18 section) disagreed with template §6.1/§6.3/§1.5/§3.6 and the DBR-025 Question ('adult and youth'). The §6.1 sentence was also ambiguous about which gate the document list applied to. No MK-15/MK-03/MK-05 field is removed or filled. Cut 10's own spec never listed the template, and the c4 review did not touch it. Only change: the history-row sentence is re-anchored on 'Följden av matrisregel 7 b…', so it no longer overlaps c1 review edit C1-08 on 'Bärande källor före G2 i lista C (förenkling 2).'"
+          },
+          {
+            "id": "C7-02",
+            "verdict": "upheld-modified",
+            "reason": "Real. Cut 68 humanActions and the spec tripwire check say KI's authorised representative decides whether the no-medical-claims clause goes into the operator agreement (method §5). The template §6.2, RDR-01 item 4 and DBR-025 Adopted stated it as settled. Reworded to read cleanly and name who decides: '(recommended; KI's authorised representative decides whether it goes into the agreement)'. Swedish: '(rekommenderas; forskningshuvudmannens behöriga företrädare avgör om den tas in i avtalet)'. This avoids the double 'om … om'. The DBR text contains no 'name' token (the guard passes)."
+          },
+          {
+            "id": "C7-05",
+            "verdict": "upheld-modified",
+            "reason": "Real. The lawyer-facing JF-01 Bakgrund said every incoming entry goes through the queue; JF-01 b already says forms and SMS only. Two changes. (1) For an external reader, 'skrivvyn' (undefined in the JF list) became 'i vyn där återkopplingen skrivs'; the history sentence matches. (2) The edit adding 54 to the row's leading cut list was dropped, because it overlaps c5's verified C5R-06, which rewrites that same list. The row still names cut 54 in its JF-01 sentence. The integrator should add 54 to the list when merging with C5R-06."
+          },
+          {
+            "id": "C7-06",
+            "verdict": "upheld",
+            "reason": "Real. The roles memo §8.3 'tas en ny RDR fram' reflected HEAD's RDR-11, which offered a new RDR choosing between the vårdgivare journal and a journal module. Cut 77's RDR-11 'Revisit when' now says care is documented outside the study system and no module is added. The new text matches RDR-11 and JF-01 bullet 3 and leaves where KI keeps its own journal to KI. BL-28 is no longer cited in the JF body, so removing it from the JF Spårbarhet line is consistent (no guard reads that line). Cut 77 is added to the roles-memo history list (true-making)."
+          },
+          {
+            "id": "C7-07",
+            "verdict": "upheld",
+            "reason": "Real. Matrix SRC-GUIDE-08 still cited V-13 and K-14, which cuts 20 and 68 removed. The registry condition-field check is now point 1 of template §6.1, and 'sponsor MDR memo' is the matrix's own term."
+          },
+          {
+            "id": "C7-08",
+            "verdict": "upheld-modified",
+            "reason": "Real. The list C intro and DBR-024/025 rely on C-427/24 paras 23 and 26–28, but the V-06 row listed only 22, 28, 44 and 45. The parenthetical '(punkt 23 och 26–28 bär DBR-024 och DBR-025)' repeats the list C intro and reads awkwardly, so it is dropped. The row now lists 'Punkt 22, 23, 26–28, 44 och 45'."
+          },
+          {
+            "id": "C7-09",
+            "verdict": "upheld",
+            "reason": "Low but correct. D-01 makes the format a decision for KI and the PI, so 'används det i stället' presumed it. 'Sponsorn antar genom hänvisning' followed by an 'instämmer / instämmer inte' tick contradicted itself, and MK-12 already says 'som promemorian antar'. RDR-01 option (c) is already neutral. No sponsor position is decided."
+          },
+          {
+            "id": "C7-10",
+            "verdict": "upheld",
+            "reason": "§1.4 said 'Omprövning' at G4, while §7.3 (cut 67) makes G4 a check, with a full re-assessment only if something has changed. The fix aligns the row."
+          },
+          {
+            "id": "C7-11",
+            "verdict": "upheld",
+            "reason": "List A MK-17 (rewritten by cut 21) asks who owns the re-baseline and whether Afa is told. Its only remaining body field asked about Afa alone. The mismatch was partly there at HEAD, but cut 21 made the row and the body the only pair. The field stays unfilled, and the question is put to the sponsor, as list A already says."
+          },
+          {
+            "id": "C7-12",
+            "verdict": "upheld",
+            "reason": "Wording: 'om den vill' duplicated '(frivilligt)'. §6 'Varför' lacked the EXT mark that SRC-GUIDE-16 carries elsewhere in the template (§1.6, §3.2, §4.8, §5)."
+          },
+          {
+            "id": "C7-13",
+            "verdict": "upheld",
+            "reason": "The merged RDR-10 pt 6 lists the SLA, deputy rota, emergency route and pre-consent call in the handbook sentence, then again in 'It covers …'. The fix removes the duplicates without losing an item; the result was proofread in context."
+          },
+          {
+            "id": "C7-14",
+            "verdict": "upheld",
+            "reason": "No edit. True gap: RDR-01 item 4 and DBR-025 run the check at G3 (if Q-18) and G4, but only the G2 plan row lists it. There is no contradiction, and adding gate-row items is fairly left to the integrator or owner."
+          },
+          {
+            "id": "C7-15",
+            "verdict": "upheld",
+            "reason": "No edit. T19 forbids IPS content edits. The pending human IPS edits (cuts 54, 55, 38, optionally 29) are recorded only in DBR-026, RDR-05, REQ-FBK-004 and the run notes. Listing them in the change-set entry in progress.md is a fair integrator task."
+          },
+          {
+            "id": "C7-16",
+            "verdict": "upheld",
+            "reason": "No edit. H12 (where a safety-call note is kept) appears nowhere in the doc set (grep for H12 and the safety-call terms is empty). Recording it is a new KI records question with its own archive check, so it is outside a review edit."
+          }
+        ],
+        "missedFindings": [
+          "C7V-M1 (low, cut 29, fix in file): matrix REQ-SAF-009 says the handbook 'has its own short research emergency route', and its 'It covers:' list repeats 'the emergency route'. This is the same duplication as RDR-10 pt 6 (C7-13). Fix: 'escalation; the emergency route; orosanmälan for under-18s' becomes 'escalation; orosanmälan for under-18s'. No other review touches the row.",
+          "Integration note (medium, cut 54, no edit): the JF list history row 0.7 should list cut 54 in its leading 'Designförenklingarna … tillämpade' list. c5's verified C5R-06 rewrites exactly that list, so c7's list edit was dropped to keep the reviews non-overlapping. When merging, the integrator adds 54 to C5R-06's newText; the row's JF-01 sentence already names förenkling 54. All 11 review files (c1–c8, r-code, r-register-versions) now apply together on a fresh merged clone with --head-check (238 edits, no overlap), and the guards pass (130 tests, tsc clean).",
+          "Needs human (medium, cut 68, no edit): after C7-02, RDR-01 item 4, DBR-025 and template §6.2 say KI's authorised representative decides whether the no-medical-claims clause goes into the operator agreement. No decision list (G0 pack FH or PU items, the DPA or operator-agreement items, plan §15) asks KI that question. The integrator or owner picks where KI is asked; the DPA is signed at G3, so the G3 operator-agreement step is the natural place.",
+          "Template check (scope item), no defect found: every [ATT FYLLA I] field that left sponsor-mdr-kvalificering-mall.md belongs to a deleted section: MK-12a–f and the §4.2–4.7 D-07 marker (§4.1–§4.7 replaced by one MK-12), MK-04 and MK-21 and D-03 (§4.6), MK-17's manufacturer-role field (§7.2 'Roller', cut 21), MK-18 and D-04 (§8, cut 67). MK-15 gained one unfilled row (the §6.2 log), and MK-26's prompt was reworded but is unfilled. Every in-document § reference resolves (§4.8 and §9 keep their numbers, §8 is absent and unreferenced). List A locations, list B (D-01, D-02, D-05–D-07, with no ID reused) and list C resolve. §7 has no preselection and no signature, VER or approval field is filled, so nothing decides the sponsor's MDR position. One pre-existing nit, left alone: the MK-01 'Var' cell names §1.2, which carries no MK-01 marker (true at HEAD too)."
+        ],
+        "applyCheck": "python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py /tmp/claude-0/s/347011750638/scratchpad/cuts/work/verify-c7-care-mdr-safety/t2/repo /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c7-care-mdr-safety.json --head-check printed 'applied 37 edits to 9 files (0 created)' on a fresh copy of work/merge/repo. The pre-verify copy is at /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c7-care-mdr-safety.pre-verify.json (37 edits; it also applied cleanly). The verified file has 37 edits: one reviewer list edit was dropped for its C5R-06 overlap, and one fix was added (C7V-M1). A cross-review run of all 11 review JSONs on a fresh merged clone with --head-check printed 'applied 238 edits to 18 files (0 created)'.",
+        "testRun": "In /tmp/claude-0/s/347011750638/scratchpad/cuts/work/verify-c7-care-mdr-safety/t2/repo (merged clone plus the c7 fixes), vitest run: 9 files, 129 tests passed; tsc --noEmit: clean. In t4 (merged clone plus all 11 review files), vitest: 130 tests passed; tsc: clean."
+      }
+    },
+    {
+      "name": "c8-access-recruitment",
+      "review": {
+        "name": "c8-access-recruitment",
+        "findings": [
+          {
+            "id": "C8-02",
+            "severity": "high",
+            "cuts": "35, 37",
+            "file": "docs/regulatory-decision-records.md",
+            "place": "RDR-12 pt 1, RCT bullet (\"adds one static study information page on a neutral host\") against RDR-21 pt 6 (\"The recruitment host is built at G4 only if Q-16 confirms paid ads or the RCT interest form is adopted\"). The same pair appears in docs/governance/roller-och-dataflöden.md F0 (\"RCT: en statisk sida ... på en neutral domän tillkommer\" next to cut 37's \"byggs först vid G4, och bara om betalda annonser ...\"). Plan §7.6 and the G0 pack Studiesida row follow RDR-21 pt 6.",
+            "problem": "If no paid ads run, the RCT still adds a static information page \"on a neutral host\" (cut 35 wording). But the only neutral host for recruitment and information, the recruitment host, is then never built (cut 37). The SMS-link host is kept separate by RDR-21 pt 6. The RDRs and the roles memo therefore contradict each other on whether a recruitment host exists for the RCT. Cut 37's definition settles only the pilot page (KI's page by default). Cut 35's definition does not say where the RCT page is hosted. The g11 verifier flagged this as a spec-level question (followups l.97).",
+            "fixInFile": false,
+            "needsHuman": "The owner decides where the RCT's static study-information page is hosted when no paid ads run: either on KI's website as in the pilot, or on the recruitment host, built at G4 in any case. RDR-12 pt 1, roles memo F0, RDR-21 pt 6 and plan §7.6 are then aligned to that answer. No edit is made, because either wording would be a new design choice."
+          },
+          {
+            "id": "C8-01",
+            "severity": "medium",
+            "cuts": "36 (with 6)",
+            "file": "docs/implementation-plan.md",
+            "place": "§7.6 Security architecture, Abuse bullet",
+            "problem": "Cut 36's text says the CHG that builds the interest form adds a count of rejected submissions \"to the weekly deviation review (REQ-OPS-012)\". Cut 6 removed that review. REQ-OPS-012 and WP20-T01 now hold one monthly conduct record, so the reference points at nothing (followups l.52). Fixed to \"the monthly conduct record (REQ-OPS-012)\".",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-03",
+            "severity": "medium",
+            "cuts": "37",
+            "file": "docs/implementation-plan.md",
+            "place": "§7.6 Hosts and transport; also docs/governance/roller-och-dataflöden.md row F0 (Pilot part)",
+            "problem": "Both say the recruitment host is registered at G0 and built \"only at G4\" (\"byggs först vid G4, och bara om ...\"). They leave out cut 37's fallback, which RDR-21 pt 6 and the G0 pack Studiesida row state: if KI cannot publish the pilot page, a static, form-less page is built on the recruitment host for the pilot. The plan sentence also drops \"by default\". Both texts are reworded so that the G4 trigger and the pilot fallback read as in RDR-21 pt 6.",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-04",
+            "severity": "medium",
+            "cuts": "75, 5",
+            "file": "docs/traceability-matrix.md",
+            "place": "REQ-ACC-002 requirement cell; also docs/implementation-plan.md WP17-T03 and the §6 G3 criterion",
+            "problem": "Cut 5 folds W-10 and W-11 into REQ-ACC-002. The W-10 and W-11 Status cells and JF-12 e say that each statement names Digitaliseringsmyndigheten \"and the föreskrift and EN version in force at G3\" (REQ-ACC-002). Cut 75's rewrite of REQ-ACC-002, WP17-T03 and the G3 criterion does not carry this, so the fold points to a row that lacks it. Added: \"names the föreskrift and the EN 301 549 version in force, as checked at G3\" in REQ-ACC-002 and WP17-T03, and \"in force at G3\" in the G3 criterion.",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-06",
+            "severity": "medium",
+            "cuts": "28, 75",
+            "file": "docs/implementation-plan.md",
+            "place": "§15 Q-15 row; also docs/governance/g0-beslutsunderlag.md §7 Q-15 row and its v0.8 history row (§7 list)",
+            "problem": "The Q register still asks who publishes \"the accessibility statement\" (singular). It also lacks the question of whether KI's policy accepts egen granskning. The G0 pack §4.4 Q-15 (del) row, DBR-004 and WP17-T04 (\"only if KI's policy requires one\") depend on that answer. The g08 verifier left this to an \"A27 cluster\" (followups l.66), but A27 has no DBR number and is not part of this change set, so nobody would align it. Both Q-15 rows now name the two statements and the policy question, with the default that egen granskning is accepted and an external review is a Q-22 cost only if KI requires one. Q-15 is added to the v0.8 history row's §7 list.",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-08",
+            "severity": "medium",
+            "cuts": "37, 28 (with 17)",
+            "file": "docs/governance/g0-beslutsunderlag.md",
+            "place": "§8 a, utskick 1 (KI)",
+            "problem": "§8 a says the §4 fact questions go out in five bundled e-mails, one per recipient (cut 17; DBR-012). The two new KI fact questions are in no bundle: the Studiesida question to KI's communications function (due G1, cut 37) and the Q-15 (del) question to KI's accessibility function on egen granskning, the feedback-function address and the authority's name (due G2, cut 28). Without them in a bundle, neither question is set to be sent. Both are added to bundle 1, each with its answer-by gate, and \"kommunikation och tillgänglighet\" is added to the recipients.",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-05",
+            "severity": "low",
+            "cuts": "28 (with 10)",
+            "file": "docs/implementation-plan.md",
+            "place": "WP17-T04 sample list",
+            "problem": "The own-review sample names \"the youth insert\". Cut 10 replaced the separate youth text with one base text and its under-18 section (WP08-T04, DBR-006). Changed to \"the under-18 section\".",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-07",
+            "severity": "low",
+            "cuts": "37",
+            "file": "docs/governance/g0-beslutsunderlag.md",
+            "place": "§B Beslut som krävs, per grind, G1 line",
+            "problem": "The new §4.1 Studiesida row is due at G1, but the per-gate list for G1 did not include it. Added \"Studiesidan: KI:s besked om publicering och tredjepartsskript (§4.1 tabell)\".",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-09",
+            "severity": "low",
+            "cuts": "75",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "JF-12 Bakgrund, sentence \"Planen kräver en dokumenterad egen granskning ...\"",
+            "problem": "This sentence still speaks of \"en publicerad redogörelse\" and says PUA publishes \"redogörelsen\". The same section's Varför bullet and Planens standardantagande already use the plural (two statements, DBR-003). Changed to \"publicerade redogörelser för deltagarsidorna och personalwebben (DBR-003) ... publicerar dem\".",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-10",
+            "severity": "low",
+            "cuts": "28",
+            "file": "docs/traceability-matrix.md",
+            "place": "§2.4 watch list, W-11 Action cell",
+            "problem": "Cut 5 cut W-11 but kept its Action cell. That cell still said \"Re-check ... the audit scope\", naming the external audit that cut 28 removed. Cut 28's W-11 location is applied to the kept cell: \"the own-review scope\".",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-11",
+            "severity": "low",
+            "cuts": "32, 75, 37",
+            "file": "docs/governance/g0-beslutsunderlag.md",
+            "place": "Versionshistorik, row 0.8, §4.1 part",
+            "problem": "The row says \"raderna Roller och Studiesida (förenkling 37)\". The Roller row was changed by cuts 32 and 75 (the g08 edit is tagged [32, 75]), not by cut 37. Corrected to \"raden Roller (förenklingarna 32 och 75) och raden Studiesida (förenkling 37)\", with the doubled \"och\" smoothed.",
+            "fixInFile": true
+          },
+          {
+            "id": "C8-12",
+            "severity": "low",
+            "cuts": "75",
+            "file": "docs/governance/g0-beslutsunderlag.md",
+            "place": "Header Spårbarhet line",
+            "problem": "Cut 75 now cites REQ-STU-003 in FH-08 (GCP och monitor) and in the Roller row, but the Spårbarhet line listed only REQ-STU-002 (followups l.66). REQ-STU-003 is added. The DBR IDs and GB-42 belong to other clusters and are left for them.",
+            "fixInFile": true
+          }
+        ],
+        "followupsDecided": [
+          "followups l.52 (g06 verifier: cut-36 text in plan §7.6 Abuse still says 'weekly deviation review'): fixed as C8-01. Cut 6 replaced that review with the monthly conduct record.",
+          "followups l.66 tail (g08 verifier: §7 Q-15 row keeps the singular, left to 'the A27 cluster'): fixed as C8-06, in both the plan's Q-15 and the G0 pack's §7 Q-15. A27 is not filed in this change set, so the deferral would never be acted on.",
+          "followups l.66 (G0 pack Spårbarhet not extended with REQ-STU-003): fixed as C8-12. The DBR IDs and GB-42 are outside my cuts and are left to the integrator.",
+          "followups l.97 (roles memo F0 / RDR-21 pt 6: where the RCT page is hosted if no paid ads run): not fixed. It needs an owner decision; reported as C8-02, high.",
+          "followups l.61 (RDR-12 pt 1 'The page sends no SMS' and 'Abuse controls' now describe an optional form, cut 35): left to the cut-35 reviewer. The abuse-control content that cut 36 relies on (honeypot, minimum fill time, rate limit, +46 7x, dedupe) is correct as written.",
+          "Cut 28 W-11 location ('moot if cut 5 removes W-11'): cut 5 kept the row and its Action cell, so the location is not moot for that cell. Applied as C8-10.",
+          "Plan §7.6 'CSP on both hosts' and WP04-T07 'on both hosts': left. Both are still true for the two hosts built for the pilot.",
+          "REQ-OPS-013 and WP20-T06 still list 'accessibility statement' in the singular: left. The entry names a page type, and the staff-web statement and each re-dated statement are captured as written (cut 75 archiveCheck). Changing the capture list would touch a records routine (archive rule, CHG-0001).",
+          "System description row Tillgänglighet mentions 'skärmläsare på riktiga telefoner' but not the desktop screen reader for staff routes (cut 75): left. It does not contradict anything, and the PI approves the wording at G2.",
+          "Cut 61 (not made, OD-13): confirmed that no edit was made. REQ-AUD-002 ('one audit row per token per day') and WP04-T02 are unchanged from HEAD apart from the cut-12 Status cell.",
+          "Cuts 28, 36, 37 and 75 otherwise checked across plan, matrix, RDRs, register DBR-003/004/005 (index plan items and back-citations resolve), G0 pack (ÄG-02, GB-16, §4.4 Q-15 (del), FH-08, FH-17, Roller and Studiesida rows, PU-13 lists DBR-004 under practice, DBR-005 under stricter reading and DBR-003 among the owner-chosen robust designs), roles memo (item 11, Monitor bullet, P-12, P-22, F0), JF-12 (a, Varför, standardantagande), system description (Tillgänglighet, SB-44, flow item 1), letter E/K-20 and playbook (roles line). Results: no ALTCHA, external-audit or monitor-role remnant outside history rows; no [ATT FYLLA I], VER or signature field filled; no person named; no claim."
+        ],
+        "applyCheck": "python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py <fresh copy of work/merge/repo at /tmp/claude-0/s/347011750638/scratchpad/cuts/work/review-c8-access-recruitment/check/repo> /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c8-access-recruitment.json --head-check → \"applied 16 edits to 5 files (0 created)\". Every oldText occurs exactly once in the merged file, and no two of these edits overlap; both were checked by script before the apply.",
+        "testRun": "On the fresh copy with the 16 edits applied: vitest run gave 9 test files, 129 tests, all passed. tsc --noEmit exited 0."
+      },
+      "verify": {
+        "name": "c8-access-recruitment",
+        "verdicts": [
+          {
+            "id": "C8-02",
+            "verdict": "upheld",
+            "reason": "The gap is real. RDR-12 pt 1 and roles memo F0 (cut 35 wording) add an RCT static information page \"on a neutral host\" / \"på en neutral domän\". RDR-21 pt 6, plan §7.6, roles memo F0 and the G0 pack Studiesida row (cut 37) build the recruitment/information host only if Q-16 confirms paid ads or the form is adopted. Under cut 35 that happens only if paid ads run. IPS F-14 also lists the RCT page as a function the study system hosts. With no paid ads, no document says where that page lives. Neither cut definition settles it (cut 35 is silent on the host; cut 37 settles only the pilot page), so the owner has to decide. Not making an edit is correct. Severity stays high: a G4 reader following RDR-21 pt 6 would skip the host build and leave the RCT page without a home."
+          },
+          {
+            "id": "C8-01",
+            "verdict": "upheld",
+            "reason": "Confirmed. Merged plan §7.6 Abuse says \"the weekly deviation review (REQ-OPS-012)\", which cut 6 removed. REQ-OPS-012 and WP20-T01 now hold one monthly conduct record. The fix is minimal, stays within cuts 36 and 6, and settles followups l.52."
+          },
+          {
+            "id": "C8-03",
+            "verdict": "upheld-modified",
+            "reason": "Confirmed. The plan §7.6 text (\"built only at G4\"; \"until then the pilot's study-information page is KI's own page\") and roles memo F0 (\"byggs först vid G4\") both leave out cut 37's pilot fallback, which RDR-21 pt 6 states. They also contradict it, because the fallback is built before G4. Two changes to the fix. In the plan, the single sentence of three semicolon clauses is split into sentences; the content is unchanged. In F0, the reviewer's \"annars byggs domänen först vid G4\" made the G4 trigger apply only in the default case. It is reworded in RDR-21 p. 6 order: \"registreras vid G0 och byggs vid G4 bara om betalda annonser eller intresseanmälningssidan beslutas (Q-16). Kan KI inte publicera pilotens sida byggs i stället en statisk sida utan formulär på domänen (RDR-21 p. 6).\""
+          },
+          {
+            "id": "C8-04",
+            "verdict": "upheld-modified",
+            "reason": "Confirmed. Cut 5 removed W-10 and W-11 on the stated reason that the check is \"folded into the G3 accessibility-statement step (REQ-ACC-002): each statement names Digitaliseringsmyndigheten and the föreskrift and EN version in force at G3\". JF-12 e and the DBR-004 Revisit-if say the same. Cut 75's REQ-ACC-002 did not carry it, so the fold was implemented nowhere. Adding it to REQ-ACC-002, WP17-T03 and the G3 criterion is correct and stays within cut 5. Change to the fix: REQ-ACC-002 and WP17-T03 now read \"cites the föreskrift and the EN 301 549 version in force at G3\". This avoids a second \"names\" in the sentence and matches the W-10/W-11 cells and the reviewer's own G3-criterion edit, which had said \"in force, as checked at G3\" in the other two places. The G3 criterion edit is kept as written."
+          },
+          {
+            "id": "C8-05",
+            "verdict": "upheld",
+            "reason": "\"Youth insert\" was the design analysis's name for what the plan set now calls the under-18 section (cut 10; WP08-T04, REQ-CON-001, DBR-006). The term appears nowhere else in the live plan set. The fix is correct and minimal. The reviewer's reason slightly misdescribes cut 10 (it is a rename of the same section, not a replaced text), but the edit is right."
+          },
+          {
+            "id": "C8-06",
+            "verdict": "upheld-modified",
+            "reason": "The spec verifier left the singular to \"A27's cluster\", but A27 has no DBR number and no cut in this change set, so nobody would act on it. Roles memo item 11 already cites Q-15 for publishing both statements, and the G0 pack §4.4 \"Q-15 (del)\" row (cut 28) puts the KI-policy question under Q-15. Aligning the Q register rows with them is a consistency fix within cuts 28 and 75, and the default matches DBR-004. It is not a new decision. Change to the fix: the reviewer's default \"an external review is bought only if KI's policy requires one\" contradicted WP17-T04 and DBR-004, which also buy one after a complaint or on a supervisory request. Both rows now say \"if KI's policy requires an external review, one is bought (a Q-22 cost)\" / \"om KI:s policy kräver en extern granskning köps en sådan (en kostnad under Q-22)\". The history-row addition is accurate and kept."
+          },
+          {
+            "id": "C8-07",
+            "verdict": "upheld",
+            "reason": "The Studiesida row is due at G1 but was missing from the §B G1 line. HEAD already lists a §4.1 table row in the per-gate list (\"registeranmälan för piloten (§4.1 tabell)\" at G3), so the addition follows the document's pattern."
+          },
+          {
+            "id": "C8-08",
+            "verdict": "upheld",
+            "reason": "Confirmed. §8 a sends the §4 fact questions in five bundles, one per recipient, with KI's functions in bundle 1 (cut 17). Neither the Studiesida question (KI communications, G1, cut 37) nor the Q-15 (del) policy, address and name question (KI accessibility, G2, cut 28) was in any bundle. Adding both to bundle 1, each tagged with its answer-by gate, fits cut 17's design and does not conflict with cut 28's single e-mail to KI's accessibility function. Silence still closes neither question."
+          },
+          {
+            "id": "C8-09",
+            "verdict": "upheld",
+            "reason": "Cut 28's JF-12 Bakgrund location kept \"en publicerad redogörelse … publicerar redogörelsen\" in the singular. The same section's Varför bullet and standardantagande (cut 75) use two statements. The plural fix reads well and stays within cut 75."
+          },
+          {
+            "id": "C8-10",
+            "verdict": "upheld",
+            "reason": "Cut 5 kept W-11's Action cell. Cut 28's W-11 location was moot only if the row was removed, which it was not. Its Action-cell text (\"the own-review scope\") applies, and it removes the last external-audit remnant outside history rows."
+          },
+          {
+            "id": "C8-11",
+            "verdict": "upheld",
+            "reason": "Verified against edits/g08-g0pack.json. The Roller row edit is tagged cuts [32, 75], not 37. The history row correction is accurate."
+          },
+          {
+            "id": "C8-12",
+            "verdict": "upheld",
+            "reason": "The G0 pack body now cites REQ-STU-003 (FH-08 GCP/monitor line and the Roller row, cut 75). Adding it to the Spårbarhet line is correct and minimal. Other residuals there belong to other clusters."
+          }
+        ],
+        "missedFindings": [
+          "Low, no fix in file. The C8-03 fix makes plan §7.6 'Hosts and transport' state cut 37's fallback (a static, form-less page on the recruitment host if KI cannot publish). The same bullet still opens 'Two neutral hostnames are built for the pilot' and gives the CSP 'on both hosts', so in the fallback case no CSP is stated for that page. The reviewer left this as 'still true for the two hosts built for the pilot'. That holds for the default but not the fallback. Stating a CSP for the fallback page would be new design text, so it is left for the integrator or owner. It could be settled together with C8-02, the host for the RCT page.",
+          "Note, no action. Cut 75's definition says the monitor role is added 'by a Kritisk CHG'. REQ-STU-003, WP06-T02, the playbook and the roles memo say only 'by a CHG'. This is not a defect: playbook §4 classes any access-control change as Kritisk."
+        ],
+        "applyCheck": "I copied the reviewer's original file to /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c8-access-recruitment.pre-verify.json. I edited /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c8-access-recruitment.json and it holds 16 fixes, all from upheld findings. Five of them changed: C8-03 plan and roles memo, C8-04 REQ-ACC-002 and WP17-T03, and C8-06 in both Q-15 rows. Check: python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py /tmp/claude-0/s/347011750638/scratchpad/cuts/work/verify-c8-access-recruitment/check/repo (a fresh cp -a of work/merge/repo) /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/c8-access-recruitment.json --head-check gave \"applied 16 edits to 5 files (0 created)\". The oldTexts do not overlap any fix in the existing c1, c2, c4, c5 or c7 review files (checked by script).",
+        "testRun": "On /tmp/claude-0/s/347011750638/scratchpad/cuts/work/verify-c8-access-recruitment/check/repo with the 16 edits applied: PATH=/opt/study-core-tools/node26/bin:$PATH ./node_modules/.bin/vitest run passed 9 of 9 test files and 129 of 129 tests, including the terminology lint and the design-basis guards. ./node_modules/.bin/tsc --noEmit exited 0."
+      }
+    },
+    {
+      "name": "r-register-versions",
+      "review": {
+        "name": "r-register-versions",
+        "findings": [
+          {
+            "id": "RV-01",
+            "severity": "medium",
+            "cuts": "28, 75",
+            "file": "docs/regulatory/design-basis-register.md",
+            "place": "DBR-004 Design field and its Index row",
+            "problem": "REQ-ACC-002 cites DBR-004: each statement states the evaluation method of the own review. Under the production gate (dbrHolds), the row is held until DBR-004 is confirmed. But DBR-004 names REQ-ACC-002 nowhere, so the inquiry path from the entry does not reach the row (method §6, which requires the citation to run both ways). It was the only REQ, RDR or Q row cited by an entry that the entry did not name. Fix: REQ-ACC-002 added to DBR-004's Design and to its index plan items. The guard's back-citation check passes.",
+            "fixInFile": true
+          },
+          {
+            "id": "RV-02",
+            "severity": "medium",
+            "cuts": "5 (W-13 closed as read); entries DBR-002 (cut 62), DBR-013 (cut 3), DBR-016 (cut 15)",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "JF-09 d text, the JF-09 source bullet and the §7 source-table cell. Also roles memo §13 cybersäkerhetslagen row, G0 pack §9 cybersäkerhetslagen row and matrix SRC-LAW-13 Source cell",
+            "problem": "Six places still said MCFFS 2026:8, 2026:11 and 2026:12 are 'inte lästa (W-13)' or 'not read, W-13'. After cut 5, the matrix W-13 row reads 'Cut (closed as read) … on file'. DBR-002, DBR-013 and DBR-016 quote these texts from the filed copies with SHA-256. JF-09 d even put 'är inte lästa' two sentences after proposing DBR-013, which rests on MCFFS 2026:8 4 kap. 7 §. Fix: each place now says the texts are on file. The status stays EXT, and no VER is set. The history rows of the matrix, the JF list, the roles memo and the G0 pack record the change. Cut 5 is added to the roles memo row's cut list, where it was missing. Not changed: the checklist's SRC-LAW-13 section. It still says 'no primary text on file', but it is the worksheet of the open citation check, which the W-13 row names as the place where SRC-LAW-13 is updated.",
+            "fixInFile": true
+          },
+          {
+            "id": "RV-03",
+            "severity": "low",
+            "cuts": "62",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "History row 0.7, list of sub-questions proposed closed",
+            "problem": "The history row listed 'JF-09 c och d (DBR-002, DBR-013)'. The JF-09 c note says that DBR-002 'också täcker delfråga b', and DBR-002's Question names JF-09 b and c. Fix: the row now reads 'JF-09 b, c och d'.",
+            "fixInFile": true
+          },
+          {
+            "id": "RV-04",
+            "severity": "low",
+            "cuts": "10",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "JF-06 'Varför det spelar roll för systemet', bullet on information texts; history row 0.7, JF-06 clause",
+            "problem": "DBR-010's Question, Why, Cost and Revisit fields name JF-06 a and e, but JF-06 did not point to the entry. So a lawyer reading JF-06 could not see that the four notice clauses are proposed to hold whatever the answers are. Fix: one sentence in JF-06 now points to DBR-010. It does not mark any sub-question as closed. The history row records the pointer.",
+            "fixInFile": true
+          },
+          {
+            "id": "RV-05",
+            "severity": "low",
+            "cuts": "8, 46",
+            "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+            "place": "JF-21 Bakgrund ('OD-12, C16'). Also CHG-0001 row 8 ('that C16 did not reverse'), plan history 0.12 ('its D9 reversal') and RDR history 0.12 ('the C16 consent-record trigger')",
+            "problem": "Four places still used the analysis draft IDs C16 and D9, although these drafts are now filed as DBR-015 and DBR-017. In JF-21 this also left DBR-015's Question (JF-21 a) without a citation back from JF-21. Fix: each place now cites DBR-015 or DBR-017. The plan's Q-17 '(C16, OD-12; DBR-015)' already gives both IDs and is left as it is.",
+            "fixInFile": true
+          }
+        ],
+        "followupsDecided": [
+          "g13 verifier, Change control 'n/a (CHG opened in the design PR; class …)' in 24 entries and class Kritisk in DBR-015: left as it is. This is the convention the owner-approved analysis report fixes (report.md: 'before its CHG exists a proposed entry writes \"n/a (CHG opened in the design PR; class …)\"'). DBR-015's Kritisk class is the class of the future WP16 PR that opens the CHG, not of this docs-only set. DBR-017's 'class Normal, so no CHG' is the c5 verifier's deliberate correction and is also true.",
+          "g13 verifier, entry History reads 'proposed under method v0.4' while the method is v0.5: left as it is. The entries were drafted under the v0.4 wording, v0.5 changes only Binds-to, and the owner's v0.4 adoption covers it (method history 0.5).",
+          "g13 edit agent, the method intro 'v0.3 and v0.4 change wording only' left as it is: left as it is. The version is Binds-to only by rule. The method history row 0.5 and the README state cell record v0.5.",
+          "g13 verifier, the CHG-0001 'Datum' header and class Kritisk: left as they are. Neither breaks a rule, and the reason for the class is given in the record.",
+          "g08 edit agent (b), PU-13 lists the 27 entries by basis: checked against the register index. All 27 bases match, and DBR-003, DBR-015, DBR-016 and DBR-025 are exactly the OD-12 entries.",
+          "g08, g10 and g11 verifiers, the Spårbarhet lines of the G0 pack, system description and roles memo do not list DBR IDs: left as they are. Method §6 requires back-citations only in REQ rows, RDRs and plan §15 Q rows, and no guard reads Spårbarhet lines. The c5 reviewer adds DBR-015 and DBR-017 to the KI question list's line.",
+          "g02, g03, g05, g06, g07 and g09 verifiers, undefined DBR IDs and missing back-citations: resolved in the merge. The design-basis guard passes, and the only reverse-direction mentions left (Q-17→DBR-015, JF-03→DBR-006, JF-04→DBR-018, JF-12→DBR-004) are contextual citations of entries that name the topic.",
+          "g09 verifier, C2 has no number: confirmed. C2 and A19 carry no DBR number anywhere in docs/, tests/ or .github/ (draft headings 'Draft entry C2/A19'), and no 'DBR-[' placeholder is left.",
+          "Version and header check: every changed versioned document has exactly one new history row, and no old row is altered. Version lines match versionMap, Date lines read 2026-12-11, and Binds-to lines are updated or dropped as cut 49 says. The method Binds-to section pointers resolve. The G0 pack §1 list and the README state cells name the new versions, and the register header reads '0.4 (DRAFT: 27 entries, all proposed)'. No ';' appears in any register history line.",
+          "History-row truthfulness check: the plan, matrix, RDR, playbook (lapsed per-WP prompt edits), JF, KA, G0, roles memo, letters, system description, MDR template, IPS, checklist, ADR, summary, method and register rows describe applied, partial, held and flagged cuts correctly. The register row's cut-to-entry mapping matches all 27 entries. The cut-46 wording 'applied in part' in the G0, KA and system description rows matches the spec's disposition and the c5 reviewer's edits, so it is left."
+        ],
+        "applyCheck": "I applied /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/r-register-versions.json (20 edits, 8 files) to a fresh copy of work/merge/repo with apply-edits-v2.py --head-check. Result: 'applied 20 edits to 8 files (0 created)'. None of my edits overlaps another of mine or any edit in the other reviewers' files (c1, c2, c4, c5, c6, c7, c8), checked by span. Three overlaps between other reviewers' files will need the integrator: (1) c1 C1-01 and c5 C5R-04 use the same oldText 'Fälten GB-14, GB-16, GB-19, GB-22 och GB-32, nytt fält GB-42 och §B.' in the G0 history row. (2) c1 C1-08 and c7 C7-01 use the same oldText 'Bärande källor före G2 i lista C (förenkling 2).' in the MDR template history row. (3) c5 C5R-06 ('Designförenklingarna 2, 3, … 77 tillämpade (ägarens inriktning') and c7 C7-05 ('21, 26, … 77 tillämpade') overlap at the start of the JF history row.",
+        "testRun": "In the patched copy (work/review-r-register-versions/apply/repo): vitest 9 files and 129 tests passed, and tsc --noEmit is clean. Separately, my own scripts in /tmp/claude-0/s/347011750638/scratchpad/rrv/ checked every quoted Evidence passage of the 27 entries against the filed copies; all were found, and the one PDF column-layout miss (DBR-015, DHP p. 47) was checked by hand. They also checked both-way back-citations for REQ, RDR, Q and JF rows and the paths in the Analysis fields."
+      },
+      "verify": {
+        "name": "r-register-versions",
+        "verdicts": [
+          {
+            "id": "RV-01",
+            "verdict": "upheld-modified",
+            "reason": "The problem is real. The merged REQ-ACC-002 row says 'states the evaluation method (DBR-004)', and cut 75's spec wrote that DBR-[A29] citation. Under dbrHolds the row is held by DBR-004, yet DBR-004's Design and index row named only REQ-ACC-001. Cut 28's draft listed reqRows [REQ-ACC-001] only. So the method §8 inquiry path from the entry does not reach the row. The guard checks only entry→row, so it cannot catch this. My back-citation script found no other REQ row in this state. DBR-004 is still proposed, so its Design field may change. The fix is accurate. Modification: plan WP17-T03 also cites DBR-004 ('states the evaluation method, egen granskning (DBR-004)', plan line 1072), so I added WP17-T03 next to REQ-ACC-002 in the Design field and to the index Plan items. Neither DBR-003's nor DBR-005's rows are touched."
+          },
+          {
+            "id": "RV-02",
+            "verdict": "upheld-modified",
+            "reason": "The problem is real. Cut 5's W-13 row reads 'Cut (closed as read) … MCFFS 2026:8, 2026:11 and 2026:12 are on file'. The files have been in evidence/primary-sources/manual/ since commit c26a15b. DBR-002, DBR-013 and DBR-016 quote them with SHA-256. Yet JF-09 d said 'är inte lästa (W-13)' right after proposing DBR-013, which rests on MCFFS 2026:8, and the JF, roles memo and G0 source rows said the same. The Swedish fixes keep EXT and set no VER, and their wording is good. The reviewer's matrix edit was wrong as written. It changed the SRC-LAW-13 Source cell to 'on file', but the same row's Status cell still said 'stays EXT because MCFFS 2026:8, 2026:11 and 2026:12 … are not on file', so the row contradicted itself. I added one edit to that Status cell. The code stays EXT, and the cell now says EXT holds because bilaga 1 to förordning (2022:524) is not on file and the MCFFS citations are not yet located in the checklist. The status itself stays with the open citation check, as the W-13 row and notes.md ('Left open') say. I made the matrix history clause match. In the JF history row, 'källtabellerna' became 'JF-09 d, källorna i JF-09 och källtabellen i §7', because the JF list has only one source table. The roles memo history list edit (adding cut 5) now overlaps c1's C1-07, which the c1 verifier added after this reviewer's check. The note in the file gives the integrator the combined text."
+          },
+          {
+            "id": "RV-03",
+            "verdict": "upheld",
+            "reason": "The note under JF-09 c says DBR-002 'också täcker delfråga b', followed by 'Delfrågorna lämnar beställningen först om posten bekräftas'. DBR-002's Question names 'JF-09 b and c'. So the 0.7 history row's list of sub-questions proposed closed left out b. The fix is one word in this change set's own history row. It decides nothing."
+          },
+          {
+            "id": "RV-04",
+            "verdict": "upheld",
+            "reason": "The finding is low severity and true. DBR-010 names JF-06 a and e in its Question, Why, Cost and Revisit fields, and JF-06 had no pointer to it. Method §6 does not require JF back-citations from an entry that closes nothing, but cut 10 (B23) replaced the plan's sentence that waited for JF-06 e. The added sentence matches DBR-010 ('accurate under every reading') and WP19-T07 ('the notice template carries four clauses'). It says 'enligt förslaget' and closes no sub-question. The history row records it, and cut 10 is already in the row's list."
+          },
+          {
+            "id": "RV-05",
+            "verdict": "upheld",
+            "reason": "rules.md 3 says a filed draft is written as its DBR number, and dbr-map.json maps C16 to DBR-015 and D9 to DBR-017. Three of the four places are in this change set's new rows: the CHG-0001 row 8, the plan 0.12 history row and the RDR 0.12 history row. The JF-21 one dates from the KI re-base at HEAD, but it is stale now that C16 is filed, and with the fix JF-21 cites DBR-015 back for its Question (JF-21 a). No overlap with c5's edits to JF-21 or CHG-0001. Plan Q-17 '(C16, OD-12; DBR-015)' and the register Analysis pointers ('§(l) C16', '§(l) D9') rightly stay, because they point into the analysis report."
+          }
+        ],
+        "missedFindings": [
+          "Medium, no fix (it needs the open citation check). In docs/verification/source-verification-checklist.md, the §3 Status summary row for SRC-LAW-13 ('MCFFS 2026:8, 2026:11 and 2026:12 (W-13) and bilaga 1 to förordning (2022:524) not on file') and the SRC-LAW-13 worksheet row ('M W-13 … not read … no primary text on file') still deny that the MCFFS texts are on file. The matrix (after RV-02), the W-13 row, the register and the Swedish G0 drafts now say they are on file. I left this because notes.md lists 'SRC-LAW-13's status after W-13 is closed (open citation check)' as left open, the W-13 row names that check as the place where SRC-LAW-13 is updated, and the checklist is that check's worksheet. The pending combined citation check of SRC-LAW-13 must update both rows and locate the MCFFS citations.",
+          "Nit, no fix. The Evidence fields of DBR-002, DBR-009, DBR-013, DBR-014 and DBR-016 write paths as '../evidence/…'. The entry template ('evidence/… SHA-256 <hex>') and the other 22 entries write 'evidence/…'. The guard normalises both forms, and every hash matches (the guard passes), so the difference is only one of format.",
+          "Nit, no fix (method §6 does not require it). JF-14 e asks what the information texts should say about backups, but it has no pointer to DBR-010's backup-tail clause. DBR-010 names JF-14 in its Why, Cost and Revisit fields. A pointer like RV-04's could be added if wanted."
+        ],
+        "applyCheck": "I copied /tmp/claude-0/s/347011750638/scratchpad/cuts/reviews/r-register-versions.json to r-register-versions.pre-verify.json before editing it. The edited file now holds 21 edits (the reviewer's 20, two of them reworded and one changed in note only, plus one new RV-02 edit to the matrix SRC-LAW-13 Status cell). I applied it to two fresh copies of work/merge/repo (work/verify-r-register-versions/apply/repo and apply2/repo) with apply-edits-v2.py --head-check. Result: 'applied 21 edits to 8 files (0 created)', and the two results are identical. I then checked spans against every current reviews/*.json (pre-verify files excluded). There is one overlap, which appeared after the reviewer's check. The c1 verifier's C1-07 (c1-legal-process.json, modified 20:20) edits 'Designförenklingarna 3, 6, 10, 13, 14, 15, 28,' in the roles memo history row. That is the same span as RV-02's 'Designförenklingarna 3, 6, 10, 13,'. The integrator should apply one combined change: 'Designförenklingarna 2, 3, 5, 6, 10, 13, 14, 15, 28,'. My edits overlap nothing else. The three overlaps among other reviewers' files that the reviewer reported (c1/c5 in the G0 history row, c1/c7 in the MDR template history row, c5/c7 in the JF history row) are not mine.",
+        "testRun": "In the patched copy (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/verify-r-register-versions/apply/repo): vitest ran 9 files and 129 tests, all passed, and tsc --noEmit is clean. I re-ran my own both-way citation script (/tmp/claude-0/s/347011750638/scratchpad/vrv_back.py) on that copy. Every REQ row that cites a DBR is now named in that entry's Design field, which includes REQ-ACC-002 for DBR-004. JF-06 cites DBR-010 and JF-21 cites DBR-015. What remains are contextual citations (Q-17→DBR-015, JF-03→DBR-006, JF-04→DBR-018) and Revisit-only mentions (DBR-014/016→JF-09, DBR-010→JF-14). No 'DBR-[' placeholder is left, C2 and A19 have no number, and the edited docs/regulatory/design-basis-register.md has no ';' in its history lines."
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "review:c7-care-mdr-safety",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a28d4ae4a25f39d96",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797018249488,
+      "queuedAt": 1797018249486,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c7-care-mdr-safety",
+      "promptPreview": "You are reviewer \"c7-care-mdr-safety\" of the merged design-cut change set in study-core.\n\nRead /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md first and follow it. Your scope: cuts 20, 21, 29, 38, 40 (flagged), 54, 55, 57 (held), 67, 68, 77 (MDR memo outline and MD1, MDSW-route pointer, clinician handbook and A10, F-16 displayed sum, reminder option B flagged, checklist review at feed…",
+      "promptFramed": true,
+      "lastProgressAt": 1797019252439,
+      "tokens": 509753,
+      "toolCalls": 115,
+      "durationMs": 1002951,
+      "resultPreview": "{\"name\":\"c7-care-mdr-safety\",\"findings\":[{\"id\":\"C7-04\",\"severity\":\"high\",\"cuts\":\"54\",\"file\":\"docs/implementation-plan.md; docs/adr/2026-12-10-study-system-architecture.md; docs/governance/g0-beslutsunderlag.md\",\"place\":\"plan §11 'Milestone M1' golden path; ADR kill-criteria row 2027-03-31 and history row 1.6; G0 pack ÄG-06 (path bullets) and history row 0.8\",\"problem\":\"The M1 golden path (a kill c…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "review:c8-access-recruitment",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a318261230f7a0071",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797018249488,
+      "queuedAt": 1797018249486,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c8-access-recruitment",
+      "promptPreview": "You are reviewer \"c8-access-recruitment\" of the merged design-cut change set in study-core.\n\nRead /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md first and follow it. Your scope: cuts 28, 36, 37, 61 (not made), 75 (own WCAG review (A29), no ALTCHA, no recruitment host in the pilot, token-open audit row kept, staff-web scope/statement re-dating/monitor role (A26, A30)). Spec cluster c8…",
+      "promptFramed": true,
+      "lastProgressAt": 1797018884857,
+      "tokens": 343510,
+      "toolCalls": 93,
+      "durationMs": 635368,
+      "resultPreview": "{\"name\":\"c8-access-recruitment\",\"findings\":[{\"id\":\"C8-02\",\"severity\":\"high\",\"cuts\":\"35, 37\",\"file\":\"docs/regulatory-decision-records.md\",\"place\":\"RDR-12 pt 1, RCT bullet (\\\"adds one static study information page on a neutral host\\\") against RDR-21 pt 6 (\\\"The recruitment host is built at G4 only if Q-16 confirms paid ads or the RCT interest form is adopted\\\"). The same pair appears in docs/governa…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "review:r-register-versions",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "abe8757c53526af60",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797018884860,
+      "queuedAt": 1797018249486,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "r-register-versions",
+      "promptPreview": "You are reviewer \"r-register-versions\" of the merged design-cut change set in study-core.\n\nRead /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md first and follow it. Your scope: the design-basis register (27 entries DBR-001…027: each entry's fields, basis, criteria, cost format, confirmers, change control, evidence hashes, index rows and plan items, and that every REQ/RDR/Q/JF row an e…",
+      "promptFramed": true,
+      "lastProgressAt": 1797019969347,
+      "tokens": 528574,
+      "toolCalls": 132,
+      "durationMs": 1084486,
+      "resultPreview": "{\"name\":\"r-register-versions\",\"findings\":[{\"id\":\"RV-01\",\"severity\":\"medium\",\"cuts\":\"28, 75\",\"file\":\"docs/regulatory/design-basis-register.md\",\"place\":\"DBR-004 Design field and its Index row\",\"problem\":\"REQ-ACC-002 cites DBR-004: each statement states the evaluation method of the own review. Under the production gate (dbrHolds), the row is held until DBR-004 is confirmed. But DBR-004 names REQ-ACC-…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify:c8-access-recruitment",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a67e9b396124d6a63",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797019252443,
+      "queuedAt": 1797018884887,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c8-access-recruitment",
+      "promptPreview": "You are the refuting verifier for reviewer \"c8-access-recruitment\" of the merged design-cut change set in study-core. Read /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md. The reviewer's scope was: cuts 28, 36, 37, 61 (not made), 75 (own WCAG review (A29), no ALTCHA, no recruitment host in the pilot, token-open audit row kept, staff-web scope/statement re-dating/monitor role (A26, A30…",
+      "promptFramed": true,
+      "lastProgressAt": 1797019718048,
+      "tokens": 257201,
+      "toolCalls": 73,
+      "durationMs": 465605,
+      "resultPreview": "{\"name\":\"c8-access-recruitment\",\"verdicts\":[{\"id\":\"C8-02\",\"verdict\":\"upheld\",\"reason\":\"The gap is real. RDR-12 pt 1 and roles memo F0 (cut 35 wording) add an RCT static information page \\\"on a neutral host\\\" / \\\"på en neutral domän\\\". RDR-21 pt 6, plan §7.6, roles memo F0 and the G0 pack Studiesida row (cut 37) build the recruitment/information host only if Q-16 confirms paid ads or the form is ad…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:c7-care-mdr-safety",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a25b2f1910473d800",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797019718050,
+      "queuedAt": 1797019252472,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c7-care-mdr-safety",
+      "promptPreview": "You are the refuting verifier for reviewer \"c7-care-mdr-safety\" of the merged design-cut change set in study-core. Read /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md. The reviewer's scope was: cuts 20, 21, 29, 38, 40 (flagged), 54, 55, 57 (held), 67, 68, 77 (MDR memo outline and MD1, MDSW-route pointer, clinician handbook and A10, F-16 displayed sum, reminder option B flagged, check…",
+      "promptFramed": true,
+      "lastProgressAt": 1797020373406,
+      "tokens": 351978,
+      "toolCalls": 94,
+      "durationMs": 655356,
+      "resultPreview": "{\"name\":\"c7-care-mdr-safety\",\"verdicts\":[{\"id\":\"C7-04\",\"verdict\":\"upheld-modified\",\"reason\":\"Real. Plan §11 M1, the ADR kill-criteria row and G0 pack ÄG-06 still route 'checklist submit → review queue'. That contradicts REQ-SAF-001, RDR-10 pt 1 and the WP12-T01 test ('no checklist-week item is ever created'), and M1 is a kill criterion, so high is justified. Fix kept, reworded for clarity: 'STOPP …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:r-register-versions",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ab492fef1c013e0e6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797019969351,
+      "queuedAt": 1797019969350,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "r-register-versions",
+      "promptPreview": "You are the refuting verifier for reviewer \"r-register-versions\" of the merged design-cut change set in study-core. Read /tmp/claude-0/s/347011750638/scratchpad/cuts/review-rules.md. The reviewer's scope was: the design-basis register (27 entries DBR-001…027: each entry's fields, basis, criteria, cost format, confirmers, change control, evidence hashes, index rows and plan items, and that every RE…",
+      "promptFramed": true,
+      "lastProgressAt": 1797020555900,
+      "tokens": 288410,
+      "toolCalls": 80,
+      "durationMs": 586549,
+      "resultPreview": "{\"name\":\"r-register-versions\",\"verdicts\":[{\"id\":\"RV-01\",\"verdict\":\"upheld-modified\",\"reason\":\"The problem is real. The merged REQ-ACC-002 row says 'states the evaluation method (DBR-004)', and cut 75's spec wrote that DBR-[A29] citation. Under dbrHolds the row is held by DBR-004, yet DBR-004's Design and index row named only REQ-ACC-001. Cut 28's draft listed reqRows [REQ-ACC-001] only. So the met…"
+    }
+  ],
+  "totalTokens": 2279426,
+  "totalToolCalls": 587
+}

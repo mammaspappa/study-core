@@ -1,0 +1,100 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(SRC-LAW-20; §4 pt 6, `study.controller.gdpr_task_basis`, RDR-12)",
+  "newText": "(SRC-LAW-20; §4 pt 6, the controller record per sub-study under REQ-CON-006, RDR-12)",
+  "findingId": "C4-01",
+  "note": "Cut 74 drops `study.controller` and its gdpr_task_basis column; cut 16's WP19-T08 withdrawal note still pointed to that column. Verifier: reworded to avoid nested brackets."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Informationstexten för unga ska förklara anmälningsskyldigheten (RDR-13 p. 5)",
+  "newText": "Informationstextens avsnitt för 16–17-åringar ska förklara anmälningsskyldigheten (RDR-13 p. 5)",
+  "findingId": "C4-03",
+  "note": "Cut 10 (JF-04 Bakgrund): no separate youth text; RDR-13 pt 5 now names the under-18 section of the single text."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Informationstexten för unga ingår i pilotens etikansökan (RDR-13 p. 5; G2).",
+  "newText": "- Informationstextens avsnitt för 16–17-åringar ingår i pilotens etikansökan (RDR-13 p. 5; G2).",
+  "findingId": "C4-03",
+  "note": "Cut 10 (JF-04 Varför det spelar roll)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "SOP:n beskriver rutinen, informationstexten för unga förklarar den,",
+  "newText": "SOP:n beskriver rutinen, informationstextens avsnitt för 16–17-åringar förklarar den,",
+  "findingId": "C4-03",
+  "note": "Cut 10 (JF-04 Planens standardantagande)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Principen före G2 (informationstexten för unga);",
+  "newText": "Principen före G2 (informationstextens avsnitt för 16–17-åringar);",
+  "findingId": "C4-03",
+  "note": "Cut 10 (JF-04 Behövs senast)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "PUA:s eget konto är annonsör; granskning utan budget före G4 (W-07) | G4 | RCT-ansökan saknar annonsmaterial",
+  "newText": "PUA:s eget konto är annonsör; granskning utan budget före G4 (W-07). Ett intresseformulär för RCT:n byggs bara om betalda annonser används (beslut före RCT-ansökan 2027-11-01; DBR-027) | G4 | RCT-ansökan saknar annonsmaterial",
+  "findingId": "C4-05",
+  "note": "Cut 35: plan §15 Q-16 default now carries the interest-form condition (DBR-027); the G0 pack §4.1 row did not."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "granskning utan budget före G4 (W-07); grova kanalkoder | G4 | PI | §4.1 tabell |",
+  "newText": "granskning utan budget före G4 (W-07); grova kanalkoder; intresseformulär för RCT:n bara om betalda annonser används (beslut före RCT-ansökan 2027-11-01; DBR-027) | G4 | PI | §4.1 tabell |",
+  "findingId": "C4-05",
+  "note": "Cut 35: same fact in the G0 pack §7 Q register row Q-16."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - The page **sends no SMS**, which closes the SMS-pumping and harassment vector.",
+  "newText": "   - The page and any form **send no SMS**, which closes the SMS-pumping and harassment vector.",
+  "findingId": "C4-06",
+  "note": "Cut 35 (g07 follow-up): the bullet now covers the optional form as well as the page."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - Abuse controls: honeypot, minimum fill time,",
+  "newText": "   - Abuse controls on the form, if built: honeypot, minimum fill time,",
+  "findingId": "C4-06",
+  "note": "Cut 35: honeypot, fill time, rate limit and dedupe belong to the optional form (REQ-ENR-002), not to the static information page."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the pilot↔RCT exclusion route chosen under RDR-21 pt 11 (Q-02):",
+  "newText": "the pilot↔RCT exclusion route under RDR-21 pt 11 (Q-02):",
+  "findingId": "C4-07",
+  "note": "Cut 14 removes the choice between options (a) and (b); the route follows from the controllers (g03 follow-up)."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| M l.90; RDR-13 pt 7; FR JF-05 a; P G3 |",
+  "newText": "| M l.90; RDR-13 pt 7; FR JF-05 a |",
+  "findingId": "C4-08",
+  "note": "Cut 26 removes the G3 married-minor confirmation, so plan G3 no longer cites the 18 § married-minor statement."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "ingen automatisk åtgärd vid 18 år, om inte etikbeslutet kräver det | G0 (åldersspannet) / G2 | PI | FH-14 |",
+  "newText": "ingen automatisk åtgärd vid 18 år, om inte etikbeslutet kräver det (förslag, DBR-020) | G0 (åldersspannet) / G2 | PI | FH-14 |",
+  "findingId": "C4-09",
+  "note": "Cut 26/66: plan §15 Q-09 marks the turning-18 part as proposed closed by DBR-020; the G0 pack row cited DBR-018 only."
+ },
+ {
+  "file": "docs/changes/CHG-0001.md",
+  "oldText": "Cut 7: RDR-15, RDR-18, RDR-21, REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-OPS-011, REQ-CON-004, WP02, WP05, WP15, WP16, WP19, draft entry C2.",
+  "newText": "Cut 7: RDR-12, RDR-15, RDR-18, RDR-21, REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-OPS-011, REQ-CON-002, REQ-CON-004, WP02, WP05, WP08, WP15, WP16, WP19, Q-36, draft entry C2.",
+  "findingId": "C4-11",
+  "note": "Held cut 7: IDs extended to the other places that state the per-person data key and would change when the row is applied."
+ },
+ {
+  "file": "docs/changes/CHG-0001.md",
+  "oldText": "RDR-15 pt 5; RDR-18 pt 7, pt 8 and pt 11 rows 21 and 27; RDR-21 pt 4; REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-OPS-011, REQ-CON-004; plan §7.2, §7.4, §7.5, §8; WP02-T05, WP02-T10, WP05-T12, WP15-T06, WP16-T06, WP19-T06; RSK-19; W-05; JF-06 e, JF-14; roles memo §10 (`studyctl erase`), §11.1 (Kryptering) and §11.2 row F6;",
+  "newText": "RDR-12 pts 2 and 4; RDR-15 pt 5; RDR-18 pt 7, pt 8 and pt 11 rows 21 and 27; RDR-21 pt 4; REQ-WDR-005, REQ-WDR-007, REQ-DAT-007, REQ-OPS-011, REQ-CON-002, REQ-CON-004; plan §7.2, §7.3, §7.4, §7.5, §8, §9 row 9.4, §10.1; WP02-T05, WP02-T10, WP05-T12, WP08-T01, WP08-T04, WP15-T06, WP16-T06, WP19-T06; RSK-19; Q-36 (a) in plan §15 and G0 pack §7; W-05; JF-06 (Bakgrund, e and Planens standardantagande), JF-14, JF-19; roles memo §10 (`studyctl erase`), §11.1 (Kryptering), §11.2 row F6 and the §11.3 figure;",
+  "findingId": "C4-11",
+  "note": "Held cut 7: the row's location list missed places that state the per-person data key (prospect key creation and take-over, the crypto package, Q-36 (a), JF-06 Bakgrund, JF-19, the roles-memo figure). Their requirement stands; the list only tells the later change set where to edit. Verifier: RDR-12 placed first so the RDR list stays in order."
+ }
+]

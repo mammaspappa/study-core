@@ -1,0 +1,490 @@
+{
+  "summary": "Write exact edits for the plan (four groups) and the register/CHG group from the verified cut specs, each checked by a refuting verifier; writes only scratch files",
+  "agentCount": 10,
+  "logs": [],
+  "result": [
+    {
+      "group": "g01-plan-front",
+      "edit": {
+        "group": "g01-plan-front",
+        "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.json",
+        "editCount": 122,
+        "locationsTotal": 126,
+        "locationsImplemented": 126,
+        "notImplemented": [],
+        "integratorNotes": [
+          "All 126 locations are implemented in 122 edits. The four listed overlaps each became one edit. Locs 3+4 are cuts 13 and 6: the list-generator row now receives the report at the event points of RDR-14 pt 6 (REQ-RND-006), and a KTA list supplier gets nothing back. Locs 45+46+47 are cuts 59, 33 and 60 in the G5 row: 'Soak report with its load steps (REQ-OPS-007), time-travel/DST suite (the CI simulation on the rct-1.0 tag, REQ-SCH-015) and second restore drill passed', followed by the cut-60 hold note. Locs 121+122 are cuts 3 and 23 in the dispatch_alarm Trigger cell; that cell starts 'Due rows still `scheduled` > 10 min after `due_at`'.",
+          "Header: I own the header, so the Version line is now '0.12 (DRAFT)' plus the cut-49 note. The Date line already read 2026-12-11, so no edit was needed there. g04 owns the history row. The plan front (lines 1–556) holds no version reference to a sibling document's current version: 'IPS v1.0', 'System description v1.0/v2.0' and 'DHP v1.11' are not sibling current versions. The 'Changes in v0.4/v0.5' paragraphs in §8.1 are history and still name study.gdpr_task_basis, study.controller and identity.art13_notice; I left them as they are.",
+          "Small wording changes from the change texts, for grammar and readability. Loc 16 (cut 17 carry rule) is its own paragraph after the §6 preamble, not appended inline, because it opens with a bold lead-in. Loc 27: the adjacent brackets became '(RDR-02; moved from G0 by design simplification cut 17)'. Loc 48: written '(WP18-T01)' instead of '(WP18-T01, T08)', because the same sentence already ends '(WP18-T08)'. Loc 66: the nested '(default 30)' became ', default 30,'. Loc 91 (cut 74 art13_notice) is a plain sentence ('No separate notice table: …'), not a parenthesis, because it directly follows the cut-72 parenthetical hold note.",
+          "Held drafts carry no DBR number and no nested brackets. A19 (loc 33) reads '…, as draft entry A19 proposes; until KI's arkivansvarig answers, this requirement stands.' C2 reads 'draft entry C2' inside notes that already say the cut is held for the archive check in CHG-0001 (locs 62, 72 and 83), and in loc 68 '(cut 7, a single KEK, is held for the archive check in CHG-0001, as is draft entry C2)'. Loc 68's note sits right after 'per-person data keys wrapped by a KEK', the clause it qualifies, instead of after 'HMAC token derivation' at the end of the anchor; that phrase occurs once at HEAD. Every held design keeps its plan requirement: cuts 7, 22, 57, 60 and 72 add notes only. Cut 1 (loc 20) adds only the flag sentence.",
+          "Other edits whose oldText differs from the anchor. Loc 96 (cut 57 ops row) uses the unique tail '`deviation_assessment` (append-only).' as oldText. Loc 60 (whendelivered key-custody row) deletes the row together with its trailing newline. Locs 39 and 87 are deletions with an empty newText. Locs 1 and 51 replace the whole TRANSITIONAL_RULE bullet and the whole Archive-points paragraph; their oldText was taken byte-exact from HEAD.",
+          "Cross-group dependency, design-basis.test: the plan front now cites DBR-002, 003, 004, 005, 006, 007, 008, 010, 011, 012, 016, 018, 019, 022, 025 and 027. On this group's edits alone the test fails with 'cites undefined DBR-nnn' for all 16, until g13's register entries land.",
+          "Cross-group dependency, shared-wording.test: the plan's TRANSITIONAL_RULE and ARCHIVE_POINTS cases fail on purpose. Cut 49 makes these copies references to RDR-13 pt 7 and RDR-18 pt 12, and its test edit in g12 removes the plan from TRANSITIONAL_DOCS and ARCHIVE_DOCS. g07 must keep RDR-13 pt 7 and RDR-18 pt 12 as the canonical full texts.",
+          "Other cross-references that need the matching edits elsewhere: §13 'Plan baseline' paragraph and `plan-baseline-g0` (g04, cut 18); G0 pack §8 a, criterion 20 and PU-02 (g08); WP17-T04 and WP09-T08 (g03/g02); matrix §1 and rule 7(b), REQ-SCH-018, REQ-RND-006 and REQ-WDR-009 (g05/g06); CHG-0001 (g13).",
+          "Left on purpose because no location covers them; a reviewer may want to check them. The G2 row says 'the draft information texts state retention accordingly' and the G3 row says 'the notices give a criterion', both still plural after cut 10. Both read as the text plus the notice. §7.2 still says 'how RCT interest-page writes … are encrypted', and the key-custody row says 'interest-page dedupe'; both are now conditional on cut 35. §10.2 keeps 'recoverStuckSms reconciliation idea', which still fits the stale-row check of cut 23/24.",
+          "No [ATT FYLLA I], VER, approval, ethics, registry or signature field was filled. gates.json, rdr-01-status.json, CLAUDE.md and the IPS were not touched, no person is named, and no therapeutic claim was added. The retired-vocabulary scan of plan lines 1–557 after the edits finds no backticked `claimed`, no lease_until and no 'single leader'."
+        ],
+        "applyCheck": "I ran `python3 -I apply-edits-v2.py <fresh clone> edits/g01-plan-front.json --head-check` on a fresh clone of /home/user/study-core at ee32ce3 (work/g01-plan-front/repo). Result: 'applied 122 edits to 1 files (0 created)'. Every oldText occurs exactly once at HEAD, and no two edits overlap at HEAD.",
+        "testRun": "vitest run in the clone with only this group's edits: 130 passed and 3 failed. All three failures are cross-group dependencies. design-basis.test fails with 'cites undefined DBR-nnn' for the 16 DBR numbers, which pass once g13's register entries are in. shared-wording.test fails twice: the plan no longer carries the verbatim TRANSITIONAL_RULE and ARCHIVE_POINTS copies, by design under cut 49, and g12's test edit removes those cases. tsc --noEmit is clean."
+      },
+      "verify": {
+        "group": "g01-plan-front",
+        "verdict": "corrected",
+        "corrections": [
+          "Edit 3 (locs 3+4, cuts 13 and 6, §3 roles table, List generator row): the next cell used the abbreviation 'KTA' without defining it. 'or Karolinska Trial Alliance if it supplies a list file only' now reads 'or Karolinska Trial Alliance (KTA) if it supplies a list file only'.",
+          "Edit 21 (loc 22, cut 68, §6 G2 row): 'Claims-check SOP for other written texts the project issues adopted by the PI (DBR-025).' read as 'issues adopted'. A comma now separates the two: '… the project issues, adopted by the PI (DBR-025).'",
+          "Edit 34 (loc 35, cuts 28 and 75, §6 G3 row): '… signed by a reviewer who did not build the pages and showing the pages at the level …' attached 'showing' to the reviewer instead of the review. A comma now separates them: '… who did not build the pages, and showing the pages at the level …'.",
+          "Edit 81 (loc 84, cut 74, §8.1 `study` row): '… Art. 6(3) provision, for KI högskolelagen 1 kap. 2 § första stycket 2, for notices and archive metadata' was missing a comma and stacked two 'for' phrases. It now reads '… Art. 6(3) provision (for KI, högskolelagen 1 kap. 2 § första stycket 2), for notices and archive metadata', which matches §4 pt 6 and the g02/g05 wording."
+        ],
+        "remainingIssues": [
+          "Four places in the plan front fall outside every location, so they are left as they are. Each needs a decision from the integrator or a follow-up location. (1) The G2 row still says 'the draft information texts state retention accordingly' and the G3 row still says 'the notices give a criterion'; both are plural after cut 10. (2) The §7.2 key-custody paragraph still says 'how RCT interest-page writes … are encrypted', and the Phone-HMAC key row still says 'interest-page dedupe'; both now depend on cut 35's paid-ads condition. (3) §10.2 keeps 'recoverStuckSms reconciliation idea'. (4) The 'Changes in v0.4/v0.5' paragraphs of §8.1 still name study.gdpr_task_basis, study.controller and identity.art13_notice; this is history and is correctly left."
+        ],
+        "editCount": 122,
+        "applyCheck": "I ran the apply script with --head-check on a fresh clone of /home/user/study-core at ee32ce3 (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g01v/repo2), using the corrected /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.json. Result: 'applied 122 edits to 1 files (0 created)'. Every oldText occurs once at HEAD, and no two edits overlap. All edits sit at plan lines 1–527 (HEAD), inside g01's range, and no other group's plan edit starts in that range. I also applied the plan edits of g01, g02, g03 and g04 together on a fresh clone with --head-check: 'applied 318 edits to 1 files'. Every other group's oldText is still unique after g01's edits. With only g01's edits applied, vitest gives 130 passed and 3 failed, and tsc --noEmit is clean. All 3 failures wait on other groups. design-basis.test fails only with 'cites undefined DBR-nnn' for 002, 003, 004, 005, 006, 007, 008, 010, 011, 012, 016, 018, 019, 022, 025 and 027, which g13's register entries supply. shared-wording.test fails twice, for TRANSITIONAL_RULE and ARCHIVE_POINTS; cut 49 removes those copies on purpose, and g12's test edit takes the plan out of those lists. No failure is caused by a defect in these edits.",
+        "integratorNotes": [
+          "I backed up the edits file before verifying, to /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.pre-verify.json. The four corrected edits (indices 3, 21, 34, 81) are marked '[verifier: clarity fix]' in their note.",
+          "Coverage holds. All 126 locations map to the 122 edits. The four overlaps (3+4, 45+46+47, 121+122) are merged in the order the notes give. No location from all-locs.json in plan lines 1–556 is missing from the group.",
+          "The held cuts (7, 22, 57, 60, 72) get notes only, and every plan requirement stays. C2 and A19 are named as draft entries with no DBR number. The flagged cut 1 gets only its flag note.",
+          "Every DBR number matches dbrMap and the register entries of each cut. Specifically: F1=DBR-018, MD8=DBR-027, B25=DBR-011, B26=DBR-012, MD2=DBR-025, B1/B23=DBR-006/010, F2=DBR-019, B12=DBR-008, A26/A29/A30=DBR-003/004/005, C18=DBR-016, A15=DBR-002, B8=DBR-007, F6=DBR-022.",
+          "Version line is 0.12 (DRAFT) plus the cut-49 note, and the Date was already 2026-12-11. The plan front has no Binds-to line and cites no current version of a sibling document. The history row belongs to g04.",
+          "No backticked `claimed`, lease_until, 'single leader' or 'SKIP LOCKED' remains in plan lines 1–557. Nothing is filled in: no ATT FYLLA I, VER, approval or signature field. No person is named in new text, and no therapeutic claim is added.",
+          "I accepted these deviations from the change texts as reasonable. Loc 16's carry rule is its own paragraph, which notes.md calls 'appended paragraph'. Loc 68's cut-7 hold note sits after 'per-person data keys wrapped by a KEK' rather than at the end of the anchor. Loc 48 drops the duplicate 'T08', since the sentence already ends '(WP18-T08)'. Locs 27, 33, 62, 66, 72 and 83 smooth nested brackets. Loc 91 is written as a sentence.",
+          "Cross-group dependencies to check at integration: WP17-T04 (g03); matrix rule 7(b) and §1 derived status (g05/g06); G0 pack §8 a, criterion 20 and the PU-02 MFA question (g08); `plan-baseline-g0` in plan §13 (g04); RDR-14 pt 6 event points, RDR-13 pt 7 and RDR-18 pt 12 as the canonical full texts (g07); the DBR register entries (g13); and the shared-wording test lists (g12)."
+        ]
+      }
+    },
+    {
+      "group": "g02-plan-wp00-10",
+      "edit": {
+        "group": "g02-plan-wp00-10",
+        "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g02-plan-wp00-10.json",
+        "editCount": 62,
+        "locationsTotal": 65,
+        "locationsImplemented": 65,
+        "notImplemented": [],
+        "integratorNotes": [
+          "WP00 task numbering conflict: both cut 12 (loc 6) and cut 18 (loc 5) specified a new WP00 'T12' at the same anchor, and the notes give no order. I wrote one edit: T12 is cut 12's 'Derive REQ status from evidence' task, because other groups already cite it as T12 (matrix §1 'WP00-T03, T12', playbook §2 step 5 'WP00-T03, T12', and progress.md's T12 row and WP00 State cell). T13 (human) is cut 18's baseline-tag task, and the WP00 Human list says '- T13.' (loc 7). CROSS-GROUP: g12's playbook §8 Human-only row for cut 18 says 'WP00-T12' in its spec. It must say 'WP00-T13'.",
+          "Overlaps merged into single edits: loc 5 and 6 (WP00 T12 and T13); loc 41 and 42 (WP06-T02 roles: list_generator from cut 13, then the operator/monitor clause from cut 75); loc 56 and 57 (WP08-T07: cut 35's conditional heading, carrying cut 36's 'no challenge script (no ALTCHA), honeypot and minimum fill time (REQ-ENR-002)' into 'Static interest form:'). That gives 62 edits for 65 locations.",
+          "DBR numbers written from dbrMap: DBR-005 (A30), DBR-006 (B1), DBR-013 (B27a), DBR-015 (C16), DBR-018 (F1), DBR-019 (F2), DBR-020 (F4), DBR-021 (F5), DBR-022 (F6), DBR-023 (F8), DBR-027 (MD8). The design-basis guard fails on all 11 until g13 files these register entries. C2 (cut 7) and A19 (cut 60) have no DBR number. Their notes say 'as is draft entry C2' / 'with draft entry C2' / 'draft entry A19', with no nested brackets.",
+          "Wording I smoothed beyond the change text, for a reviewer to check: WP03-T06 keeps 'and each creates a review item' because the subject 'Inbound messages' is plural (the spec dropped 'each'). In WP07-T02, '(DBR-018) (REQ-GOV-003)' is merged to '(DBR-018; REQ-GOV-003)'. WP08-T07 reads 'otherwise the RCT uses a static study information page …' (the spec had a verbless fragment). WP06-T02 reads '`operator`, and a read-only `monitor` role only if a monitoring plan names a monitor (the PI answers at G0; REQ-STU-003)'; the spec's parenthesis after `operator` read as a note on the operator. WP02-T10's OD-4 hold note is reordered so the list of the held design comes last ('… in CHG-0001, where it is held with draft entry C2: a single KEK, …'). Hold notes at WP05-T02 and WP05 Acceptance say 'the proposed …' rather than ending in ', proposed'.",
+          "Left untouched because no location covers it, though a reviewer may want a follow-up: the rest of WP03-T04 ('At most one resend inside the window, and only when non-acceptance is positively established …') stays as the location ordered. It is consistent with cut 24's manual resend, but now sits right after 'no automated resend'; adding 'manual' would make that clear. The WP table's WP08 target 'RCT page 2027-11-15' and WP02-T10's 'RCT interest-page writes' still assume the interest page. Both stay true if the form is built (cut 35), so I did not change them.",
+          "Headers: this group owns no header or history row for docs/implementation-plan.md (ownsHeader and ownsHistory are false). The only version string in lines 552–920 is KI's 'dokumenthanteringsplan v1.11', an external document that stays as it is. After the edits my range has no backticked `claimed` and no lease_until (cut 23). I filled no [ATT FYLLA I], approval, VER, ethics, registry or signature field, and named no person.",
+          "No anchor of another plan group (g01, g03, g04) falls inside or overlaps my edits. I checked this against HEAD ee32ce3."
+        ],
+        "applyCheck": "python3 -I apply-edits-v2.py on a fresh clone of /home/user/study-core (HEAD ee32ce3) with --head-check: \"applied 62 edits to 1 files (0 created)\". /home/user/study-core is untouched (git status clean).",
+        "testRun": "vitest run on the scratch clone with only this group's edits applied: 132 of 133 tests pass, and 8 of 9 test files pass. The one failure is expected: design-basis.test.ts 'every DBR cited in the plan set exists'. It lists 11 undefined DBR numbers (DBR-005, -006, -013, -015, -018 to -023 and -027) that g13's register entries will define. The WP-structure, shared-wording, traceability, regulatory-docs and freeze-guard tests pass. tsc was not run (docs-only change)."
+      },
+      "verify": {
+        "group": "g02-plan-wp00-10",
+        "verdict": "corrected",
+        "corrections": [
+          "Edit 61 (cut 75, WP10-T06, loc 64): the change text ends 'goes through T9'. Inside WP10's task list a bare 'T9' reads as a task ID, and WP10 has no T09. It means the playbook's tripwire T9 (playbook §3 table: participant-facing changes after the content freeze). Changed to '... such as its list of deficiencies, goes through playbook tripwire T9.', which matches how the plan cites tripwires elsewhere ('playbook tripwire T19', line 105). The edit note now records the reason. No other edit changed: the pre-verify copy differs only at index 61."
+        ],
+        "remainingIssues": [
+          "Expected guard failure waiting on another group: design-basis.test.ts 'every DBR cited in the plan set exists' lists 11 undefined DBR numbers: DBR-005, -006, -013, -015, -018, -019, -020, -021, -022, -023 and -027. g13's register entries will define them. Every other test passes (132/133 tests, 8/9 files), including WP structure, shared wording, traceability, regulatory docs and the freeze guard.",
+          "Outside any location, left for a follow-up: WP03-T10 still says 'a delivery report or provider history showing that a message was blocked'. After cut 24 there is no history-API client, so 'provider history' can only mean the operator's dashboard check. g03/g13 or a later pass may want to reword it.",
+          "Outside any location, left for a follow-up: WP03-T04 now reads '... No history-API client and no automated resend. At most one resend inside the window, ...'. The location keeps the rest of T04 unchanged on purpose. Cut 24's definition says the one resend is manual, so adding 'manual' would remove the apparent tension."
+        ],
+        "editCount": 62,
+        "applyCheck": "python3 -I apply-edits-v2.py on a fresh clone of /home/user/study-core (HEAD ee32ce3) with the corrected edits file and --head-check: 'applied 62 edits to 1 files (0 created)'. All four plan groups' edits for docs/implementation-plan.md (g01 122, g02 62, g03 74, g04 60) also apply together in one --head-check run ('applied 318 edits'), so g02 overlaps no other plan group. /home/user/study-core is untouched (git status clean, HEAD ee32ce3). vitest in the clone: 132/133 pass; the one failure is the expected undefined-DBR check above.",
+        "integratorNotes": [
+          "I checked all 65 locations against the applied file in context and against the cut definitions. Every location is implemented, with nothing beyond its change text except the grammar smoothing the edit agent reported. I accept each smoothing as faithful: the C2/A19 hold notes reworded without nested brackets, 'each creates' kept for the plural subject in WP03-T06, '(DBR-018; REQ-GOV-003)', the monitor-role clause after `operator`, the WP02-T10 reorder and 'otherwise the RCT uses …' in WP08-T07.",
+          "WP00 numbering is upheld: T12 is cut 12's derived-REQ-status task and T13 (human) is cut 18's baseline-tag task. Cut 12's T12 is cited by four other-group locations (g06 matrix §1; g12 playbook §2 step 5, the progress.md WP00 State cell and the progress.md T12 row). Cut 18's is cited by only one: g12 loc 16, the playbook §8 Human-only row 'WP00-T12; Claude Code prepares the baseline change set'. CROSS-GROUP: that row must read 'WP00-T13'. Cut 18's humanActions text, repeated in g01, g04, g08 and g12, also says 'WP00-T12'. It is context, not an edit location, but no edit should copy it.",
+          "Held cuts carry only hold notes: cut 7 at WP02-T05, WP02-T10 and WP05-T12; cut 60 at WP05-T02 and WP05 Acceptance; cut 43's held part at WP02-T11. The current requirements stay, and C2 and A19 carry no DBR number.",
+          "The DBR numbers match dbrMap: C16=015, F8=023, B27a=013, F5=021, F2=019, F1=018, B1=006 (cut 10's own humanActions names DBR-[B1]), F6=022 (cut 65's humanActions names DBR-[F6]), F4=020, MD8=027, A30=005.",
+          "Cross-references still resolve with g01's edits applied. §7.4 now says the BankID/Idura port is deferred (cut 31). §7.8's monitor row now carries the push to two staff phones (cut 3). WP09-T01's '(T04)' points at the new WP09-T04 send-time field, and WP05-T08's withdrawal points at WP09-T07.",
+          "The range has no backticked `claimed`, no lease_until, no leader lock and no `randomisation_statistician`. No [ATT FYLLA I], approval, VER or signature field is filled. No person is named ('named staff phones' and 'a named operator' are roles), and the text makes no therapeutic or efficacy claim. This group owns no header or history row for the plan."
+        ]
+      }
+    },
+    {
+      "group": "g03-plan-wp11-20",
+      "edit": {
+        "group": "g03-plan-wp11-20",
+        "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json",
+        "editCount": 74,
+        "locationsTotal": 84,
+        "locationsImplemented": 84,
+        "notImplemented": [],
+        "integratorNotes": [
+          "Edits file: /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json (74 edits, docs/implementation-plan.md only, lines 920-1166 at HEAD). Build script: /tmp/claude-0/s/347011750638/scratchpad/cuts/work/g03-plan-wp11-20/build.py. No header, Date or history row was written (ownsHeader and ownsHistory are false). No sibling-document version reference sits in this range.",
+          "Merged locations (one edit each): 8+9 (WP14-T05, cuts 6 and 13); 35+36 (WP18-T01, cuts 32 and 35; the whole T01 line is the oldText); 45+46+47 (WP18 Acceptance, cuts 59/15, 32 and 27); 66+67+68 (WP19-T10, order: cut 29 lead, the breach sentence kept, then cut 3, then cut 4); 74+75+77 (WP20-T01 up to '(REQ-OPS-012);', cuts 3, 6, 63 plus the cut-13 rename); 78+76 (WP20-T01 end: cut 15 sentence, then cut 28's yearly own-review sentence); 80+81 (WP20-T05, cuts 6 and 57); 31 + step 1 of 32 (WP17-T03 rewrite, with T04 inserted directly after it, no blank line). Step 2 of 32 (WP17 Acceptance) is its own edit.",
+          "CONFLICT, cut 3 vs cut 6 (WP20-T01): cut 3's text says the daily metric is 'signed off weekly in the deviation review', but cut 6 replaces the weekly deviation review with the monthly conduct record. Nearest correct form written: 'signed off in the monthly conduct record'. The matrix REQ-OPS-012 (group g06) receives both cut 3 and cut 6 texts and should resolve the conflict the same way.",
+          "CONFLICT, cut 6 vs cut 13 (WP20-T01): cut 6's text sends the STOPP/pause counts by arm to 'the randomisation statistician and the PI only', but cut 13 renames that role. The c6 notes say to apply cut 13's rename in REQ-OPS-012/WP20-T01. A list generator from KTA gets nothing back, so the text reads 'for the recipient of the reconciliation report (the list generator, RDR-14 pt 6) and the PI only'. REQ-OPS-012 in the matrix (g06) should match. WP14-T05 keeps the plain 'the list generator only' from the change text; plan §3 and RDR-14 pt 6 cover the KTA case.",
+          "Small wording changes: (a) WP11-T02 adds 'if the PI uses one (Q-29; DBR-023)' so the phrase bank stays optional, per cut 55 def (a). It also reads 'covers it (an edit by the statement's issuer with the PI; tripwire T19; REQ-MDR-004)' to fix the ambiguous 'its issuer'. (b) WP13-T06: 'Not in pilot-1.0 ...' becomes a full sentence. (c) WP13-T04: 'recommended to be the birth-year check'. (d) WP15-T03: 'matching runs against non-withdrawn participants only'. (e) The C2 hold notes (WP15-T06, WP16-T06, WP19-T06) read 'held with its draft entry C2 for the archive check in CHG-0001', with no nested brackets and no DBR number. (f) WP18-T08 uses a dash instead of a second colon. (g) WP19-T10 puts DBR-001 in parentheses. (h) WP19-T15 writes 'plan §13' as '§13' inside the plan. (i) WP20-T05 changes 'the monthly offline eligibility audit, kept monthly' to 'the offline eligibility audit, kept monthly'.",
+          "WP19-T07 (loc 63, cut 10): the oldText runs to the following 'They promise nothing', which becomes 'The notices promise nothing'. Without this, the pronoun would attach to the new template-test sentence. This is the only text changed outside a given anchor. In other sentences of T07 that no location touches, the plural 'notices' stays ('notices state the storage period', 'The notices name the recipients'), although cut 10 makes it one notice page. A reviewer may want to align them.",
+          "WP18-T01: H25 is written as \"the PI's answer at G0 (H25; roles memo P-22), default no\", following the c8 note that WP18-T01 should cite the same G0 answer. Item (3) keeps '(T02, T04)' as cut 32 worded it, and T04 now points to T02. WP18-T03 keeps cut 15's 'human review of the interest page', which matches the REQ-SEC-009 wording; under cut 35 the form exists only if built.",
+          "Left as it is on purpose: WP19-T06 still says 'route chosen under RDR-21 pt 11', which is outside loc 57's anchor; T07 drops 'chosen' (loc 59). WP20-T06 keeps 'RCT interest page' (c4/c5 notes). WP12 Acceptance 'time-travel run' and the WP16-T02 process package 'checklist days' are untouched. Cut 6 says 'the DPIA input name[s] these [reconciliation] points', but WP19-T06 has no location for this, so the pack's key-custody residual-risk item stays generic. A later reviewer may add it.",
+          "Hold notes follow each location's wording: some say 'CHG-0001' (cuts 7, 22, 57), others '`changes/CHG-0001.md`' (cuts 8, 42, 43, 64, 69). The integrator may unify them.",
+          "DBR numbers used (from dbrMap): 001 (A10), 002 (A15), 003 (A26), 004 (A29), 005 (A30), 006 (B1), 007 (B8), 008 (B12), 010 (B23), 013 (B27a), 014 (B27b), 015 (C16), 016 (C18), 017 (D9), 023 (F8), 024 (MD1), 025 (MD2), 026 (MD7). These need the register entries (group g13) for the guard to pass."
+        ],
+        "applyCheck": "I ran apply-edits-v2.py --head-check on a fresh clone of HEAD ee32ce3 at /tmp/claude-0/s/347011750638/scratchpad/cuts/work/g03-plan-wp11-20/fresh: 'applied 74 edits to 1 files (0 created)'. All four plan groups together (g01, g02, g03 and g04, 318 edits) also apply cleanly with --head-check on another fresh clone, with no overlap. After applying, the range has no backticked `claimed`, no lease_until, no 'randomisation statistician', no 'weekly deviation', no 'CONSORT counter' and no DBR-[..] placeholder.",
+        "testRun": "On the g03-only clone: vitest gives 132 passed and 1 failed (133 tests, 9 files). The one failure is expected: tests/docs/design-basis.test.ts checkDbrCitations reports 'docs/implementation-plan.md: cites undefined DBR-001…026', because the register entries come from another group. tsc --noEmit is clean (exit 0). I did not run tests with all groups' edits together, because the register group's edits file was not yet written."
+      },
+      "verify": {
+        "group": "g03-plan-wp11-20",
+        "verdict": "corrected",
+        "corrections": [
+          "Edit 8, WP14-T05 (cuts 6 and 13): the text said 'delivered to the list generator only'. Cut 13's definition says that if KTA supplies the list file, KTA receives nothing back (tripwire T11; RDR-18 pt 13), and the PI names a research-group member to receive the report. Read literally, the old text would send the report to KTA. It now reads 'delivered only to the list generator, or, if KTA supplied the list, to the research-group member the PI names (RDR-14 pt 6); it includes …'. This matches RDR-14 pt 6 in g07.",
+          "Edit 68, WP20-T01 (cuts 3, 6, 63 and 13): the parenthetical '(the list generator, RDR-14 pt 6)' named the list generator as the recipient even when KTA is the list generator. It now uses the wording g04 uses in the same plan: 'for the recipient of the reconciliation report (RDR-14 pt 6: the list generator, or the research-group member the PI names if KTA supplied the list) and the PI only'.",
+          "Edits 36 (WP18-T03) and 69 (WP20-T01), cut 15: the bare 'T16' means the playbook tripwire. Inside a work package it read as a task number: WP20-T01 also cites its own tasks (T05) and (T08), and WP19 has a T16. Both now say 'tripwire T16', which is how the plan writes 'tripwire T9' and 'tripwire T19'.",
+          "Edit 34, WP18-T01 (cuts 32 and 35): the kept tail read 'No per-journey IQ/OQ/PQ protocols; acceptance criteria (…); a \"Development method and review evidence\" section (REQ-DOC-008).' That sentence could be read as dropping the acceptance criteria and the REQ-DOC-008 section, which cut 32 says stay. It now reads '(5) the pilot as evidence for the pilot paths only. The plan also holds the acceptance criteria (…) and a \"Development method and review evidence\" section (REQ-DOC-008). No per-journey IQ/OQ/PQ protocols.' The content is unchanged."
+        ],
+        "remainingIssues": [
+          "Not in g03's files. In the verified g06 matrix edit to REQ-OPS-012, the STOPP/pause counts still go to 'the randomisation statistician and the PI only', which cut 13 renames. It also still reads 'from the CONSORT counter', where cut 63 makes it a view. The plan's WP20-T01 and §12 (g04) now name the recipient of the reconciliation report, with the KTA case. REQ-OPS-012 should be aligned with them.",
+          "Not in g03's files. On a clone with g01+g02+g03+g04+g13 applied, three shared-wording tests fail on docs/implementation-plan.md. g01 alone causes two of them: the SFS 2026:1229 transitional rule and the archive points no longer match verbatim. g04 alone causes the third: the owner's age-range direction. With g03 alone the shared-wording suite passes. Those groups, or the tests group g12, need to restore or update the shared wording.",
+          "Waits on other groups. With g03 alone, the only failure is design-basis checkDbrCitations: the plan cites DBR-001…026, which are not defined yet. With the g13 register applied, that failure becomes 'REQ-x/RDR-y does not cite DBR-nnn back'. That depends on the matrix and RDR groups (g05, g06, g07), not on g03.",
+          "WP19-T07 still uses the plural 'notices' in sentences no location touches ('notices state the storage period', 'The notices name the recipients'). Cut 10 makes it one notice page. The plural can still be read as covering the pilot and RCT versions, so it was left as it is. A later reviewer may align it."
+        ],
+        "editCount": 74,
+        "applyCheck": "Before any change, I copied the edits file to /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.pre-verify.json. After the corrections, apply-edits-v2.py --head-check on a fresh clone of HEAD ee32ce3 (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g03v/repo) reports 'applied 74 edits to 1 files (0 created)'. On a second fresh clone (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g03v/all), g01, g02, g03, g04 and g13 all apply with --head-check: 122, 62, 74, 60 and 12 edits, with no overlap. Tests on the g03-only clone: vitest gives 132 passed and 1 failed (133 tests). The failure is the expected design-basis 'cites undefined DBR-…', which waits on the g13 register. tsc --noEmit exits 0. In the WP11–WP20 range there is no backticked `claimed`, no lease_until, no 'randomisation statistician', no 'weekly deviation', no 'CONSORT counter', no DBR-[..] placeholder and no [ATT FYLLA I] text. The DBR numbers match dbrMap (001, 002, 003, 004, 005, 006, 007, 008, 010, 013, 014, 015, 016, 017, 023, 024, 025, 026). The held draft C2 carries no number.",
+        "integratorNotes": [
+          "Checked and left as they are: all 84 locations are present. The merges (8+9, 35+36, 45+46+47, 66+67+68, 74+75+77, 78+76, 80+81, 31+32 step 1) carry every intent, in the order the notes give. The hold notes for cuts 7, 22, 42, 43 (held part), 57, 64, 8 (held part) and 69 (held part) are notes only, with the held design not applied. The editor's wording changes (a)–(i) are acceptable. H25 is cited as roles memo P-22, which cut 75's definition supports.",
+          "WP20-T01 / REQ-OPS-012: the daily metric is 'signed off in the monthly conduct record', which resolves the conflict between cut 3 and cut 6. The verified g06 matrix uses the same resolution. They are consistent.",
+          "WP18-T01 item (3) keeps '(T02, T04)' on purpose. Cut 32's definition words it to hold wherever cuts 33 and 59 place the runs, and T04 now points to T02. WP18-T03 keeps 'the interest page', which matches REQ-SEC-009 in g06.",
+          "The hold notes use both 'CHG-0001' and '`changes/CHG-0001.md`', each following its location's change text. The integrator may unify them."
+        ]
+      }
+    },
+    {
+      "group": "g04-plan-back",
+      "edit": {
+        "group": "g04-plan-back",
+        "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.json",
+        "editCount": 60,
+        "locationsTotal": 62,
+        "locationsImplemented": 62,
+        "notImplemented": [],
+        "integratorNotes": [
+          "Edit count: there are 62 locations. The 3 listed overlaps (Q-10: locs 26+27; Q-22: locs 34+35; Q-28: locs 41+42) are each merged into one edit, giving 59 location edits. The 60th edit is the History row 0.12, which this group owns. Its `cuts` field holds the full historyCuts list. The header Version and Date lines are left to g01 (ownsHeader); g01 has already written 'Version: 0.12'.",
+          "Expected test failures with g04 alone (vitest on a scratch clone: 131 passed, 2 failed). (1) design-basis.test.ts reports the plan citing undefined DBR-002, -003, -009, -013, -014, -015, -018, -020, -023 and -027. This clears once g13 files the register entries: A15, A26, B20, B27a, B27b, C16, F1, F4, F8 and MD8. (2) shared-wording.test.ts AGE_DOCS still expects the plan to carry AGE_RANGE_DIRECTION verbatim. Cut 49 (loc 23) turns the plan's Q-09 copy into a reference, so this needs g12's cut-49 test deletions (g12 locs 57–61).",
+          "Cross-group plan check: I applied g01 + g02 + g03 + g04 together to a fresh clone with --head-check. All 318 edits applied, with no overlaps, and the combined plan no longer contains 'randomisation statistician'.",
+          "Q-28 merge (cut 71 + cut 13): the row keeps only the REDCap question, and the KTA part is a pointer to Q-11. In the default cell, cut 71's 'Ask KTA now' and cut 13's 'Ask the REDCap question now' contradict each other once merged, so both are dropped. The cell now says only that the REDCap letters are not sent by default (the PI decides) and that the answers do not block. This matches the c6 note 8 ('Cut 13 removes only the KTA part') and the c5 cut-71 verdict.",
+          "Q-10 merge (cuts 39 + 9): cut 9's back-citation is worded 'which is also the recommended number control of REQ-ASM-006 for those windows (DBR-009, proposed; the PI decides at G4)'. This avoids writing 'RCT T2–T4' twice in one sentence. DBR-009 (B20) is cited in both Q-10 and RSK-18, as the guard requires.",
+          "Q-22 merge (cuts 15 + 28): the clause now reads 'funding for one external pen test (before G3), the monthly security re-tests from G3 to G7 (about 3 hours a year) and hosting;'.",
+          "Deviation, loc 59 (RSK-21, cut 6): the change text names 'the randomisation statistician', a role that cut 13 renames. Following the c6 note ('apply cut 13's role rename together with cut 6'), I wrote 'for the recipient of the reconciliation report (RDR-14 pt 6: the list generator, or the research-group member the PI names if KTA supplied the list) and the PI only'. This matches g03's WP20-T01 wording. Follow-up for g06: its REQ-OPS-012 text (cuts 3+6) still says the by-arm counts 'go to the randomisation statistician and the PI only' and should be aligned with cut 13.",
+          "Deviation, loc 18 (§14 phase C, cut 11): 'chosen by the PI, with the statisticians' is written 'with the trial statistician', because cut 13 leaves a single statistician and says the list generator need not be one. The edit is tagged with cuts [11, 13].",
+          "Wording fixes, meaning unchanged: (a) loc 1: 'the RCT UAT is also the staging OQ of the RCT-only paths and WP18-T08' becomes 'the RCT UAT (WP18-T08) is also the staging OQ of the RCT-only paths', per item 4 of the cut 32 definition. (b) loc 3: 'playbook §6' becomes '`claude-code-playbook.md` §6', to match §13's intro sentence. (c) loc 4: `study_admin` is backticked, as elsewhere in the plan. (d) loc 22: 'neither sum, nor the distance to the cut-off, nor the second check is recorded'. (e) loc 31: 'which act from the first participant SMS' becomes 'which exist from the first participant SMS'. (f) loc 58 (RSK-19, held cut 7): the nested 'draft entry C2 (held, CHG-0001)' becomes '(overwrite erasure under cut 7 is held for the archive check in CHG-0001, as is its draft entry C2)'. C2 gets no DBR number.",
+          "Held cuts: only the hold notes were written. Cut 48 is at §13 Approvals (pointing to `changes/CHG-0001.md`), cut 72 at Q-36 (b) and cut 7 at RSK-19. None applies the held design. CHG-0001 must exist, which is g13's job.",
+          "DBR numbers placed in this range (dbrMap): DBR-002 (A15) at Q-27(a); DBR-003 (A26) at §14 B; DBR-009 (B20) at Q-10 and RSK-18; DBR-013 (B27a) at Q-27; DBR-014 (B27b) at Q-23 and Q-27; DBR-015 (C16) at Q-17(d); DBR-018 (F1) and DBR-020 (F4) at Q-09; DBR-023 (F8) at Q-29; DBR-027 (MD8) at Q-16.",
+          "The History row is the 0.12 row. Applied: cuts 2, 3, 5, 6, 9–16, 18–21, 23–25, 27–33, 35–37, 39, 41, 49–56, 58, 59, 62, 63, 65, 66, 68, 70 and 74–76. Applied in part: cuts 4, 8, 17, 26, 38, 43, 46 (not made; only D9 applied), 69 and 71. Held: cuts 7, 22, 42, 48, 57, 60, 64 and 72, plus the held parts of cuts 8, 43 and 69. Flagged: cut 1. I checked programmatically that every historyCuts number is covered. The row states that no [ATT FYLLA I], approval, VER, ethics, registry or signature field was filled. It uses no backticked `claimed` and no lease_until.",
+          "No [ATT FYLLA I], approval, VER, ethics, registry or signature field was filled. No person is named. No therapeutic claim is made. gates.json, rdr-01-status.json and CLAUDE.md are untouched. Edits are generated by /tmp/claude-0/s/347011750638/scratchpad/cuts/work/g04-plan-back/build.py, which re-checks each anchor's count at HEAD."
+        ],
+        "applyCheck": "python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py <fresh clone> /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.json --head-check: 'applied 60 edits to 1 files (0 created)'. Also applied together with g01, g02 and g03 using --head-check: 'applied 318 edits to 1 files', no overlaps.",
+        "testRun": "vitest run on the scratch clone with only g04 applied: 9 files, 131 passed, 2 failed. Both failures are expected cross-group dependencies. design-basis.test.ts fails on undefined DBR citations until g13 files the register entries. shared-wording.test.ts fails on the plan's AGE_RANGE copy until g12 makes the cut-49 test deletions. tsc was not run, because only docs changed."
+      },
+      "verify": {
+        "group": "g04-plan-back",
+        "verdict": "corrected",
+        "corrections": [
+          "History row 0.12 (edit 59), 'Main changes' list: 'option (b) of the pilot→RCT exclusion (cut 14)' read as if option (b) were adopted. It now reads 'option (b) of the pilot→RCT exclusion dropped (cut 14)'.",
+          "History row 0.12: 'the consent renderer default-off' suggested the renderer itself is off. Under cut 8/C16 only the consent-time trigger sits behind a default-off flag. It now reads 'the consent renderer's consent-time trigger off by default, and the timing for RDR-18 pt 11 rows 10 and 12 (cuts 8, 43)'.",
+          "History row 0.12: 'web-archive captures of the token pages (cut 46)' presented an existing capture as a new change. The cut itself is not made; D9 keeps the token pages as web captures and adds metadata and uncompressed WARC 1.1. It now reads 'the token pages kept as web captures, with capture metadata and uncompressed WARC 1.1 until KI accepts WACZ (cut 46)'."
+        ],
+        "remainingIssues": [
+          "Style nit, left as written in the change text: the Q-11 question ends '`max_t0_to_allocation_days`, and who is the independent list generator (…), who is the trial statistician, and who employs each (JF-22 a)?'. That puts two 'and's into one list. Cut 13's change text also drops '(blinded)' after the trial statistician; Q-34 still covers blinding.",
+          "Clarity nits, left verbatim from the change texts: in §13, 'Until then a new release applies to new activations only' means until WP09-T08 is built. In RSK-18, 'the pilot coordinator confirms the number before T1' means 'in the pilot, the coordinator…'."
+        ],
+        "editCount": 60,
+        "applyCheck": "I backed up the original as /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.pre-verify.json. After the fix, the apply script was run with --head-check on a fresh clone (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g04v/repo3) and printed 'applied 60 edits to 1 files (0 created)'. Applying g01, g02, g03 and g04 in sequence with --head-check on another fresh clone gave 122, 62, 74 and 60 edits, with no overlaps; the combined plan has no 'randomisation statistician' left. With g04 alone, vitest gives 131 passed and 2 failed, the same 2 the editor expected: design-basis.test.ts fails on undefined DBR-002/003/009/013/014/015/018/020/023/027 until g13 lands, and shared-wording.test.ts fails on the plan's AGE_RANGE_DIRECTION until g12's cut-49 test change lands. With g01–g07, g12 and g13 applied together, both tests pass and the totals are 125 passed and 4 failed, all in study-traceability.test.ts. None of the 4 comes from g04: 3 are the cut-12 Status-cell and derived-status checks that the integrator's script settles, and 1 is 'G0 pack §3: no criteria table with a Lag column', which waits on g08.",
+        "integratorNotes": [
+          "All 62 locations are implemented and faithful. The 3 overlap pairs (Q-10: locs 26+27; Q-22: locs 34+35; Q-28: locs 41+42) are each one edit that carries both intents. The Q-28 merge matches c6 note 8 ('Cut 13 removes only the KTA part') and agrees with g08's G0 pack §7 Q-28 row. It keeps cut 71's not-sent default ('the PI decides') and replaces the KTA question with cut 13's pointer to Q-11.",
+          "I checked the editor's wording deviations and accept all of them. Loc 1: 'the RCT UAT (WP18-T08)' agrees with g03's WP18-T08 ('The RCT UAT (T01 item 4)'). Loc 18: 'with the trial statistician', in line with cut 13. Loc 31: 'which exist from' (RDR-18 row 12 at HEAD says only 'decided before the first participant SMS'). Loc 58: the C2 hold wording, with no DBR number. Loc 59: the RSK-21 recipient wording agrees with g05/g07 ('the list generator, or, if KTA supplied the list, the research-group member the PI names') and with g03 WP20-T01.",
+          "Follow-up for g06: REQ-OPS-012 in g06's edits still says the by-arm STOPP and pause counts 'go to the randomisation statistician and the PI only'. It should follow the cut 13 rename, as RSK-21 here and g05/g07 do.",
+          "DBR placements check out against dbrMap: DBR-002 (A15) at Q-27(a); DBR-003 (A26) at §14 B; DBR-009 (B20) at Q-10 and RSK-18; DBR-013 (B27a) at Q-27; DBR-014 (B27b) at Q-23 and Q-27; DBR-015 (C16) at Q-17(d); DBR-018 (F1) and DBR-020 (F4) at Q-09; DBR-023 (F8) at Q-29; DBR-027 (MD8) at Q-16. No DBR-[..] placeholder remains, and C2 and A19 have no number.",
+          "The held cuts carry only their hold notes: cut 48 at §13 Approvals, cut 72 at Q-36 (b) and cut 7 at RSK-19. Cut 1 (flagged) has no edit in this range. Both the hold notes and the history row point to `changes/CHG-0001.md`, which g13 must create.",
+          "Other checks with no findings. No [ATT FYLLA I], approval, VER or signature field was filled, and no person is named. There is no therapeutic claim and no backticked `claimed` or lease_until. The g04 range holds no Binds-to line and no reference to a sibling document's current version. The history row lists every historyCuts number, with dispositions that match the spec (apply, partly, held, flagged)."
+        ]
+      }
+    },
+    {
+      "group": "g13-register-chg",
+      "edit": {
+        "group": "g13-register-chg",
+        "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.json",
+        "editCount": 12,
+        "locationsTotal": 15,
+        "locationsImplemented": 15,
+        "notImplemented": [],
+        "integratorNotes": [
+          "Edits: register 6 (header 0.4 'DRAFT: 27 entries, all proposed', Binds-to method v0.5 / matrix v0.13, 27 index rows after the separator (loc 12), the 27 entries in DBR order replacing 'There are no entries yet.' and the paragraph after it, which is no longer true, with a short intro (loc 13), template Revisit if (loc 14, cut 5), history row 0.4 with no ';'). Method 3 (register task 4): version 0.5, Binds-to block, history row. CHG-template 1 (loc 11, cut 27). New files 2: docs/changes/CHG-0001.md and docs/evidence/2026-12-11-cuts/held-entry-drafts.md. The generator is /tmp/claude-0/s/347011750638/scratchpad/cuts/work/g13/build.py.",
+          "Method edits carry cuts [] because they only update version references (register task 4). The new Binds-to versions are register v0.4, plan v0.12, RDRs v0.12, playbook v0.10, matrix v0.13, G0 pack v0.8, roles memo v0.8, JF list v0.7 and checklist v0.8. The section pointers are unchanged. The intro sentence 'v0.3 and v0.4 change wording only' is left as it is, per 'Binds-to only'.",
+          "CHG-0001 is ONE record that merges the drafts from cut 7 (c4), cut 8 (c5) and cuts 48, 57 and 60. It has the template fields, then a Held cuts table using the register-task columns (Cut | Proposed change | Archive subject; RDR-18 pt 11 rows | Locations that change once answered | Arkivkontroll ... | Datum), with 11 rows: 7, 8 (format part), 22, 42, 43 (map and data-driven gallring), 48, 57, 60, 64, 69 (register extract), 72. The c4 rows were 5-column and were reordered into this layout. Three sections follow: questions for KI's arkivansvarig, draft entries held, and when a row is applied.",
+          "CHG-0001 Class is Kritisk for the whole record (playbook §4 encryption/keys, retention/deletion, backups, schema, export). Cut 48's location said 'Class: Normal', but one record takes the highest class among its rows. Before G2 there is no Kritisk-Studie layer.",
+          "CHG-0001 blanks: Ändringsansökan behövs?, EPM amendment reference, Approved by and Release are '—'. The c4/c5 skeletons had 'n/a' for EPM; the register task says blank. Every answer column is empty.",
+          "Cut 48 row: the Swedish question from loc 0 is in the 'Questions for KI's arkivansvarig' section. No literal 'Svar: [lämnas tomt…]' placeholder is written; the answer column stays blank instead. 'Design report D15' is worded as 'robust design D15 ... proposed as a register entry in the change set that applies this row', per the c1 verdict.",
+          "Rows 7 and 22: the 'Locations' cells list more than the c4 draft. They also name the places where other groups put hold notes: roles memo §10 studyctl erase, §11.1 and F6, system description §6 and §10, and the playbook §9 WP02/WP15 prompts, all taken from all-locs.json.",
+          "CHG-0001 never gives C2 or A19 a DBR number. It says 'draft entry C2/A19, held with this cut' and points to docs/evidence/2026-12-11-cuts/held-entry-drafts.md.",
+          "The held-drafts file has both drafts verbatim except the headings, which are now '### Draft entry C2 — …' and '### Draft entry A19 — …'. Each has a 'When filed' line with its index plan items and the back-citations it will need. The intro quotes '### DBR-nnn — title'; that is harmless because docs/evidence is not scanned.",
+          "The 'Index row:' trailer lines of the B25/B26 drafts are dropped from the register. Index plan items are ordered REQ, RDR, Q, JF, WP; each one is in its entry's Question or Design, checked by an assert and by the guard. The DBR-009 row is exactly the loc 12 text.",
+          "Entry History cells still say 'proposed under method v0.4' even though the method moves to v0.5 (Binds-to only) in this change set. They are kept, because v0.4 is the owner-adopted wording. A reviewer may prefer v0.5.",
+          "CHG-template.md and CHG-0001.md have no version header or history table: the template has none and versionMap is null for both. No test requires one under docs/changes.",
+          "Back-citations the register needs from other groups (guard on my clone alone: 69 violations, all of this kind, and no format, cost, confirmer, evidence or change-control violations). DBR-001: REQ-SAF-005, REQ-SAF-009, RDR-10. DBR-002: REQ-DOC-005, REQ-DOC-006, plan Q-27. DBR-003: REQ-ACC-001, REQ-ACC-002. DBR-004: REQ-ACC-001. DBR-005: REQ-ACC-002. DBR-006: REQ-CON-001, RDR-12, RDR-13. DBR-007: REQ-ENR-006, RDR-14, RDR-21. DBR-008: REQ-ENR-006, REQ-CON-001, REQ-CON-003, RDR-14, RDR-21. DBR-009: REQ-ASM-006, RDR-09, Q-10. DBR-010: REQ-CON-001. DBR-011: REQ-DOC-005. DBR-012: REQ-DOC-005. DBR-013: REQ-OPS-008, REQ-OPS-014, Q-27. DBR-014: REQ-DOC-006, Q-23, Q-27. DBR-015: REQ-DAT-016, RDR-18. DBR-016: REQ-SEC-010. DBR-017: REQ-OPS-013, RDR-18. DBR-018: REQ-CON-008, REQ-GOV-003, RDR-13, Q-09. DBR-019: REQ-GOV-003, RDR-13. DBR-020: REQ-CON-009, RDR-13, Q-09. DBR-021: REQ-GOV-001, REQ-GOV-003, RDR-12. DBR-022: REQ-CON-002, RDR-12. DBR-023: REQ-FBK-004, REQ-INT-001, RDR-05, RDR-06, Q-29. DBR-024: REQ-GOV-007, RDR-01. DBR-025: REQ-GOV-007, REQ-MDR-005, RDR-01. DBR-026: REQ-SAF-001, REQ-SAF-004, RDR-10. DBR-027: REQ-ENR-002, REQ-GOV-009, RDR-12, Q-16.",
+          "Combined check: I applied all 13 groups' current edits files (g01–g13, not the pre-verify copies) to a fresh clone, one file at a time; every file applied. All 69 back-citations resolve, and design-basis.test.ts passes 26/26. The only remaining failures were the cut-12 hand-status checks, which the integrator's bulk Status-cell script resolves. After simulating that script (190 cells set to '—'), the full vitest suite passed 129/129 and tsc --noEmit exited 0. The G0 pack line 41 (g08) and docs/README.md (g11) already name method v0.5 and register v0.4 with 27 entries.",
+          "Worth a reviewer's look: DBR-015's Change control reads 'n/a (CHG opened in the design PR; class Kritisk …)'. No CHG for C16 exists in this change set, which is docs only. It is kept as the verified draft says, meaning the PR that builds WP16-T10 opens it."
+        ],
+        "applyCheck": "python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py <fresh clone /tmp/claude-0/s/347011750638/scratchpad/cuts/work/g13/repo> edits/g13-register-chg.json --head-check → \"applied 12 edits to 5 files (2 created)\"",
+        "testRun": "Fresh clone with only g13 edits: vitest run gave 132 passed, 1 failed (133); the failure is design-basis 'register parses…', with exactly 69 missing REQ/RDR/Q back-citations that other groups place (listed in integratorNotes). Combined clone with all 13 groups' edits: design-basis.test.ts 26/26 passed. With the cut-12 bulk Status-cell script also simulated: full suite 129/129 passed, and tsc --noEmit exited 0."
+      },
+      "verify": {
+        "group": "g13-register-chg",
+        "verdict": "corrected",
+        "corrections": [
+          "CHG-0001 Held cuts, column 'Locations that change once answered': removed the references to playbook prompts that will not exist after this change set. Removed: rows 7 and 22 'playbook §9 WP02 and WP15 prompts' / 'playbook §9 WP15 prompt'; rows 8 and 42 'playbook WP16 prompt'; row 57 'playbook WP12 prompt (deviation capture)'. Row 64 'playbook roles and WP16 prompt' becomes 'playbook roles'. Reason: g12 applies cut 47, which replaces playbook §9's 21 per-WP prompts with one generic starter prompt, and turns the cut 7/22 hold notes into one prompt sentence that names no WP. Row 69's 'playbook roles' still holds, because the §9 Roles bullet names register.extract and the key file, so it was kept.",
+          "CHG-0001 row 7: roles memo '§11 row F6' is now '§11.2 row F6'. Row F6 sits in §11.2 Flöden, the same section row 22 already cites for F9.",
+          "CHG-0001 Description and the closing 'When a row is applied' section said 'a later change set records KI's arkivansvarig's answer in the row'. That contradicts the record's own 'Claude Code never fills in the answer columns' and could lead a later session to write the answer itself. New wording: 'Each is applied, if at all, in a later change set, once its row in this record holds the answer of KI's arkivansvarig.' and 'Once KI's arkivansvarig's answer and its date are entered in a row (by a human, never by Claude Code), a later change set edits the locations in the row's fourth column, …'.",
+          "Register DBR-017 Design: removed '; the playbook WP20 prompt'. After cut 47 there is no WP20 prompt, and g12's playbook history row records that cut 46's prompt edit lapses. The index plan items (REQ-OPS-013, RDR-18, WP20-T06) are still in the entry's Question or Design, and the guard passes."
+        ],
+        "remainingIssues": [
+          "Back-citations: on the g13 clone alone the design-basis guard still reports 69 missing back-citations. Every one is owed by another group, as the edit agent listed. With all 13 groups' current edits applied, all of them resolve.",
+          "All 27 entries are verbatim spec drafts. Many have Change control 'n/a (CHG opened in the design PR; …)', and DBR-015 says class Kritisk although no CHG for C16 exists in this docs-only change set. Left as drafted and verified upstream; a reviewer may want this reworded.",
+          "Entry History cells say 'proposed under method v0.4' while the method moves to v0.5 (Binds-to only) in this change set. Kept, because v0.4 is the owner-adopted wording and the entries were drafted under it.",
+          "The last column of CHG-0001's Held cuts table is 'Datum', as the register task says. Locations 5 and 10 asked for 'Datum och dokumentreferens'. Kept the register task's header. If the integrator wants KI's document reference recorded with the answer, widen that header.",
+          "Location 0 (cut 48) asked for 'Class: Normal'. The merged record is classed Kritisk, the highest class among its rows (playbook §4), and gives its reason. Intentional."
+        ],
+        "editCount": 12,
+        "applyCheck": "I ran apply-edits-v2.py with --head-check on a fresh clone (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g13v/repo2) and it applied 12 edits to 5 files, 2 of them new. The vitest suite on that clone gave 132 of 133 passing. The one failure is the design-basis register guard, which reports only the 69 back-citations that other groups add. I found no format, cost, confirmer, evidence, index or change-control violations. For the combined check (/tmp/claude-0/s/347011750638/scratchpad/cuts/work/g13v/combo2), I applied all 13 groups' current edits files one at a time on a fresh clone and every file applied. I then simulated the integrator's cut-12 Status-cell script, which set 190 cells to '—'. After that, vitest passed 129 of 129 and tsc --noEmit exited 0.",
+        "integratorNotes": [
+          "Edits file corrected in place: /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.json. The original is at /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.pre-verify.json. The edit count stays at 12; only the newText of the CHG-0001 file and of the register entries block changed.",
+          "Depends on g12: the removal of playbook prompt references from CHG-0001 and DBR-017 assumes g12 applies cut 47 as it stands now, with one generic starter prompt and the held-cut sentence in it. If g12's verifier restores per-WP prompts, put those references back.",
+          "These checks passed: every location (0–14) is implemented. DBR numbers follow dbrMap, and C2 and A19 have no number anywhere (the register intro, CHG-0001 and the held-drafts file call them 'draft entry C2' and 'draft entry A19'). The 27 entry blocks match the input drafts byte for byte, apart from the dropped B25/B26 'Index row:' trailers and the DBR-017 fix above. The two held drafts are verbatim apart from their headings. Loc 11 (CHG-template) and loc 14 (template Revisit if) match their change texts exactly. The DBR-009 index row is exactly the loc 12 text. The register header (0.4, DRAFT: 27 entries, all proposed), Binds-to (method v0.5, matrix v0.13) and history row (no ';') are as specified. The method gets version 0.5, Binds-to updated to versionMap and one history row. No [ATT FYLLA I], approval, VER or signature field is filled, no person is named in new text, no retired vocabulary is used, and every ID cited in CHG-0001 and in the held-drafts file exists in the combined plan set.",
+          "Cross-entry references inside the register are correct: DBR-003↔DBR-004, DBR-005→DBR-004 and DBR-007→DBR-008. RSK-18 cites DBR-009 in the combined clone, and no DBR-[x] placeholder is left in any file."
+        ]
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Edit"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "edit:g01-plan-front",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a7e6718eb4721a6a5",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797015516520,
+      "queuedAt": 1797015516517,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g01-plan-front",
+      "promptPreview": "You are the edit agent for document group \"g01-plan-front\" in the study-core change set that applies the 77 approved design cuts.\n\nFirst read /tmp/claude-0/s/347011750638/scratchpad/cuts/rules.md in full and follow it. Your input is /tmp/claude-0/s/347011750638/scratchpad/cuts/groups/g01-plan-front.json (locations with exact anchors at HEAD ee32ce3, the cut specs, overlaps, version map, DBR map). …",
+      "promptFramed": true,
+      "lastProgressAt": 1797016029229,
+      "tokens": 334426,
+      "toolCalls": 49,
+      "durationMs": 512708,
+      "resultPreview": "{\"group\":\"g01-plan-front\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.json\",\"editCount\":122,\"locationsTotal\":126,\"locationsImplemented\":126,\"notImplemented\":[],\"integratorNotes\":[\"All 126 locations are implemented in 122 edits. The four listed overlaps each became one edit. Locs 3+4 are cuts 13 and 6: the list-generator row now receives the report at the event po…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "edit:g02-plan-wp00-10",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a7c11d850dbcfc3f3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797015516521,
+      "queuedAt": 1797015516517,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g02-plan-wp00-10",
+      "promptPreview": "You are the edit agent for document group \"g02-plan-wp00-10\" in the study-core change set that applies the 77 approved design cuts.\n\nFirst read /tmp/claude-0/s/347011750638/scratchpad/cuts/rules.md in full and follow it. Your input is /tmp/claude-0/s/347011750638/scratchpad/cuts/groups/g02-plan-wp00-10.json (locations with exact anchors at HEAD ee32ce3, the cut specs, overlaps, version map, DBR ma…",
+      "promptFramed": true,
+      "lastProgressAt": 1797015890760,
+      "tokens": 254173,
+      "toolCalls": 41,
+      "durationMs": 373390,
+      "resultPreview": "{\"group\":\"g02-plan-wp00-10\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g02-plan-wp00-10.json\",\"editCount\":62,\"locationsTotal\":65,\"locationsImplemented\":65,\"notImplemented\":[],\"integratorNotes\":[\"WP00 task numbering conflict: both cut 12 (loc 6) and cut 18 (loc 5) specified a new WP00 'T12' at the same anchor, and the notes give no order. I wrote one edit: T12 is cut 12's 'Deri…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "edit:g03-plan-wp11-20",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "aca2f345426453b85",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797015890762,
+      "queuedAt": 1797015516517,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g03-plan-wp11-20",
+      "promptPreview": "You are the edit agent for document group \"g03-plan-wp11-20\" in the study-core change set that applies the 77 approved design cuts.\n\nFirst read /tmp/claude-0/s/347011750638/scratchpad/cuts/rules.md in full and follow it. Your input is /tmp/claude-0/s/347011750638/scratchpad/cuts/groups/g03-plan-wp11-20.json (locations with exact anchors at HEAD ee32ce3, the cut specs, overlaps, version map, DBR ma…",
+      "promptFramed": true,
+      "lastProgressAt": 1797016518065,
+      "tokens": 297031,
+      "toolCalls": 44,
+      "durationMs": 627303,
+      "resultPreview": "{\"group\":\"g03-plan-wp11-20\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json\",\"editCount\":74,\"locationsTotal\":84,\"locationsImplemented\":84,\"notImplemented\":[],\"integratorNotes\":[\"Edits file: /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json (74 edits, docs/implementation-plan.md only, lines 920-1166 at HEAD). Build script: /tmp/claude-0/s…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "edit:g04-plan-back",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "aacc24404639c9444",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797016029232,
+      "queuedAt": 1797015516517,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g04-plan-back",
+      "promptPreview": "You are the edit agent for document group \"g04-plan-back\" in the study-core change set that applies the 77 approved design cuts.\n\nFirst read /tmp/claude-0/s/347011750638/scratchpad/cuts/rules.md in full and follow it. Your input is /tmp/claude-0/s/347011750638/scratchpad/cuts/groups/g04-plan-back.json (locations with exact anchors at HEAD ee32ce3, the cut specs, overlaps, version map, DBR map). Re…",
+      "promptFramed": true,
+      "lastProgressAt": 1797016496989,
+      "tokens": 278485,
+      "toolCalls": 62,
+      "durationMs": 467757,
+      "resultPreview": "{\"group\":\"g04-plan-back\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.json\",\"editCount\":60,\"locationsTotal\":62,\"locationsImplemented\":62,\"notImplemented\":[],\"integratorNotes\":[\"Edit count: there are 62 locations. The 3 listed overlaps (Q-10: locs 26+27; Q-22: locs 34+35; Q-28: locs 41+42) are each merged into one edit, giving 59 location edits. The 60th edit is the…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "edit:g13-register-chg",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a3c881284318894d4",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797016496991,
+      "queuedAt": 1797015516517,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g13-register-chg",
+      "promptPreview": "You are the edit agent for document group \"g13-register-chg\" in the study-core change set that applies the 77 approved design cuts.\n\nFirst read /tmp/claude-0/s/347011750638/scratchpad/cuts/rules.md in full and follow it. Your input is /tmp/claude-0/s/347011750638/scratchpad/cuts/groups/g13-register-chg.json (locations with exact anchors at HEAD ee32ce3, the cut specs, overlaps, version map, DBR ma…",
+      "promptFramed": true,
+      "lastProgressAt": 1797017120131,
+      "tokens": 354531,
+      "toolCalls": 76,
+      "durationMs": 623139,
+      "resultPreview": "{\"group\":\"g13-register-chg\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.json\",\"editCount\":12,\"locationsTotal\":15,\"locationsImplemented\":15,\"notImplemented\":[],\"integratorNotes\":[\"Edits: register 6 (header 0.4 'DRAFT: 27 entries, all proposed', Binds-to method v0.5 / matrix v0.13, 27 index rows after the separator (loc 12), the 27 entries in DBR order replacing …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:g02-plan-wp00-10",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "abb7011ab5f7524d6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797016518068,
+      "queuedAt": 1797015890787,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g02-plan-wp00-10",
+      "promptPreview": "You are the refuting verifier for document group \"g02-plan-wp00-10\" in the study-core change set that applies the 77 approved design cuts. The edit agent wrote /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g02-plan-wp00-10.json and reported: {\"group\":\"g02-plan-wp00-10\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g02-plan-wp00-10.json\",\"editCount\":62,\"locationsTotal\":65,\"lo…",
+      "promptFramed": true,
+      "lastProgressAt": 1797016804619,
+      "tokens": 212605,
+      "toolCalls": 36,
+      "durationMs": 286551,
+      "resultPreview": "{\"group\":\"g02-plan-wp00-10\",\"verdict\":\"corrected\",\"corrections\":[\"Edit 61 (cut 75, WP10-T06, loc 64): the change text ends 'goes through T9'. Inside WP10's task list a bare 'T9' reads as a task ID, and WP10 has no T09. It means the playbook's tripwire T9 (playbook §3 table: participant-facing changes after the content freeze). Changed to '... such as its list of deficiencies, goes through playbook…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:g01-plan-front",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "acb9568710ee6d127",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797016804622,
+      "queuedAt": 1797016029262,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g01-plan-front",
+      "promptPreview": "You are the refuting verifier for document group \"g01-plan-front\" in the study-core change set that applies the 77 approved design cuts. The edit agent wrote /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.json and reported: {\"group\":\"g01-plan-front\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g01-plan-front.json\",\"editCount\":122,\"locationsTotal\":126,\"location…",
+      "promptFramed": true,
+      "lastProgressAt": 1797017211371,
+      "tokens": 281133,
+      "toolCalls": 53,
+      "durationMs": 406748,
+      "resultPreview": "{\"group\":\"g01-plan-front\",\"verdict\":\"corrected\",\"corrections\":[\"Edit 3 (locs 3+4, cuts 13 and 6, §3 roles table, List generator row): the next cell used the abbreviation 'KTA' without defining it. 'or Karolinska Trial Alliance if it supplies a list file only' now reads 'or Karolinska Trial Alliance (KTA) if it supplies a list file only'.\",\"Edit 21 (loc 22, cut 68, §6 G2 row): 'Claims-check SOP for…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:g04-plan-back",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "acc5c7ca1218b1867",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797017120134,
+      "queuedAt": 1797016497014,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g04-plan-back",
+      "promptPreview": "You are the refuting verifier for document group \"g04-plan-back\" in the study-core change set that applies the 77 approved design cuts. The edit agent wrote /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.json and reported: {\"group\":\"g04-plan-back\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g04-plan-back.json\",\"editCount\":60,\"locationsTotal\":62,\"locationsImple…",
+      "promptFramed": true,
+      "lastProgressAt": 1797017590194,
+      "tokens": 280998,
+      "toolCalls": 54,
+      "durationMs": 470060,
+      "resultPreview": "{\"group\":\"g04-plan-back\",\"verdict\":\"corrected\",\"corrections\":[\"History row 0.12 (edit 59), 'Main changes' list: 'option (b) of the pilot→RCT exclusion (cut 14)' read as if option (b) were adopted. It now reads 'option (b) of the pilot→RCT exclusion dropped (cut 14)'.\",\"History row 0.12: 'the consent renderer default-off' suggested the renderer itself is off. Under cut 8/C16 only the consent-time t…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:g03-plan-wp11-20",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ab70aff0942915b97",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797017211373,
+      "queuedAt": 1797016518089,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g03-plan-wp11-20",
+      "promptPreview": "You are the refuting verifier for document group \"g03-plan-wp11-20\" in the study-core change set that applies the 77 approved design cuts. The edit agent wrote /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json and reported: {\"group\":\"g03-plan-wp11-20\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g03-plan-wp11-20.json\",\"editCount\":74,\"locationsTotal\":84,\"lo…",
+      "promptFramed": true,
+      "lastProgressAt": 1797017564265,
+      "tokens": 243237,
+      "toolCalls": 43,
+      "durationMs": 352892,
+      "resultPreview": "{\"group\":\"g03-plan-wp11-20\",\"verdict\":\"corrected\",\"corrections\":[\"Edit 8, WP14-T05 (cuts 6 and 13): the text said 'delivered to the list generator only'. Cut 13's definition says that if KTA supplies the list file, KTA receives nothing back (tripwire T11; RDR-18 pt 13), and the PI names a research-group member to receive the report. Read literally, the old text would send the report to KTA. It now…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "verify:g13-register-chg",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a9dbf1ef5f9b35e89",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797017564268,
+      "queuedAt": 1797017120169,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "g13-register-chg",
+      "promptPreview": "You are the refuting verifier for document group \"g13-register-chg\" in the study-core change set that applies the 77 approved design cuts. The edit agent wrote /tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.json and reported: {\"group\":\"g13-register-chg\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/cuts/edits/g13-register-chg.json\",\"editCount\":12,\"locationsTotal\":15,\"lo…",
+      "promptFramed": true,
+      "lastProgressAt": 1797018118346,
+      "tokens": 314488,
+      "toolCalls": 81,
+      "durationMs": 554077,
+      "resultPreview": "{\"group\":\"g13-register-chg\",\"verdict\":\"corrected\",\"corrections\":[\"CHG-0001 Held cuts, column 'Locations that change once answered': removed the references to playbook prompts that will not exist after this change set. Removed: rows 7 and 22 'playbook §9 WP02 and WP15 prompts' / 'playbook §9 WP15 prompt'; rows 8 and 42 'playbook WP16 prompt'; row 57 'playbook WP12 prompt (deviation capture)'. Row 6…"
+    }
+  ],
+  "totalTokens": 2851107,
+  "totalToolCalls": 539
+}

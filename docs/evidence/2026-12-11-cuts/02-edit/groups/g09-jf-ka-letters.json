@@ -1,0 +1,1388 @@
+{
+ "group": "g09-jf-ka-letters",
+ "files": [
+  "docs/correspondence/utkast-2026-12-10.md",
+  "docs/governance/frågor-till-KI-arkivansvarig.md",
+  "docs/governance/frågor-till-juridisk-bedömning.md"
+ ],
+ "fileOwnership": {
+  "docs/correspondence/utkast-2026-12-10.md": {
+   "ownsHeader": true,
+   "ownsHistory": true,
+   "versionMap": [
+    "0.5",
+    "0.6"
+   ],
+   "historyCuts": [
+    9,
+    13,
+    17,
+    24,
+    28,
+    52,
+    71
+   ]
+  },
+  "docs/governance/frågor-till-KI-arkivansvarig.md": {
+   "ownsHeader": true,
+   "ownsHistory": true,
+   "versionMap": [
+    "0.2",
+    "0.3"
+   ],
+   "historyCuts": [
+    8,
+    43,
+    46
+   ]
+  },
+  "docs/governance/frågor-till-juridisk-bedömning.md": {
+   "ownsHeader": true,
+   "ownsHistory": true,
+   "versionMap": [
+    "0.6",
+    "0.7"
+   ],
+   "historyCuts": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    13,
+    14,
+    21,
+    26,
+    28,
+    29,
+    31,
+    62,
+    66,
+    74,
+    75,
+    77
+   ]
+  }
+ },
+ "versionMap": {
+  "docs/implementation-plan.md": [
+   "0.11",
+   "0.12"
+  ],
+  "docs/traceability-matrix.md": [
+   "0.12",
+   "0.13"
+  ],
+  "docs/regulatory-decision-records.md": [
+   "0.11",
+   "0.12"
+  ],
+  "docs/verification/source-verification-checklist.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/governance/g0-beslutsunderlag.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/governance/frågor-till-juridisk-bedömning.md": [
+   "0.6",
+   "0.7"
+  ],
+  "docs/governance/frågor-till-KI-arkivansvarig.md": [
+   "0.2",
+   "0.3"
+  ],
+  "docs/correspondence/utkast-2026-12-10.md": [
+   "0.5",
+   "0.6"
+  ],
+  "docs/regulatory/sponsor-mdr-kvalificering-mall.md": [
+   "0.4",
+   "0.5"
+  ],
+  "docs/system-description/v1.0-utkast.md": [
+   "0.5",
+   "0.6"
+  ],
+  "docs/system-description/summary-for-researchers.md": [
+   "0.1",
+   "0.2 (only if the file has a history table; otherwise leave the header)"
+  ],
+  "docs/intended-purpose-statement.md": [
+   "0.6",
+   "0.7 (Binds-to and history row only)"
+  ],
+  "docs/governance/roller-och-dataflöden.md": [
+   "0.7",
+   "0.8"
+  ],
+  "docs/adr/2026-12-10-study-system-architecture.md": [
+   "1.5",
+   "1.6"
+  ],
+  "docs/claude-code-playbook.md": [
+   "0.9",
+   "0.10"
+  ],
+  "docs/regulatory/design-basis-register.md": [
+   "0.3",
+   "0.4 (DRAFT: 27 entries, all proposed)"
+  ],
+  "docs/regulatory/design-basis-method.md": [
+   "0.4",
+   "0.5 (Binds-to only; no wording change, so the owner adoption of v0.4 on 2026-12-11 covers it)"
+  ]
+ },
+ "dbrMap": {
+  "A10": "DBR-001",
+  "A15": "DBR-002",
+  "A26": "DBR-003",
+  "A29": "DBR-004",
+  "A30": "DBR-005",
+  "B1": "DBR-006",
+  "B8": "DBR-007",
+  "B12": "DBR-008",
+  "B20": "DBR-009",
+  "B23": "DBR-010",
+  "B25": "DBR-011",
+  "B26": "DBR-012",
+  "B27a": "DBR-013",
+  "B27b": "DBR-014",
+  "C16": "DBR-015",
+  "C18": "DBR-016",
+  "D9": "DBR-017",
+  "F1": "DBR-018",
+  "F2": "DBR-019",
+  "F4": "DBR-020",
+  "F5": "DBR-021",
+  "F6": "DBR-022",
+  "F8": "DBR-023",
+  "MD1": "DBR-024",
+  "MD2": "DBR-025",
+  "MD7": "DBR-026",
+  "MD8": "DBR-027"
+ },
+ "locations": [
+  {
+   "i": 0,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "status note under the title",
+   "anchor": "och brev C skickas inte som standard (Q-28); båda behålls som arkivexemplar.",
+   "change": "Replace the anchor with exactly: och REDCap-breven B och C skickas inte som standard (ägarens beslut 2026-12-11, snitt 71 i designanalysen; PI avgör, Q-28); alla tre behålls som arkivexemplar."
+  },
+  {
+   "i": 1,
+   "cut": 17,
+   "disp": "apply-partly",
+   "cluster": "c1-legal-process",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "§1 Översikt, between heading and table",
+   "anchor": "## 1. Översikt",
+   "change": "Insert after the heading line: \"\\n\\nBreven A och E ingår i de fem samlade utskicken i G0-underlaget (`governance/g0-beslutsunderlag.md` §8 a). Utskicken till KI och till Klara Psykiatri sätts samman från punkterna där, med varje fråga märkt \\\"tystnad = standard för bygget (endast utveckling och CI)\\\" eller \\\"svar krävs före\\\" en angiven grind.\" Bump version and add a history row."
+  },
+  {
+   "i": 2,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "§1 Översikt, row B",
+   "anchor": "| B | REDCap-teamet vid KI | PI eller utsedd person [K-01] | Optionsvärde: API från extern server, versionsfrysning | Nej (Q-28) | Nu; svar behövs senast G4 |",
+   "change": "Replace the anchor with exactly: | B | REDCap-teamet vid KI | PI eller utsedd person [K-01] | Optionsvärde: API från extern server, versionsfrysning | Nej (Q-28) | **Skickas inte som standard** (ägarens beslut 2026-12-11, snitt 71); PI avgör (Q-28). Frågan blir aktuell främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02) |"
+  },
+  {
+   "i": 3,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "§1 overview, row D",
+   "anchor": "| D | Karolinska Trial Alliance | PI eller utsedd person [K-01] | Optionsvärde: randomisering som tjänst | Nej (Q-28) | Nu; svar behövs senast G4 |",
+   "change": "| D | Karolinska Trial Alliance | PI eller utsedd person [K-01] | En färdig, krypterad listfil och dess pris; tilldelningen sker i studiesystemet | Nej (Q-11) | Bara om PI inte hittar en oberoende listframtagare i forskargruppen (Q-11); svar senast G4 |"
+  },
+  {
+   "i": 4,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "§1, paragraph after the table",
+   "anchor": "B skickas, och C skickas inte som standard; PI avgör (Q-28).",
+   "change": "Replace the anchor with exactly: B och C skickas inte som standard (ägarens beslut 2026-12-11, snitt 71): alternativet REDCap-hybrid är avvisat i arkitekturbeslutet, och REDCap blir aktuellt främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02). PI avgör (Q-28). Texterna behålls."
+  },
+  {
+   "i": 5,
+   "cut": 52,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, fråga 4 a",
+   "anchor": "- a) Om adressen i whendelivered innehåller frågeparametrar (till exempel `?id=…&sig=…`), anropar ni då exakt den adressen med parametrarna oförändrade? Bevaras sökvägen oförändrad? Finns en längdgräns för adressen?",
+   "change": "Ersätt med \"- a) Om adressen i whendelivered har en slumpmässig referens i sökvägen (till exempel `/dlr/` följt av referensen), anropar ni då exakt den adressen med sökvägen oförändrad? Finns en längdgräns för adressen?\""
+  },
+  {
+   "i": 6,
+   "cut": 24,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, fråga 5 b",
+   "anchor": "- b) Om inte: kan vi via API:t slå upp skickade meddelanden på mottagarnummer och tidsintervall, för att avgöra om ett anrop som avbröts av tidsgränsen ändå togs emot?",
+   "change": "Ersätt med \"- b) Om inte: syns ett meddelande vars anrop avbröts av tidsgränsen ändå i kontots historik i webbgränssnittet? Skickas en leveransrapport för det till adressen i whendelivered?\" Resten av frågan (\"Hur länge efteråt går det, …\") står kvar."
+  },
+  {
+   "i": 7,
+   "cut": 9,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, fråga 12",
+   "anchor": "**12. Nummer.** Kan ni från början tilldela ett nummer som kan flyttas till en annan leverantör, och bekräfta skriftligt att det kan portas ut (lagen om elektronisk kommunikation 7 kap. 19–20 §§; EXT — verifieras mot primärkälla)?",
+   "change": "Behåll fråga 12 och lägg till ett nytt stycke direkt efter den: \"**13. Återanvända nummer.** Hur lång tid går det i regel innan ett uppsagt svenskt mobilnummer tilldelas en ny abonnent? Om ni inte vet, säg gärna det, så frågar vi en mobiloperatör.\" Faktafrågan behövs för KI:s behöriga företrädares beslut om RCT:ns T1-fönster (RSK-18; rapporten §(e2) fakta 39)."
+  },
+  {
+   "i": 8,
+   "cut": 52,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, A.3, sista punkten",
+   "anchor": "- Svaret på fråga 4 ersätter inte provet på en personaltelefon som WP03 kräver (\"Human\": att parametrarna i whendelivered bevaras).",
+   "change": "Ersätt med \"- Svaret på fråga 4 ersätter inte kontrollen i testmiljön att den första leveransrapporten och det första inkommande SMS:et når sina sökvägar (WP03-T06).\""
+  },
+  {
+   "i": 9,
+   "cut": 52,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, A.4, raden för fråga 4 (krav)",
+   "anchor": "REQ-SCH-013 och WP03-T06 kräver samma sak: en HMAC per utskick i whendelivered-adressen för leveransrapporter och en fast hemlig sökväg för inkommande SMS. Svaret bekräftar att 46elks anropar adressen med frågeparametrar och sökväg oförändrade och anger längdgränsen (4 a)",
+   "change": "Ersätt med \"REQ-SCH-013 och WP03-T06 kräver samma sak: en slumpmässig referens per utskick i sökvägen i whendelivered-adressen för leveransrapporter och en fast hemlig sökväg för inkommande SMS, utan HMAC-nyckel. Svaret bekräftar att 46elks anropar adressen med sökvägen oförändrad och anger längdgränsen (4 a)\"."
+  },
+  {
+   "i": 10,
+   "cut": 52,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, A.4, raden för fråga 4 (slut)",
+   "anchor": "Svaret ersätter inte provet på en personaltelefon i WP03",
+   "change": "Ersätt med \"Svaret ersätter inte kontrollen i testmiljön i WP03-T06\"."
+  },
+  {
+   "i": 11,
+   "cut": 24,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, A.4, raden för fråga 5",
+   "anchor": "| 5 | REQ-SCH-005; REQ-SCH-017; RDR-03 | Efterkontroll av osäkra utskick utan blinda omsändningar (WP03-T04) |",
+   "change": "Ersätt med \"| 5 | REQ-SCH-005; REQ-SCH-017; RDR-03 | Efterkontroll av osäkra utskick utan blinda omsändningar: en sen leveransrapport via referensen i sökvägen, annars operatörens kontroll i webbgränssnittet (WP03-T04) |\"."
+  },
+  {
+   "i": 12,
+   "cut": 9,
+   "disp": "apply",
+   "cluster": "c3-sms-scheduling",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Brev A, A.4, raden för fråga 12",
+   "anchor": "| 12 | Q-24; KP-05 | Att numret kan flyttas om leverantören byts (jämförelsen av SMS-leverantörer) |",
+   "change": "Behåll raden och lägg till en rad efter den: \"| 13 | RSK-18; REQ-ASM-006 | Underlag för KI:s behöriga företrädares beslut i konsekvensbedömningen: får RCT:ns T1-fönster vila på en signal i stället för att koordinatorn bekräftar numret? En signal är en leveransrapport om att SMS:et inte levererats, eller en ändring som deltagaren själv meddelar. |\"."
+  },
+  {
+   "i": 13,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "section B heading",
+   "anchor": "## B. REDCap-teamet vid Karolinska Institutet",
+   "change": "Replace the anchor with exactly: ## B. REDCap-teamet vid Karolinska Institutet\n\n> **Skickas inte som standard** (ägarens beslut 2026-12-11, snitt 71 i designanalysen; PI avgör, Q-28). Alternativet REDCap-hybrid är avvisat i arkitekturbeslutet (ADR 2026-12-10, A4). Frågorna blir aktuella främst om KI vid G0 kräver drift hos KI eller anvisar en plattform (PU-02; ADR:ns omprövningsvillkor för G0). Texten behålls."
+  },
+  {
+   "i": 14,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "B.3, bullet Q-02",
+   "anchor": "Region Stockholms instans (brev C) frågas bara om PI begär det (Q-28).",
+   "change": "Replace the anchor with exactly: Ingen REDCap-instans frågas som standard (snitt 71); breven B och C skickas bara om PI beslutar det (Q-28), till exempel om G0-utlösaren i ADR:en slår till."
+  },
+  {
+   "i": 15,
+   "cut": 71,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "section C, status note",
+   "anchor": "> **Skickas inte som standard; PI avgör (Q-28).** Med KI som forskningshuvudman (ägarens inriktning 2026-12-11) är KI:s REDCap-instans den relevanta (brev B). Texten behålls.",
+   "change": "Replace the anchor with exactly: > **Skickas inte som standard; PI avgör (Q-28).** Med KI som forskningshuvudman (ägarens inriktning 2026-12-11) är KI:s REDCap-instans den som kan bli aktuell (brev B), och inte heller brev B skickas som standard (ägarens beslut 2026-12-11, snitt 71). Texten behålls."
+  },
+  {
+   "i": 16,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Letter D heading",
+   "anchor": "## D. Karolinska Trial Alliance — randomisering som tjänst",
+   "change": "## D. Karolinska Trial Alliance — en färdig randomiseringslista (skickas bara om ingen oberoende listframtagare finns, Q-11)"
+  },
+  {
+   "i": 17,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Letter D subject line",
+   "anchor": "**Ämnesrad:** Förfrågan om randomisering som tjänst för en akademisk randomiserad studie",
+   "change": "**Ämnesrad:** Förfrågan om en randomiseringslista som fil för en akademisk randomiserad studie"
+  },
+  {
+   "i": 18,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 intro sentence",
+   "anchor": "Enligt nuvarande plan tar en oberoende statistiker fram en randomiseringslista i förväg, och studiesystemet verkställer den med dold tilldelning. Vi vill ändå veta om Karolinska Trial Alliance kan tillhandahålla randomisering som tjänst, till exempel i ALEA eller ett motsvarande verktyg [ATT FYLLA I: K-13], och på vilka villkor.",
+   "change": "Enligt nuvarande plan tar en oberoende person, listframtagaren, fram en randomiseringslista i förväg med dokumenterat skript och startvärde, och studiesystemet verkställer den med dold tilldelning. Vi vill veta om Karolinska Trial Alliance kan ta fram en sådan lista och leverera den som en krypterad fil, och på vilka villkor. Tilldelningen av deltagare sker i studiesystemet, inte hos er."
+  },
+  {
+   "i": 19,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 1",
+   "anchor": "1. **Tjänsten.** Erbjuder ni randomisering som fristående tjänst, utan andra uppdrag i studien? Vilka studier och huvudmän kan använda den?",
+   "change": "1. **Uppdraget.** Kan ni, som ett fristående uppdrag utan andra uppgifter i studien, ta fram en randomiseringslista åt en studie med KI som forskningshuvudman? Vilka studier och huvudmän kan anlita er för det?"
+  },
+  {
+   "i": 20,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 2 (second part)",
+   "anchor": "Kan listan tas fram av projektets oberoende statistiker och laddas upp, eller genereras den i ert verktyg? Hur dokumenteras listan och dess startvärde (seed)?",
+   "change": "Kan ni ta fram listan med dokumenterat skript och startvärde (seed) och leverera den som en krypterad fil, utan att själva tilldela deltagare? Hur dokumenteras listan, dess startvärde och vem som har sett den?"
+  },
+  {
+   "i": 21,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 3",
+   "anchor": "3. **Tilldelning.** Sker tilldelningen per deltagare i ett webbgränssnitt av behörig personal, eller finns ett API som vårt system kan anropa? Vilken inloggning och tvåfaktorsautentisering krävs?",
+   "change": "Delete this question. It asks about allocation in KTA's tool, which would replace `alloc.assign()` and is not proposed (I-07)."
+  },
+  {
+   "i": 22,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 4",
+   "anchor": "4. **Dold tilldelning och spårbarhet.** Vilka roller kan se kommande tilldelningar? Finns en revisionslogg, och kan samtliga tilldelningar exporteras för avstämning mot listan?",
+   "change": "Delete this question for the same reason. Question 2 now asks how the list is documented."
+  },
+  {
+   "i": 23,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 5",
+   "anchor": "5. **Personuppgifter.** Vilka uppgifter om deltagaren måste registreras i verktyget? Vi vill helst bara använda ett pseudonymt studie-ID och strata. Var lagras uppgifterna, och tecknar ni personuppgiftsbiträdesavtal?",
+   "change": "\"3. **Personuppgifter.** En listfil kräver inga uppgifter om deltagare, och ni får inga uppgifter tillbaka från studien. Behöver ni några andra uppgifter från oss, och tecknar ni i så fall personuppgiftsbiträdesavtal?\""
+  },
+  {
+   "i": 24,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.1 question 6",
+   "anchor": "6. **Villkor.** Kostnad, avtalsform, tid för uppsättning, support under rekryteringsperioden och vilken validerings- eller kvalitetsdokumentation som finns för verktyget.",
+   "change": "Renumber to \"4.\" so that it reads: \"4. **Villkor.** Kostnad för en lista, avtalsform, leveranstid och vilken dokumentation av metoden som följer med listan.\""
+  },
+  {
+   "i": 25,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.2",
+   "anchor": "- Vem som blir forskningshuvudman (Q-02) eller vem som är oberoende statistiker (Q-11).",
+   "change": "- Vem som blir forskningshuvudman (Q-02) eller vem som är listframtagare (Q-11)."
+  },
+  {
+   "i": 26,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.3 first bullet",
+   "anchor": "- **Q-28** (optionsvärde; blockerar inget; svar senast G4) och **Q-11** (strata, blockstorlekar och vem som är oberoende statistiker). Statistikern bedömer svaret (ÄG-07 i `docs/governance/g0-beslutsunderlag.md`).",
+   "change": "- **Q-11** (strata, blockstorlekar och vem som är listframtagare; KTA-delen av Q-28 ingår här; blockerar inget; svar senast G4). PI bedömer svaret (ÄG-07 och ST-01 i `docs/governance/g0-beslutsunderlag.md`). Om KTA bara levererar en listfil ändras inte RDR-14: KTA har då rollen listframtagare och får ingen avstämningsrapport."
+  },
+  {
+   "i": 27,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.3 third bullet (questions 3 and 4 deleted)",
+   "anchor": "svaren på fråga 2–4 visar om tjänsten ger samma dolda tilldelning och spårbarhet som RDR-14",
+   "change": "svaret på fråga 2 visar om listan tas fram och dokumenteras på ett sätt som RDR-14 kan bygga på, och om den ger"
+  },
+  {
+   "i": 28,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "D.3 last bullet",
+   "anchor": "- Att använda KTA kräver en ny eller ändrad RDR i stället för RDR-14 (som ännu bara är föreslagen)",
+   "change": "Begin the bullet with \"Att låta KTA tilldela deltagare i sitt eget verktyg efterfrågas inte:\" and keep the rest (\"kräver en ny eller ändrad RDR i stället för RDR-14 …\"). The bullet then reads as the reason the letter asks for a list file only (I-07)."
+  },
+  {
+   "i": 29,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Letter E, E.3 notes, bullet on K-20 (line 317)",
+   "anchor": "Kostnader för utveckling, säkerhetstester, tillgänglighetsgranskning och drift kan enligt planen",
+   "change": "Replace with \"Kostnader för utveckling, säkerhetstester och drift kan enligt planen\"."
+  },
+  {
+   "i": 30,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Att fylla i, K-13 (its [ATT FYLLA I: K-13] marker leaves the D.1 text)",
+   "anchor": "| K-13 | Kontrollera om KTA erbjuder ALEA i dag; ändra annars till \"ett verktyg som ni tillhandahåller\" | D | Avsändaren | Före utskick |",
+   "change": "| K-13 | Utgår: brev D frågar bara efter en listfil, inte efter ett verktyg (Q-11) | D | Avsändaren | Före utskick |\n\nKeep the row, so the ID is not reused. The field is not filled in."
+  },
+  {
+   "i": 31,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/correspondence/utkast-2026-12-10.md",
+   "where": "Fields table, K-20 row (line 410)",
+   "anchor": "Budgeten kan påverkas av kostnader för utveckling, säkerhetstester, tillgänglighetsgranskning och drift",
+   "change": "Replace with \"Budgeten kan påverkas av kostnader för utveckling, säkerhetstester och drift\"."
+  },
+  {
+   "i": 32,
+   "cut": 8,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+   "where": "§2, bullet Arkivkontroll före ändring",
+   "anchor": "- **Arkivkontroll före ändring.** En ändring av lagringssätt (drift, säkerhetskopior eller SMS-leverantör, byte av databasens huvudversion eller arkivuttagets format), av rutinerna för handlingar, av bevarande, av huvudman eller av driftformen genomförs inte förrän ändringsposten har KI:s arkivansvariges svar (genomförandeplanen §13).",
+   "change": "Replace the anchor with exactly: - **Arkivkontroll före ändring.** En ändring av lagringssätt (drift, säkerhetskopior eller SMS-leverantör, byte av databasens huvudversion eller arkivuttagets format), av rutinerna för handlingar, av bevarande, av huvudman eller av driftformen genomförs inte förrän ändringsposten har KI:s arkivansvariges svar (genomförandeplanen §13). De förenklingar i designanalysen som ägaren har godkänt men som ändrar lagring, rutiner för handlingar, bevarande, arkivformat eller exportslag väntar på den kontrollen i ändringsposten `docs/changes/CHG-0001.md`, en rad per förslag; ingen av dem genomförs förrän KI:s arkivansvarig har svarat på sin rad."
+  },
+  {
+   "i": 33,
+   "cut": 46,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+   "where": "§3, KA-01, column Fråga",
+   "anchor": "anteckningar om personer som aldrig gick med (rad 5) och telefonnummer och andra kontaktuppgifter efter studiens slut (rad 8, Kodnyckel, projektets läsning; JF-07 b ii).",
+   "change": "Replace the anchor with exactly: anteckningar om personer som aldrig gick med (rad 5), telefonnummer och andra kontaktuppgifter efter studiens slut (rad 8, Kodnyckel, projektets läsning; JF-07 b ii) och deltagarsidorna bakom SMS-länkarna, som projektet läser som projektets webbsidor och fångar per release som webbarkiv (rad 29, Webbsidor; REQ-OPS-013; DBR-017)."
+  },
+  {
+   "i": 34,
+   "cut": 43,
+   "disp": "apply-partly",
+   "cluster": "c5-archive-records",
+   "file": "docs/governance/frågor-till-KI-arkivansvarig.md",
+   "where": "§3, KA-02, column Senast",
+   "anchor": "Före det första prospektet (G3) för personer som aldrig gick med; G4 för övriga",
+   "change": "Replace the anchor with exactly: Före det första prospektet (G3) för personer som aldrig gick med; före det första SMS:et till en deltagare (G3) för kopior hos SMS-leverantören (rad 12), som enligt RDR-21 p. 8 raderas redan under studien; G4 för övriga, för lottningslistans importfil (rad 10) i alla fall före importen (G5)"
+  },
+  {
+   "i": 35,
+   "cut": 21,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "Spårbarhet line",
+   "anchor": "SRC-LAW-07, SRC-LAW-09, SRC-LAW-11",
+   "change": "Replace with \"SRC-LAW-07, SRC-LAW-11\" (after the two edits below, SRC-LAW-09 remains only in the history table; check with a search)."
+  },
+  {
+   "i": 36,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§1, paragraph before 'Vad dokumentet inte är'",
+   "anchor": "Ingen grind kan passeras så länge ett krav eller dokument som grinden vilar på citerar en EXT-källa som ingen namngiven person har verifierat (planen §6; REQ-DOC-005; WP19-T01) [ATT FYLLA I: J-21].",
+   "change": "Replace with: \"Ingen grind kan passeras så länge den vilar på en bärande källa som ingen namngiven person har verifierat: en källa som ett undertecknat eller inlämnat dokument, en deltagartext eller en spärr i koden vilar på, eller som en post i registret för designunderlag som grinden vilar på citerar (planen §6; REQ-DOC-005; WP19-T01) [ATT FYLLA I: J-21]. De bestämmelser som ett utlåtande bygger på kan få status VER med juristens namn (§5).\""
+  },
+  {
+   "i": 37,
+   "cut": 21,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§1, bullet MDR-kvalificeringen av insatsen",
+   "anchor": "Juristen bör ändå känna till att ett utfall om medicinteknisk programvara leder till MDR:s regler om kliniska prövningar (lag (2021:600), SRC-LAW-09; etikprövningslagen 4 a §, SRC-LAW-01; båda EXT — verifieras mot primärkälla) och stoppar planen (RC-27).",
+   "change": "Replace with \"Juristen bör ändå känna till att ett utfall om medicinteknisk programvara stoppar planen: RCT:n, och möjligen piloten, blir då en klinisk prövning enligt MDR kapitel VI, och prövningsvägen utreds först vid omplaneringen (RC-27).\""
+  },
+  {
+   "i": 38,
+   "cut": 31,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§1 background bullet 'Systemet är nytt (RDR-22)', list of ported components",
+   "anchor": "SMS-klienten och leveranswebhooken för 46elks, BankID via Idura, kedjan för säkerhetskopiering och återläsning med mera.",
+   "change": "Replace with: \"SMS-klienten och leveranswebhooken för 46elks, kedjan för säkerhetskopiering och återläsning med mera.\""
+  },
+  {
+   "i": 39,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§3 Översikt över frågorna, rad JF-15 (Behövs senast)",
+   "anchor": "G0; metoden mot dubbeldeltagande G2, bara om delstudierna får olika PUA",
+   "change": "Replace the anchor with: ⟪G0; bekräftelse av egen uppgift mot dubbeldeltagande G2, bara om delstudierna får olika PUA (DBR-007)⟫"
+  },
+  {
+   "i": 40,
+   "cut": 29,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-01 sub-question d",
+   "anchor": "och klinikerns agerande om frågan kommer upp i informationssamtalet före samtycket (RDR-10 p. 4)",
+   "change": "Replace with \"och vad som sker om frågan kommer upp i informationssamtalet före samtycket: den som ringer hänvisar till 112, 1177 eller akutpsykiatrin och lämnar, när det går, över per telefon till studiekliniker i tjänst, utanför systemet (RDR-10 p. 4; klinikerhandboken)\". The question itself stays in the order as written (cut 1 is flagged)."
+  },
+  {
+   "i": 41,
+   "cut": 77,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-01, Varför det spelar roll, bullet 2",
+   "anchor": "- Svaret avgör om studiesystemet kan förbli utan journalmodul (RDR-02; `intended-purpose-statement.md` §2: systemet är inte en patientjournal), och om säkerhetsposterna kan förbli kodade utan fritext (REQ-SAF-005).",
+   "change": "Replace with \"- Svaret avgör var vården i så fall dokumenteras (studiesystemet förblir utan journalmodul oavsett svar: RDR-02, RDR-11; `intended-purpose-statement.md` §2: systemet är inte en patientjournal), och om säkerhetsposterna kan förbli kodade utan fritext (REQ-SAF-005).\""
+  },
+  {
+   "i": 42,
+   "cut": 77,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-01, Varför det spelar roll, bullet 3",
+   "anchor": "- Om rutinmässig återkoppling är vård krävs en ny RDR som väljer mellan dokumentation i en vårdgivares journal och en journalmodul med spärr, aktivt val och nödåtkomst (RDR-11; BL-28). Studiesystemet har i dag ingen journalmodul (RDR-02). En sådan skulle behöva byggas och finns inte i planen eller tidplanen.",
+   "change": "Replace with \"- Om rutinmässig återkoppling är vård dokumenteras vården i en patientjournal utanför studiesystemet: i vårdgivarens befintliga journal, där klinikern skriver direkt eller kopierar från studiesystemets återkopplingspost; visar svaret att vården sker i KI:s egen verksamhet (e) bestämmer KI var journalen förs, utanför studiesystemet. Studiesystemet får ingen journalmodul (RDR-02, RDR-11); att lägga till en vore ett beslut av ägaren, eftersom det rör den icke förhandlingsbara regeln om ingen journal.\""
+  },
+  {
+   "i": 43,
+   "cut": 29,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-03 sub-question f",
+   "anchor": "- f) Finns krav på anteckning om utlämnandet? Räcker det att studiesystemet registrerar en kodad grund, en hänvisning till rättslig grund och en mottagarkategori, utan fritext?",
+   "change": "Append: \" *Förslag: stängs genom DBR-001, en fast datamängd per grund i klinikerhandbokens tabell som koden anger, när den behöriga företrädaren har bekräftat posten. Till dess ingår delfrågan i beställningen (G0-kriterium 3 och 16).*\""
+  },
+  {
+   "i": 44,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-03, Varför det spelar roll (reglerna för uppgiftslämnande)",
+   "anchor": "ska stå i informationstexterna för vuxna och unga (RDR-10 p. 5).",
+   "change": "Replace the anchor with: ⟪ska stå i informationstexten och dess avsnitt för 16–17-åringar (RDR-10 p. 5; DBR-006).⟫"
+  },
+  {
+   "i": 45,
+   "cut": 66,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-04 e",
+   "anchor": "(Minderårigstatus räknas om dagligen, REQ-CON-009; se JF-05 i.)",
+   "change": "Replace the anchor with: ⟪(Markeringen \"under 18\" räknas fram när sidan visas, REQ-CON-009; se JF-05 i.)⟫"
+  },
+  {
+   "i": 46,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-04 f (text part)",
+   "anchor": "beskrivas i informationstexten för unga,",
+   "change": "Replace the anchor with: ⟪beskrivas i informationstextens avsnitt för 16–17-åringar,⟫ (Cut 26 edits the guardian part of the same sentence with a separate anchor.)"
+  },
+  {
+   "i": 47,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-04 f (guardian part)",
+   "anchor": "när vårdnadshavare som standard inte kontaktas (RDR-13 p. 4)?",
+   "change": "Replace the anchor with: ⟪när vårdnadshavare inte kontaktas (RDR-13 p. 4; DBR-018)?⟫ (Cut 10 edits the text part of the same sentence with a separate anchor.)"
+  },
+  {
+   "i": 48,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Bakgrund (planens hantering)",
+   "anchor": "och kontaktar inte vårdnadshavare om inte etikbeslutet kräver det (RDR-13).",
+   "change": "Replace the anchor with: ⟪och kontaktar aldrig vårdnadshavare; ingen väg via vårdnadshavare byggs (RDR-13 p. 3; DBR-018).⟫"
+  },
+  {
+   "i": 49,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 b",
+   "anchor": "dagen då etikansökan lämnas in och, för godkänd forskning, dagen för godkännandet; se bakgrunden.",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Föreslås stängd genom DBR-019 (strängare tolkning):* 2027 års lydelse av 18 § tillämpas på alla samtycken, oavsett vilken lydelse övergångsbestämmelserna pekar ut, så valet av lydelse påverkar inte systemet. Kvar är verifieringen av källan.⟫ The marker [ATT FYLLA I: J-27] later in the item stays untouched."
+  },
+  {
+   "i": 50,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 c",
+   "anchor": "Kan vårdnadshavare ha rätt att ta del av uppgifter om deltagandet (OSL 12 kap.; ej i källregistret)?",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Informationsdelen föreslås stängd genom DBR-018 (praxis: EPM:s vägledning s. 39 och vanliga frågor):* vårdnadshavare informeras inte, och ingen väg via dem byggs. Delen om vårdnadshavares rätt att ta del av uppgifter (OSL 12 kap. 3 § med föräldrabalken 6 kap. 11 §) bekräftas av KI:s behöriga företrädare.⟫"
+  },
+  {
+   "i": 51,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 e",
+   "anchor": "- e) Finns det något rättsligt hinder mot att exkludera 16–17-åringar som inte bedöms mogna, i stället för att erbjuda en väg via vårdnadshavarna?",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Föreslås stängd genom DBR-018 (praxis: EPM:s vägledning s. 39).*⟫"
+  },
+  {
+   "i": 52,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 h",
+   "anchor": "Räcker det att godkännandeposten registrerar beslutsdatum, datum för laga kraft och forskningens start? (Planen ser ingen praktisk risk med tidplanen.)",
+   "change": "Replace the anchor with: ⟪*Föreslås stängd genom DBR-021 (strängare tolkning):* systemet behandlar godkännandet som förfallet två år efter beslutsdagen (lagen räknar från laga kraft, som aldrig infaller tidigare), och spärrarna vägrar då nya prospekt, inbjudningar, samtycken, deltagare och SMS under ett ursprungligt godkännande utan forskningssamtycke. Godkännandeposten registrerar beslutsdatum och forskningens start, inte datum för laga kraft.⟫"
+  },
+  {
+   "i": 53,
+   "cut": 66,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 i (turning-18 sentence)",
+   "anchor": "Systemet räknar redan om minderårigstatus varje dag (RDR-13 p. 6); personalen får händelsen i personalens arbetslista bara om etikbeslutet kräver en åtgärd.",
+   "change": "Replace the anchor with: ⟪Personalen ser en markering \"under 18\" som räknas fram när sidan visas (RDR-13 p. 6); ingen händelse i arbetslistan byggs, och en läggs till bara om etikbeslutet kräver en åtgärd.⟫"
+  },
+  {
+   "i": 54,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05 i (sista frågan)",
+   "anchor": "Kräver etikprövningslagen eller annan lag något utöver det som etikbeslutet anger?",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Föreslås stängd genom DBR-020 (praxis: EPM:s vanliga frågor; etikprövningslagen saknar regel om nytt samtycke vid en åldersgräns).*⟫"
+  },
+  {
+   "i": 55,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Varför det spelar roll (godkännandeposten)",
+   "anchor": "- Godkännandeposten lagrar lagversion och regel för minderårigas samtycke (REQ-GOV-003).",
+   "change": "Replace the anchor with: ⟪- Godkännandeposten lagrar beslutsdatum, forskningens start och villkoren, men ingen lagversion, inget datum för laga kraft och ingen regel för minderårigas samtycke (REQ-GOV-003; DBR-018, DBR-019, DBR-021).⟫"
+  },
+  {
+   "i": 56,
+   "cut": 66,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Varför det spelar roll (samtyckesflödet)",
+   "anchor": "Samtyckesflödet räknar ålder, kräver mognadsbedömning och räknar om minderårigstatus dagligen (REQ-CON-007, REQ-CON-008, REQ-CON-009).",
+   "change": "Replace the anchor with: ⟪Samtyckesflödet räknar ålder och kräver mognadsbedömning, och personalen ser en markering \"under 18\" som räknas fram när sidan visas (REQ-CON-007, REQ-CON-008, REQ-CON-009).⟫"
+  },
+  {
+   "i": 57,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Varför det spelar roll (lagversion)",
+   "anchor": "- Lagversionen härleds ur datumen för ansökan och godkännande och registreras på godkännandeposten, bara som dokumentation; ingen samtyckeslogik styrs av den (REQ-GOV-003; RDR-13 p. 7). G3 kräver bara en kort bekräftelse att pilotens texter inte bygger på stycket om gifta underåriga (planen §6).",
+   "change": "Replace the anchor with: ⟪- 2027 års lydelse av 18 § tillämpas på alla samtycken (RDR-13 p. 7; DBR-019). Ingen lagversion registreras, och G3 kräver ingen bekräftelse om gifta underåriga.⟫"
+  },
+  {
+   "i": 58,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Varför det spelar roll",
+   "anchor": "- Svaren på j och k styr ungdomstexterna,",
+   "change": "Replace the anchor with: ⟪- Svaren på j och k styr informationstextens avsnitt för 16–17-åringar,⟫"
+  },
+  {
+   "i": 59,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Varför det spelar roll (vårdnadshavarväg)",
+   "anchor": "- En väg via vårdnadshavarna byggs bara om etikbeslutet kräver det. Den byggs då ny (RDR-13 p. 3) och ingår inte i nuvarande tidplan.",
+   "change": "Replace the anchor with: ⟪- Ingen väg via vårdnadshavarna byggs (RDR-13 p. 3; DBR-018). Kräver ett etikbeslut ändå en sådan väg behövs en ny RDR, och vägen byggs då ny.⟫"
+  },
+  {
+   "i": 60,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Planens standardantagande (vårdnadshavare)",
+   "anchor": "Vårdnadshavare kontaktas inte som standard.",
+   "change": "Replace the anchor with: ⟪Vårdnadshavare kontaktas inte, och ingen väg via dem byggs (DBR-018).⟫"
+  },
+  {
+   "i": 61,
+   "cut": 26,
+   "disp": "apply-partly",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-05, Planens standardantagande (lagversion)",
+   "anchor": "Lagversionen registreras per etikgodkännande.",
+   "change": "Replace the anchor with: ⟪Ingen lagversion registreras; 2027 års lydelse av 18 § tillämpas på alla samtycken (DBR-019).⟫"
+  },
+  {
+   "i": 62,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-06 e (key-destruction question)",
+   "anchor": "Är det en godtagbar radering att förstöra deltagarens datanyckel, så att raderna och hashkedjan finns kvar men inte kan läsas?",
+   "change": "Keep the anchor and insert directly after it: ⟪ *(Vilande: förenkling 7, radering genom överskrivning under en huvudnyckel, draft entry C2 (held, CHG-0001), väntar på arkivkontrollen i CHG-0001; frågan gäller till dess.)*⟫"
+  },
+  {
+   "i": 63,
+   "cut": 74,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-06, Planens standardantagande",
+   "anchor": "KI anger sin grund enligt art. 6.3 i sin rad i `study.controller`:",
+   "change": "Replace the anchor with: ⟪KI:s grund enligt art. 6.3 visas från delstudiens ansvarspost i konfigurationen:⟫"
+  },
+  {
+   "i": 64,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-06, Planens standardantagande",
+   "anchor": "Radering sker endast efter PUA:s beslut och med stöd av ett gallringsbeslut eller en föreskrift, genom att datanyckeln förstörs.",
+   "change": "Keep the anchor and insert directly after it: ⟪ (Förenkling 7, radering genom överskrivning, är vilande i väntan på arkivkontrollen i CHG-0001; draft entry C2 (held, CHG-0001).)⟫"
+  },
+  {
+   "i": 65,
+   "cut": 31,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-08, sub-question d)",
+   "anchor": "backupleverantör, 46elks, Idura och extern driftsövervakare?",
+   "change": "Replace with: \"backupleverantör, 46elks, extern driftsövervakare och, bara om BankID införs, Idura?\""
+  },
+  {
+   "i": 66,
+   "cut": 62,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-09, sub-question c) (end of the first sentence)",
+   "anchor": "- c) Vilka krav ska stå i biträdesavtalet: riskhantering, säkerhet i leverantörskedjan, incidentrapportering och dess tidsfrister, rätt till granskning, ledningens ansvar?",
+   "change": "Insert directly after the anchor: \" (Planens förslag: checklistan och tabellen över leverantörskedjan i DBR-002, föreslagen, som också täcker b. Delfrågorna lämnar beställningen först om posten bekräftas, enligt G0-kriterium 3; nedskärning 1 är flaggad och ändrar inte detta.)\""
+  },
+  {
+   "i": 67,
+   "cut": 3,
+   "disp": "apply",
+   "cluster": "c2-ops-security",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-09, sub-question d)",
+   "anchor": "- d) Vilken tidsfrist ska gälla för biträdets underrättelse till PUA, så att PUA hinner lämna sin upplysning inom 24 timmar och uppfylla GDPR art. 33?",
+   "change": "Insert directly after the anchor (before 'Planens standard är …'): \" (Planens förslag för biträdets runbook: DBR-013, föreslagen. Delfrågan lämnar beställningen först om posten bekräftas, enligt G0-kriterium 3; nedskärning 1 är flaggad och ändrar inte detta.)\""
+  },
+  {
+   "i": 68,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12, Bakgrund (line 531)",
+   "anchor": "Planen kräver en extern granskning och en publicerad redogörelse före G3",
+   "change": "Replace with \"Planen kräver en dokumenterad egen granskning (Diggs metod \\\"egen granskning\\\"; DBR-004) och en publicerad redogörelse före G3\"."
+  },
+  {
+   "i": 69,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12, question a (line 535)",
+   "anchor": "Omfattas personalens webbgränssnitt? Är något undantag tillämpligt?",
+   "change": "Replace with \"Omfattas personalens webbgränssnitt? (Personalwebben byggs, granskas och får en egen redogörelse som om den omfattas; den delen av frågan föreslås stängd genom DBR-003.) Är något undantag tillämpligt?\""
+  },
+  {
+   "i": 70,
+   "cut": 5,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12 e, last sentence",
+   "anchor": "Kontrolleras före G2 (W-10, W-11).",
+   "change": "Replace with: \"Kontrolleras före G2 som en del av JF-12; bevakningsraderna W-10 och W-11 är strukna (nedskärning 5), och tillgänglighetsredogörelsen anger myndighet, föreskrift och version vid G3 (REQ-ACC-002).\""
+  },
+  {
+   "i": 71,
+   "cut": 28,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12, \"Varför det spelar roll för systemet\", first bullet (line 543)",
+   "anchor": "- G3 kräver godkänd tillgänglighetsgranskning och publicerad redogörelse (planen §6).",
+   "change": "Replace with \"- G3 kräver en dokumenterad egen tillgänglighetsgranskning och publicerade redogörelser (planen §6; DBR-004).\""
+  },
+  {
+   "i": 72,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12, \"Varför det spelar roll för systemet\", third bullet (line 545)",
+   "anchor": "- Svaret avgör om personalens gränssnitt ska ingå i granskningen (WP17) och var redogörelsen länkas från deltagarsidorna.",
+   "change": "Replace with \"- Personalwebben ingår i granskningen (WP17) och får en egen redogörelse som kan läsas utan inloggning, oavsett svaret (DBR-003). Svaret avgör var redogörelsen länkas från deltagarsidorna.\""
+  },
+  {
+   "i": 73,
+   "cut": 75,
+   "disp": "apply",
+   "cluster": "c8-access-recruitment",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-12, Planens standardantagande (line 547)",
+   "anchor": "**Planens standardantagande.** Lagen tillämpas på alla deltagarsidor, och PUA publicerar redogörelsen, som anger Digitaliseringsmyndigheten.",
+   "change": "Replace with \"**Planens standardantagande.** Lagen tillämpas på alla deltagarsidor och på personalwebben (DBR-003), och PUA publicerar redogörelserna, som anger Digitaliseringsmyndigheten.\""
+  },
+  {
+   "i": 74,
+   "cut": 7,
+   "disp": "hold-archive-check",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-14, Varför det spelar roll",
+   "anchor": "- Raderingen genom förstörd datanyckel (REQ-WDR-007), gallringen och förstörelseprotokollet (REQ-DAT-007, REQ-DAT-008) och risken RSK-19 bygger på svaret.",
+   "change": "Keep the anchor and insert directly after it: ⟪ *Vilande: förenkling 7 (OD-4: en huvudnyckel, radering genom överskrivning, ett förstörelseregister; draft entry C2 (held, CHG-0001)) väntar på arkivkontrollen i CHG-0001; texten gäller till dess.*⟫"
+  },
+  {
+   "i": 75,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-15, Bakgrund",
+   "anchor": "och dubbeldeltagande förhindras med en av två metoder som väljs före G2 (RDR-21 p. 11; REQ-ENR-006).",
+   "change": "Replace the anchor with: ⟪och dubbeldeltagande förhindras då bara genom deltagarens egen uppgift i RCT:ns screeningsamtal, utan dataöverföring (RDR-21 p. 11; REQ-ENR-006; DBR-007).⟫"
+  },
+  {
+   "i": 76,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-15 d, första delen",
+   "anchor": "Om delstudierna ändå får olika PUA ska en av två metoder väljas före G2 (RDR-21 p. 11). Metod 1: deltagaren uppger själv i RCT:ns screeningsamtal om hen deltagit i piloten, utan dataöverföring.",
+   "change": "Replace the anchor with: ⟪Om delstudierna ändå får olika PUA uppger deltagaren själv i RCT:ns screeningsamtal om hen deltagit i piloten, utan dataöverföring (RDR-21 p. 11; föreslagen robust utformning DBR-007). En ja/nej-fråga mellan instanserna (tidigare metod 2) byggs inte (förenkling 14).⟫"
+  },
+  {
+   "i": 77,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-15 d, andra delen (metod 2)",
+   "anchor": "Metod 2: pilotens informationstext anger att det hashade numret kontrolleras, och ett skriftligt arrangemang mellan PUA (art. 26 eller ett avtal om uppgiftslämnande med angiven grund enligt OSL) styr en fråga som pilotinstansen besvarar med ja eller nej; ingen hashlista delas.",
+   "change": "Delete the anchor text (method 2 is cut); the next location replaces the questions about it."
+  },
+  {
+   "i": 78,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-15 d, tredje delen (frågorna om metod 2)",
+   "anchor": " Är metod 2 ett utlämnande av sekretessbelagda personuppgifter? Planens läsning är att metod 2 kräver deltagarens samtycke (OSL 12 kap. 2 §), deltagarens egen uppgift eller en annan namngiven grund, eftersom OSL 10 kap. 15 a § och 27 § inte gäller uppgifter enligt 24 kap. 8 § (SRC-LAW-17; EXT). Stämmer det? Räcker metod 1?",
+   "change": "Replace the anchor with: ⟪*Föreslås stängd genom DBR-007 (robust utformning):* egen uppgift lämnar inga uppgifter mellan instanserna och håller under varje läsning av OSL och GDPR.⟫ The anchor starts with a space and the new text does not, so one space remains after the first part."
+  },
+  {
+   "i": 79,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-15, Planens standardantagande (sista meningen)",
+   "anchor": "Om PUA ändå skulle skilja sig: separata instanser utan delade nycklar eller data, och metod 1 eller 2 väljs före G2.",
+   "change": "Replace the anchor with: ⟪Om PUA ändå skulle skilja sig: separata instanser utan delade nycklar eller data, och pilotdeltagare utesluts genom egen uppgift i screeningsamtalet (DBR-007).⟫"
+  },
+  {
+   "i": 80,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-18 background list",
+   "anchor": "  - lottningslistan från statistikern.",
+   "change": "  - lottningslistan från listframtagaren."
+  },
+  {
+   "i": 81,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-20, Vad planen innebär",
+   "anchor": "Informationstexterna för vuxna och unga ska som utkast finnas vid G2",
+   "change": "Replace the anchor with: ⟪Informationstexten (en text för alla åldrar med ett avsnitt för 16–17-åringar) och integritetsinformationen ska som utkast finnas vid G2⟫"
+  },
+  {
+   "i": 82,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-22, Vad planen innebär",
+   "anchor": "Vem som anställer randomiseringsstatistikern och studiens statistiker är inte angivet (J-31).",
+   "change": "Vem som anställer listframtagaren och studiens statistiker är inte angivet (J-31)."
+  },
+  {
+   "i": 83,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-22 c",
+   "anchor": "- c) *Utgår* med en PUA för alla delstudier i en instans (RDR-21 p. 11). Blir det ändå två PUA gäller JF-15 d.",
+   "change": "Replace the anchor with: ⟪- c) *Utgår* med en PUA för alla delstudier i en instans (RDR-21 p. 11). Blir det ändå två PUA gäller JF-15 d: egen uppgift i screeningsamtalet och ingen dataöverföring mellan instanserna, så pilotinstansen har inget svar att arkivera (föreslagen robust utformning DBR-007).⟫"
+  },
+  {
+   "i": 84,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-22, Varför det spelar roll",
+   "anchor": "- Svaret styr exportflödet till statistikerna (RDR-18).",
+   "change": "- Svaret styr exportflödet till studiens statistiker (RDR-18); listframtagaren får bara avstämningsrapporten (RDR-14 p. 6)."
+  },
+  {
+   "i": 85,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "JF-23, Varför det spelar roll (ändamålen)",
+   "anchor": "och i informationstexterna för vuxna och unga (WP19-T06, WP19-T07)",
+   "change": "Replace the anchor with: ⟪och i informationstexten och dess avsnitt för 16–17-åringar (WP19-T06, WP19-T07)⟫"
+  },
+  {
+   "i": 86,
+   "cut": 1,
+   "disp": "flag-not-applied",
+   "cluster": "c1-legal-process",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§5 Hur svaren tas om hand, after the bullet 'Frågor som stängs i utformningen'",
+   "anchor": "- **Frågor som stängs i utformningen.** En delfråga kan föreslås stängd genom en post i registret för designunderlag",
+   "change": "Directly after this bullet (after its last sentence, '... i kolumnen Slutsats i korthet.'), add a new bullet: \"- **Flaggat, inte tillämpat: beslut att inte beställa (nedskärning 1).** Designanalysens nedskärning 1 föreslår att KI:s behöriga företrädare också får föra in i svarsregistret, per delfråga och med datum, ett beslut att inte beställa ett utlåtande för en delfråga som går till en föreslagen post i registret för designunderlag, till ett beslut av forskningshuvudmannen, till ett faktum eller till en källa som redan avgör frågan, med skälet angivet. Det kräver att KI godtar en ändring av detta stycke, G0-kriterierna 3 och 16 och planens §6 (G0). Förslaget är flaggat och inte tillämpat (ägarens inriktning 2026-12-11); tills KI har godtagit det beställs utlåtandena enligt kriterierna som de står.\" Bump the JF list version and add a history row."
+  },
+  {
+   "i": 87,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§6 Blockerar G0, item 8",
+   "anchor": "8. **Verifiering av de EXT-källor** som roll-PM:et och detta dokument vilar på (REQ-DOC-005).",
+   "change": "Replace with: \"8. **Verifiering av de bärande källor** som roll-PM:et vilar på (REQ-DOC-005); detta dokument undertecknas inte, så dess egna källor är inte bärande.\""
+  },
+  {
+   "i": 88,
+   "cut": 10,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§6 Prioritering, lista Blockerar G2, punkt 5",
+   "anchor": "som ska stå i informationstexterna för vuxna och unga.",
+   "change": "Replace the anchor with: ⟪som ska stå i informationstexten och dess avsnitt för 16–17-åringar.⟫"
+  },
+  {
+   "i": 89,
+   "cut": 14,
+   "disp": "apply",
+   "cluster": "c4-dataprotection-consent",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "§6 Prioritering, Blockerar G2, punkt 8",
+   "anchor": "8. **JF-15 d — metoden mot dubbeldeltagande**, om piloten och RCT:n får olika PUA (RDR-21 p. 11).",
+   "change": "Replace the anchor with: ⟪8. **JF-15 d — dubbeldeltagande**, om piloten och RCT:n får olika PUA: egen uppgift i screeningsamtalet (RDR-21 p. 11; föreslagen robust utformning DBR-007).⟫"
+  },
+  {
+   "i": 90,
+   "cut": 21,
+   "disp": "apply",
+   "cluster": "c7-care-mdr-safety",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "Sources table, row Lag (2021:600)",
+   "anchor": "| Lag (2021:600) med kompletterande bestämmelser till EU:s förordningar om medicintekniska produkter (SRC-LAW-09) | §1 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |",
+   "change": "Delete the row (the route source is deferred to re-baseline; §1 no longer cites it)."
+  },
+  {
+   "i": 91,
+   "cut": 2,
+   "disp": "apply",
+   "cluster": "c1-legal-process",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "fill-in table, row J-21",
+   "anchor": "| J-21 | Verifiering av EXT-källor mot primärtext, med namn och datum | REQ-DOC-005; WP19-T01 | Namngiven person hos forskningshuvudmannen | Före respektive grind |",
+   "change": "Replace the second cell: \"| J-21 | Verifiering av bärande källor mot primärtext, med namn och datum | REQ-DOC-005; WP19-T01 | Namngiven person hos forskningshuvudmannen | Före respektive grind |\""
+  },
+  {
+   "i": 92,
+   "cut": 13,
+   "disp": "apply",
+   "cluster": "c6-trial-methodology",
+   "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+   "where": "J-31",
+   "anchor": "| J-31 | Arbetsgivare för randomiseringsstatistikern och studiens statistiker |",
+   "change": "| J-31 | Arbetsgivare för listframtagaren och studiens statistiker |"
+  }
+ ],
+ "overlaps": [],
+ "cuts": {
+  "1": {
+   "title": "21 of 23 JF sub-question groups out of the paid legal order (H27)",
+   "disposition": "flag-not-applied",
+   "why": "Owner direction 2026-12-11, decisions 1–4, \"Cut list: Approve all 77\": cut 1 is flagged, not applied, because it needs KI to accept an amendment of plan §6 G0 row, G0 pack criteria 3 and 16 and JF list §5 (H27; review findings M-02 and S-01: under the current criteria a sub-question leaves the order only when a confirmed register entry closes it). KI re-base note (progress.md, \"What the re-base makes moot or moves\"): cut 1 loses its JF-17 part and stays flagged. HEAD already records the flag in the G0 pack (criteria 3 and 16, column \"Läge\"); the plan §6 G0 row and JF list §5 lack it. Whether an opinion is ordered is KI's authorised representative's decision (method §5), so the notes decide nothing and do not restate H27's recommended default: under KI its JF-17 part is moot and the technical-storage limb now sits in JF-02 (iv), so the KI form of the default is routed to the authorised representative (humanActions).",
+   "definition": "No change to what is ordered. Flag notes at plan §6 G0 row and JF list §5 (G0 pack criteria 3 and 16 already carry one). If KI's authorised representative accepts the amendment (H27), the representative may record in the JF answer register, per sub-question and dated, a decision not to order an opinion, with its reason (the proposed register entry, the forskningshuvudman decision or fact the sub-question is routed to, or the source that settles it); such a sub-question then leaves the order of G0 criteria 3 and 16 as one closed by a confirmed entry does today. Until KI accepts, criteria 3 and 16 apply as written.",
+   "ownerDecisions": "Decision 4 (Approve all 77) with cut 1 flagged pending KI's acceptance (H27). OD-2/OD-3 dropped (JF-17 moot under KI). Method adopted (v0.2, v0.4).",
+   "humanActions": "KI's authorised representative decides at G0 which sub-questions are ordered (H27) and whether KI accepts amending plan §6 G0 row, G0 pack criteria 3 and 16 and JF list §5; if KI accepts, the owner directs a later change set to apply it. For that decision the PI brings H27's recommended default (report §(e1)) read with the KI re-base note: order the JF-01 core (a, b, e patient limb, h, and f's journalhandling limb); JF-17 a–c are moot as an opinion and their technical-storage limb is asked under JF-02 (iv), which criterion 3 orders; JF-04 b, JF-23, JF-16 c and JF-10 c only if their conditions arise.",
+   "archiveCheck": "Not an archive change: it concerns which legal opinions are ordered, not storage, records-handling routines, retention, archive format, export kinds, gallring, the huvudman or the operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit: documents only, no function, no gate recorded, no VER/approval/ethics field; docs/gates.json and rdr-01-status.json untouched. Method §5 respected: whether an opinion is ordered stays with KI's authorised representative, and no recommended default is written into plan text. No therapeutic claim; Swedish text with å, ä, ö; roles, not names.",
+   "cluster": "c1-legal-process"
+  },
+  "2": {
+   "title": "VER only for load-bearing sources; no legal-source table in system descriptions; RDR rule 4 amended",
+   "disposition": "apply",
+   "why": "Owner direction 2026-12-11 decision 4 approves cut 2 ('Incl. sources of gate-relied entries'). It changes an internal gate rule of the plan, not a regulatory reading (F06: 'an internal rule for the owner'), so it needs no register entry; method §6 still holds ('an entry never lifts the gate rule': sources a gate-relied DBR cites are load-bearing). Run-1 synthesis §(i) 13 chose F10's rule (signed instruments, participant texts, code gates). The guard already checks only the sources listed under reliesOn in docs/gates.json, so no test change; Claude Code still never sets VER.",
+   "definition": "A gate cannot pass while it relies on a load-bearing source that no named human has verified. A source is load-bearing at a gate when a signed instrument or submitted document of that gate (roles memo, sponsor MDR memo, intended-purpose statement, system description, DPA annex, DPIA input), a participant-facing text or a code gate relies on it, or when a design-basis entry the gate relies on cites it. The gate snapshot lists these sources, and the human who records the gate in docs/gates.json lists them under reliesOn. Every other source keeps PRIM or EXT as a planning reading and blocks no gate. System descriptions v1.0 and v2.0 carry no legal-source table (the provisions they rely on stay in the text and are load-bearing at G2/G4; the 6 a § and Art. 6(3) statements stay in the body text). RDR rule 4: a citation an RDR's decision rests on and that is load-bearing at its gate is VER before approval; RDR-11, -15, -18 and -21 are approved by the controller signatory only on provisions VER-verified in the answering legal opinion or by the confirming role of a confirmed DBR entry, never on an entry alone; other citations stay planning readings. For the sponsor memo the load-bearing set before G2 is V-01, V-02, V-04, V-05 and V-06 (V-16 only if the bare sum is kept; V-03, V-07, V-08, V-12 only on an MDSW conclusion; V-13 before registration).",
+   "ownerDecisions": "Decision 4 (Approve all 77). No OD. Method v0.4 §6 kept.",
+   "humanActions": "KI appoints the named verifier (FH-09, GB-19), who before each gate verifies only that gate's load-bearing sources and signs them in the checklist; the human who records a gate in docs/gates.json lists them under reliesOn. Lawyers' opinions state the provisions they rest on, so those can be set VER under the lawyer's name.",
+   "archiveCheck": "Not an archive change: narrowing the plan's VER rule and removing the legal-source table from an unsubmitted system-description draft touch no storage, records-handling routine, retention, archive format, export kind, gallring, huvudman or operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit. Non-negotiable 'Never fill in … VER' kept: no VER set; the status codes, the VER format check and checkGateSources stay. Ethics/registry gates in code unchanged (REQ-GOV-001/002). IPS not edited. Method §6 rule kept (sources of gate-relied DBRs stay load-bearing). No therapeutic claim; Swedish text with å, ä, ö.",
+   "cluster": "c1-legal-process"
+  },
+  "3": {
+   "title": "No evening on-call: push alarms to two staff phones, a daily morning check and one count-only failure alarm, plus notice within the annex deadline (B27a, B27b)",
+   "disposition": "apply",
+   "why": "The owner approved all 77 cuts (progress.md 2026-12-11, decisions 1–4, \"Approve all 77\"). Cut 3 is not flagged (only cuts 1 and 40 are) and is not cut 61. The KI re-base note lists nothing about it as moot. Report §(f) row 3 has a binding direction column: \"Plus notice within the annex deadline (B27a, B27b)\". It touches no archive subject (see archiveCheck), and fields-strict F08 gives its change control as \"Normal (plan §9 row edit)\", with no archive check, so it is applied now. B27a and B27b are drafted as proposed entries in the same change set (CLAUDE.md, method §6).",
+   "definition": "(a) There is no evening or weekend on-call, and the 21:45 send audit that pages the operator is dropped. The 07:00–21:45 send window is watched by alarms, not by staff. valid_until forbids catch-up, so a missed send is a coded deviation and is never resent (RDR-03). (b) dispatch_alarm and the dead-man switch push to two named staff phones through the external EU uptime/dead-man monitor already in plan §7.8. That monitor is independent of the study VM and of 46elks and carries counts and timestamps only. It now also holds the two staff phone numbers (staff contact data only, no participant data), so it is named with the sub-processors (Q-04) before it receives them, at G3 at the latest. (c) The operator or deputy does a morning check of at most 5 minutes before the first slot, every day with scheduled sends, weekends and holidays included. (d) One count-only failure alarm runs in the daily-metric job as part of dispatch_alarm. It fires on any `failed` row or on a daily undelivered share above a pre-set threshold, which also covers provider blocking and an empty 46elks balance. This was the plan's 'if the owner adopts it' alarm, and the owner adopted it with the cut. (e) As run 1 proposed, the dated evidence record of the daily dispatch check (REQ-OPS-012) is the automated daily metric, confirmed by the operator at the morning check and signed off weekly in the deviation review. No separate manual daily record is written. REQ-OPS-012 already requires a dated evidence record without fixing its form, so the records routine, its class and its retention do not change. (f) B27a: the processor's incident runbook makes a first notice to KI by phone and e-mail within 1 h of a named operator's suspicion. An unattended alarm alone does not start the clock. A written notice follows within 8 h or within the shorter annex figure. The triggers are every suspected confidentiality or integrity incident, incidents at sub-suppliers, any outage of participant pages or the send path over 1 h, an exploited vulnerability, and a critical vulnerability not mitigated within 72 h of a fix being available. Other vulnerabilities and system changes go into a monthly summary generated from the patch log. (g) B27b: the DPA annex and the operator agreement require the operator to notify KI of such outages and incidents within the annex deadline, counted from when a named operator sees them and at the latest at the morning check. The notice reference is logged in REQ-OPS-014. Classification as a breach and any Art. 33/34 notice stay KI's decision. Repair is best effort, on the next working day for outages that do not affect participant safety, and there is no paid on-call. (h) The PI is asked at G0 to accept the deviation risk of no evening cover; the plan records this as a recommended default, not as the PI's answer.",
+   "ownerDecisions": "Applied under the cut list 'Approve all 77' (decisions 1–4). The method was adopted at v0.4, so the entries are drafted as proposed and adopted later by an 'Adopts: DBR-nnn' clause. OD-8 needs no flag: B27a and B27b are runbook and contract text and enable no function. OD-11: new text names roles only. OD-9 was considered and is not triggered (see archiveCheck). KI decisions stay open: H32 (KI sets its own DPA incident figure, the default being the shorter of 8 h and its figure; KI signs its own supply-chain assessment) and H36 (the Art. 34 route). Q-23 is answered by Klara and KI's authorised representative (principles at G0, names at G3). The PI's acceptance of the deviation risk is asked at G0 through KP-04, with 'yes' as the recommended default.",
+   "humanActions": "At G0 the PI decides whether to accept the deviation risk of no evening cover (KP-04; recommended default yes, because a missed send becomes a coded deviation and is never caught up). Klara Psykiatri and KI's authorised representative name the operator, the deputy and the two alarm phones (Q-23: principles at G0, names at G3) and put the response level into the operator agreement. KI's authorised representative approves the external monitor as a sub-processor for two staff phone numbers before it receives them, at G3 at the latest (Q-04). The AR also records the staff contact data as KI's own processing in the staff-data decision before staff accounts reach production, and sets KI's own incident deadline for the annex (Q-27 b). The AR confirms DBR-[B27a] before G3 and DBR-[B27b] before the DPA signature. The owner adopts both by an 'Adopts:' clause in progress.md. The Art. 34 participant-notice route (H36) is not part of this cut.",
+   "archiveCheck": "No hold. The cut changes alert routing, staffing hours and runbook and contract text. Storage, retention, archive format, export kinds (RDR-18 pt 11 rows), gallring, the huvudman and the operating arrangement (who operates and hosts) are unchanged. The daily dispatch check keeps its dated evidence record (REQ-OPS-012). Run 1 already made the automated daily metric that record (agents/31 row 13 (d)); REQ-OPS-012 never fixed the record's form, so naming it changes no records routine, class or retention. Telemetry and alerts stay RDR-18 pt 11 row 25 and the incident and outage log row 31. fields-strict F08 gives the change control as 'Normal (plan §9 row edit)', with no archive check.",
+   "tripwireCheck": "T3: dispatch_alarm and the failure alarm are ops staff notifications on provider and dispatch status (counts and timestamps). They are not triggered by participant responses. Tier 'ops' and IPS F-30 are unchanged, and nothing is sent to participants. T7: untouched. T9: no participant text or timing changes, and we are before G2. T12: no audit write is removed. T13: no retention, storage or archive change; the daily dated evidence record is kept. T14: the external monitor is already listed in plan §7.8 and the roles memo §7; it gains two staff phone numbers but no participant data. No new service is added, and it is named with the sub-processors (Q-04) before it receives the numbers, by KI's decision. T16: production stays with named operators. T19: the intended purpose, claims, target group and intervention are unchanged. IPS F-30 ('operator paging, counts and timestamps only') stays accurate, so no IPS edit is needed. Non-negotiable 'nothing is sent by the system's own decision because of what or whether someone answered': unchanged, because there is no catch-up and missed sends are deviations. No decision is taken for the PI: the deviation risk is put to the PI at G0 (KP-04) with a recommended default. No therapeutic claim. New Swedish text uses å, ä, ö and names roles only (OD-11).",
+   "cluster": "c2-ops-security"
+  },
+  "5": {
+   "title": "Watch list cut to the active and conditional rows",
+   "disposition": "apply",
+   "why": "Decision 4 approves cut 5 ('Cut W- rows replaced by gate or date triggers'). Row choice follows F11's table with run-1 synthesis §(i) 14 (W-03 at G2, W-17 conditional on ads, W-22 in the annual review). Under the KI re-base W-14's condition ('reactivate if Q-02 names KI') has fired, so it is active. W-31 (Afa terms) was added after the analysis and is kept. Cut rows keep their IDs (no-gap rule), so in-text pointers stay valid; the design rules they pointed to stay where stated. No row decides a regulatory question by steps 2–5: W-02, W-04, W-05, W-18 follow the law in force; W-25/W-27 duplicate Q rows; W-26 goes to H25; W-10/W-11 rest on building WCAG 2.2 AA regardless (F11: the watch rows need no entry; A28 belongs to the accessibility cluster).",
+   "definition": "Re-checked (active): W-01 with W-29 (one MDR/MDCG check before G2 and before G4), W-03 (before the G2 texts), W-08 (as now), W-12 with W-23 (one operational check: quarterly delivery check, daily undelivered metric, question to 46elks before G3 and G5), W-14 (as now; operative under KI), W-22 (annual review only), W-31 (as now). Conditional: W-07 and W-17 only if paid ads run (Q-16), at G4; W-16 only if RDR-21 pt 1 is relaxed to admit a US-headquartered provider or tool. Cut (no re-check; ID kept; Status starts 'Cut 2026-12-11 (design simplification cut 5): <reason>'; Re-check on and Before gate 'none'): W-02, W-04, W-05, W-06, W-09, W-10, W-11, W-13 (closed as read), W-15, W-18, W-19, W-20, W-21, W-24, W-25, W-26, W-27, W-28, W-30. The guard exempts cut rows from the date and gate checks but still counts them for the no-gap rule (verified in a scratch run: guards and typecheck pass). Statements elsewhere that time a re-check by a watch row follow the new timing (W-01: before G2 and G4; W-04 removed).",
+   "ownerDecisions": "Decision 4 (Approve all 77). KI re-base: W-14 active. No OD.",
+   "humanActions": "A named human re-checks only the active and due conditional rows before each gate (WP19-T17). The PI's answer to Q-16 (paid ads) switches W-07 and W-17 on or off.",
+   "archiveCheck": "Not an archive change. W-14 (Riksarkivet's föreskrifter) stays active; cutting W-15 and W-19 removes re-checks only, with no change to storage, records-handling routines, retention, archive format, export kinds, gallring, the huvudman or the operating arrangement. No RDR-18 pt 11 row; no CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit: documents and a guard narrowing only (the guard still fails a non-cut row without date or gate, proved by a fixture). No design rule changes: each cut row's rule stays in its RDR or task. No therapeutic claim; Swedish text with å, ä, ö.",
+   "cluster": "c1-legal-process"
+  },
+  "7": {
+   "title": "Single KEK, overwrite erasure, destruction register",
+   "disposition": "hold-archive-check",
+   "why": "Approved (decisions 1–4, \"Approve all 77\"). OD-4 \"One key, erase by overwrite\" fixes the design: a single KEK and overwrite erasure with a completeness test (C2). Erased data stay in the locked backups until they expire, and the notice says so. It is confirmed in the key-custody ADR by 2027-02-19. The cut changes the destruction method (T13). It turns the erasure register into a destruction register for every executed erasure and gallring, which is a records-handling routine (RDR-18 pt 11 row 21). It also removes per-person key material (row 27). Under the archive rule (CLAUDE.md \"Archive rules\"; plan §13; OD-9 \"Keep the check under KI\"), it is not applied before CHG-0001 records the answer of KI's arkivansvarig. Until then the plan keeps per-person DEKs and crypto-shredding, with a short hold note at each place.",
+   "definition": "Drop per-person data keys (DEKs), crypto-shredding and the per-person participant-write key pairs. Field encryption runs under one KEK, as in journalsystem. One study-wide X25519 participant-write key pair keeps web-participant free of any decryption key: the public half is in web-participant, and the private half is under the KEK. Erasure becomes a participant-scoped overwrite on the same overwrite path as type-level gallring. It is executed by `erasure.apply(decision_id)`, owned by `retention_owner`, on a two-person-approved controller decision that carries the DSR decision reference and the gallring basis reference. The decision names any coded fields that remain. The dek_wrapped catalogue test is replaced by a completeness test, which proves that every column holding participant-linked personal data is in the participant-scoped overwrite map. The off-host erasure register becomes one destruction register for every executed erasure and gallring decision. restore.sh and pitr-restore.sh re-apply it before an instance reopens, and the drill is kept. No app role gains DELETE, and retention_owner stays the only destruction path. Backups keep erased data until they expire under the lock (notice clause: B23/C3). The design is recorded in the key-custody ADR (WP02-T10) by 2027-02-19.",
+   "ownerDecisions": "OD-4 \"One key, erase by overwrite\" (single KEK, overwrite with a completeness test, C2; confirmed in the key-custody ADR by 2027-02-19). OD-9 \"Keep the check under KI\" (archive check answered by KI's arkivansvarig). OD-8 \"Switches, off by default\" (the function stays off outside dev and CI until DBR-[C2] is confirmed). Decisions 1–4 (cut list; method adopted, wording v0.4 adopted later).",
+   "humanActions": "KI's arkivansvarig answers the archive check in CHG-0001 (archive impact yes/no; samråd with Riksarkivet yes/no). The owner accepts the key-custody ADR recording OD-4 by 2027-02-19 and adopts DBR-[C2] by an \"Adopts:\" clause. KI's authorised representative and arkivansvarig confirm DBR-[C2] before the first production erasure. A later change set then applies the cut.",
+   "archiveCheck": "Yes, clearly. It changes the destruction method for erasure (T13; retention and records routines). It turns the erasure register into a destruction register for all executed erasure and gallring, which documents gallring (Bevaras under KI DHP p. 43 and RA-FS 2009:1 5 kap. 4 §; RDR-18 pt 11 row 21). It also removes per-person key material (row 27). Consequence: hold-archive-check. CHG-0001 row 7 carries the question to KI's arkivansvarig, and the plan keeps its current text with hold notes.",
+   "tripwireCheck": "T13 (destruction method, erasure register, key material): hit, so the cut is held for the archive check (CHG-0001). T18: no app role gains DELETE and retention_owner stays the only destruction path, so not hit. T12: audit rows are unchanged (IDs and codes only, REQ-AUD-006), so not hit. Change class Kritisk (encryption and keys, retention and deletion). I-01…I-12 are unchanged, and no data item is added. T19: no function is added and the IPS is untouched. Only hold notes are added now; no VER, approval, registry or signature field is touched.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "8": {
+   "title": "Archive formats: vertical-bar CSV, in-app PDF/A, veraPDF (partly reversed by C16)",
+   "disposition": "apply-partly",
+   "why": "Approved (owner direction 2026-12-11, decisions 1–4, 'Approve all 77'). The binding 'After the direction' column partly reverses it: the REQ-DAT-016 renderer with a default-off consent-time trigger and its veraPDF test stay (C16), which the owner chose under OD-12 (decision 13). The KI re-base note says cuts 8 and 46 rest on the strict format defaults pending KI. So the cut splits: (a) C16 is applied now, because building the trigger with its flag off changes no archive format, record or routine (records are still rendered at export, as planned); switching it on is the archive-format change, and it waits for KA-04 and its own archive check. (b) The rest of cut 8 (vertical-bar CSV only, fewer documents rendered to PDF/A in the system) changes the archive format (T13; the CLAUDE.md archive and format rules; plan §13; OD-9), so it is held for the archive check in CHG-0001, and the strict default list of RDR-18 pt 8 stays until KI's arkivansvarig answers (KA-03).",
+   "definition": "Applied now (C16, OD-12): the per-participant consent-record renderer of REQ-DAT-016 gets a consent-time trigger behind a default-off flag. With the flag off, each record is rendered at each archive export from the immutable ledger, as now. With the flag on, the record is rendered when the consent ledger row is written, stored append-only with its SHA-256 and linked to that row, and the archive export delivers that rendering. The ledger row stays the original, and a veraPDF golden test covers both paths. The flag is switched on only if KI's archive requires it: KI's arkivansvarig answers KA-04, and KI's decision is recorded in writing before the first production consent. The PDF library then counts against the worker's dependency budget as well as studyctl's (WP01-T05/T09). The playbook WP16 prompt names the flag. Recorded as the proposed entry DBR-[C16], cited back by REQ-DAT-016 and RDR-18 pt 8 (and named in Q-17(d) for visibility; Q-17 is not named in the entry's Question, per review finding M-16). Held for CHG-0001 (the part C16 did not reverse): structured data only as RFC 4180 CSV in UTF-8 with the vertical bar as separator and a column-description file per table (the XML 1.0 option and its schema check dropped); the system renders PDF/A only for each content release at approval (WP10-T04) and for the consent records; the codebook, retention map, schema document, dry-run reports and retention decisions go into the package as CSV or UTF-8 text, converted to PDF/A with a standard tool only if KI asks; veraPDF stays in CI. While held, short notes go at the normative statements (RDR-18 pt 8 list, REQ-DAT-012, WP16-T07), and CHG-0001 row 8 lists every location that changes once answered. The PDF/A level question stays with KA-03. Entry D3 (archive copy at approval) is not needed now (CHG-0001 row 8 says it is drafted when the row is applied, if still needed): plan pt 12 already renders each release to PDF/A at approval (WP10-T04), which the F03 field table says meets it at 0 PD. The CHG-0001 skeleton and the pointers shared by all held cuts (KI question list §2, plan WP19-T15, docs/README.md row) are listed here once.",
+   "ownerDecisions": "Decisions 1–4: cut list approved; archive formats point at KI and stay strict until KI's archive officer confirms the list. OD-12 (decision 13): C16 built, 'the consent PDF/A renderer with a default-off consent-time trigger, switched on only if KI's archive requires it'. OD-8: default-off flags until the entry is confirmed. OD-9: archive check under KI (held part). OD-11: new text names roles only.",
+   "humanActions": "Owner: adopt DBR-[C16] by an 'Adopts: DBR-nnn' clause in progress.md before the change set is merged into main. KI's arkivansvarig: answer CHG-0001 row 8 together with KA-03 (formats), and answer KA-04 (consent-time rendering) before the first production consent. KI's arkivansvarig and authorised representative confirm DBR-[C16] before G3.",
+   "archiveCheck": "Held part: it changes the archive format (RDR-18 pt 8 (a) and (c); pt 11 format column, mainly rows 1, 3, 21, 24 and 28), so it is not applied before CHG-0001 row 8 records KI's arkivansvarig's answer (with KA-03). C16 part: no change to format, record or routine while the flag is off. Switching it on changes the archive form of row 7 (consent records) and needs KA-04 plus the archive check in its own CHG.",
+   "tripwireCheck": "T13 (archive format): hit by the held format simplification, so that part is held in CHG-0001. C16 with its flag off changes no format or record; switching it on is a T13 change with its own CHG and archive check. T18: the trigger reads consent ledger rows, not answer values, and adds no DELETE or alloc grant; any new worker grant is classed Kritisk (access control). T19: no new function, because IPS F-23 already covers the per-participant PDF/A consent record and only its timing gets a default-off variant. T1–T7, T10–T12, T14, T16, T17: not touched. Non-negotiables: no JSON or Markdown in archive exports (unchanged); no interpretation; no AI. No VER, approval, ethics, registry, signature or ATT FYLLA I field is touched.",
+   "cluster": "c5-archive-records"
+  },
+  "9": {
+   "title": "Number re-confirmation on signal (pilot T1 call kept; RCT control fixed at G4)",
+   "disposition": "apply",
+   "why": "Approved in the cut list. The report's direction column is binding: \"Pilot T1 keeps REQ-ASM-006 as recommended (≈0.3); RCT T1 H14\". The RCT T2–T4 control is the robust design B20 (fields-strict F05 RSK-18 row, robust-design; report §(i) item 21 and §(l) B20), so it is recorded as a proposed entry (CLAUDE.md; method §6). Relying on a signal alone for the RCT T1 window is a lenient reading with no filed level 1–3 practice (F05, F06), so it is not an entry. It goes to KI's authorised representative in the DPIA with a recommended default (playbook §2.9; method §5), and the plan keeps the call before RCT T1 until that decision. The pilot keeps its T1 call, so nothing relies on a lenient reading before the RCT. The H14 decision is therefore due before the rct-1.0 freeze, not before the first pilot T1 invite (report §(e1) H14, \"When\" column). It still reaches the controller earlier, in the plan §14 phase B DPIA input. Not archive-held.",
+   "definition": "REQ-ASM-006, RDR-09 pt 4, plan §9.10, WP13-T04 and RSK-18 now say \"confirm the number before each follow-up window and at T4\". They change to: (a) Pilot: the coordinator still confirms the number before each follow-up window (T1 only under the Q-12 default, about 20 calls). (b) RCT T2–T4: at least one control is fixed in rct-1.0 at G4 (DBR-[B20]). Recommended: the birth-year check on the T2–T4 start pages (REQ-ASM-009, IPS F-26, if the PI adopts it under Q-10) plus confirmation on signal. A signal is a provider non-delivery report or a change the participant reports, seen by staff; no system flag comes from inbound content. Fallback: confirmation before the T2, T3 and T4 windows. Until DBR-[B20] is confirmed, the fallback applies outside dev and CI (method §7; OD-8). (c) RCT T1: the coordinator confirms the number, unless KI's authorised representative decides in the DPIA that the window may rely on a signal only. That is recommended once the shortest reassignment period of a Swedish mobile number is confirmed to exceed the gap from consent to T1; letter A gets question 13 for that fact. (d) The coordinator still confirms the number at the T4 contact attempt. The DPIA input pack lists the RCT T1 decision. No new function: F-26 already has an IPS row and stays the PI's Q-10 decision. REQ-ASM-009 gets a plain cross-reference, not a DBR citation, so the entry does not hold it at planned.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles. OD-8 (default-off flags): until B20 is confirmed, the reduced call routine is not used outside dev and CI, and the coordinator's calls before T2–T4 stay in production. H14 is the controller's decision (KI's authorised representative, DPIA), not an owner decision. Q-10 is the PI's.",
+   "humanActions": "KI's authorised representative decides in the DPIA whether the RCT T1 window may rely on a signal only (RSK-18). The decision falls after the reassignment fact is known and before the rct-1.0 freeze (G4). Until then the coordinator calls before RCT T1. The PI decides Q-10 at G4 (F-26 in rct-1.0, with its wording approved through the ethics review). The person who sends letter A includes question 13, or asks a mobile operator. The owner adopts DBR-[B20] with an \"Adopts:\" clause in progress.md. KI's authorised representative and the PI confirm it before production. No IPS wording change.",
+   "archiveCheck": "Not held: no change to storage, retention, records routines, archive format, export kinds, gallring, the huvudman or the operating arrangement. ContactAttempt rows (RDR-18 pt 11 row 11) and identity_mismatch deviations (row 22) do not change in kind.",
+   "tripwireCheck": "T2: no code reads response values. The signal is a delivery status or a participant's statement seen by staff, never a flag derived from inbound content. T3: confirmation contacts are staff actions (ContactAttempt); nothing is sent by the system's own decision. T9: the change comes before any freeze. T15: unchanged. T19: F-26 already has an IPS §3 row; no new function, claim or target group. Non-negotiables (no interpretation; plans fixed at activation) hold. No decision is taken for the controller: the plan keeps its stricter calls until KI's authorised representative decides the RCT T1 leg, and until B20 is confirmed. Pass. Guard check: the draft, numbered DBR-001, was applied to a scratch copy of HEAD with its back-citations. The register, citation and production-gate guards pass, with no placeholder words such as \"name\" or \"<…>\".",
+   "cluster": "c3-sms-scheduling"
+  },
+  "10": {
+   "title": "One base information text, an under-18 section and one notice page",
+   "disposition": "apply",
+   "why": "Approved (decisions 1–4), with \"Plus B23\". HEAD still plans adult and youth variants, each with a layered summary, and separate adult and youth notices (REQ-CON-001, RDR-12 pt 4, WP08-T04, WP19-T07, the G2 and G3 rows, the JF list, the roles memo and the G0 pack). No archive subject is touched. Participant wording stays the PI's, as [PLATSHÅLLARE]; the cut changes the plan's structure, not any approved text.",
+   "definition": "One plain-language base information text, written from the EPM stödmall at a 15–17 reading level and presented in the pilot application as EPM's age-adapted 15–17 text, is used for all ages. It has a short under-18 section: own consent after the maturity assessment; guardians are not contacted; the staff's duty to report concern for a child. One linked privacy-notice page replaces the separate adult and youth notices. Versions stay immutable, hashed and linked to the approval. A separate youth text, if EPM asks for one, is a content variant that needs no code change. A layered summary is no longer mandatory; it is added only if the PI chooses one. Plus B23: the WP19-T07 notice template carries four clauses, each a [PLATSHÅLLARE] for the PI: both bases; case-by-case assessment of erasure requests; restriction of processing on request; the backup tail. A template element test checks them. This replaces the sentence that waited for JF-06 (e).",
+   "ownerDecisions": "Decisions 1–4 (cut approved; method adopted). OD-12 chose B28 (Art. 18 in full), whose notice clause is one of B23's four. OD-11 (roles only) is respected.",
+   "humanActions": "The PI writes the base text, its under-18 section and the notice wording, and EPM reviews them at G2. KI's authorised representative accepts one notice page, with the DPO consulted. The owner adopts DBR-[B1] and DBR-[B23]. The PI and KI's authorised representative confirm them before the G2 submission.",
+   "archiveCheck": "No. Texts stay immutable, hashed and linked to the approval, and the consent record (RDR-18 pt 11 row 7) is unchanged; only the number of text variants changes.",
+   "tripwireCheck": "T9: there is no content freeze before G2, so the change is Normal; participant wording stays [PLATSHÅLLARE] for the PI. T10: no claim. T19: the IPS is untouched and no function is added. T1/T2/T4: no aggregation or interpretation. Non-negotiables are unchanged. Shared wording is left verbatim (the age-range direction, which mentions \"the youth texts\", and its Swedish copies). The [ATT FYLLA I] markers SB-10 and P-21 are not filled in.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "13": {
+   "title": "Two statisticians → one list generator",
+   "disposition": "apply",
+   "why": "Basis: the cut list 'Approve all 77' (owner direction 2026-12-11, decisions 1–4).\n\nThe fields-strict tables keep only a role question to the PI: F06 and F10 mark Q-11 confirm-fact, and criterion 1 excludes role assignments. So no register entry is needed.\n\nNothing archive-relevant changes: the randomisation plan and the list file keep their RDR-18 pt 11 row 10 classes.\n\nUnder the KI re-base, Karolinska Trial Alliance stays the institutional option. The KTA part of Q-28 is folded into Q-11 (frågor-till-PI item 44: 'KTA-frågan ingår i Q-11'), and allocation in KTA's own tool stays 'not proposed' (report §f, I-07).",
+   "definition": "The plan stops assuming two statisticians. The unblinded 'randomisation statistician' becomes the 'list generator' (Swedish: listframtagare).\n\nWho can be the list generator: a PI-appointed independent person with no enrolment, eligibility, feedback, follow-up or analysis role. That is either a member of the research group, or Karolinska Trial Alliance if KTA supplies a list file only, at a stated price. The list generator need not be a statistician, and no second statistician is needed.\n\nThe duties are unchanged:\n- generate the list offline with a documented script and seed;\n- write the randomisation plan (strata, block sizes; Q-11);\n- file the list's SHA-256 in the TMF before upload;\n- receive the reconciliation report, at the cadence RDR-14 pt 6 sets (cut 6 changes it).\n\nIf KTA supplies the list file, KTA receives nothing back: no reconciliation report and no study data (T11; RDR-18 pt 13). The PI then names an independent research-group member to receive the report (Q-11).\n\nThe trial statistician (analysis, blinded as Q-34 says) stays. The capability role `randomisation_statistician` is renamed `list_generator`.\n\nQ-28's KTA question is folded into Q-11. Letter D is sent only if no independent person exists in the group, and it asks only for a list file. It does not ask for allocation in KTA's tool, which would replace alloc.assign() and break I-07. The employers of the list generator and the statistician stay a PI fact (J-31, JF-22 a).",
+   "ownerDecisions": "- Cut list 'Approve all 77' (decisions 1–4).\n- OD-11 'Roles only, from now on': new text names roles; GB-22 and P-22 stay [ATT FYLLA I] fields.\n- Forskningshuvudman KI (owner direction 2026-12-11): the KTA question is kept, but narrowed to a list file.\n- No OD depends on this cut.",
+   "humanActions": "- PI, by G4 entry (2027-10-01), Q-11:\n  - appoint the list generator. Recommended default: a research-group member outside enrolment, eligibility, feedback, follow-up and analysis; KTA (list file only, priced) only if no such person exists;\n  - if KTA is used, name the in-group member who receives the reconciliation report;\n  - state the employers of the list generator and the trial statistician (J-31, JF-22 a);\n  - decide whether letter D is sent.\n- IPS issuer with the PI, at IPS v1.0 (G2): replace 'randomisation statistician' with 'list generator' in IPS §1 item 4 and in the 'By whom?' row. This is wording only, and it is not planned as an edit (the T19 rule on IPS wording).\n- Whoever keeps the shared-doc copy of summary-for-researchers.md mirrors its one-sentence edit.",
+   "archiveCheck": "This cut touches none of storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The randomisation plan (Projektplaner, Bevaras), the list file and the reconciliation reports keep their RDR-18 pt 11 row 10 classes; who generates the list changes only the role name. A KTA-made list is still the study's list, filed in the TMF, and no report leaves KI. Not held.",
+   "tripwireCheck": "- I-07 (allocation only through alloc.assign()): kept and protected. Letter D now asks only for a list file; allocation in KTA's tool stays 'not proposed' (report §f), and RDR-14 pt 2 and the ADR row say so.\n- T11: no new recipient. A KTA list generator supplies a file and receives no reconciliation report and no study data; the PI names an in-group member for the report (RDR-14 pts 2, 6). An in-group list generator receives only the reconciliation report, as the randomisation statistician did.\n- T19: no change to the intended purpose. IPS F-18 still executes an independent list. The IPS wording 'randomisation statistician' (§1 item 4 and the 'By whom?' row) is left to the issuer with the PI (human act).\n- T2–T5, T9: n/a (pre-freeze, no participant text).\n- OD-11: roles only.\n- No claims, and no [ATT FYLLA I] field filled in (K-13 is marked 'Utgår', not filled).\n\nResult: pass.",
+   "cluster": "c6-trial-methodology"
+  },
+  "14": {
+   "title": "Option (b) of the pilot→RCT exclusion cut",
+   "disposition": "apply",
+   "why": "Approved, with \"Plus B12\". At HEAD, RDR-21 pt 11 still offers option (b), a one-bit query between instances under an inter-controller arrangement. It is echoed in REQ-ENR-006, RDR-14 pt 7, plan §7.7, WP19-T06, WP19-T07, the G3 row, JF-15 d, the JF list §3 and §6, and roles memo §3.5. With KI as controller of every sub-study (owner direction 2026-12-11), it is a dormant branch. B8 records self-declaration as the only cross-controller method, and B12 the pilot-text sentence for the shared instance.",
+   "definition": "Remove option (b) of RDR-21 pt 11, its inter-controller arrangement and OSL ground, and the JF-15 d method-2 questions. The default stays one controller (KI) and one instance, so REQ-ENR-006 is a phone-hash lookup. If KI ever names different controllers, pilot participants are kept out of the RCT only by self-declaration in the RCT screening call, with no data transfer (DBR-[B8]). The screening question is asked in either case, and JF-15 d is marked as proposed closed by DBR-[B8]. Plus B12: on the shared instance, the pilot information and consent text carries a [PLATSHÅLLARE] sentence for the PI that the hashed number is checked at later enrolment, to exclude pilot participants from the RCT and to keep one number per participant. RDR-21 pt 11, REQ-ENR-006, REQ-CON-003 and REQ-CON-001 rest the lookup on it, and the G3 notice criterion checks it.",
+   "ownerDecisions": "Decisions 1–4 (cut approved). Owner direction 2026-12-11 that KI is forskningshuvudman (KI confirms Q-02 at G0, so one controller and one instance is the default).",
+   "humanActions": "KI's authorised representative confirms one controller for all sub-studies (Q-02, G0). The authorised representative and the PI confirm DBR-[B8] and DBR-[B12]. The PI decides by G2 (draft pilot texts, 2027-03-31) to include the B12 sentence. The owner adopts both entries. P-31 and SB-42 stay open fields for KI and the PI.",
+   "archiveCheck": "No: no storage, retention, record type or export kind changes; option (b) never existed in the system, and its archive question (JF-22 c) stays moot.",
+   "tripwireCheck": "T11: the cut removes a potential disclosure between controllers and adds no recipient, so not hit. T13: no retention change; the pilot-instance answer never exists, and JF-22 c stays moot. T9: before G2; the B12 sentence is a [PLATSHÅLLARE] for the PI. T19: no function is added. OSL 24 kap. 8 § is respected. The [ATT FYLLA I] fields P-31 and SB-42 are not filled in, and no checklist status, VER or sign-off cell is touched.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "17": {
+   "title": "G0 core with law flag and carry rule; five bundled fact e-mails",
+   "disposition": "apply-partly",
+   "why": "Decision 4 approves cut 17 ('Law flag (B25)'); OD-10 'Add the law flag': law-based gate conditions are never carried, and a human makes the gates.json schema change. The carry rule rests on a stricter reading (B25) and the e-mails' silence rule on another (B26), both proposed here (method §6; G0 batch). B25 governs carrying, not where the plan puts a criterion; the run-1 re-attachments of the G0 core (agents/34 item 40, upheld by F10 row 'G0 as a whole') are applied only where they rest on nothing unproposed and stay consistent with the rest of G0: the Q-21 licence moves to G3, before the DPA (the contracting chain stays at G0 because criterion 12 and PU-04 need the contracting party at G0, and the COI declarations stay because A35's jäv reading bars a tied person from any Klara decision, which begins at G0). Held for other entries or cuts: criterion 9 and criterion 1's hosting part rest on the staging premise A36, which review M-08 flagged for the fee test (facts not on file), so criterion 9 stays and the question goes to KI in e-mail 1; criterion 17 belongs to the supply-chain cut 62 (A15); criteria 3 and 16 stay as written (cut 1 flagged); criterion 12 stays with criterion 1 (processor chosen at G0). Criterion 13 is split so that the domain part, which rests on no law, can be carried. F11's 3–4 page G0 memo and F10's roles instrument are not specified here.",
+   "definition": "(a) Law flag and carry rule (B25): each G0 criterion in G0 pack §3 gets a column \"Lag\" (ja/nej); a criterion that rests on a statutory duty, an approval, a contract, a role assignment or a non-negotiable is \"ja\", and any criterion not flagged \"nej\" counts as \"ja\". Only a \"nej\" criterion (2, 6, 10, 13 a, 20) may be carried to a later gate, by a human record under the passed gate in docs/gates.json (criterion, later gate, the PI's reason, date); a CI guard (checkCarriedCriteria) refuses anything else and requires every G0 row to be flagged; later gates' criteria can be carried only once numbered and flagged. (b) G0 core: criteria 1–14 and 16–19 as now, except that criterion 11 keeps the contracting chain and the COI declarations at G0 and moves the code licence with its post-project clause to G3, before the DPA is signed; criterion 13 splits into 13 a (neutral domains; nej) and 13 b (46elks number ordered; ja); new criterion 20: the five bundled fact e-mails sent. (c) Five bundled fact e-mails in the first week of January (KI's functions; the PI; Klara Psykiatri; Afa FoU via letter E; 46elks via letter A), each question tagged 'tystnad = standard för bygget (endast utveckling och CI)' or 'svar krävs före' a named gate; silence never closes a Q row, confirms a DBR or settles a role, delegation, legal basis, contract, approval or a fact a legal duty turns on (B26). The guard and fixtures were verified in a scratch copy (guards pass, tsc clean).",
+   "ownerDecisions": "Decision 4 (Approve all 77). OD-10 'Add the law flag' (B25; gates.json schema change by a human). Method adopted (v0.2, v0.4), so B25 and B26 can be proposed; their adoption needs a later 'Adopts: DBR-nnn' clause.",
+   "humanActions": "A human changes the docs/gates.json note/schema to allow a per-gate 'carried' list (OD-10) and records any carried 'nej' criterion with the PI's reason. The PI (and the owner for e-mail 2; the contracting party for letter A, K-01) sends the five e-mails with reply-by dates (GB-42). The owner adopts DBR-[B25] and DBR-[B26] by an 'Adopts:' clause; the PI and KI's authorised representative confirm them (G0 batch). KI answers in e-mail 1 whether staging with staff test phones may run before the hosting provider is in the DPA and the registeranmälan (criterion 9). Signing the licence moves to G3 (owner, Klara, KI).",
+   "archiveCheck": "Not an archive change: criterion 14 (archive) stays a law-flagged G0 criterion; no storage, records-handling routine, retention, archive format, export kind, gallring, huvudman or operating arrangement changes. B25 and B26 cite no archive framework, so no RDR-18 pt 11 row. No CHG-0001 row.",
+   "tripwireCheck": "No T1–T19 hit. docs/gates.json is not edited (the guard reads an optional field; a human makes the schema change, OD-10). No gate is recorded or passed. Criteria 3 and 16 untouched (cut 1 flagged). B25 and B26 only add protection (method §2); method §5 respected (Q rows and roles are never closed by silence; whether to carry a law criterion is never decided for KI). Moving the licence to G3 keeps it before the DPA and keeps the jäv declarations before any Klara decision. Swedish text with å, ä, ö; roles, not names (OD-11).",
+   "cluster": "c1-legal-process"
+  },
+  "21": {
+   "title": "MDSW-route detail replaced by a one-sentence pointer",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); not touched by the KI re-base note. The route matters only if the stop condition fires, and RDR-01 already re-baselines the plan then; under REQ-DOC-005 every route citation in a G2-relied document is a VER blocker (F05 'defer', practice strong: EPM's page describes the route in a few paragraphs). The stop condition itself is unchanged.",
+   "definition": "In every plan-set document the full MDSW route (Art. 82 with lag 2021:600 2 kap. 6 §, the HSLF-FS 2021:32 6 kap. exceptions, lag 2021:603 and EPL 4 a §, COM(2025) 1023 Art. 62/70, Art. 62(1) versus Art. 82, Art. 5(5) with MDCG 2023-1, ISO 14155, Art. 65 and guardian consent, the manufacturer role) is replaced by one sentence: if MDSW, STOP; the RCT (and possibly the pilot) becomes a clinical investigation under MDR Chapter VI with an application through Läkemedelsverket; route, minors' consent, manufacturer role and timeline are analysed at re-baseline. The memo's conclusion keeps two informational, not-relied-on lines (3–6 months; guardian consent for 16–17-year-olds). Route sources leave the source tables and Spårbarhet lines of the system description, the G0 pack, the JF list, the memo and REQ-GOV-007 (V-03, V-07, V-08, V-10, V-11, V-12 deleted; MK-17 narrowed). Trigger for the deferred analysis: the status is set to MDSW, or the sponsor cannot exclude MDSW at G1 or G2. RDR-13 pt 9 (guardian consent if the stop condition fires) is left to cut 26 (MDR guardian clause).",
+   "ownerDecisions": "Cut list approved (decision 4). No OD or H decision involved; RC-27 stays the stop condition referenced by CLAUDE.md T19 and REQ-GOV-007.",
+   "humanActions": "None now. Only if the stop condition fires: the sponsor and the owner re-baseline and analyse the route, minors' consent and the manufacturer role. The named verifier no longer needs V-03, V-07, V-08, V-10, V-11 or V-12 before G2.",
+   "archiveCheck": "Not held: text only; no storage, records routine, retention, archive format, export kind, huvudman or operating arrangement changes.",
+   "tripwireCheck": "T19: not hit. The stop condition, the rdr-01-status.json values and CI behaviour are unchanged; only the description of what follows a STOP is shortened, and the T19 shared wording (CLAUDE.md, playbook) is untouched. The accepted ADR's kill-criteria row is reworded to the pointer (ADR version bump by the integrator). No claim, purpose or target-group change. No [ATT FYLLA I] field filled (MK-17, SB-05, SB-45 kept).",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "24": {
+   "title": "No automated 46elks history-API reconciliation",
+   "disposition": "apply",
+   "why": "Approved in the cut list. Its direction note, \"Needs H5 (a)/(c)\", dates from run 1. Then branch (b), 46elks as operator only with delete-after-store, would have left no history to check (fields-strict F08 JF-16 c row). After the KI re-base, RDR-21 pt 2 has two branches and both keep an account history. RDR-21 pt 8 already sets the history to the shortest period that reconciliation through it needs. The design also holds if KI's authorised representative switches history off: the row then stays a recorded deviation. So the cut does not wait for an H5 answer. Simplify, no entry (fields-strict F08). Not archive-held.",
+   "definition": "No history-API client and no automated resend. A late delivery report resolves a timed-out send through the outbox reference in the `whendelivered` path (cut 52). Otherwise the row stays `uncertain`, with an `uncertain_send` deviation on the operator's list. The operator checks the 46elks dashboard within the account-history period and records the outcome with an audited studyctl command. A manual resend is allowed at most once (CHECK attempt ≤ 2), and only if the dashboard shows no message and `valid_until` has not passed. If 46elks offers an idempotency key (letter A q.5 a), the adapter uses it. Letter A q.5 b asks about the dashboard instead of an API lookup. The worker's process row no longer lists \"reconciliation\". It lists the periodic stale-row check instead (cut 23).",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles. H5 is a controller decision under RDR-21 pt 2 (KI's authorised representative); the cut does not depend on its answer.",
+   "humanActions": "The operator (Q-23) gains a runbook step: check uncertain rows in the 46elks dashboard within the history period. The sender of letter A uses the revised question 5 b. The cut itself needs no controller decision.",
+   "archiveCheck": "Not held. The cut does not change the provider-history retention (RDR-21 pt 8; RDR-18 pt 11 row 12). Only the means of consulting it changes, from the API to the dashboard. No change to storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. RDR-21 pt 8's wording \"reconciliation through the history\" stays true and is deliberately not edited here.",
+   "tripwireCheck": "T3: a manual resend recovers a planned send inside its window. It does not follow a participant response, and it is an audited operator action that IPS F-03 covers (\"at most one resend when non-acceptance is established\"). There is no catch-up: valid_until holds. T14: no new sub-processor. The 46elks dashboard is already in use, with named users and MFA (RDR-21 pt 8). T13: the history period does not change (see archiveCheck). T12: an audit row records the outcome. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "26": {
+   "title": "Guardian branch, minors' rule, law version, laga-kraft date, birthday event, MDR guardian clause",
+   "disposition": "apply-partly",
+   "why": "Approved, direction \"F2; F5 −0.25\". Two parts already read as the cut at HEAD: RDR-13 pt 9 defers the MDR guardian clause to the T19 re-baseline (REQ-CON-008 has no MDR clause), and the birthday worklist event is added only if the ethics decision requires it (RDR-13 pt 8, WP08-T05). What remains is applied here: the `guardian_path` branch, `minor_consent_rule`, `law_version`, `final_on` (laga kraft), the G3 married-minor confirmation, RC-16's guardian limb, and the F5 lapse gate, a stricter reading that adds ≈0.25 PD. The F4 back-citation in REQ-CON-009 comes with the cut-66 edit.",
+   "definition": "Remove the dormant guardian path: the `guardian_path` branch of REQ-CON-008, `ethics_approval.minor_consent_rule` and RC-16's guardian limb. A 16–17-year-old judged not mature is excluded, and guardians are not contacted (F1, practice). A guardian path is added only on an ethics-decision condition, through a new RDR; it is built new, never from require-dual-guardian.ts. Remove `law_version`: the 2027 wording of 18 § governs every consent (F2, stricter reading), so the G3 married-minor confirmation goes, while the W-08 SFSR and 19 § check at G4 stays. Remove `final_on` (laga kraft): the two-year lapse counts from the decision date, and the gates enforce it under an original approval with no research consent (F5, stricter reading, +0.25 PD; REQ-GOV-001, WP07-T03, boundary tests in tests/study/gates.test.ts). No action and no worklist event at 18 (F4, practice). The MDR guardian clause stays a T19 re-baseline pointer (already so).",
+   "ownerDecisions": "Decisions 1–4 (cut approved; method adopted). The owner direction of 2026-12-10 on the age range (16–25 with 16–17-year-olds; the PI confirms at G0, Q-09) is unchanged, and its shared wording is left verbatim. Q-09 stays the PI's decision; F1 and F4 are proposals for the PI to confirm.",
+   "humanActions": "The PI decides Q-09 at G0, with F1 and F4 as the proposals, and confirms DBR-[F1], DBR-[F2], DBR-[F4] and DBR-[F5]. KI's authorised representative also confirms the OSL 12 kap. 3 § limb of F1. The owner adopts the four entries. The named verifier (J-27) still verifies both 18 § wordings and the transitional points. The PI confirms the age range at G0 (Q-09).",
+   "archiveCheck": "No: ethics-approval record fields are dropped before any record exists; RDR-18 pt 11 row 2 (approvals) is unchanged; no retention, format or records-routine change.",
+   "tripwireCheck": "T15: the ethics gate is strengthened (lapse), never weakened. T17: require-dual-guardian.ts stays never-ported. T19: the target group is unchanged (16–25 including 16–17 as approved; excluding the not-mature is already RDR-13 pt 3), and no function is added (the lapse rule belongs to IPS F-01's gates). T9: before G2. Shared wording (the age-range direction and the transitional rule) is left verbatim. No VER, approval or registry field is touched, and the markers J-27 and SB-09 are not filled in. No decision is taken for the PI: Q-09 stays the PI's, with F1 and F4 as proposals.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "28": {
+   "title": "Own WCAG review: the external accessibility audit before G3 becomes a recorded own review (egen granskning)",
+   "disposition": "apply",
+   "why": "The owner approved this cut on 2026-12-11 (decisions 1–4, \"Cut list: Approve all 77\"). It is not flagged, and the KI re-base does not make it moot: it rests on DOS-lagen and Digg guidance, not on Region archive rules. The binding direction column of report §(f) row 28 reads \"A29; staff routes if A26 chosen\". A29 is a practice entry (step 2): Digg's guidance on the statement is level 2 and strong, and it lists \"egen granskning\" as an evaluation method; MDFFS 2019:2 6 § p. 4 asks only that the method be stated. The owner chose A26 under OD-12 (decision 13), so the own review covers the staff routes too. The cut touches no storage, records, retention, format, export or huvudman subject, so there is no archive hold. HEAD still requires an external audit everywhere: plan §6 G3, WP17 Human, Q-22, the G0 pack, roles memo P-12, the system description, JF-12, RDR-22 and letter E.",
+   "definition": "The G3 accessibility criterion changes from a passed external WCAG audit (granskning av extern part, funded under Q-22) to a recorded own review (egen granskning, DBR-[A29]).\n\nNew task WP17-T04. The review runs on staging with synthetic data: before G3, at the rct-1.0 OQ, and then once a year until G7. During conduct the yearly review is in WP20-T01. The WP17-T01 axe job and the WP17-T02 manual checklist run over a defined sample:\n- every participant route and state: consent with ticks and the youth insert, each instrument layout, the checklist, goal choice, the send-time page if it exists, the feedback read page, withdrawal and receipt, and the statement and notice pages;\n- every staff route × role (DBR-[A26], cut 75).\n\nThe method, the date and the deficiencies are recorded in the existing artefact validation/a11y-manual.md. The record is signed by a reviewer who did not build the pages. KI as controller appoints the reviewer on the PI's proposal; the role is recorded in the repository and the signed original is kept at KI (OD-11). SB-44 is reworded, not filled. The review date is the statements' \"bedömning utförd\" (DBR-[A30]).\n\nThe audit is removed from Q-22, the G0 pack (ÄG-02 text, the Q-22 row, GB-16), roles memo P-12, RDR-22 pt 5, letter E (K-20), WP17 Human, JF-12 and the system description.\n\nKI's accessibility function is asked by G2 whether KI's policy accepts egen granskning. An external review is bought only if KI says no, after a complaint or on a supervisory request.\n\nThe HTML validator for 4.1.1 is not added here: it belongs to entry A28 (union build, JF-12 c, e), outside this cluster.",
+   "ownerDecisions": "- Decisions 1–4 (2026-12-11): the method adopted (v0.2, re-adopted at v0.4) and \"Approve all 77\".\n- Decision 13 (OD-12): all seven robust designs chosen, including A26 (the staff web meets DOS-lagen), so the own-review sample includes the staff routes.\n- OD-11 (roles only, forward): SB-44 and the review record name the reviewer's role. The name stays an [ATT FYLLA I] field and in KI's signed original.\n- No H-decision. KI's policy answer is a confirm-fact (fact 22).",
+   "humanActions": "- PI: send KI's accessibility function one e-mail by G2, with the JF-12 b statement questions (PI sheet item 32). It asks whether KI's policy accepts egen granskning, the address of KI's feedback function and the exact authority name.\n- PI: propose the own reviewer by G2, a person who did not build the pages. KI as controller appoints the reviewer (SB-44).\n- PI: approve the system description wording at G2 (FH-20).\n- Reviewer: run and sign the review before G3 and then yearly until G7. Real-device checks stay human.\n- Owner: adopt DBR-[A29] for dev and CI with an \"Adopts:\" clause in progress.md.\n- KI's authorised representative: confirm DBR-[A29] before G3. REQ-ACC-001 cites it, and a G3 release relies on that row.\n- If KI's policy requires an external review, the PI and KI's authorised representative fund it under Q-22.",
+   "archiveCheck": "Not held. The cut changes who performs the accessibility review and how it is funded. It does not change storage, records-handling routines, retention, archive format, export kinds (RDR-18 pt 11 rows), gallring, the huvudman or the operating arrangement.\n\nThe review record goes into the already planned validation artefact validation/a11y-manual.md, so there is no new record type. The statements and their captures stay under REQ-OPS-013 and RDR-18 pt 11 row 29 as written.",
+   "tripwireCheck": "- Non-negotiables: none touched (no interpretation, aggregation, AI, journal or recipient change).\n- T19: no new function and no change to the intended purpose, claims, target group or content; the IPS is untouched.\n- T9: before G2 and before any freeze; the system description is still a pre-G2 draft, and the PI approves its wording at G2.\n- T10: no claims.\n- T11 and T16: the review runs on staging with synthetic data; no new recipient and no production data.\n- T14: nothing added.\n- No edit to gates.json, rdr-01-status.json, CLAUDE.md or evidence/.\n- No VER, approval, ethics, registry or signature field is filled. SB-44 and the review signature stay unfilled [ATT FYLLA I] or human fields; only the question is reworded (OD-11), and the decider stays the controller.\n- Class Normal (documentation of a later Normal build).",
+   "cluster": "c8-access-recruitment"
+  },
+  "29": {
+   "title": "One PI-signed clinician handbook instead of a bespoke safety SOP (with A10)",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); not moved by the KI re-base (KI is not a care provider, which supports the non-care framing the handbook keeps). Run 1: standard emergency steps and employers' orosanmälan mechanics exist, and a wholesale care routine would frame the work as care (evidence against the research answer in JF-01). After the direction the cut carries A10 (JF-03 f: a fixed data scope per disclosure ground, the stricter reading that reversed run 1's lenient 'coded record is enough'), drafted as a proposed entry. The acute ground table is H3's default (A9 withdrawn, review M-05) and the non-acute cannot-consent case is H29; both stay controller decisions and are not entries.",
+   "definition": "The safety SOP of REQ-SAF-009 / RDR-10 pt 6 is written as one PI-signed clinician handbook, signed before G3. It has its own short research emergency route (direct the participant to 112, 1177 or akutpsykiatri, no assessment beyond that), refers to the clinicians' employer only for the mechanics of an orosanmälan, and also holds the feedback rules (the Q-29 decision, by default option 1; the phrase list; the PI's monthly sample), the review routine and SLA, the ground table, the deputy rota, pause/stop rules, the DMC decision and the caller's handover in the pre-consent call. The ground table fixes the data disclosed per ground (consent: identity, phone, reason for referral as told to the participant; emergency: identity, phone, nature of the acute concern; statutory report: what the duty requires); the code implies the scope, with no new column and no free text (A10). In the pre-consent call the caller (the delegated researcher), not 'the clinician', acts outside the system per the handbook (RDR-12 pt 3, RDR-10 pt 4, plan §9.2), and the JF-01 d question and the RDR-11 default bullet describe it so. 'Feedback SOP' references become the handbook. The term 'safety SOP' elsewhere stays valid because REQ-SAF-009 defines it as the handbook.",
+   "ownerDecisions": "Cut list approved (decision 4). H3 (grounds for safety measures, route B default) and H29 (non-acute disclosure without consent) remain decisions of KI's authorised representative and the PI; H8 (Q-29) remains the PI's; H12 (where a safety-call note is kept) remains KI's records decision with its own archive check. OD-11: handbook text names roles. A10 is adopted later by an \"Adopts:\" clause.",
+   "humanActions": "The PI, with the study clinicians, writes and signs the handbook before G3; the PI confirms Q-08 (employer and capacity) at G0 so that the orosanmälan mechanics can reference the right employer; the PI decides Q-29 (H8). KI's authorised representative decides H3 and H29 and confirms A10 (DPO consulted). Optionally, the IPS issuer with the PI aligns 'feedback SOP' in F-08 and 'safety SOP' in §3a Monitoring to 'clinician handbook' at the IPS v1.0 edit (a human edit). The owner adopts A10.",
+   "archiveCheck": "Not held. The handbook is the same kind of document as the SOP (RDR-18 pt 11 row 28 and the Bevaras list: project descriptions with SOPs); its form changes, not its storage, retention, format or a records routine. The ground table adds no data item or record. H12 (location of a safety-call note) is a records routine but is not part of this cut; it keeps its own archive check under KI.",
+   "tripwireCheck": "T7 (click-to-send) and RDR-07 unchanged. T8: no journal or clinical free-text field; the ground table is handbook text and adds no column. T11: no recipient added; disclosure becomes narrower. T19: the handbook is the sponsor's routine; no function or purpose changes. The IPS still says 'feedback SOP' (F-08) and 'safety SOP' (§3a Monitoring); both remain accurate because REQ-SAF-009 defines the safety SOP as the handbook, and any alignment is a human act (see humanActions), not planned here. Non-negotiable 'no journal, no clinical free text' kept. REQ-ENR-004 kept: nothing beyond `not_proceeding` is stored after a pre-consent handover. Method §5: legal bases (H3, H29) and the Q-29 option (H8) are not decided for the controller; the texts say 'the Q-29 decision', with option 1 only as the recommended default.",
+   "cluster": "c7-care-mdr-safety"
+  },
+  "31": {
+   "title": "TOTP as the only staff second factor; the Idura/BankID port deferred",
+   "disposition": "apply",
+   "why": "Approved under 'Approve all 77', with no direction note and no KI re-base effect. The plan already treats password plus mandatory TOTP as the staff MFA (REQ-SEC-004, REQ-SEC-011; plan §7.8 'TOTP fallback'). Dropping the optional BankID login adopts no new regulatory reading, so no register entry is needed (fields-strict F07 row 112: 'Mandatory TOTP meets MCFFS 4:17. Idura is deferred to the JF-01 care trigger'; 'none'). Whether KI's own rules require e-legitimation for staff is a KI question. It is routed to KI's authorised representative in the G0 pack (PU-02) with a recommended default.",
+   "definition": "Mandatory TOTP is the only staff second factor (otplib, last accepted step stored against replay, secrets under the KEK, two-person MFA reset), required before any participant-data route (REQ-SEC-004). TOTP enrolment (QR code and code entry) is built new, reusing only the otplib verify path. The Idura OIDC port (journalsystem src/lib/bankid/*, bankid-state-cookie.ts, bankid-login.ts) is deferred, and Idura is not listed as a sub-processor. The trigger is the JF-01 core answer 'care', or KI's authorised representative requiring e-legitimation for staff (for example under KI's Anvisningar om informationssäkerhet). On a trigger, the port (≈2–3 PD), the Idura contract and the sub-processor registration (T14) follow. KI's authorised representative confirms at G0 that password plus TOTP is acceptable; the recommended default is yes. The BankID-at-consent fallback of RDR-12 pt 6 (Q-10) is unchanged and would also need Idura registered first. WebAuthn stays 'optional later'. jose leaves the runtime-register list and the ADR library list, except for the deferred port.",
+   "ownerDecisions": "Applied under 'Approve all 77'. No OD applies. The trigger depends on the JF-01 opinion (H27; cut 1 is flagged) and on KI's information-security requirement (PU-02).",
+   "humanActions": "At G0, KI's authorised representative (with KI's information-security function) confirms that password plus TOTP is acceptable staff MFA, or requires e-legitimation (PU-02). Requiring it triggers the Idura port (≈2–3 PD), the Idura contract, the sub-processor registration and T14. PUA or Klara decides on reusing the journalsystem Idura tenant only if triggered (Q-24). The PI acknowledges the amended ADR (v1.6) at G0. No VER or approval field is touched.",
+   "archiveCheck": "No hold. The cut makes no change to storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. Login records stay in the same audit and session tables (RDR-18 pt 11 rows 4 and 23).",
+   "tripwireCheck": "T14: Idura is removed from the sub-processor list until triggered, so no sub-processor is added. T17: nothing from the never-port list is touched; BankID is simply not ported. T19: no function is added, and staff authentication is not an IPS function. T9: no participant text. MFA stays mandatory (REQ-SEC-004; MCFFS 2026:11 4 kap. 17 §). T12: audit is unchanged. RDR-12 pt 6 (consent fallback) is unchanged, so the identity-at-consent position (Q-10, H15) does not move. No decision is taken for KI: the staff-MFA question goes to KI's authorised representative in PU-02 with a recommended default.",
+   "cluster": "c2-ops-security"
+  },
+  "43": {
+   "title": "Retention map of about 11 types; data-driven gallring; J and L active",
+   "disposition": "apply-partly",
+   "why": "Approved; the direction column says 'J, L active', and the KI re-base note says 'cut 43 is applied with DHP rows, J and L staying KI decisions'. The coarse map and the data-driven retention.apply() change the retention map and the gallring routine. T13 names the retention map explicitly (CLAUDE.md archive rule; plan §13; OD-9), so that part is held for CHG-0001 and the 31-row table stays. The 'J and L' part changes no retention. It makes KI decide the SMS provider's copies (row 12, former J) before the first participant SMS, and the allocation-list import file (row 10, former L) before the import. RDR-18 row 12 and RDR-21 pt 8 already require that for J, but KA-02, the G0 pack and plan Q-17(b) still give G4, so this alignment is applied now. J and L are KI decisions, so D1 is not drafted as an entry (KI re-base note: D1 and D2 become KI decisions).",
+   "definition": "Held for CHG-0001: the retention map keeps about 11 coarse information types instead of 31, each on one row of KI's dokumenthanteringsplan v1.11 or 'pending KI', in db/retention-map.yaml with the every-table-mapped catalogue test, rendered as CSV only; the 31-row table of RDR-18 pt 11 stays as background evidence, not a maintained artefact. retention.apply() is driven by the map (type to tables, columns and a selector) on one overwrite path with erasure.apply() (cut 7, OD-4). During conduct it runs only for prospects who never join (row 5), for erasure, and for the KI-decided types that act during conduct (rows 12 and 10); every other type is handled once at G7 under KI's decommissioning route. Short notes go at RDR-18 pt 11 (intro), REQ-DAT-015, WP02-T11 and WP16-T06. Applied now (J and L): RDR-18 pt 11 row 10 says the list file is decided before the import (G5); KA-02, the G0 pack (§4.4 row Q-17 b and §7 row Q-17 (b)) and plan Q-17(b) give row 12 a G3 deadline (before the first participant SMS) and row 10 'before the import'; the G3 criteria require KI's decision on row 12 before the first participant SMS.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); OD-9 (archive check under KI); KI re-base note (applied with DHP rows; J and L are KI decisions); H34 unchanged (prospects decided before the first prospect).",
+   "humanActions": "KI's arkivansvarig answers CHG-0001 row 43 (with KA-01 and KA-02). KI decides row 12 before the first participant SMS (G3) and row 10 before the list import (G5).",
+   "archiveCheck": "Held part: every row of RDR-18 pt 11 (map granularity) and pt 7 (gallring execution), with KA-01 (mapping) and KA-02; not applied before CHG-0001 row 43 records KI's arkivansvarig's answer. Applied part: rows 12 and 10 only get the date by which KI decides; nothing is gallrad without a recorded KI decision, so no archive check is needed for it.",
+   "tripwireCheck": "T13 (retention map; gallring routine): hit by the coarse map and data-driven gallring, so held. The J/L alignment only asks KI earlier and deletes nothing, so T13 is not hit. T18: retention.apply stays the only destruction path, owned by retention_owner; no grant change. T19: none. No VER, approval or ATT FYLLA I field touched.",
+   "cluster": "c5-archive-records"
+  },
+  "46": {
+   "title": "Token-page WARC captures to PDF/A (reversed by D9)",
+   "disposition": "apply-partly",
+   "why": "The direction column reads 'Reversed (D9); OD-7 withdrawn': the cut (token-page captures replaced by the PDF/A export) is not made (the disposition 'apply-partly' covers only D9's small design addition and its entry, which are applied), and the stricter reading D9 keeps WARC 1.1 or WACZ 1.1.x captures of each release's participant pages. The KI re-base note says cut 46 rests on the strict format defaults pending KI and re-sources D9 to RA-FS 2009:1 and DHP rows. HEAD already keeps the captures (REQ-OPS-013, WP20-T06, RDR-18 pt 11 row 29 format). What remains is D9's record-header check and capture metadata, and the proposed entry that records the stricter reading (method §6; CLAUDE.md 'Regulatory questions…').",
+   "definition": "Keep REQ-OPS-013 as written: public pages at each published change and before the post-close redirect, and each release's participant pages on staging with synthetic tokens, captured as WARC 1.1 or WACZ 1.1.x (the strict default until KI confirms). Add: each capture records its URL, time, capture tool and version, release tag and SHA-256 in its warcinfo record and the CSV manifest (never JSON), and a CI check fails unless every WARC record header reads WARC/1.1 (wget writes WARC/1.0). Until KI's arkivansvarig accepts WACZ (KA-03), captures are delivered as uncompressed WARC 1.1 files, because a WACZ package is a ZIP container holding JSON index files (datapackage.json, pages.jsonl), which RDR-18 pt 8 (d) and (e) and the CLAUDE.md archive-format rule exclude until KI confirms. The basis is the stricter reading that the participant pages are the project's web pages under KI DHP 4.4 'Webbsidor: Bevaras', recorded as the proposed entry DBR-[D9] and cited back by REQ-OPS-013 and RDR-18 pt 11 row 29. Row 29 keeps 'token pages open' for KI to confirm through KA-01, which now names them. The playbook WP20 prompt and the system description (which named only the public pages) say the same. The cut itself (token pages as PDF/A instead of web captures) is not made.",
+   "ownerDecisions": "Decisions 1–4 (cut list approved; the after-direction column reverses this cut); OD-7 withdrawn; archive formats point at KI (strict until KI confirms).",
+   "humanActions": "Owner: adopt DBR-[D9] ('Adopts: DBR-nnn' in progress.md) before merge into main. KI's arkivansvarig: confirm DBR-[D9] through KA-01 before the archive delivery at G7, and state through KA-03 the web-archive format, including whether WACZ (a ZIP container with JSON index files) is accepted.",
+   "archiveCheck": "No change to storage, routine, retention or export kind: the captures and row 29 are already in the plan. The format stays within the strict default list (WARC 1.1 chosen within 'WARC 1.1 or WACZ 1.1.x' until KI accepts WACZ, as pt 8 (d) and (e) already require), so no archive check is needed. KI's arkivansvarig confirms DBR-[D9] through KA-01 (row 29) and states formats, WACZ included, through KA-03.",
+   "tripwireCheck": "T13: not hit (the plan already captures these pages; record set and retention unchanged; the header check and WARC-first delivery enforce the existing strict list, RDR-18 pt 8 (d), (e)). Archive-format non-negotiable (CLAUDE.md: no JSON or Markdown in archive exports until KI confirms): the drafted CI check would have accepted a WACZ package, which holds JSON index files; corrected so that WACZ waits for KI (KA-03) and the capture metadata are never JSON. T14: the capture tool runs in CI and on staging, not on participant pages, so it adds no third-party script there. T16: staging only, synthetic tokens. T19: no new function. Others not touched; no VER or approval field touched.",
+   "cluster": "c5-archive-records"
+  },
+  "52": {
+   "title": "Per-dispatch HMAC key on whendelivered replaced by a path reference bound to the provider id",
+   "disposition": "apply",
+   "why": "Approved in the cut list. Simplify, no entry (fields-strict F08). Binding the body id to the stored provider id authenticates the callback without a key. Carrying the reference as a path segment avoids the query-parameter question. Not archive-held.",
+   "definition": "Delivery reports are authenticated by the IP allowlist (ELKS_TRUSTED_IPS, tested) plus a random per-dispatch outbox reference (UUID) in the `whendelivered` path. A report is accepted only if the body `id` equals the stored provider_message_id. For an `uncertain` row, the reported id and status are recorded; this is how cut 24 resolves timed-out sends. Inbound callbacks are authenticated by the IP allowlist plus a static secret path segment, and rejected if `to` is not the study number. Both handlers return an empty 200 (never an inline reply), compare in constant time and keep paths out of logs (REQ-PRV-006). The whendelivered HMAC key leaves the key-custody table and both services' secret sets. The WP03 Human checks of query parameters and HTTP Basic go. The first staging delivery report and inbound message prove the paths. Letter A question 4 a asks about the path instead of query parameters.",
+   "ownerDecisions": "Decisions 1–4 (2026-12-11): \"Cut list: Approve all 77\" and \"Method: Adopt v0.2 as written\". Method v0.4 adopted (owner direction \"method v0.3 and v0.4\"). OD-11 (roles only): new text names roles.",
+   "humanActions": "The sender of letter A uses the revised question 4 a. No controller decision is needed.",
+   "archiveCheck": "Not held. Removing a callback key changes no storage, retention, records routine, archive format, export kind, gallring, huvudman or operating arrangement. Key material falls under RDR-18 pt 11 row 27 and is never delivered.",
+   "tripwireCheck": "T14: no new sub-processor. T18: no grant change, and web-participant holds fewer secrets. T3 and RDR-04: the empty 200 with no inline reply keeps every outbound SMS in the outbox, so no tier-A exception is added. Security: forging a report needs a 46elks source IP, the secret path reference and a matching message id. Pass.",
+   "cluster": "c3-sms-scheduling"
+  },
+  "62": {
+   "title": "Supply-chain extras dropped (transitive ceiling, automated Node support-matrix check); DPA annex checklist and supply-chain table (A15)",
+   "disposition": "apply",
+   "why": "Approved under 'Approve all 77'. The direction column reads 'A15 table': the CI extras give way to the DPA annex checklist and supply-chain table of A15, which serve KI's own Q-27 (a) assessment. A15 is a robust contract proposal that KI decides at the DPA signature (report §(i) item 36), drafted as proposed. The CI changes are engineering choices with no regulatory reading. There is no archive subject.",
+   "definition": "Kept: the blocking `pnpm audit` at high, minimumReleaseAge, allowBuilds, Renovate (no automatic merge of majors), the direct-dependency budget test, digest-pinned base images, SBOM plus Trivy, and signed tags. Dropped: the transitive package-count ceiling test and the automated CI check of each framework's Node support matrix (WP01-T08). Instead, the runtime register (WP01-T06) carries one row per framework with its supported Node range, checked at G4, the only runtime major-upgrade window. The lockfile-diff review stays as a PR-template checkbox on every PR that changes `pnpm-lock.yaml`. A15: the DPA annex (WP19-T05) carries a checklist that takes every requirement and allmänt råd of MCFFS 2026:11 4 kap. 1–4 §§ as annex content, with flow-down to sub-processors and an audit clause. It also carries a supply-chain table of every supplier and software source (hosting, backup storage, 46elks, the external monitor, the alert relay, the npm registry, container base images, OS package and signature mirrors), giving role, data, location, certification under MCFFS 2026:11 4 kap. 3 §, sub-suppliers, fallback and incident contact. KI signs its own Q-27 (a) assessment on this basis (G0 criterion 17).",
+   "ownerDecisions": "Applied under 'Approve all 77'. H32 stays KI's decision: KI signs its own supply-chain assessment on A15's checklist and table, and sets the DPA figure.",
+   "humanActions": "KI's authorised representative signs KI's own Q-27 (a) supply-chain assessment on the table before the providers are chosen (G0 criterion 17; H32) and decides the annex at the DPA signature. The owner adopts DBR-[A15], and KI's authorised representative confirms it before the DPA signature. Reviewers tick the lockfile-diff checkbox on PRs. (Klara's own statement under cybersäkerhetslagen, KP-07, is not part of this cut; fields-strict F07 row 103 and F10 row 114 treat it under the G0-core cut.)",
+   "archiveCheck": "No hold. The cut makes no change to storage, records routines, retention, format, export kinds, gallring, the huvudman or the operating arrangement. The DPA annex is an existing record (RDR-18 pt 11 row 28, 'Personuppgiftsbiträdesavtal - PUB, Bevaras').",
+   "tripwireCheck": "No tripwire is touched. The supply-chain baseline that guards BL-01 and BL-02 stays: the blocking audit, minimumReleaseAge, allowBuilds, the dependency budget and the deny-list (including AI packages, T6). T14: no new sub-processor, because the table only lists existing ones. T19: no function change. A15 is contract text decided by KI.",
+   "cluster": "c2-ops-security"
+  },
+  "66": {
+   "title": "Minor status computed at read time",
+   "disposition": "apply",
+   "why": "Approved; no entry is needed (simplify, basis none in F01). HEAD has a daily worker job that decrypts every date of birth (RDR-13 pt 6, REQ-CON-009, §7.2, §10.2, WP08-T05). No logic branches on minor status after consent, and F04 fixed where the marker shows. This location set also carries the F4 back-citation for cut 26 (REQ-CON-009) and the shared turning-18 sentence.",
+   "definition": "There is no worker job and no stored minor flag. Web-staff computes \"under 18 today\" on read, from the encrypted date of birth with the injected Europe/Stockholm clock. It shows an \"under 18\" marker on the participant page, the review-item detail and the feedback-composer header, never in the queue list. The worker does not read the date of birth for this, and journalsystem scripts/recompute-isminor.ts is not used. Turning 18 triggers nothing (F4). Test, named in WP08-T05: the marker shows on all three views for a 17-year-old and is gone from the day they turn 18 (Europe/Stockholm). The 16/18/26 boundary tests stay.",
+   "ownerDecisions": "Decisions 1–4 (cut approved). No other OD.",
+   "humanActions": "none",
+   "archiveCheck": "No: no stored data change; a derived flag is no longer computed and stored by a job.",
+   "tripwireCheck": "T1/T2/T4: the marker derives from the date of birth, not from responses, and is staff-only, so not hit. T18: worker access narrows (no date-of-birth decryption for this). T19: no new function; it replaces a worker job. One decryption path is removed.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "71": {
+   "title": "REDCap letters B and C cut",
+   "disposition": "apply-partly",
+   "why": "Approved (decisions 1–4). The KI re-base note says 'cut 71 (letter C) is moot by default': letter C is already not sent by default ('Skickas inte som standard; PI avgör (Q-28)'), so its overview row stays as it is. Letter B is still planned at HEAD ('Nu; svar behövs senast G4'; 'B skickas'), so the cut is applied to B. The REDCap hybrid (A4) is rejected in the ADR, and the letters were option value only (Q-28) and block nothing. Q-28 is closed by the PI, with the owner drafting (report §(l) intro; G0 pack §7 'Ägaren formulerar; PI skickar'), and the PI is asked to confirm 'REDCap-breven skickas inte' in the PI question sheet (item 18, after review finding N-23). So the owner's approval sets the default (not sent), and the PI keeps the decision, as letter C already reads. No controller decision and no archive subject is involved.",
+   "definition": "Letters B (KI REDCap) and C (Region Stockholm/Karolinska REDCap) are not sent by default; the PI decides (Q-28; PI question sheet item 18). Their texts stay in the letters file as drafts. REDCap matters mainly if KI requires KI hosting or a mandated platform at G0 (PU-02; the ADR's G0 trigger). Q-28 asks KTA now (letter D) and keeps the REDCap questions with the not-sent default. Locations: letters file (status note, overview row B, paragraph after the table, section B note, section C note, B.3), plan §15 Q-28, G0 pack ÄG-07 (Vad, Standardantagande) and §7 Q-28, and the ADR options row A4. Letter C's overview row is unchanged (already 'Skickas inte som standard; PI avgör'). Fields K-01, K-09 and K-10 are left unchanged. The PI question sheet's 'KTA-frågan ingår i Q-11' is not applied: moving the KTA question is not part of cut 71.",
+   "ownerDecisions": "Decisions 1–4 (cut approved); ADR 2026-12-10 (A4 rejected); Q-28 answered by the PI with the owner drafting (G0 pack §7: 'Ägaren formulerar; PI skickar'; report §(l) intro).",
+   "humanActions": "PI: decides Q-28, the recommended default being that letters B and C are not sent (PI question sheet item 18); the owner drafts letter D (KTA) as before. The owner revisits if KI mandates a platform at G0 (PU-02).",
+   "archiveCheck": "No archive subject: correspondence drafts only; the texts are kept.",
+   "tripwireCheck": "No tripwire touched: no participant text, no data flow, no sub-processor added (T14 not hit; one possible contact removed). No ATT FYLLA I field filled (K-01 in the overview row is kept as it is).",
+   "cluster": "c5-archive-records"
+  },
+  "74": {
+   "title": "Legal-reference columns and the art13_notice table",
+   "disposition": "apply",
+   "why": "Approved; basis none (simplify; F01, F02). At HEAD, `study.controller` still carries gdpr_task_basis, reglemente_ref (Region-only, moot under KI) and art26_ref, with a per-controller test, and `identity.art13_notice` is a separate table. The provision itself stays KI's to state (Q-02); only where the plan stores it changes. The plan already names both bases in the notices (RDR-12 pt 1, Q-02, JF-06), so the cut does not newly rely on B21.",
+   "definition": "Keep the rule that research consent is never the GDPR basis, and its consent-wording test. Replace the `study.controller` legal-reference columns (gdpr_task_basis, reglemente_ref, art26_ref) and their test with one controller record per sub-study in the release configuration. The record holds the controller's name and role and the display texts of both bases (the ethics approval and KI's Art. 6(3) provision, högskolelagen 1 kap. 2 § första stycket 2), for the notices and the archive metadata. The provisions themselves are kept in KI's Art. 30 record (registeranmälan) and the DPIA. Art. 26 text is added only if an arrangement exists, and a reglemente reference only for a Region controller. Drop the separate `identity.art13_notice` table: the notice version, time and staff member become columns on the prospect row (first-recording notice) and on `consent.oral_information` (full notice), mapped as one column group to RDR-18 pt 11 row 5 (\"Art. 13 notice log\").",
+   "ownerDecisions": "Decisions 1–4 (cut approved). Owner direction 2026-12-11: KI is forskningshuvudman, so the Region reglemente reference is moot. No OD is needed.",
+   "humanActions": "none (KI's authorised representative still supplies the Art. 6(3) provision text under Q-02, as already planned)",
+   "archiveCheck": "No: the controller record stays study configuration (RDR-18 pt 11 row 1), and the notice data are the same information type, held as columns mapped to row 5; no retention, format, export kind or records-routine change.",
+   "tripwireCheck": "T13 not hit: the notice columns keep RDR-18 pt 11 row 5 as one column group (REQ-DAT-015 allows column groups), so no retention row, frist or format changes. T19: none. RC-17's rule (consent is never the GDPR basis) is unchanged. The Art. 6(3) provision stays KI's to state (Q-02) and is not decided here.",
+   "cluster": "c4-dataprotection-consent"
+  },
+  "75": {
+   "title": "Staff-web scope, statement re-dating and monitor role, as redefined by the direction column",
+   "disposition": "apply",
+   "why": "The owner approved this cut in decisions 1–4 (\"Approve all 77\"), with the binding direction column of report §(f) row 75: \"Staff web by owner choice (A26); re-dating (A30); H25\".\n\nRun 1 proposed the opposite on two points: the staff web outside DOS-lagen, and re-dating only on template or route changes. The direction reverses both:\n- the owner chose A26 under OD-12 (decision 13: \"A26: the staff web meets DOS-lagen\");\n- A30 is the stricter reading of MDFFS 6 §; all five criteria hold, at about 0.5 PD.\n\nThe monitor role is deferred until a monitoring plan names one (F09 strict: building a read-only monitor role now is \"Not adopted\"). Whether KI's routines need GCP or a monitor is the PI's decision H25 at G0, with default no. The plan routes that question to the PI through the G0 roles memo and does not decide it.\n\nThe cut is not moot under KI and touches no archive subject. HEAD has the staff web outside WP17, a single undated statement, and a `monitor` role in the capability matrix.",
+   "definition": "(a) Staff web (DBR-[A26], a robust design chosen by the owner). REQ-ACC-001 and WP17 cover the staff web:\n- staff routes × role are in the axe CI job and in the own-review sample (cut 28);\n- one desktop screen reader is used for the staff routes;\n- paste and password managers are allowed in the staff login and TOTP fields (WCAG 3.3.8);\n- a second accessibility statement covers the staff web, readable without login on the staff host.\n\n(b) Re-dating (DBR-[A30], stricter reading). Each statement carries two dates, stamped by the build from the release record:\n- \"senast uppdaterad\": the review at each production deployment (the blocking axe run plus a manual check of the pages that a CI diff of rendered output flags);\n- \"bedömning utförd\": the last full own review (G3, the rct-1.0 OQ, then yearly; DBR-[A29]).\nThe freeze guard exempts only the two date fields; any other statement change after a freeze goes through T9. Each re-dated statement is a published change that REQ-OPS-013 captures as written. The statements use Digg's template or KI's, and link to KI's existing feedback function; no form is built on the study hosts.\n\n(c) Monitor. The `monitor` role is removed from the planned capability matrix (REQ-STU-003, WP06-T02, the playbook role list). It is added later, only if a monitoring plan names a monitor, by a Kritisk CHG with one matrix row and one test row. Before the roles memo is signed at G0, the PI answers whether KI's routines require GCP (ICH E6(R3)) or a monitor for this non-drug behavioural study (H25; recommended default: no). The answer is recorded in G0 pack FH-08 and roles memo P-22. This line also replaces the W-26 GCP question (cut 5) and serves WP18-T01 (cut 32).",
+   "ownerDecisions": "- Decisions 1–4: \"Approve all 77\"; the method adopted, v0.4 re-adopted.\n- Decision 13 (OD-12): A26 chosen (\"the staff web meets DOS-lagen\"). Run 1's \"staff web outside the act\" part is reversed and built. OD-12 chooses what is built and adopts no entry, so DBR-[A26] still needs an \"Adopts:\" clause.\n- A30 needs no owner decision beyond the adopted method.\n- H25 (PI at G0, GCP and monitor; default \"not applied; role unassigned\") is a forskningshuvudman decision, not an entry.\n- OD-11: the monitor question names roles only, and P-22 stays an [ATT FYLLA I] field.",
+   "humanActions": "- PI: before the roles memo is signed at G0, answer whether KI's routines require GCP (ICH E6(R3)) or a monitor for this study (H25; recommended default: no). The answer goes in G0 pack FH-08, roles memo P-22 and PI sheet item 16. If yes, a monitoring plan names the monitor, and a Kritisk CHG adds the role before G3.\n- KI's authorised representative: publish both statements by G3 (G0 pack §4.4, Q-15 row).\n- KI's authorised representative: confirm DBR-[A26] and DBR-[A30] before G3. REQ-ACC-001 and REQ-ACC-002 cite them.\n- Owner: adopt DBR-[A26] and DBR-[A30] for dev and CI with an \"Adopts:\" clause in progress.md. OD-12 chose A26's design but adopted no entry.\n- A human runs the desktop screen-reader and real-device checks.",
+   "archiveCheck": "Not held.\n- Re-dating: each re-dated statement is a published change that REQ-OPS-013 already requires to be captured. The capture routine, archive format, export kinds and retention are unchanged (RDR-18 pt 11 row 29).\n- Staff-web statement: an accessibility statement, an item REQ-OPS-013 already lists, under the same row 29 (KI DHP 4.4 \"Webbsidor: Bevaras\"), so there is no new record type. The WP20-T06 CHG lists it among the captured pages.\n- Monitor role: no records or storage effect.\n- No storage, retention, gallring, huvudman or operating-arrangement change.",
+   "tripwireCheck": "- T11: the monitor role is not built now. Adding it later is a new reader role and needs a Kritisk CHG (access control) that records the T11 check.\n- T9: only the statements' two date fields are exempt from the freeze guard. Any other statement change after a freeze, and any participant-facing wording, still goes through T9.\n- T19: the staff-web statement is a static information page and the staff web is the existing function F-02, so there is no new IPS §3 row and no change to purpose, claims, target group or content.\n- T12, T14 and T18: none.\n- T16: reviews run on staging with synthetic data.\n- Non-negotiables: none touched.\n- No edit to gates.json, rdr-01-status.json, CLAUDE.md or evidence/. P-22 stays an unfilled [ATT FYLLA I] field. No VER, approval or signature field is filled.\n- Class Normal for the plan edits.",
+   "cluster": "c8-access-recruitment"
+  },
+  "77": {
+   "title": "Journal-module contingency cut from RDR-11",
+   "disposition": "apply",
+   "why": "Approved (decision 4, \"Approve all 77\"); the KI re-base strengthens it (KI is not a care provider; any care need goes to a regular care provider). The journal-module branch contradicts CLAUDE.md 'No journal' and tripwire T8, and every candidate vårdgivare already runs a PDL journal; the F04 table marks it 'cut' with no entry, and re-adding a module would be an owner decision. Where the opinion might place care in KI's own activity (JF-01 e), the journal location stays KI's decision, outside the study system, so nothing is decided for the controller.",
+   "definition": "RDR-11 'Revisit when' no longer offers a choice between the vårdgivare's journal and enabling a journal module with spärr, aktivt val and break-glass (BL-28). If the journal-duty answer is 'care', the care is documented in a patient journal outside the study system: the vårdgivare's own existing journal (written there directly or copied from the study system's feedback record), or, if the opinion places care in KI's own activity, where KI decides outside the study system. The study system gets no journal module, and adding one would be an owner decision under 'No journal' (T8). RDR-11's title becomes 'no journal module' (heading and index), and the JF-01 'why it matters' bullets 2 and 3 follow.",
+   "ownerDecisions": "Cut list approved (decision 4). Re-adding a module would be an owner decision touching the 'No journal' non-negotiable.",
+   "humanActions": "None now. If JF-01 finds care in KI's own activity, KI decides where that journal is kept, outside the study system.",
+   "archiveCheck": "Not held: removes a contingency that was never built; no record type, storage, retention or routine changes in the study system.",
+   "tripwireCheck": "T8 and the 'No journal' non-negotiable: strengthened (the only path to a journal module is removed). T19: no function change. Method §5: where a KI journal would be kept, if the opinion finds care in KI's activity, stays KI's decision. RDR-11 stays blocked on the JF-01 core opinion and needs the controller signatory by G3, as before.",
+   "cluster": "c7-care-mdr-safety"
+  }
+ }
+}

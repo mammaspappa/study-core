@@ -1,0 +1,149 @@
+[
+  {
+    "file": "docs/traceability-matrix.md",
+    "oldText": "and rules 4, 7 and 8 hold.",
+    "newText": "and rules 4, 7(a) and 8 hold.",
+    "findingId": "R-CODE-02",
+    "note": "Rule 7(b) is a CI failure, not a condition of the derived status (cut 12; deriveReqStatus)."
+  },
+  {
+    "file": "docs/traceability-matrix.md",
+    "oldText": "The guard set is the files under `tests/docs/` and the test files that WP00 rows name.",
+    "newText": "The guard set is the files under `tests/docs/` and the test files that WP00 rows name. The files checked are the `*.test.ts`, `*.test.tsx`, `*.spec.ts` and `*.sql` files under `tests/` and `db/tests/`, except the helpers in `tests/lib/`.",
+    "findingId": "R-CODE-03",
+    "note": "Cut 12 definition names the scanned files; listTestFiles implements it."
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "(enforced by matrix rule 7(b) on derived evidence, OD-1)",
+    "newText": "(enforced by matrix rule 7(b) while `rdr-01-status.json` is not a not-MDSW position, OD-1)",
+    "findingId": "R-CODE-04",
+    "note": "Cut 12 definition of rule 7(b)."
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "lists it under `carried` with the later gate, the PI's reason and the date",
+    "newText": "lists it under `carried` with the later gate, the PI's reason and the date (`criterion`: the gate and its criterion number, such as `G0-13a`; `to`; `reason`; `date`: YYYY-MM-DD)",
+    "findingId": "R-CODE-05",
+    "note": "checkCarriedCriteria refuses any other criterion or date format (cut 17). Verifier: date format added."
+  },
+  {
+    "file": "docs/progress.md",
+    "oldText": "✅ done (REQ-INT-008/REQ-MDR-005 stay in-progress until RDR-06 is approved)",
+    "newText": "✅ done (REQ-INT-008 and REQ-MDR-005 derive to in-progress while an RDR, a design-basis entry or rdr-01-status holds them; `pnpm trace:report` lists the holds)",
+    "findingId": "R-CODE-06",
+    "note": "Cut 12: REQ-MDR-005 is also held by DBR-025 and REQ-INT-008 by rdr-01-status (rule 7(a))."
+  },
+  {
+    "file": "docs/progress.md",
+    "oldText": "Every guard is proven by a broken fixture that must fail. 84 tests pass locally on Node 26.15.0.",
+    "newText": "Every guard is proven by a broken fixture that must fail. The whole suite (`pnpm test`) passes locally on Node 26.15.0.",
+    "findingId": "R-CODE-07",
+    "note": "84 was stale at HEAD (133 tests) and the change set changes the count again."
+  },
+  {
+    "file": "tests/lib/trace.ts",
+    "oldText": " * Matrix rules 1, 5, 7(b) and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2–4, 7(a) and 8 feed deriveReqStatus (OD-1).",
+    "newText": " * Matrix rules 1, 5, 7(b), the existence check of rule 4 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and 8 feed deriveReqStatus (OD-1).",
+    "findingId": "R-CODE-08",
+    "note": "checkMatrix still reports 'cites unknown RDR-nn'."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "    expect(checkCarriedCriteria(g, pack)).toHaveLength(6);\n",
+    "newText": "    expect(checkCarriedCriteria(g, pack)).toEqual([\n      'G0: carries G0-1, which is not flagged \"Lag: nej\" (DBR-011)',\n      'G0: carries G0-99, which is not flagged \"Lag: nej\" (DBR-011)',\n      'G0: carried G0-10 must move to a later gate, not \"G0\"',\n      \"G0: carried G0-10 has no reason\",\n      \"G0: carried G0-10 has no date\",\n      \"G2: carries G2-1, but only G0's criteria are flagged (DBR-011)\",\n    ]);\n    expect(checkCarriedCriteria({ passed: [] }, pack.replace(\"| 10 | Klaras besked | x | y | z | nej |\", \"| 10 | Klaras besked | x | y | z |  |\"))).toEqual([\n      'G0 pack §3 G0-10: Lag cell \"\" is neither ja nor nej',\n    ]);\n",
+    "findingId": "R-CODE-09",
+    "note": "Cut 17: the guard requires every G0 row to be flagged; the fixture now proves that branch and each refusal by message."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "  it(\"REQ-DOC-001 REQ-GOV-007: rule 7(b) — a study-feature test carrying an ENR ID (primary WP not WP00) fails CI while rdr-01-status is none; the same ID in tests/docs/ or in a file a WP00 row names does not\", () => {\n    const files: Record<string, string> = {\n      \"tests/study/enr.test.ts\": 'it(\"REQ-ENR-001: x\", () => {})',",
+    "newText": "  it(\"REQ-DOC-001 REQ-GOV-007: rule 7(b) — a study-feature test carrying an ENR ID (primary WP not WP00) fails CI while rdr-01-status is none or MDSW; the same ID in tests/docs/ or in a file a WP00 row names does not, nor does the ID of an RDR-01-area REQ whose primary WP is WP00\", () => {\n    const files: Record<string, string> = {\n      \"tests/study/enr.test.ts\": 'it(\"REQ-ENR-001 REQ-INT-008: x\", () => {})',",
+    "findingId": "R-CODE-10",
+    "note": "Cut 12 rule 7(b): 'whose primary WP is not WP00'; the fixture had no WP00-primary RDR-01-area row and no MDSW case."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "      \"### WP00 — G\\n\\n- **Traces:** Implements: REQ-MDR-001. Contributes to: none.\\n\\n\" +",
+    "newText": "      \"### WP00 — G\\n\\n- **Traces:** Implements: REQ-MDR-001; REQ-INT-008. Contributes to: none.\\n\\n\" +",
+    "findingId": "R-CODE-10",
+    "note": "WP00 traces the new fixture row."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "      row(\"REQ-ENR-001\", \"SRC-APP-01\", \"RDR-02\", \"WP08\", \"T:tests/study/enr.test.ts\", \"—\"),\n    ].join(\"\\n\");\n    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f, testFiles: Object.keys(files) };",
+    "newText": "      row(\"REQ-ENR-001\", \"SRC-APP-01\", \"RDR-02\", \"WP08\", \"T:tests/study/enr.test.ts\", \"—\"),\n      row(\"REQ-INT-008\", \"RC-01\", \"—\", \"WP00\", \"T:tests/docs/terminology-lint.test.ts\", \"—\"),\n    ].join(\"\\n\");\n    const base = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f, testFiles: Object.keys(files) };",
+    "findingId": "R-CODE-10",
+    "note": "A WP00-primary INT row whose ID is in a study test is not flagged."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "    ]);\n    expect(checkMatrix({ ...base, rdr01Status: \"preliminary-not-MDSW\" })).toEqual([]);\n  });\n",
+    "newText": "    ]);\n    expect(checkMatrix({ ...base, rdr01Status: \"MDSW\" })).toEqual([\n      'REQ-ENR-001: a study-feature test (tests/study/enr.test.ts) carries the ID while rdr-01-status is \"MDSW\" (RDR-01 stop condition; G1)',\n    ]);\n    expect(checkMatrix({ ...base, rdr01Status: \"preliminary-not-MDSW\" })).toEqual([]);\n  });\n",
+    "findingId": "R-CODE-10",
+    "note": "MDSW case of rule 7(b)."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "    expect(RDR01_NOT_MDSW.has(rdr01Status) ? [] : held.map((r) => r.id)).toEqual([]);\n",
+    "newText": "    expect(RDR01_NOT_MDSW.has(rdr01Status) ? [] : held.map((r) => r.id)).toEqual([]);\n    // Rule 7(b) scans the study tests and never the helpers in tests/lib/.\n    expect(real.testFiles).toContain(\"tests/study/boundary-invariants.test.ts\");\n    expect(real.testFiles.filter((f) => f.startsWith(\"tests/lib/\") || !/\\.(?:test\\.tsx?|spec\\.ts|sql)$/.test(f))).toEqual([]);\n",
+    "findingId": "R-CODE-11",
+    "note": "Without this, an empty test-file list would make the real rule 7(b) check pass vacuously."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "import { checkReqDbrGate, dbrHolds } from \"../lib/basis.ts\";\n",
+    "newText": "import { checkReqDbrGate, dbrHolds } from \"../lib/basis.ts\";\nimport { traceReport } from \"../lib/trace-report.ts\";\n",
+    "findingId": "R-CODE-12",
+    "note": "Smoke test for pnpm trace:report."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "  it('REQ-DOC-001 REQ-DOC-010: every live REQ row\\'s Status cell is \"—\"",
+    "newText": "  it(\"REQ-DOC-001: pnpm trace:report prints every REQ row with its WP and derived status, headed by the commit\", () => {\n    const out = traceReport();\n    const derived = deriveAllReqStatuses(real);\n    const rows = parseReqRows(matrix);\n    expect(rows.filter((r) => !out.includes(`| ${r.id} | ${r.wp} | ${derived.get(r.id)?.status} |`)).map((r) => r.id)).toEqual([]);\n    expect(out).toMatch(/^Commit: \\S+ \\(commit date /m);\n  });\n\n  it('REQ-DOC-001 REQ-DOC-010: every live REQ row\\'s Status cell is \"—\"",
+    "findingId": "R-CODE-12",
+    "note": "REQ-DOC-001 says trace:report prints the derived statuses; nothing exercised the script, so a broken report would surface only at a gate."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "    expect(deriveReqStatus(proven!, ctx)).toEqual({ status: \"in-progress\", holds: ['RDR-01 is \"proposed\"'] });\n",
+    "newText": "    expect(deriveReqStatus(proven!, ctx)).toEqual({ status: \"in-progress\", holds: ['RDR-01 is \"proposed\"'] });\n    // Rule 2: every T: test file a row names must exist and prove the ID; one proving file is not enough.\n    const [oneMissing, oneUnproven] = parseReqRows(\n      [row(\"REQ-AAA-001\", \"RC-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts; T:tests/missing.test.ts\", \"—\"), row(\"REQ-AAA-001\", \"RC-01\", \"RDR-02\", \"WP01\", \"T:tests/x.test.ts; T:tests/y.test.ts\", \"—\")].join(\"\\n\"),\n    );\n    expect(deriveReqStatus(oneMissing!, ctx)).toEqual({ status: \"in-progress\", holds: [] });\n    expect(deriveReqStatus(oneUnproven!, ctx)).toEqual({ status: \"in-progress\", holds: [] });\n",
+    "findingId": "R-CODE-13",
+    "note": "Cut 12 'implemented: every named T: test file exists and proves the ID'; removing that condition from deriveReqStatus failed no test."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…005. Contributes to: none.\\n\";",
+    "newText": "    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…006. Contributes to: none.\\n\";",
+    "findingId": "R-CODE-13",
+    "note": "Trace the new fixture row."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "      row(\"REQ-AAA-005\", \"RC-01\", \"—\", \"WP01\", \"T:CI audit job\", \"—\"),\n",
+    "newText": "      row(\"REQ-AAA-005\", \"RC-01\", \"—\", \"WP01\", \"T:CI audit job\", \"—\"),\n      row(\"REQ-AAA-006\", \"RC-01\", \"—\", \"WP01\", \"T:CI audit job; I:docs/present.md\", \"—\"),\n",
+    "findingId": "R-CODE-13",
+    "note": "A T: entry naming no test file neither counts nor blocks: rule 8 applies."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "      \"REQ-AAA-005 planned\", // a T: entry that names no test file is not evidence\n",
+    "newText": "      \"REQ-AAA-005 planned\", // a T: entry that names no test file is not evidence\n      \"REQ-AAA-006 implemented\", // ... and the row is judged by rule 8\n",
+    "findingId": "R-CODE-13",
+    "note": "Removing the test-file filter in deriveReqStatus failed no test before."
+  },
+  {
+    "file": "tests/docs/study-traceability.test.ts",
+    "oldText": "  it(\"REQ-DOC-005: refuses a law-based or unflagged criterion, a backward carry, a missing reason or date, and another gate's criterion (fixture)\", () => {",
+    "newText": "  it(\"REQ-DOC-005: refuses a law-based or unflagged criterion, a backward carry, a missing reason or date, and another gate's criterion, and flags a G0 row with no Lag flag (fixture)\", () => {",
+    "findingId": "R-CODE-09",
+    "note": "Title states the added assertion."
+  },
+  {
+    "file": "tests/lib/trace-report.ts",
+    "oldText": "`Test files scanned for matrix rule 7(b): ${input.testFiles?.length ?? 0}`,",
+    "newText": "`Test files for matrix rule 7(b): ${input.testFiles?.length ?? 0} (tests/docs/ and the files WP00 rows name are exempt)`,",
+    "findingId": "V-RCODE-01",
+    "note": "Verifier (missed finding): the count is the candidate list; files in the WP00 guard set are not checked, so 'scanned' overstated what rule 7(b) checks (cut 12)."
+  }
+]

@@ -1,0 +1,616 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- **Simulation:** an injectable clock plus a staging time-travel run of the full 12-month journey for at least 160 synthetic participants across all DST dates 2027–2029.",
+  "newText": "- **Simulation:** an injectable clock plus a time-travel simulation of the full 12-month journey for at least 160 synthetic participants across all DST dates 2027–2029, run in CI inside the built worker image on every release tag (REQ-SCH-015).",
+  "cuts": [
+   33
+  ],
+  "note": "loc 0: §12 Simulation bullet; time-travel run as a CI simulation in the built image"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- **Qualification:**\n  - OQ on staging before G3 and G5, including the randomisation OQ;\n  - the pilot serves as performance qualification of the production configuration for pilot paths only; RCT-only paths are qualified by the staging OQ, the time-travel run and the G5 staging walkthrough (WP18-T08);",
+  "newText": "- **Qualification** (risk-based validation plan of five pages or fewer, WP18-T01; no per-journey IQ/OQ/PQ protocols):\n  - one OQ/UAT step per trial-critical function, with the CI suites as evidence, and the randomisation OQ (REQ-RND-005);\n  - a pilot UAT before G3 and an RCT UAT on staging before G5, each walked by the research coordinator and a study clinician; the RCT UAT (WP18-T08) is also the staging OQ of the RCT-only paths, alongside the time-travel run; the pilot serves as evidence for the pilot paths only;",
+  "cuts": [
+   32
+  ],
+  "note": "loc 1: §12 Qualification, first two sub-bullets; \"the RCT UAT is also the staging OQ ... and WP18-T08\" smoothed to \"the RCT UAT (WP18-T08) is also the staging OQ ...\" (cut 32 definition item 4)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "  - external pen test and load test before G5.",
+  "newText": "  - one external pen test before G3 and an internal delta review before G5; monthly automated security re-tests from G3 to G7 with a granskning at G6 (REQ-SEC-010); the load steps run inside the WP18-T02 soak test before G5 (REQ-OPS-007).",
+  "cuts": [
+   15,
+   59
+  ],
+  "note": "loc 2: §12 Qualification, last sub-bullet; carries cut 59 wording"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Change classes are Standard, Normal, Kritisk and Kritisk-Studie (`claude-code-playbook.md` §4).",
+  "newText": "Change classes are Standard, Normal, Kritisk and Kritisk-Studie (`claude-code-playbook.md` §4).\n\n**Plan baseline (design simplification cut 18).** Before G0 the owner sets an annotated git tag, `plan-baseline-g0`, on the commit the G0 snapshot reviews, and the G0 snapshot cites the tag and its commit. After the tag the plan set gets no further whole-plan review rounds: each change is a PR with its change class and IDs, so the git history records it; a change to an RDR is also recorded in the RDR document's history, and a CHG is written where this section requires one; adversarial reviews run per Kritisk or Kritisk-Studie PR (`claude-code-playbook.md` §6).",
+  "cuts": [
+   18
+  ],
+  "note": "loc 3: §13 plan-baseline paragraph after the intro sentence; \"playbook §6\" written as `claude-code-playbook.md` §6 to match the intro sentence"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Proposed policy, for the PI to confirm: safety and crisis text → all pending rows; instruments and items → new participants only; timing → new allocations only, unless the CHG says otherwise.",
+  "newText": "WP09-T08 is built only when an approved Kritisk-Studie CHG needs it, and the PI and the owner record a build or no-build decision for rct-1.0 at G4. Until then a new release applies to new activations only. Crisis numbers reach every page through the crisis block, which is versioned apart from the release (REQ-INT-012). Any other safety-text change for active participants goes as a `study_admin` message, one clinician click per participant, never batched. Proposed policy once T08 is built, for the PI to confirm: other safety text → all pending rows; instruments and items → new participants only; timing → new allocations only, unless the CHG says otherwise.",
+  "cuts": [
+   25
+  ],
+  "note": "loc 4: §13 applying an amendment; T08 deferred to a G4 decision; `study_admin` backticked as elsewhere in the plan"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(a full OQ and time-travel re-run on staging)",
+  "newText": "(a full OQ on staging and a time-travel re-run in CI on the new image)",
+  "cuts": [
+   33
+  ],
+  "note": "loc 5: §13 emergency security change; time-travel re-run in CI"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- **Release notes** are generated from CHG records and carry the CONSORT-EHEALTH 5-iii change notes (REQ-DOC-007).",
+  "newText": "- **Release notes** are the tagged sections of `CHANGELOG.md`, kept by hand in each PR with a \"Deltagarpåverkan: ja/nej\" marker. From G2, its \"Ändringar efter studiestart\" table has one row per Kritisk-Studie CHG (date, release or tag, CHG id, cohort affected, reason, ändringsansökan reference) and carries the CONSORT item-10 and CONSORT-EHEALTH 3b-i and 5-iii change notes; the CHG records stay the source (REQ-DOC-007).",
+  "cuts": [
+   27
+  ],
+  "note": "loc 6: §13 release notes bullet"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- **Approvals.** In a solo-owner repository, approvals are recorded in CHG and RDR records, not by CODEOWNERS alone, because a PR author cannot approve their own PR.",
+  "newText": "- **Approvals.** In a solo-owner repository, approvals are recorded in CHG and RDR records, not by CODEOWNERS alone, because a PR author cannot approve their own PR. The per-gate RDR signature page proposed by design simplification cut 48 changes a records-handling routine and is held for the archive check in `changes/CHG-0001.md`; until KI's arkivansvarig has answered, RDRs are approved in the RDR approval table as written.",
+  "cuts": [
+   48
+  ],
+  "note": "loc 7: §13 Approvals; hold note only (hold-archive-check)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "memo with claims audit (G2)",
+  "newText": "memo of about 4–6 pages with its claims check (G2), and the claims-check SOP for other written texts the project issues (G2)",
+  "cuts": [
+   68,
+   20
+  ],
+  "note": "loc 8: §14 phase A; claims check and SOP (cut 68), carrying cut 20's page count"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "DPA plus study annex draft (processor and sub-processors).",
+  "newText": "Study annex to KI's PUB-avtal template, or the adapted DPA if KI has none, with the fixed archive annex (processor and sub-processors; WP19-T05).",
+  "cuts": [
+   4
+  ],
+  "note": "loc 9: §14 phase A; study annex on KI's template (apply-partly)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Every cited source verified.",
+  "newText": "Every load-bearing source of the gate verified (§6; REQ-DOC-005).",
+  "cuts": [
+   2
+  ],
+  "note": "loc 10: §14 phase A; only load-bearing sources"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(IMY criteria; minors; employees; employer and funder disclosure; keys next to data; inbound text at 46elks; recruitment ads; NIS2 flow-down)",
+  "newText": "(IMY criteria; minors; employees; employer and funder disclosure; keys next to data; inbound text at 46elks; recruitment ads; NIS2 flow-down; reassigned numbers: whether the RCT T1 window may rely on a signal only, for KI's authorised representative to decide, RSK-18 and REQ-ASM-006)",
+  "cuts": [
+   9
+  ],
+  "note": "loc 11: §14 phase B DPIA input list; reassigned-numbers question routed to KI's authorised representative"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Adult and youth participant privacy notices, following KI's instructions for information to the data subject (SRC-GUIDE-27).",
+  "newText": "The participant privacy notice (one page at a 15–17 reading level, linked from the information text), following KI's instructions for information to the data subject (SRC-GUIDE-27).",
+  "cuts": [
+   10
+  ],
+  "note": "loc 12: §14 phase B; one privacy notice"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`regelverk-forskning.md` (EPL incl. SFS 2026:1229, GDPR Art. 89, DSL, OSL 24:8, Arkivlagen, DOS-lagen, lag 2021:600 / HSLF-FS 2021:32, AI Act, DSA Art. 26(3)/28(2), Cybersäkerhetslagen 2025:1506; PDL, SoL, TF, OSL 10/12 kap., LOU, lag 2020:914, högskolelagen (Art. 6(3)), with HSL noted as not relied on; dataskyddslagen 4 kap. 3 §; HSLF-FS 2016:40 as amended by 2025:57; arkivlagen, arkivförordningen, RA-FS and KI's dokumenthanteringsplan (SRC-LAW-05, SRC-LAW-25, SRC-LAW-29); lag (2019:504) and förvaltningslagen 16 § (SRC-LAW-33, SRC-LAW-31); TTPA (SRC-LAW-26); SRC IDs as in WP19-T08, none yet VER). ",
+  "newText": "",
+  "cuts": [
+   16
+  ],
+  "note": "loc 13: §14 phase B; compendium sentence deleted (WP19-T08 withdrawn)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Breach procedure (processor → controller within the deadline set in the DPA annex, Q-27).",
+  "newText": "Breach procedure on KI's incident routine and form if KI has them (processor → controller within the deadline set in the DPA annex, Q-27).",
+  "cuts": [
+   4
+  ],
+  "note": "loc 14: §14 phase B; breach procedure on KI's routine (apply-partly)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Safety SOP and enrolment SOP drafts.",
+  "newText": "Clinician handbook (safety SOP) and enrolment SOP drafts.",
+  "cuts": [
+   29
+  ],
+  "note": "loc 15: §14 phase B; clinician handbook"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Accessibility statement draft.",
+  "newText": "Accessibility statement drafts for the participant hosts and the staff web (DBR-003).",
+  "cuts": [
+   75
+  ],
+  "note": "loc 16: §14 phase B; two accessibility statements (A26 = DBR-003)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Randomisation plan (randomisation statistician).",
+  "newText": "Randomisation plan (list generator).",
+  "cuts": [
+   13
+  ],
+  "note": "loc 17: §14 phase C; list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Reporting and protocol standards: the RCT protocol follows SPIRIT 2025 (SRC-GUIDE-07) with SPIRIT-C 2026, and the RCT report as a whole follows CONSORT 2025 (SRC-GUIDE-05) with CONSORT-C 2026, including the age-group items 25.1 and 28.1, because participants aged 16–19 are included (stated scope 0–19 years; SRC-GUIDE-14); the non-randomised pilot reports with TREND (SRC-GUIDE-15), not the CONSORT extension for randomised pilot trials; all EXT. CONSORT-EHEALTH items 5-iii and 6a-ii (keyed to CONSORT 2010) are reported under CONSORT 2025 items 13, 24a and 10 (5-iii) and items 14, 13 and 24a (6a-ii) (crosswalk in SRC-GUIDE-05; SRC-GUIDE-06).",
+  "newText": "Reporting and protocol standards are chosen by the PI, with the trial statistician, in the protocol, registry and manuscript work; the plan recommends SPIRIT 2025 and CONSORT 2025 with SPIRIT-C and CONSORT-C 2026 for the RCT, because participants aged 16–19 are included, and TREND for the single-arm pilot (SRC-GUIDE-05, SRC-GUIDE-07, SRC-GUIDE-14, SRC-GUIDE-15; design rationale, load-bearing at no gate). The system supplies the data elements the reports need: flow counts with reason codes (REQ-ELG-003; WP16-T04), age at first research consent (REQ-DAT-004), process data (REQ-DAT-013), deviations (REQ-DEV-001) and the change notes (REQ-DOC-007). The plan keeps no item crosswalk (design simplification cut 11).",
+  "cuts": [
+   11,
+   13
+  ],
+  "note": "loc 18: §14 phase C standards sentence; \"with the statisticians\" written \"with the trial statistician\" because cut 13 leaves one statistician (the list generator need not be one)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(`study.controller.gdpr_task_basis`)?",
+  "newText": "(shown from the sub-study's controller record)?",
+  "cuts": [
+   74
+  ],
+  "note": "loc 19: Q-02 question; no task-basis column"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Who signs the 46elks contract (Q-22)? Is there a second SMS provider?",
+  "newText": "Who signs the 46elks contract (Q-22)? Is a standby second SMS provider needed, or does KI accept the plan's default: none vetted or contracted in advance, with a switch prepared only on a trigger (RDR-21 pt 2)?",
+  "cuts": [
+   53
+  ],
+  "note": "loc 20: Q-04 question; standby second provider"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "inbound bodies deleted at 46elks once stored if the API allows it) | G0 / G3 |",
+  "newText": "inbound bodies deleted at 46elks once stored if the API allows it); no standby second SMS provider, a switch only on a trigger of RDR-21 pt 2, as a Kritisk-Studie change with the archive check (KI's authorised representative decides this default with the processor) | G0 / G3 |",
+  "cuts": [
+   53
+  ],
+  "note": "loc 21: Q-04 default; no standby second provider"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "a displayed sum only if the PI decides it is needed, otherwise REQ-ELG-002 is withdrawn | G2 |",
+  "newText": "a displayed sum only if the PI decides it is needed, otherwise REQ-ELG-002 is withdrawn. Recommended default: with ISI-only cut-offs no displayed sum (F-16 not built); the reviewer sums by hand from the raw items and the codebook, and a second delegated person sums independently from the same raw data in the system before the decision is recorded; neither sum, nor the distance to the cut-off, nor the second check is recorded, only the decision per criterion with its reason code (about 1–2 minutes per review). With a PSS-10 cut-off (reverse-keyed items) the PI chooses between that and the displayed sum | G2 |",
+  "cuts": [
+   38
+  ],
+  "note": "loc 22: Q-07 recommended default (apply-partly; the PI decides)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path and the orosanmälan duty for participants under 18; CONSORT-C and SPIRIT-C (scope 0–19 years) might still have applied to 18–19-year-olds, which the PI would decide from the statement articles (SRC-GUIDE-14, EXT); but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.",
+  "newText": "Age range: the owner's direction of 2026-12-10 (16–25 years with 16–17-year-olds, option C), to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Its full wording and the options considered are in `progress.md` (2026-12-10) and RDR-13 (Scope direction).",
+  "cuts": [
+   49
+  ],
+  "note": "loc 23: Q-09 age-range copy becomes a reference; needs the cut-49 test edit removing the plan from AGE_DOCS in tests/docs/shared-wording.test.ts"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Own consent; not-mature excluded; SOP covers orosanmälan.",
+  "newText": "Own consent; not-mature excluded, with no guardian path (guardian part proposed closed by DBR-018); SOP covers orosanmälan; no action at 18 (turning-18 part proposed closed by DBR-020).",
+  "cuts": [
+   26
+  ],
+  "note": "loc 24: Q-09 default; guardian and turning-18 parts proposed closed (F1 = DBR-018, F4 = DBR-020)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The system already recomputes minor status daily (RDR-13 pt 6); staff get the birthday event in the staff worklist only if the ethics decision requires an action.",
+  "newText": "Staff see an \"under 18\" marker computed on read (RDR-13 pt 6); no birthday worklist event is built, and one is added only if the ethics decision requires an action.",
+  "cuts": [
+   66
+  ],
+  "note": "loc 25: Q-09 turning-18 sentence; marker computed on read"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Oral call + SMS link; birth-year check on T2–T4 (wording approved by the PI and the ethics review) | G2 / G4 |",
+  "newText": "| Oral call + SMS link; birth-year check on RCT T2–T4 from rct-1.0 (wording approved by the PI and the ethics review), which is also the recommended number control of REQ-ASM-006 for those windows (DBR-009, proposed; the PI decides at G4); none in the pilot (T0, T1 only) unless Q-12(2) adds T2–T4 | G2 / G4 |",
+  "cuts": [
+   9,
+   39
+  ],
+  "note": "locs 26+27 (overlap): Q-10 default; cut 39 (RCT only, none in the pilot) with cut 9's back-citation to B20 = DBR-009"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and who are the randomisation statistician (unblinded) and the trial statistician (blinded)? | Gender (merged small categories); block sizes set by the randomisation statistician in the randomisation plan,",
+  "newText": "and who is the independent list generator (unblinded; a member of the research group with no enrolment, eligibility, feedback, follow-up or analysis role, or Karolinska Trial Alliance supplying a list file only, at a stated price; Q-28's KTA part is folded in here), who is the trial statistician, and who employs each (JF-22 a)? | Gender (merged small categories); block sizes set by the list generator in the randomisation plan,",
+  "cuts": [
+   13
+  ],
+  "note": "loc 28: Q-11 question and start of default; list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "PI to confirm; two different people | G4 |",
+  "newText": "PI to confirm; the list generator is not the trial statistician; no second statistician is needed, and the list generator need not be a statistician | G4 |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 29: Q-11 end of default"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "ad texts and targeting in the RCT application (G4) |",
+  "newText": "ad texts and targeting in the RCT application (G4); the RCT interest form is built only if paid ads run, decided before the RCT application is filed (2027-11-01; DBR-027) |",
+  "cuts": [
+   35
+  ],
+  "note": "loc 30: Q-16 default; interest form only with paid ads (MD8 = DBR-027)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(b) for prospects, a KI decision before the first prospect is recorded, or the notices give a criterion tied to a study milestone, by G3; the rest by G4",
+  "newText": "(b) for prospects, a KI decision before the first prospect is recorded, or the notices give a criterion tied to a study milestone, by G3; for the SMS provider's copies (RDR-18 pt 11 row 12), which exist from the first participant SMS, by G3; the rest by G4, the allocation-list import file (row 10) in any case before the import",
+  "cuts": [
+   43
+  ],
+  "note": "loc 31: Q-17 (b) J/L timing (apply-partly); \"which act from\" smoothed to \"which exist from\""
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(d) at each archive export, the consent PDF/A renderer (C16, OD-12) built with its consent-time trigger off unless KI's archive requires it (SRC-LAW-25)",
+  "newText": "(d) at each archive export, the consent PDF/A renderer (C16, OD-12; DBR-015) built with its consent-time trigger off unless KI's archive requires it, which KI's arkivansvarig decides in writing before the first production consent (KA-04; SRC-LAW-25)",
+  "cuts": [
+   8
+  ],
+  "note": "loc 32: Q-17 (d); C16 = DBR-015 (apply-partly)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the licence carries the post-project clause | G0 |",
+  "newText": "the licence carries the post-project clause | G0 (contracting chain, COI declarations); G3, before the DPA is signed (licence) |",
+  "cuts": [
+   17
+  ],
+  "note": "loc 33: Q-21 needed-by cell; licence at G3"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "funding for two pen tests, an accessibility audit and hosting;",
+  "newText": "funding for one external pen test (before G3), the monthly security re-tests from G3 to G7 (about 3 hours a year) and hosting;",
+  "cuts": [
+   15,
+   28
+  ],
+  "note": "locs 34+35 (overlap): Q-22; one pen test and monthly re-tests (cut 15), the accessibility audit dropped (cut 28)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Q-23 | Production operator and deputy for 2027–2029, incl. summers and the 07:00–21:45 send window; who holds production access | Named Klara staff, with the owner as deputy, which makes the owner a sub-processor | G0 / G3 |",
+  "newText": "| Q-23 | Production operator and deputy for 2027–2029, incl. summers; the daily morning dispatch check on every day with scheduled sends, weekends and holidays included; the response level for outages in the 07:00–21:45 send window, which has no evening on-call; who holds production access | Named Klara staff, with the owner as deputy, which makes the owner a sub-processor. No evening or weekend on-call: `dispatch_alarm` and the dead-man switch push to two named staff phones; a morning check of at most 5 minutes before the first slot; repair best effort, the next working day for outages that do not affect participant safety; missed sends are coded deviations, never caught up (RDR-03); an outage of participant pages or the send path is notified to KI within the DPA-annex incident deadline (this response level is proposed closed by DBR-014); the PI is asked at G0 to accept the deviation risk of no evening cover | G0 / G3 |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 36: Q-23 row; no evening on-call (B27b = DBR-014)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "can the journalsystem Idura tenant and 46elks account be reused?",
+  "newText": "can the journalsystem 46elks account be reused (and the Idura tenant, only if the deferred BankID port is triggered)?",
+  "cuts": [
+   31
+  ],
+  "note": "loc 37: Q-24 question; Idura only on the deferred port"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Q-26 | Self-managed Swedish IaaS VM, or a managed EU PaaS/DBaaS that Klara could run with less specialist skill (only if it supports RDR-19's role model)? Would off-host key custody (KMS or HSM) lower the DPIA's residual risk enough to avoid an IMY prior consultation? | Self-managed VM with the ported journalsystem chain, approved by KI as storage for research data (Q-04; SRC-GUIDE-24 §6.2); no KI-hosting requirement unless KI sets one | G0 |",
+  "newText": "| Q-26 | Key custody: would off-host key custody (KMS or HSM) lower the DPIA's residual risk enough to avoid an IMY prior consultation? (The hosting form is the self-managed Swedish IaaS VM; the managed PaaS/DBaaS evaluation is dropped, cut 58.) | No KMS or HSM: the keys sit on the host, stated as a limitation in KI's DPIA (RDR-21 pt 7); KI's authorised representative decides in the DPIA by 2027-05-10 (M-DPIA). Self-managed VM with the ported journalsystem chain, approved by KI as storage for research data (Q-04; SRC-GUIDE-24 §6.2); no KI-hosting requirement unless KI sets one | G0 (hosting form); ≤ 2027-05-10 (key custody) |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 38: Q-26 row; key custody only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(a) the supply-chain assessment under Cybersäkerhetslagen 2 kap. 3 § p.4 before the processor, hosting, backup and 46elks are chosen",
+  "newText": "(a) the supply-chain assessment under Cybersäkerhetslagen 2 kap. 3 § p.4 before the processor, hosting, backup and 46elks are chosen, made by KI on the DPA annex checklist and supply-chain table proposed in DBR-002",
+  "cuts": [
+   62
+  ],
+  "note": "loc 39: Q-27 question (a); back-citation for A15 = DBR-002"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Accepted in the DPA annex; the breach deadline is derived from the controller's NIS2 incident procedure (until set: without undue delay, at most 8 h, recommended range 4–8 h; the controller confirms from MCFFS 2026:8 when kännedom arises; KI confirms its own position under Cybersäkerhetslagen and its incident procedure) | G0 (a) / G3 (b) |",
+  "newText": "| Accepted in the DPA annex; the breach deadline is derived from the controller's NIS2 incident procedure (until set: without undue delay, at most 8 h, recommended range 4–8 h; the controller confirms from MCFFS 2026:8 when kännedom arises; KI confirms its own position under Cybersäkerhetslagen and its incident procedure). (b) is proposed closed on the processor's side by DBR-013 (runbook: first notice within 1 h of a named operator's suspicion, written notice within 8 h or the shorter annex figure, a 1-h outage trigger, threats and vulnerabilities) and DBR-014 (annex and operator-agreement incident clauses); KI's own deadline stays KI's decision | G0 (a) / G3 (b) |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 40: Q-27 default and gate cells; B27a = DBR-013, B27b = DBR-014"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Q-28 | Option-value questions: may an external server use the KI REDCap API (DET or polling, version freeze), with the Region Stockholm/Karolinska REDCap asked only if the PI wants it (letter C)? Can Karolinska Trial Alliance provide randomisation? | Ask now; answers do not block | G4 |",
+  "newText": "| Q-28 | Option-value questions: may an external server use the KI REDCap API (DET or polling, version freeze), or the Region Stockholm/Karolinska REDCap (letters B and C)? (The Karolinska Trial Alliance part is folded into Q-11: KTA is asked for a list file only, and only if no independent person in the group can be the list generator.) | The REDCap letters are not sent by default (owner direction 2026-12-11, cut 71 of the design analysis; the PI decides): the REDCap hybrid is rejected in the ADR, and REDCap matters mainly if KI requires KI hosting or a mandated platform at G0 (PU-02; the ADR's G0 trigger). The answers do not block | G4 |",
+  "cuts": [
+   71,
+   13
+  ],
+  "note": "locs 41+42 (overlap): Q-28 row; cut 71 (REDCap letters not sent by default, the PI decides) with cut 13 removing the KTA part, so \"Ask KTA now\" (cut 71) and \"Ask the REDCap question now\" (cut 13) both drop"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The feedback SOP and the frozen phrase bank forbid it, the clinicians' feedback delegation references the SOP,",
+  "newText": "The clinician handbook and the frozen phrase bank forbid it, the clinicians' feedback delegation references the handbook,",
+  "cuts": [
+   29
+  ],
+  "note": "loc 43: Q-29 default; clinician handbook"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and feedback refers back only to the static educational principles.",
+  "newText": "and feedback refers back only to the static educational principles. The phrase bank is a frozen content-release item (DBR-023).",
+  "cuts": [
+   55
+  ],
+  "note": "loc 44: Q-29 back-citation for F8 = DBR-023"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(b) Kept only in the side table `identity.phone_block`, which `studyctl erase` overwrites, so an erased pilot participant is no longer blocked",
+  "newText": "(b) Kept only in the side table `identity.phone_block`, which `studyctl erase` overwrites, so an erased pilot participant is no longer blocked. Proposed by cut 72 and held for the archive check in CHG-0001: no side table; each destruction decision lists the fields that remain, and an erased pilot participant is caught at RCT screening by self-declaration (RDR-21 pt 11). KI's authorised representative decides (b) at G1",
+  "cuts": [
+   72
+  ],
+  "note": "loc 45: Q-36 (b); hold note only (hold-archive-check)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Preliminary position by G1; memo with claims audit before G2;",
+  "newText": "Preliminary position by G1; memo with claims check before G2;",
+  "cuts": [
+   68
+  ],
+  "note": "loc 46: RSK-01 claims check"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "neutral route wording (RC-27)",
+  "newText": "the re-baseline pointer (RC-27)",
+  "cuts": [
+   21
+  ],
+  "note": "loc 47: RSK-01 route pointer"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the MDR revision COM(2025) 1023 re-checked at G2, G4 and G5 (W-01)",
+  "newText": "the MDR revision COM(2025) 1023 re-checked before G2 and before G4 (W-01 with W-29)",
+  "cuts": [
+   5
+  ],
+  "note": "loc 48: RSK-01 W-01 timing"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| RSK-03 | A missed or duplicate daily SMS (protocol deviation in a sleep study) | At-most-once dispatch, quiet hours, dead-man switch, time-travel suite (RDR-03) |",
+  "newText": "| RSK-03 | A missed or duplicate daily SMS (protocol deviation in a sleep study) | At-most-once dispatch, quiet hours, dead-man switch and `dispatch_alarm` pushed to two staff phones, a daily morning check (no evening on-call; a missed send is a coded deviation, never caught up), time-travel suite (RDR-03) |",
+  "cuts": [
+   3
+  ],
+  "note": "loc 49: RSK-03"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "no slot API; reconciliation by the randomisation statistician (RDR-14) |",
+  "newText": "no slot API; reconciliation by the list generator (RDR-14) |",
+  "cuts": [
+   13
+  ],
+  "note": "loc 50: RSK-07 list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "JF-01 and the 4 kap. 3 § principle before G2 (Q-41); RDR-05 MFA fallback pre-drafted |",
+  "newText": "JF-01 and the 4 kap. 3 § principle before G2 (Q-41); the RDR-05 pt 8 MFA fallback is deferred to its trigger (JF-01 'care' or the care route under Q-41), decided before the G2 texts |",
+  "cuts": [
+   30
+  ],
+  "note": "loc 51: RSK-09 MFA fallback deferred"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "adapter with a second provider; number ported on a switch |",
+  "newText": "adapter interface with a fake and one live adapter, with no standby second provider (switch triggers in RDR-21 pt 2); number ported on a switch (letter A asks) |",
+  "cuts": [
+   53
+  ],
+  "note": "loc 52: RSK-10 no standby second provider"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Blinded outcomes package by allowlist, with a known-arms golden-file test;",
+  "newText": "Blinded outcomes package by allowlist, with timing relative to each window's opening and a known-arms golden-file test (presence-only);",
+  "cuts": [
+   41
+  ],
+  "note": "loc 53: RSK-12 window-relative timing"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "separate randomisation and trial statisticians;",
+  "newText": "a list generator separate from the trial statistician;",
+  "cuts": [
+   13
+  ],
+  "note": "loc 54: RSK-12 list generator"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Written statement by 2027-01-31; Django variant pre-approved; managed DBaaS option (Q-26) |",
+  "newText": "| Written statement by 2027-01-31 naming a maintainer and a deputy, at least one of whom is not the owner (Q-23); no pre-approved Django variant and no managed DBaaS option (cut 58): if the maintainer refuses the stack, the owner re-plans before WP02 (ADR kill criterion); if no second person is named, the single-maintainer risk is stated in the G0 pack |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 55: RSK-16"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Typed birth-year check on T2–T4 start pages (REQ-ASM-009, if adopted under Q-10);",
+  "newText": "Typed birth-year check on RCT T2–T4 start pages from rct-1.0 (REQ-ASM-009, if adopted under Q-10; not in the pilot, which has T0 and T1 only);",
+  "cuts": [
+   39
+  ],
+  "note": "loc 56: RSK-18 birth-year check RCT only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the coordinator confirms the number before each follow-up window and at the T4 contact attempt (REQ-ASM-006)",
+  "newText": "the pilot coordinator confirms the number before T1; the RCT fixes at least one control in rct-1.0, recommended the birth-year check with confirmation on signal, otherwise confirmation before T2–T4; the number is confirmed before the RCT T1 window unless KI's authorised representative accepts reliance on a signal in the DPIA; and the coordinator confirms the number at the T4 contact attempt (REQ-ASM-006; DBR-009)",
+  "cuts": [
+   9
+  ],
+  "note": "loc 57: RSK-18 number re-confirmation; B20 = DBR-009"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| RSK-19 | Erasure versus immutable ledgers and Object Lock | Per-participant data-key destruction on a controller decision with a gallring reference;",
+  "newText": "| RSK-19 | Erasure versus immutable ledgers and Object Lock | Per-participant data-key destruction on a controller decision with a gallring reference (overwrite erasure under cut 7 is held for the archive check in CHG-0001, as is its draft entry C2);",
+  "cuts": [
+   7
+  ],
+  "note": "loc 58: RSK-19 hold note only (hold-archive-check); nested \"draft entry C2 (held, CHG-0001)\" smoothed per rules.md §3; C2 gets no DBR number"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "STOPP and pause rates by phase and arm in the pilot report and the monthly review (REQ-OPS-012)",
+  "newText": "STOPP and pause rates by phase in the pilot report (WP18-T06), and STOPP and pause counts by arm once after ≈40 RCT allocations and at the T1 lock, for the recipient of the reconciliation report (RDR-14 pt 6: the list generator, or the research-group member the PI names if KTA supplied the list) and the PI only (REQ-OPS-012)",
+  "cuts": [
+   6,
+   13
+  ],
+  "note": "loc 59: RSK-21 by-arm counts (cut 6); recipient written as the recipient of the reconciliation report (the list generator, or the member the PI names if KTA supplied the list) instead of \"the randomisation statistician\", because cut 13 renames that role (c6 note: apply the rename with cut 6); matches the g03 WP20-T01 wording"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "a monthly recruitment-rate check with a pre-specified decision rule (REQ-OPS-012)",
+  "newText": "a monthly recruitment count in the conduct record, with a decision rule pre-specified at G4 (REQ-OPS-012)",
+  "cuts": [
+   6
+  ],
+  "note": "loc 60: RSK-22 monthly conduct record"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "residual risk in the DPIA input and the risk file; optional per-role database roles (WP06) |",
+  "newText": "residual risk in the DPIA input and the risk file; no per-role database roles (cut 58) |",
+  "cuts": [
+   58
+  ],
+  "note": "loc 61: RSK-23"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "No approval, VER, ethics, registry or signature field touched |",
+  "newText": "No approval, VER, ethics, registry or signature field touched |\n| 2026-12-11 | 0.12 | Design simplification cuts (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"). Applied: cuts 2, 3, 5, 6, 9–16, 18–21, 23–25, 27–33, 35–37, 39, 41, 49–56, 58, 59, 62, 63, 65, 66, 68, 70 and 74–76. Applied in part: cuts 4, 8, 17, 26, 38, 43, 46 (the cut itself not made, only its D9 reversal), 69 and 71. Held for the archive check in `changes/CHG-0001.md`, with notes where the plan keeps its text: cuts 7, 22, 42, 48, 57, 60, 64 and 72, and the held parts of cuts 8, 43 and 69. Flagged, not applied: cut 1 (§6 G0). Main changes: only load-bearing sources block a gate, and the watch list keeps its active and conditional rows (cuts 2, 5); the G0 core with the carry rule and five bundled fact e-mails, the code licence at G3, and the `plan-baseline-g0` tag instead of further whole-plan review rounds (cuts 17, 18; §13); fewer boundary audits and derived REQ status (cuts 19, 12); no outbox leases, claim state, leader lock or history-API reconciliation (cuts 23, 24); a partial UNIQUE index for STOPP, one inbound copy and a path reference on `whendelivered` (cuts 50–52); no standby second SMS provider (cut 53); TOTP as the only staff second factor, the Idura/BankID port deferred, and an idle timeout on feedback sessions (cuts 31, 56); no per-role database roles, managed DBaaS evaluation or Django variant (cut 58); supply-chain extras dropped, with the DPA annex checklist (cut 62); no evening on-call (cut 3); one information text with an under-18 section and one notice page (cut 10); fixed consent scopes, minor status computed on read, no guardian path, law version, laga-kraft date or birthday event, and no legal-reference columns or `art13_notice` table (cuts 65, 66, 26, 74); staff record the send time (cut 76); pending-row migration deferred to a G4 decision, with the crisis block versioned apart (cut 25); the RCT interest form only if paid ads run, no ALTCHA, and no recruitment host for the pilot (cuts 35–37); no birth-year check in the pilot, and number re-confirmation on signal (cuts 39, 9); option (b) of the pilot→RCT exclusion dropped (cut 14); checklist review at each feedback slot and the phrase bank as a frozen content item (cuts 54, 55); the F-16 sum not built by default (cut 38); the clinician handbook (cut 29); the MFA fallback deferred to its trigger (cut 30); no focus-group sub-study type (cut 70); an own WCAG review, a staff-web accessibility statement and the monitor role deferred (cuts 28, 75); one list generator instead of two statisticians (cut 13); event-triggered reconciliation and one monthly conduct record (cut 6); window-relative timing in the blinded package and the CONSORT counter as an SQL view (cuts 41, 63); release notes in `CHANGELOG.md` (cut 27); a validation plan of five pages or fewer with pilot and RCT UATs, the time-travel run as a CI simulation in the built image, the load steps in the soak test, and one external pen test with monthly security re-tests (cuts 32, 33, 59, 15); an MDR memo of 4–6 pages with a claims check and the claims-check SOP, and the MDSW route as a one-sentence pointer (cuts 20, 68, 21); the statute compendium and the reporting-guideline crosswalk out (cuts 16, 11); controller templates (cut 4); the consent renderer's consent-time trigger off by default, and the timing for RDR-18 pt 11 rows 10 and 12 (cuts 8, 43); the token pages kept as web captures, with capture metadata and uncompressed WARC 1.1 until KI accepts WACZ (cut 46); the 10:2a assessment inside the DPIA by default (cut 69); REDCap letters not sent by default, the PI decides (cut 71); the copies of the age-range direction, the transitional rule and the archive points become references that keep the operative content, and in-document versions end at the G0 baseline tag (cut 49). Proposed design-basis entries are cited by their DBR numbers; the held drafts C2 and A19 are not filed. No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |",
+  "cuts": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   35,
+   36,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43,
+   46,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   62,
+   63,
+   64,
+   65,
+   66,
+   68,
+   69,
+   70,
+   71,
+   72,
+   74,
+   75,
+   76
+  ],
+  "note": "History row 0.12 (ownsHistory); lists every cut in historyCuts; verifier: three main-change phrases made accurate (cut 14 \"dropped\"; cut 8 consent-time trigger off by default; cut 46 token pages kept as web captures)"
+ }
+]
