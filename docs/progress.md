@@ -173,6 +173,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - **Data-subject requests.** Requests go to KI's registrar (RDR-18 pt 9).
   - **KI's own instructions.** KI has instructions for impact assessments and for information to the data subject, and a form to register a processing (cut 4, controller templates).
 
+  KI also links to the CESSDA Data Management Expert Guide (https://dmeg.cessda.eu/Data-Management-Expert-Guide/; owner, 2026-12-11). It is general guidance for writing the data management plan, not a KI rule. It is not on file, because the host is not reachable from this environment. File the pages the DMP relies on if they are needed later.
+
 - 2026-12-11 — **Owner direction (decision 14 of the walk-through, OD-13).** After a fuller explanation, the owner chose "Keep the audit row". Token-page opens keep one hash-chained audit row per token per day (REQ-AUD-002, do-not-repeat BL-09). Cut 61 is not made, and T12 is not triggered. All owner decisions in report §(f) are now taken; OD-6 and OD-7 were withdrawn earlier.
 
 - 2026-12-11 — **Owner direction (decision 13 of the walk-through, OD-12).** The owner ticked all seven robust designs in the decision dialog, so each is built rather than put to the controller:
