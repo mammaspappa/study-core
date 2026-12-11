@@ -156,6 +156,12 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Owner direction (decisions 9–12 of the walk-through).** The owner answered in the decision dialog, choosing these options (report §f):
+  - **OD-8:** "Switches, off by default". Functions resting on unconfirmed entries or unapproved RDRs ship behind flags (REQ-GOV-011). The flags stay off outside dev and CI until confirmation.
+  - **OD-9:** "Keep the check under KI". The plan §13 archive check applies under KI, on arkivförordningen and Riksarkivet's rules (D13). KI's arkivansvarig confirms it.
+  - **OD-10:** "Add the law flag". Law-based gate conditions can never be carried forward (B25). The gates.json schema change is made by a human.
+  - **OD-11:** "Roles only, from now on". New repository documents name roles and leave personal names as [ATT FYLLA I] fields; the names live in the originals KI holds. Existing files are not changed.
+
 - 2026-12-11 — **Owner direction (decisions 5–8 of the walk-through).** The owner answered in the decision dialog, choosing these options (report §f):
   - **OD-1:** "Derive it automatically". REQ status is derived from evidence rather than set by hand, and checkReqDbrGate reads the derived status.
   - **OD-2 and OD-3:** "Drop both". They are moot because KI is forskningshuvudman, and letter F (the samråd request to Regionarkivet) is not sent.
