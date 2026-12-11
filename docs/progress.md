@@ -12,7 +12,8 @@
 2. Planning: the first Planning-status row that is not ✅ (now P10: a named human works through `verification/source-verification-checklist.md`, WP19-T01; Claude Code never sets VER).
 3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
 4. Results from background workflows are kept under `evidence/` once they arrive.
-5. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11). Its corrected report, `evidence/2026-12-10-design-simplification-analysis/report.md`, lists 119 proposed register entries, 36 huvudman decisions and twelve owner decisions (§f: OD-0 to OD-5 and OD-8 to OD-13). Nothing may be drafted as a register entry or cut from the plan until the owner adopts the method (OD-0, "Owner decision needed (design basis)" below) and then the individual proposals. The next step after OD-0 is the baseline change set before G0 (report §j step 3). The question sheet for the PI meeting is `frågor-till-PI.md` in the same folder.
+5. Forskningshuvudman: KI (owner direction 2026-12-11, below). The next task is a re-base of the plan set on KI, which needs no OD-0 because it applies a Q-02 answer, not a regulatory reading.
+6. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11). Its corrected report, `evidence/2026-12-10-design-simplification-analysis/report.md`, lists 119 proposed register entries, 36 huvudman decisions and twelve owner decisions (§f: OD-0 to OD-5 and OD-8 to OD-13). Nothing may be drafted as a register entry or cut from the plan until the owner adopts the method (OD-0, "Owner decision needed (design basis)" below) and then the individual proposals. The next step after OD-0 is the baseline change set before G0 (report §j step 3). The question sheet for the PI meeting is `frågor-till-PI.md` in the same folder.
 
 ## Planning status
 
@@ -154,6 +155,17 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 - **2026-12-11** — A short summary of the study system for nontechnical researchers was written: `system-description/summary-for-researchers.md`, also kept as a shared doc. It describes the product only and makes no therapeutic claim. Against the plan and the intended-purpose statement, it was checked for accuracy, plain language and claims, and the corrections were applied. It states the age range as 16–25, which rests on the PI confirming 16–17-year-olds at G0 (Q-09).
 
 ## Issues / decisions
+
+- 2026-12-11 — **Owner direction (forskningshuvudman).** The owner's words: "Karolinska Institutet is forskningshuvudman". This is the build basis from now on and replaces the plan's working assumption of Region Stockholm/SLSO in Q-02. KI answers Q-02 formally (G0 pack §7) and confirms it in writing at G0, through its authorised representative, in the roles memo (P-01, P-02).
+  - **Consequences to apply in a re-base of the plan set (not started):**
+    - Region Stockholm's archive rules no longer apply (plan §13; roles memo §3.6). That covers the samråd with Regionarkivet and its tillstyrkan before G3, the gallringsframställan, the informationsredovisning, BG-plan 3.0, ARK 2026/112, ARK 2026/92, RS 2019-0549, and JF-17 to JF-22 as Region questions.
+    - KI's dokumenthanteringsplan and Riksarkivet's regulations (SRC-LAW-25) apply instead: RA-FS 1999:1, RA-FS 2009:1, and RA-FS 2026:2 (technical requirements, in force 2027-02-01). They are not yet on file or checked.
+    - Archive-format rules follow KI and Riksarkivet. The CLAUDE.md non-negotiable that names ARK 2026/92 needs the owner's approval before its wording changes.
+    - **Controller.** KI is controller, with the task basis in högskolelagen 1 kap. 2 § (SRC-LAW-20). KI's authorised representative, registrator, arkivansvarig and DPO take the roles in method §6.
+    - **Care.** KI is not a care provider. That supports the non-care model (JF-01); any care need goes to a regular care provider.
+    - **Funding gap.** The application names Region Stockholm (Centrum för psykiatriforskning) as medelsförvaltare. Three things are open: who pays Klara, who signs the processor agreement, and whether Afa must be told (Q-22, Q-25, JF-13, JF-15).
+    - **Effectively final.** Moving original records from KI to the Region later would need a statute, a regulation or a government decision (arkivlagen 12 §; report §b, JF-22 b).
+    - **Design analysis.** Entries and decisions that rest on the Region rules are reviewed again in the re-base: the D and C archive groups, OD-2, OD-3 and H34. OD-9 (the archive check under KI) becomes the operative one.
 
 - 2026-12-11 — **Open follow-ups (not started).**
   - The combined citation check of SRC-LAW-19, SRC-LAW-13, SRC-LAW-06, SRC-GUIDE-01, SRC-GUIDE-12 and SRC-GUIDE-15 against the texts filed in round 4.
