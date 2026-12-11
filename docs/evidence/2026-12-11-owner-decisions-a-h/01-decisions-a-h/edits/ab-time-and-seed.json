@@ -1,0 +1,156 @@
+[
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "controller-decided erasure, the audited outcome record of an uncertain send (REQ-SCH-017) | `app_export` (exports, key file); EXECUTE on `retention.apply()` and `erasure.apply()` (owned by `retention_owner`) and on the function that records an uncertain send's outcome (REQ-SCH-017); nothing else | Per command, from the operator's session (KEK for decrypting exports; the custodian's age/X25519 key for the allocation import); never stored in the image |",
+    "newText": "controller-decided erasure, the audited outcome record of an uncertain send (REQ-SCH-017); in dev, CI and staging only, backdated synthetic seeds (`studyctl seed`, REQ-GOV-008) | `app_export` (exports, key file); EXECUTE on `retention.apply()` and `erasure.apply()` (owned by `retention_owner`) and on the function that records an uncertain send's outcome (REQ-SCH-017); nothing else. `studyctl seed` has no role or grant of its own: it calls the production domain functions with an injected Clock inside the studyctl process, each under the role of the service that owns the function (`app_staff`, `app_public` or `app_worker`), and runs only when the environment configuration and the environment marker in the database both say dev, CI or staging; otherwise it refuses (WP05-T14; owner direction 2026-12-11, decision (b)) | Per command, from the operator's session (KEK for decrypting exports; the custodian's age/X25519 key for the allocation import); never stored in the image. `studyctl seed` uses the dev, CI or staging keys of the service whose function it calls |",
+    "decision": "b",
+    "note": "§7.2 studyctl row: seed command, its database path (service roles, no own role), refusal outside dev/CI/staging, keys"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "| staging | UAT on backdated synthetic seeds (`studyctl seed`) with one smoke run across a DST date, OQ,",
+    "newText": "| staging | UAT and the M1 golden path (except its 28 sends across a DST date) in real time on backdated synthetic seeds (`studyctl seed`, refused unless the environment configuration and the database marker both say dev, CI or staging; REQ-GOV-008), with a short real-time run across the 2027-03-28 DST switch; OQ,",
+    "decision": "a",
+    "note": "§7.7 staging Purpose cell: M1 staging part on backdated seeds plus short real-time DST run; seed refusal (decisions a and b)"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "no clock offset anywhere (the time-travel run is a CI simulation in the built image, REQ-SCH-015) |",
+    "newText": "no clock offset anywhere (the time-travel run, the M1 leg of 28 sends across a DST date and the WP18-T02 soak are CI simulations in the built image, REQ-SCH-015; owner direction 2026-12-11, decisions (a) and (b)) |",
+    "decision": "a",
+    "note": "§7.7 staging Notes cell: which clock-dependent runs are CI simulations"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "**Milestone M1 (2027-03-31) — golden path green on staging.**",
+    "newText": "**Milestone M1 (2027-03-31) — golden path green in CI and on staging.**",
+    "decision": "a",
+    "note": "M1 heading"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "If M1 fails, cut to the pilot-minimum scope (ADR kill criteria).",
+    "newText": "The 28 sends across a DST date run in the CI simulation inside the release's built image (WP09-T07; REQ-SCH-015; injected Clock, fake provider). Staging runs the rest of the path in real time on backdated synthetic seeds (`studyctl seed`, WP05-T14), plus a short real-time run across the 2027-03-28 DST switch. M1 is green when both parts are green; no image gets a clock offset (cut 33; owner direction 2026-12-11, decision (a)). If M1 fails, cut to the pilot-minimum scope (ADR kill criteria).",
+    "decision": "a",
+    "note": "M1 paragraph: split CI + staging, green when both are"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "WP04-T01 placeholder screening/T0 instrument (marked `[PLATSHÅLLARE]`).",
+    "newText": "WP04-T01 placeholder screening/T0 instrument (marked `[PLATSHÅLLARE]`). The short staging run across the DST switch starts before 2027-03-28, on seeded participants whose plans are already active, so the functions the seeds call to get there (from the WP08 and WP09 pilot parts) must be on staging by then.",
+    "decision": "a",
+    "note": "M1 slices: the staging DST run needs active seeded plans before 2027-03-28 (dependency stated, no task re-dated)"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "run against staging and prod DNS, with an evidence record (REQ-PRV-008).",
+    "newText": "run against staging and prod DNS, with an evidence record (REQ-PRV-008).\n- [ ] **T14.** Environment guard for `studyctl seed` (REQ-GOV-008; owner direction 2026-12-11, decision (b)): the command runs only when the environment configuration and the environment marker in the database both say dev, CI or staging, and refuses otherwise, including when either is missing. The marker is one row written when the database is provisioned; a prod database carries `prod`. Seeds backdate by injecting a Clock into the production domain functions inside the studyctl process, as the CI simulation does (WP09-T07); no service reads a clock offset, and seeds pass through the same functions and gates as production code (playbook §7). Tests in `tests/ops/env-guards.test.ts`: the command runs when both say staging and refuses with a prod configuration, with a prod marker or with no marker; no clock-offset setting is read.",
+    "decision": "b",
+    "note": "WP05: new task T14, the seed environment guard and its tests"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "Staging UAT uses backdated synthetic seeds (`studyctl seed`) plus one smoke run across a DST date.",
+    "newText": "The same harness runs the M1 leg of 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak (owner direction 2026-12-11, decision (a)). Staging UAT uses backdated synthetic seeds (`studyctl seed`, WP05-T14: the Clock injected into the production domain functions inside the studyctl process, refused outside dev, CI and staging; owner direction 2026-12-11, decision (b)) plus a short real-time run across the 2027-03-28 DST switch.",
+    "decision": "a",
+    "note": "WP09-T07: harness also runs M1 DST leg and soak; seeds backdate by injected Clock; short real-time DST run (decisions a and b)"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "- [ ] **T02.** Soak and chaos test: 200 synthetic participants × 28 days on a compressed clock,",
+    "newText": "- [ ] **T02.** Soak and chaos test, run in the CI simulation inside the built image of the release tag with the injected Clock and the fake provider (REQ-SCH-015; owner direction 2026-12-11, decision (a); no image has a clock offset): 200 synthetic participants × 28 days on a compressed clock,",
+    "decision": "a",
+    "note": "WP18-T02: soak and chaos run in the CI simulation"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "soak (with its load steps) and chaos scripts green on staging;",
+    "newText": "soak (with its load steps) and chaos scripts green in the CI simulation on the release tag's built image (REQ-SCH-015);",
+    "decision": "a",
+    "note": "WP18 Acceptance: soak green in CI, not on staging"
+  },
+  {
+    "file": "docs/implementation-plan.md",
+    "oldText": "T1–T4 windows on backdated synthetic seeds, withdrawal.",
+    "newText": "T1–T4 windows on backdated synthetic seeds (`studyctl seed`, WP05-T14), withdrawal.",
+    "decision": "b",
+    "note": "WP18-T08: names the seed command and its guard task"
+  },
+  {
+    "file": "docs/traceability-matrix.md",
+    "oldText": "with the injected Clock and the fake provider. No image contains a clock-offset path.",
+    "newText": "with the injected Clock and the fake provider. The same CI simulation runs milestone M1's 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak (owner direction 2026-12-11, decision (a)). No image contains a clock-offset path.",
+    "decision": "a",
+    "note": "REQ-SCH-015 Requirement cell only"
+  },
+  {
+    "file": "docs/traceability-matrix.md",
+    "oldText": "a test asserts that no clock-offset setting is read).",
+    "newText": "a test asserts that no clock-offset setting is read). `studyctl seed` shall run only when both the environment configuration and the environment marker in the database say dev, CI or staging, and refuse otherwise; it backdates only by injecting a Clock into the production domain functions inside the studyctl process, so seeds pass only through the same functions and gates as production code (a test proves the refusal; owner direction 2026-12-11, decision (b)).",
+    "decision": "b",
+    "note": "REQ-GOV-008 Requirement cell only"
+  },
+  {
+    "file": "docs/adr/2026-12-10-study-system-architecture.md",
+    "oldText": "not green on staging (dated M1 slices in plan §11 keep this path reachable)",
+    "newText": "not green, where green means both parts pass: the 28 sends across a DST date in the CI simulation inside the release's built image (REQ-SCH-015), and the rest on staging in real time on backdated seeds plus a short real-time run across the 2027-03-28 DST switch (owner direction 2026-12-11, decision (a); dated M1 slices in plan §11 keep this path reachable)",
+    "decision": "a",
+    "note": "ADR kill-criteria row 2027-03-31"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "och den gyllene vägen (M1) ska vara grön i staging 2027-03-31.",
+    "newText": "och den gyllene vägen (M1) ska vara grön 2027-03-31: de 28 utskicken över ett sommartidsbyte i CI-simuleringen och resten av vägen i staging (ÄG-06).",
+    "decision": "a",
+    "note": "§2 kritisk väg: M1 i två delar"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "**M1** gyllene vägen grön i staging (kill-kriterium).",
+    "newText": "**M1** gyllene vägen grön i CI-simuleringen och i staging (kill-kriterium).",
+    "decision": "a",
+    "note": "§2 datumtabell: M1-raden"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "Avgör om den gyllene vägen är grön i staging. Vägen består av:",
+    "newText": "Avgör om den gyllene vägen är grön i CI-simuleringen och i staging (ägarens inriktning 2026-12-11, beslut (a)). Vägen består av:",
+    "decision": "a",
+    "note": "ÄG-06 Vad, första raden (verifier: comma removed)"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "    - 28 utskick till den fejkade SMS-leverantören över ett sommartidsbyte;",
+    "newText": "    - 28 utskick till den fejkade SMS-leverantören över ett sommartidsbyte, i CI-simuleringen av den byggda releasen med injicerad klocka (REQ-SCH-015);",
+    "decision": "a",
+    "note": "ÄG-06: DST-leden körs i CI"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "    Om vägen inte är grön skärs omfattningen ned till pilotminimum,",
+    "newText": "    Staging kör resten av vägen i realtid på bakåtdaterade syntetiska data (`studyctl seed`) och dessutom en kort körning i realtid över sommartidsbytet 2027-03-28. M1 är grön när båda delarna är gröna. Ingen version av systemet kan förskjuta klockan (förenkling 33).\n\n    Om vägen inte är grön skärs omfattningen ned till pilotminimum,",
+    "decision": "a",
+    "note": "ÄG-06: staging-delen och villkoret för grön"
+  },
+  {
+    "file": "docs/governance/g0-beslutsunderlag.md",
+    "oldText": "Den gyllene vägen är inte grön i staging |",
+    "newText": "Den gyllene vägen är inte grön (de 28 utskicken över ett sommartidsbyte i CI-simuleringen, resten i staging; ägarens inriktning 2026-12-11, beslut (a)) |",
+    "decision": "a",
+    "note": "§5 kill-kriterietabellen, raden 2027-03-31 (utlösarcellen)"
+  },
+  {
+    "file": "docs/system-description/v1.0-utkast.md",
+    "oldText": "| Uthållighetstest | 200 syntetiska deltagare i 28 dagar på komprimerad klocka,",
+    "newText": "| Uthållighetstest | 200 syntetiska deltagare i 28 dagar på komprimerad klocka i en automatisk simulering av den byggda releasen,",
+    "decision": "a",
+    "note": "§3.3 Uthållighetstest: körs som simulering av den byggda releasen, inte i testmiljön"
+  },
+  {
+    "file": "docs/claude-code-playbook.md",
+    "oldText": "They never use `session_replication_role`, `ALTER TABLE … DISABLE TRIGGER` or an environment-flag bypass.",
+    "newText": "They never use `session_replication_role`, `ALTER TABLE … DISABLE TRIGGER` or an environment-flag bypass. Backdated seeds (`studyctl seed`) inject a Clock into those functions inside the studyctl process, as the CI simulation does; no service reads a clock offset. `studyctl seed` runs only when the environment configuration and the environment marker in the database both say dev, CI or staging, and refuses otherwise (REQ-GOV-008; plan WP05-T14; owner direction 2026-12-11, decision (b)).",
+    "decision": "b",
+    "note": "§7 seeds rule: backdating by injected Clock; refusal outside dev/CI/staging"
+  }
+]

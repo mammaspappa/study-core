@@ -1,0 +1,436 @@
+[
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - journaled by care provider, plus external reference;",
+  "newText": "   - journaled (by the clinician, in the journal of the vårdgivare in whose activity the care is given), plus external reference;",
+  "task": "B",
+  "note": "RDR-10 pt 5 field label: the clinician journals, in the journal of the vårdgivare in whose activity the care is given (lowest-priority place in pdl-fixes)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Narrative belongs in the care provider's journal (RDR-11).",
+  "newText": "Narrative belongs in the journal of the vårdgivare in whose activity the care is given (RDR-11).",
+  "task": "B",
+  "note": "RDR-10 pt 5: echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "even if the care is journaled in the vårdgivare's own system (SRC-LAW-11, EXT; analyst's reading)",
+  "newText": "even if the care is journaled in the journal system of the vårdgivare in whose activity the care is given (SRC-LAW-11, EXT; analyst's reading)",
+  "task": "B",
+  "note": "RDR-05 pt 8: echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- Any individual clinical assessment or referral is documented by the clinician's vårdgivare in **its own** ordinary journal system. The study keeps only a coded reference (RDR-10).",
+  "newText": "- Any individual clinical assessment or referral is documented by the clinician in the **ordinary** journal of the vårdgivare in whose activity the care is given, outside the study system: the journal duty rests on the treating professional, who answers for and signs the entries, and the journal is tied to that vårdgivare (PDL 3 kap. 3, 4 and 10 §§; prop. 2007/08:126 pp. 78 and 106; SRC-LAW-07, EXT). That vårdgivare can be the forskningshuvudman itself (PDL 1 kap. 3 §; prop. 2007/08:126 pp. 50 and 224; see Revisit when). The study keeps only a coded reference (RDR-10).",
+  "task": "B",
+  "note": "RDR-11 default decision (pdl-fixes: regulatory-decision-records.md:526)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "- The clinicians' employer and the capacity they act in (research staff for the forskningshuvudman, or care staff of a vårdgivare) are fixed in writing (Q-08).",
+  "newText": "- The clinicians' employer and the capacity they act in (research staff for the forskningshuvudman, or care staff of a vårdgivare) are fixed in writing (Q-08). The employer or the capacity does not by itself decide the journal duty: the duty follows care given by a professional listed in PDL 3 kap. 3 § (3 kap. 1 §: \"vid vård av patienter\"), and the forskningshuvudman can itself be the vårdgivare for that care, since a statlig myndighet is a vårdgivare for the hälso- och sjukvård it is responsible for (PDL 1 kap. 3 §; prop. 2007/08:126 pp. 50 and 224; SRC-LAW-07, EXT).",
+  "task": "B",
+  "note": "RDR-11 default decision: employer/capacity binary gets the caveat (pdl-fixes: regulatory-decision-records.md:528)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "It also avoids 10-year PDL retention attaching to research data that the archive rules govern instead (RC-19).",
+  "newText": "It also avoids PDL retention, at least ten years after the last entry in a journalhandling (PDL 3 kap. 17 §, SRC-LAW-07, EXT), attaching to research data that the archive rules govern instead (RC-19).",
+  "task": "B",
+  "note": "RDR-11 Reasoning: 'at least ten years' (pdl-fixes: regulatory-decision-records.md:532)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "the vårdgivare's own existing journal, where the clinician writes directly",
+  "newText": "the existing journal of the vårdgivare in whose activity the care is given, where the clinician writes directly",
+  "task": "B",
+  "note": "RDR-11 Revisit when: echo of the shorthand."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "and the donor defect BL-28 is never ported. If care applies,",
+  "newText": "and the donor defect BL-28 is never ported. The planned answer to the double work of two systems, if the clinicians must journal, is a conduit that keeps the study system journal-free (owner direction 2026-12-11, journal conduit): (i) if journaling is rare (only safety contacts and referrals), a link from the participant's page in the study system that opens the journal of the vårdgivare in whose activity the care is given at the right person through the study code, with no data transferred; (ii) if routine feedback is care, a one-way copy: one deliberate click by the named clinician sends a draft entry (text, date, clinician, study code) to that journal, where the clinician reviews and signs it; the study system keeps only the coded reference, writes an audit row, and nothing flows back. Nothing flows from the journal into the study system in either case. Either is a new function: it needs a row in intended-purpose-statement §3 and the T19 steps before it is built, a data flow in the roles memo §11.2 and a DPIA line, and (ii) also needs the legal basis JF-01 i asks for. Which journal system the clinicians use decides what is feasible (Q-08). Neither is built until JF-01 is answered and the owner has chosen. If care applies,",
+  "task": "A",
+  "note": "RDR-11 Revisit when: conduit paragraph from conduit-drafts.md §2, inserted after the BL-28 sentence; 'the vårdgivare's journal' written as 'the journal of the vårdgivare in whose activity the care is given'."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The pilot text is unchanged. Every RDR stays `proposed`; no approval field is touched. |",
+  "newText": "The pilot text is unchanged. RDR-11, Revisit when (owner direction 2026-12-11, journal conduit): if the clinicians must journal, the planned answer is a conduit that keeps the study system journal-free, either a link with no data transferred or a one-way copy triggered by one deliberate click of the named clinician, with nothing flowing back; neither is built until JF-01 is answered and the owner has chosen, and either first needs a row in intended-purpose-statement §3 and the T19 steps. RDR-05 pt 8, RDR-10 pt 5 and RDR-11 (the PDL wording check of 2026-12-11): the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself (PDL 1 kap. 3 §, 3 kap. 3, 4 and 10 §§; prop. 2007/08:126 pp. 50, 78, 106 and 224); the employer or capacity does not by itself decide the journal duty; PDL retention is at least ten years after the last entry (3 kap. 17 §). Every RDR stays `proposed`; no approval field is touched. |",
+  "task": "A",
+  "note": "RDRs v0.13 history row extended (no new version)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "*Capacity (research staff vs care staff of a vårdgivare) to be fixed in writing (Q-08)*",
+  "newText": "*Capacity (research staff vs care staff of a vårdgivare) to be fixed in writing (Q-08); the journal duty follows care given by a professional listed in PDL 3 kap. 3 §, not the employer or capacity alone, and the forskningshuvudman can itself be the vårdgivare for that care (RDR-11)*",
+  "task": "B",
+  "note": "Plan §3 roles table (pdl-fixes: implementation-plan.md:95)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Clinical assessments and referrals are documented in a vårdgivare's own journal, pending a legal opinion (RDR-11).",
+  "newText": "Clinical assessments and referrals are documented by the clinician in the journal of the vårdgivare in whose activity the care is given, outside the study system, pending a legal opinion (RDR-11).",
+  "task": "B",
+  "note": "Plan §4 pt 4: echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Which vårdgivare's journal? What are the clinicians' employer and capacity?",
+  "newText": "Which vårdgivare's journal, that is, in whose activity would the care be given (which can be the forskningshuvudman's own)? What are the clinicians' employer and capacity?",
+  "task": "B",
+  "note": "Plan §15 Q-08 question: in whose activity the care is given."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(SRC-LAW-11, EXT; RDR-05 fallback). | Research record; referrals journaled by the clinician's vårdgivare; acute risk in a pre-consent call is handled outside the platform | G2 (opinion) / G3 |",
+  "newText": "(SRC-LAW-11, EXT; RDR-05 fallback). Which journal system would the clinicians write in, and can it receive a draft entry through an interface or open a person from a link (the conduit options of RDR-11; JF-01 i)? | Research record; referrals journaled by the clinician in the journal of the vårdgivare in whose activity the care is given; acute risk in a pre-consent call is handled outside the platform; no conduit to a journal is built before JF-01 is answered (RDR-11) | G2 (opinion) / G3 |",
+  "task": "A",
+  "note": "Plan §15 Q-08: conduit question and default appended (conduit-drafts.md §3); default 'journaled by the clinician's vårdgivare' fixed per the PDL check."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "plus one human review of the interest page, allocation and crossover routes; high findings closed before G5.",
+  "newText": "plus one human review of the allocation and crossover routes and of the recruitment host's pages (the study-information page and, if built, the interest form); high findings closed before G5.",
+  "task": "C",
+  "note": "WP18-T03: the recruitment host is always built for the RCT (decision (c))."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "and WP04-T04 with its tests). No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |",
+  "newText": "and WP04-T04 with its tests). Owner direction 2026-12-11, journal conduit: §15 Q-08 asks which journal system the clinicians would write in and whether it can receive a draft entry through an interface or open a person from a link (RDR-11; JF-01 i), and its default adds that no conduit to a journal is built before JF-01 is answered. The PDL wording check of 2026-12-11: §3 (study clinicians), §4 pt 4 and §15 Q-08 say that the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself, and that the journal duty follows care given by a professional listed in PDL 3 kap. 3 §, not the employer alone. Leftover of decision (c): WP18-T03's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |",
+  "task": "A",
+  "note": "Plan v0.13 history row extended (no new version)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| 2 kap. 6 § (a vårdgivare, and each myndighet in a region or kommun that bedriver hälso- och sjukvård, is personuppgiftsansvarig), 3 kap. 1 § (journal \"vid vård av patienter\"), 3 kap. 3 §, 3 kap. 17 § (a journalhandling is kept at least ten years after the last entry); prop. 2007/08:126 p. 203:",
+  "newText": "| 1 kap. 3 § (definitions: a vårdgivare is a \"Statlig myndighet, region och kommun i fråga om sådan hälso- och sjukvård som myndigheten, regionen eller kommunen har ansvar för (offentlig vårdgivare)\" or a private body that carries on hälso- och sjukvård, so being a vårdgivare is a functional status and a forskningshuvudman that is a state authority is the vårdgivare for any care it is responsible for; a patientjournal is \"En eller flera journalhandlingar som rör samma patient\"), 2 kap. 6 § (a vårdgivare, and each myndighet in a region or kommun that bedriver hälso- och sjukvård, is personuppgiftsansvarig), 3 kap. 1 § (journal \"vid vård av patienter\"), 3 kap. 3 § (the journal duty rests on individual professionals, not on the vårdgivare: anyone with legitimation or särskilt förordnande under patientsäkerhetslagen 4 kap., and the unlicensed roles listed in points 2–4), 3 kap. 4 § (\"Den som för patientjournal ansvarar för sina uppgifter i journalen.\") and 10 § (an entry is signed by the person responsible for it, unless that is obehövligt or there is a synnerligt hinder), 3 kap. 17 § (a journalhandling is kept at least ten years after the last entry); prop. 2007/08:126 pp. 50 and 224: state authorities that provide individual care alongside their main task, for example universities and högskolor, are separate vårdgivare in PDL's sense; p. 78: the journal is not to cease to be \"knuten till den vårdgivare inom vars verksamhet journalföringen sker\"; p. 106: the journal-keeping duty rests in the first place on the professional, and each electronic journalhandling stays tied to the vårdgivare responsible for documents drawn up or received in its own activity; p. 203:",
+  "task": "B",
+  "note": "SRC-LAW-07 row: glosses for 1 kap. 3 §, 3 kap. 3 §, 3 kap. 4 and 10 §§, prop. pp. 50, 78, 106, 224; status unchanged (PRIM)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "the candidate Art. 6(3) basis only if a Region authority were controller (Q-02). 2 kap. 3 § (Lag 2019:973):",
+  "newText": "the candidate Art. 6(3) basis only if a Region authority were controller (Q-02). 2 kap. 1 § p. 1 (definition of hälso- och sjukvård: \"Med hälso- och sjukvård avses i denna lag 1. åtgärder för att medicinskt förebygga, utreda och behandla sjukdomar och skador,\"); relied on under KI only for whether any part of the study is hälso- och sjukvård, and so whether KI would be vårdgivare for that part (JF-01). 2 kap. 3 § (Lag 2019:973):",
+  "task": "B",
+  "note": "SRC-LAW-21 row: HSL 2 kap. 1 § added (on file under auto-2026-12-10b/se-statutes/); status unchanged (PRIM)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "and a human review of the interest page, allocation and crossover routes) shall be done, with high findings closed.",
+  "newText": "and a human review of the allocation and crossover routes and of the recruitment host's pages: the study-information page and, if built, the interest form) shall be done, with high findings closed.",
+  "task": "C",
+  "note": "REQ-SEC-009: the recruitment host is always built for the RCT (decision (c))."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "REQ-GOV-007 and REQ-GOV-012 no longer have complete evidence until their sign-off is human-checked. No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |",
+  "newText": "REQ-GOV-007 and REQ-GOV-012 no longer have complete evidence until their sign-off is human-checked. The PDL wording check of 2026-12-11: SRC-LAW-07 glosses 1 kap. 3 § (a state authority is the vårdgivare for the care it is responsible for), 3 kap. 3 § (the journal duty rests on individual professionals), 3 kap. 4 and 10 §§ and prop. 2007/08:126 pp. 50, 78, 106 and 224; SRC-LAW-21 adds HSL 2 kap. 1 § (definition of hälso- och sjukvård); both stay PRIM, the new citations quoted in checklist v0.9. Leftover of decision (c): REQ-SEC-009's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |",
+  "task": "B",
+  "note": "Matrix v0.14 history row extended (no new version)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- f) Om journalplikt finns för c (och eventuellt b och d): räcker det att klinikerns vårdgivare dokumenterar i sitt eget journalsystem, medan studiesystemet",
+  "newText": "- f) Om journalplikt finns för c (och eventuellt b och d): räcker det att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges, medan studiesystemet",
+  "task": "B",
+  "note": "JF-01 f: echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "(Egenvårds dokumentation anger 10 år enligt patientdatalagen 3 kap. 17 §; INT. Lydelsen stämmer med den sparade konsoliderade texten, och paragrafen finns nu i SRC-LAW-07:s lista; EXT tills en namngiven person verifierat.) Kan kravet uppfyllas genom dokumentation i vårdgivarens journal i stället för i studiesystemet?",
+  "newText": "(Egenvårds dokumentation anger 10 år enligt patientdatalagen 3 kap. 17 §; INT. Den sparade konsoliderade texten anger en minsta tid, räknad från den sista uppgiften: \"En journalhandling ska bevaras minst tio år efter det att den sista uppgiften fördes in i handlingen.\" Paragrafen finns i SRC-LAW-07:s lista; primärtext finns i evidence; EXT tills en namngiven person verifierat.) Kan kravet uppfyllas genom dokumentation i journalen hos den vårdgivare i vars verksamhet vården ges i stället för i studiesystemet?",
+  "task": "B",
+  "note": "JF-01 g: quotes the statutory wording of PDL 3 kap. 17 § (pdl-fixes: frågor-till-juridisk-bedömning.md:125)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Vem är personuppgiftsansvarig för vårdbehandlingen (PDL 2 kap. 6 §)?",
+  "newText": "Vem är personuppgiftsansvarig för vårdbehandlingen (PDL 2 kap. 6 §)?\n- i) Om journalplikt finns för någon av a–d: får klinikern, med ett eget avsiktligt klick per post, låta studiesystemet skicka ett utkast till en journalanteckning (text, datum, kliniker och studiekod) till journalsystemet hos den vårdgivare i vars verksamhet vården ges, där klinikern granskar och signerar den? Inget förs i motsatt riktning, och studiesystemet sparar bara den kodade referensen (f). Vilken sekretessbrytande bestämmelse och vilken rättslig grund enligt dataskyddsförordningen krävs för att uppgifterna lämnas från KI:s forskning till vårdgivaren, också om vårdgivaren är KI och vården en egen verksamhetsgren (OSL 8 kap. 2 §, SRC-LAW-17; SRC-LAW-02), och måste informationstexten och etikansökan beskriva överföringen? Om journalföringen bara gäller enstaka säkerhetskontakter och remisser: räcker då en länk som öppnar journalen på rätt person utan att några uppgifter förs över?",
+  "task": "A",
+  "note": "JF-01 new sub-question i) after h) (conduit-drafts.md §1); 'vårdgivarens journalsystem' written per the PDL fix, and KI-as-vårdgivare case named (OSL 8 kap. 2 §)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Om rutinmässig återkoppling är vård dokumenteras vården i en patientjournal utanför studiesystemet: i vårdgivarens befintliga journal, där klinikern skriver direkt eller kopierar från studiesystemets återkopplingspost; visar svaret att vården sker i KI:s egen verksamhet (e) bestämmer KI var journalen förs, utanför studiesystemet. Studiesystemet får ingen journalmodul (RDR-02, RDR-11); att lägga till en vore ett beslut av ägaren, eftersom det rör den icke förhandlingsbara regeln om ingen journal.",
+  "newText": "- Om rutinmässig återkoppling är vård dokumenteras vården i en patientjournal utanför studiesystemet: i den befintliga journalen hos den vårdgivare i vars verksamhet vården ges, där klinikern skriver direkt eller kopierar från studiesystemets återkopplingspost; visar svaret att vården sker i KI:s egen verksamhet (e) bestämmer KI var journalen förs, utanför studiesystemet. Studiesystemet får ingen journalmodul (RDR-02, RDR-11); att lägga till en vore ett beslut av ägaren, eftersom det rör den icke förhandlingsbara regeln om ingen journal.\n- Svaret på i avgör hur klinikern slipper skriva samma sak i två system: en länk utan överföring om journalföringen är sällsynt, eller en envägskopia som klinikern själv utlöser om den rutinmässiga återkopplingen är vård (RDR-11). Studiesystemet förblir utan journalmodul i båda fallen. Ingen av dem byggs innan JF-01 är besvarad och ägaren har valt; en byggd koppling är en ny funktion som först kräver en rad i avsiktsförklaringens §3.",
+  "task": "A",
+  "note": "JF-01 'Varför det spelar roll': new bullet after the bullet beginning 'Om rutinmässig återkoppling är vård' (conduit-drafts.md §1); that bullet's 'vårdgivarens befintliga journal' fixed per the PDL check."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Varje individuell klinisk bedömning och varje remiss dokumenteras av klinikerns vårdgivare i dess eget journalsystem [ATT FYLLA I: J-05].",
+  "newText": "Varje individuell klinisk bedömning och varje remiss dokumenteras av klinikern i journalen hos den vårdgivare i vars verksamhet vården ges, utanför studiesystemet [ATT FYLLA I: J-05].",
+  "task": "B",
+  "note": "JF-01 Planens standardantagande (pdl-fixes: frågor-till-juridisk-bedömning.md:136); J-05 field untouched."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Patientdatalagen (2008:355) 3 kap. 1 och 3 §§ (SRC-LAW-07) — konsoliderad text finns i evidence; EXT tills en namngiven person verifierat.",
+  "newText": "- Patientdatalagen (2008:355) 1 kap. 3 § (definitionen av vårdgivare) och 3 kap. 1, 3, 4 och 10 §§ (SRC-LAW-07) — konsoliderad text finns i evidence; EXT tills en namngiven person verifierat.",
+  "task": "B",
+  "note": "JF-01 sources: provisions the PDL fix relies on."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Prop. 2007/08:126 s. 51 och 203 om forskning som är integrerad med vård (SRC-LAW-07)",
+  "newText": "- Prop. 2007/08:126 s. 51 och 203 om forskning som är integrerad med vård, s. 50 och 224 om statliga myndigheter, till exempel universitet och högskolor, som separata vårdgivare, och s. 78 och 106 om att journalen är knuten till den vårdgivare inom vars verksamhet journalföringen sker (SRC-LAW-07)",
+  "task": "B",
+  "note": "JF-01 sources: prop. pages the PDL fix relies on."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Hälso- och sjukvårdslagen (2017:30), definitionen av hälso- och sjukvård — ej i källregistret (SRC-LAW-21 omfattar bara 18 kap. 2 §).",
+  "newText": "- Hälso- och sjukvårdslagen (2017:30) 2 kap. 1 §, definitionen av hälso- och sjukvård, och 2 kap. 3 §, definitionen av vårdgivare (SRC-LAW-21) — konsoliderad text finns i evidence; EXT tills en namngiven person verifierat.",
+  "task": "B",
+  "note": "Stale note (pdl-fixes: frågor-till-juridisk-bedömning.md:144); HSL 2 kap. 1 § now in SRC-LAW-21."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "eller har vårdnadshavare en roll (OSL 12 kap.; ej i källregistret)?",
+  "newText": "eller har vårdnadshavare en roll (OSL 12 kap. 3 §, SRC-LAW-17; primärtext finns i evidence; EXT tills en namngiven person verifierat)?",
+  "task": "B",
+  "note": "Stale note JF-03 a (pdl-fixes: :203); SRC-LAW-17 lists 12 kap. 3 §."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Kan vårdnadshavare ha rätt att ta del av uppgifter om deltagandet (OSL 12 kap.; ej i källregistret)?",
+  "newText": "Kan vårdnadshavare ha rätt att ta del av uppgifter om deltagandet (OSL 12 kap. 3 §, SRC-LAW-17; primärtext finns i evidence; EXT tills en namngiven person verifierat)?",
+  "task": "B",
+  "note": "Stale note JF-05 c (pdl-fixes: :281); föräldrabalken stays 'ej i källregistret'."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Föräldrabalken; OSL 12 kap. om vårdnadshavare — ej i källregistret.",
+  "newText": "- OSL 12 kap. 3 § om vårdnadshavare (SRC-LAW-17) — primärtext finns i evidence; EXT tills en namngiven person verifierat.\n- Föräldrabalken — ej i källregistret.",
+  "task": "B",
+  "note": "Stale note JF-05 sources (pdl-fixes: :309)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- f) En klinikers individuella bedömning eller hänvisning, som dokumenteras i vårdgivarens egen journal (RDR-11):",
+  "newText": "- f) En klinikers individuella bedömning eller hänvisning, som klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges (RDR-11):",
+  "task": "B",
+  "note": "JF-23 f: echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| Patientdatalagen (2008:355) 2 kap. 6 §, 3 kap. 1, 3 och 17 §§; prop. 2007/08:126 (SRC-LAW-07) | JF-01 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat; 2 kap. 6 § och 3 kap. 17 § finns inte i SRC-LAW-07:s lista |",
+  "newText": "| Patientdatalagen (2008:355) 1 kap. 3 §, 2 kap. 6 §, 3 kap. 1, 3, 4, 10 och 17 §§; prop. 2007/08:126 s. 50, 51, 78, 106, 203 och 224 (SRC-LAW-07) | JF-01 | konsoliderad text och propositionen finns i evidence; EXT tills en namngiven person verifierat |",
+  "task": "B",
+  "note": "§7 PDL row: stale note removed (pdl-fixes: :1071); SRC-LAW-07 lists 2 kap. 6 § and 3 kap. 17 §."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "12 kap. 1–3 §§, 40 kap. 7 g §, 44 kap. 5 § p. 6 (SRC-LAW-17); prop. 2022/23:97 | JF-01, JF-02, JF-03, JF-04, JF-15,",
+  "newText": "12 kap. 1–3 §§, 40 kap. 7 g §, 44 kap. 5 § p. 6 (SRC-LAW-17); prop. 2022/23:97 | JF-01, JF-02, JF-03, JF-04, JF-05, JF-15,",
+  "task": "B",
+  "note": "§7 OSL row: JF-05 now cites 12 kap. 3 § through SRC-LAW-17."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (folkhälsovetenskapligt forskningsarbete); prop. 2017/18:298 (SRC-LAW-21) | — (tidigare JF-06) | gäller inte när KI är forskningshuvudman |",
+  "newText": "| Hälso- och sjukvårdslagen (2017:30) 2 kap. 1 § (definitionen av hälso- och sjukvård) och 2 kap. 3 § (definitionen av vårdgivare) (SRC-LAW-21) | JF-01, JF-11, JF-23 | konsoliderad text finns i evidence; EXT tills en namngiven person verifierat |\n| Hälso- och sjukvårdslagen (2017:30) 18 kap. 2 § (folkhälsovetenskapligt forskningsarbete); prop. 2017/18:298 (SRC-LAW-21) | — (tidigare JF-06) | gäller inte när KI är forskningshuvudman |",
+  "task": "B",
+  "note": "§7: HSL definitions moved from the 'ej i källregistret' row to a SRC-LAW-21 row."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| OSL 2 kap. 1 § och 12 kap. om vårdnadshavare; definitionerna i hälso- och sjukvårdslagen och patientsäkerhetslagen (2010:659); föräldrabalken; diskrimineringslagen (2008:567) | JF-01, JF-02, JF-03, JF-05, JF-12 | ej i källregistret — ledtrådar för juristen; verifieras före användning |",
+  "newText": "| Definitionen av hälso- och sjukvårdspersonal i patientsäkerhetslagen (2010:659); föräldrabalken; diskrimineringslagen (2008:567) | JF-01, JF-05, JF-12 | ej i källregistret — ledtrådar för juristen; verifieras före användning |",
+  "task": "B",
+  "note": "§7 stale row (pdl-fixes: :1113): OSL 2 kap. 1 §, OSL 12 kap. and HSL are in the register; PSL, FB and DL are not."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Delfråga a gäller RCT:ns öppna informationssida och ett eventuellt intresseformulär i stället för den öppna intressesidan. Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |",
+  "newText": "Delfråga a gäller RCT:ns öppna informationssida och ett eventuellt intresseformulär i stället för den öppna intressesidan. JF-01 (ägarens inriktning 2026-12-11, kopplingen till journalen): ny delfråga i om en envägskopia som klinikern själv utlöser, eller en länk utan överföring, och en ny punkt under \"Varför det spelar roll för systemet\"; ingen koppling byggs innan JF-01 är besvarad och ägaren har valt. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: JF-01 f, g, \"Varför det spelar roll för systemet\" och standardantagandet samt JF-23 f anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; g återger 3 kap. 17 § ordagrant (minst tio år efter den sista uppgiften); JF-01:s källor och §7 tar upp 1 kap. 3 §, 3 kap. 4 och 10 §§, prop. 2007/08:126 s. 50, 78, 106 och 224 och HSL 2 kap. 1 och 3 §§ (SRC-LAW-21); de inaktuella noterna \"ej i källregistret\" om OSL 12 kap. 3 § (JF-03 a, JF-05 c och JF-05:s källor) och om OSL 2 kap. 1 §, HSL och PDL 2 kap. 6 § och 3 kap. 17 § (JF-01:s källor och §7) är rättade. Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |",
+  "task": "A",
+  "note": "JF list v0.8 history row extended (no new version)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "(SRC-LAW-07; EXT — verifieras mot primärkälla).\n\nStandardantagandet (Q-08) är (a) för rutinmässig protokollverksamhet, och att remisser journalförs av klinikerns vårdgivare.",
+  "newText": "(SRC-LAW-07; primärtext finns i evidence; EXT tills en namngiven person verifierat).\n\nValet mellan (a) och (b) avgör inte ensamt om journalplikt finns. Plikten följer av att någon som anges i patientdatalagen 3 kap. 3 §, främst den som har legitimation, ger vård av patienter, oavsett arbetsgivare; den som för journalen ansvarar för sina uppgifter i den och signerar dem (3 kap. 4 och 10 §§). Forskningshuvudmannen kan själv vara vårdgivare för den vården: en statlig myndighet är vårdgivare i fråga om den hälso- och sjukvård som den har ansvar för (1 kap. 3 §; prop. 2007/08:126 s. 50 och 224). Gäller (a) och visar JF-01 ändå att någon del är vård, förs journalen alltså hos den vårdgivare i vars verksamhet vården ges, vilket kan vara KI (JF-01 e; SRC-LAW-07; primärtext finns i evidence; EXT tills en namngiven person verifierat).\n\nStandardantagandet (Q-08) är (a) för rutinmässig protokollverksamhet, och att remisser journalförs av klinikern i journalen hos den vårdgivare i vars verksamhet vården ges.",
+  "task": "B",
+  "note": "Roles memo §8.2: EXT label fixed (pdl-fixes: roller-och-dataflöden.md:259), employer/capacity binary gets the caveat (:258), default 'journalförs av klinikerns vårdgivare' fixed (:261)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "dokumenteras av klinikerns vårdgivare i vårdgivarens eget ordinarie journalsystem [ATT FYLLA I: P-20, vilken vårdgivare och vilket journalsystem].",
+  "newText": "dokumenteras av klinikern i det ordinarie journalsystemet hos den vårdgivare i vars verksamhet vården ges, utanför studiesystemet [ATT FYLLA I: P-20, vilken vårdgivare och vilket journalsystem].",
+  "task": "B",
+  "note": "Roles memo §8.3 (pdl-fixes: :268); P-20 field untouched."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "i vårdgivarens befintliga journal eller, om vården sker i KI:s egen verksamhet, där KI bestämmer.",
+  "newText": "i den befintliga journalen hos den vårdgivare i vars verksamhet vården ges eller, om vården sker i KI:s egen verksamhet, där KI bestämmer.",
+  "task": "B",
+  "note": "Roles memo §8.3: echo of the RDR-11 Revisit-when shorthand."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Klinisk bedömning eller remiss | Dokumenteras av vårdgivaren. Studiesystemet sparar bara en kodad referens (§8.3). |",
+  "newText": "| Klinisk bedömning eller remiss | Dokumenteras av klinikern i journalen hos den vårdgivare i vars verksamhet vården ges. Studiesystemet sparar bara en kodad referens (§8.3). |",
+  "task": "B",
+  "note": "Roles memo §11.2 F8: echo of the shorthand."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| Patientdatalagen (2008:355) 3 kap. 1 § (SRC-LAW-07) | Journalplikt |",
+  "newText": "| Patientdatalagen (2008:355) 1 kap. 3 § och 3 kap. 1, 3, 4 och 10 §§; prop. 2007/08:126 s. 50 och 224 (SRC-LAW-07) | Journalplikt; vem som för journalen; forskningshuvudmannen som vårdgivare |",
+  "task": "B",
+  "note": "Roles memo §13: the provisions §8.2 now cites."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "§3.3 p. 11: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. Piloten är oförändrad. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "newText": "§3.3 p. 11: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. Piloten är oförändrad. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: §8.2 anger att valet mellan (a) och (b) inte ensamt avgör journalplikten, att plikten följer av att en yrkesutövare enligt patientdatalagen 3 kap. 3 § ger vård av patienter och att forskningshuvudmannen själv kan vara vårdgivare (1 kap. 3 §; prop. 2007/08:126 s. 50 och 224); §8.2, §8.3 och §11.2 F8 anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; patientdatalagen 3 kap. 1 § i §8.2 märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\", och §13 tar upp de bestämmelser som §8.2 hänvisar till. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "task": "B",
+  "note": "Roles memo v0.9 history row extended (no new version)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Vad:** Ange studieklinikernas arbetsgivare och i vilken egenskap de arbetar: forskningspersonal hos forskningshuvudmannen eller vårdpersonal hos en vårdgivare. Ange också vilken vårdgivare och vilket journalsystem som dokumenterar kliniska bedömningar och remisser. Uppgifterna behövs som underlag för JF-01.",
+  "newText": "  - **Vad:** Ange studieklinikernas arbetsgivare och i vilken egenskap de arbetar: forskningspersonal hos forskningshuvudmannen eller vårdpersonal hos en vårdgivare. Egenskapen avgör inte ensam journalplikten: den följer av att en yrkesutövare som anges i patientdatalagen 3 kap. 3 § ger vård av patienter, och forskningshuvudmannen kan själv vara vårdgivare för den vården (1 kap. 3 §; JF-01 e). Ange också i vilken vårdgivares verksamhet kliniska bedömningar och remisser i så fall ges, och i vilket journalsystem klinikern dokumenterar dem. Vilket journalsystem skulle klinikerna skriva i, och kan det ta emot ett utkast till journalanteckning via ett gränssnitt eller öppnas på rätt person via en länk (kopplingsalternativen i RDR-11; JF-01 i)? Uppgifterna behövs som underlag för JF-01.",
+  "task": "A",
+  "note": "G0 FH-05 Vad: conduit question (conduit-drafts.md §3) and the employer/capacity caveat (pdl-fixes: g0-beslutsunderlag.md:164)."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Remisser journalförs av klinikerns vårdgivare (Q-08; RDR-11). Journalplikten gäller enligt uppgift \"vid vård av patienter\" (PDL 3 kap. 1 §; EXT — verifieras mot primärkälla).",
+  "newText": "Remisser journalförs av klinikern i journalen hos den vårdgivare i vars verksamhet vården ges (Q-08; RDR-11). Journalplikten gäller \"vid vård av patienter\" (PDL 3 kap. 1 §; primärtext finns i evidence; EXT tills en namngiven person verifierat).",
+  "task": "B",
+  "note": "G0 FH-05 Standardantagande (pdl-fixes: g0-beslutsunderlag.md:166): shorthand and EXT label fixed."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Klinikernas egenskap; krävs flerfaktorsautentisering för läslänken om det är vård? | Forskningsdokumentation; remisser journalförs av vårdgivaren; akut risk",
+  "newText": "Klinikernas egenskap; krävs flerfaktorsautentisering för läslänken om det är vård? Vilket journalsystem, och kan det ta emot en envägskopia eller en länk (RDR-11)? | Forskningsdokumentation; remisser journalförs av klinikern hos den vårdgivare i vars verksamhet vården ges; akut risk",
+  "task": "A",
+  "note": "G0 §7 Q-08: conduit question (conduit-drafts.md §3); default shorthand fixed per the PDL check."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Patientdatalagen (2008:355) 3 kap. 1 § (SRC-LAW-07) | Journalplikt |",
+  "newText": "| Patientdatalagen (2008:355) 1 kap. 3 § och 3 kap. 1 och 3 §§ (SRC-LAW-07) | Journalplikt; forskningshuvudmannen som vårdgivare |",
+  "task": "B",
+  "note": "G0 source table: the provisions FH-05 now cites."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "versionerna av roll-PM:et (v0.9), frågelistan (v0.8), MDR-dispositionen (v0.6), systembeskrivningen (v0.7), metoden (v0.6) och registret (v0.5). Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "newText": "versionerna av roll-PM:et (v0.9), frågelistan (v0.8), MDR-dispositionen (v0.6), systembeskrivningen (v0.7), metoden (v0.6) och registret (v0.5). FH-05 och §7 Q-08 (ägarens inriktning 2026-12-11, kopplingen till journalen): vilket journalsystem klinikerna skulle skriva i, och om det kan ta emot ett utkast till journalanteckning eller öppnas på rätt person via en länk (RDR-11; JF-01 i). FH-05, §7 Q-08 och källtabellen (kontrollen av formuleringarna om patientdatalagen 2026-12-11): klinikern journalför hos den vårdgivare i vars verksamhet vården ges, egenskapen avgör inte ensam journalplikten och forskningshuvudmannen kan själv vara vårdgivare (1 kap. 3 §); patientdatalagen 3 kap. 1 § märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\". Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "task": "A",
+  "note": "G0 pack v0.9 history row extended (no new version)."
+ },
+ {
+  "file": "docs/system-description/v1.0-utkast.md",
+  "oldText": "(patientdatalagen 3 kap. 1 §; EXT — verifieras mot primärkälla) utreds i ett rättsutlåtande. I väntan på det gäller förslaget att kliniska bedömningar och hänvisningar journalförs av klinikerns vårdgivare i dess eget journalsystem;",
+  "newText": "(patientdatalagen 3 kap. 1 §; primärtext finns i evidence; EXT tills en namngiven person verifierat) utreds i ett rättsutlåtande. I väntan på det gäller förslaget att klinikern journalför kliniska bedömningar och hänvisningar i journalen hos den vårdgivare i vars verksamhet vården ges;",
+  "task": "B",
+  "note": "SD §5 Säkerhetsposter: EXT label on PDL 3 kap. 1 § (text on file) and the shorthand fixed."
+ },
+ {
+  "file": "docs/system-description/v1.0-utkast.md",
+  "oldText": "Läsanvisningen anger version 0.7. Inget fält att fylla i och inget fält för underskrift eller verifiering är ifyllt |",
+  "newText": "Läsanvisningen anger version 0.7. §5, Säkerhetsposter (kontrollen av formuleringarna om patientdatalagen 2026-12-11): klinikern journalför i journalen hos den vårdgivare i vars verksamhet vården ges, och patientdatalagen 3 kap. 1 § märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\". Inget fält att fylla i och inget fält för underskrift eller verifiering är ifyllt |",
+  "task": "B",
+  "note": "System description v0.7 history row extended (no new version)."
+ },
+ {
+  "file": "docs/system-description/summary-for-researchers.md",
+  "oldText": "**Version:** 0.2 (draft)",
+  "newText": "**Version:** 0.3 (draft)",
+  "task": "B",
+  "note": "Summary bumped once in this change set."
+ },
+ {
+  "file": "docs/system-description/summary-for-researchers.md",
+  "oldText": "Clinical assessments are documented in the care provider's own records.",
+  "newText": "Clinical assessments are documented by the clinician in the records of the care provider (vårdgivare) in whose activity the care is given.",
+  "task": "B",
+  "note": "Echo of the RDR-11 shorthand."
+ },
+ {
+  "file": "docs/system-description/summary-for-researchers.md",
+  "oldText": "| 2026-12-11 | 0.2 | Design simplification cut 13 (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"): the allocation list is prepared by an independent person, the list generator, instead of an independent statistician. |",
+  "newText": "| 2026-12-11 | 0.2 | Design simplification cut 13 (owner direction 2026-12-11, decisions 1–4, \"Approve all 77\"): the allocation list is prepared by an independent person, the list generator, instead of an independent statistician. |\n| 2026-12-11 | 0.3 | The PDL wording check of 2026-12-11: clinical assessments are documented by the clinician in the records of the care provider in whose activity the care is given (RDR-11). |",
+  "task": "B",
+  "note": "Summary history row 0.3."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../verification/source-verification-checklist.md` v0.8.",
+  "newText": "- `../verification/source-verification-checklist.md` v0.9.",
+  "task": "B",
+  "note": "Binds-to aligned to checklist v0.9."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "JF list v0.8, checklist v0.8 (unchanged).",
+  "newText": "JF list v0.8, checklist v0.9 (after the PDL wording check of 2026-12-11).",
+  "task": "B",
+  "note": "Method v0.6 history row extended (no new version)."
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.8 (prepared by Claude Code; nothing verified) |",
+  "newText": "| draft v0.9 (prepared by Claude Code; nothing verified) |",
+  "task": "B",
+  "note": "README status cell aligned to checklist v0.9."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "**Version:** 0.8 (DRAFT",
+  "newText": "**Version:** 0.9 (DRAFT",
+  "task": "B",
+  "note": "Checklist bumped once in this change set."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| SRC | Status (matrix v0.13) | Open item |",
+  "newText": "| SRC | Status (matrix v0.14) | Open item |",
+  "task": "B",
+  "note": "§3 header names matrix v0.14."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| FR JF-01 g (l.125), l.1083 | Ten-year retention (3 kap. 17 §) |",
+  "newText": "| FR JF-01 g (l.125), l.1083; RDR-11 Reasoning | Retention of at least ten years after the last entry (3 kap. 17 §) |",
+  "task": "B",
+  "note": "Row label (pdl-fixes: source-verification-checklist.md:305)."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "som myndigheten utför. | supports (now in the register row) |",
+  "newText": "som myndigheten utför. | supports (now in the register row) |\n| M SRC-LAW-07; RDR-11 Default decision; RO §8.2; G0 FH-05; P §3; FR JF-01 sources, §7 | A statlig myndighet is a vårdgivare for the hälso- och sjukvård it is responsible for, so the forskningshuvudman can itself be the vårdgivare for any care in the study | PDL 1 kap. 3 §, term Vårdgivare | Vårdgivare / Statlig myndighet, region och kommun i fråga om sådan hälso- och sjukvård som myndigheten, regionen eller kommunen har ansvar för (offentlig vårdgivare) samt annan juridisk person eller enskild näringsidkare som bedriver hälso- och sjukvård (privat vårdgivare). | partially — corrected: being a vårdgivare is a functional status; the research-staff versus care-staff choice now carries that caveat (RDR-11, RO §8.2, G0 FH-05, P §3) |\n| M SRC-LAW-07; RDR-11 Default decision; RO §8.2, §8.3, §11.2 F8; FR JF-01 f, standardantagande; G0 FH-05; SD §5; P §4 pt 4, Q-08 | The treating professional keeps the journal, answers for the entries and signs them | PDL 3 kap. 3 §, 4 § and 10 § | 3 § Skyldig att föra en patientjournal är 1. den som enligt 4 kap. patientsäkerhetslagen (2010:659) har legitimation eller särskilt förordnande att utöva ett visst yrke, 2. den som, utan att ha legitimation för yrket, utför arbetsuppgifter som annars bara ska utföras av logoped, psykolog eller psykoterapeut inom den allmänna hälso- och sjukvården eller utför sådana arbetsuppgifter inom den enskilda hälso- och sjukvården som biträde åt legitimerad yrkesutövare, 3. den som, utan att ha legitimation för yrket, utför samma slags arbetsuppgifter inom den allmänna hälso- och sjukvården som en hälso- och sjukvårdskurator, och 4. den som utför insatser enligt lagen (2019:1297) om koordineringsinsatser för sjukskrivna patienter. / 4 § Den som för patientjournal ansvarar för sina uppgifter i journalen. / 10 § En journalanteckning ska, om det inte är obehövligt eller finns något synnerligt hinder mot det, signeras av den som är ansvarig för uppgiften. | partially — corrected: the plan said the clinician's vårdgivare documents in its own journal; it now says the clinician documents, in the journal of the vårdgivare in whose activity the care is given |\n| M SRC-LAW-07; RDR-11 Default decision; RO §8.2; FR JF-01 sources, §7 | State authorities that provide individual care alongside their main task, for example universities, are separate vårdgivare | prop. 2007/08:126 s. 50 and s. 224 | Sådan hälso- och sjukvård bedrivs parallellt med annan verksamhet som utgör myndighetens huvuduppgift, t.ex. hos universitet och högskolor, Statens institutionsstyrelse, Kriminalvården eller Totalförsvarets pliktverk. Regeringen menar därför att det är naturligt att behandla dessa statliga myndigheter som separata vårdgivare i patientdatalagens mening. (s. 224: Dessa statliga myndigheter behandlas som separata vårdgivare i patientdatalagens mening.) | supports (s. 50 quoted after removing line-break hyphens) |\n| M SRC-LAW-07; RDR-11 Default decision; FR JF-01 sources, §7 | The journal stays tied to the vårdgivare in whose activity the journal-keeping takes place | prop. 2007/08:126 s. 78 and s. 106 | Det bör inte införas bestämmelser som skulle innebära att patienten äger sin journal eller att den inte längre ska vara knuten till den vårdgivare inom vars verksamhet journalföringen sker. (s. 106: Fortfarande är emellertid ansvaret för själva journalföringen i första hand knutet till den journalföringspliktiga yrkesutövaren. Varje elektronisk journalhandling kommer genom förslaget även i fortsättningen att vara knuten till en viss vårdgivare som ansvarar för handlingar som upprättas eller inkommer i den egna verksamheten.) | supports (s. 106 quoted after removing line-break hyphens) |",
+  "task": "B",
+  "note": "SRC-LAW-07 section: rows for the provisions added to the register row, quotes checked against the files on file."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "| supports — 2 kap. 1 § added to the register; FR now cites SRC-LAW-17 |",
+  "newText": "| supports — 2 kap. 1 § added to the register; FR now cites SRC-LAW-17 |\n| M SRC-LAW-17; FR JF-03 a, JF-05 c and sources, §7 | A minor's secrecy also applies towards the vårdnadshavare, except where the vårdnadshavare decides the minor's personal matters under FB 6 kap. 11 §, unless the minor would suffer betydande men | OSL 12 kap. 3 § | 3 § Sekretess till skydd för en enskild gäller, om den enskilde är underårig, även i förhållande till dennes vårdnadshavare. Sekretessen gäller dock inte i förhållande till vårdnadshavaren i den utsträckning denne enligt 6 kap. 11 § föräldrabalken har rätt och skyldighet att bestämma i frågor som rör den underåriges personliga angelägenheter, såvida inte 1. det kan antas att den underårige lider betydande men om uppgiften röjs för vårdnadshavaren, eller 2. det annars anges i denna lag. […] | supports — FR no longer marks OSL 12 kap. \"ej i källregistret\"; föräldrabalken itself is not in the register |",
+  "task": "B",
+  "note": "SRC-LAW-17 section: row for 12 kap. 3 §, now cited by the JF list through SRC-LAW-17."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "Lag (2019:973). | supports (whether any part is care is JF-01) |",
+  "newText": "Lag (2019:973). | supports (whether any part is care is JF-01) |\n| M SRC-LAW-21; FR JF-01 sources, §7 | Hälso- och sjukvård includes measures to medically prevent, investigate and treat illness and injury; whether a part of the study is such care decides JF-01 and whether KI is vårdgivare for it | HSL 2 kap. 1 § p. 1 | 1 § Med hälso- och sjukvård avses i denna lag 1. åtgärder för att medicinskt förebygga, utreda och behandla sjukdomar och skador, | supports — added to the register row; FR no longer marks the definition \"ej i källregistret\" (whether any part is care is JF-01) |",
+  "task": "B",
+  "note": "SRC-LAW-21 section: row for HSL 2 kap. 1 §."
+ },
+ {
+  "file": "docs/verification/source-verification-checklist.md",
+  "oldText": "No status changed; every sign-off field left blank; no source verified by a human. |",
+  "newText": "No status changed; every sign-off field left blank; no source verified by a human. |\n| 2026-12-11 | 0.9 | The PDL wording check of 2026-12-11. SRC-LAW-07: new rows quoting PDL 1 kap. 3 § (Vårdgivare), 3 kap. 3, 4 and 10 §§ and prop. 2007/08:126 s. 50, 78, 106 and 224, which the matrix row now glosses; the 3 kap. 17 § row is labelled \"Retention of at least ten years after the last entry\" instead of \"Ten-year retention\". SRC-LAW-21: new row quoting HSL 2 kap. 1 § p. 1. SRC-LAW-17: new row quoting OSL 12 kap. 3 §, which the JF list now cites through SRC-LAW-17. Each new quote was re-checked against the `.txt` search copy of the file on file (prop. s. 50 and 106 after removing line-break hyphens). Locations in the new rows name sections, not lines. §3 header names matrix v0.14; no status in §3 differs from it. No status changed; every sign-off field left blank; no source verified by a human. |",
+  "task": "B",
+  "note": "Checklist history row 0.9."
+ }
+]

@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkReqDbrGate, dbrHolds } from "../lib/basis.ts";
 import { traceReport } from "../lib/trace-report.ts";
@@ -19,11 +22,16 @@ import {
   checklistSections,
   deriveAllReqStatuses,
   deriveReqStatus,
+  evidenceComplete,
+  evidenceRowCounts,
   expandReqRefs,
+  folderHoldsFile,
   extSources,
+  isRootPath,
   isVerified,
   listTestFiles,
   parseReqRows,
+  parseEvidenceRows,
   parseSignOff,
   parseSourceRows,
   parseRdrStatuses,
@@ -34,6 +42,7 @@ import {
   tableIds,
   unverifiedSources,
   verNamesHuman,
+  verificationEvidenceLines,
   type FsAdapter,
   type GateEntry,
 } from "../lib/trace.ts";
@@ -82,6 +91,15 @@ describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () 
     expect(out).toMatch(/^Commit: \S+ \(commit date /m);
   });
 
+  it("REQ-DOC-001 REQ-GOV-012: pnpm trace:report reads the progress.md Verification evidence table, so a human-checked H: target completes a row its RDR holds (matrix rules 2 and 3)", () => {
+    const placeholder = "| — | — | — | — | — |";
+    expect(progress).toContain(placeholder);
+    const checked = progress.replace(placeholder, "| REQ-GOV-012 | Signed departures table, KI dnr 1-234/2027 | A. Person | 2027-03-01 | verified |");
+    const out = traceReport((rel) => (rel === "docs/progress.md" ? checked : readRepoFile(rel)));
+    expect(out).toMatch(/^RDR not approved \(\d+\): .*REQ-GOV-012 \[RDR-22 is "proposed"\]/m);
+    expect(traceReport()).not.toMatch(/^RDR not approved .*REQ-GOV-012/m);
+  });
+
   it('REQ-DOC-001 REQ-DOC-010: every live REQ row\'s Status cell is "—", and the derived statuses at HEAD hold no row at implemented on an unapproved RDR or unconfirmed DBR', () => {
     const rows = parseReqRows(matrix);
     expect(rows.filter((r) => !REQ_HAND_STATUSES.has(r.status)).map((r) => `${r.id}: ${r.status}`)).toEqual([]);
@@ -90,6 +108,29 @@ describe("REQ-DOC-001: traceability matrix rules (traceability-matrix §1)", () 
     const unapproved = rows.filter((r) => DONE.has(derived.get(r.id)?.status ?? "") && (r.rdr.match(/RDR-\d\d/g) ?? []).some((id) => rdrs.get(id) !== "approved"));
     expect(unapproved.map((r) => r.id)).toEqual([]);
     expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);
+  });
+
+  it("REQ-DOC-001 REQ-GOV-007 REQ-GOV-012: rules 2 and 8 at HEAD — every I:/D: target is a repository-root path, and no row with an H: target has complete evidence without a counting Verification evidence row (decision (d))", () => {
+    const rows = parseReqRows(matrix);
+    const bad = rows.flatMap((r) =>
+      parseVerification(r.verification)
+        .filter((e) => (e.kind === "I" || e.kind === "D") && !isRootPath(e.target))
+        .map((e) => `${r.id} ${e.kind}:${e.target}`),
+    );
+    expect(bad).toEqual([]);
+    const evidence = verificationEvidenceLines(progress);
+    const ctx = { rdrStatus: new Map<string, string>(), fs: realFs, evidence };
+    const checked = parseEvidenceRows(evidence).filter(evidenceRowCounts);
+    const unchecked = rows.filter(
+      (r) => parseVerification(r.verification).some((e) => e.kind === "H") && evidenceComplete(r, ctx) && !checked.some((e) => e.reqs.has(r.id)),
+    );
+    expect(unchecked.map((r) => r.id)).toEqual([]);
+    // The signed memo and the PI's signature are H: targets: neither the passing guard test nor the RDR document completes these rows.
+    for (const id of ["REQ-GOV-007", "REQ-GOV-012"]) {
+      const r = rows.find((x) => x.id === id);
+      expect(parseVerification(r?.verification ?? "").some((e) => e.kind === "H"), id).toBe(true);
+      expect(r !== undefined && evidenceComplete(r, { ...ctx, evidence: [] }), id).toBe(false);
+    }
   });
 
   it("REQ-DOC-001: rule 6 — every SRC-APP/SRC-FLOW source is covered or marked out of scope", () => {
@@ -458,15 +499,15 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
   it("REQ-DOC-001: accepts a consistent fixture and derives each row's status", () => {
     const m = [
       row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "—"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "H:signed memo", "—"),
       row("REQ-AAA-003", "BL-01", "RDR-01", "WP01", "T:tests/none.test.ts", "—"),
-      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:doc", "withdrawn"),
+      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:doc", "withdrawn"), // a withdrawn row's cell is not checked (rule 8)
     ].join("\n");
     const input = { matrix: m, rdrDoc: fixtureRdr, plan: fixturePlan, progress: "", fs: fakeFs };
     expect(checkMatrix(input)).toEqual([]);
     expect(Object.fromEntries(deriveAllReqStatuses(input))).toEqual({
       "REQ-AAA-001": { status: "implemented", holds: [] }, // RDR-02 approved; tests/x.test.ts proves it
-      "REQ-AAA-002": { status: "planned", holds: [] }, // I:doc is not a path
+      "REQ-AAA-002": { status: "planned", holds: [] }, // an H: target with no Verification evidence row
       "REQ-AAA-003": { status: "planned", holds: ['RDR-01 is "proposed"'] }, // the test file is missing
       "REQ-AAA-004": { status: "withdrawn", holds: [] },
     });
@@ -488,6 +529,7 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
     expect(joined).toContain('REQ-AAA-002: Status cell "done" is set by hand; only "—", "withdrawn" or "n/a" are allowed (status is derived, traceability-matrix §1; OD-1)');
     expect(joined).toContain('REQ-AAA-004: Status cell "implemented" is set by hand; only "—", "withdrawn" or "n/a" are allowed');
     expect(joined).toContain("REQ-AAA-004: primary WP01 does not list it under **Traces:** Implements");
+    expect(joined).toContain('REQ-AAA-004: "I:doc" is not a repository-root path');
     // Missing evidence and unapproved RDRs hold the derived status instead of failing CI.
     expect(joined).not.toMatch(/is (?:implemented|verified) but/);
     const ctx = { rdrStatus: parseRdrStatuses(fixtureRdr), fs: fakeFs, evidence: [] };
@@ -518,9 +560,9 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
       "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001, -002. Contributes to: REQ-AAA-003, REQ-AAA-009.\n\n" +
       "### WP02 — Y\n\n- **Traces:** Implements: REQ-AAA-003, REQ-AAA-001. Contributes to: none.\n";
     const m = [
-      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:doc", "—"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:doc", "—"),
-      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:doc", "—"),
+      row("REQ-AAA-001", "RC-01", "—", "WP01", "I:docs/x.md", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:docs/x.md", "—"),
+      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:docs/x.md", "—"),
     ].join("\n");
     const v = checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: fakeFs });
     expect(v).toEqual([
@@ -577,38 +619,158 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
     expect(checkMatrix({ ...base, rdr01Status: "preliminary-not-MDSW" })).toEqual([]);
   });
 
-  it("REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an existing I:/D: repository path", () => {
-    const f: FsAdapter = { exists: (rel) => rel === "docs/present.md" || rel === ".github/tpl.md", read: () => "" };
-    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…006. Contributes to: none.\n";
+  it("REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an I:/D: target that counts: a file once it exists, a folder ending in / once it holds a file", () => {
+    const present = new Set(["docs/present.md", ".github/tpl.md", "docs/validation/drills/", "docs/validation/empty/", "docs/validation/drills"]);
+    const f: FsAdapter = {
+      exists: (rel) => present.has(rel),
+      read: () => "",
+      holdsFile: (rel) => rel === "docs/validation/drills/",
+      isFolder: (rel) => rel.startsWith("docs/validation/drills") || rel.startsWith("docs/validation/empty"),
+    };
+    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…010. Contributes to: none.\n";
     const m = [
       row("REQ-AAA-001", "RC-01", "—", "WP01", "I:docs/missing.md", "—"),
-      row("REQ-AAA-002", "RC-01", "—", "WP01", "D:UAT walkthrough", "—"),
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "H:UAT walkthrough", "—"),
       row("REQ-AAA-003", "RC-01", "—", "WP01", "I:docs/present.md", "—"),
       row("REQ-AAA-004", "RC-01", "—", "WP01", "I:docs/missing.md; I:.github/tpl.md", "—"),
       row("REQ-AAA-005", "RC-01", "—", "WP01", "T:CI audit job", "—"),
       row("REQ-AAA-006", "RC-01", "—", "WP01", "T:CI audit job; I:docs/present.md", "—"),
+      row("REQ-AAA-007", "RC-01", "—", "WP01", "D:`docs/validation/drills/`", "—"),
+      row("REQ-AAA-008", "RC-01", "—", "WP01", "D:docs/validation/empty/", "—"),
+      row("REQ-AAA-009", "RC-01", "—", "WP01", "D:docs/validation/drills/", "—"),
+      row("REQ-AAA-010", "RC-01", "—", "WP01", "D:docs/validation/drills", "—"), // a folder named without the trailing /
     ].join("\n");
     const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f };
     expect(checkMatrix(input)).toEqual([]);
-    const derived = deriveAllReqStatuses(input);
-    expect([...derived].map(([id, d]) => `${id} ${d.status}`)).toEqual([
+    expect([...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`)).toEqual([
       "REQ-AAA-001 planned",
-      "REQ-AAA-002 planned",
+      "REQ-AAA-002 planned", // an H: target with no Verification evidence row
       "REQ-AAA-003 implemented",
       "REQ-AAA-004 implemented",
       "REQ-AAA-005 planned", // a T: entry that names no test file is not evidence
       "REQ-AAA-006 implemented", // ... and the row is judged by rule 8
+      "REQ-AAA-007 implemented", // the folder holds a file
+      "REQ-AAA-008 planned", // the folder exists but holds no file
+      "REQ-AAA-009 implemented",
+      "REQ-AAA-010 planned", // a folder counts only as a folder target ending in /, never as a file target
     ]);
+    // Without a holdsFile adapter no folder target counts.
+    const noList: FsAdapter = { exists: f.exists, read: f.read };
+    expect(deriveAllReqStatuses({ ...input, fs: noList }).get("REQ-AAA-009")?.status).toBe("planned");
   });
 
-  it("REQ-DOC-001: rule 3 — a row derives to verified only with a dated row in the progress.md Verification evidence table", () => {
+  it("REQ-DOC-001: rule 8 — on disk, a folder target holds a file only with a file that is not a dot-file, at any depth", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "trace-folder-"));
+    try {
+      expect(folderHoldsFile(path.join(dir, "missing"))).toBe(false);
+      fs.mkdirSync(path.join(dir, "drills", "2027"), { recursive: true });
+      fs.writeFileSync(path.join(dir, "drills", ".gitkeep"), "");
+      expect(folderHoldsFile(path.join(dir, "drills"))).toBe(false); // an empty subfolder and a dot-file
+      fs.writeFileSync(path.join(dir, "drills", "2027", "drill-1.md"), "x");
+      expect(folderHoldsFile(path.join(dir, "drills"))).toBe(true);
+      expect(folderHoldsFile(path.join(dir, "drills", "2027", "drill-1.md"))).toBe(false); // a file is not a folder
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+    expect(realFs.holdsFile?.("docs/system-description/")).toBe(true);
+    expect(realFs.holdsFile?.("docs/no-such-folder/")).toBe(false);
+    expect(realFs.isFolder?.("docs/system-description")).toBe(true);
+    expect(realFs.isFolder?.("docs/README.md")).toBe(false);
+    expect(realFs.isFolder?.("docs/no-such-folder")).toBe(false);
+  });
+
+  it("REQ-DOC-001: rule 8 — CI fails on an I:/D: target that is not a repository-root path, and such a target never counts, even where a file of that name exists", () => {
+    const present = new Set(["validation/soak.md", "docs/validation/restore-drill-*.md", "docs/present.md", "./docs/present.md", "intended-purpose-statement.md"]);
+    const f: FsAdapter = { exists: (rel) => present.has(rel), read: () => "", holdsFile: () => true };
+    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…008. Contributes to: none.\n";
+    const m = [
+      row("REQ-AAA-001", "RC-01", "—", "WP01", "D:validation/soak.md", "—"), // written relative to docs/
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "D:docs/validation/restore-drill-*.md", "—"), // a wildcard
+      row("REQ-AAA-003", "RC-01", "—", "WP01", "I:signed memo", "—"), // prose: evidence that is not a file is written H:
+      row("REQ-AAA-004", "RC-01", "—", "WP01", "I:./docs/present.md; I:../docs/present.md", "—"),
+      row("REQ-AAA-005", "RC-01", "—", "WP01", "I:docs/present.md; H:signed memo; I:CHANGELOG.md; I:ops/Caddyfile; I:`docs/runbooks/`", "—"),
+      row("REQ-AAA-006", "RC-01", "—", "WP01", "I:intended-purpose-statement.md", "—"), // a docs/ file named without docs/
+      row("REQ-AAA-007", "RC-01", "—", "WP01", "I:signed memo", "withdrawn"), // a withdrawn row's cell is not checked
+      row("REQ-AAA-008", "RC-01", "—", "WP01", "I:signed memo", "n/a"), // nor an n/a row's
+    ].join("\n");
+    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: f };
+    const msg = (id: string, t: string) => `${id}: "${t}" is not a repository-root path (a file, or a folder ending in "/", without a wildcard); evidence that is not a file is written H: (traceability-matrix rule 8)`;
+    expect(checkMatrix(input)).toEqual([
+      msg("REQ-AAA-001", "D:validation/soak.md"),
+      msg("REQ-AAA-002", "D:docs/validation/restore-drill-*.md"),
+      msg("REQ-AAA-003", "I:signed memo"),
+      msg("REQ-AAA-004", "I:./docs/present.md"),
+      msg("REQ-AAA-004", "I:../docs/present.md"),
+      msg("REQ-AAA-006", "I:intended-purpose-statement.md"),
+    ]);
+    expect([...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`)).toEqual([
+      "REQ-AAA-001 planned",
+      "REQ-AAA-002 planned",
+      "REQ-AAA-003 planned",
+      "REQ-AAA-004 planned",
+      "REQ-AAA-005 in-progress", // docs/present.md counts; the H: target is not checked
+      "REQ-AAA-006 planned",
+      "REQ-AAA-007 withdrawn",
+      "REQ-AAA-008 n/a",
+    ]);
+    expect(["docs/a.md", "docs/a/", ".github/x.md", "ops/Caddyfile", "CHANGELOG.md", "content/afa-20260248/INSTRUMENTS.md"].filter((x) => !isRootPath(x))).toEqual([]);
+    expect(["a.md", "validation/a.md", "/docs/a.md", "docs/*.md", "docs/a?.md", "docs/a b.md", "docs/../x.md"].filter((x) => isRootPath(x))).toEqual([]);
+  });
+
+  it("REQ-DOC-001 REQ-GOV-012: rule 2 — an H: target counts only through a counting Verification evidence row that names the document reference, so an existing draft never completes a sign-off row", () => {
+    const f: FsAdapter = { exists: (rel) => rel in files || rel === "docs/draft.md", read: (rel) => files[rel] ?? "" };
+    const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001…003. Contributes to: none.\n";
+    const m = [
+      row("REQ-AAA-001", "RC-01", "—", "WP01", "T:tests/x.test.ts; H:signed memo", "—"), // the test proves the ID; the memo is unchecked
+      row("REQ-AAA-002", "RC-01", "—", "WP01", "I:docs/draft.md (point 5); H:PI's signature", "—"), // a draft of the signed document exists
+      row("REQ-AAA-003", "RC-01", "—", "WP01", "H:DNS record", "—"),
+    ].join("\n");
+    const table = "## Verification evidence\n\n| REQ | Evidence ref | Checked by | Date | Result |\n|---|---|---|---|---|\n";
+    const run = (rows: string) => {
+      const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: `${table}${rows}\n`, fs: f };
+      expect(checkMatrix(input)).toEqual([]);
+      return [...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`);
+    };
+    expect(run("")).toEqual(["REQ-AAA-001 in-progress", "REQ-AAA-002 in-progress", "REQ-AAA-003 planned"]);
+    const ok = (id: string, ref = "KI dnr 1-234/2027") => `| ${id} | ${ref} | A. Person | 2027-05-01 | verified |`;
+    expect(run([ok("REQ-AAA-001"), ok("REQ-AAA-002"), ok("REQ-AAA-003")].join("\n"))).toEqual(["REQ-AAA-001 verified", "REQ-AAA-002 verified", "REQ-AAA-003 verified"]);
+    // No document reference, or a row rule 3 does not count, leaves the H: target unchecked.
+    expect(run([ok("REQ-AAA-001", "—"), ok("REQ-AAA-002", ""), ok("REQ-AAA-003", "[ATT FYLLA I]")].join("\n"))).toEqual(["REQ-AAA-001 in-progress", "REQ-AAA-002 in-progress", "REQ-AAA-003 planned"]);
+    expect(run("| REQ-AAA-003 | KI dnr 1-234/2027 | Claude Code | 2027-05-01 | verified |")).toContain("REQ-AAA-003 planned");
+    for (const ref of ["TBD", "n/a", "<document reference>"]) expect(run(ok("REQ-AAA-003", ref)), ref).toContain("REQ-AAA-003 planned");
+    // A document reference may hold words that NOT_A_HUMAN rejects in a Checked by cell.
+    expect(run(ok("REQ-AAA-003", "Pen-test report (automated and manual scan, script run by the tester), role-based access section"))).toContain("REQ-AAA-003 verified");
+    // pnpm trace:report reads the evidence table: a checked H: row held only by an RDR has complete evidence.
+    const [held] = parseReqRows(row("REQ-AAA-003", "RC-01", "RDR-01", "WP01", "H:DNS record", "—"));
+    const ctx = { rdrStatus: parseRdrStatuses(fixtureRdr), fs: f, evidence: verificationEvidenceLines(`${table}${ok("REQ-AAA-003")}\n`) };
+    expect(deriveReqStatus(held!, ctx)).toEqual({ status: "in-progress", holds: ['RDR-01 is "proposed"'] });
+    expect(evidenceComplete(held!, ctx)).toBe(true);
+    expect(evidenceComplete(held!, { ...ctx, evidence: [] })).toBe(false);
+  });
+
+  it("REQ-DOC-001: rule 3 — a row derives to verified only with a counting row in the progress.md Verification evidence table: REQ cell, Date cell, Result exactly verified, a person under Checked by", () => {
     const m = row("REQ-AAA-001", "SRC-APP-01", "RDR-02", "WP01", "T:tests/x.test.ts", "—");
     const p = "### WP01 — X\n\n- **Traces:** Implements: REQ-AAA-001. Contributes to: none.\n";
     const run = (progress: string) => deriveAllReqStatuses({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress, fs: fakeFs }).get("REQ-AAA-001")?.status;
     const table = "## Verification evidence\n\n| REQ | Evidence ref | Checked by | Date | Result |\n|---|---|---|---|---|\n";
     expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified |\n\n## Log\n`)).toBe("verified");
+    expect(run(`${table}| REQ-AAA-001, -002 | UAT-01 | A. Person | 2027-05-01 | verified |\n`)).toBe("verified");
+    expect(run("## Verification evidence\n\n| Date | REQ | Result | Checked by | Evidence ref |\n|---|---|---|---|---|\n| 2027-05-01 | REQ-AAA-001 | verified | A. Person | UAT-01 |\n")).toBe("verified");
     expect(run(`## Log\n\n- 2027-05-01 REQ-AAA-001 verified by A. Person\n\n${table}`)).toBe("implemented");
-    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\n`)).toBe("implemented");
+    for (const bad of [
+      "| REQ-AAA-001 | UAT-01 | A. Person | — | verified |", // no date
+      "| REQ-AAA-001 | UAT-01 2027-05-01 | A. Person | — | verified |", // the date is not in the Date cell
+      "| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | not verified |",
+      "| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified (in part) |",
+      "| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | Verified |",
+      "| REQ-AAA-001 | UAT-01 |  | 2027-05-01 | verified |",
+      "| REQ-AAA-001 | UAT-01 | — | 2027-05-01 | verified |",
+      "| REQ-AAA-001 | UAT-01 | Claude Code | 2027-05-01 | verified |",
+      "| REQ-AAA-001 | UAT-01 | <name> | 2027-05-01 | verified |",
+      "| REQ-AAA-002 | UAT-01 for REQ-AAA-001 | A. Person | 2027-05-01 | verified |", // the REQ is not in the REQ cell
+    ]) {
+      expect(run(`${table}${bad}\n`), bad).toBe("implemented");
+    }
     expect(checkMatrix({ matrix: m, rdrDoc: fixtureRdr, plan: p, progress: "", fs: fakeFs })).toEqual([]);
   });
 
@@ -694,6 +856,13 @@ describe("REQ-DOC-001: the checker catches broken matrices (fixtures)", () => {
     expect(parseVerification("T:tests/a.test.ts; I:docs/x.md")).toEqual([
       { kind: "T", target: "tests/a.test.ts" },
       { kind: "I", target: "docs/x.md" },
+    ]);
+    expect(parseVerification("T:tests/a.test.ts; H:signed memo; D:`docs/validation/drills/`; I:docs/r.md (RDR-22 point 5), H:PI's signature")).toEqual([
+      { kind: "T", target: "tests/a.test.ts" },
+      { kind: "H", target: "signed memo" },
+      { kind: "D", target: "docs/validation/drills/" },
+      { kind: "I", target: "docs/r.md" },
+      { kind: "H", target: "PI's signature" },
     ]);
   });
 });

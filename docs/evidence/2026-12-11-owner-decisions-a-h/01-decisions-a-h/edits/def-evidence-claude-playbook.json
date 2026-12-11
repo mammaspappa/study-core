@@ -1,0 +1,492 @@
+[
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 chain: add the H: kind",
+  "oldText": "D:<UAT script> | A:<analysis>",
+  "newText": "D:<UAT script> | A:<analysis> | H:<human-checked evidence>"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 rules intro: the target form of rule 8 fails CI; the rest of rule 8 derives status",
+  "oldText": "the first sentence of rule 4 (a cited RDR exists) and the Status-cell rule below fail CI; rules 2, 3, the rest of rule 4, 7(a) and 8 derive each row's status (owner direction 2026-12-11, OD-1):",
+  "newText": "the first sentence of rule 4 (a cited RDR exists), the first two sentences of rule 8 (the form of an `I:`/`D:` target) and the Status-cell rule below fail CI; rules 2, 3, the rest of rule 4, 7(a) and the rest of rule 8 derive each row's status (owner direction 2026-12-11, OD-1; evidence convention: owner direction 2026-12-11, decision (d)):"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 rule 2: H: targets (defined here) must be human-checked; a sign-off is an H: target, so a draft never completes the row",
+  "oldText": "A row derives to `implemented` only when every `T:` test file it names exists and contains a test whose title includes the REQ ID, and rules 4, 7(a) and 8 hold. It derives to `in-progress` when some named evidence exists, and otherwise to `planned`. A `T:` entry that names no test file (for example \"CI audit job\") is not evidence. `pnpm trace:report`",
+  "newText": "A row derives to `implemented` only when every `T:` test file it names exists and contains a test whose title includes the REQ ID, every `H:` target it names is human-checked, and rules 4, 7(a) and 8 hold. It derives to `in-progress` when some named evidence exists, and otherwise to `planned`. A `T:` entry that names no test file (for example \"CI audit job\") is not evidence. An `H:` target is evidence that is not a file in this repository, such as a signed memo, a DNS record, an external pen-test report or a document kept outside the repository, or any sign-off or approval. It is human-checked only through a row for the REQ in the `progress.md` Verification evidence table that counts under rule 3 and names the document reference in its Evidence ref cell. Where a requirement is that a person signs or approves a document, the Verification cell names that signature or approval as an `H:` target, so an existing draft of the document never completes the row (owner direction 2026-12-11, decision (d)). `pnpm trace:report`"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 rule 3: a Verification evidence row counts only with Result exactly `verified`, a date in the Date cell and a person under Checked by",
+  "oldText": "3. A row derives to `verified` only when it derives to `implemented` and its `D:`/`I:` evidence is recorded in the `progress.md` Verification evidence table with a date and the name of the person who checked it.",
+  "newText": "3. A row derives to `verified` only when it meets the conditions of rule 2 for `implemented` and the `progress.md` Verification evidence table has a row for it that counts. A row there counts only if its REQ cell names the REQ, its Date cell holds a date (YYYY-MM-DD), its Result cell reads exactly `verified`, and its Checked by cell names the person who checked the evidence: not empty, not a dash, not Claude Code, and no other placeholder or non-human marker (`NOT_A_HUMAN` in `tests/lib/trace.ts`) (owner direction 2026-12-11, decision (d))."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 rule 8: repository-root paths, folders instead of wildcards, CI-checked form; a folder counts once it holds a file",
+  "oldText": "8. A row whose Verification names no T: test file derives to `implemented` only if at least one of its I:/D: targets is an existing repository path.",
+  "newText": "8. Every `I:`/`D:` target is written as a repository-root path: a file, such as `docs/validation/soak-report.md`, or, for a recurring record, a folder ending in `/`, such as `docs/validation/restore-drills/`, never a wildcard. It starts with a top-level folder of the repository layout (plan §7.3: `docs/`, `content/`, `db/`, `packages/`, `apps/`, `ops/`, `tests/`, and also `.github/` and `scripts/`) or is the root file `CHANGELOG.md`, `CLAUDE.md` or `README.md`; evidence that is not a file is written `H:` (rule 2). A file target counts as evidence once it exists, and a folder target once it holds at least one file. A row whose Verification names no `T:` test file derives to `implemented` only if at least one of its `I:`/`D:` targets counts or it has a human-checked `H:` target (owner direction 2026-12-11, decision (d))."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§1 status text: what each derived status means",
+  "oldText": "Derived status values (`pnpm trace:report`): `planned` → `in-progress` → `implemented` → `verified`.",
+  "newText": "Derived status values (`pnpm trace:report`): `planned` (no evidence item) → `in-progress` (some evidence item, or complete evidence held under rule 4 or 7(a)) → `implemented` (complete evidence under rules 2 and 8, with no hold) → `verified` (rule 3)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "§4 Verification legend: root paths for I:/D:, docs/validation/, and the H: kind",
+  "oldText": "- `I:` inspection of a named document.\n- `D:` a UAT or demonstration script in `validation/`.\n- `A:` an analysis document.",
+  "newText": "- `I:` inspection of a named document, or of a folder of recurring records, written as a repository-root path (§1 rule 8).\n- `D:` a UAT or demonstration script or record in `docs/validation/`, written as a repository-root path (§1 rule 8).\n- `A:` an analysis document.\n- `H:` evidence that is not a file in this repository, or a sign-off or approval, checked by a named person in the `progress.md` Verification evidence table (§1 rules 2 and 3)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-GOV-007 Verification cell: signed memo is not a file: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/docs/rdr01-gate.test.ts; I:signed memo |",
+  "newText": "| T:tests/docs/rdr01-gate.test.ts; H:signed memo |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-GOV-009 Verification cell: root path; the signature is an H: target, so the draft never completes the row (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:intended-purpose-statement.md |",
+  "newText": "| I:docs/intended-purpose-statement.md; H:signatures of the issuer and the PI |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-GOV-010 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:system-description/v1.0.md |",
+  "newText": "| I:docs/system-description/v1.0.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-GOV-012 Verification cell: the PI's signature is an H: target: the RDR document existing no longer completes the row (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:docs/regulatory-decision-records.md (RDR-22 point 5) |",
+  "newText": "| I:docs/regulatory-decision-records.md (RDR-22 point 5); H:the PI's signature |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-CON-006 Verification cell: the controller's published notices have no repository path: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/study/consent-model.test.ts; I:privacy notices |",
+  "newText": "| T:tests/study/consent-model.test.ts; H:privacy notices |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-RND-005 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/oq-randomisation.md |",
+  "newText": "| D:docs/validation/oq-randomisation.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SCH-015 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/time-travel-run.md |",
+  "newText": "| D:docs/validation/time-travel-run.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SAF-008 Verification cell: the instrument register is INSTRUMENTS.md (plan §7.3, WP13-T02; as REQ-ASM-005) (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:instrument register; T:tests/study/instruments.test.ts |",
+  "newText": "| I:`content/afa-20260248/INSTRUMENTS.md`; T:tests/study/instruments.test.ts |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SAF-009 Verification cell: signed SOP is a sign-off: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:signed SOP |",
+  "newText": "| H:signed SOP |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-ASM-007 Verification cell: the protocol is the PI's document outside the repository: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:protocol; T:tests/study/instruments.test.ts |",
+  "newText": "| H:protocol; T:tests/study/instruments.test.ts |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DAT-006 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/data-lock.md |",
+  "newText": "| D:docs/validation/data-lock.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DAT-008 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/archive-handover.md |",
+  "newText": "| D:docs/validation/archive-handover.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DAT-010 Verification cell: the DMP is kept in KI's DMPonline: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/study/capabilities.test.ts; I:DMP |",
+  "newText": "| T:tests/study/capabilities.test.ts; H:DMP |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-PRV-001 Verification cell: DNS record is not a file: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/sms/templates.test.ts; I:DNS record |",
+  "newText": "| T:tests/sms/templates.test.ts; H:DNS record |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-PRV-006 Verification cell: root path (plan §7.3: ops/ holds the Caddyfile) (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/integration/token-page.test.ts; I:Caddyfile |",
+  "newText": "| T:tests/integration/token-page.test.ts; I:ops/Caddyfile |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-PRV-008 Verification cell: DNS records are not a file: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:DNS records; T:tests/sms/templates.test.ts |",
+  "newText": "| H:DNS records; T:tests/sms/templates.test.ts |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SEC-005 Verification cell: a check of the staging host is not a file: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/auth/no-mock.test.ts; I:host check |",
+  "newText": "| T:tests/auth/no-mock.test.ts; H:host check |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SEC-009 Verification cell: external pen-test report: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:pen-test report |",
+  "newText": "| H:external pen-test report |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-SEC-010 Verification cell: root paths; the wildcard becomes a folder (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:threat model; D:ZAP report; D:validation/security-retest-*.md |",
+  "newText": "| I:docs/validation/threat-model.md; D:docs/validation/zap-report.md; D:docs/validation/security-retests/ |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-002 Verification cell: the wildcard becomes a folder (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/restore-drill-*.md |",
+  "newText": "| D:docs/validation/restore-drills/ |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-006 Verification cell: no repository file: the separation is checked on the environments: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:environment register |",
+  "newText": "| H:environment register |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-007 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| D:validation/soak-report.md |",
+  "newText": "| D:docs/validation/soak-report.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-009 Verification cell: logguppföljning records are not placed in the repository (RDR-18 pt 11 row 23 pending): H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:review records |",
+  "newText": "| H:review records |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-011 Verification cell: the wildcard becomes a folder (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/ops/erasure-register.test.ts; D:validation/restore-drill-*.md |",
+  "newText": "| T:tests/ops/erasure-register.test.ts; D:docs/validation/restore-drills/ |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-OPS-013 Verification cell: root path (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/ops/web-capture-format.test.ts; I:docs/runbooks/web-archiving.md; D:validation/web-capture.md |",
+  "newText": "| T:tests/ops/web-capture-format.test.ts; I:docs/runbooks/web-archiving.md; D:docs/validation/web-capture.md |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-ACC-001 Verification cell: root path; the signed own review (signed original kept by KI, WP17-T04) is an H: target (owner direction 2026-12-11, decision (d))",
+  "oldText": "| T:tests/e2e/a11y.spec.ts; D:validation/a11y-manual.md |",
+  "newText": "| T:tests/e2e/a11y.spec.ts; D:docs/validation/a11y-manual.md; H:signed own review |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-ACC-002 Verification cell: the statements are published by the controller and have no fixed repository path: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:statement |",
+  "newText": "| H:accessibility statements |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-ACC-003 Verification cell: a human review: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:content review |",
+  "newText": "| H:content review |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DOC-004 Verification cell: root folder; the approval record carrying the hash is an H: target, so the drafts in the folder never complete the row (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:`system-description/` |",
+  "newText": "| I:`docs/system-description/`; H:hash on the ethics-approval record |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DOC-005 Verification cell: root folder (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:`reviews/`; T:tests/docs/study-traceability.test.ts |",
+  "newText": "| I:`docs/reviews/`; T:tests/docs/study-traceability.test.ts |"
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "decision": "d",
+  "note": "REQ-DOC-006 Verification cell: publication of each document is checked by a person: H: (owner direction 2026-12-11, decision (d))",
+  "oldText": "| I:each doc's history row |",
+  "newText": "| H:each doc's history row |"
+ },
+ {
+  "file": "docs/progress.md",
+  "decision": "d",
+  "note": "Verification evidence intro: rules 2 and 3 as tightened by decision (d)",
+  "oldText": "Matrix rule 3: a REQ derives to `verified` only with a row here naming the checker, a date and \"verified\" (REQ status is derived, OD-1).",
+  "newText": "Matrix rules 2 and 3 (REQ status is derived, OD-1; owner direction 2026-12-11, decision (d)): a row here counts only if its REQ cell names the REQ, Checked by names the person who checked the evidence (not empty, not a dash, not Claude Code or another placeholder), Date holds a date (YYYY-MM-DD) and Result reads exactly `verified`. A REQ derives to `verified` only with such a row. An `H:` target in the matrix (evidence that is not a file, or a sign-off or approval) counts only through such a row that also names the document reference under Evidence ref."
+ },
+ {
+  "file": "CLAUDE.md",
+  "decision": "e",
+  "note": "Conventions line, exactly as the owner approved (owner direction 2026-12-11, decision (e))",
+  "oldText": "- Every PR states its change class (Standard / Normal / Kritisk / Kritisk-Studie) and IDs, and updates the traceability matrix and `progress.md`.",
+  "newText": "- Every PR states its change class (Standard / Normal / Kritisk / Kritisk-Studie) and IDs, and updates `progress.md`, and the traceability matrix when a requirement's text, source or test path changes (REQ status is derived, OD-1)."
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "decision": "f",
+  "note": "§6 'Before each gate' bullet: the boundary audit's findings go into their own dated report that the snapshot links to (owner direction 2026-12-11, decision (f))",
+  "oldText": "Its findings go into the next snapshot.",
+  "newText": "Its findings go into their own dated report, which the next snapshot links to."
+ },
+ {
+  "file": "docs/claude-code-playbook.md",
+  "decision": "f",
+  "note": "§6 'Before each gate' bullet, last sentence: the journalsystem format pointer applies to the boundary audit report only (owner direction 2026-12-11, decision (f))",
+  "oldText": "Use the format of journalsystem `docs/regulatory-review-2026-08-06.md`.",
+  "newText": "The audit report, `docs/reviews/boundary-audit-GN-YYYY-MM-DD.md` (GN: the next gate), uses the layout of journalsystem `docs/regulatory-review-2026-08-06.md`: a summary, one section per finding with its evidence, the confirmed items and the recommended actions; the gate snapshot stays one page."
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  kind: \"T\" | \"I\" | \"D\" | \"A\";\n",
+  "newText": "  /** T: test file; I: inspected document; D: UAT or demonstration record; A: analysis; H: human-checked evidence (traceability-matrix §1). */\n  kind: \"T\" | \"I\" | \"D\" | \"A\" | \"H\";\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "/** Parse the Verification cell: `T:path; I:doc; D:script` (comma/semicolon separated). */\nexport function parseVerification(cell: string): Verification[] {\n  const out: Verification[] = [];\n  const re = /\\b([TIDA]):\\s*`?([^;`|]+?)`?(?=;|$|\\s\\(|,\\s*[TIDA]:)/g;\n",
+  "newText": "/** Parse the Verification cell: `T:path; I:doc; D:record; H:signed memo` (comma/semicolon separated). */\nexport function parseVerification(cell: string): Verification[] {\n  const out: Verification[] = [];\n  const re = /\\b([TIDAH]):\\s*`?([^;`|]+?)`?(?=;|$|\\s\\(|,\\s*[TIDAH]:)/g;\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  read(rel: string): string;\n}\n",
+  "newText": "  read(rel: string): string;\n  /** Does the folder hold at least one file, at any depth, ignoring dot-files (matrix rule 8)? Without it, no folder target counts. */\n  holdsFile?(rel: string): boolean;\n}\n\n/** A folder holds a file when it, or a folder below it, has an entry that is a file and not a dot-file (matrix rule 8). */\nexport function folderHoldsFile(abs: string): boolean {\n  if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory()) return false;\n  return fs\n    .readdirSync(abs, { withFileTypes: true })\n    .some((e) => !e.name.startsWith(\".\") && (e.isFile() || (e.isDirectory() && folderHoldsFile(path.join(abs, e.name)))));\n}\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  read: (rel) => fs.readFileSync(path.join(repoRoot, rel), \"utf8\"),\n};\n",
+  "newText": "  read: (rel) => fs.readFileSync(path.join(repoRoot, rel), \"utf8\"),\n  holdsFile: (rel) => folderHoldsFile(path.join(repoRoot, rel)),\n};\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "/** Does an I:/D: target look like a repository path (matrix rule 8)? */\nexport function looksLikeRepoPath(target: string): boolean {\n  return target.includes(\"/\") || /\\.(?:md|json|ya?ml|ts)$/.test(target);\n",
+  "newText": "/**\n * Top-level folders an I:/D: target may start with: the repository layout of\n * implementation-plan §7.3 plus `.github/` and `scripts/` (matrix rule 8;\n * owner direction 2026-12-11, decision (d)).\n */\nexport const REPO_ROOT_DIRS = new Set([\".github\", \"apps\", \"content\", \"db\", \"docs\", \"ops\", \"packages\", \"scripts\", \"tests\"]);\n/** Files at the repository root that an I:/D: target may name (matrix rule 8). */\nexport const REPO_ROOT_FILES = new Set([\"CHANGELOG.md\", \"CLAUDE.md\", \"README.md\"]);\n\n/**\n * Is an I:/D: target written as a repository-root path (matrix rule 8)? A file\n * such as `docs/validation/soak-report.md`, or a folder ending in `/` such as\n * `docs/validation/restore-drills/`, under a top-level folder of\n * REPO_ROOT_DIRS, or a file of REPO_ROOT_FILES. A wildcard, a `.` or `..`\n * segment, a leading `/` (an empty first segment) and prose such as \"signed\n * memo\" are not.\n */\nexport function isRootPath(target: string): boolean {\n  if (/[*?[\\]{}\\s]/.test(target) || /(?:^|\\/)\\.\\.?(?:\\/|$)/.test(target)) return false;\n  if (!target.includes(\"/\")) return REPO_ROOT_FILES.has(target);\n  return REPO_ROOT_DIRS.has(target.split(\"/\")[0] ?? \"\");\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "  return (end ? rest.slice(0, end.index) : rest).split(\"\\n\").filter((l) => l.trim().startsWith(\"|\"));\n}\n",
+  "newText": "  return (end ? rest.slice(0, end.index) : rest).split(\"\\n\").filter((l) => l.trim().startsWith(\"|\"));\n}\n\n/** A row of the progress.md Verification evidence table: | REQ | Evidence ref | Checked by | Date | Result | (matrix rules 2, 3). */\nexport interface EvidenceRow {\n  reqs: Set<string>;\n  ref: string;\n  checkedBy: string;\n  date: string;\n  result: string;\n}\n\nconst EVIDENCE_COLUMNS = [\"REQ\", \"Evidence ref\", \"Checked by\", \"Date\", \"Result\"] as const;\n\n/**\n * The data rows of the Verification evidence table, with columns found by\n * their header (in the order of EVIDENCE_COLUMNS when no header line is given).\n */\nexport function parseEvidenceRows(lines: string[]): EvidenceRow[] {\n  let idx: number[] = EVIDENCE_COLUMNS.map((_, i) => i);\n  const out: EvidenceRow[] = [];\n  for (const line of lines) {\n    if (/^\\|\\s*:?-{3}/.test(line.trim())) continue;\n    const cells = splitRow(line);\n    if (cells.includes(\"REQ\") && cells.includes(\"Result\")) {\n      idx = EVIDENCE_COLUMNS.map((name) => cells.indexOf(name));\n      continue;\n    }\n    const cell = (i: number): string => (i >= 0 ? (cells[i] ?? \"\") : \"\").trim();\n    out.push({\n      reqs: expandReqRefs(cell(idx[0] ?? -1)),\n      ref: cell(idx[1] ?? -1),\n      checkedBy: cell(idx[2] ?? -1),\n      date: cell(idx[3] ?? -1),\n      result: cell(idx[4] ?? -1),\n    });\n  }\n  return out;\n}\n\n/**\n * Does a Checked by cell name a person (matrix rule 3)? Not empty, not a dash,\n * and no placeholder or non-human marker of NOT_A_HUMAN (such as Claude Code).\n */\nexport function namesPerson(cell: string): boolean {\n  const c = cell.trim();\n  return !isBlank(c) && !NOT_A_HUMAN.test(c);\n}\n\n/**\n * Matrix rule 3: a Verification evidence row counts only if its Date cell is a\n * date (YYYY-MM-DD), its Result cell reads exactly `verified` and its\n * Checked by cell names a person (owner direction 2026-12-11, decision (d)).\n */\nexport function evidenceRowCounts(row: EvidenceRow): boolean {\n  return /^\\d{4}-\\d{2}-\\d{2}$/.test(row.date) && row.result === \"verified\" && namesPerson(row.checkedBy);\n}\n\n/** An Evidence ref cell that names no document: blank, a dash, a bracketed placeholder such as `[ATT FYLLA I]`, TBD, TODO or n/a. */\nconst NOT_A_REF = /^[\\s_.\\-–—…]*$|[<>[\\]]|\\b(?:TBD|TODO|ATT FYLLA)\\b|^n\\/a$/i;\n\n/**\n * Matrix rule 2: a counting row checks an H: target only if its Evidence ref\n * cell names the document reference. Words such as \"script\", \"automated\" or\n * \"role\", which NOT_A_HUMAN rejects in a Checked by cell, may appear in one.\n */\nexport function namesDocumentRef(row: EvidenceRow): boolean {\n  return !NOT_A_REF.test(row.ref.trim());\n}\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": " * 2026-12-11, OD-1). A `withdrawn` or `n/a` cell is returned as it is.\n *\n * Evidence items: each T: entry naming a test file (.ts/.tsx/.sql/.js/.mjs)\n * that exists and carries the ID in a test title, and each I:/D: target that\n * is an existing repository path. A T: entry that names no such file (for\n * example \"CI audit job\") is not evidence. The row is complete when it has an\n * evidence item and every T: test file it names exists and proves the ID\n * (rule 2); without a T: test file, an existing I:/D: path is then required\n * (rule 8).\n",
+  "newText": " * 2026-12-11, OD-1; evidence convention: owner direction 2026-12-11, decision\n * (d)). A `withdrawn` or `n/a` cell is returned as it is.\n *\n * Evidence items: each T: entry naming a test file (.ts/.tsx/.sql/.js/.mjs)\n * that exists and carries the ID in a test title; each I:/D: target written as\n * a repository-root path (rule 8) that counts: a file that exists, or a folder\n * ending in `/` that holds at least one file; and each H: target once the\n * row is human-checked. An H: target (evidence that is not a file, or a\n * sign-off or approval) is human-checked only through a Verification evidence\n * row for the REQ that counts under rule 3 and names the document reference\n * (rule 2). A T: entry that names no test file (for example \"CI audit job\") is\n * not evidence. The row is complete when it has an evidence item, every T:\n * test file it names exists and proves the ID, and every H: target it names\n * is human-checked (rule 2), so an existing draft never completes a sign-off\n * row; without a T: test file, an I:/D: target that counts or a checked H:\n * target is then required (rule 8).\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": " * `verified`: complete, no hold, and a dated \"verified\" line in the progress.md\n * Verification evidence table (rule 3); `implemented`: complete with no hold;\n * `in-progress`: some evidence item exists; `planned`: none does.\n",
+  "newText": " * `verified`: complete, no hold, and a Verification evidence row for the REQ\n * that counts (rule 3: a date, a person under Checked by, Result exactly\n * `verified`); `implemented`: complete with no hold; `in-progress`: some\n * evidence item exists; `planned`: none does.\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "    .filter((e) => e.kind === \"I\" || e.kind === \"D\")\n    .map((e) => firstToken(e.target))\n    .filter((p) => looksLikeRepoPath(p) && ctx.fs.exists(p));\n  const items = proven.length + paths.length;\n  const complete = items > 0 && proven.length === testFiles.length;\n\n  if (complete && holds.length === 0) {\n    const ok = ctx.evidence.some((l) => l.includes(r.id) && /\\d{4}-\\d{2}-\\d{2}/.test(l) && /verified/i.test(l));\n    return { status: ok ? \"verified\" : \"implemented\", holds };\n  }\n  return { status: items > 0 ? \"in-progress\" : \"planned\", holds };\n",
+  "newText": "    .filter((e) => (e.kind === \"I\" || e.kind === \"D\") && isRootPath(e.target))\n    .filter((e) => (e.target.endsWith(\"/\") ? ctx.fs.holdsFile?.(e.target) === true : ctx.fs.exists(e.target)));\n  const human = ver.filter((e) => e.kind === \"H\");\n  const counting = parseEvidenceRows(ctx.evidence).filter((e) => e.reqs.has(r.id) && evidenceRowCounts(e));\n  const humanChecked = human.length > 0 && counting.some(namesDocumentRef);\n  const items = proven.length + paths.length + (humanChecked ? human.length : 0);\n  const complete = items > 0 && proven.length === testFiles.length && (human.length === 0 || humanChecked);\n\n  if (complete && holds.length === 0) return { status: counting.length > 0 ? \"verified\" : \"implemented\", holds };\n  return { status: items > 0 ? \"in-progress\" : \"planned\", holds };\n}\n\n/**\n * Is the row's evidence complete, whatever holds it (rules 2, 3 and 8 with no\n * RDR, DBR or rdr-01-status hold)? `pnpm trace:report` groups rows by this.\n */\nexport function evidenceComplete(r: ReqRow, ctx: DeriveContext): boolean {\n  const st = deriveReqStatus({ ...r, rdr: \"\" }, { ...ctx, rdrStatus: new Map(), rdr01Status: undefined, dbrUnconfirmed: undefined }).status;\n  return st === \"implemented\" || st === \"verified\";\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": " * Matrix rules 1, 5, 7(b), the existence check of rule 4 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and 8 feed deriveReqStatus (OD-1).\n",
+  "newText": " * Matrix rules 1, 5, 7(b), the existence check of rule 4, the target-form check of rule 8 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and the rest of rule 8 feed deriveReqStatus (OD-1).\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace.ts",
+  "oldText": "      if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);\n    }\n",
+  "newText": "      if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);\n    }\n\n    // Rule 8, target form: every I:/D: target of a live row is a repository-root path; evidence that is not a file is written H: (decision (d)).\n    const live = r.status !== \"withdrawn\" && r.status !== \"n/a\";\n    for (const e of live ? parseVerification(r.verification) : []) {\n      if ((e.kind === \"I\" || e.kind === \"D\") && !isRootPath(e.target)) {\n        v.push(`${r.id}: \"${e.kind}:${e.target}\" is not a repository-root path (a file, or a folder ending in \"/\", without a wildcard); evidence that is not a file is written H: (traceability-matrix rule 8)`);\n      }\n    }\n",
+  "decision": "d",
+  "note": "guard: H: kind, repository-root form of I:/D: targets (CI check), folder targets, Verification evidence rows (rule 3: Result exactly verified, a person under Checked by, date in the Date cell; H: needs a document reference), evidenceComplete for the report"
+ },
+ {
+  "file": "tests/lib/trace-report.ts",
+  "oldText": " *    hold (RDR not approved; DBR not confirmed; rdr-01-status);\n",
+  "newText": " *    hold (RDR not approved; DBR not confirmed; rdr-01-status); an `H:` target\n *    counts as evidence only once it is human-checked in the progress.md\n *    Verification evidence table (matrix rules 2 and 3);\n",
+  "decision": "d",
+  "note": "trace:report reads the Verification evidence table when it groups rows with complete evidence, so a human-checked H: target counts"
+ },
+ {
+  "file": "tests/lib/trace-report.ts",
+  "oldText": "  deriveReqStatus,\n",
+  "newText": "  evidenceComplete,\n",
+  "decision": "d",
+  "note": "trace:report reads the Verification evidence table when it groups rows with complete evidence, so a human-checked H: target counts"
+ },
+ {
+  "file": "tests/lib/trace-report.ts",
+  "oldText": "} from \"./trace.ts\";\n",
+  "newText": "  verificationEvidenceLines,\n} from \"./trace.ts\";\n",
+  "decision": "d",
+  "note": "trace:report reads the Verification evidence table when it groups rows with complete evidence, so a human-checked H: target counts"
+ },
+ {
+  "file": "tests/lib/trace-report.ts",
+  "oldText": "  // A row's evidence is complete when it would derive to implemented with no hold.\n  const noHolds = { rdrStatus: new Map<string, string>(), fs: realFs, evidence: [] };\n  const complete = (id: string): boolean => {\n    const r = rows.find((x) => x.id === id);\n    return r !== undefined && deriveReqStatus({ ...r, rdr: \"\" }, noHolds).status === \"implemented\";\n",
+  "newText": "  // A row's evidence is complete when it would derive to implemented or verified with no hold; the\n  // Verification evidence table is read, so a human-checked H: target counts (matrix rules 2 and 3).\n  const ctx = { rdrStatus: new Map<string, string>(), fs: realFs, evidence: verificationEvidenceLines(input.progress) };\n  const complete = (id: string): boolean => {\n    const r = rows.find((x) => x.id === id);\n    return r !== undefined && evidenceComplete(r, ctx);\n",
+  "decision": "d",
+  "note": "trace:report reads the Verification evidence table when it groups rows with complete evidence, so a human-checked H: target counts"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "import { describe, expect, it } from \"vitest\";\n",
+  "newText": "import fs from \"node:fs\";\nimport os from \"node:os\";\nimport path from \"node:path\";\nimport { describe, expect, it } from \"vitest\";\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  expandReqRefs,\n  extSources,\n  isVerified,\n  listTestFiles,\n  parseReqRows,\n",
+  "newText": "  evidenceComplete,\n  evidenceRowCounts,\n  expandReqRefs,\n  folderHoldsFile,\n  extSources,\n  isRootPath,\n  isVerified,\n  listTestFiles,\n  parseReqRows,\n  parseEvidenceRows,\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  type FsAdapter,\n",
+  "newText": "  verificationEvidenceLines,\n  type FsAdapter,\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);\n  });\n",
+  "newText": "    expect(checkReqDbrGate(matrix, register, derived)).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001 REQ-GOV-007 REQ-GOV-012: rules 2 and 8 at HEAD — every I:/D: target is a repository-root path, and no row with an H: target has complete evidence without a counting Verification evidence row (decision (d))\", () => {\n    const rows = parseReqRows(matrix);\n    const bad = rows.flatMap((r) =>\n      parseVerification(r.verification)\n        .filter((e) => (e.kind === \"I\" || e.kind === \"D\") && !isRootPath(e.target))\n        .map((e) => `${r.id} ${e.kind}:${e.target}`),\n    );\n    expect(bad).toEqual([]);\n    const evidence = verificationEvidenceLines(progress);\n    const ctx = { rdrStatus: new Map<string, string>(), fs: realFs, evidence };\n    const checked = parseEvidenceRows(evidence).filter(evidenceRowCounts);\n    const unchecked = rows.filter(\n      (r) => parseVerification(r.verification).some((e) => e.kind === \"H\") && evidenceComplete(r, ctx) && !checked.some((e) => e.reqs.has(r.id)),\n    );\n    expect(unchecked.map((r) => r.id)).toEqual([]);\n    // The signed memo and the PI's signature are H: targets: neither the passing guard test nor the RDR document completes these rows.\n    for (const id of [\"REQ-GOV-007\", \"REQ-GOV-012\"]) {\n      const r = rows.find((x) => x.id === id);\n      expect(parseVerification(r?.verification ?? \"\").some((e) => e.kind === \"H\"), id).toBe(true);\n      expect(r !== undefined && evidenceComplete(r, { ...ctx, evidence: [] }), id).toBe(false);\n    }\n  });\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-003\", \"BL-01\", \"RDR-01\", \"WP01\", \"T:tests/none.test.ts\", \"—\"),\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"withdrawn\"),\n",
+  "newText": "      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"H:signed memo\", \"—\"),\n      row(\"REQ-AAA-003\", \"BL-01\", \"RDR-01\", \"WP01\", \"T:tests/none.test.ts\", \"—\"),\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"withdrawn\"), // a withdrawn row's cell is not checked (rule 8)\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "      \"REQ-AAA-002\": { status: \"planned\", holds: [] }, // I:doc is not a path\n",
+  "newText": "      \"REQ-AAA-002\": { status: \"planned\", holds: [] }, // an H: target with no Verification evidence row\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    // Missing evidence and unapproved RDRs hold the derived status instead of failing CI.\n",
+  "newText": "    expect(joined).toContain('REQ-AAA-004: \"I:doc\" is not a repository-root path');\n    // Missing evidence and unapproved RDRs hold the derived status instead of failing CI.\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:doc\", \"—\"),\n",
+  "newText": "      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:docs/x.md\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:docs/x.md\", \"—\"),\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:docs/x.md\", \"—\"),\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "  it(\"REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an existing I:/D: repository path\", () => {\n    const f: FsAdapter = { exists: (rel) => rel === \"docs/present.md\" || rel === \".github/tpl.md\", read: () => \"\" };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…006. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"D:UAT walkthrough\", \"—\"),\n",
+  "newText": "  it(\"REQ-DOC-001: rule 8 — a row without a T: test file derives to implemented only with an I:/D: target that counts: a file once it exists, a folder ending in / once it holds a file\", () => {\n    const present = new Set([\"docs/present.md\", \".github/tpl.md\", \"docs/validation/drills/\", \"docs/validation/empty/\"]);\n    const f: FsAdapter = { exists: (rel) => present.has(rel), read: () => \"\", holdsFile: (rel) => rel === \"docs/validation/drills/\" };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…009. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"I:docs/missing.md\", \"—\"),\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"H:UAT walkthrough\", \"—\"),\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    ].join(\"\\n\");\n    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    expect(checkMatrix(input)).toEqual([]);\n    const derived = deriveAllReqStatuses(input);\n    expect([...derived].map(([id, d]) => `${id} ${d.status}`)).toEqual([\n      \"REQ-AAA-001 planned\",\n      \"REQ-AAA-002 planned\",\n",
+  "newText": "      row(\"REQ-AAA-007\", \"RC-01\", \"—\", \"WP01\", \"D:`docs/validation/drills/`\", \"—\"),\n      row(\"REQ-AAA-008\", \"RC-01\", \"—\", \"WP01\", \"D:docs/validation/empty/\", \"—\"),\n      row(\"REQ-AAA-009\", \"RC-01\", \"—\", \"WP01\", \"D:docs/validation/drills/\", \"—\"),\n    ].join(\"\\n\");\n    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    expect(checkMatrix(input)).toEqual([]);\n    expect([...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`)).toEqual([\n      \"REQ-AAA-001 planned\",\n      \"REQ-AAA-002 planned\", // an H: target with no Verification evidence row\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    ]);\n  });\n\n  it(\"REQ-DOC-001: rule 3 — a row derives to verified only with a dated row in the progress.md Verification evidence table\", () => {\n",
+  "newText": "      \"REQ-AAA-007 implemented\", // the folder holds a file\n      \"REQ-AAA-008 planned\", // the folder exists but holds no file\n      \"REQ-AAA-009 implemented\",\n    ]);\n    // Without a holdsFile adapter no folder target counts.\n    const noList: FsAdapter = { exists: f.exists, read: f.read };\n    expect(deriveAllReqStatuses({ ...input, fs: noList }).get(\"REQ-AAA-009\")?.status).toBe(\"planned\");\n  });\n\n  it(\"REQ-DOC-001: rule 8 — on disk, a folder target holds a file only with a file that is not a dot-file, at any depth\", () => {\n    const dir = fs.mkdtempSync(path.join(os.tmpdir(), \"trace-folder-\"));\n    try {\n      expect(folderHoldsFile(path.join(dir, \"missing\"))).toBe(false);\n      fs.mkdirSync(path.join(dir, \"drills\", \"2027\"), { recursive: true });\n      fs.writeFileSync(path.join(dir, \"drills\", \".gitkeep\"), \"\");\n      expect(folderHoldsFile(path.join(dir, \"drills\"))).toBe(false); // an empty subfolder and a dot-file\n      fs.writeFileSync(path.join(dir, \"drills\", \"2027\", \"drill-1.md\"), \"x\");\n      expect(folderHoldsFile(path.join(dir, \"drills\"))).toBe(true);\n      expect(folderHoldsFile(path.join(dir, \"drills\", \"2027\", \"drill-1.md\"))).toBe(false); // a file is not a folder\n    } finally {\n      fs.rmSync(dir, { recursive: true, force: true });\n    }\n    expect(realFs.holdsFile?.(\"docs/system-description/\")).toBe(true);\n    expect(realFs.holdsFile?.(\"docs/no-such-folder/\")).toBe(false);\n  });\n\n  it(\"REQ-DOC-001: rule 8 — CI fails on an I:/D: target that is not a repository-root path, and such a target never counts, even where a file of that name exists\", () => {\n    const present = new Set([\"validation/soak.md\", \"docs/validation/restore-drill-*.md\", \"docs/present.md\", \"./docs/present.md\", \"intended-purpose-statement.md\"]);\n    const f: FsAdapter = { exists: (rel) => present.has(rel), read: () => \"\", holdsFile: () => true };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…007. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"D:validation/soak.md\", \"—\"), // written relative to docs/\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"D:docs/validation/restore-drill-*.md\", \"—\"), // a wildcard\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"I:signed memo\", \"—\"), // prose: evidence that is not a file is written H:\n      row(\"REQ-AAA-004\", \"RC-01\", \"—\", \"WP01\", \"I:./docs/present.md; I:../docs/present.md\", \"—\"),\n      row(\"REQ-AAA-005\", \"RC-01\", \"—\", \"WP01\", \"I:docs/present.md; H:signed memo; I:CHANGELOG.md; I:ops/Caddyfile; I:`docs/runbooks/`\", \"—\"),\n      row(\"REQ-AAA-006\", \"RC-01\", \"—\", \"WP01\", \"I:intended-purpose-statement.md\", \"—\"), // a docs/ file named without docs/\n      row(\"REQ-AAA-007\", \"RC-01\", \"—\", \"WP01\", \"I:signed memo\", \"withdrawn\"), // a withdrawn row's cell is not checked\n    ].join(\"\\n\");\n    const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: \"\", fs: f };\n    const msg = (id: string, t: string) => `${id}: \"${t}\" is not a repository-root path (a file, or a folder ending in \"/\", without a wildcard); evidence that is not a file is written H: (traceability-matrix rule 8)`;\n    expect(checkMatrix(input)).toEqual([\n      msg(\"REQ-AAA-001\", \"D:validation/soak.md\"),\n      msg(\"REQ-AAA-002\", \"D:docs/validation/restore-drill-*.md\"),\n      msg(\"REQ-AAA-003\", \"I:signed memo\"),\n      msg(\"REQ-AAA-004\", \"I:./docs/present.md\"),\n      msg(\"REQ-AAA-004\", \"I:../docs/present.md\"),\n      msg(\"REQ-AAA-006\", \"I:intended-purpose-statement.md\"),\n    ]);\n    expect([...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`)).toEqual([\n      \"REQ-AAA-001 planned\",\n      \"REQ-AAA-002 planned\",\n      \"REQ-AAA-003 planned\",\n      \"REQ-AAA-004 planned\",\n      \"REQ-AAA-005 in-progress\", // docs/present.md counts; the H: target is not checked\n      \"REQ-AAA-006 planned\",\n      \"REQ-AAA-007 withdrawn\",\n    ]);\n    expect([\"docs/a.md\", \"docs/a/\", \".github/x.md\", \"ops/Caddyfile\", \"CHANGELOG.md\", \"content/afa-20260248/INSTRUMENTS.md\"].filter((x) => !isRootPath(x))).toEqual([]);\n    expect([\"a.md\", \"validation/a.md\", \"/docs/a.md\", \"docs/*.md\", \"docs/a?.md\", \"docs/a b.md\", \"docs/../x.md\"].filter((x) => isRootPath(x))).toEqual([]);\n  });\n\n  it(\"REQ-DOC-001 REQ-GOV-012: rule 2 — an H: target counts only through a counting Verification evidence row that names the document reference, so an existing draft never completes a sign-off row\", () => {\n    const f: FsAdapter = { exists: (rel) => rel in files || rel === \"docs/draft.md\", read: (rel) => files[rel] ?? \"\" };\n    const p = \"### WP01 — X\\n\\n- **Traces:** Implements: REQ-AAA-001…003. Contributes to: none.\\n\";\n    const m = [\n      row(\"REQ-AAA-001\", \"RC-01\", \"—\", \"WP01\", \"T:tests/x.test.ts; H:signed memo\", \"—\"), // the test proves the ID; the memo is unchecked\n      row(\"REQ-AAA-002\", \"RC-01\", \"—\", \"WP01\", \"I:docs/draft.md (point 5); H:PI's signature\", \"—\"), // a draft of the signed document exists\n      row(\"REQ-AAA-003\", \"RC-01\", \"—\", \"WP01\", \"H:DNS record\", \"—\"),\n    ].join(\"\\n\");\n    const table = \"## Verification evidence\\n\\n| REQ | Evidence ref | Checked by | Date | Result |\\n|---|---|---|---|---|\\n\";\n    const run = (rows: string) => {\n      const input = { matrix: m, rdrDoc: fixtureRdr, plan: p, progress: `${table}${rows}\\n`, fs: f };\n      expect(checkMatrix(input)).toEqual([]);\n      return [...deriveAllReqStatuses(input)].map(([id, d]) => `${id} ${d.status}`);\n    };\n    expect(run(\"\")).toEqual([\"REQ-AAA-001 in-progress\", \"REQ-AAA-002 in-progress\", \"REQ-AAA-003 planned\"]);\n    const ok = (id: string, ref = \"KI dnr 1-234/2027\") => `| ${id} | ${ref} | A. Person | 2027-05-01 | verified |`;\n    expect(run([ok(\"REQ-AAA-001\"), ok(\"REQ-AAA-002\"), ok(\"REQ-AAA-003\")].join(\"\\n\"))).toEqual([\"REQ-AAA-001 verified\", \"REQ-AAA-002 verified\", \"REQ-AAA-003 verified\"]);\n    // No document reference, or a row rule 3 does not count, leaves the H: target unchecked.\n    expect(run([ok(\"REQ-AAA-001\", \"—\"), ok(\"REQ-AAA-002\", \"\"), ok(\"REQ-AAA-003\", \"[ATT FYLLA I]\")].join(\"\\n\"))).toEqual([\"REQ-AAA-001 in-progress\", \"REQ-AAA-002 in-progress\", \"REQ-AAA-003 planned\"]);\n    expect(run(\"| REQ-AAA-003 | KI dnr 1-234/2027 | Claude Code | 2027-05-01 | verified |\")).toContain(\"REQ-AAA-003 planned\");\n    for (const ref of [\"TBD\", \"n/a\", \"<document reference>\"]) expect(run(ok(\"REQ-AAA-003\", ref)), ref).toContain(\"REQ-AAA-003 planned\");\n    // A document reference may hold words that NOT_A_HUMAN rejects in a Checked by cell.\n    expect(run(ok(\"REQ-AAA-003\", \"Pen-test report (automated and manual scan, script run by the tester), role-based access section\"))).toContain(\"REQ-AAA-003 verified\");\n    // pnpm trace:report reads the evidence table: a checked H: row held only by an RDR has complete evidence.\n    const [held] = parseReqRows(row(\"REQ-AAA-003\", \"RC-01\", \"RDR-01\", \"WP01\", \"H:DNS record\", \"—\"));\n    const ctx = { rdrStatus: parseRdrStatuses(fixtureRdr), fs: f, evidence: verificationEvidenceLines(`${table}${ok(\"REQ-AAA-003\")}\\n`) };\n    expect(deriveReqStatus(held!, ctx)).toEqual({ status: \"in-progress\", holds: ['RDR-01 is \"proposed\"'] });\n    expect(evidenceComplete(held!, ctx)).toBe(true);\n    expect(evidenceComplete(held!, { ...ctx, evidence: [] })).toBe(false);\n  });\n\n  it(\"REQ-DOC-001: rule 3 — a row derives to verified only with a counting row in the progress.md Verification evidence table: REQ cell, Date cell, Result exactly verified, a person under Checked by\", () => {\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    expect(run(`## Log\\n\\n- 2027-05-01 REQ-AAA-001 verified by A. Person\\n\\n${table}`)).toBe(\"implemented\");\n    expect(run(`${table}| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\\n`)).toBe(\"implemented\");\n",
+  "newText": "    expect(run(`${table}| REQ-AAA-001, -002 | UAT-01 | A. Person | 2027-05-01 | verified |\\n`)).toBe(\"verified\");\n    expect(run(\"## Verification evidence\\n\\n| Date | REQ | Result | Checked by | Evidence ref |\\n|---|---|---|---|---|\\n| 2027-05-01 | REQ-AAA-001 | verified | A. Person | UAT-01 |\\n\")).toBe(\"verified\");\n    expect(run(`## Log\\n\\n- 2027-05-01 REQ-AAA-001 verified by A. Person\\n\\n${table}`)).toBe(\"implemented\");\n    for (const bad of [\n      \"| REQ-AAA-001 | UAT-01 | A. Person | — | verified |\", // no date\n      \"| REQ-AAA-001 | UAT-01 2027-05-01 | A. Person | — | verified |\", // the date is not in the Date cell\n      \"| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | not verified |\",\n      \"| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | verified (in part) |\",\n      \"| REQ-AAA-001 | UAT-01 | A. Person | 2027-05-01 | Verified |\",\n      \"| REQ-AAA-001 | UAT-01 |  | 2027-05-01 | verified |\",\n      \"| REQ-AAA-001 | UAT-01 | — | 2027-05-01 | verified |\",\n      \"| REQ-AAA-001 | UAT-01 | Claude Code | 2027-05-01 | verified |\",\n      \"| REQ-AAA-001 | UAT-01 | <name> | 2027-05-01 | verified |\",\n      \"| REQ-AAA-002 | UAT-01 for REQ-AAA-001 | A. Person | 2027-05-01 | verified |\", // the REQ is not in the REQ cell\n    ]) {\n      expect(run(`${table}${bad}\\n`), bad).toBe(\"implemented\");\n    }\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ },
+ {
+  "file": "tests/docs/study-traceability.test.ts",
+  "oldText": "    ]);\n  });\n});\n",
+  "newText": "    ]);\n    expect(parseVerification(\"T:tests/a.test.ts; H:signed memo; D:`docs/validation/drills/`; I:docs/r.md (RDR-22 point 5), H:PI's signature\")).toEqual([\n      { kind: \"T\", target: \"tests/a.test.ts\" },\n      { kind: \"H\", target: \"signed memo\" },\n      { kind: \"D\", target: \"docs/validation/drills/\" },\n      { kind: \"I\", target: \"docs/r.md\" },\n      { kind: \"H\", target: \"PI's signature\" },\n    ]);\n  });\n});\n",
+  "decision": "d",
+  "note": "fixtures and real-set tests for rules 2, 3 and 8 under decision (d); every new branch has a fixture that fails without it"
+ }
+]

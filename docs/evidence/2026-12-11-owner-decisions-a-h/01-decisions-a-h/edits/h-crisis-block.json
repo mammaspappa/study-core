@@ -1,0 +1,79 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`ref.content_release`/`content_item`, `alloc.allocation`",
+  "newText": "`ref.content_release`/`content_item`/`crisis_block`, `ops.crisis_block_activation`, `alloc.allocation`",
+  "decision": "h",
+  "note": "§7.5 append-only trigger list: crisis-block versions and activation rows are append-only."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Every GET writes an append-only `sched.token_open` event (UA class, kind) through `pub_record_open`",
+  "newText": "Every GET writes an append-only `sched.token_open` event (UA class, kind, the crisis-block version the page rendered; REQ-INT-012) through `pub_record_open`",
+  "decision": "h",
+  "note": "§7.6 Tokens: open event records the crisis-block version rendered."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`sms_template` (release, purpose, variant, body, segments) |",
+  "newText": "`sms_template` (release, purpose, variant, body, segments). `crisis_block` (version, body, sha256, approval_ref (the PI's approval); its own content item, versioned apart from `content_release`; REQ-INT-012) |",
+  "decision": "h",
+  "note": "§8.1 ref row: crisis block as its own versioned content item."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`token_open` (append-only: token, at, ua_class, kind get/post)",
+  "newText": "`token_open` (append-only: token, at, ua_class, kind get/post, crisis_block_version (the version the page rendered; REQ-INT-012))",
+  "decision": "h",
+  "note": "§8.1 sched row: token_open stores the crisis-block version rendered."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`release_activation` (app SHA, content release, build, enabled flags with their approved RDR ids, at).",
+  "newText": "`release_activation` (app SHA, content release, build, enabled flags with their approved RDR ids, at). `crisis_block_activation` (append-only: crisis-block version, activated_at, activated_by, CHG id; one row per activation, the record of when each version was live; REQ-INT-012).",
+  "decision": "h",
+  "note": "§8.1 ops row: append-only crisis-block activation history."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Each GET writes a `sched.token_open` event (UA class, kind) through `pub_record_open`",
+  "newText": "Each GET writes a `sched.token_open` event (UA class, kind, the crisis-block version the page rendered; T04) through `pub_record_open`",
+  "decision": "h",
+  "note": "WP04-T02: open event carries the crisis-block version."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "offer to save the sender as a contact (vCard).",
+  "newText": "offer to save the sender as a contact (vCard). The crisis block is its own versioned content item, `ref.crisis_block` (text, SHA-256, the PI's approval reference); each activation is an append-only `ops.crisis_block_activation` row (version, activated_at, activated_by, CHG id), and `pub_record_open` stores the version the page rendered on its `sched.token_open` row (owner direction 2026-12-11, decision (h)). Tests: for pages rendered before and after a new activation, each page shows the text of the version recorded on its `sched.token_open` row; activation rows are append-only.",
+  "decision": "h",
+  "note": "WP04-T04: crisis-block version item, activation rows and version on token_open, with tests (verifier: test sentence states what is compared)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "It is versioned apart from the content release: every page renders the latest PI-approved, activated version. The version a page showed is derived from `sched.token_open.at` and the block's activation history.",
+  "newText": "It is its own content item (text, SHA-256, the PI's approval reference), versioned apart from the content release: every page renders the latest PI-approved, activated version. Each activation is an append-only row (version, activated_at, activated_by, CHG id). The version a page showed is recorded on its `sched.token_open` row; the activation history records when each version was live (owner direction 2026-12-11, decision (h)).",
+  "decision": "h",
+  "note": "REQ-INT-012 Requirement cell: version recorded on token_open; activation history; Verification cell untouched (group d)."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Only delivery, open (`sched.token_open`: time, UA class, kind) and submit events shall be recorded.",
+  "newText": "Only delivery, open (`sched.token_open`: time, UA class, kind, crisis-block version shown; REQ-INT-012) and submit events shall be recorded.",
+  "decision": "h",
+  "note": "REQ-PRV-004 Requirement cell: open-event column list names the crisis-block version."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "In the page footer the block is versioned apart from the content release. Every page renders the latest PI-approved, activated version, and the version a page showed is derived from `sched.token_open.at` and the block's activation history.",
+  "newText": "In the page footer the block is its own content item (text, SHA-256, the PI's approval reference), versioned apart from the content release. Every page renders the latest PI-approved, activated version. Each activation is an append-only row (version, time, by whom, CHG id) that records when each version was live, and the version a page showed is recorded on its `sched.token_open` row (owner direction 2026-12-11, decision (h)).",
+  "decision": "h",
+  "note": "RDR-10 pt 4: crisis-block versioning recorded, not derived."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "release activations: Loggbok, 10 år efter projektslut (p. 46, inferred)",
+  "newText": "release activations, among them the crisis-block versions and their activations (REQ-INT-012): Loggbok, 10 år efter projektslut (p. 46, inferred)",
+  "decision": "h",
+  "note": "RDR-18 pt 11 row 3: crisis-block versions and activations named among the release activations, in the decision's words; no new information type, no field list (verifier: the field list without the text was a retention reading, reported instead)."
+ }
+]

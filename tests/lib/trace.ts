@@ -41,7 +41,8 @@ export interface ReqRow {
 }
 
 export interface Verification {
-  kind: "T" | "I" | "D" | "A";
+  /** T: test file; I: inspected document; D: UAT or demonstration record; A: analysis; H: human-checked evidence (traceability-matrix §1). */
+  kind: "T" | "I" | "D" | "A" | "H";
   target: string;
 }
 
@@ -82,10 +83,10 @@ export function tableIds(text: string, pattern: RegExp): string[] {
   return ids;
 }
 
-/** Parse the Verification cell: `T:path; I:doc; D:script` (comma/semicolon separated). */
+/** Parse the Verification cell: `T:path; I:doc; D:record; H:signed memo` (comma/semicolon separated). */
 export function parseVerification(cell: string): Verification[] {
   const out: Verification[] = [];
-  const re = /\b([TIDA]):\s*`?([^;`|]+?)`?(?=;|$|\s\(|,\s*[TIDA]:)/g;
+  const re = /\b([TIDAH]):\s*`?([^;`|]+?)`?(?=;|$|\s\(|,\s*[TIDAH]:)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(cell)) !== null) {
     const kind = m[1] as Verification["kind"];
@@ -198,11 +199,28 @@ export function checkWpStructure(plan: string): string[] {
 export interface FsAdapter {
   exists(rel: string): boolean;
   read(rel: string): string;
+  /** Does the folder hold at least one file, at any depth, ignoring dot-files (matrix rule 8)? Without it, no folder target counts. */
+  holdsFile?(rel: string): boolean;
+  /** Is the path a folder? A target without the trailing `/` counts only as a file, never as a folder (matrix rule 8). */
+  isFolder?(rel: string): boolean;
+}
+
+/** A folder holds a file when it, or a folder below it, has an entry that is a file and not a dot-file (matrix rule 8). */
+export function folderHoldsFile(abs: string): boolean {
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory()) return false;
+  return fs
+    .readdirSync(abs, { withFileTypes: true })
+    .some((e) => !e.name.startsWith(".") && (e.isFile() || (e.isDirectory() && folderHoldsFile(path.join(abs, e.name)))));
 }
 
 export const realFs: FsAdapter = {
   exists: (rel) => fs.existsSync(path.join(repoRoot, rel)),
   read: (rel) => fs.readFileSync(path.join(repoRoot, rel), "utf8"),
+  holdsFile: (rel) => folderHoldsFile(path.join(repoRoot, rel)),
+  isFolder: (rel) => {
+    const abs = path.join(repoRoot, rel);
+    return fs.existsSync(abs) && fs.statSync(abs).isDirectory();
+  },
 };
 
 /** Does a test file carry the ID in a test/describe title (or anywhere, for SQL tests)? */
@@ -230,9 +248,27 @@ export interface MatrixInput {
 export const RDR01_AREAS = new Set(["ENR", "CON", "ELG", "RND", "SCH", "INT", "FBK", "SAF", "ASM", "WDR", "DAT", "PRV", "DEV"]);
 export const RDR01_NOT_MDSW = new Set(["preliminary-not-MDSW", "final-not-MDSW"]);
 
-/** Does an I:/D: target look like a repository path (matrix rule 8)? */
-export function looksLikeRepoPath(target: string): boolean {
-  return target.includes("/") || /\.(?:md|json|ya?ml|ts)$/.test(target);
+/**
+ * Top-level folders an I:/D: target may start with: the repository layout of
+ * implementation-plan §7.3 plus `.github/` and `scripts/` (matrix rule 8;
+ * owner direction 2026-12-11, decision (d)).
+ */
+export const REPO_ROOT_DIRS = new Set([".github", "apps", "content", "db", "docs", "ops", "packages", "scripts", "tests"]);
+/** Files at the repository root that an I:/D: target may name (matrix rule 8). */
+export const REPO_ROOT_FILES = new Set(["CHANGELOG.md", "CLAUDE.md", "README.md"]);
+
+/**
+ * Is an I:/D: target written as a repository-root path (matrix rule 8)? A file
+ * such as `docs/validation/soak-report.md`, or a folder ending in `/` such as
+ * `docs/validation/restore-drills/`, under a top-level folder of
+ * REPO_ROOT_DIRS, or a file of REPO_ROOT_FILES. A wildcard, a `.` or `..`
+ * segment, a leading `/` (an empty first segment) and prose such as "signed
+ * memo" are not.
+ */
+export function isRootPath(target: string): boolean {
+  if (/[*?[\]{}\s]/.test(target) || /(?:^|\/)\.\.?(?:\/|$)/.test(target)) return false;
+  if (!target.includes("/")) return REPO_ROOT_FILES.has(target);
+  return REPO_ROOT_DIRS.has(target.split("/")[0] ?? "");
 }
 
 /** Lines of the progress.md `## Verification evidence` section (matrix rule 3). */
@@ -242,6 +278,74 @@ export function verificationEvidenceLines(progress: string): string[] {
   const rest = progress.slice(start.index + start[0].length);
   const end = /^## /m.exec(rest);
   return (end ? rest.slice(0, end.index) : rest).split("\n").filter((l) => l.trim().startsWith("|"));
+}
+
+/** A row of the progress.md Verification evidence table: | REQ | Evidence ref | Checked by | Date | Result | (matrix rules 2, 3). */
+export interface EvidenceRow {
+  reqs: Set<string>;
+  ref: string;
+  checkedBy: string;
+  date: string;
+  result: string;
+}
+
+const EVIDENCE_COLUMNS = ["REQ", "Evidence ref", "Checked by", "Date", "Result"] as const;
+
+/**
+ * The rows of the Verification evidence table below its header, with columns
+ * found by the header (in the order of EVIDENCE_COLUMNS when no header line is
+ * given). The separator line and a placeholder row name no REQ, so they never
+ * count.
+ */
+export function parseEvidenceRows(lines: string[]): EvidenceRow[] {
+  let idx: number[] = EVIDENCE_COLUMNS.map((_, i) => i);
+  const out: EvidenceRow[] = [];
+  for (const line of lines) {
+    const cells = splitRow(line);
+    if (cells.includes("REQ") && cells.includes("Result")) {
+      idx = EVIDENCE_COLUMNS.map((name) => cells.indexOf(name));
+      continue;
+    }
+    const cell = (i: number): string => (i >= 0 ? (cells[i] ?? "") : "").trim();
+    out.push({
+      reqs: expandReqRefs(cell(idx[0] ?? -1)),
+      ref: cell(idx[1] ?? -1),
+      checkedBy: cell(idx[2] ?? -1),
+      date: cell(idx[3] ?? -1),
+      result: cell(idx[4] ?? -1),
+    });
+  }
+  return out;
+}
+
+/**
+ * Does a Checked by cell name a person (matrix rule 3)? Not empty, not a dash,
+ * and no placeholder or non-human marker of NOT_A_HUMAN (such as Claude Code).
+ */
+export function namesPerson(cell: string): boolean {
+  const c = cell.trim();
+  return !isBlank(c) && !NOT_A_HUMAN.test(c);
+}
+
+/**
+ * Matrix rule 3: a Verification evidence row counts only if its Date cell is a
+ * date (YYYY-MM-DD), its Result cell reads exactly `verified` and its
+ * Checked by cell names a person (owner direction 2026-12-11, decision (d)).
+ */
+export function evidenceRowCounts(row: EvidenceRow): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.result === "verified" && namesPerson(row.checkedBy);
+}
+
+/** An Evidence ref cell that names no document: blank, a dash, a bracketed placeholder such as `[ATT FYLLA I]`, TBD, TODO or n/a. */
+const NOT_A_REF = /^[\s_.\-–—…]*$|[<>[\]]|\b(?:TBD|TODO|ATT FYLLA)\b|^n\/a$/i;
+
+/**
+ * Matrix rule 2: a counting row checks an H: target only if its Evidence ref
+ * cell names the document reference. Words such as "script", "automated" or
+ * "role", which NOT_A_HUMAN rejects in a Checked by cell, may appear in one.
+ */
+export function namesDocumentRef(row: EvidenceRow): boolean {
+  return !NOT_A_REF.test(row.ref.trim());
 }
 
 const TEST_FILE_RE = /\.(?:ts|tsx|sql|js|mjs)$/;
@@ -262,24 +366,33 @@ export interface DeriveContext {
 
 /**
  * Derived status of one REQ row (traceability-matrix §1; owner direction
- * 2026-12-11, OD-1). A `withdrawn` or `n/a` cell is returned as it is.
+ * 2026-12-11, OD-1; evidence convention: owner direction 2026-12-11, decision
+ * (d)). A `withdrawn` or `n/a` cell is returned as it is.
  *
  * Evidence items: each T: entry naming a test file (.ts/.tsx/.sql/.js/.mjs)
- * that exists and carries the ID in a test title, and each I:/D: target that
- * is an existing repository path. A T: entry that names no such file (for
- * example "CI audit job") is not evidence. The row is complete when it has an
- * evidence item and every T: test file it names exists and proves the ID
- * (rule 2); without a T: test file, an existing I:/D: path is then required
- * (rule 8).
+ * that exists and carries the ID in a test title; each I:/D: target written as
+ * a repository-root path (rule 8) that counts: a file that exists (a folder
+ * named without the trailing `/` does not), or a folder ending in `/` that
+ * holds at least one file; and each H: target once the
+ * row is human-checked. An H: target (evidence that is not a file, or a
+ * sign-off or approval) is human-checked only through a Verification evidence
+ * row for the REQ that counts under rule 3 and names the document reference
+ * (rule 2). A T: entry that names no test file (for example "CI audit job") is
+ * not evidence. The row is complete when it has an evidence item, every T:
+ * test file it names exists and proves the ID, and every H: target it names
+ * is human-checked (rule 2), so an existing draft never completes a sign-off
+ * row; without a T: test file, an I:/D: target that counts or a checked H:
+ * target is then required (rule 8).
  *
  * Holds, listed for every row and never a CI failure (playbook §2.8; OD-8): a
  * cited RDR that is not approved (rule 4), a cited DBR entry that is not
  * confirmed (design-basis-method §7), and an RDR-01 area while rdr-01-status is
  * not a not-MDSW position (rule 7(a)).
  *
- * `verified`: complete, no hold, and a dated "verified" line in the progress.md
- * Verification evidence table (rule 3); `implemented`: complete with no hold;
- * `in-progress`: some evidence item exists; `planned`: none does.
+ * `verified`: complete, no hold, and a Verification evidence row for the REQ
+ * that counts (rule 3: a date, a person under Checked by, Result exactly
+ * `verified`); `implemented`: complete with no hold; `in-progress`: some
+ * evidence item exists; `planned`: none does.
  */
 export function deriveReqStatus(r: ReqRow, ctx: DeriveContext): { status: ReqStatus; holds: string[] } {
   if (r.status === "withdrawn" || r.status === "n/a") return { status: r.status, holds: [] };
@@ -300,17 +413,25 @@ export function deriveReqStatus(r: ReqRow, ctx: DeriveContext): { status: ReqSta
     .filter((f) => TEST_FILE_RE.test(f));
   const proven = testFiles.filter((f) => ctx.fs.exists(f) && testFileProves(ctx.fs.read(f), f, r.id));
   const paths = ver
-    .filter((e) => e.kind === "I" || e.kind === "D")
-    .map((e) => firstToken(e.target))
-    .filter((p) => looksLikeRepoPath(p) && ctx.fs.exists(p));
-  const items = proven.length + paths.length;
-  const complete = items > 0 && proven.length === testFiles.length;
+    .filter((e) => (e.kind === "I" || e.kind === "D") && isRootPath(e.target))
+    .filter((e) => (e.target.endsWith("/") ? ctx.fs.holdsFile?.(e.target) === true : ctx.fs.exists(e.target) && ctx.fs.isFolder?.(e.target) !== true));
+  const human = ver.filter((e) => e.kind === "H");
+  const counting = parseEvidenceRows(ctx.evidence).filter((e) => e.reqs.has(r.id) && evidenceRowCounts(e));
+  const humanChecked = human.length > 0 && counting.some(namesDocumentRef);
+  const items = proven.length + paths.length + (humanChecked ? human.length : 0);
+  const complete = items > 0 && proven.length === testFiles.length && (human.length === 0 || humanChecked);
 
-  if (complete && holds.length === 0) {
-    const ok = ctx.evidence.some((l) => l.includes(r.id) && /\d{4}-\d{2}-\d{2}/.test(l) && /verified/i.test(l));
-    return { status: ok ? "verified" : "implemented", holds };
-  }
+  if (complete && holds.length === 0) return { status: counting.length > 0 ? "verified" : "implemented", holds };
   return { status: items > 0 ? "in-progress" : "planned", holds };
+}
+
+/**
+ * Is the row's evidence complete, whatever holds it (rules 2, 3 and 8 with no
+ * RDR, DBR or rdr-01-status hold)? `pnpm trace:report` groups rows by this.
+ */
+export function evidenceComplete(r: ReqRow, ctx: DeriveContext): boolean {
+  const st = deriveReqStatus({ ...r, rdr: "" }, { ...ctx, rdrStatus: new Map(), rdr01Status: undefined, dbrUnconfirmed: undefined }).status;
+  return st === "implemented" || st === "verified";
 }
 
 /** Derived status and holds of every REQ row, for `pnpm trace:report` and the tests (OD-1). */
@@ -359,7 +480,7 @@ export function listTestFiles(root: string = repoRoot): string[] {
 }
 
 /**
- * Matrix rules 1, 5, 7(b), the existence check of rule 4 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and 8 feed deriveReqStatus (OD-1).
+ * Matrix rules 1, 5, 7(b), the existence check of rule 4, the target-form check of rule 8 and the hand-status rule of traceability-matrix §1, plus plan ↔ matrix consistency; rules 2, 3, 4 (approval), 7(a) and the rest of rule 8 feed deriveReqStatus (OD-1).
  *
  * Missing evidence or an unmet RDR, DBR or rdr-01-status gate holds the derived
  * status and never fails CI. Rule 7(b) does: while rdr-01-status is not a
@@ -392,6 +513,14 @@ export function checkMatrix(input: MatrixInput): string[] {
     // RDR references must exist.
     for (const id of r.rdr.match(/RDR-\d\d/g) ?? []) {
       if (!rdrStatus.has(id)) v.push(`${r.id}: cites unknown ${id}`);
+    }
+
+    // Rule 8, target form: every I:/D: target of a live row is a repository-root path; evidence that is not a file is written H: (decision (d)).
+    const live = r.status !== "withdrawn" && r.status !== "n/a";
+    for (const e of live ? parseVerification(r.verification) : []) {
+      if ((e.kind === "I" || e.kind === "D") && !isRootPath(e.target)) {
+        v.push(`${r.id}: "${e.kind}:${e.target}" is not a repository-root path (a file, or a folder ending in "/", without a wildcard); evidence that is not a file is written H: (traceability-matrix rule 8)`);
+      }
     }
   }
 

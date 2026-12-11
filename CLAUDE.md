@@ -49,7 +49,7 @@ Egenvård and journalsystem are code donors only. Nothing in this repository run
 ## Conventions
 
 - Test titles start with the IDs they prove, e.g. `REQ-SCH-004 BL-12: …`.
-- Every PR states its change class (Standard / Normal / Kritisk / Kritisk-Studie) and IDs, and updates the traceability matrix and `progress.md`.
+- Every PR states its change class (Standard / Normal / Kritisk / Kritisk-Studie) and IDs, and updates `progress.md`, and the traceability matrix when a requirement's text, source or test path changes (REQ status is derived, OD-1).
 - Swedish participant text uses correct diacritics (å, ä, ö). A lint enforces this.
 - Participant-facing text you write is a placeholder prefixed `[PLATSHÅLLARE]`.
 - An unapproved RDR blocks only `implemented` and enabling a function outside dev/CI (playbook §2.8).

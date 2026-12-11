@@ -2,7 +2,7 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.12 (draft)
+- **Plan:** `implementation-plan.md` v0.13 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
@@ -89,7 +89,7 @@ Every guard is proven by a broken fixture that must fail. The whole suite (`pnpm
 
 ## Verification evidence
 
-Matrix rule 3: a REQ derives to `verified` only with a row here naming the checker, a date and "verified" (REQ status is derived, OD-1).
+Matrix rules 2 and 3 (REQ status is derived, OD-1; owner direction 2026-12-11, decision (d)): a row here counts only if its REQ cell names the REQ, Checked by names the person who checked the evidence (not empty, not a dash, not Claude Code or another placeholder), Date holds a date (YYYY-MM-DD) and Result reads exactly `verified`. A REQ derives to `verified` only with such a row. An `H:` target in the matrix (evidence that is not a file, or a sign-off or approval) counts only through such a row that also names the document reference under Evidence ref.
 
 | REQ | Evidence ref | Checked by | Date | Result |
 |---|---|---|---|---|
@@ -159,6 +159,48 @@ Matrix rule 3: a REQ derives to `verified` only with a row here naming the check
 
 ## Issues / decisions
 
+- 2026-12-11 — **Owner direction: decisions (a)–(h), the journal conduit and the PDL wording.**
+  - **Decisions (a)–(h).** The owner chose one option for each of the eight questions in the entry "Design cuts applied" (below), in a decision dialog:
+
+    | | Question | Chosen option |
+    |---|---|---|
+    | (a) | M1 and the DST leg | "Split: CI + staging" |
+    | (b) | `studyctl seed` | "Refuse in prod + injected clock" |
+    | (c) | Where the RCT study page lives | "Always build the recruitment host" |
+    | (d) | Evidence convention under derived status | "Tighten all four" |
+    | (e) | CLAUDE.md Conventions line | "Yes, change it" |
+    | (f) | Playbook format pointer | "Boundary audit report only" |
+    | (g) | Claims check at G3 and G4 | "Add to G3 and G4" |
+    | (h) | Crisis-block version | "Record both" |
+
+    Applied in this change set (plan 0.13, matrix 0.14, RDRs 0.13, playbook 0.11, ADR 1.7, G0 pack 0.9, roles memo 0.9, JF list 0.8, MDR template 0.6, system description 0.7, checklist 0.9, summary 0.3; method 0.6 and register 0.5 change Binds-to only, so the owner's adoption of the method at v0.4 still covers its wording):
+    - (a) M1 is green when the CI simulation in the release's built image (REQ-SCH-015) and the staging run are both green. The CI simulation covers the 28 DST sends and the soak's compressed 28 days. The staging run is the rest of the golden path in real time on backdated seeds, plus a short real-time run across the 2027-03-28 switch.
+    - (b) `studyctl seed` runs only where both the environment configuration and a database marker say dev, CI or staging, and it backdates by an injected clock (new task WP05-T14; REQ-GOV-008; playbook seeds rule).
+    - (c) The recruitment host is built for the RCT at G4 in any case, with a static study-information page and its own accessibility statement; the form follows only with paid ads (Q-16; DBR-027). The pilot keeps KI's own page by default.
+    - (d) The guard, matrix §1 and every affected Verification cell are updated. Evidence targets are repository-root paths, and recurring records name folders instead of wildcards. Human-checked evidence (`H:`) and sign-offs count only through a dated Verification-evidence row, and an existing draft never counts. A row counts only if its Result cell reads exactly `verified` and the Checked-by cell names a person.
+    - (e) CLAUDE.md line 52 is changed as worded in the question; nothing else in CLAUDE.md changed.
+    - (f) The boundary audit's findings go in their own dated file in the layout of journalsystem `docs/regulatory-review-2026-08-06.md`, and the one-page gate snapshot links to it (playbook §6, where the bullet actually is).
+    - (g) The 7-point claims check (RDR-01 item 4; DBR-025) is in the G3 row, if Q-18 registers the pilot, and in the G4 row.
+    - (h) The crisis block is its own versioned content item. Each activation is an append-only row, and every `sched.token_open` row stores the version rendered (REQ-INT-012; RDR-18 pt 11 row 3, so no new information type).
+  - **Journal conduit.** The owner asked whether a conduit between the study system and the clinicians' journal system would spare clinicians from switching between two systems. Answer: keep the study system journal-free, and if JF-01 finds journal duty, plan either a link with no data transfer (journaling rare) or a one-way copy triggered by one deliberate click of the named clinician (routine feedback is care). Never a two-way sync. The owner's words: "yes, draft those three additions" and "good, apply them with a–h and commit". Added: JF-01 i) and its "Varför" bullet, a paragraph in RDR-11 "Revisit when", plan §15 Q-08 (question and default) and G0 pack FH-05 and §7 Q-08. Nothing is decided or built. A built conduit needs an IPS §3 row and the T19 steps, a roles-memo data flow and a DPIA line, and the copy also needs the legal basis JF-01 i asks for. If it is ever chosen, REQ-STU-004 ("no … integration APIs") and the roles memo §8.3 bullet "Ingen journalmodul och ingen journalintegration" change with it.
+  - **PDL wording check.** The owner's words: "You wrote above that under PDL 'a journal belongs to a care provider' can you double check" and "fix the wording in the plan texts too". The check (two independent checkers and a refuting verifier, against the PDL, HSL, OSL and prop. 2007/08:126 texts on file) found the following. The duty to keep a journal rests on the treating professional (PDL 3 kap. 3, 4 and 10 §§). The vårdgivare is controller and carries the organisational duties (2 kap. 6 §; HSLF-FS 2016:40). Each journalhandling stays tied to the vårdgivare in whose activity the care is given (prop. s. 78, 106). A state authority such as KI is a vårdgivare for care it is responsible for (1 kap. 3 §; prop. s. 50, 224). "KI is not a care provider" therefore holds only while nothing KI is responsible for in the study is care (JF-01). Retention is at least ten years after the last entry (3 kap. 17 §). Fixed: RDR-11, RDR-10 pt 5, RDR-05 pt 8, plan §3, §4 pt 4 and Q-08, JF-01 f, g, sources and §7, JF-03, JF-05, JF-23 f, roles memo §8.2, §8.3, F8 and §13, G0 pack FH-05 and §7 Q-08, system description §5, summary v0.3, matrix SRC-LAW-07 and SRC-LAW-21 (statuses unchanged), and checklist rows quoting the provisions. The IPS wording is listed under the pending IPS items below. In the same conversation the owner discussed building a journal into the study system and making the study system a module of journalsystem run by Klara. No decision was taken; the advice given was to keep separate systems, with Klara as operator of both if it runs the journal, connected by single sign-on and the conduit.
+  - **New questions for the owner** (none applied; recommended default given):
+    - **(i) Keys for `studyctl seed`.** It calls the production functions with the dev, CI or staging keys of the service that owns each function, while REQ-SEC-007 and the key-custody table give `studyctl` only its own column. Default: a written dev/CI/staging exception in the key-custody table; production keys never.
+    - **(j) M1 schedule.** The short staging run across 2027-03-28 needs seeded participants with active plans before that date, so the consent, eligibility, enrolment and activation functions of the WP08 and WP09 pilot parts must be on staging by about 2027-03-27. The §11 table dates the WP08 pilot part 2027-03-31. Default: date those functions as an M1 slice on 2027-03-24.
+  - **Notes left (low).**
+    - The database environment marker of WP05-T14 is configuration, not a study record, so it is outside the archive rule.
+    - Some targets stay coarse under (d):
+      - REQ-RND-005 completes on the OQ record without an `H:` sign-off;
+      - REQ-OPS-008 and REQ-OPS-014 name the whole `docs/runbooks/` folder;
+      - the root-path allowlist leaves out `.githooks/` and root files such as `package.json`, and fails closed.
+    - Wording that still predates (c):
+      - the Q-15 question text asks only about the participant pages and the staff web;
+      - REQ-OPS-013, WP20-T06, RDR-02 Context and ADR line 87 say "interest page";
+      - no text says when the RCT page is published relative to its first own review;
+      - the pilot fallback page has no statement of its own.
+    - The JF-03 sources line still labels OSL 12 kap. 2 § as unverified hearsay, although OSL is on file.
+  - **Run records.** `evidence/2026-12-11-owner-decisions-a-h/` holds the (a)–(h) run, the conduit and PDL wording run and the PDL claim check, with every agent result. Guards: 135 tests, typecheck clean. `docs/gates.json`, `rdr-01-status.json` and the IPS are unchanged. No field was filled in.
+
 - 2026-12-11 — **Design cuts applied.** The 77 cuts the owner approved (decisions 1–4, "Approve all 77") are applied to the plan set as follows. Run records: `evidence/2026-12-11-cuts/` (README).
   - **Dispositions.**
     - Applied: 54 cuts.
@@ -176,7 +218,7 @@ Matrix rule 3: a REQ derives to `verified` only with a row here naming the check
     - Under cut 49, in-document versions of the working documents end at the G0 baseline tag (WP00-T13, human).
   - **Guards and status.** Cut 12's code is in this change set (WP00-T12): REQ status is derived (`pnpm trace:report`), and the matrix Status cells read `—`. `pnpm test` passes 130 tests (ten shared-wording cases deleted by cut 49), and the typecheck is clean. `docs/gates.json`, `rdr-01-status.json` and `CLAUDE.md` are unchanged, and no field was filled in.
   - **L-14.** The texts that said KI's page "Servrar och lagring" is not on file are corrected (matrix SRC-GUIDE-28, checklist, roles memo §5.1 and §13, G0 pack PU-02, §1 and §9). Q-04 stays open.
-  - **Questions for the owner** (none is applied; each has a recommended default):
+  - **Questions for the owner.** The owner decided all eight on 2026-12-11; see the owner direction "decisions (a)–(h)" above. The questions are kept as asked:
     - **(a) M1 and the DST leg.** Cut 33 removes the fake clock from every image, but M1 (2027-03-31), the ADR kill criterion and ÄG-06 still require 28 sends across a DST date on staging, which real time cannot do by 2027-03-31. Default: the clock-dependent legs (the 28 sends across a DST date and the compressed soak) run in the CI simulation in the tag's built image (REQ-SCH-015); staging runs the rest of the golden path in real time on backdated seeds.
     - **(b) `studyctl seed`.** It now backdates staging data and ships in the production image, but no text refuses it in production as HEAD did for the fake clock. Default: the command refuses to run when the environment is prod, with a test, and the seeds use the production functions with explicit timestamps, not a clock offset.
     - **(c) Where the RCT study page lives.** If Q-16 decides on no paid ads, the recruitment host is not built (cut 37), but cut 35 puts the RCT's static study page "on a neutral host" (RDR-12 pt 1, roles memo F0, RDR-21 pt 6, plan §7.6). Default: KI's own research-recruitment page, as for the pilot, with the text in the RCT application. The alternative is to build the recruitment host anyway (about 1–2 PD).
@@ -190,11 +232,13 @@ Matrix rule 3: a REQ derives to `verified` only with a row here naming the check
     - Cut 54: §2, §3a and F-10 say a human sees "every incoming item" in the queue; checklist entries are now read in the composer (RDR-10 pt 1, DBR-026).
     - Cut 55: §3 must cover the earlier-feedback list before it is built.
     - Cut 38: F-16 after the PI's H6 decision.
-    - Cut 35: F-14 (the RCT interest page).
+    - Cut 35 and decision (c): F-14 (the RCT interest page) becomes the static study-information page on the recruitment host, with an optional interest form.
+    - Decision (h): F-28 lists what each page open stores; it now also stores the crisis-block version rendered.
+    - RDR-11 and the PDL wording check: §2 (line 42, "documented in a care provider's own journal") and the F-row MDCG walk ("belong in the care provider's own journal") become "documented by the clinician in the journal of the vårdgivare in whose activity the care is given".
     - Cut 22: F-24, once its CHG-0001 row is answered.
     - Cut 29 (optional): F-08 ("feedback SOP").
   - **For KI.**
-    - H12: where a note of a safety call is kept (the vårdgivare's journal, or a brief note in KI's safety file outside the system), with the archive check by KI's arkivansvarig, before G3. No document asks it yet.
+    - H12: where a note of a safety call is kept (the journal of the vårdgivare in whose activity the care is given, or a brief note in KI's safety file outside the system), with the archive check by KI's arkivansvarig, before G3. No document asks it yet.
     - Whether the no-medical-claims clause goes into the operator agreement (RDR-01 item 4, DBR-025, MDR template §6.2). No decision list asks KI yet; the natural place is the operator-agreement step at G3.
     - Whether CHG-0001, which goes with the KI question list, is also needed in Swedish (for the PI).
   - **For the open citation check** (follow-up below):
@@ -206,8 +250,8 @@ Matrix rule 3: a REQ derives to `verified` only with a row here naming the check
     - JF-14 e and G0 pack FH-14 do not point to DBR-010 and DBR-020.
     - JF-02 g's default does not name H4's recommended form (a section of KI's DPIA).
     - Draft A19 lists SRC-LAW-05 as EXT, but the matrix has it as PRIM; correct it when A19 is filed.
-    - The plan §7.6 CSP sentence covers only the two pilot hosts, not cut 37's fallback page; settle it with (c).
-    - The shared-doc copy of `system-description/summary-for-researchers.md` still says "an independent statistician"; the repo file now says "an independent person, the list generator" (cut 13). Update the shared doc the same way.
+    - Settled by decision (c): plan §7.6 now states the CSP for every host built, the recruitment host included.
+    - The shared-doc copy of `system-description/summary-for-researchers.md` still says "an independent statistician"; the repo file now says "an independent person, the list generator" (cut 13). Update the shared doc the same way. Summary v0.3 also says that the clinician documents care in the journal of the vårdgivare in whose activity the care is given (PDL wording check); the shared doc needs that sentence too.
 
 - 2026-12-11 — **KI page "Servrar och lagring" filed (L-14).** On the owner's request, the page and its English version are in `evidence/primary-sources/auto-2026-12-11/ki-research-data/` (`sv-servrar-och-lagring.html`, `en-servers-and-storage.html`; both updated 2026-12-08), with quotes in `manifest.json`. It is ITA's service catalogue (PaaS virtual server, SciShare, GPU server, colocation, central storage, S3, single-site S3, MFT), not a list of systems approved for research data. Facts that bear on the KI-hosting alternative (Q-04): a PaaS server is backed up by daily snapshots kept 30 days; ITA does not run applications, the orderer does; administration only from the KI network or VPN, and external parties need a support consultant account; colocation does not cover storage of research data (villkor 3.6); S3 has versioning and mirroring between two data halls, and the page mentions no object lock. The plan text that still says the page is not on file (SRC-GUIDE-28, checklist, roles memo §5.1, G0 PU-02) is corrected in the next change set, together with the cuts, so that each document gets one version bump.
 
@@ -329,7 +373,7 @@ Matrix rule 3: a REQ derives to `verified` only with a row here naming the check
     - KI's dokumenthanteringsplan and Riksarkivet's regulations (SRC-LAW-25) apply instead: RA-FS 1999:1, RA-FS 2009:1, and RA-FS 2026:2 (technical requirements, in force 2027-02-01). They are not yet on file or checked.
     - Archive-format rules follow KI and Riksarkivet. The CLAUDE.md non-negotiable that names ARK 2026/92 needs the owner's approval before its wording changes.
     - **Controller.** KI is controller, with the task basis in högskolelagen 1 kap. 2 § (SRC-LAW-20). KI's authorised representative, registrator, arkivansvarig and DPO take the roles in method §6.
-    - **Care.** KI is not a care provider. That supports the non-care model (JF-01); any care need goes to a regular care provider.
+    - **Care.** KI is not a care provider. That supports the non-care model (JF-01); any care need goes to a regular care provider. *(Corrected 2026-12-11 by the PDL wording check: KI is not a vårdgivare in the study only as long as nothing KI is responsible for in it is hälso- och sjukvård, which is the plan's working assumption (JF-01). If JF-01 finds care in KI's activity, KI is vårdgivare for that part (PDL 1 kap. 3 §; prop. 2007/08:126 s. 50 and 224).)*
     - **Funding gap.** The application names Region Stockholm (Centrum för psykiatriforskning) as medelsförvaltare. Three things are open: who pays Klara, who signs the processor agreement, and whether Afa must be told (Q-22, Q-25, JF-13, JF-15).
     - **Effectively final.** Moving original records from KI to the Region later would need a statute, a regulation or a government decision (arkivlagen 12 §; report §b, JF-22 b).
     - **Design analysis.** Entries and decisions that rest on the Region rules are reviewed again in the re-base: the D and C archive groups, OD-2, OD-3 and H34. OD-9 (the archive check under KI) becomes the operative one.

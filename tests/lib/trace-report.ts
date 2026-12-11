@@ -9,7 +9,9 @@
  *
  * 1. every REQ row with its WP, derived status and holds;
  * 2. the rows with complete evidence that are held at `in-progress`, grouped by
- *    hold (RDR not approved; DBR not confirmed; rdr-01-status);
+ *    hold (RDR not approved; DBR not confirmed; rdr-01-status); an `H:` target
+ *    counts as evidence only once it is human-checked in the progress.md
+ *    Verification evidence table (matrix rules 2 and 3);
  * 3. the rows with incomplete evidence, per WP;
  * 4. the EXT and PRIM sources, and per recorded gate the sources it relies on
  *    (WP00-T03; REQ-DOC-005).
@@ -23,7 +25,7 @@ import { dbrHolds } from "./basis.ts";
 import {
   checkGateSources,
   deriveAllReqStatuses,
-  deriveReqStatus,
+  evidenceComplete,
   extSources,
   listTestFiles,
   parseReqRows,
@@ -34,6 +36,7 @@ import {
   type GateEntry,
   type MatrixInput,
   type ReqStatus,
+  verificationEvidenceLines,
 } from "./trace.ts";
 
 function git(args: string[]): string {
@@ -50,19 +53,20 @@ const HOLD_GROUPS: Array<[string, RegExp]> = [
   ["rdr-01-status", /^rdr-01-status is /],
 ];
 
-export function traceReport(): string {
-  const matrix = readRepoFile("docs/traceability-matrix.md");
-  const rdrDoc = readRepoFile("docs/regulatory-decision-records.md");
-  const register = readRepoFile("docs/regulatory/design-basis-register.md");
-  const checklist = readRepoFile("docs/verification/source-verification-checklist.md");
-  const gates = JSON.parse(readRepoFile("docs/gates.json")) as { passed: GateEntry[] };
-  const rdr01Status = (JSON.parse(readRepoFile("docs/regulatory/rdr-01-status.json")) as { status: string }).status;
+/** `read` returns a repository file's text; the tests pass a reader that alters one document (REQ-DOC-001). */
+export function traceReport(read: (rel: string) => string = readRepoFile): string {
+  const matrix = read("docs/traceability-matrix.md");
+  const rdrDoc = read("docs/regulatory-decision-records.md");
+  const register = read("docs/regulatory/design-basis-register.md");
+  const checklist = read("docs/verification/source-verification-checklist.md");
+  const gates = JSON.parse(read("docs/gates.json")) as { passed: GateEntry[] };
+  const rdr01Status = (JSON.parse(read("docs/regulatory/rdr-01-status.json")) as { status: string }).status;
   const holds = dbrHolds(matrix, register);
   const input: MatrixInput = {
     matrix,
     rdrDoc,
-    plan: readRepoFile("docs/implementation-plan.md"),
-    progress: readRepoFile("docs/progress.md"),
+    plan: read("docs/implementation-plan.md"),
+    progress: read("docs/progress.md"),
     fs: realFs,
     rdr01Status,
     dbrUnconfirmed: (id) => holds.get(id) ?? [],
@@ -70,11 +74,12 @@ export function traceReport(): string {
   };
   const rows = parseReqRows(matrix);
   const derived = deriveAllReqStatuses(input);
-  // A row's evidence is complete when it would derive to implemented with no hold.
-  const noHolds = { rdrStatus: new Map<string, string>(), fs: realFs, evidence: [] };
+  // A row's evidence is complete when it would derive to implemented or verified with no hold; the
+  // Verification evidence table is read, so a human-checked H: target counts (matrix rules 2 and 3).
+  const ctx = { rdrStatus: new Map<string, string>(), fs: realFs, evidence: verificationEvidenceLines(input.progress) };
   const complete = (id: string): boolean => {
     const r = rows.find((x) => x.id === id);
-    return r !== undefined && deriveReqStatus({ ...r, rdr: "" }, noHolds).status === "implemented";
+    return r !== undefined && evidenceComplete(r, ctx);
   };
 
   const sha = git(["rev-parse", "HEAD"]);

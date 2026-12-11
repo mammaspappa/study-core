@@ -1,6 +1,6 @@
 # The study system for SMS support for recovery and sleep
 
-**Version:** 0.2 (draft)
+**Version:** 0.3 (draft)
 **Date:** 2026-12-11
 **Purpose:** A short description of the study system for researchers. The governing texts are [the intended-purpose statement](../intended-purpose-statement.md) and [the implementation plan](../implementation-plan.md). Where they differ from this summary, they apply.
 
@@ -45,7 +45,7 @@ The system carries out the approved protocol and adds no judgement of its own.
 - The daily messages and questionnaire invitations are fixed at enrolment. Apart from the fixed confirmations below, the system never sends, cancels or moves a message because of what, or whether, someone answered.
 - Its only automatic messages are fixed confirmations, such as the reply confirming a STOPP, and a notice telling staff how many items have waited too long.
 - It uses no artificial intelligence.
-- It is not a medical record and not an emergency service. Clinical assessments are documented in the care provider's own records.
+- It is not a medical record and not an emergency service. Clinical assessments are documented by the clinician in the records of the care provider (vårdgivare) in whose activity the care is given.
 - Employers, unions, the funder and the project's reference group have no access.
 
 ## Data protection and records
@@ -63,3 +63,4 @@ The system runs on servers in Sweden. Data are encrypted and backed up with a se
 |---|---|---|
 | 2026-12-11 | 0.1 | First version, written for nontechnical researchers and checked against the plan and the intended-purpose statement. |
 | 2026-12-11 | 0.2 | Design simplification cut 13 (owner direction 2026-12-11, decisions 1–4, "Approve all 77"): the allocation list is prepared by an independent person, the list generator, instead of an independent statistician. |
+| 2026-12-11 | 0.3 | The PDL wording check of 2026-12-11: clinical assessments are documented by the clinician in the records of the care provider in whose activity the care is given (RDR-11). |

@@ -1,0 +1,838 @@
+{
+  "summary": "Apply owner decisions (a)-(h) to the plan set: grouped edit agents with refuting verifiers, then an integrator (versions, history rows, tests) and a final reviewer; writes only scratch files",
+  "agentCount": 10,
+  "logs": [],
+  "result": {
+    "results": [
+      {
+        "group": "ab-time-and-seed",
+        "edit": {
+          "name": "ab-time-and-seed",
+          "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json",
+          "editCount": 22,
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "Decisions (a) and (b). §7.2 studyctl row: adds `studyctl seed` for dev, CI and staging only. It has no role of its own: it calls the production domain functions with an injected Clock under the owning service's role (app_staff, app_public or app_worker), uses that service's dev, CI or staging keys, and refuses unless the environment configuration and the database marker both say dev, CI or staging. §7.7 staging row: staging runs UAT and the M1 path, apart from its 28 DST sends, in real time on backdated seeds, plus a short real-time run across the 2027-03-28 DST switch; it also states the seed refusal, and that the time-travel run, the M1 DST leg and the WP18-T02 soak are CI simulations in the built image. §11 M1: heading 'green in CI and on staging'; the 28 DST sends run in the CI simulation (REQ-SCH-015) and the rest runs on staging; M1 is green when both parts are. The M1 slices paragraph says the staging DST run needs seeded participants with active plans before 2027-03-28. New task WP05-T14: the seed environment guard and its tests. WP09-T07: the harness also runs the M1 DST leg and the soak's compressed 28 days; staging uses seeds with an injected Clock plus the short real-time DST run. WP18-T02 and WP18 Acceptance: soak and chaos run and pass in the CI simulation on the release tag's built image, not on staging. WP18-T08 names `studyctl seed` (WP05-T14)."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Requirement cells only. REQ-SCH-015 (decision (a)): the same CI simulation runs M1's 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak. REQ-GOV-008 (decision (b)): `studyctl seed` runs only when the environment configuration and the database environment marker both say dev, CI or staging, and refuses otherwise. It backdates only by injecting a Clock into the production domain functions inside the studyctl process, and a test proves the refusal. Verification and Status cells are untouched."
+            },
+            {
+              "file": "docs/adr/2026-12-10-study-system-architecture.md",
+              "summary": "Kill-criteria row 2027-03-31 (decision (a)): 'green' now means both parts pass. The 28 DST sends run in the CI simulation in the release's built image (REQ-SCH-015). The rest runs on staging in real time on backdated seeds, plus a short real-time run across the 2027-03-28 DST switch."
+            },
+            {
+              "file": "docs/governance/g0-beslutsunderlag.md",
+              "summary": "Decision (a), in Swedish. Updated: §2 critical-path sentence and the M1 line of the date table; ÄG-06 (the DST sends run in the CI simulation of the built release with an injected clock; staging runs the rest in real time on backdated synthetic data plus a short real-time run across 2027-03-28; M1 is green when both parts are; no version can shift the clock, cut 33); §5 kill-criteria row 2027-03-31 (trigger cell)."
+            },
+            {
+              "file": "docs/system-description/v1.0-utkast.md",
+              "summary": "Decision (a). §3.3 Uthållighetstest row: the compressed-clock soak runs 'i en automatisk simulering av den byggda releasen', not in the staging environment."
+            },
+            {
+              "file": "docs/claude-code-playbook.md",
+              "summary": "Decision (b). §7 seeds rule: backdated seeds (`studyctl seed`) inject a Clock into the production functions inside the studyctl process, as the CI simulation does, and no service reads a clock offset. The command runs only when the environment configuration and the database environment marker both say dev, CI or staging, and refuses otherwise (REQ-GOV-008; plan WP05-T14)."
+            }
+          ],
+          "notDone": [
+            "REQ-OPS-007 Requirement cell left unchanged: it does not say where the soak runs, so decision (a) ('where they state') does not apply. WP18-T02 and the WP18 Acceptance now say where it runs.",
+            "Plan §12 left unchanged: it does not repeat the staging soak or the M1 DST leg. Its Simulation bullet already puts the time-travel run in CI.",
+            "The roles memo's 'Åtgärd i produktion' table gets no `studyctl seed` row: seed is not a production action and refuses in prod. The decision does not list the roles memo.",
+            "The decision's effort estimate for (b) (about 0.5 PD) is not written into WP05-T14."
+          ],
+          "integratorNotes": [
+            "Schedule conflict for the owner (not changed by me). The M1 slices paragraph now says the short staging run across 2027-03-28 needs seeded participants with active plans on staging before that date, so the WP08 and WP09 pilot-part functions the seeds call must be there by then. WP08 pilot part is still targeted 2027-03-31 in the §11 table. No task or target was re-dated. The owner may want to date WP08's consent and eligibility path as an M1 slice, or accept the risk.",
+            "REQ-OPS-006 ('Staging uses the same image and configuration as prod') and the §7.7 Notes cell ('Same image tag and configuration as prod') were left as written. Under decision (b) the environment name in the configuration and in the database marker differs by design. If wanted, add 'apart from the environment name'. REQ-OPS-006 is not in my cell set.",
+            "Key-custody table in §7.2: the studyctl column still lists per-command keys only for export, key file and erase (production custody). The seed's use of dev, CI or staging service keys is stated only in the studyctl row's Holds-secrets cell.",
+            "New ID WP05-T14 (seed environment guard) is cited in plan §7.2, the M1 paragraph, WP09-T07, WP18-T08 and playbook §7. REQ-GOV-008 keeps T:tests/ops/env-guards.test.ts, which T14 names for its tests.",
+            "The environment marker is described as one row written when the database is provisioned, with `prod` in prod. It is configuration, not a study record, and is what decision (b) asks for. No other storage, records routine, retention or archive format is touched.",
+            "Matrix: only the Requirement cells of REQ-SCH-015 and REQ-GOV-008 were edited (oldText ends inside the cell), so group d's Verification-cell rewrites do not overlap.",
+            "Citations are 'owner direction 2026-12-11, decision (a)/(b)' (English docs) and 'ägarens inriktning 2026-12-11, beslut (a)' (G0 pack). No version, Date line, Binds-to or history row was touched. Documents needing a history row: implementation plan, matrix, ADR, G0 pack, system description, playbook."
+          ],
+          "applyCheck": "apply-edits-v2.py --head-check on a fresh clone of /home/user/study-core (HEAD 87d8af9): 'applied 22 edits to 6 files (0 created)'. Every oldText occurs exactly once at HEAD and no two edits overlap.",
+          "testRun": "On the edited fresh clone: vitest run passed 9 files and 130 tests (the HEAD baseline is also 130). tsc --noEmit passed. The `trace:report` output is the same as at HEAD."
+        },
+        "verify": {
+          "name": "ab-time-and-seed",
+          "verdict": "corrected",
+          "corrections": [
+            "Backup taken first: /tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.pre-verify.json. Corrected file: /tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json (still 22 edits, same oldTexts).",
+            "Edit 1 (plan §7.7 staging Purpose cell): 'both say staging, dev or CI' changed to 'both say dev, CI or staging', the order every other edit uses.",
+            "Edit 4 (plan §11 M1 paragraph): 'M1 is green when both are;' changed to 'M1 is green when both parts are green;'. The old wording was elliptical.",
+            "Edit 5 (plan M1 slices): '(the WP08 and WP09 pilot parts)' changed to '(from the WP08 and WP09 pilot parts)'. The sentence now asks for the seeded functions by 2027-03-28, not the whole pilot parts. This narrows the clash with the WP08 pilot-part target of 2027-03-31. No date was changed.",
+            "Edit 6 (plan WP05-T14): 'seeds pass the same functions and gates' changed to 'seeds pass through the same functions and gates'.",
+            "Edit 7 (plan WP09-T07): the short cite 'decision (b)' was expanded to 'owner direction 2026-12-11, decision (b)', as rules.md requires.",
+            "Edit 11 (matrix REQ-SCH-015 Requirement cell): 'runs the 28 sends across a DST date of milestone M1' changed to 'runs milestone M1's 28 sends across a DST date'.",
+            "Edit 12 (matrix REQ-GOV-008 Requirement cell): the repeated 'into the production domain functions … through the same functions and gates' now reads '… so seeds pass only through the same functions and gates as production code'.",
+            "Edit 16 (G0 pack ÄG-06 Vad line): removed the stray comma in 'Avgör om den gyllene vägen är grön, i CI-simuleringen och i staging'."
+          ],
+          "remainingIssues": [
+            "Whether all old wording was found: I grepped docs/, tests/, .github/ and CLAUDE.md for: staging, smoke run, DST, sommartid, compressed clock, komprimerad, soak, uthållighet, studyctl seed, backdated, bakåtdaterad, clock offset, time-travel, golden path, gyllene and M1. Every place that stated the old design is covered. The places left alone state nothing about where things run: plan §12 Simulation/UAT bullets, the G5 row, WP05-T08, WP08 Acceptance, RDR-03, REQ-OPS-007, the roles memo, the IPS and the summary for researchers. docs/evidence and docs/correspondence are historical and were left unchanged. Plan line 1179 says 'the RCT UAT on staging … alongside the time-travel run', which is still true.",
+            "Conflict with REQ-SEC-007 and the §7.2 key-custody table (not fixed: the decision says nothing about keys). The §7.2 Holds-secrets cell now says `studyctl seed` uses the dev, CI or staging keys of each service whose function it calls. REQ-SEC-007 says each service, studyctl included ('per command'), gets only its own column of the key-custody table. The studyctl column lists the field KEK only for export, key file and erase, and 'no' for the phone-HMAC and token-derivation keys. A seed that writes encrypted or tokenised synthetic data needs those keys. The owner should decide whether the table and REQ-SEC-007 get a dev/CI/staging exception for `studyctl seed`, or whether the seed runs under its own key set.",
+            "Schedule conflict, still open for the owner. The M1 slices paragraph now says the short staging run across 2027-03-28 needs seeded participants with active plans before that date. That means the consent, eligibility, enrolment and activation functions from the WP08 and WP09 pilot parts must be on staging by about 2027-03-27. The §11 table still dates the WP08 pilot part 2027-03-31. Nothing was re-dated.",
+            "REQ-OPS-006 and the §7.7 Notes cell still say 'same image and configuration as prod'. Under decision (b) the environment name in the configuration and in the database marker differs by design. Adding 'apart from the environment name' would fix this, but neither cell is in this group's set.",
+            "WP05-T14 says the environment marker is one row written at provisioning, and that a prod database carries `prod`. That is new stored configuration (not a study record), and it is what decision (b) asks for. No other storage, records routine, retention or archive format is touched. Integrator: confirm this is acceptable under the archive rule.",
+            "The edits carry no history rows and no version or Date changes. These documents need a history row from the integrator: implementation plan, traceability matrix, ADR, G0 pack, system description v1.0-utkast, playbook."
+          ],
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "Decisions (a) and (b). §7.2 studyctl row: adds `studyctl seed`, run in dev, CI and staging only. It has no role or grant of its own. It calls the production domain functions with an injected Clock inside the studyctl process, each under the role of the owning service (`app_staff`, `app_public` or `app_worker`). It refuses unless the environment configuration and the database environment marker both say dev, CI or staging (WP05-T14). Holds-secrets cell: it uses the dev, CI or staging keys of the service whose function it calls. §7.7 staging row: UAT and the M1 golden path, apart from its 28 DST sends, run in real time on backdated seeds, and the seed refusal is stated; there is also a short real-time run across the 2027-03-28 DST switch. Its Notes cell says the time-travel run, the M1 DST leg and the WP18-T02 soak are CI simulations in the built image. §11: the M1 heading now reads 'golden path green in CI and on staging'. The M1 paragraph says the 28 DST sends run in the CI simulation inside the release's built image (WP09-T07, REQ-SCH-015), the rest runs on staging, M1 is green when both parts are green, and no image gets a clock offset (cut 33). M1 slices: the staging DST run needs seeded participants with active plans before 2027-03-28, so the functions from the WP08 and WP09 pilot parts must be on staging by then. New WP05-T14: the seed environment guard, the provisioning marker (`prod` in prod), backdating by injected Clock, and tests in tests/ops/env-guards.test.ts. WP09-T07: the harness also runs the M1 DST leg and the soak's compressed 28 days; staging UAT seeds use the injected Clock, plus the short real-time run across 2027-03-28. WP18-T02: soak and chaos run in the CI simulation inside the release tag's built image. WP18 Acceptance: soak and chaos green in the CI simulation, not on staging. WP18-T08 names `studyctl seed` (WP05-T14)."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Requirement cells only; Verification and Status cells are unchanged. REQ-SCH-015 (decision (a)): the same CI simulation runs milestone M1's 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak. REQ-GOV-008 (decision (b)): `studyctl seed` runs only when the environment configuration and the database environment marker both say dev, CI or staging, and refuses otherwise. It backdates only by injecting a Clock into the production domain functions inside the studyctl process, so seeds pass only through the same functions and gates as production code. A test proves the refusal."
+            },
+            {
+              "file": "docs/adr/2026-12-10-study-system-architecture.md",
+              "summary": "Decision (a). Kill-criteria row 2027-03-31: 'green' now means both parts pass. The 28 DST sends run in the CI simulation inside the release's built image (REQ-SCH-015). The rest runs on staging in real time on backdated seeds, plus a short real-time run across the 2027-03-28 DST switch."
+            },
+            {
+              "file": "docs/governance/g0-beslutsunderlag.md",
+              "summary": "Decision (a), in Swedish. §2 critical path: M1 is green on 2027-03-31 when the 28 DST sends pass in the CI simulation and the rest passes in staging (ÄG-06). Date table, M1 line: 'grön i CI-simuleringen och i staging'. ÄG-06: the Vad line, the DST list item (in the CI simulation of the built release with an injected clock, REQ-SCH-015), and a new paragraph. It says staging runs the rest in real time on backdated synthetic data, plus a short real-time run across 2027-03-28. M1 is green when both parts are, and no version can shift the clock (förenkling 33). §5 kill-criteria row 2027-03-31: trigger cell updated."
+            },
+            {
+              "file": "docs/system-description/v1.0-utkast.md",
+              "summary": "Decision (a). §3.3 Uthållighetstest row: the compressed-clock soak now runs 'i en automatisk simulering av den byggda releasen', not in the staging environment."
+            },
+            {
+              "file": "docs/claude-code-playbook.md",
+              "summary": "Decision (b). §7 seeds rule: backdated seeds (`studyctl seed`) inject a Clock into the production functions inside the studyctl process, as the CI simulation does, and no service reads a clock offset. The command runs only when the environment configuration and the database environment marker both say dev, CI or staging, and refuses otherwise (REQ-GOV-008; plan WP05-T14)."
+            }
+          ],
+          "applyCheck": "I cloned /home/user/study-core fresh (HEAD 87d8af9) and ran apply-edits-v2.py with --head-check on the corrected file: 'applied 22 edits to 6 files (0 created)'. Every oldText occurs exactly once at HEAD, and no two edits overlap. Applied together with cg-host-and-gates.json and h-crisis-block.json on another fresh clone with --head-check: 'applied 67 edits to 10 files (0 created)', no overlaps (the def group has no edits file yet). Guards on the edited clone: vitest run passed 9 files and 130 tests, the same as the HEAD baseline. tsc --noEmit passed. The trace-report output is byte-identical to HEAD. Scanning the added lines found no backticked `claimed`, no lease_until, no DBR range, no named person and no efficacy or therapeutic wording. CLAUDE.md, the IPS, gates.json and rdr-01-status.json were not touched, and no [ATT FYLLA I], approval or signature field was filled."
+        }
+      },
+      {
+        "group": "cg-host-and-gates",
+        "edit": {
+          "name": "cg-host-and-gates",
+          "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.json",
+          "editCount": 33,
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "§6 G3 row adds the 7-point claims check on the registry text before registration if Q-18 registers the pilot (g). §6 G4 row adds the recruitment host, built with its static study-information page whatever Q-16 decides (c), and the claims check on the RCT protocol, the information text and its under-18 section, the Ethix form text, the registry text, the ad texts and system description v2.0 (g). §7.6: the recruitment host is built for the RCT at G4 in any case and carries the form only with paid ads, and the CSP now covers every host built, the pilot's fallback page included (c). WP02-T07 applies the CSP on every host built. WP08-T07's no-ads branch points to a new WP08-T10, which builds the static page. WP17-T03, T04, Acceptance and Human give the recruitment host its own accessibility statement for G4 and add its page to the review sample. §14 phase C adds the host's statement draft, and the §15 Q-15 default now has the controller also publishing it from G4."
+            },
+            {
+              "file": "docs/regulatory-decision-records.md",
+              "summary": "RDR-12 pt 1 RCT bullet: the static study-information page is on the recruitment host, which is built at G4 in any case. RDR-21 pt 6: for the RCT the recruitment host is built at G4 in any case, with the page text in the RCT application. The interest form and the ad landing come only if paid ads run, and the host later serves as the post-close notice. The pilot text is unchanged (c)."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Requirement cells only. REQ-SEC-011: 'Both hosts send CSP' becomes 'Every host built (plan §7.6) sends CSP'. REQ-ACC-002: three accessibility statements, the recruitment host's drafted for G4 and citing the föreskrift and EN version in force at G4 (c)."
+            },
+            {
+              "file": "docs/governance/roller-och-dataflöden.md",
+              "summary": "§11.2 F0: the recruitment domain is built for the RCT at G4 whatever Q-16 decides, and the RCT page sits on that domain. The Art. 13 notice and the no-third-party rule now cover the RCT information page and any form. Controller duty 11 adds publishing the recruitment domain's accessibility statement from G4 (c)."
+            },
+            {
+              "file": "docs/governance/g0-beslutsunderlag.md",
+              "summary": "§4.1 Studiesida row: the recruitment domain is built for the RCT at G4 in any case, and the form is added only if paid ads run (c). New 'Påståendekontroll' row in the 'Senare grindar' table covers G3 if the pilot is registered, and G4 (g). Q-15 rows in §4.4 and §7: the PUA also publishes the recruitment domain's statement from G4 (c). The 'Att fylla i' §B G3 and G4 lines list the claims check (g)."
+            },
+            {
+              "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+              "summary": "§1.4 timing table: new G3 row (the claims check on the registry entry before registration, if Q-18 registers the pilot). The G4 row adds the claims check on the RCT documents and system description v2.0 (g)."
+            },
+            {
+              "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+              "summary": "JF-12 Bakgrund names the RCT information page on the recruitment domain, built at G4, with a form only if paid ads run, and gives the domain its own statement from G4. Question a asks about that page and any form instead of 'den öppna intressesidan' (c)."
+            }
+          ],
+          "notDone": [
+            "REQ-ENR-002 not edited. It does not tie the host to the form, and its no-ads sentence ('a static study information page directs prospects…') is still true. When the row is withdrawn without ads, the always-built page has no REQ row of its own. It is covered by RDR-12 pt 1, WP08-T10, REQ-ACC-002, REQ-PRV-002/-008 and REQ-OPS-013. A new REQ row would go beyond the decision.",
+            "REQ-SEC-009 and WP18-T03 not edited. Both still say the G5 delta review covers 'the interest page' (cut-35 wording). Now that the host is always built, 'the recruitment host's pages (study-information page and, if built, the form)' would read more clearly, but this is outside (c)'s listed places.",
+            "Pilot fallback page's accessibility statement not changed (the decision keeps the pilot unchanged and is silent on it). Between G3 and G4, a fallback page on the recruitment host stays under the participant-hosts statement, as before.",
+            "IPS not edited (T19). DBR-027's F-14 wording ('static study information page; optional RCT interest form') still holds.",
+            "System description v1.0 not edited. It covers the pilot and defers the RCT recruitment page to v2.0. v2.0 should describe the recruitment host.",
+            "ADR line 87 ('the public interest page … deferred past the pilot') left as it is: it is still true and does not say the host is built only with ads.",
+            "No versions, Date lines, Binds-to or history rows changed; no progress.md log entry written."
+          ],
+          "integratorNotes": [
+            "Decision (c) also settles the progress.md 'Left as they are (low)' item about the plan §7.6 CSP sentence. §7.6 now states the CSP for every host built, the pilot's fallback page included, and WP02-T07 and REQ-SEC-011 match.",
+            "New task WP08-T10 (RCT, by G4) holds the 1–2 PD build of the always-built static page. T07 remains the conditional interest form, so DBR-027's 'WP08-T07 is built only if…' stays accurate. The WP08 table target 'RCT page 2027-11-15' is consistent and was not changed.",
+            "For (g), the G3 claims check is scoped to 'the registry text before registration', as the decision says. RDR-01 item 4, DBR-025, playbook §8 and template §6 list the full document set for G2/G3/G4 together. Read per gate they do not conflict, so they were not edited.",
+            "G0 pack §B: the G3 and G4 lines point to the new 'Påståendekontroll' row in the §4.1 'Senare grindar' table, using the same pattern as 'registeranmälan för piloten (§4.1 tabell)'.",
+            "Rows in the plan §6 gate table that other groups touch: only G3 and G4 were edited here. The G4 row carries one (c) edit (host sentence before 'The interest-form choice recorded') and one (g) edit (claims check before 'Complete RCT registry entry'). They do not overlap.",
+            "Matrix: only Requirement cells of REQ-SEC-011 and REQ-ACC-002 were edited; Verification cells (group d) are untouched.",
+            "Pending IPS wording list (progress.md, cut 35 F-14): the issuer may now word F-14 for 'the RCT static study-information page on the recruitment host; optional interest form'. No IPS edit was made."
+          ],
+          "applyCheck": "apply-edits-v2.py --head-check on a fresh clone of /home/user/study-core (HEAD 87d8af9): \"applied 33 edits to 7 files (0 created)\"; every oldText occurs exactly once at HEAD and no two edits overlap.",
+          "testRun": "On the fresh clone with the edits applied: vitest run 9 files, 130 tests passed; tsc --noEmit clean; pnpm trace:report (node --experimental-strip-types tests/lib/trace-report.ts) runs without error."
+        },
+        "verify": {
+          "name": "cg-host-and-gates",
+          "verdict": "corrected",
+          "corrections": [
+            "Plan §7.6 (edit 0): the decision (c) citation sat on the interest-form clause. It now goes with the host-build clause ('… with a static study-information page (WP08-T10; owner direction 2026-12-11, decision (c)); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027)').",
+            "Plan §6 G4 row, (c) sentence (edit 2): added the WP08-T10 trace ('The recruitment host (RDR-21 pt 6; WP08-T10) built …').",
+            "WP08-T10 (edit 4): the list after 'with its text in the RCT application:' read as if it were the content of the application text. Rewritten as separate sentences that restate RDR-12 pt 1 for the page: it directs prospects to SMS or phone self-referral, shows the Art. 13 notice of RDR-12 pt 1, sends no SMS, loads no third-party scripts, pixels or non-essential cookies, and sends the CSP of §7.6. The Art. 13 notice was missing, although RDR-12 pt 1 and the edited roles memo F0 row both put it on the page.",
+            "RDR-21 pt 6 (edit 13): added the WP08-T10 trace next to decision (c).",
+            "G0 pack §4.1 Studiesida row (edit 21): citations reordered so that '(RDR-21 p. 6; ägarens inriktning 2026-12-11, beslut (c))' goes with the domain clause and '(Q-16; DBR-027)' with the interest-form clause. Before, one long parenthesis cited everything after the form clause.",
+            "JF-12 Bakgrund (edit 25): split the run-on '… före G3, och för rekryteringsdomänen när den byggs vid G4, och antar att PUA publicerar dem' into '… före G3 och för rekryteringsdomänen när den byggs vid G4. Planen antar att PUA publicerar dem'. The oldText now ends with 'och antar att PUA publicerar dem' (still unique at HEAD). A second, redundant citation of decision (c) in the same paragraph was not added."
+          ],
+          "remainingIssues": [
+            "Not edited, outside (c)'s listed places, flagged for the integrator: REQ-SEC-009 and WP18-T03 still say the G5 delta review covers 'the interest page' (cut-35 wording). Now that the static page is always built, 'the recruitment host's pages (study-information page and, if built, the interest form)' would be clearer.",
+            "REQ-OPS-013 and WP20-T06 still list 'RCT interest page … accessibility statement' (singular). 'information pages' covers the always-built page, so nothing is wrong, but the statement count is now three.",
+            "The Q-15 question text still asks only about the participant pages and the staff web: plan §15, G0 pack §4.4 and §7, G0 pack FH-17 (line 274), system description SB-44, and JF-12 'Behövs senast' (G3 för publiceringen). The defaults now add the recruitment host's statement from G4. The question wording was left alone so as not to reword a question addressed to KI or the PI.",
+            "Timing: the recruitment host's statement is drafted for G4, but its page first enters the WP17-T04 own-review sample at the rct-1.0 OQ (before G5). No text says when the RCT page is published; publication after RCT ethics approval would put the review first, but that is not stated.",
+            "Between G3 and G4, a pilot fallback page on the recruitment host still falls implicitly under the participant-hosts statement. The decision keeps the pilot unchanged and says nothing on this.",
+            "WP18-T08 'interest form (if built) or study information page' was left as it is. It is still true and does not tie the host to ads.",
+            "IPS F-14 was not edited (T19). The pending wording list can now read 'the RCT static study-information page on the recruitment host; optional interest form'.",
+            "progress.md 'Left as they are (low)': the plan §7.6 CSP item is now settled by (c). The main session or integrator should close it.",
+            "No versions, Date lines, Binds-to or history rows were changed, and no progress.md log entry was written (integrator and main session)."
+          ],
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "§7.6: the recruitment host is registered at G0 and built for the RCT at G4 in any case, with a static study-information page (WP08-T10; decision (c)). It carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027). The pilot default and fallback are unchanged. The CSP now covers every host built, the pilot's fallback page included. WP02-T07: CSP on every host built. §6 G3 adds the 7-point claims check on the registry text before registration if Q-18 registers the pilot (g). §6 G4 adds the recruitment host built with its static page whatever Q-16 decides, with its text in the RCT application (c), and the claims check on the RCT protocol, the information text and its under-18 section, the Ethix form text, the registry text, the ad texts and system description v2.0 (g). WP08-T07's no-ads branch points to the new WP08-T10, which builds the always-built page (self-referral routes, Art. 13 notice, no SMS, no third parties, CSP; carries the T07 form only if built). WP17-T03, T04, Acceptance and Human: a third accessibility statement for the recruitment host, for G4, citing the versions in force at G4, with its page in the own-review sample from the rct-1.0 OQ. §14 phase C: the recruitment host's statement draft. §15 Q-15 default: the controller also publishes the recruitment host's statement, from G4."
+            },
+            {
+              "file": "docs/regulatory-decision-records.md",
+              "summary": "RDR-12 pt 1, RCT bullet: the static page is on the recruitment host of RDR-21 pt 6, which is built at G4 in any case (c). RDR-21 pt 6: for the RCT, the recruitment host is built at G4 in any case, with a static page whose text is in the RCT application (WP08-T10). It carries the interest form only if the PI chooses paid ads (WP08-T07; DBR-027), serves as the ad landing page if ads run, and later serves as the post-close notice. The pilot text is unchanged."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Requirement cells only. REQ-SEC-011: 'Both hosts send CSP' becomes 'Every host built (plan §7.6) sends CSP'. REQ-ACC-002: three accessibility statements; the recruitment host's is for G4 and cites the föreskrift and EN 301 549 version in force at G4 (c)."
+            },
+            {
+              "file": "docs/governance/roller-och-dataflöden.md",
+              "summary": "§11.2 F0: the recruitment domain is built for the RCT at G4 whatever Q-16 decides (c), and the RCT page sits on that domain. The protections column puts the Art. 13 notice on the RCT information page and in any interest form, and the no-third-party rule covers the recruitment domain. Controller duty 11 adds publishing the recruitment domain's accessibility statement from G4."
+            },
+            {
+              "file": "docs/governance/g0-beslutsunderlag.md",
+              "summary": "§4.1 Studiesida row: the recruitment domain is built for the RCT at G4 in any case, with a static information page (RDR-21 p. 6; decision (c)). An interest form is added only if the PI chooses paid ads (Q-16; DBR-027). New 'Påståendekontroll' row in the 'Senare grindar' table covers G3 if the pilot is registered, and G4 (g). Q-15 defaults in §4.4 and §7: the PUA also publishes the recruitment domain's statement from G4 (c). Att fylla i §B: the G3 and G4 lines list the claims check (g)."
+            },
+            {
+              "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+              "summary": "§1.4 timing table: new G3 row, the 7-point claims check on the registry entry before registration if Q-18 registers the pilot. The G4 row adds the claims check on the RCT research plan, the information text with its section for 16–17-year-olds, the Ethix form text, the registry entry, the ad texts and system description v2.0 (g)."
+            },
+            {
+              "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+              "summary": "JF-12 Bakgrund: names the RCT information page, built at G4 on the recruitment domain, with an interest form only if paid ads run (Q-16; decision (c)). It gives the recruitment domain its own statement when built at G4, in a separate sentence before 'Planen antar att PUA publicerar dem'. JF-12 a now asks about the RCT's open information page and any interest form instead of 'den öppna intressesidan'."
+            }
+          ],
+          "applyCheck": "Backed up the original edits to /tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.pre-verify.json and corrected /tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.json in place. Ran apply-edits-v2.py --head-check on a fresh clone of /home/user/study-core (HEAD 87d8af9): 'applied 33 edits to 7 files (0 created)'. Each oldText occurs once at HEAD, and none of these edits overlap each other or the ab-time-and-seed, h-crisis-block or def-evidence-claude-playbook edit files (span check at HEAD). Guards on the applied clone: vitest 9 files and 130 tests passed, including the terminology and diacritics lint; tsc --noEmit is clean; trace-report.ts exits 0."
+        }
+      },
+      {
+        "group": "def-evidence-claude-playbook",
+        "edit": {
+          "name": "def-evidence-claude-playbook",
+          "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/edits/def-evidence-claude-playbook.json",
+          "editCount": 70,
+          "perDocument": [
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Decision (d), 38 edits. §1: H: kind added to the chain diagram; the rules intro now says rule 8's target form fails CI. Rule 2 defines H: (evidence that is not a file, or any sign-off or approval). An H: target counts only through a Verification evidence row that counts under rule 3 and names the document reference. A signature or approval the requirement asks for is named as an H: target, so an existing draft never completes the row. Rule 3: a row counts only with the REQ in the REQ cell, a YYYY-MM-DD Date cell, Result exactly `verified` and a person under Checked by (NOT_A_HUMAN). Rule 8: I:/D: targets are repository-root paths under a plan §7.3 top-level folder; recurring records name a folder instead of a wildcard, which counts once it holds a file. Status text says what each derived status means. §4 legend: I: and D: (in docs/validation/) take root paths, and H: is added. 31 Verification cells rewritten: GOV-007, GOV-009, GOV-010, GOV-012, CON-006, RND-005, SCH-015, SAF-008, SAF-009, ASM-007, DAT-006, DAT-008, DAT-010, PRV-001, PRV-006, PRV-008, SEC-005, SEC-009, SEC-010, OPS-002, OPS-006, OPS-007, OPS-009, OPS-011, OPS-013, ACC-001, ACC-002, ACC-003, DOC-004, DOC-005, DOC-006 (29 non-root or prose targets, 3 wildcards in 3 rows, and GOV-012's sign-off draft)."
+            },
+            {
+              "file": "docs/progress.md",
+              "summary": "Decision (d): the Verification evidence intro now states matrix rules 2 and 3 as tightened. A row counts only with the REQ in the REQ cell, a person under Checked by (not empty, a dash or Claude Code), a YYYY-MM-DD Date and Result exactly `verified`. An H: target counts only through such a row that also names the document reference."
+            },
+            {
+              "file": "CLAUDE.md",
+              "summary": "Decision (e): the Conventions line was replaced exactly as the owner approved: it updates `progress.md`, and the traceability matrix when a requirement's text, source or test path changes (REQ status is derived, OD-1). Nothing else in CLAUDE.md changed."
+            },
+            {
+              "file": "docs/claude-code-playbook.md",
+              "summary": "Decision (f), 2 edits in the §6 'Before each gate' bullet. The boundary audit's findings go into their own dated report, which the next snapshot links to. The last sentence now names the report `docs/reviews/boundary-audit-GN-YYYY-MM-DD.md` (GN: the next gate), in the layout of journalsystem `docs/regulatory-review-2026-08-06.md`: summary, one section per finding with its evidence, confirmed items, recommended actions. The gate snapshot links to it and stays one page."
+            },
+            {
+              "file": "tests/lib/trace.ts",
+              "summary": "Decision (d) guard. parseVerification reads H:. New isRootPath with REPO_ROOT_DIRS and REPO_ROOT_FILES replaces looksLikeRepoPath. FsAdapter gains an optional holdsFile, and the new folderHoldsFile ignores dot-files and searches subfolders. New parseEvidenceRows (columns found by header), namesPerson, evidenceRowCounts and namesDocumentRef. deriveReqStatus: only root-path I:/D: targets count, a folder target counts once it holds a file, every H: target needs a counting row with a document reference, and verified needs a counting row. New evidenceComplete. checkMatrix fails CI on an I:/D: target of a live row that is not a repository-root path."
+            },
+            {
+              "file": "tests/lib/trace-report.ts",
+              "summary": "Decision (d): the 'complete evidence' grouping uses evidenceComplete with the real Verification evidence table, so a human-checked H: target counts; the header comment was updated."
+            },
+            {
+              "file": "tests/docs/study-traceability.test.ts",
+              "summary": "Decision (d): 4 new tests and 3 extended ones. New: a real-set test (every I:/D: target at HEAD is a root path; no H: row has complete evidence without a counting row; REQ-GOV-007 and REQ-GOV-012 are not complete from the passing test or the RDR document); an on-disk folderHoldsFile fixture; a rule 8 form fixture (docs-relative path, wildcard, prose, ./ and ../, withdrawn row exempt); an H: fixture (needs a document reference and a counting row; evidenceComplete reads the table). Extended: rule 3 (10 bad rows plus 2 good forms), rule 8 folder targets, parseVerification with H:. Old fixtures' I:doc targets changed where the new form check applies."
+            }
+          ],
+          "notDone": [
+            "Plan prose paths `validation/oq-randomisation.md` (WP14 Acceptance) and `validation/a11y-manual.md` (WP17-T04), and the same path in the DBR-004 register text, are left docs-relative. They are prose, not I:/D: targets, and the plan writes docs/ paths relative to docs/ throughout (e.g. `reviews/gate-GN-…`).",
+            "No plan §11 WP00 task line was added for the guard change. T12 is a done task, and decision (d) does not list the plan among its places.",
+            "traceReport() itself has no fixture, because it reads the real repository. Its change (passing the real evidence table) is covered through the evidenceComplete fixture."
+          ],
+          "integratorNotes": [
+            "Decision (f) says 'playbook §8', but the 'Before each gate' bullet is in playbook §6 (Review and verification tooling); the progress.md question (f) also says §6. I edited §6, so the history row should say §6. No copy of the format pointer exists in plan §6, plan §12 or the G0 pack.",
+            "New CI failure (matrix §1 intro and rule 8): a live row's I:/D: target must be a repository-root path, with no wildcard, under REPO_ROOT_DIRS (.github, apps, content, db, docs, ops, packages, scripts, tests) or one of the root files CHANGELOG.md, CLAUDE.md or README.md. This keeps item 1 of decision (d) enforced. A WP that names evidence under a new top-level folder extends the set in tests/lib/trace.ts. Drop the check if the owner wanted derivation only.",
+            "Derived status at HEAD: planned 173→171, in-progress 12→14, implemented 5, verified 0. REQ-GOV-007 and REQ-GOV-012 no longer count as 'complete evidence held by RDR/DBR': their H: targets are unchecked. REQ-GOV-009 (the IPS draft exists) and REQ-DOC-004 (the docs/system-description/ drafts exist) move from planned to in-progress, and cannot complete until their H: targets are checked.",
+            "Besides prose targets, H: was added for signatures or approvals that a requirement asks for: GOV-009 (signatures of the issuer and the PI), GOV-012 (the PI's signature), ACC-001 (signed own review; WP17-T04 says KI keeps the signed original) and DOC-004 (hash on the ethics-approval record, RDR text 'recorded on the ethics-approval record'). Matrix §1 rule 2 states this as the general rule.",
+            "Paths chosen where none was defined: docs/validation/threat-model.md and docs/validation/zap-report.md (REQ-SEC-010); the folders docs/validation/security-retests/ and docs/validation/restore-drills/; ops/Caddyfile (plan §7.3). For REQ-SAF-008 the 'instrument register' became content/afa-20260248/INSTRUMENTS.md, as in REQ-ASM-005. Plan §7.3 lists INSTRUMENTS.md under content/afa-20260248/<release>/, so both rows may need the release segment once WP13 lands the file.",
+            "Archive rule: REQ-OPS-009's logguppföljning review records are written H:review records, not a repository folder, so the edit implies no storage location (RDR-18 pt 11 row 23 awaits a KI decision). Validation records stay in docs/validation/ as before; only the docs/ prefix and the folder form changed. No retention, records routine or archive format changed.",
+            "Suggestion, not applied: say in progress.md or playbook §8 that only a named person writes a Verification evidence row, and Claude Code never does (as for VER). This is outside decision (d).",
+            "Tests: 134 now (was 130); tsc is clean. Mutation check on the fully applied tree: 23 one-line mutations, one per new guard branch, and each makes the suite fail. I removed one redundant branch (an explicit leading '/' check) that no fixture could catch.",
+            "My edits applied together with ab-time-and-seed, cg-host-and-gates and h-crisis-block on a fresh clone with --head-check: 137 edits, no overlap; 134 tests pass and tsc is clean.",
+            "No version, Date, Binds-to or history row was changed. CLAUDE.md was edited only for (e), exactly as given."
+          ],
+          "applyCheck": "python3 -I apply-edits-v2.py on a fresh clone of /home/user/study-core (HEAD 87d8af9) with --head-check: applied 70 edits to 7 files (0 created). Combined with ab-time-and-seed.json, cg-host-and-gates.json and h-crisis-block.json: 137 edits to 15 files, no overlap.",
+          "testRun": "Fresh clone with the edits applied: tsc --noEmit clean; vitest run 9 files, 134 tests passed (130 before). The same holds with all four groups' edits combined. Mutation check (work/def-evidence-claude-playbook/gen/mutate.py): 23 mutations of the new guard branches, all caught."
+        },
+        "verify": {
+          "name": "def-evidence-claude-playbook",
+          "verdict": "corrected",
+          "corrections": [
+            "docs/claude-code-playbook.md (decision (f)): the new text said twice that the snapshot links to the audit report. The earlier sentence ('Its findings go into their own dated report, which the next snapshot links to.') already says it, so the last clause now ends '…the confirmed items and the recommended actions; the gate snapshot stays one page.'",
+            "tests/lib/trace.ts (decision (d)): namesDocumentRef used NOT_A_HUMAN, which was written to reject placeholders in person-name cells. It also rejects words that occur in real document references, such as 'script', 'automated', 'automatiskt', 'role', 'name' and 'n/a' (for example 'Pen-test report (automated and manual scan …)'). That would silently leave a properly checked H: target unchecked. The guard now uses its own NOT_A_REF placeholder check: blank or dash, a bracketed or angle-bracketed placeholder such as [ATT FYLLA I], TBD, TODO, ATT FYLLA, or n/a.",
+            "tests/docs/study-traceability.test.ts (decision (d)): the rule 2 H: fixture gains two checks. A reference of TBD, n/a or <document reference> leaves the H: target unchecked. A reference containing 'automated', 'script' and 'role' counts. The old implementation fails the suite, and so does removing any one of the four NOT_A_REF alternatives."
+          ],
+          "remainingIssues": [
+            "REQ-RND-005: plan WP14 Acceptance says `validation/oq-randomisation.md` is 'drafted for human sign-off', but the matrix cell has only D:docs/validation/oq-randomisation.md, so a draft OQ record completes the row. The REQ text names no signature (it requires two-person activation after the OQ), so I added no H: target. The owner or integrator may want 'H:OQ sign-off' in the spirit of decision (d) item 2. REQ-DAT-008 (KI's receipt) is a similar but weaker case.",
+            "Minor guard gap, not fixed: a folder target written without a trailing '/' is treated as a file target. It counts through exists() even when the folder holds only a .gitkeep, because FsAdapter has no isDirectory. Rule 8 requires the '/', and no matrix cell is affected at HEAD.",
+            "Plan WP00-T12 (a done task) still says deriveReqStatus works 'from the T:/I:/D: evidence', and no plan §11 task line records the decision (d) guard change. The integrator should decide whether to add a WP00 line (this is the agent's notDone item).",
+            "Decision (f) says 'playbook §8', but the 'Before each gate' bullet is in playbook §6, and plan §5 line 178 cites §6 too. The history row should say §6. No other copy of the format pointer exists in the plan, the G0 pack (Swedish included) or elsewhere.",
+            "Two H: targets stretch rule 2's 'not a file' definition, though each check is a human review: REQ-CON-006 'H:privacy notices' (the texts will probably be content/ files) and REQ-DOC-006 'H:each doc's history row' (repository files, but publication by gate is an act).",
+            "The agent chose paths the plan does not define: docs/validation/threat-model.md, docs/validation/zap-report.md, docs/validation/security-retests/, docs/validation/restore-drills/ (the decision's own example), ops/Caddyfile and content/afa-20260248/INSTRUMENTS.md (matching REQ-ASM-005; plan §7.3 puts the file under <release>/). These are already flagged in the agent's integrator notes. They follow the legend that D: records live in validation/, and they change no retention or archive routine.",
+            "Plan prose paths (`validation/oq-randomisation.md`, `validation/a11y-manual.md`, and the DBR-004 register text) stay docs-relative. This matches the plan's convention, and they are not I:/D: targets.",
+            "The Result cell must be plain `verified`. A backticked `verified` does not count, which is strict as decision (d) asks."
+          ],
+          "perDocument": [
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "Decision (d), 38 edits. §1: H: kind added to the chain diagram, and the intro says the form part of rule 8 fails CI. Rule 2 defines H: (evidence that is not a file in this repository, or any sign-off or approval): it is human-checked only through a counting Verification evidence row that names the document reference, and a required signature or approval is named as an H: target, so a draft never completes the row. Rule 3: a row counts only with the REQ in the REQ cell, a YYYY-MM-DD Date, Result exactly `verified` and a person under Checked by (NOT_A_HUMAN). Rule 8: I:/D: targets are repository-root paths under a plan §7.3 top-level folder (plus .github/ and scripts/) or CHANGELOG.md, CLAUDE.md or README.md; recurring records use a folder ending in '/' that counts once it holds a file, never a wildcard. The Status text now says what each derived status means. §4 legend: I:/D: take root paths, and H: is added. 31 Verification cells rewritten: GOV-007, GOV-009, GOV-010, GOV-012, CON-006, RND-005, SCH-015, SAF-008, SAF-009, ASM-007, DAT-006, DAT-008, DAT-010, PRV-001, PRV-006, PRV-008, SEC-005, SEC-009, SEC-010, OPS-002, OPS-006, OPS-007, OPS-009, OPS-011, OPS-013, ACC-001, ACC-002, ACC-003, DOC-004, DOC-005, DOC-006."
+            },
+            {
+              "file": "docs/progress.md",
+              "summary": "Decision (d): the Verification evidence intro now states matrix rules 2 and 3 as tightened. A row counts only with the REQ in the REQ cell, a person under Checked by (not empty, not a dash, not Claude Code or another placeholder), a YYYY-MM-DD Date and Result exactly `verified`. A REQ derives to verified only with such a row. An H: target counts only through such a row that also names the document reference."
+            },
+            {
+              "file": "CLAUDE.md",
+              "summary": "Decision (e): the Conventions line is replaced word for word with the owner-approved text (updates `progress.md`, and the traceability matrix when a requirement's text, source or test path changes; REQ status is derived, OD-1). Nothing else changed."
+            },
+            {
+              "file": "docs/claude-code-playbook.md",
+              "summary": "Decision (f), 2 edits in the §6 'Before each gate' bullet (the decision says §8). The boundary audit's findings go into their own dated report, which the next snapshot links to. The last sentence now names the report `docs/reviews/boundary-audit-GN-YYYY-MM-DD.md` (GN: the next gate), in the layout of journalsystem `docs/regulatory-review-2026-08-06.md` (summary, one section per finding with its evidence, confirmed items, recommended actions), and says the gate snapshot stays one page."
+            },
+            {
+              "file": "tests/lib/trace.ts",
+              "summary": "Decision (d) guard. parseVerification reads H:. isRootPath (with REPO_ROOT_DIRS and REPO_ROOT_FILES) replaces looksLikeRepoPath. FsAdapter gains an optional holdsFile, and folderHoldsFile ignores dot-files and searches subfolders. New functions: parseEvidenceRows (columns found by header), namesPerson, evidenceRowCounts, and namesDocumentRef with its own NOT_A_REF placeholder check. In deriveReqStatus, only root-path I:/D: targets count, a folder target counts once it holds a file, every H: target needs a counting row with a document reference, and verified needs a counting row. New evidenceComplete. checkMatrix fails CI on an I:/D: target of a live row that is not a repository-root path."
+            },
+            {
+              "file": "tests/lib/trace-report.ts",
+              "summary": "Decision (d): the 'complete evidence' grouping uses evidenceComplete with the real Verification evidence table, so a human-checked H: target counts. The header comment is updated."
+            },
+            {
+              "file": "tests/docs/study-traceability.test.ts",
+              "summary": "Decision (d): 4 new tests and 3 extended ones. New: (1) a real-set test: every I:/D: target at HEAD is a root path, no H: row is complete without a counting row, and REQ-GOV-007 and REQ-GOV-012 are not complete from the passing test or the RDR document; (2) an on-disk folderHoldsFile fixture; (3) a rule 8 form fixture covering a docs-relative path, a wildcard, prose, ./ and ../, and an exempt withdrawn row; (4) an H: fixture: it needs a document reference and a counting row, placeholders TBD, n/a and <…> fail, references with 'automated', 'script' and 'role' pass, and evidenceComplete reads the table. Extended: rule 3 (10 bad rows and 2 good forms), rule 8 folder targets, and parseVerification with H:. Old fixtures' I:doc targets are adjusted where the form check applies."
+            }
+          ],
+          "applyCheck": "I first copied the edits file to /tmp/claude-0/s/347011750638/scratchpad/ah/edits/def-evidence-claude-playbook.pre-verify.json, then corrected /tmp/claude-0/s/347011750638/scratchpad/ah/edits/def-evidence-claude-playbook.json in place (still 70 edits). On a fresh clone of /home/user/study-core at 87d8af9, apply-edits-v2.py --head-check applied 70 edits to 7 files. vitest passed (9 files, 134 tests) and tsc --noEmit was clean. On a second fresh clone (/tmp/claude-0/s/347011750638/scratchpad/ah/work/def-verify/combo) I applied the current ab-time-and-seed, cg-host-and-gates, def-evidence-claude-playbook and h-crisis-block files together with --head-check: 136 edits to 15 files with no overlap, 134 tests passed and tsc was clean. trace:report gives 190 rows: planned 171, in-progress 14, implemented 5, verified 0. GOV-009 and DOC-004 move from planned to in-progress, and GOV-007 and GOV-012 are no longer complete-but-held. Mutation checks: restoring the old namesDocumentRef, or removing any one of the 4 NOT_A_REF alternatives, fails the suite. Seven spot mutations of the agent's guard branches each fail too: the H: completion condition, exact-verified, namesPerson, the live-row exemption, the dot-segment check, REQ-cell matching and the root-file branch."
+        }
+      },
+      {
+        "group": "h-crisis-block",
+        "edit": {
+          "name": "h-crisis-block",
+          "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/edits/h-crisis-block.json",
+          "editCount": 12,
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "Crisis-block versions and activations recorded (owner direction 2026-12-11, decision (h)). §7.5: the append-only trigger list now includes `ref.crisis_block` and `ops.crisis_block_activation`. §7.6 Tokens and WP04-T02: each open event also stores the crisis-block version the page rendered. §8.1: the `ref` row gains `crisis_block` (version, body, sha256, approval_ref), its own versioned content item outside `content_release`; `sched.token_open` gains `crisis_block_version`; the `ops` row gains the append-only `crisis_block_activation` (version, activated_at, activated_by, CHG id). WP04-T04 describes this model and adds tests: the page and its open row name the same version before and after a new activation, and activation rows are append-only."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "REQ-INT-012 Requirement cell: the crisis block is its own versioned content item (text, SHA-256, the PI's approval reference). Each activation is an append-only row (version, activated_at, activated_by, CHG id). The version a page showed is recorded on its `sched.token_open` row, and the activation history records when each version was live. REQ-PRV-004 Requirement cell: the list of open-event fields now includes the crisis-block version shown. Both Verification cells are untouched."
+            },
+            {
+              "file": "docs/regulatory-decision-records.md",
+              "summary": "RDR-10 pt 4: the version a page showed is now recorded on its `sched.token_open` row instead of derived from `token_open.at`; the block is its own versioned content item with append-only activation rows that record when each version was live. RDR-18 pt 11 row 3 lists the crisis-block versions (version, SHA-256, the PI's approval reference) and their activations among the release activations (Loggbok); no new information type."
+            },
+            {
+              "file": "docs/system-description/v1.0-utkast.md",
+              "summary": "§12 Ändringshantering: one sentence added. Krisinformationen har egna versioner som PI godkänner, och systemet registrerar när varje version var aktiv och vilken version varje öppnad sida visade (ägarens inriktning 2026-12-11, beslut (h))."
+            }
+          ],
+          "notDone": [
+            "REQ-INT-012 test path not changed. The Verification cell (T:tests/e2e/participant-pages.spec.ts, already a root path) belongs to group d, and the new WP04-T04 tests fit in that e2e spec. If the integrator wants an integration-test path as well, it has to go into the Verification cell, not the Requirement cell.",
+            "progress.md question (h) (line 187) not edited: the main session writes the log entry.",
+            "intended-purpose-statement.md not edited (rule T19). The existing rows F-05 (frozen content display) and F-28 (open-event recording) already cover this, so no new function row is needed."
+          ],
+          "integratorNotes": [
+            "The decision's effort estimate (about 0.5 PD in WP04) is not written anywhere, because the plan has no per-WP effort figures. Mention it in the history row if wanted.",
+            "The decision is cited as 'owner direction 2026-12-11, decision (h)' in plan WP04-T04, REQ-INT-012, RDR-10 pt 4 and (in Swedish) system description §12. Elsewhere the edits cite REQ-INT-012 only.",
+            "Left unchanged as beyond the decision: the process package (REQ-DAT-013, RDR-18 pt 2) still lists open events 'with UA class and kind', without the crisis-block version. The full archive extract carries the version as a token_open column under RDR-18 row 13. The archive-format column of RDR-18 row 3 is also unchanged. No storage, retention or format change was made beyond the decision.",
+            "There is a tension left over from cut 25, not from this decision. System description §4 says 'Alla fasta texter som deltagaren möter ingår i den innehållsversion som etikansökan avser', but the crisis block is versioned outside the content release. The new §12 sentence states the separate versions; §4 itself is not edited.",
+            "The ledger list in WP02-T03 says 'includes' (not exhaustive), so I left it alone. The two new append-only tables were added to the full trigger list in §7.5 instead.",
+            "The historical 'Changes in v0.4' list in plan §8.1 is unchanged.",
+            "System description §12 is the one optional edit (the decision says to edit it only 'if it describes it'). It already states which versions the system records, so I added one sentence there. Drop it if not wanted.",
+            "Combined head-check with ab-time-and-seed.json and cg-host-and-gates.json: all 67 edits apply to 10 files with no overlap."
+          ],
+          "applyCheck": "apply-edits-v2.py --head-check on a fresh clone of HEAD 87d8af9: 12 edits applied to 4 files. Combined run with ab-time-and-seed.json and cg-host-and-gates.json: 67 edits applied to 10 files, no head overlap.",
+          "testRun": "With the edits applied: vitest 9 files, 130 of 130 tests passed (including terminology/diacritics lint and study-traceability); tsc --noEmit clean; trace-report output identical to HEAD. No backticked `claimed`, lease_until, DBR number or person name was added."
+        },
+        "verify": {
+          "name": "h-crisis-block",
+          "verdict": "corrected",
+          "corrections": [
+            "Dropped the system-description §12 edit. The decision says to edit the system description only 'if it describes it', and the system description never describes how the crisis block is versioned. The added sentence ('Krisinformationen … har egna versioner') also contradicted §4 of the same document ('Alla fasta texter som deltagaren möter ingår i den innehållsversion …'), so the document would have disagreed with itself. The system description is now untouched.",
+            "RDR-18 pt 11 row 3 now uses only the decision's words: 'release activations, among them the crisis-block versions and their activations (REQ-INT-012): Loggbok, …'. The edit agent's field list '(version, SHA-256, the PI's approval reference)' left out the text. That silently decided which retention row the version text falls under, which is a retention reading beyond the decision. It is reported under remainingIssues instead.",
+            "Matrix REQ-PRV-004: '(… kind, and the crisis-block version shown, REQ-INT-012)' changed to '(… kind, crisis-block version shown; REQ-INT-012)', so the REQ id no longer reads as a recorded field.",
+            "Plan WP04-T02: ', T04)' changed to '; T04)' for the same reason.",
+            "Plan WP04-T04: the test sentence 'the page and its sched.token_open row name the same version' was vague, because a page renders text and does not name a version. It now reads: 'for pages rendered before and after a new activation, each page shows the text of the version recorded on its sched.token_open row; activation rows are append-only.'",
+            "Removed the triple 'versioned' ('A versioned … block. It is its own versioned content item …, versioned apart …') in matrix REQ-INT-012, RDR-10 pt 4 and the plan §8.1 ref row. Each now says 'its own content item (…), versioned apart from the content release'. The meaning is unchanged."
+          ],
+          "remainingIssues": [
+            "IPS F-28 (intended-purpose-statement.md line 112) step 3 says the system 'stores the time, user-agent class and kind of each page open'. sched.token_open now also stores the crisis-block version. This is not a new function, because F-28 already covers open-event recording. The field list is the IPS issuer's wording (T19, IPS §5) and was not edited. The integrator should list it as pending IPS wording. The edit agent's claim that F-05 and F-28 'already cover this' is true for the function, not for F-28's list of stored fields.",
+            "Archive rule, RDR-18 pt 11 row 3: the column-2 type 'Content releases: … crisis block …' maps the approved texts to Bevaras. Row 3 now also names 'the crisis-block versions and their activations' under Loggbok, 10 år efter projektslut, as the decision says. One reading would therefore put a version's text under 10-year retention, the other under Bevaras. The strict default (Bevaras for the text) should hold until KI's arkivansvarig confirms the row, which is already marked inferred. Add this to the KI question list, or settle it in the integrator's history row. I did not decide it.",
+            "Archive rule (left unchanged, as the edit agent also reported): the process package (REQ-DAT-013, RDR-18 pt 2/process-package bullet at line 761) still lists open events 'with UA class and kind', without the crisis-block version. The full extract carries the column under RDR-18 row 13. Adding it to the process package would change an export format beyond the decision.",
+            "Cut 25 tension, not caused by (h): system description §4 says all fixed participant texts are in the content version, but the crisis block is versioned apart from the release. It is left for the owner or integrator. With the §12 edit dropped, the system description is at least consistent with itself.",
+            "progress.md line 187 (question (h)) is not edited. The main session writes the log entry.",
+            "The decision's effort estimate (about 0.5 PD in WP04) is not written anywhere, because the plan has no per-WP effort figures."
+          ],
+          "perDocument": [
+            {
+              "file": "docs/implementation-plan.md",
+              "summary": "Crisis-block versions and activations are now recorded (owner direction 2026-12-11, decision (h)). §7.5: the append-only trigger list adds `ref.crisis_block` and `ops.crisis_block_activation`. §7.6 Tokens and WP04-T02: each open event also stores the crisis-block version the page rendered. §8.1: the `ref` row gains `crisis_block` (version, body, sha256, approval_ref), its own content item versioned apart from `content_release`; `sched.token_open` gains `crisis_block_version`; the `ops` row gains the append-only `crisis_block_activation` (version, activated_at, activated_by, CHG id). WP04-T04 describes this model and adds two tests: for pages rendered before and after a new activation, each page shows the text of the version recorded on its open row; activation rows are append-only."
+            },
+            {
+              "file": "docs/traceability-matrix.md",
+              "summary": "REQ-INT-012 Requirement cell: the crisis block is its own content item (text, SHA-256, the PI's approval reference), versioned apart from the content release. Each activation is an append-only row (version, activated_at, activated_by, CHG id). The version a page showed is recorded on its `sched.token_open` row, and the activation history records when each version was live (replaces 'derived from sched.token_open.at'). REQ-PRV-004 Requirement cell: the list of recorded open-event fields adds the crisis-block version shown. Verification cells are untouched (group d)."
+            },
+            {
+              "file": "docs/regulatory-decision-records.md",
+              "summary": "RDR-10 pt 4: the footer crisis block is its own content item (text, SHA-256, the PI's approval reference). Each activation is an append-only row that records when each version was live. The version a page showed is now recorded on its `sched.token_open` row instead of derived from `token_open.at`. RDR-18 pt 11 row 3 names the crisis-block versions and their activations among the release activations (Loggbok); no new information type."
+            }
+          ],
+          "applyCheck": "I backed up the edits file to /tmp/claude-0/s/347011750638/scratchpad/ah/edits/h-crisis-block.pre-verify.json, then revised /tmp/claude-0/s/347011750638/scratchpad/ah/edits/h-crisis-block.json in place (11 edits, down from 12). On a fresh clone of HEAD 87d8af9, apply-edits-v2.py --head-check applied 11 edits to 3 files. Combined runs: with ab-time-and-seed.json and cg-host-and-gates.json, 66 edits to 10 files; with those two and def-evidence-claude-playbook.json, 136 edits to 15 files. No head overlap in either. Guards on the h-only clone: vitest 9 files, 130 of 130 tests passed; tsc --noEmit clean; trace-report output identical to HEAD. On the a/b + c/g + h combined clone: vitest 130 of 130, tsc clean. A scan of the new texts found no backticked `claimed`, no lease_until, no DBR, C2 or A19 reference, no person name and no efficacy wording."
+        }
+      }
+    ],
+    "integ": {
+      "patchFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/integrated.patch",
+      "conflictsResolved": [
+        "None needed. All four files (ab-time-and-seed 22, cg-host-and-gates 33, def-evidence-claude-playbook 70, h-crisis-block 11) applied together with apply-edits-v2.py --head-check on a fresh clone at 87d8af9: 'applied 136 edits to 15 files (0 created)'. Every oldText occurred exactly once at HEAD and no two edits overlapped.",
+        "Checked the shared matrix rows for consistency. The Requirement cells from groups a/b/c/h and the Verification cells from group d agree: REQ-SCH-015 (a plus a root path), REQ-ACC-002 (three statements plus H:accessibility statements), REQ-INT-012 (h; Verification unchanged), REQ-GOV-008 (b; T:tests/ops/env-guards.test.ts kept), REQ-SEC-011 (c; Verification unchanged). Nothing to merge.",
+        "Decision (f) places the bullet in playbook §8, but it is actually in §6 (progress.md also calls it §6). Group def edited §6. No copy of the format pointer exists in plan §12, plan §6 or the G0 pack (the plan §6 intro only points to playbook §6), so no other copy needed changing.",
+        "One wording fix of my own: the matrix 'Status of this draft' line now ends 'Owner decisions (a)–(h) of the walk-through after the cuts applied 2026-12-11 (§6, v0.14), among them the evidence convention of §1 (owner direction 2026-12-11, decision (d))'."
+      ],
+      "versions": [
+        "implementation-plan.md 0.12 -> 0.13 (history row: decisions (a), (b), (c), (g), (h))",
+        "traceability-matrix.md 0.13 -> 0.14 (history row: (a), (b), (c), (d), (h), listing every rewritten Verification cell; 'Status of this draft' line extended)",
+        "regulatory-decision-records.md 0.12 -> 0.13 (history row: (c), (h); the Binds-to line names no versions and is unchanged)",
+        "claude-code-playbook.md 0.10 -> 0.11 (history row: (b), (f))",
+        "adr/2026-12-10-study-system-architecture.md 1.6 -> 1.7 (history row: (a); Related still cites IPS v0.7, unchanged)",
+        "governance/g0-beslutsunderlag.md 0.8 -> 0.9 (Swedish history row: (a), (c), (g). §1 draft list updated to roles memo v0.9, JF list v0.8, MDR template v0.6, system description v0.7, method v0.6, register v0.5. Status cells of criteria 1, 3, 4 and 16 updated (Utkast v0.9, Frågelista v0.8, Disposition v0.6, frågelistan v0.8). PU-13 'Registret v0.5')",
+        "governance/roller-och-dataflöden.md 0.8 -> 0.9 (Swedish history row: (c))",
+        "governance/frågor-till-juridisk-bedömning.md 0.7 -> 0.8 (Swedish history row: (c))",
+        "regulatory/sponsor-mdr-kvalificering-mall.md 0.5 -> 0.6 (Swedish history row: (g))",
+        "system-description/v1.0-utkast.md 0.6 -> 0.7 (Swedish history row: (a); Läsanvisning 'Version 0.7')",
+        "regulatory/design-basis-method.md 0.5 -> 0.6 (Binds-to only, because it named the changed versions: register v0.5, plan v0.13, RDRs v0.13, playbook v0.11, matrix v0.14, G0 pack v0.9, roles memo v0.9, JF list v0.8, checklist v0.8 unchanged. History row follows the v0.5 precedent: no wording change, so the owner's adoption of v0.4 covers it)",
+        "regulatory/design-basis-register.md 0.4 -> 0.5 (Binds-to only: method v0.6, matrix v0.14. The history row contains no ';')",
+        "docs/README.md status cells: plan v0.13, ADR v1.7, matrix v0.14, RDRs v0.13, playbook v0.11, method v0.6 ('v0.5 and v0.6 only its Binds-to list'), register v0.5",
+        "docs/progress.md: status line 5 'Plan: implementation-plan.md v0.13' only (no log entry written)",
+        "All Date/Datum lines were already 2026-12-11",
+        "Not bumped (unchanged): source-verification-checklist (0.8), letters (0.6), KI question list (0.3), IPS (0.7; its Binds-to names no versions), summary for researchers"
+      ],
+      "testRun": "Ran vitest in the integrated clone and again in a second fresh clone with integrated.patch applied: 9 files, 134 tests passed (HEAD baseline is 130; group d added 4). `node --experimental-strip-types tests/lib/trace-report.ts` exits 0 and its output makes sense. REQ rows 190: planned 171, in-progress 14, implemented 5, verified 0 (at HEAD: planned 173, in-progress 12). Changes against HEAD: REQ-GOV-009 and REQ-DOC-004 move from planned to in-progress, because docs/intended-purpose-statement.md and docs/system-description/ now count as root-path evidence while their H: sign-offs are unchecked. REQ-GOV-007 and REQ-GOV-012 leave the 'complete evidence, held' section and are in-progress under WP19, since their H: signature or memo is not human-checked, as decision (d) requires. Section 2 now lists 3 RDR holds and 2 DBR holds instead of 5 and 3. The report is the same before and after the version bumps.",
+      "typecheck": "tsc --noEmit clean, both in the integrated clone and in the fresh clone with the patch applied.",
+      "checks": [
+        "docs/gates.json, docs/regulatory/rdr-01-status.json and docs/intended-purpose-statement.md are byte-identical to HEAD (git diff --quiet).",
+        "CLAUDE.md: only line 52 changed, and it matches the decision (e) text exactly (string compare true).",
+        "[ATT FYLLA I] field markers: the 'ATT FYLLA I:' count and the set of field IDs are unchanged in every changed file. Bracketed '[ATT FYLLA I]' counts go up only through prose in the new history rows ('No [ATT FYLLA I] … field filled' in the plan, matrix and playbook) and through group d's test fixture and code comment. No field was filled. 'Approved by' counts are unchanged. 'VER ' goes up by one in the matrix, from 'no VER set' in the new history row.",
+        "No DBR range notation in any added line (checked with a regex for DBR-nnn followed by –, -, …, 'to' or 'till' and a number). DBR IDs are listed one by one (DBR-025, DBR-027).",
+        "Retired vocabulary: no backticked `claimed` and no lease_until anywhere in the plan, matrix, RDRs, playbook or IPS.",
+        "No person is named in any added line. No therapeutic or efficacy wording.",
+        "The new table rows have the right column counts: the G0 'Senare grindar' Påståendekontroll row has 6, and the MDR template §1.4 G3 row has 3.",
+        "integrated.patch (1559 lines, 18 files, 0 new files) applies cleanly with git apply --check to a fresh clone and reproduces the working tree exactly.",
+        "The PR template's Docs line already matches CLAUDE.md under decision (e), so it was not edited."
+      ],
+      "openIssues": [
+        "Keys (owner): the plan §7.2 Holds-secrets cell says `studyctl seed` uses the dev, CI or staging keys of the service whose function it calls. REQ-SEC-007 and the key-custody table give studyctl only its own column (field KEK only for export, key file and erase). The owner should decide between a dev/CI/staging exception and a separate key set for the seed.",
+        "Schedule (owner): the short staging run across 2027-03-28 needs seeded participants whose plans are already active, so the WP08 and WP09 pilot-part functions the seeds call must be on staging by about 2027-03-27. The §11 table still dates the WP08 pilot part 2027-03-31. Nothing was re-dated.",
+        "REQ-OPS-006 and the plan §7.7 Notes cell still say 'same image and configuration as prod'. Under decision (b), the environment name in the configuration and in the DB marker differs by design. Adding 'apart from the environment name' would fix this, but it is outside every group's listed places.",
+        "WP05-T14 adds an environment-marker row written at provisioning ('prod' in prod). It is configuration, not a study record, and is what decision (b) asks for. Please confirm it is acceptable under the archive rule.",
+        "Wording left after (c), outside the listed places: REQ-SEC-009 and WP18-T03 still say the G5 delta review covers 'the interest page'. REQ-OPS-013 and WP20-T06 still say 'accessibility statement' in the singular. The Q-15 question text asks only about participant pages and the staff web (plan §15, G0 pack §4.4, §7 and FH-17, SB-44, JF-12 'Behövs senast'); only the defaults were extended to the recruitment host.",
+        "Timing after (c): no text says when the RCT page is published relative to the first WP17-T04 review that covers it (the rct-1.0 OQ). Between G3 and G4, a pilot fallback page on the recruitment host still falls implicitly under the participant-hosts statement.",
+        "IPS F-14 wording is pending with the issuer (no IPS edit, T19). It could now read 'the RCT static study-information page on the recruitment host; optional interest form'.",
+        "I bumped the method to v0.6 and the register to v0.5 for Binds-to only, following the 87d8af9 precedent. The method history row says the owner's adoption of v0.4 covers v0.6 (same wording as v0.5). The owner may want to confirm that reading.",
+        "The checklist §3 header still says 'Status (matrix v0.13)'. I left it and did not bump the checklist, because no SRC status changed in matrix v0.14.",
+        "For the main session: write the progress.md log entry for decisions (a)–(h). Close the progress.md 'Left as they are (low)' item on the plan §7.6 CSP sentence, which decision (c) settles."
+      ]
+    },
+    "review": {
+      "findings": [
+        {
+          "id": "R1",
+          "severity": "medium",
+          "decision": "d",
+          "place": "docs/traceability-matrix.md REQ-OPS-012 Verification cell (and the matrix history row v0.14)",
+          "problem": "REQ-OPS-012 requires a sign-off: dated evidence records, with the daily check signed off in the monthly conduct record. Its only evidence target was the catch-all folder I:`docs/runbooks/`, so the row would derive to implemented as soon as any runbook existed (for example docs/runbooks/eligibility-audit.md of REQ-DEV-004), long before conduct starts. That is the draft-counts-for-sign-off case decision (d)(2) forbids. Fixed: added `H:monthly conduct records` and listed REQ-OPS-012 among the H: rows in the matrix history row. The derived status today is unchanged (planned).",
+          "fixed": true
+        },
+        {
+          "id": "R2",
+          "severity": "low",
+          "decision": "d",
+          "place": "tests/lib/trace.ts deriveReqStatus, FsAdapter, realFs; matrix §1 rule 8; matrix history row",
+          "problem": "Guard loophole: an I:/D: target that named a folder without the trailing '/' counted through fs.exists, which is also true for folders. A folder holding only a .gitkeep would count, against rule 8 ('a folder ending in / that holds at least one file'). Fixed: new FsAdapter.isFolder (realFs implements it). A target without '/' now counts only if it exists and is not a folder. Fixture REQ-AAA-010 and on-disk isFolder checks prove it. Rule 8, the deriveReqStatus doc comment and the history row now say so.",
+          "fixed": true
+        },
+        {
+          "id": "R3",
+          "severity": "low",
+          "decision": "d",
+          "place": "tests/lib/trace-report.ts traceReport; tests/docs/study-traceability.test.ts",
+          "problem": "The trace-report change (reading the Verification evidence table for the 'complete evidence, held' grouping) was not proven: switching it back to evidence: [] left every test passing. Fixed: traceReport takes an injectable file reader (default readRepoFile). A new test injects a counting row for REQ-GOV-012 and asserts the row appears under 'RDR not approved' held by RDR-22, and that it does not appear without that row. The mutation is now caught.",
+          "fixed": true
+        },
+        {
+          "id": "R4",
+          "severity": "low",
+          "decision": "d",
+          "place": "tests/docs/study-traceability.test.ts, rule 8 CI fixture",
+          "problem": "No fixture covered the `n/a` half of the live-row condition in checkMatrix's rule 8 form check. Fixed: added an n/a row (REQ-AAA-008, 'I:signed memo'). The mutation is now caught.",
+          "fixed": true
+        },
+        {
+          "id": "R5",
+          "severity": "low",
+          "decision": "d",
+          "place": "tests/lib/trace.ts parseEvidenceRows",
+          "problem": "The branch that skipped the separator line did nothing: a separator row names no REQ and never counts, so no fixture could fail without it. Fixed: removed the branch, and the doc comment now explains why separator and placeholder rows never count. A mutation run over every other new guard branch (31 mutations: isRootPath parts, holdsFile, isFolder, H: check, document reference, date, Result, Checked by, header mapping, REQ cell, evidenceComplete, parser) caught all of them.",
+          "fixed": true
+        },
+        {
+          "id": "R6",
+          "severity": "low",
+          "decision": "a",
+          "place": "docs/governance/g0-beslutsunderlag.md ÄG-06 and the v0.9 history row",
+          "problem": "'Ingen version av systemet kan förskjuta klockan' came straight after the sentence on backdated seeds and was looser than cut 33 ('no clock offset in any image'). Fixed: 'Ingen byggd version av systemet innehåller någon klockförskjutning (förenkling 33)', with the same wording in the history row.",
+          "fixed": true
+        },
+        {
+          "id": "R7",
+          "severity": "low",
+          "decision": "b",
+          "place": "docs/implementation-plan.md WP05-T14",
+          "problem": "T14 says `studyctl seed` also refuses when the environment configuration is missing, but its test list covered only a missing marker. Fixed: the test list adds 'with no environment configuration'.",
+          "fixed": true
+        },
+        {
+          "id": "R8",
+          "severity": "medium",
+          "decision": "b",
+          "place": "plan §7.2 studyctl row (Holds secrets) vs REQ-SEC-007 and the §7.2 key-custody table",
+          "problem": "`studyctl seed` runs the production domain functions inside the studyctl process, using the dev, CI or staging keys of the service that owns each function. REQ-SEC-007 and the key-custody table give studyctl only its own column. This follows from the owner's chosen mechanism, but it needs an owner decision: a dev/CI/staging exception in REQ-SEC-007 and the table, or a separate seed key set. Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R9",
+          "severity": "medium",
+          "decision": "a",
+          "place": "plan §11 M1 slices and WP table (WP08 pilot part 2027-03-31)",
+          "problem": "The short real-time staging run across 2027-03-28 needs seeded participants whose plans are already active. So the WP08 and WP09 pilot-part functions the seeds call must be on staging by about 2027-03-27, but the §11 table dates the WP08 pilot part 2027-03-31. Re-dating is a schedule decision for the owner. Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R10",
+          "severity": "low",
+          "decision": "h",
+          "place": "docs/intended-purpose-statement.md F-28 (and F-14 under c)",
+          "problem": "After (h), F-28 ('stores the time, user-agent class and kind of each page open') no longer lists everything `sched.token_open` stores, because the row now also holds the crisis-block version rendered. The IPS is not editable here (T19). The main session should add F-28 to the progress.md list of pending IPS wording for the issuer, next to F-14 (which could read 'the RCT static study-information page on the recruitment host; optional interest form'). Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R11",
+          "severity": "low",
+          "decision": "b",
+          "place": "plan §7.7 staging Notes ('Same image tag and configuration as prod') and REQ-OPS-006",
+          "problem": "Under (b), the environment name in the configuration and in the database marker differs from prod by design. I judged this not a contradiction: 'same configuration' already excludes per-environment values such as keys, hostnames and the database, and the environment name is one more of these. Adding 'apart from the environment name' is optional. Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R12",
+          "severity": "low",
+          "decision": "c",
+          "place": "REQ-SEC-009 and WP18-T03 (G5 delta review: 'the interest page'); REQ-OPS-013 and WP20-T06 ('accessibility statement', singular)",
+          "problem": "Leftover wording that predates (c) and lies outside the listed places. With (c), the RCT addition is always the recruitment host's static study-information page, with a form only if ads run. ZAP covers the page, so the gap is small. Recommend wording the delta review as 'the recruitment host's study-information page and the interest form if built'. Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R13",
+          "severity": "low",
+          "decision": "c",
+          "place": "plan §6 and §7.6; REQ-ACC-002; WP17-T03 and T04",
+          "problem": "Two timing gaps after (c): (1) the pilot fallback page on the recruitment host (G2/G3–G4) has no accessibility statement of its own and is covered only implicitly by the participant-hosts statement; (2) no text says when the RCT page is published relative to the first WP17-T04 review that covers it (rct-1.0 OQ). These are for the owner. Not changed.",
+          "fixed": false
+        },
+        {
+          "id": "R14",
+          "severity": "low",
+          "decision": "d",
+          "place": "matrix REQ-OPS-008 and REQ-OPS-014 (I:`docs/runbooks/`)",
+          "problem": "Both rows name the whole runbooks folder, which counts as soon as any runbook exists (for example eligibility-audit.md or web-archiving.md). Their derived status can therefore reach implemented before their own runbooks exist, although rule 8's folder form is meant for recurring records. These targets were already root paths at HEAD and outside (d)'s rewrite list. Recommend naming the runbook files once WP05 and WP20 fix their names. Not changed, because the file names are not decided.",
+          "fixed": false
+        },
+        {
+          "id": "R15",
+          "severity": "low",
+          "decision": "d",
+          "place": "tests/lib/trace.ts REPO_ROOT_DIRS and REPO_ROOT_FILES; matrix §1 rule 8",
+          "problem": "The root-path allowlist (plan §7.3 folders plus .github/ and scripts/, and the root files CHANGELOG.md, CLAUDE.md and README.md) leaves out `.githooks/` and root files such as package.json and pnpm-workspace.yaml. A future I: target naming them would fail CI. This fails closed and is documented in rule 8, so I made no change; the list can be extended when such a target is needed.",
+          "fixed": false
+        },
+        {
+          "id": "R16",
+          "severity": "low",
+          "decision": "all",
+          "place": "whole integrated diff",
+          "problem": "Checked with no defect found. (e): CLAUDE.md line 52 matches the decision text exactly, and nothing else in CLAUDE.md changed. IPS, gates.json and rdr-01-status.json are byte-identical to HEAD. The [ATT FYLLA I] field IDs and the 'Approved by' and 'VER (' counts are unchanged in every changed document. Added lines contain no DBR range notation, no backticked `claimed`, no lease_until, no person's name and no efficacy claim. Versions and history rows are true and cross-referenced: README, progress status line, G0 pack §1, method and register Binds-to. (f) is applied in playbook §6, where the bullet actually is. (g) is in the plan G3/G4 rows, the G0 pack 'Senare grindar' table and §B, and MDR template §1.4. (h) is in §7.5, §7.6, §8.1, WP04-T02/T04, REQ-INT-012, REQ-PRV-004, RDR-10 pt 4 and RDR-18 pt 11 row 3. A grep for leftovers of the old (a), (b) and (c) wording found none in the listed places. The Swedish text reads correctly.",
+          "fixed": false
+        }
+      ],
+      "finalPatchFile": "/tmp/claude-0/s/347011750638/scratchpad/ah/final.patch",
+      "testRun": "vitest run: 9 files, 135 tests passed (the integrated diff had 134; this review added 1 test and extended 2 fixtures). Also passed with --project guards. The final patch applies to a fresh clone of 87d8af9 with git apply --check, gives the same 135/135 there, and the result is byte-identical to the review copy. The trace:report output is the same before and after the review fixes: planned 171, in-progress 14, implemented 5, verified 0. A mutation run over every new guard branch (31 mutations) caught all of them.",
+      "typecheck": "tsc --noEmit clean, both in the review copy and in a fresh clone with final.patch applied."
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Edit"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Integrate"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "edit:ab-time-and-seed",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a47223d4572419d54",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797022062007,
+      "queuedAt": 1797022062003,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "ab-time-and-seed",
+      "promptPreview": "You are edit agent \"ab-time-and-seed\". Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. Your decisions: (a) and (b). Scope hint: staging, M1, soak, the fake-clock removal of cut 33 and studyctl seed. You also own REQ-SCH-015, REQ-GOV-008 and REQ-OPS-007 Requirement cells if they need wording; group d rewrites only Verification ce…",
+      "promptFramed": true,
+      "lastProgressAt": 1797022502602,
+      "tokens": 232375,
+      "toolCalls": 37,
+      "durationMs": 440594,
+      "resultPreview": "{\"name\":\"ab-time-and-seed\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json\",\"editCount\":22,\"perDocument\":[{\"file\":\"docs/implementation-plan.md\",\"summary\":\"Decisions (a) and (b). §7.2 studyctl row: adds `studyctl seed` for dev, CI and staging only. It has no role of its own: it calls the production domain functions with an injected Clock under the owning service'…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "edit:cg-host-and-gates",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "ab336b018999a9657",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797022062008,
+      "queuedAt": 1797022062004,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "cg-host-and-gates",
+      "promptPreview": "You are edit agent \"cg-host-and-gates\". Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. Your decisions: (c) and (g). Scope hint: the RCT recruitment host and the claims check at G3/G4; you own the plan §6 gate table rows G3 and G4.\nWrite /tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.json, check it with --hea…",
+      "promptFramed": true,
+      "lastProgressAt": 1797022660877,
+      "tokens": 293052,
+      "toolCalls": 61,
+      "durationMs": 598022,
+      "resultPreview": "{\"name\":\"cg-host-and-gates\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.json\",\"editCount\":33,\"perDocument\":[{\"file\":\"docs/implementation-plan.md\",\"summary\":\"§6 G3 row adds the 7-point claims check on the registry text before registration if Q-18 registers the pilot (g). §6 G4 row adds the recruitment host, built with its static study-information page whatever Q-…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "edit:def-evidence-claude-playbook",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a272f1d905f9806e1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797022502605,
+      "queuedAt": 1797022062004,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "def-evidence-claude-playbook",
+      "promptPreview": "You are edit agent \"def-evidence-claude-playbook\". Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. Your decisions: (d), (e) and (f). Scope hint: the guard code (tests/lib/trace.ts, trace-report.ts, tests/docs/*), matrix §1 rules and every Verification cell that needs rewriting, CLAUDE.md line 52, and playbook §8. Run the full su…",
+      "promptFramed": true,
+      "lastProgressAt": 1797023741984,
+      "tokens": 376275,
+      "toolCalls": 83,
+      "durationMs": 1239379,
+      "resultPreview": "{\"name\":\"def-evidence-claude-playbook\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/def-evidence-claude-playbook.json\",\"editCount\":70,\"perDocument\":[{\"file\":\"docs/traceability-matrix.md\",\"summary\":\"Decision (d), 38 edits. §1: H: kind added to the chain diagram; the rules intro now says rule 8's target form fails CI. Rule 2 defines H: (evidence that is not a file, or any sign-off o…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "edit:h-crisis-block",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a2c5d21a44a2ac6a0",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797022660879,
+      "queuedAt": 1797022062004,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "h-crisis-block",
+      "promptPreview": "You are edit agent \"h-crisis-block\". Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. Your decisions: (h). Scope hint: the crisis-block version record: plan §8.1, WP04-T04, REQ-INT-012 Requirement cell (group d owns Verification cells), RDR-10, RDR-18 pt 11 row 3, system description.\nWrite /tmp/claude-0/s/347011750638/scratchpad/…",
+      "promptFramed": true,
+      "lastProgressAt": 1797022931930,
+      "tokens": 179033,
+      "toolCalls": 31,
+      "durationMs": 271051,
+      "resultPreview": "{\"name\":\"h-crisis-block\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/h-crisis-block.json\",\"editCount\":12,\"perDocument\":[{\"file\":\"docs/implementation-plan.md\",\"summary\":\"Crisis-block versions and activations recorded (owner direction 2026-12-11, decision (h)). §7.5: the append-only trigger list now includes `ref.crisis_block` and `ops.crisis_block_activation`. §7.6 Tokens and WP04…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:ab-time-and-seed",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a8a83157d56b8f5bd",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797022931935,
+      "queuedAt": 1797022502637,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "ab-time-and-seed",
+      "promptPreview": "You are the refuting verifier for edit agent \"ab-time-and-seed\" (decisions (a) and (b)). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The agent reported: {\"name\":\"ab-time-and-seed\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json\",\"editCount\":22,\"perDocument\":[{\"file\":\"docs/implementation-pl…",
+      "promptFramed": true,
+      "lastProgressAt": 1797023318488,
+      "tokens": 190186,
+      "toolCalls": 40,
+      "durationMs": 386553,
+      "resultPreview": "{\"name\":\"ab-time-and-seed\",\"verdict\":\"corrected\",\"corrections\":[\"Backup taken first: /tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.pre-verify.json. Corrected file: /tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json (still 22 edits, same oldTexts).\",\"Edit 1 (plan §7.7 staging Purpose cell): 'both say staging, dev or CI' changed to 'both say dev, CI or staging…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:cg-host-and-gates",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a3824d4d77845b406",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797023318491,
+      "queuedAt": 1797022660905,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "cg-host-and-gates",
+      "promptPreview": "You are the refuting verifier for edit agent \"cg-host-and-gates\" (decisions (c) and (g)). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The agent reported: {\"name\":\"cg-host-and-gates\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/cg-host-and-gates.json\",\"editCount\":33,\"perDocument\":[{\"file\":\"docs/implementation…",
+      "promptFramed": true,
+      "lastProgressAt": 1797023746393,
+      "tokens": 238979,
+      "toolCalls": 47,
+      "durationMs": 427902,
+      "resultPreview": "{\"name\":\"cg-host-and-gates\",\"verdict\":\"corrected\",\"corrections\":[\"Plan §7.6 (edit 0): the decision (c) citation sat on the interest-form clause. It now goes with the host-build clause ('… with a static study-information page (WP08-T10; owner direction 2026-12-11, decision (c)); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027)').\",\"Plan §6 G4 row, (c) sent…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:h-crisis-block",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a6739b8b89a846b50",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797023741987,
+      "queuedAt": 1797022931977,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "h-crisis-block",
+      "promptPreview": "You are the refuting verifier for edit agent \"h-crisis-block\" (decisions (h)). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The agent reported: {\"name\":\"h-crisis-block\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/h-crisis-block.json\",\"editCount\":12,\"perDocument\":[{\"file\":\"docs/implementation-plan.md\",\"summar…",
+      "promptFramed": true,
+      "lastProgressAt": 1797024010381,
+      "tokens": 167930,
+      "toolCalls": 33,
+      "durationMs": 268394,
+      "resultPreview": "{\"name\":\"h-crisis-block\",\"verdict\":\"corrected\",\"corrections\":[\"Dropped the system-description §12 edit. The decision says to edit the system description only 'if it describes it', and the system description never describes how the crisis block is versioned. The added sentence ('Krisinformationen … har egna versioner') also contradicted §4 of the same document ('Alla fasta texter som deltagaren möt…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:def-evidence-claude-playbook",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a3f419e6995024097",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797023746396,
+      "queuedAt": 1797023742013,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "def-evidence-claude-playbook",
+      "promptPreview": "You are the refuting verifier for edit agent \"def-evidence-claude-playbook\" (decisions (d), (e) and (f)). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The agent reported: {\"name\":\"def-evidence-claude-playbook\",\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/edits/def-evidence-claude-playbook.json\",\"editCount\":70,\"perD…",
+      "promptFramed": true,
+      "lastProgressAt": 1797024263165,
+      "tokens": 231365,
+      "toolCalls": 55,
+      "durationMs": 516769,
+      "resultPreview": "{\"name\":\"def-evidence-claude-playbook\",\"verdict\":\"corrected\",\"corrections\":[\"docs/claude-code-playbook.md (decision (f)): the new text said twice that the snapshot links to the audit report. The earlier sentence ('Its findings go into their own dated report, which the next snapshot links to.') already says it, so the last clause now ends '…the confirmed items and the recommended actions; the gate …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "integrate",
+      "phaseIndex": 3,
+      "phaseTitle": "Integrate",
+      "agentId": "a3b66b103342a210c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797024263173,
+      "queuedAt": 1797024263170,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/tmp/claude-0/s/347011750638/scratchpad/ah/integrated.patch",
+      "promptPreview": "You are the integrator for owner decisions (a)–(h). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The four groups' verified edits are /tmp/claude-0/s/347011750638/scratchpad/ah/edits/ab-time-and-seed.json, cg-host-and-gates.json, def-evidence-claude-playbook.json and h-crisis-block.json (ignore *.pre-verify.json). Their report…",
+      "promptFramed": true,
+      "lastProgressAt": 1797024713776,
+      "tokens": 293697,
+      "toolCalls": 47,
+      "durationMs": 450603,
+      "resultPreview": "{\"patchFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ah/integrated.patch\",\"conflictsResolved\":[\"None needed. All four files (ab-time-and-seed 22, cg-host-and-gates 33, def-evidence-claude-playbook 70, h-crisis-block 11) applied together with apply-edits-v2.py --head-check on a fresh clone at 87d8af9: 'applied 136 edits to 15 files (0 created)'. Every oldText occurred exactly once at HEAD and no t…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "review",
+      "phaseIndex": 4,
+      "phaseTitle": "Review",
+      "agentId": "a8dfa1dfccf64b848",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797024713781,
+      "queuedAt": 1797024713779,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/tmp/claude-0/s/347011750638/scratchpad/ah/final.patch",
+      "promptPreview": "You are the final refuting reviewer for owner decisions (a)–(h). Read /tmp/claude-0/s/347011750638/scratchpad/ah/rules.md and /tmp/claude-0/s/347011750638/scratchpad/ah/decisions.md. The integrated diff is /tmp/claude-0/s/347011750638/scratchpad/ah/integrated.patch (the integrator's clone is /tmp/claude-0/s/347011750638/scratchpad/ah/work/integrate/repo; copy it to /tmp/claude-0/s/347011750638/scr…",
+      "promptFramed": true,
+      "lastProgressAt": 1797025663234,
+      "tokens": 377325,
+      "toolCalls": 108,
+      "durationMs": 949453,
+      "resultPreview": "{\"findings\":[{\"id\":\"R1\",\"severity\":\"medium\",\"decision\":\"d\",\"place\":\"docs/traceability-matrix.md REQ-OPS-012 Verification cell (and the matrix history row v0.14)\",\"problem\":\"REQ-OPS-012 requires a sign-off: dated evidence records, with the daily check signed off in the monthly conduct record. Its only evidence target was the catch-all folder I:`docs/runbooks/`, so the row would derive to implemente…"
+    }
+  ],
+  "totalTokens": 2580217,
+  "totalToolCalls": 542
+}

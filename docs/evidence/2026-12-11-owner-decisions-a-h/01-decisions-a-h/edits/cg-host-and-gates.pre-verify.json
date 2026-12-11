@@ -1,0 +1,233 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The recruitment/information host of RDR-21 pt 6 is registered at G0. It is built at G4 only if Q-16 confirms paid ads or the interest form is adopted. Until then the pilot's study-information page is, by default, KI's own page; if KI cannot publish it, a static, form-less page is built on the recruitment host for the pilot (RDR-21 pt 6). HSTS. CSP on both hosts:",
+  "newText": "The recruitment/information host of RDR-21 pt 6 is registered at G0 and built for the RCT at G4 in any case, with a static study-information page (WP08-T10); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027; owner direction 2026-12-11, decision (c)). The pilot's study-information page is, by default, KI's own page; if KI cannot publish it, a static, form-less page is built on the recruitment host for the pilot (RDR-21 pt 6). HSTS. CSP on every host built (participant/link, staff and the recruitment host, the pilot's fallback page included):",
+  "decision": "c",
+  "note": "Plan §7.6 Hosts and transport: the recruitment host is built for the RCT at G4 in any case with a static study-information page; the form only with paid ads (Q-16); the pilot default is unchanged; CSP now stated for every host built, including the pilot's fallback page (settles the review's open CSP item)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the CSP of §7.6 on both hosts",
+  "newText": "the CSP of §7.6 on every host built",
+  "decision": "c",
+  "note": "WP02-T07: the secure headers follow §7.6's CSP on every host built, not 'both hosts'."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "The interest-form choice recorded: a form only if paid ads run (Q-16; DBR-027).",
+  "newText": "The recruitment host (RDR-21 pt 6) built with its static study-information page, whose text is in the RCT application, whatever Q-16 decides (owner direction 2026-12-11, decision (c)). The interest-form choice recorded: a form only if paid ads run (Q-16; DBR-027).",
+  "decision": "c",
+  "note": "Plan §6 G4 row: adds the RCT build item (the recruitment host with its static study-information page, built whatever Q-16 decides); the interest-form sentence is unchanged."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "otherwise the RCT uses a static study information page with SMS or phone self-referral and no form",
+  "newText": "otherwise the RCT's static study information page (T10) directs prospects to SMS or phone self-referral and carries no form",
+  "decision": "c",
+  "note": "WP08-T07: the no-ads branch points to the always-built static page (new T10) instead of implying the page exists only without ads."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "arm only after the T1 lock, audited per participant (REQ-ENR-008).",
+  "newText": "arm only after the T1 lock, audited per participant (REQ-ENR-008).\n- [ ] **T10 (RCT, by G4).** The RCT's static study-information page on the recruitment host (RDR-12 pt 1; RDR-21 pt 6), built at G4 whatever Q-16 decides (owner direction 2026-12-11, decision (c)), with its text in the RCT application: SMS and phone contact routes for self-referral, no SMS sent from the page, no third parties, the CSP of §7.6; it carries the T07 form only if T07 is built. Its accessibility statement: WP17-T03.",
+  "decision": "c",
+  "note": "WP08: new task T10 builds the always-built RCT study-information page on the recruitment host (the 1-2 PD of the decision); T07 stays the conditional form."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Draft two accessibility statements for the controller to publish, from Digg's template or KI's own: one for the participant hosts and one for the staff web, readable without login (DBR-003).",
+  "newText": "Draft three accessibility statements for the controller to publish, from Digg's template or KI's own: one for the participant hosts, one for the recruitment host (for G4, when it is built for the RCT; owner direction 2026-12-11, decision (c)) and one for the staff web, the last readable without login (DBR-003).",
+  "decision": "c",
+  "note": "WP17-T03: the recruitment host gets its own accessibility statement, drafted for G4."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "cites the föreskrift and the EN 301 549 version in force at G3, and states the evaluation method, egen granskning (DBR-004)",
+  "newText": "cites the föreskrift and the EN 301 549 version in force at G3 (the recruitment host's: at G4), and states the evaluation method, egen granskning (DBR-004)",
+  "decision": "c",
+  "note": "WP17-T03: the recruitment host's statement cites the föreskrift and EN version in force at G4."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "withdrawal and receipt, the statement and notice pages)",
+  "newText": "withdrawal and receipt, the statement and notice pages, and from the rct-1.0 OQ the recruitment host's study-information page)",
+  "decision": "c",
+  "note": "WP17-T04: the own-review sample covers the recruitment host's page from the rct-1.0 OQ, so its statement has an evaluation basis."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "participant and staff-web statement drafts, with both dates, ready for the controller.",
+  "newText": "participant, staff-web and (for G4) recruitment-host statement drafts, with both dates, ready for the controller.",
+  "decision": "c",
+  "note": "WP17 Acceptance: adds the recruitment-host statement draft for G4."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- Publishing the statements (participant hosts and staff web).",
+  "newText": "- Publishing the statements (participant hosts and staff web; the recruitment host's from G4).",
+  "decision": "c",
+  "note": "WP17 Human: publishing also covers the recruitment host's statement from G4."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| C | G4 | System description v2.0.",
+  "newText": "| C | G4 | System description v2.0. Accessibility statement draft for the recruitment host (REQ-ACC-002).",
+  "decision": "c",
+  "note": "Plan §14 phase C (G4): adds the recruitment host's accessibility statement draft."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "the controller publishes both statements;",
+  "newText": "the controller publishes the statements, the recruitment host's from G4 (owner direction 2026-12-11, decision (c));",
+  "decision": "c",
+  "note": "Plan §15 Q-15 default: the controller also publishes the recruitment host's statement from G4."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "   - RCT: adds one static study information page on a neutral host.",
+  "newText": "   - RCT: adds one static study information page on the recruitment host of RDR-21 pt 6, which is built at G4 in any case (owner direction 2026-12-11, decision (c)).",
+  "decision": "c",
+  "note": "RDR-12 pt 1 RCT bullet: the static page lives on the recruitment host, built at G4 in any case."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "The recruitment host is built at G4 only if Q-16 confirms paid ads or the RCT interest form is adopted (WP08-T07); it then serves as the ad landing page and later as the post-close notice.",
+  "newText": "For the RCT, the recruitment host is built at G4 in any case, with a static study-information page whose text is in the RCT application (owner direction 2026-12-11, decision (c)); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027), serves as the ad landing page if ads run, and later as the post-close notice.",
+  "decision": "c",
+  "note": "RDR-21 pt 6: the recruitment host is built for the RCT at G4 in any case; the form and ad landing only with paid ads; the pilot text before it is unchanged."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Both hosts send CSP",
+  "newText": "Every host built (plan §7.6) sends CSP",
+  "decision": "c",
+  "note": "REQ-SEC-011 Requirement cell only: the CSP sentence covers every host built, matching plan §7.6."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "Two accessibility statements shall be drafted for the controller to publish, one for the participant hosts and one for the staff web, the staff-web statement readable without login (DBR-003).",
+  "newText": "Three accessibility statements shall be drafted for the controller to publish, one for the participant hosts, one for the recruitment host (for G4, when it is built for the RCT; owner direction 2026-12-11, decision (c)) and one for the staff web, the staff-web statement readable without login (DBR-003).",
+  "decision": "c",
+  "note": "REQ-ACC-002 Requirement cell: the recruitment host's own accessibility statement, drafted for G4."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "cites the föreskrift and the EN 301 549 version in force at G3, and states the evaluation method (DBR-004)",
+  "newText": "cites the föreskrift and the EN 301 549 version in force at G3 (the recruitment host's: at G4), and states the evaluation method (DBR-004)",
+  "decision": "c",
+  "note": "REQ-ACC-002 Requirement cell: the recruitment host's statement cites the versions in force at G4."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "studiens rekryteringsdomän registreras vid G0 och byggs vid G4 bara om betalda annonser eller intresseanmälningssidan beslutas (Q-16).",
+  "newText": "studiens rekryteringsdomän registreras vid G0 och byggs för RCT:n vid G4 oavsett vad Q-16 ger (ägarens inriktning 2026-12-11, beslut (c)).",
+  "decision": "c",
+  "note": "Roles memo §11.2 F0: the recruitment domain is built for the RCT at G4 in any case."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "**RCT:** en statisk sida med information om studien på en neutral domän tillkommer",
+  "newText": "**RCT:** en statisk sida med information om studien på rekryteringsdomänen tillkommer",
+  "decision": "c",
+  "note": "Roles memo §11.2 F0: the RCT static page is on the recruitment domain."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "och på intresseanmälningssidan (RDR-12 p. 1). Inga tredjepartsskript eller spårare på intresseanmälningssidan (REQ-PRV-002).",
+  "newText": "och på RCT:ns informationssida och i ett eventuellt intresseformulär (RDR-12 p. 1). Inga tredjepartsskript eller spårare på rekryteringsdomänen (REQ-PRV-002).",
+  "decision": "c",
+  "note": "Roles memo §11.2 F0 protections column: the Art. 13 notice and the no-third-party rule apply to the always-built RCT page and any form (RDR-12 pt 1)."
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "11. **Tillgänglighet.** Publicering av tillgänglighetsredogörelserna för deltagarsidorna och personalwebben (antaget i Q-15; DBR-003).",
+  "newText": "11. **Tillgänglighet.** Publicering av tillgänglighetsredogörelserna för deltagarsidorna och personalwebben, och från G4 för rekryteringsdomänen (antaget i Q-15; DBR-003; ägarens inriktning 2026-12-11, beslut (c)).",
+  "decision": "c",
+  "note": "Roles memo controller duty 11: the controller also publishes the recruitment domain's statement from G4."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Studiens rekryteringsdomän registreras vid G0 men byggs först vid G4, och bara om Q-16 ger betalda annonser eller en intresseanmälningssida (RDR-21 p. 6)",
+  "newText": "Studiens rekryteringsdomän registreras vid G0 och byggs för RCT:n vid G4 oavsett vad Q-16 ger, med en statisk informationssida om studien; ett intresseformulär läggs till bara om PI väljer betalda annonser (Q-16; DBR-027; ägarens inriktning 2026-12-11, beslut (c); RDR-21 p. 6)",
+  "decision": "c",
+  "note": "G0 pack §4.1 Studiesida row: the recruitment domain is built for the RCT at G4 in any case; the form only with paid ads. The pilot default and fallback are unchanged."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "PUA publicerar båda redogörelserna;",
+  "newText": "PUA publicerar redogörelserna, rekryteringsdomänens från G4 (ägarens inriktning 2026-12-11, beslut (c));",
+  "decision": "c",
+  "note": "G0 pack §4.4 Q-15 (del) default: the recruitment domain's statement is published from G4."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "PUA publicerar båda;",
+  "newText": "PUA publicerar dem, rekryteringsdomänens från G4;",
+  "decision": "c",
+  "note": "G0 pack §7 Q-15 register row: same as the §4.4 row."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "avslut och RCT:ns intressesida — levereras",
+  "newText": "avslut och RCT:ns informationssida om studien, som byggs vid G4 på rekryteringsdomänen och har ett intresseformulär bara om betalda annonser används (Q-16; ägarens inriktning 2026-12-11, beslut (c)) — levereras",
+  "decision": "c",
+  "note": "JF-12 Bakgrund: names the hosts as decided (the RCT page on the recruitment domain, built at G4; form only with paid ads)."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "publicerade redogörelser för deltagarsidorna och personalwebben (DBR-003) före G3",
+  "newText": "publicerade redogörelser för deltagarsidorna och personalwebben (DBR-003) före G3, och för rekryteringsdomänen när den byggs vid G4",
+  "decision": "c",
+  "note": "JF-12 Bakgrund: the recruitment domain gets its own statement when built at G4."
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "och för den öppna intressesidan?",
+  "newText": "och för RCT:ns öppna informationssida och ett eventuellt intresseformulär?",
+  "decision": "c",
+  "note": "JF-12 a: the open page asked about is the always-built RCT information page, with any form."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Pilot registered if Q-18 so decides (recommended).",
+  "newText": "Pilot registered if Q-18 so decides (recommended). If Q-18 registers the pilot: the 7-point claims check (RDR-01 item 4; DBR-025) on the registry text before registration (owner direction 2026-12-11, decision (g)).",
+  "decision": "g",
+  "note": "Plan §6 G3 row: adds the claims check on the registry text if Q-18 registers the pilot."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Complete RCT registry entry, with its data-sharing statement, submitted once Q-05 is settled (Q-18).",
+  "newText": "The 7-point claims check (RDR-01 item 4; DBR-025) on the RCT protocol, information text and its under-18 section, Ethix form text, registry text, ad texts and system description v2.0 (owner direction 2026-12-11, decision (g)). Complete RCT registry entry, with its data-sharing statement, submitted once Q-05 is settled (Q-18).",
+  "decision": "g",
+  "note": "Plan §6 G4 row: adds the claims check on the RCT gate documents, placed before the registry-entry submission it precedes."
+ },
+ {
+  "file": "docs/regulatory/sponsor-mdr-kvalificering-mall.md",
+  "oldText": "| Före RCT-ansökan (G4) | Avstämning; full omprövning bara om något har ändrats, se §7.3 | Förslag; jfr RDR-01 \"Revisit if\" |",
+  "newText": "| Om Q-18 registrerar piloten: före registreringen (G3) | Påståendekontrollen i sju punkter (§6) på registerposten (ägarens inriktning 2026-12-11, beslut (g)) | RDR-01 punkt 4; DBR-025; plan §6 |\n| Före RCT-ansökan (G4) | Avstämning; full omprövning bara om något har ändrats, se §7.3. Påståendekontrollen i sju punkter (§6) på RCT:ns forskningsplan, forskningspersonsinformationen med dess avsnitt för 16–17-åringar, texten i Ethix-formuläret, registerposten, annonstexterna och systembeskrivning v2.0 (ägarens inriktning 2026-12-11, beslut (g)) | Förslag; jfr RDR-01 \"Revisit if\"; RDR-01 punkt 4, DBR-025 och plan §6 för påståendekontrollen |",
+  "decision": "g",
+  "note": "Sponsor template §1.4 timing table: a G3 row for the registry-text claims check if the pilot is registered, and the G4 row lists the claims check on the RCT documents."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "KI:s instruktioner lägger anmälan hos forskargruppsledaren |",
+  "newText": "KI:s instruktioner lägger anmälan hos forskargruppsledaren |\n| Påståendekontroll | Påståendekontrollen i sju punkter (RDR-01 p. 4; DBR-025): vid G3, om Q-18 registrerar piloten, på registertexten före registreringen; vid G4 på RCT:ns forskningsplan, informationstexten med avsnittet för 16–17-åringar, texten i Ethix-formuläret, registertexten, annonstexterna och systembeskrivning v2.0 (ägarens inriktning 2026-12-11, beslut (g)) | PI gör kontrollen; resultatet förs in i MDR-PM:et (MK-15) | G3 (före registreringen) och G4 | G3 (om piloten registreras) och G4 passeras inte (planen §6) | Sponsorns ansvar för påståenden om avsett ändamål (playbook §8) |",
+  "decision": "g",
+  "note": "G0 pack §4.1 'Senare grindar' table: new row for the claims check at G3 (if the pilot is registered) and G4."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "registeranmälan för piloten (§4.1 tabell),",
+  "newText": "registeranmälan för piloten (§4.1 tabell), påståendekontrollen på registertexten om Q-18 registrerar piloten (§4.1 tabell; ägarens inriktning 2026-12-11, beslut (g)),",
+  "decision": "g",
+  "note": "G0 pack 'Att fylla i' §B G3 line: lists the registry-text claims check."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- **G4 och senare:** PU-11, PU-13 (poster för RCT:n bekräftade före G5).",
+  "newText": "- **G4 och senare:** PU-11, PU-13 (poster för RCT:n bekräftade före G5), påståendekontrollen vid G4 (§4.1 tabell; ägarens inriktning 2026-12-11, beslut (g)).",
+  "decision": "g",
+  "note": "G0 pack 'Att fylla i' §B G4 line: lists the G4 claims check."
+ }
+]
