@@ -1,0 +1,265 @@
+{
+  "summary": "I recomputed the counts with python3 -I on fields-strict/merged-tables.json, report.md, frågor-till-PI.md, the JF list, the G0 pack §7, the matrix and tests/lib/basis.ts. I wrote no repository file.\n\nMost stated figures reproduce exactly:\n- Per-field proposal counts match the table in §b, except for F03 (see C-01).\n- 68 rows carry a stricter-default decision.\n- 162 JF rows de-duplicate to 153 unique sub-questions, after normalising \"JF-07 a (lock-dump part only)\", \"b (iv)\", \"b (vi)\" and \"JF-19 c (lock-dump …)\". This matches the lettered sub-questions in frågor-till-juridisk-bedömning.md (JF-07 a–g, with b's roman items not counted).\n- In the §b JF table every row adds up to its Sub value. The columns total 19/41/12/14/67, with open routes 4/40/15/8. The 41 stricter closures listed in §k match the Stricter column.\n- §k holds 62 stricter entries, the same set as §l's stricter basis.\n- The reversal table has 54 rows: 31 stricter, 15 robust, 7 reopened and 1 error correction. merged-tables.json has 57 rows flagged reversesLenient; the gap is overlap across fields.\n- Q rows: 21 decision + 11 fact + 2 + 7 proposed closed = 41.\n- §l group tables: A 33, B 28, C 24, D 13, E 2, F 11, G 8, total 119. Bases: 62 stricter, 48 robust, 9 practice. Roles reproduce 91 / 51 (+1, A27) / 38 / 9 / 3, counting entries confirmed by the IPS issuer with the PI toward the PI.\n- §e1 has 34 decisions. §e2 has 39 facts (14 + 11 + 8 + 5 + 1).\n- In the sheet, questions 1–55 run without gaps, and \"(62)\" holds: 63 phrases, because A28 is split in two.\n- §l one-off costs summed once per entry come to 25.35–31.1 PD, against the stated ≈25–31.\n- The 146 verification rows reproduce.\n- Every REQ row an entry cites is planned or in-progress in the matrix.\n- Cut list §(f): the Saved column sums to 211.25–350.25 PD, leaving out #77 (\"avoids 20–40\") and counting the two conditional rows and #40's \"+5–10\". Without the conditional rows it is 204.75–339.25; with #77 it is 231.25–390.25. This roughly matches the stated ≈215–355, so it is not reported.\n- Effort figures in §a6 and Net effect agree: 25–31 added, 15–24 avoided, 215–355 saving.\n\nThe real defects are below.\n- The gap fill appended a second F03 JF-21 row and left the stale one, so the tables hold 644 rows and contradict the report on JF-21 d.\n- The residual-question count is wrong.\n- Some labels are undefined or collide: B10 is never defined, A1–A36 and the gate names G0–G7 each have two meanings, and R13 is used for two different things.\n- Several JF sub-questions are counted closed although they depend on OD-12 or an open decision (H32), or are classified against their own entry's basis.\n- Fact and decision routing disagree for five sub-questions.\n- Two gate batches miss entries whose point of no return comes first.\n- The sheet's cost unit and role attributions differ from the report's.\n\nI dropped a few trivial items: §k reversal #34 has no reversesLenient row in the tables; H-row ID columns do not name every JF sub-question they cover; Q-10 is absent from the sheet's lenient list; and frågor-till-PI.md has 63 phrases against \"(62)\".",
+  "findings": [
+    {
+      "id": "C-01",
+      "severity": "high",
+      "file": "report.md",
+      "location": "§(a) item 1 (l.23); §(b) table 'By proposal and field', F03 row (l.42) and Total row (l.51); §(b) l.54",
+      "exactText": "The corrected tables hold 643 item rows (run 1: 641; F08's verifier added one, the gap fill added REQ-DOC-010).",
+      "problem": "The final tables the report summarises hold 644 item rows, not 643. F03 has 55 rows, not 54. robust-design is 60, not 59. 'The other 561' is 562. The cause is that the gap fill added a second F03 JF-21 row instead of replacing the first. The report's figures are right only if that stale row is removed (C-02).",
+      "evidence": "python3 -I over merged-tables.json: per-field len(items) = 54,57,55,53,51,52,72,53,57,62,78 = 644; newProposal totals keep 178, simplify 162, assume 21, robust 60, confirm 39, huvudman 42, legal 1, cut 31, defer 43, stricter 67. fields-strict/F03-secrecy-records-archives.md:26 'Rows in this table: 55'. merged-tables.json correctionsApplied: 'F03-secrecy-records-archives: item JF-21; Q-17(d); REQ-DAT-016; WP16-T07 added'. report.md:42 '| F03 | 8 | 8 | 1 | 8 | 1 | 6 | 0 | 1 | 9 | 12 | 54 |'.",
+      "fix": "Preferred: remove the stale F03 row (C-02). The figures 643 / 54 / 59 / 561 then hold. Otherwise restate §a1 as '644 item rows (run 1: 641; F08's verifier added one, the gap fill added REQ-DOC-010 and a second F03 JF-21 row)' and '... The other 562 ... 60 robust-design ...'. Change the F03 row to '| F03 | 8 | 8 | 1 | 9 | 1 | 6 | 0 | 1 | 9 | 12 | 55 |' and the Total row to robust **60** and rows **644**."
+    },
+    {
+      "id": "C-02",
+      "severity": "high",
+      "file": "fields-strict/F03-secrecy-records-archives.md",
+      "location": "'Kept open (21)' section, line 94 (and the same item in merged-tables.json, F03 items)",
+      "exactText": "| JF-21; Q-17(d); REQ-DAT-016; WP16-T10 | defer | keep-question-not-minor → defer |",
+      "problem": "This stale row stayed in place when the gap fill added its replacement (line 101, WP16-T07, robust-design, 'Follows C16; JF-21 d stays open'). The stale row still records questionsClosed ['JF-21 d'] with basisIfEntry 'stricter-reading' confirmed by the arkivansvarig, a basis that fails withinEffortThreshold. The final table therefore says JF-21 d is closed by a stricter-reading entry. The report says JF-21 d is open (fact 29, arkivansvarig), and §i 6 makes C16 a robust design. A later inquirer would find the same sub-question both closed and open.",
+      "evidence": "merged-tables.json F03 item 'JF-21; Q-17(d); REQ-DAT-016; WP16-T10': \"questionsClosed\": [\"JF-21 d\"], \"basisIfEntry\": \"stricter-reading\". F03 md:101 '... Follows C16; JF-21 d stays open.' F03 md:180 'JF-21 | d | ... keep-question-not-interpretive'. report.md:107 'JF-21 ... d arkivansvarig (fact 29)'.",
+      "fix": "Delete the WP16-T10 row from F03 md (line 94) and from merged-tables.json. Change F03 md:26 to 'Rows in this table: 54' and the heading 'Kept open (21)' to 'Kept open (20)'. Change the correctionsApplied entry '... WP16-T07 added' to '... WP16-T10 replaced'."
+    },
+    {
+      "id": "C-03",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(a) item 1 (l.23); Completeness check row 19 (l.872)",
+      "exactText": "about 79 of these still carry a residual question (decision keep-question-*), routed to §e.",
+      "problem": "Counted by the report's own definition, these rows number 93: rows whose newProposal is not confirm-fact, huvudman-decision or legal-opinion and whose decision starts with keep-question. That is 92 once the stale F03 JF-21 row (C-02) is removed. 'About 79' understates by 13–14 (about 15 %).",
+      "evidence": "python3 -I: keep-question rows by newProposal = robust-design 45, defer 26, simplify 13, keep 7, cut 2 (93), plus question types 82 (= 175 keep-question decisions). Per field: F03 14, F09 12, F06 11, F08 11, F11 11, F02 8, F05 8, F07 8, F01 6, F10 3, F04 1.",
+      "fix": "Line 23: '92 of these still carry a residual question (decision keep-question-*: 45 robust-design, 25 defer, 13 simplify, 7 keep, 2 cut), routed to §e.' Line 872: '561 rows with no new question of their type; 92 carry a residual'."
+    },
+    {
+      "id": "C-04",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§b JF-03 row (l.89); §d A24 (l.194); §e1 H29 (l.253); §i 35 (l.458); §k reversal #23 (l.582); Completeness check row 9 (l.862)",
+      "exactText": "one code list (B10)",
+      "problem": "The label B10 is used seven times as if it were a draft entry ('B10 default', 'B10 the default', '(B10)'), but it is defined nowhere. Group B in §l goes from B9 straight to B11. The pre-gap-fill report had a B10 entry; the gap fill removed it and made it H29's default, but left every reference. A later agent drafting DBR entries cannot resolve it.",
+      "evidence": "Lines 89 'b decision (H29; B10 default)', 194 'H29, B10 default', 253 'one code list (B10)', 458 'B10 the default', 582 'H29 (B10 default)', 862 'H29 with B10 default'. §l l.741–742: '| B9 | Guardians |' is followed directly by '| B11 | JF-03 e |'. stages/3-synthesis-2-before-gap-fill/report.md still lists B10.",
+      "fix": "Replace each 'B10' with a reference that resolves: 'H29's default (one code list)'. Or add a note under §l group B: 'B10 withdrawn in the gap fill; its content is H29's recommended default, not an entry.'"
+    },
+    {
+      "id": "C-05",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "Intro l.19; §(d) table l.169–217 versus §(l) group A l.693–727",
+      "exactText": "Labels such as A12 are provisional names for the draft entries in §l, not DBR numbers.",
+      "problem": "A1–A36 are each defined twice with different meanings. §d uses A1–A47 for run-1 assumptions, and §l uses A1–A36 for authorised-representative entries. Examples: A12 is 'Erasure normally refused' (l.182) and also 'Audited reveal' (l.705). A15 is 'No KMS' (l.185) and also 'Annex checklist' (l.708). A31 is 'Annex from 4:4' (l.201) and also 'Encrypted goal' (l.722). A33 is 'Lockout after 5' and also 'One DPA per controller'. References such as §j 'OD-4 ... with A31' or §h 'phone reveal (A12)' are therefore ambiguous, against the intro's claim.",
+      "evidence": "l.171 '| A1 | Teach-back maturity | Practice (F3) |' vs l.695 '| A1 | JF-05 f | robust | Art. 8 not relied on |'; l.182 '| A12 | Erasure normally refused | Robust (C1) |' vs l.705 '| A12 | Roles memo §9 | stricter | Audited reveal |'.",
+      "fix": "Relabel the run-1 assumptions in §(d) column 1 as 'RA1'…'RA47' (or 'run-1 A1'…), and add to the §(d) intro: 'RA numbers are run-1 assumption numbers; A-numbers in the right column are §l entries.'"
+    },
+    {
+      "id": "C-06",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§l group G (l.832–843) versus gate names G0–G7 throughout; e.g. §i 31 (l.455), §i 33 (l.456), §f 20, 25, 38, 68; H30 'When G1'",
+      "exactText": "**IPS v1.0:** F-14 wording (G8), keyword list (G5), checklist at slots (G7), STOPP confirmation, F-16 per H6 (G4).",
+      "problem": "The entries G1–G7 share their names with the plan gates G1–G7. The report uses both meanings, often a few lines apart:\n- §f 38 'Not built if cut-offs ISI-only (G4)' means entry G4; §f 25 'F-29 at G4' means the gate.\n- §f 20 'Plus G1' means the entry; H30 'G1' means the gate.\n- §i 33 'Resolution: G4 conditional' means the entry.\nThe guard also reads G[0-7] in a 'Revisit if' field as a gate trigger, so a copied entry label would pass the guard falsely.",
+      "evidence": "tests/lib/basis.ts:418: /\\b(?:W-\\d\\d|Q-\\d\\d|JF-\\d\\d|RDR-\\d\\d|G[0-7])\\b/. report.md:839 '| G4 | F-16 | stricter (conditional on ISI-only cut-offs) |'. implementation-plan.md:186 '**G4** RCT application and freeze'.",
+      "fix": "Rename the §l group G entries to a non-gate prefix, e.g. 'M1'…'M8' (MDR), throughout §c, §f, §i, §k, §l and the completeness check. Add to l.19: 'G0–G7 always mean gates.'"
+    },
+    {
+      "id": "C-07",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(a) item 4 (l.26); §b JF table JF-12 row (l.98); Net effect 'Fully closed JFs' (l.658)",
+      "exactText": "JF-09, JF-12 and JF-22 close entirely by design",
+      "problem": "JF-12 a is counted closed by robust design, but its staff-web part rests on A26. A26 is an owner choice under OD-12, which is still open. If the owner declines it, 'Digg kap. 6 goes to the AR as a step-5 decision' (l.371, l.643). The final F09 table keeps JF-12 a open: 'keep-question-not-minor' with 'owner (OD-12); authorised representative'. JF-12 is therefore not closed until OD-12 is decided. Correct counts until then: Robust 11, Open 68 (decisions 41), fully closed JFs 2 (JF-09, JF-22), or 1 together with C-08.",
+      "evidence": "fields-strict/F09-accessibility-ux-content-recruitment.md:135 '| JF-12 | a | ... | keep-question-not-minor (reverses lenient) |'; merged-tables.json F09 JF-12 a residualQuestion 'If OD-12 declines A26, Digg kap. 6 goes to the authorised representative.'; report.md:98 '| JF-12 | DOS-lagen | 5 | 0 | 4 | 1 | 0 | 0 | Closed.'",
+      "fix": "l.26: 'JF-09 and JF-22 close entirely by design, and JF-12 does if the owner chooses A26 (OD-12)'. JF-12 row: 'Closed if OD-12 chooses A26; otherwise a goes to the AR (step 5)'. Net effect: '2 (JF-09, 22); JF-12 on OD-12'."
+    },
+    {
+      "id": "C-08",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§b JF table JF-09 row (l.96); §a4 (l.26); Net effect (l.658)",
+      "exactText": "| JF-09 | Cybersäkerhetslagen | 5 | 1 | 3 | 1 | 0 | 0 | Closed. a, e (A14); d (B27); c robust annex (A15); b entry (A15 flow-down). |",
+      "problem": "JF-09 c ('Annex requirements; supply-chain assessment') is counted closed by robust design A15. Its residual, however, is the PUA's own supply-chain assessment, which the report itself lists as open decision H32 (Q-27 (a): 'PUA signs its own assessment on A15's checklist'). A15 is also a contract clause, and §a8 and method §5 say contracts cannot be settled by the direction. The same convention counts other reserved items as Robust closures: contract clauses JF-02 e, g (A3), JF-15 e (A33) and JF-17 f, g (C13); 10:2a items JF-02 h and JF-14 f; registration item JF-18 f. The column definition does not explain this convention. Strictly, JF-09 is not fully closed, and Robust is at most 11 with JF-09 c open.",
+      "evidence": "fields-strict/F07-security-infrastructure-ops.md:155 '| JF-09 | c | Annex requirements; supply-chain assessment | assume-default | keep-question-not-interpretive | ... | PUA's o[wn assessment (H32)]'. report.md:256 'H32 | Q-27 (a), (b) | ... (a) PUA signs its own assessment on A15's checklist and table'. report.md:30 'What the direction cannot settle: ... roles, contracts and registration'.",
+      "fix": "JF-09 row: 'Robust 0, Open 1 ... c annex robust (A15); the PUA's own assessment open (H32)'. Then §a4 and Net effect: 'JF-22 closes entirely by design'. Add under the JF table: 'Robust includes contract, 10:2a and registration sub-questions where the clause or design is built either way and the controller still decides at signature, prövning or registration.'"
+    },
+    {
+      "id": "C-09",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§b 'Facts (15)' list (l.112); §e2 fact 33 (l.266); §e3 (l.274); §k 'Questions kept open' Conflict row (l.649)",
+      "exactText": "33 at G4 JF-19 e, JF-20 d, e, SQ-12, Q-39.",
+      "problem": "Facts and decisions are routed inconsistently.\n- JF-19 e, JF-20 d and JF-20 e are confirm-fact 33 in §e2. §b counts them among the 40 decisions (they are not in the 15-item facts list), and §k lists them as conflicts. The field table marks them keep-question-conflict.\n- JF-04 b is counted as a fact (fact 17) in §b. §k lists it as a conflict, §e3 and H27 list it as a conditional legal escalation, and F01 marks it keep-question-conflict.\nThe counts therefore depend on which section you read. If fact 33 stands, facts are 18 and decisions 37. If the conflict view stands, facts are 14 and decisions 41.",
+      "evidence": "report.md:112 'Facts (15): JF-04 b; JF-11 b, c, e; JF-13 c, d, e; JF-15 c; JF-17 a, b, c; JF-20 c; JF-21 b, c, d.'; l.649 '**Conflict** ... JF-04 b, h, JF-23 c; ... JF-19 e, JF-20 d, e'; fields-strict/F03 md:170, 175, 176 and F01 md:107, all 'keep-question-conflict'.",
+      "fix": "Treat them as conflicts. Remove 'JF-19 e, JF-20 d, e' from fact 33 ('33 at G4 SQ-12, Q-39; conflicts JF-19 e, JF-20 d, e go to the AR and Regionarkivet at G4'). Move JF-04 b to the decisions: 'Facts (14): JF-11 b, c, e; ...', and §a4 'decisions 41, facts 14'. Keep fact 17 as the coverage fact feeding the JF-04 b decision."
+    },
+    {
+      "id": "C-10",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§l 'Items whose closing needs a decision', item 1 (l.847)",
+      "exactText": "Every run-1 closure now has a named entry (19) or a step-1 basis (10); none is left without one.",
+      "problem": "This contradicts the movement statement in §b, which splits run 1's 90 closures into 19 entry + 31 stricter + 6 robust + 10 step 1 + 24 reopened. 19 + 10 = 29, not 90, and the 24 reopened closures have neither an entry nor a step-1 basis. A reader would think no run-1 closure was reopened.",
+      "evidence": "report.md:83 'Of run 1's 90 closures: 19 keep their basis with an entry, 31 are re-based on a stricter reading and 6 on a robust design, 10 now rest on step 1, 24 are reopened.'",
+      "fix": "'Of run 1's 90 closures, 56 now rest on a named entry (19 on their run-1 basis, 31 stricter, 6 robust), 10 on step 1, and 24 are reopened to a named role; none keeps a closure without a basis.'"
+    },
+    {
+      "id": "C-11",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§j steps 5 and 6 (l.473, l.475) versus §l PoNR column (B24 l.755; A3 l.697; A15 l.708; A33 l.724; C13 l.778)",
+      "exactText": "G2 batch: B2, B21, B22, B23, C1, C3, C19, F10, G6.",
+      "problem": "Some entries whose point of no return comes before or at a gate are missing from that gate's batch.\n- B24's point of no return is 'G2 submission', but B24 is not in the G2 batch (its siblings B2, B21–B23 are).\n- A3, A15, A33 and C13 have 'DPA signature' as point of no return. The DPA must be signed by G3 (plan §6 G3 'DPA, ann…'; G0 pack 'avtal och 46elks G3'). None of the four is in any batch.\nThis contradicts §l's 'at once where a point of no return comes first' and the risk named in §a10.",
+      "evidence": "report.md:755 '| B24 | JF-23; Q-41 | robust | Guard test; SOP table | ... | G2 submission |'. l.475 'G3 batch before the first production record: C16, D6, E1, E2 (with H28), C4, C5, B12, C2, A16, A36'. docs/governance/g0-beslutsunderlag.md:654 'Drift namngiven G0; avtal och 46elks G3'.",
+      "fix": "'G2 batch: B2, B21, B22, B23, B24, C1, C3, C19, F10, G6.' and 'G3 batch (before DPA signature and the first production record): A3, A15, A33, C13, C16, D6, E1, E2 (with H28), C4, C5, B12, C2, A16, A36'."
+    },
+    {
+      "id": "C-12",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§k reversal #38 (l.598); §l C5 (l.770); §c R13 (l.133) and R36 (l.155)",
+      "exactText": "| 38 | R13 | DPO chooses | C5 | 0.1 | Robust |",
+      "problem": "Inside this report R13 is defined in §c as 'Feedback bodies outside erasure until JF-01 → A6'. Here 'R13' means Egenvård's R13 control 1 for 46elks history retention. The design C5 implements is §c R36 ('46elks outbound metadata 14 days | Kept; period the controller's (C5)'). The same label points to two different things.",
+      "evidence": "fields-strict/F08-sms-messaging.md:61 'Egenvård R13 control 1 vs reconciliation; RDR-21 pt 8 (46elks history retention setting) (new)'; report.md:133 '| R13 | Feedback bodies outside erasure until JF-01 | Kept (A6)'; l.770 '| C5 | R13 | robust | 14-day history |'.",
+      "fix": "Replace 'R13' in l.598 and l.770 with 'Egenvård R13 ctrl 1; RDR-21 pt 8 (R36)'."
+    },
+    {
+      "id": "C-13",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§(a) item 5 (l.27); §b 'Partly closed' (l.75)",
+      "exactText": "Seven are partly closed by an entry and listed with their open part.",
+      "problem": "Only five of the seven are partly closed by a §l entry: Q-17(c) D5, Q-21 A35, Q-23 B27, Q-27 A15/B27, Q-37 D4/D6. Q-12 and Q-14 are said to be partly closed by 'ProtocolConfig (robust)', which is run-1 robust design R2 ('Kept'). No §l entry exists for it, so that partial closure has no confirmation route and no register entry.",
+      "evidence": "report.md:75 'Q-12 (1), (3) values configurable (robust); Q-14 ProtocolConfig (robust; ...)'; l.121 '| R2 | ProtocolConfig ... | Kept (Q-12, Q-14 values open) |'. No §l row mentions ProtocolConfig, Q-12 or Q-14.",
+      "fix": "Either add an entry (e.g. 'F12 | Q-12 (1), (3); Q-14 | robust | ProtocolConfig values configurable | REQ-…' confirmed by the PI), adjusting 119/48 accordingly. Or reword: 'Five are partly closed by an entry and two (Q-12, Q-14) by run-1 robust design R2, which has no register entry.'"
+    },
+    {
+      "id": "C-14",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§b JF table JF-13 row (l.99); §k F9 (l.547); §l F9 (l.828)",
+      "exactText": "| JF-13 | Afa | 5 | 0 | 1 | 1 | 0 | 3 | b stricter, a robust (F9). c–e facts. |",
+      "problem": "JF-13 a is counted in the Robust column, but the only entry cited for it, F9, has basis 'stricter' in §l ('| F9 | JF-13 a, b | stricter |'). No robust entry closes JF-13 a. The F10 table also keeps JF-13 a open ('keep-question-not-interpretive', 'PI (confirms); Afa FoU (terms)'). The column totals 41 stricter / 12 robust are therefore one off, or JF-13 a is open.",
+      "evidence": "report.md:828 '| F9 | JF-13 a, b | stricter | Afa told of departures |'; fields-strict/F10-governance-contracts-budget.md:146 '| JF-13 | a | ... | keep-question-not-interpretive'.",
+      "fix": "Count JF-13 a as stricter (F9): JF-13 row Stricter 2, Robust 0; totals Stricter 42, Robust 11, with §a4 and Net effect '(19 / 42 / 11)'. Or count it open (fact with fact 13): Open 68, facts 16, proposed closed 71."
+    },
+    {
+      "id": "C-15",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§b JF table JF-01 row (l.87); §a4 (l.26); §e3 (l.274)",
+      "exactText": "| JF-01 | Journal duty | 8 | 1 | 1 | 0 | 0 | 6 | Legal opinion on a, b, e, h and f's journalhandling limb",
+      "problem": "JF-01 f is counted as closed by a stricter reading (C6), but its journalhandling limb is in the legal opinion. §e3 lists the core as 'a, b, e (patient limb), h, and f's journalhandling limb', and the F04 table keeps that limb in the core. '4 go to a lawyer' therefore counts four sub-questions while five are in the order, and a partly open sub-question is counted closed.",
+      "evidence": "fields-strict/F04-care-boundary-safety.md:97 (JF-01 f: '... second limb ...'); merged-tables.json F04 JF-01 f residualQuestion 'Whether study records are journalhandlingar ... stays in the narrowed core'.",
+      "fix": "Add to the note under the JF table: 'JF-01 f is counted closed for its staff side (C6); its journalhandling limb is part of the legal opinion.' In §a4 write: '4 go to a lawyer (the narrowed JF-01 core, plus f's journalhandling limb)'."
+    },
+    {
+      "id": "C-16",
+      "severity": "low",
+      "file": "fields-strict/F03-secrecy-records-archives.md",
+      "location": "JF sub-questions, line 181 (JF-21 e); also fields-strict/F02-data-protection.md:129 (JF-23 c)",
+      "exactText": "| JF-21 | e | If BankID signing is introduced, keeping validation possible. | moot: no BankID signature planned | no-open-question |",
+      "problem": "The field tables were not updated for two moves the report makes. The report counts JF-21 e as open and conditional (completeness check row 18: 'JF-21 e and JF-18 b to open'; §b conditional list), but F03 still has 'no-open-question', 'nobody'. The report counts JF-23 c as open under H3 and as a conflict (§i 12, §k), but F02 still has 'no-open-question', 'nobody (statute on file ...)'. README says the field tables carry the corrections.",
+      "evidence": "report.md:107, l.112 'Conditional (8): ... JF-21 e', l.109 'JF-23 ... c, e, f H3', l.871 '... JF-21 e and JF-18 b to open'; README.md 'the field tables in `fields-strict/` carry the corrections'.",
+      "fix": "In F03 md and the JSON, set JF-21 e to 'keep-question-not-interpretive (conditional: only if BankID signing)'. In F02, set JF-23 c to 'keep-question-conflict' with whoAnswersNow 'PUA authorised representative (H3; report §i 12)'. Or state in README that these two are report-level overrides."
+    },
+    {
+      "id": "C-17",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "A. question 3 (Q-22), line 19",
+      "exactText": "cirka 25–31 utvecklardagar",
+      "problem": "The report's ≈25–31 is person-days summed once per §l entry. It includes documentation, SOP, archive, letter and operations work, not only development: A2 Art. 30/DPIA lines, C6 analysis and follow-up, D3/D7/D8 archive documents, F9 letter E, B27 runbook, A36 test SIMs and aliases. Labelling it developer days misstates the item the PI and owner put in the Q-22 cost table.",
+      "evidence": "report.md:28 '≈25–31 PD one-off'; l.257 H2 '≈25–31 PD'; §l costs, e.g. A2 '0.25/n' (Art. 30, DPIA, SOP), D7 '0.1/n' (CHG line), F9 '0.25/n' (letter E).",
+      "fix": "'cirka 25–31 persondagar (utveckling, dokumentation, arkiv och drift)'."
+    },
+    {
+      "id": "C-18",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§a6 (l.28); §f 8 (l.287); Net effect (l.664) versus §i 6 (l.429) and Completeness check row 10 (l.863)",
+      "exactText": "PDF/A consent renderer 2–3 against run 1 (≈1 against the plan, behind a default-off flag)",
+      "problem": "C16's cost against run 1 is given two ways. §a6, §f 8 and Net effect say 2–3. §i 6 ('≈3 against run 1'), completeness row 10 ('3 against run 1') and the F01 table ('≈3 against run 1') say 3. The 25–31 total uses 2–3: with 3 the sum is 26.35–31.1.",
+      "evidence": "report.md:429 'Cost: one-off ≈1 PD against the plan (≈3 against run 1).'; l.863 'cost 1 PD against the plan (3 against run 1)'; merged-tables.json F01 JF-21 effortPD 'one-off ≈1 PD against the plan (≈3 against run 1)'.",
+      "fix": "Use one figure everywhere, e.g. '≈2–3 against run 1' in §i 6, completeness row 10 and F01's effortPD (or 3 everywhere, with the total '≈26–31 PD')."
+    },
+    {
+      "id": "C-19",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§i 30 (l.453) versus frågor-till-PI.md question 18 (l.36)",
+      "exactText": "**G4 “file” date (2027-11-01):** Q-12 anchor, Q-16, B15, F-26, randomisation plan, crossover hold.",
+      "problem": "The report puts the Q-12 anchor under the 2027-11-01 G4 file date. The sheet asks the PI to fix it by 2027-10-01 ('ankaret för T2–T4 senast 2027-10-01 (Q-12)') and gives 2027-11-01 only for Q-16. The plan's G4 window opens on 2027-10-01. The PI and owner get two deadlines for the same decision.",
+      "evidence": "frågor-till-PI.md:36 '- Piloten har bara T0 och T1; ankaret för T2–T4 senast 2027-10-01 (Q-12).'; l.27 'beslut senast 2027-11-01' (Q-16); implementation-plan.md:186 '**G4** RCT application and freeze | 2027-10-01 … 12-15'.",
+      "fix": "Align the two. E.g. §i 30: '**G4 “file” date (2027-11-01):** Q-16, B15, F-26, randomisation plan, crossover hold; Q-12 anchor by 2027-10-01.'"
+    },
+    {
+      "id": "C-20",
+      "severity": "low",
+      "file": "report.md",
+      "location": "Intro l.16; frågor-till-PI.md l.11",
+      "exactText": "where they answer a Q row (Q-03, Q-21, Q-23, Q-28), the answer is a Q-row fact.",
+      "problem": "The two documents list different Q rows that the owner or Klara answer. The report names Q-03, Q-21, Q-23 and Q-28; the sheet names only Q-03, Q-21 and Q-23. Both omit rows where the G0 pack §7 'Svarar' column also names the owner or Klara: Q-22 ('Ägaren, PI'), Q-24 ('PUA eller Klara'), Q-26 ('Klara, ägaren; PUA beslutar') and Q-04 ('PUA, biträdet').",
+      "evidence": "docs/governance/g0-beslutsunderlag.md §7 rows Q-04, Q-22, Q-24, Q-26, Q-28; frågor-till-PI.md:11 'Klaras och ägarens svar på Q-03, Q-21 och Q-23 är fakta'.",
+      "fix": "Use one list in both: '(Q-03, Q-04, Q-21, Q-22, Q-23, Q-24, Q-26, Q-28)', with the sheet line 11 matching ('Q-03, Q-04, Q-21, Q-22, Q-23, Q-24, Q-26 och Q-28')."
+    },
+    {
+      "id": "C-21",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "'Robusta utformningar' l.123 and l.129; 'Antaganden enligt strängare tolkning' l.105 and l.107",
+      "exactText": "båda tidsstämplarna sparas (fråga 29). Registrator och behörig företrädare.",
+      "problem": "Some confirming roles in the sheet differ from the report's §l Confirm column, so a confirmer reading the sheet does not see entries assigned to them:\n- E2: §l has 'AR (H28); reg; ark'; the sheet drops the arkivansvarig.\n- G2: §l has 'iss+PI; AR; PI'; the sheet says only 'Utfärdaren med PI'.\n- C17 (instrumentlicenserna): §l has 'PI; ark; AR'; the sheet lists it under the AR and arkivansvarig only.\n- B28 (art. 18 fullt ut): §l has 'AR; iss+PI', and §a3 counts it under the IPS issuer with the PI; the sheet puts it under the AR and PI, not the issuer.",
+      "evidence": "report.md:814 E2 '... | AR (H28); reg; ark |'; l.837 G2 '| iss+PI; AR; PI'; l.782 C17 '| PI; ark; AR |'; l.759 B28 '| AR; iss+PI |'; frågor-till-PI.md:129 '(*) Texter i projektets namn kontrolleras mot avsett ändamål. Utfärdaren med PI.'",
+      "fix": "l.123: '... Registrator, behörig företrädare och arkivansvarig.' l.129: '... Utfärdaren med PI; behörig företrädare.' Add '(PI med)' after 'instrumentlicenserna täcker arkivexemplaret', and '(utfärdaren med PI)' after 'begränsning enligt art. 18 fullt ut'."
+    },
+    {
+      "id": "C-22",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "l.7 and the three register sections l.99–137",
+      "exactText": "Varje ”ja” till ett antagande och varje post i de tre sista avsnitten blir en post i `docs/regulatory/design-basis-register.md`.",
+      "problem": "The sheet's register sections show 78 of the 119 entries: 62 stricter readings and 16 robust designs (A3, A7, A15, A33, C13, A4, A16, C10, E1, E2, B2, C16, A26, C18, F11, G2). The other 41 entries, which §a3 says the same roles will confirm, have no register line in the sheet:\n- 32 robust designs: A1, A5, A6, A8, A11, A13, A17, B4, B5, B8, B12, B17–B24, B29, C1, C3, C4, C5, C19, D14, D15, F7, G5–G8;\n- all 9 practice entries: A22, A29, B1, B7, B9, F1, F3, F4, F6.\nSome appear only folded into questions. A confirmer reading the sheet cannot see the whole set or its size.",
+      "evidence": "report.md:24 '119 items ... 62 stricter readings, 48 robust designs, 9 practice defaults'; frågor-till-PI.md l.115–129 (11 bullets covering 16 entries); no 'praxis' section.",
+      "fix": "Add after l.129: 'Övriga robusta utformningar (32) och poster på praxis (9) finns i report.md §l och bekräftas av samma roller', with the 41 entries listed by role. Or give the robust section a count: 'Robusta utformningar (48; 16 visas här)'."
+    },
+    {
+      "id": "C-23",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§j step 2 (l.467) versus §f owner decisions (l.360–373)",
+      "exactText": "**2. Owner decisions.** OD-1, OD-2, OD-3, OD-9, OD-10, OD-12 before the baseline; OD-4 in the key-custody ADR (≤2027-02-19) with A31; OD-11 before new documents.",
+      "problem": "§f lists 11 open owner decisions. The order of work places OD-0 (step 0) and nine others, but gives OD-5 (I-05 through catalogue privileges) and OD-8 (default-off flags) no slot. Both decide build behaviour before G3, and OD-8 covers the C16 flag.",
+      "evidence": "report.md:366 '**OD-5:** I-05 through catalogue privileges.'; l.367 '**OD-8:** default-off flags.'",
+      "fix": "'... OD-1, OD-2, OD-3, OD-5, OD-8, OD-9, OD-10, OD-12 before the baseline; ...'"
+    },
+    {
+      "id": "C-24",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§(c) intro (l.116)",
+      "exactText": "R1–R40 from run 1 and R41–R54 from run 2, with status after the gap fill.",
+      "problem": "The table also defines R55, R56 and R57 (l.161–163, 'New (B2)', 'New (E1)', 'New (B29)'), which this heading does not cover.",
+      "evidence": "report.md:161 '| R55 | Participant keeps a copy of own consent record | New (B2) |'.",
+      "fix": "'R1–R40 from run 1, R41–R54 from run 2 and R55–R57 from the gap fill, with status after the gap fill.'"
+    },
+    {
+      "id": "C-25",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§l register formalities note (l.673) versus REQ column (D11 l.803, D12 l.804)",
+      "exactText": "**Weak fits:** A34, B26, D11, D12, D15.",
+      "problem": "The REQ column marks '(weak)' only on A34, B26 and D15. D11 and D12 cite 'REQ-DOC-006' unmarked, so the note and the table disagree about which entries need a better REQ row.",
+      "evidence": "report.md:725 'REQ-DOC-005 (weak)' (A34); l.757 (B26) and l.807 (D15) '(weak)'; l.803 '| D11 | BG §5 | stricter | Fallback | REQ-DOC-006 |'; l.804 '| D12 | Trigger | stricter | ... | REQ-DOC-006 |'.",
+      "fix": "Mark D11 and D12 as 'REQ-DOC-006 (weak)' in the REQ column, or drop them from the 'Weak fits' list."
+    },
+    {
+      "id": "C-26",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§l register formalities, third bullet (l.675) versus Cost column of C18 (l.783), F11 (l.830), G2 (l.837), B4, A6, F8",
+      "exactText": "Cost states “one-off N PD” and “recurring: negligible” or “N PD per year”",
+      "problem": "The note states the guard's cost format, but several draft costs cannot be written in it as given:\n- C18 '≈3 h per year', F11 '≈5 min per text plus any ändringsansökan' and G2 '≈0.5–1 PD over 2027–2029' do not match 'recurring: N PD per year' (basis.ts:344).\n- B4 and A6 'run 1' and stricter entry F8 'run 1/n' give no 'one-off N PD' (basis.ts:342–343), and F8 as a stricter entry also needs a number ≤3 PD.",
+      "evidence": "tests/lib/basis.ts:344 /recurring:\\s*(?:negligible|\\d+(?:[.,]\\d+)?\\s*PD per year)/; report.md:783 '1–1.25/≈3 h per year'; l.837 '0.25/≈0.5–1 PD over 2027–2029'; l.827 F8 'run 1/n'.",
+      "fix": "Restate in guard form:\n- C18 'one-off 1.25 PD; recurring: 0.4 PD per year';\n- G2 'one-off 0.25 PD; recurring: 0.33 PD per year';\n- F11 'one-off 0.5 PD; recurring: N PD per year' (with N estimated);\n- F8 'one-off 1 PD (run 1); recurring: negligible';\n- B4, A6: their run-1 one-off PD."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "summary": "Review of report.md, frågor-till-PI.md and README.md (the final design-simplification documents) through the lens of the non-negotiables, the project rules and the PI question sheet. Nothing in these documents makes a therapeutic or efficacy claim. The README and report disclaim VER, approval and decision status, and the sheet states that silence is not confirmation. Swedish diacritics on the sheet are correct (a Unicode-aware scan found no ASCII substitutes).\n\nThe report says in §a 10 that \"No proposal breaks a non-negotiable\". Several proposals weaken a non-negotiable in substance, or skip the change route the plan requires, without saying so:\n- Reminder option B (H10, sheet 10) reverses RDR-09's \"no automated reminders\". It changes IPS row F-13, which needs IPS §5 and the IPS issuer, and it touches T19. The PI is not told what option A is.\n- OD-5 replaces the only proof of invariant I-05, even though queue_owner holds SELECT on the answer tables.\n- Cut 61 drops the per-day audit row for token-page opens. That repeats BL-09 and hits T12 without being flagged.\n- B28 (Art. 18 in full) is classed as a stricter reading, yet it needs a change to IPS row F-20 and a new participant text under Art. 18(3).\n- G4's hand sum with a second check carries recurring staff effort above the report's own threshold. The sheet's wording leaves open where any sum or \"near the cut-off\" mark would be recorded.\n- Art. 34 notices sent through admin_notice invite a batched clinician message.\n- E1 changes a records-handling routine but has no archive check and no arkivansvarig.\n\nOn the sheet:\n- Many items have no recommended default, or a \"Rek: ja\" that cannot answer a \"who\" or \"which\" question (5, 11, 19 g, 21 b, 22, 24, 27, 31–33, 44, 46, 48, 52, 55). This contradicts the sheet's own rule.\n- The lenient section is labelled \"mildare praxis\", and line 7 says those items become register entries. The report says none rests on a filed practice and none becomes an entry.\n- The Q-30 item hides that the PAUS keyword is dropped.\n- Q-34 reverses the plan's unblinding default (\"final lock\") but is labelled a default and is not put to the statistician.\n- \"Arbetsgivarens journal\" can be read as the participant's employer.\n- \"Ingen adress för 112\" has no explanation, role or recommended default.\n- \"vid signal\" and \"glappet\" are undefined, and the stage-1 notes record that an on-signal check cannot detect a recycled number.\n- \"AI-stöd\" can be read as AI in the system.\n- Q-02 and RDR-11 are routed to the PI, although the G0 pack and H12 name other answerers. Q-21 lets the owner and Klara decide their own licence and contracting chain, against A35 (jäv).\n- Internal labels are unexplained (item 52, rows F/J/L, K-04/K-05, rad 28).\n\nLower-severity points: points of no return and gate batches are mistimed for the G2 texts (B5, B12); JF rows are shown as \"Closed.\"; REQ-ASM-009 is mislabelled as a pilot item; and there are small wording and role omissions (Regionarkivet, the DPO-consulted addressee, evening on-call, the REDCap letters, robust and practice entries missing from the sheet).\n\nNo findings were dropped: there are 27, all reported.",
+  "findings": [
+    {
+      "id": "N-01",
+      "severity": "high",
+      "file": "report.md",
+      "location": "§(e1) H10 (l.234); §(f) cut 40 (l.319); §(i) 3 (l.426); §(j) 7 (l.477); sheet item 10 (frågor-till-PI.md l.26)",
+      "exactText": "| H10 | RDR-09 | Reminders | Option B; if B, AR decides Art. 5(1)(c) | PI; AR | Before IPS v1.0 |",
+      "problem": "Option B means two scheduled reminders per timepoint to everyone in both arms, regardless of response (agents/36-synthesis.md l.590). That reverses RDR-09's decision \"no automated reminders\" and \"Not built. Automated reminder jobs.\". It also replaces IPS row F-13 (\"human-confirmed protocol re-sends\") with a new automated outbox purpose. Under IPS §5 that needs a new F-row, an RDR, a Kritisk-Studie record and the IPS issuer with the PI. Until the row exists, the change touches T19 (\"adds a function that has no row\"). H10 names only the PI and the AR, the report books B as a saving (cut 40), and §(j) 7 says \"RDR-09b only under A\" without saying that B is itself the automated-reminder function RDR-09 rules out. Sheet item 10 asks the PI for \"B\" without saying what option A is or that B reverses the plan, so a PI \"ja\" at the January meeting would look like it settles a change that also needs the MDR-side role.",
+      "evidence": "regulatory-decision-records.md l.452 \"## RDR-09 — Non-response: no automated reminders\"; l.471 \"**Not built.** Automated reminder jobs.\"; intended-purpose-statement.md l.97 (F-13), l.174–181 (\"Any new function, or any change to a row in §3, needs: a new F-nn row … an RDR … Kritisk-Studie\"; \"A route, outbox purpose … without a matching row fails CI\"; \"the contingency RDR-09b (automated, arm-identical reminders) would need a new row, a fresh walk\"); design-basis-method.md §6 (MDR: issuer with the PI); sheet l.26 \"Två påminnelser till alla i båda armarna (alternativ B). *Rek: B; …*\"",
+      "fix": "Report H10: set Who to \"PI; AR (Art. 5(1)(c)); IPS issuer with the PI. B replaces RDR-09's no-automated-reminder decision: new RDR, new IPS F-row superseding F-13's send rule, fresh MDCG walk, Kritisk-Studie, T19 until the row exists\". Cut 40: add \"only after the IPS v1.0 row and RDR are approved\". Sheet 10: replace with \"**Påminnelser (RDR-09):** Planen säger i dag: inga automatiska påminnelser; koordinatorn skickar högst två nya utskick bara till dem som inte svarat (alternativ A). Alternativ B: två schemalagda påminnelser per mättillfälle till alla i båda armarna, oavsett svar. B är en ny funktion och kräver ny RDR, ny rad i avsiktsförklaringen och utfärdarens och din MDR-bedömning före IPS v1.0. *Rek: B, om utfärdaren tillsammans med dig godtar den nya raden; den behöriga företrädaren beslutar då om uppgiftsminimering (fråga 37).*\""
+    },
+    {
+      "id": "N-02",
+      "severity": "high",
+      "file": "report.md",
+      "location": "§(f) Owner decisions, OD-5 (l.366); §(a) 10 (l.32); §(g) row I-01…I-12 (l.388)",
+      "exactText": "- **OD-5:** I-05 through catalogue privileges.",
+      "problem": "In the plan, I-05 is defined as the transitive pg_depend closure proof. queue_owner holds SELECT on the answer and free-text tables, and only that closure proves that its views and SECURITY DEFINER functions never read answer values. Privilege or catalogue assertions cannot show this, because the owning role is allowed to read the tables. So OD-5 weakens, in substance, the CLAUDE.md invariant \"the worker and the review queue cannot read answer values\". Meanwhile §(a) 10 says \"No proposal breaks a non-negotiable\", §(g) keeps I-01…I-12, and F05 calls I-05 \"unchanged\". Method §5 says a change touching an invariant means stop and ask; the report does not flag it.",
+      "evidence": "implementation-plan.md l.326 \"`queue_owner` … SELECT on answer and free-text tables; value opacity is proven by the transitive `pg_depend` test (I-05)\"; l.437 \"I-05 | The transitive `pg_depend` closure of every worker-path and review-queue object …\"; fields-strict/F05-mdr-intended-purpose.md l.75 \"Replace the pg_depend closure with five catalogue assertions … I-05 is unchanged\"; CLAUDE.md \"the worker and the review queue cannot read answer values\"",
+      "fix": "Replace OD-5 with: \"**OD-5 (touches invariant I-05, a CLAUDE.md non-negotiable: stop and ask):** replace the transitive pg_depend closure (plan l.437) with catalogue assertions. Because queue_owner holds SELECT on answer tables, privilege checks alone do not prove I-05. Adopt only if the assertions still check every queue- and worker-owned view and function body for dependencies on resp.answer, inbound.inbound_body and fb.feedback_body; otherwise keep the closure.\" Amend §(a) 10 to: \"No proposal breaks a non-negotiable; OD-5 touches the proof of I-05 and is put to the owner.\""
+    },
+    {
+      "id": "N-03",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(f) cut 61 (l.340)",
+      "exactText": "| 61 | Token-open audit row | ≈1 | — |",
+      "problem": "The cut drops the hash-chained audit row for token-page opens and relies on the sched.token_open ledger instead. REQ-AUD-002 requires one audit row per token per day, added to avoid the do-not-repeat defect BL-09 (\"Token page opens are not audited\"). Removing an audit write is tripwire T12. The report books the saving with no tripwire, while §(g) keeps \"the hash-chained audit\" and §(a) 10 says no non-negotiable is broken.",
+      "evidence": "traceability-matrix.md l.508 \"token-page opens write one audit row per token per day\"; l.563 BL-09 \"Token page opens are not audited\"; claude-code-playbook.md l.55 \"T12 | Weakening an audit write (catch-and-continue, removing a call, aggregate-only rows)\"; fields-strict/F07-security-infrastructure-ops.md l.120 \"token opens stay in sched.token_open\" with change control \"none\"",
+      "fix": "Remove cut 61, or change its row to \"| 61 | Token-open audit row (T12; reverses REQ-AUD-002, BL-09) | ≈1 if adopted | Owner decision with the AR (HSLF-FS logging) before the baseline; not counted in the saving |\" and list it among the owner decisions."
+    },
+    {
+      "id": "N-04",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(k) B28 (l.497); §(l) B28 (l.759); sheet stricter list (frågor-till-PI.md l.105)",
+      "exactText": "| B28 | JF-06 d; Art. 18 | Art. 18 in full | restrict_processing | 1–1.5 | JF-06 d |",
+      "problem": "B28 is filed as a stricter-reading entry, which under criterion 3 allows no new IPS §3 row and no new participant text. Its design does both. It informs the participant before the restriction is lifted (Art. 18(3), a new participant text), and it changes F-20's wording, adding an export exclusion beyond withdrawal or pause. IPS §5 requires a new F-row, an RDR and Kritisk-Studie for any change to a §3 row. The tier-B list names withdrawal and pause, not Art. 18 restriction. The sheet also lists B28 for \"Behörig företrädare och PI\", although its confirmers are the AR and the IPS issuer with the PI.",
+      "evidence": "fields-strict/F02-data-protection.md l.41 \"the participant is told before the restriction is lifted (18(3))\" and \"IPS F-20 wording CHG\"; intended-purpose-statement.md l.104 (F-20 lists withdrawal, pause, reinstatement only), l.62 tier-B list, l.174–178; design-basis-method.md §4 criterion 3",
+      "fix": "Reclassify B28 as robust-design (or as a step-6 decision for the AR). Change control: \"new IPS F-row superseding F-20, and a tier-B list item 'Art. 18 restriction recorded by staff', approved by the issuer with the PI before build; Art. 18(3) notice text by PI/EPM (Kritisk-Studie)\". Remove \"begränsning enligt art. 18 fullt ut\" from the sheet's stricter list and add it to the robust list with \"Behörig företrädare; utfärdaren med PI\". Recount 62/48."
+    },
+    {
+      "id": "N-05",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(k) G4 (l.521); §(l) G4 (l.839); sheet item 6 (frågor-till-PI.md l.22)",
+      "exactText": "| G4 | F-16 | Software sum is an MDCG step-3 “yes”; adopted only with ISI-only cut-offs | F-16 not built; hand sum | 0 | None until H6 |",
+      "problem": "G4 is costed at 0 and kept as a stricter reading. In fact it imposes recurring manual work: the reviewer hand-sums every eligibility review, and a second delegated person checks cases near the cut-off. Over the pilot and the RCT (roughly 200 or more reviews) this exceeds the report's own recurring-effort rule (\"at most about one hour of human time a year\"), the rule that moved A26, C18, F11 and G2 to robust designs. The second check is also undefined. Routing \"fall nära gränsen\" to a second person needs either a recorded sum or proximity mark, which RDR-08 (\"Not persisted\") and REQ-ELG-001 (reason code only) forbid, or no record at all, which leaves the check unauditable.",
+      "evidence": "report.md l.487 \"negligible recurring effort, applied here as automated or at most about one hour of human time a year\"; sheet l.22 \"granskaren summerar för hand från kodboken, utan anteckningar utanför systemet, och en andra delegerad person kontrollerar fall nära gränsen\"; regulatory-decision-records.md RDR-08 \"Not persisted, not exported\"; traceability-matrix.md l.300 REQ-ELG-001",
+      "fix": "Reclassify G4 as robust-design chosen by the owner (add to OD-12), with cost \"one-off 0 / recurring ≈2–5 min per eligibility review\". Specify in G4 and in sheet item 6: \"Den andra delegerade personen summerar själv från rådata i varje fall där granskaren väljer orsakskoden 'andra kontroll'; ingen summa och inget avstånd till gränsvärdet registreras i eller utanför systemet.\""
+    },
+    {
+      "id": "N-06",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 18 bundle (l.44); report §(d) A30 (l.200) and §(b) Q table (l.73)",
+      "exactText": "Armkoderna till statistikern vid T1-låsningen (Q-34).",
+      "problem": "The plan's and the G0 pack's Q-34 default is that arm codes are shown to the trial statistician only at the final lock. The report calls \"Arms at T1 lock\" the \"Q-34 default\" and counts Q-34 as \"proposed closed by default\". That is a reversal toward earlier unblinding, presented as the existing default. The sheet folds it into \"Rek: ja till alla\" for the PI alone, although the G0 pack names \"PI; statistiker\" as answerers. The statistician's part of Q-12 (estimands after crossover) is also missing.",
+      "evidence": "implementation-plan.md l.1254 \"arm codes are revealed only at the final lock\"; governance/g0-beslutsunderlag.md l.706 \"armkoderna visas först vid slutlig låsning | G4 | PI; statistiker\"; report.md l.200 \"| A30 | Arms at T1 lock | Q-34 default |\"; fields-strict/F06-trial-methodology-reporting.md l.65 \"Proposed default: arms revealed at the T1 lock\"",
+      "fix": "Report A30: \"Arms at T1 lock (departs from the plan's Q-34 default, final lock); PI and statistician decide at G4\". Move Q-34 from \"proposed closed\" to \"decision needed\". On the sheet, remove it from the bundle and add a question to the PI and the statistician: \"**Avblindning (Q-34):** Planen säger att armkoderna visas för studiens statistiker först vid slutlig låsning. Förslaget är att visa dem redan vid T1-låsningen för primäranalysen. *Rek: … (du och statistikern, senast G4).*\""
+    },
+    {
+      "id": "N-07",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 9 (l.25); report H9 (l.233)",
+      "exactText": "9. **Avsluta (Q-30):** Ingen STOPP- eller PAUS-rad i varje sms; STOPP fungerar alltid. *Rek: ja (alternativ: STOPP och PAUS i samma sms-del).*",
+      "problem": "H9 recommends \"No footer, no PAUS\", which drops the pause keyword that is the plan's and the G0 pack's Q-30 default. F08 actually recommended \"no footer, with a pausa/avsluta page\", so H9 diverges from its own field table. The sheet says only that no STOPP/PAUS line appears in each SMS and that STOPP always works. A PI answering \"ja\" is not told that participants lose the PAUS keyword, or how they would pause (tier-B \"pause at the participant's request\").",
+      "evidence": "implementation-plan.md l.1250 Q-30 default \"a 'PAUS' footer keyword for `pause_program_sms`\"; report.md l.233 \"No footer, no PAUS; STOPP always\"; fields-strict/F08-sms-messaging.md l.77 \"no footer, with a pausa/avsluta page, or a STOPP and PAUS footer in one GSM-7 segment\"; intended-purpose-statement.md l.62",
+      "fix": "Report H9: \"No footer; pausing via a pausa/avsluta page (F08) [and/or the PAUS keyword]; STOPP always; alt. STOPP+PAUS in one segment\". Sheet 9: \"**Avsluta och pausa (Q-30):** Planen har i dag en rad i varje program-sms om PAUS och STOPP. Förslaget: ingen sådan rad; STOPP fungerar alltid; deltagaren pausar på sidan Pausa/avsluta [eller med ordet PAUS]. *Rek: ja (alternativ: STOPP och PAUS i samma sms-del).*\""
+    },
+    {
+      "id": "N-08",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 15 (l.31); report H12 (l.236)",
+      "exactText": "15. **Anteckning efter säkerhetssamtal (RDR-11):** Arbetsgivarens journal, annars en säkerhetsakt utanför systemet. *Rek: ja; före G3.*",
+      "problem": "The participants are young retail employees, so \"Arbetsgivarens journal\" (\"Employer's journal\" in H12) reads as the participant's employer, which cuts against the non-negotiable \"no employer access\" and T11. F04's default had a condition (\"if the clinician acts as vårdgivare staff\"), and RDR-11 says the clinician's vårdgivare documents in its own journal. The sheet drops that condition. The alternative \"säkerhetsakt utanför systemet\" is a record of the authority holding clinical notes, and F04 requires an archive check in the CHG; this is not mentioned. H12 names the forskningshuvudman as decider, but the item sits in the PI's section.",
+      "evidence": "fields-strict/F04-care-boundary-safety.md l.35 \"the employer's journal if the clinician acts as vårdgivare staff, otherwise a brief note in a research safety file outside the system … archive check in the CHG\"; regulatory-decision-records.md RDR-11 \"documented by the clinician's vårdgivare in **its own** ordinary journal system\"; CLAUDE.md \"no employer, union, reference-group or funder access\"; playbook l.54 T11",
+      "fix": "Sheet 15: \"**Anteckning efter säkerhetssamtal (RDR-11):** Arbetar klinikern som personal hos en vårdgivare dokumenteras samtalet i den vårdgivarens journal (aldrig hos deltagarens arbetsgivare); annars en kort anteckning i en säkerhetsakt hos forskningshuvudmannen utanför systemet, med arkivkontroll. Forskningshuvudmannen beslutar. *Rek: ja; före G3.*\" Report H12: \"The clinician's vårdgivare's journal (if the clinician acts as its staff), else a brief note in the forskningshuvudman's safety file outside the system (archive check in the CHG)\"."
+    },
+    {
+      "id": "N-09",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "Intro (l.7) and heading of the last section (l.131); README l.22",
+      "exactText": "## Antaganden som vilar på mildare praxis — kräver ert beslut",
+      "problem": "The report says no entry rests on a lenient practice (0 practice-lenient). The items in this section are step-6 decisions with no filed level 1–3 source, recorded as Q rows or JF items, not register entries. The heading tells the controller they rest on (lenient) practice, which method §3 step 5 reserves for filed, rated sources. Line 7 says every item in the last three sections becomes a register entry, which is wrong for this section. README l.22 repeats \"lenient practices\".",
+      "evidence": "report.md l.24 \"none rests on a lenient practice\", l.63 \"0 practice-lenient\"; fields-strict/F06-trial-methodology-reporting.md l.146 \"no level 1–3 source is filed, so no practice-lenient entry\"; design-basis-method.md §3 steps 5 and 6 (Record: \"A plan §15 Q row or a JF item\"); sheet l.7 \"varje post i de tre sista avsnitten blir en post i `docs/regulatory/design-basis-register.md`\"",
+      "fix": "Heading: \"## Mildare tolkningar utan arkiverad praxis — ert beslut (inga registerposter)\", followed by the line \"Ingen post vilar på mildare praxis. Följande läggs fram som beslut med rekommenderat svar och förs in i planens Q-rader eller JF-listan.\" Line 7: \"Varje ”ja” till ett antagande och varje post i avsnitten om strängare tolkning och robusta utformningar blir en post i …\". README l.22: \"lenient readings put to the controller as decisions\"."
+    },
+    {
+      "id": "N-10",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "Last section, lenient list (l.136); report §(k) (l.642) and §(h) 12 (l.416)",
+      "exactText": "Ingen adress för 112.",
+      "problem": "This is a safety-relevant lenient reliance. The system stores no participant address, so a clinician who calls 112 for a participant in acute danger cannot give a location. On the sheet it appears as three unexplained words with no question number, no role and no recommended default, inside a list addressed to \"ert beslut\". The report assigns it to the PI (\"PI acceptance\").",
+      "evidence": "report.md l.642 \"| F04 gap | No 112 address | New data item | PI |\"; l.416 \"No address for the 112 route (PI acceptance)\"; fields-strict/F04-care-boundary-safety.md l.141 \"collecting an address for the 112 route would be a new data item … stays a PI acceptance\"",
+      "fix": "Add a numbered question in section A: \"**Adress vid akut fara:** Systemet sparar ingen adress. Ringer en kliniker 112 för en deltagare i akut fara kan hen bara lämna namn och telefonnummer. Att samla in adresser vore en ny uppgift om varje deltagare. *Rek: ja, ingen adress; säkerhetsrutinen beskriver förfarandet (du godtar risken).*\" In the lenient list, replace the line with a reference to the new question number."
+    },
+    {
+      "id": "N-11",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "Intro (l.5); items 5, 11, 19 g, 21 b, 22, 24, 27, 31, 32, 33, 44, 46, 48, 52, 55",
+      "exactText": "Varje fråga har ett rekommenderat svar, formulerat så att **ja** stänger den.",
+      "problem": "Many items break this rule. Some have no recommendation: 5 (\"Svar med diarienummer\"), 19 g (\"ska systembeskrivningen nämna relationen?\"), 24, 31, 33, 44, 46 (\"Ring i december\"), 48, 52 and 55. Others have a \"Rek: ja\" that cannot answer the question asked: 11 (\"med vilka pengar? *Rek: ja, bara 18–25 år*\"), 21 b (\"Vilken frist anger ert PUB-avtal? *Rek: ja.*\"), 27 (\"Vem undertecknar …? Vilken författning …? *Rek: ja.*\"), 22 (the vård/forskning question has no default; only the opinion-ordering has one) and 32 (four questions, a three-part recommendation). A \"ja\" therefore does not close these items, contrary to the sheet's promise.",
+      "evidence": "sheet l.21, l.27, l.50, l.55, l.56, l.58, l.61, l.65, l.66, l.67, l.78, l.83, l.85, l.89, l.95",
+      "fix": "Change l.5 to: \"Beslutsfrågor har ett rekommenderat svar, formulerat så att ja stänger dem. Faktafrågor (5, 19 a–f, 21 b, 24, 31, 33, 44, 46, 47, 52) besvaras med uppgiften.\" Add recommendations: 19 g \"*Rek: ja, systembeskrivningen nämner relationen (RDR-22 p. 6).*\"; 22 \"*Rek: forskningsdokumentation enligt RDR-11 …*\"; 27 split into a fact (who signs, which provision) and a decision (delegation, the Ethix sentence: *Rek: ja*); 48 \"*Rek: dokumentet vid exporten räcker; ankarna räcker.*\"; 55 per N-12. Split 11 into a fact (budget) and a decision (\"*Rek: ja, bara 18–25 år*\")."
+    },
+    {
+      "id": "N-12",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "Intro l.16; §(b) l.70; §(e1) H33 (l.257); sheet item 55 (l.95) and l.11",
+      "exactText": "| H33 | Q-21 | Licence and contracting chain | Template licence by G3; chain settled at G0 | Owner, Klara, forskningshuvudman (G0 §7) |",
+      "problem": "Line 16 says the owner's and Klara's Q-21 answers are \"a Q-row fact\", but §(b) counts Q-21's licence and chain as \"Decision needed\", and H33 makes the owner and Klara deciders of a contract to which they are themselves parties. That conflicts with A35 (\"Jäv | Non-tied decider\"; sheet l.103 \"jäviga deltar inte i beslut om Klara\") and with method §5, which reserves contracts. Sheet 55 puts Q-21 under \"D. Klara Psykiatri\" with no question and no recommendation.",
+      "evidence": "report.md l.16 \"where they answer a Q row (Q-03, Q-21, Q-23, Q-28), the answer is a Q-row fact\"; l.70 \"Q-21 (licence, chain)\" under decisions; l.726 A35; design-basis-method.md §5 \"contracts\"; frågor-till-PI.md l.95 \"55. **Kod och licens (Q-21):** Mallicens senast G3 och avtalskedjan vid G0 (ägaren, Klara, forskningshuvudmannen).\"",
+      "fix": "H33 Who: \"Forskningshuvudman's AR decides and signs; the owner and Klara state their terms as Q-row facts and take no part in the decision (A35)\". Line 16: limit \"fact\" to Q-21's relation and COI facts. Move sheet 55 to section B: \"**Kod och licens (Q-21):** Ägaren och Klara anger sina villkor; ni beslutar om mallicensen (senast G3) och avtalskedjan (vid G0). *Rek: ja; ägaren och Klara deltar inte i beslutet (jäv).*\""
+    },
+    {
+      "id": "N-13",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(l) E. Registrator, E1 (l.813); sheet robust list (frågor-till-PI.md l.123)",
+      "exactText": "| E1 | JF-18 f; Q-38 | robust | Ledgers carry OSL 5:2 fields; neutral extract | REQ-DAT-014 | 0.15/n | Normal | reg; AR | none |",
+      "problem": "E1 makes the ledgers the register and adds registration fields, which is a change to a records-handling routine. The CLAUDE.md archive rule and plan §13 require the arkivansvarig's archive check in the CHG for such a change. E1 carries no archive check, no RDR-18 pt 11 row and no arkivansvarig, whereas the companion entry E2 has both. The sheet's robust list also omits the arkivansvarig for E1 and E2.",
+      "evidence": "implementation-plan.md l.1194 \"a change … to records-handling routines … records in its CHG the controller's arkivansvarig's answer to samråd needed\"; CLAUDE.md archive rules \"any change to storage, records routines … needs the archive check in its CHG\"; report.md l.814 E2 \"Normal; RDR-18 pt 11 row 16 | AR (H28); reg; ark\"; sheet l.123 \"Registrator och behörig företrädare.\"",
+      "fix": "E1 change control: \"Normal; T13 archive check (records-handling routine); RDR-18 pt 11 row(s) for the ledgers changed\"; confirm \"reg; AR; ark\". Sheet l.123: \"… Registrator, behörig företrädare och arkivansvarig.\" Update the role counts (ark 38→39)."
+    },
+    {
+      "id": "N-14",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "B, item 38 (l.72); report H14 (l.238)",
+      "exactText": "I RCT:n kontrolleras T1 bara vid signal, om 46elks bekräftar att ett nummer vilar längre än glappet;",
+      "problem": "Neither the report nor the sheet defines \"signal\" or \"glappet\". The stage-1 field work defines a signal as an undelivered invite or a reported change, and accepted that \"on-signal confirmation cannot detect a recycled number\". The sheet presents the RCT T1 check \"vid signal\" as a control and asks for \"ja\", while the protection actually rests only on the 46elks quarantine fact. The definition must also rule out any system flag derived from inbound content, which would be a tier-A alert.",
+      "evidence": "stages/1-after-fields/fields/F08-sms-messaging.md l.100 \"confirm only on signal (undelivered invite, reported change)\", l.215 \"R-05: on-signal confirmation cannot detect a recycled number | Accepted\"; CLAUDE.md tier A; report.md l.238",
+      "fix": "Sheet 38, RCT part: \"I RCT:n görs ingen kontroll före T1. Numret kontrolleras bara om ett utskick inte levereras eller om deltagaren själv anmäler nytt nummer; det upptäcker inte ett nummer som gått till en ny innehavare. Skyddet vilar på att 46elks bekräftar att ett avslutat nummer inte delas ut igen förrän efter längre tid än mellan T0 och T1.\" Report H14: add \"signal = a 46elks non-delivery receipt or a participant-reported change, seen by staff; no system flag from inbound content; does not detect recycled numbers\"."
+    },
+    {
+      "id": "N-15",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(h) l.402; §(l) B27 (l.758)",
+      "exactText": "Art. 34 via admin_notice (B27)",
+      "problem": "admin_notice is a clinician-click message (F-08: \"transmits text a named clinician wrote, by that clinician's click\"). An Art. 34 breach communication goes to many participants and uses a pre-written controller text. Sent through admin_notice, it either takes one deliberate click per participant or becomes a batch, and a batch is forbidden (\"never scheduled, batched or drafted by software\"; T7). Pre-approved controller text is also not \"text a named clinician wrote\". The report states neither constraint.",
+      "evidence": "implementation-plan.md l.493 \"`admin_notice` | Clinician click (study_admin, categorised)\"; intended-purpose-statement.md l.92 F-08; CLAUDE.md \"Clinician messages are always one deliberate click by a named clinician. They are never scheduled, batched or drafted by software.\"; playbook l.50 T7; fields-strict/F02-data-protection.md l.40",
+      "fix": "B27 design: \"Art. 34 communication: one admin_notice per affected participant, each sent by a named clinician's own click, never batched, text pre-approved by PI/EPM. A batched or system-sent breach notice needs a new RDR and IPS row first (T3, T7).\" Mirror this in §(h)."
+    },
+    {
+      "id": "N-16",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "Stricter list, PI (l.111); report §(k) F10 (l.549)",
+      "exactText": "systembeskrivningen anger AI-stöd.",
+      "problem": "\"AI-stöd\" in a list of what the ethics-submitted system description states can be read as the system having AI support. That would contradict the non-negotiable \"No AI\", RDR-07 and IPS §2. F10 only concerns stating that the code was written with Claude Code under the owner's review. The report's \"AI sentence\" / \"Q-25 AI part\" is equally ambiguous for a later inquirer.",
+      "evidence": "regulatory-decision-records.md RDR-07 \"The study system contains no AI feature\"; intended-purpose-statement.md §2 \"It uses no artificial intelligence (RDR-07)\"; fields-strict/F11-engineering-process-documentation.md l.29 \"stating that Claude Code sessions wrote the code under the owner's review\"",
+      "fix": "Sheet: \"systembeskrivningen anger att koden skrivits med hjälp av AI-verktyg (Claude Code) under ägarens granskning; systemet innehåller ingen AI och skickar inga studiedata till AI-tjänster.\" Report l.549: \"AI-assisted development sentence (the system itself uses no AI, RDR-07)\"."
+    },
+    {
+      "id": "N-17",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§(k) B11 (l.515); §(l) B11 (l.742)",
+      "exactText": "| B11 | JF-03 e | Advice only to FHV | None | 0 | JF-03 e |",
+      "problem": "\"Advice only to FHV\" reads as the study sending advice to företagshälsovården, an employer-procured service, which would bear on the no-employer-access non-negotiable. The entry actually means the opposite: nothing is sent to FHV, and the participant is only advised to contact it (correctly put on the sheet as \"företagshälsovården får inga uppgifter\").",
+      "evidence": "fields-strict/F04-care-boundary-safety.md l.53 \"Företagshälsovård stays advice-only, with nothing sent\"; governance/frågor-till-juridisk-bedömning.md JF-03 \"Till företagshälsovården skickas inga uppgifter alls; deltagaren rekommenderas att själv ta kontakt\"",
+      "fix": "In both rows replace the text with \"Participant only advised to contact FHV; nothing sent to FHV\"."
+    },
+    {
+      "id": "N-18",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 2 (l.18) under heading l.15",
+      "exactText": "*Rek: ja; en personuppgiftsansvarig, en rekryterande huvudman, arkivklausul i januari.*",
+      "problem": "Q-02 (huvudmän, controller, archive authority, IPS issuer) is answered by Region Stockholm/SLSO and KI under G0 §7 and H1, not by the PI. The sheet puts it to the PI with \"Rek: ja\", although its own line 11 says a Q row closes only with its §7 answerer. A PI \"ja\" could be taken as closing a role assignment that method §5 reserves.",
+      "evidence": "governance/g0-beslutsunderlag.md l.674 \"| Q-02 | … | Region Stockholm/SLSO, KI |\"; report.md l.225 H1 Who \"Region Stockholm/SLSO, KI\"; sheet l.11",
+      "fix": "Change to: \"*Rek: ja (du för frågan vidare; Region Stockholm/SLSO och KI beslutar genom sin gemensamma rutin): en personuppgiftsansvarig, en rekryterande huvudman, arkivklausul i januari.*\""
+    },
+    {
+      "id": "N-19",
+      "severity": "medium",
+      "file": "frågor-till-PI.md",
+      "location": "C, items 50–52 (l.87–89); D, item 54 (l.94); B, item 34 (l.68); stricter list l.107; A, item 18 (l.47)",
+      "exactText": "52. **Vid G4:** JF-19 e, SQ-17, SQ-18, SQ-12, Q-39 i avvecklingssamrådet.",
+      "problem": "Internal labels appear with no plain-language pairing, so a PI or an arkivansvarig who has not read the plan cannot answer. Examples: item 52 consists only of IDs; item 50 has \"Raderna … F, … J och L\"; item 51 has \"rad 28\" and \"matris och playbook\"; item 54 has \"K-04/K-05\"; item 34 has \"compliance-läge\" and \"låset\" (Object Lock not named); l.107 has \"rad K\"; item 18 has \"den hashade nummerkontrollen\".",
+      "evidence": "governance/samrådsunderlag-regionarkivet.md l.340 SQ-12 (avställning of pilot data), l.345 SQ-17 (\"projektavslut\" definition), l.346 SQ-18 (RCT database unique/of value); frågor-till-juridisk-bedömning.md JF-19 e (erasure request after hand-over)",
+      "fix": "Item 52: \"**Vid G4, i avvecklingssamrådet:** radering om någon begär det efter överlämnandet (JF-19 e), vad ”projektavslut” betyder (SQ-17), om RCT-databasen bevaras som unik (SQ-18), avställning av pilotens data (SQ-12) och var arkivpaketet förvaras 2030–2040 (Q-39).\" Gloss rows F, J, L and K by their type names, \"rad 28\" as \"projektets styrdokument\", K-04/K-05 by subject, \"compliance-läge\" as \"låst läge som ingen kan häva (Object Lock)\", and \"hashade nummerkontrollen\" as \"kontrollen mot tidigare deltagares telefonnummer\"."
+    },
+    {
+      "id": "N-20",
+      "severity": "medium",
+      "file": "report.md",
+      "location": "§(l) B5 (l.737), B12 (l.743); §(j) 5 G2 batch (l.473) and 6 G3 batch (l.475)",
+      "exactText": "| B12 | RDR-14 pt 7 | robust | Pilot text names check | Sentence | REQ-ENR-006, REQ-CON-001 | 0.25/n | Normal; T9 | PI; AR | first pilot consent |",
+      "problem": "B12 (a sentence in the pilot information text) and B5 (\"kan vara skyldiga\" in the youth text) shape participant texts submitted with the G2 ethics application. Once submitted, those texts change only by amendment (T9, Kritisk-Studie), so their point of no return is the G2 submission, as B21–B23 correctly state. Instead, B12 sits in the G3 batch with the point of no return \"first pilot consent\", and B5 (\"first orosanmälan\") and B1 (15–17 text) are missing from the G2 batch. Confirmation would then come after the text is already before EPM (method §4 criterion 4, §7).",
+      "evidence": "report.md l.473 \"G2 batch: B2, B21, B22, B23, C1, C3, C19, F10, G6.\"; l.475 \"G3 batch … B12 …\"; l.752–754 B21–B23 \"G2 submission\"; design-basis-method.md §7 \"Points of no return\"",
+      "fix": "Set the point of no return of B12 and B5 to \"G2 submission\". Move B12 from the G3 batch to the G2 batch, and add B5 and B1 to it: \"G2 batch: B1, B2, B5, B12, B21, B22, B23, C1, C3, C19, F10, G6.\""
+    },
+    {
+      "id": "N-21",
+      "severity": "low",
+      "file": "report.md",
+      "location": "§(a) 4 (l.26); JF table rows JF-09, JF-12, JF-22 (l.95, l.98, l.108); §(k) net effect (l.658)",
+      "exactText": "Closed. a, e (A14); d (B27); c robust annex (A15); b entry (A15 flow-down).",
+      "problem": "The JF table and §(a) 4 (\"JF-09, JF-12 and JF-22 close entirely by design\"), together with \"Fully closed JFs | 3\", present closure as done. Method §3 and the report's own l.17 say a JF sub-question stays open, marked \"proposed closed by DBR-nnn\", until the confirming role confirms. A later inquirer could read these rows as decisions.",
+      "evidence": "design-basis-method.md §3 \"Until then, the Q row or JF sub-question stays open, marked 'proposed closed by DBR-nnn'\"; report.md l.17",
+      "fix": "Replace \"Closed.\" with \"Proposed closed (all sub-questions; open until confirmed).\" in the three rows. In §(a) 4 write \"would close entirely once their entries are confirmed\", and in l.658 write \"Fully proposed-closed JFs\"."
+    },
+    {
+      "id": "N-22",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "Last section (l.134); report §(k) l.625",
+      "exactText": "Ingen identitetskontroll före pilotens uppföljningar (REQ-ASM-009): cirka 3 utvecklardagar och ett deltagarsteg. PI vid G4.",
+      "problem": "REQ-ASM-009 (F-26) is the birth-year check on the T2–T4 start pages, which exist only in the RCT; the pilot has T0 and T1 only (Q-12(2), sheet 18). Pilot T1 runs around G3 to G4, so a \"PI vid G4\" decision cannot govern any pilot follow-up. The label misleads the PI about what is being decided and when.",
+      "evidence": "intended-purpose-statement.md l.110 \"F-26 | Birth-year identity check on T2–T4 start pages\"; fields-strict/F05-mdr-intended-purpose.md l.52 \"The PI adopts or rejects the check at G4 (Q-10)\"; frågor-till-PI.md l.36 \"Piloten har bara T0 och T1\"",
+      "fix": "Sheet: \"Ingen födelseårskontroll före RCT:ns uppföljningar T2–T4 (REQ-ASM-009): cirka 3 utvecklardagar och ett deltagarsteg. PI vid G4 (Q-10).\" Report l.625: \"| REQ-ASM-009 (RCT T2–T4) | No birth-year check before T2–T4 | … | PI at G4 (Q-10) |\"."
+    },
+    {
+      "id": "N-23",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 18 bundle (l.43)",
+      "exactText": "REDCap-breven skickas inte; KTA-frågan ingår i Q-11 (Q-28; ägaren skriver, du skickar).",
+      "problem": "The line says the letters are not sent and, in the same breath, \"du skickar\". The PI cannot tell what \"ja\" commits them to.",
+      "evidence": "report.md l.346 cut 71 \"REDCap letters\"; governance/g0-beslutsunderlag.md Q-28 \"Ägaren formulerar; PI skickar\"",
+      "fix": "\"REDCap-breven skickas inte (Q-28; enligt planen skulle ägaren skriva och du skicka dem); KTA-frågan ingår i Q-11.\""
+    },
+    {
+      "id": "N-24",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "B, item 25 (l.59)",
+      "exactText": "*Rek: skyldighet eller nödrätt; beslutas av dig och PI före säkerhetsrutinen vid G3.*",
+      "problem": "Section B addresses \"ni\" (the AR and others), so \"dig och PI\" leaves the deciding role unclear. H29 names the AR and the PI, with the DPO consulted.",
+      "evidence": "report.md l.253 H29 \"AR and PI (DPO consulted)\"",
+      "fix": "\"*Rek: skyldighet eller nödrätt; beslutas av den behöriga företrädaren och PI (dataskyddsombudet rådfrågat) före säkerhetsrutinen vid G3.*\""
+    },
+    {
+      "id": "N-25",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "Intro role list (l.10)",
+      "exactText": "arkivansvarig för arkiv;",
+      "problem": "Method §6 makes archive entries confirmed by the arkivansvarig and by Regionarkivet through samråd where plan §13 requires it, and D12 needs Regionarkivet's written answer. The sheet's role list omits Regionarkivet.",
+      "evidence": "design-basis-method.md §6 \"The arkivansvarig; Regionarkivet through samråd where plan §13 requires it\"; report.md l.804 D12 \"ark; Regionarkivet (written answer)\"",
+      "fix": "\"arkivansvarig för arkiv, och Regionarkivet genom samråd där planens §13 kräver det;\""
+    },
+    {
+      "id": "N-26",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "Robust list (l.115–129)",
+      "exactText": "Fungerar oavsett svar; den angivna rollen bekräftar.",
+      "problem": "The sheet lists 11 of the 48 robust entries and none of the 9 practice entries (A22, A29, B1, B7, B9, F1, F3, F4, F6), although the PI and the AR confirm many of them (for example F1, F3, F4, F6, B5, B8, G5–G8). Nothing tells the roles that a \"ja\" at the meeting does not cover the unlisted entries, or where to see them.",
+      "evidence": "report.md l.24 \"62 stricter readings, 48 robust designs, 9 practice defaults\"; §(l) l.695–843",
+      "fix": "Add after l.117: \"Övriga 37 robusta poster och de 9 poster som vilar på praxis (nivå 1–3) följer med registret som PDF/A och bekräftas där; ett ja på mötet bekräftar dem inte.\""
+    },
+    {
+      "id": "N-27",
+      "severity": "low",
+      "file": "frågor-till-PI.md",
+      "location": "A, item 18 bundle (l.46)",
+      "exactText": "Ingen jour på kvällstid; morgonkontroll och larm.",
+      "problem": "The line means no technical operator cover for the evening dispatch: a morning dispatch check plus the ops alarm F-30, which carries no participant data. A PI can read it as no clinical evening cover, or as an alarm on participant messages. Neither the alarm nor the actor is named.",
+      "evidence": "fields-strict/F08-sms-messaging.md l.78 \"The PI accepts the deviation risk of no evening cover\" (Q-23, `dispatch_alarm`, IPS F-30); intended-purpose-statement.md l.65 \"Operations alerts (F-30) carry no participant data\"",
+      "fix": "\"Ingen teknisk driftjour på kvällstid: operatören kontrollerar utskicken varje morgon, och ett driftlarm utan deltagaruppgifter går till operatören. Studien är ingen akuttjänst; deltagarsidorna visar 112 och 1177.\""
+    }
+  ]
+}

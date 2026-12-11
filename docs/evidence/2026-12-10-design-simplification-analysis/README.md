@@ -14,13 +14,15 @@
 3. Synthesis: `report.md`, `frågor-till-PI.md`, this README.
 4. Completeness critic and gap fill: 29 findings checked against the files and fixed or narrowed (report.md, “Completeness check”). Main effects: no entry rests on the owner or Klara as confirmer; contract clauses, the reserved 10:2a and registration questions, and entries with more than negligible recurring effort became robust designs; B2 (consent copy) became robust after EPM Vägledning p.38; a step-1 column separates statute-only JF items; register formalities (REQ row, RDR-18 pt 11 row) added; the field tables in `fields-strict/` carry the corrections.
 
+**Review of the final documents** (`wf_00d43287-c50`, 2026-12-10/11): four reviewers (method conformance, counts, source accuracy, non-negotiables and the sheet), a refuting verifier per reviewer, and exact replacements for the 93 upheld findings. Main effects: G4, A9 and A2 withdrawn as stricter readings; JF-17 a–c to a legal opinion; H27 needs a recorded amendment of G0 criteria 3 and 16; reminder option B needs a revised RDR-09 and an IPS row; the token-open audit cut is OD-13 (T12); every entry batched before its point of no return. See `review-of-final/README.md` and report.md “Review corrections”.
+
 **Method documents:** `design-basis-method.md` v0.2 (decision order, five criteria, reserved decisions, confirming roles, production gate) and `design-basis-register.md` v0.2 (no entry yet).
 
 ## Layout
 
 - `report.md` (final): (a) answer; (b) counts and JF table; (c) robust designs; (d) run-1 assumptions; (e) what remains; (f) cuts and owner decisions; (g) must stay; (h) gaps; (i) conflicts; (j) order of work; (k) stricter reading; (l) draft entries by confirming role; completeness check.
-- `frågor-till-PI.md` (final): Swedish question sheet, with lists of stricter readings, robust designs and lenient practices for the controller.
-- `ARCHIVE.md`; `fields-strict/` (verified tables with gap-fill corrections); `stages/`; `agents/`; `work/`.
+- `frågor-till-PI.md` (final): Swedish question sheet, with lists of stricter readings, robust designs and lenient readings put to the controller as decisions.
+- `ARCHIVE.md`; `fields-strict/` (verified tables with gap-fill and review corrections); `review-of-final/`; `stages/` (including `4-final-as-returned/`); `agents/`; `work/`.
 
 ## Vocabulary
 

@@ -1,0 +1,2109 @@
+{
+  "edits": [
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-20",
+        "M-21"
+      ],
+      "oldText": "where they answer a Q row (Q-03, Q-21, Q-23, Q-28), the answer is a Q-row fact.",
+      "newText": "where they answer a Q row (Q-03, Q-04, Q-21, Q-22, Q-23, Q-24, Q-26; for Q-28 the owner only drafts), the answer is a Q-row fact."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-05",
+        "C-06"
+      ],
+      "oldText": "Labels such as A12 are provisional names for the draft entries in §l, not DBR numbers.",
+      "newText": "Labels such as A12 are provisional names for the draft entries in §l, not DBR numbers. Run-1 assumptions in §d are numbered RA1–RA47. G0–G7 always mean gates; MD1–MD8 are the MDR entries (MD4 withdrawn in the review)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-01",
+        "C-03"
+      ],
+      "oldText": "(178 keep, 162 simplify, 67 stricter-default, 59 robust-design, 43 defer, 31 cut, 21 assume-default); about 79 of these still carry a residual question (decision keep-question-*), routed to §e.",
+      "newText": "(178 keep, 162 simplify, 67 stricter-default, 60 robust-design, 42 defer, 31 cut, 21 assume-default); 92 of these still carry a residual question (decision keep-question-*: 45 robust-design, 25 defer, 13 simplify, 7 keep, 2 cut), routed to §e."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-08",
+        "M-15",
+        "M-23",
+        "M-24",
+        "C-14",
+        "N-04"
+      ],
+      "oldText": "After de-duplication 119 items would become proposed entries: 62 stricter readings, 48 robust designs, 9 practice defaults; none rests on a lenient practice. 53 run-1 closures that rested on a lenient reading are reversed: 31 to a stricter reading, 15 to a robust design, 7 reopened for a named role (§k).",
+      "newText": "After de-duplication 119 items would become proposed entries: 56 stricter readings, 53 robust designs, 10 practice defaults; none rests on a lenient practice. 53 run-1 closures that rested on a lenient reading are reversed: 29 to a stricter reading, 16 to a robust design, 8 reopened for a named role (§k)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "M-04",
+        "M-10",
+        "N-13",
+        "S-04"
+      ],
+      "oldText": "authorised representative 91, PI 51 (+1 conditional), arkivansvarig 38, IPS issuer with the PI 9, registrator 3 (§l).",
+      "newText": "authorised representative 92, PI 52, arkivansvarig 39, IPS issuer with the PI 8, registrator 3 (§l)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "M-08",
+        "N-04",
+        "M-17",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-08",
+        "M-20",
+        "C-07",
+        "C-15",
+        "S-18",
+        "N-21"
+      ],
+      "oldText": "72 are proposed closed by an entry: 19 on their run-1 basis, 41 by a stricter reading, 12 by a robust design. 14 rest on statute or an approval and close at step 1 once VER-signed or approved. 67 stay open: 4 go to a lawyer (the narrowed JF-01 core), 40 are decisions with a recommended default, 15 are facts, 8 arise only under a trigger. JF-09, JF-12 and JF-22 close entirely by design; JF-05 needs only VER and approvals.",
+      "newText": "69 are proposed closed by an entry: 17 on their run-1 basis, 38 by a stricter reading, 14 by a robust design. 13 rest on statute or an approval and close at step 1 once VER-signed or approved. 71 stay open: 7 go to a lawyer (the narrowed JF-01 core: a, b, e, h, plus f's journalhandling limb; and JF-17 a–c), 43 are decisions with a recommended default, 12 are facts, 9 arise only under a trigger. JF-09 would close entirely once its entries are confirmed; JF-12 too if OD-12 chooses A26 (if not, JF-12 a's staff part goes to the AR as a step-5 decision); JF-05 needs VER, the approvals and confirmation of F1–F5 and A1."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-13",
+        "N-06"
+      ],
+      "oldText": "Of Q-01…Q-41, 21 need a decision (run 1: 8), 11 are one-line facts (run 1: 12), 9 are proposed closed (run 1: 21), 2 of them by stricter-default. Seven are partly closed by an entry and listed with their open part.",
+      "newText": "Of Q-01…Q-41, 23 need a decision (run 1: 8), 10 are one-line facts (run 1: 12), 8 are proposed closed (run 1: 21), 2 of them by stricter-default. Five are partly closed by an entry and listed with their open part."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-04"
+      ],
+      "oldText": "staging premise 1.5; Art. 18 in full 1–1.5; WARC",
+      "newText": "staging premise 1.5; Art. 18 in full 1–1.5 (robust, owner choice); WARC"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-03",
+        "M-08",
+        "N-04"
+      ],
+      "oldText": "Eleven owner decisions remain (§f); OD-0 adopts the method, OD-12 (new) chooses five robust designs whose cost exceeds the cost of asking.",
+      "newText": "Twelve owner decisions remain (§f); OD-0 adopts the method, OD-12 (new) chooses seven robust designs whose cost exceeds the cost of asking, OD-13 (review) decides whether the token-open audit row is cut."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-01"
+      ],
+      "oldText": "| F03 | 8 | 8 | 1 | 8 | 1 | 6 | 0 | 1 | 9 | 12 | 54 |",
+      "newText": "| F03 | 8 | 8 | 1 | 9 | 1 | 6 | 0 | 1 | 8 | 12 | 54 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-01"
+      ],
+      "oldText": "| **Total** | **178** | **162** | **21** | **59** | **39** | **42** | **1** | **31** | **43** | **67** | **643** |",
+      "newText": "| **Total** | **178** | **162** | **21** | **60** | **39** | **42** | **1** | **31** | **42** | **67** | **643** |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03",
+        "M-04",
+        "M-24",
+        "M-03",
+        "M-05",
+        "M-08",
+        "M-15",
+        "M-23",
+        "C-14",
+        "N-04",
+        "N-03"
+      ],
+      "oldText": "| Legal opinion | 1 | 1 (JF-01 core, §e3) |\n| Huvudman decisions | 15 | 34 (§e1) |\n| Confirm-facts | 36 | 39 (§e2) |\n| Assumptions / robust designs / proposed entries | 47 and 40 | 119 entries: 62 stricter-reading, 48 robust-design, 9 practice, 0 practice-lenient |\n| Owner decisions | 8 | 11 (§f) |",
+      "newText": "| Legal opinion | 1 | 2 (JF-01 core; JF-17 a–c, §e3) |\n| Huvudman decisions | 15 | 36 (§e1) |\n| Confirm-facts | 36 | 39 (§e2) |\n| Assumptions / robust designs / proposed entries | 47 and 40 | 119 entries: 56 stricter-reading, 53 robust-design, 10 practice, 0 practice-lenient |\n| Owner decisions | 8 | 12 (§f) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-13",
+        "N-06"
+      ],
+      "oldText": "| Decision needed | 8 | 21: Q-02, Q-05, Q-07, Q-08 (via JF-01), Q-10, Q-14 (values), Q-17 (a, b, e; d via SQ-05), Q-18, Q-21 (licence, chain), Q-22, Q-24, Q-26, Q-27 (a, b), Q-29, Q-30, Q-31, Q-32, Q-36, Q-38, Q-40, Q-41 (via JF-23) |\n| One-line fact | 12 | 11: Q-03, Q-04, Q-09, Q-11, Q-12 (2), Q-16, Q-19, Q-20, Q-23, Q-35, Q-37 (lead time) |",
+      "newText": "| Decision needed | 8 | 23: Q-02, Q-05, Q-07, Q-08 (via JF-01), Q-10, Q-12 ((1) anchor, (3) T1b and estimand; PI and statistician by 2027-10-01; (2) is fact 6), Q-14 (values), Q-17 (a, b, e; d via SQ-05), Q-18, Q-21 (licence, chain), Q-22, Q-24, Q-26, Q-27 (a, b), Q-29, Q-30, Q-31, Q-32, Q-34 (arms at the T1 lock depart from the plan's final-lock default; PI and statistician by G4), Q-36, Q-38, Q-40, Q-41 (via JF-23) |\n| One-line fact | 12 | 10: Q-03, Q-04, Q-09, Q-11, Q-16, Q-19, Q-20, Q-23, Q-35, Q-37 (lead time) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-06"
+      ],
+      "oldText": "| 21 | 7: Q-01, Q-06, Q-13, Q-28, Q-33, Q-34, Q-39 |",
+      "newText": "| 21 | 6: Q-01, Q-06, Q-13, Q-28, Q-33, Q-39 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-13",
+        "M-04",
+        "M-09"
+      ],
+      "oldText": "**Partly closed** (counted above by their open part): Q-12 (1), (3) values configurable (robust); Q-14 ProtocolConfig (robust; values PI with the focus group by G3; WCAG 2.2.1 reliance H23); Q-17 (c) (D5); Q-21 jäv (A35; licence and chain H33; owner–Klara relation fact 14; PI's disclosure decision, sheet 19 g); Q-23 response level (B27; operators fact 35); Q-27 annex content and processor runbook (A15, B27; the PUA's own assessment and DPA figure H32); Q-37 setup and storage-change triggers (D4, D6; lead time fact 27).",
+      "newText": "**Partly closed** (counted above by their open part): Q-17 (c) (D5); Q-21 jäv (A35; licence, chain and the jäv decider H33; owner–Klara relation fact 14; PI's disclosure decision, sheet 19 g); Q-23 response level (B27b; operators fact 35); Q-27 annex content and processor runbook (A15, B27a, B27b; the PUA's own assessment and DPA figure H32); Q-37 setup and storage-change triggers (D4, D6; lead time fact 27). Q-12 (1), (3) and Q-14 are not closed: ProtocolConfig (R2) only makes the build independent of the values, which stay open (Q-12 with the PI and statistician, sheet 18; Q-14 in H31, values with the focus group by G3; WCAG 2.2.1 reliance H23)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-13",
+        "N-06"
+      ],
+      "oldText": "**Moves since run 1:** to decision: Q-10, Q-14, Q-18, Q-21, Q-24, Q-26, Q-27, Q-31, Q-32, Q-36, Q-38, Q-40 (closed or fact in run 1) and Q-17;",
+      "newText": "**Moves since run 1:** to decision: Q-10, Q-12, Q-14, Q-18, Q-21, Q-24, Q-26, Q-27, Q-31, Q-32, Q-34, Q-36, Q-38, Q-40 (closed or fact in run 1) and Q-17;"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "M-08",
+        "N-04",
+        "M-17",
+        "S-02",
+        "S-04",
+        "S-08"
+      ],
+      "oldText": "Of run 1's 90 closures: 19 keep their basis with an entry, 31 are re-based on a stricter reading and 6 on a robust design, 10 now rest on step 1, 24 are reopened.",
+      "newText": "Of run 1's 90 closures: 17 keep their basis with an entry, 28 are re-based on a stricter reading and 8 on a robust design, 9 now rest on step 1, 28 are reopened."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "| JF-01 | Journal duty | 8 | 1 | 1 | 0 | 0 | 6 | Legal opinion on a, b, e, h and f's journalhandling limb, after a PI precedent check. f staff side C6. c H12; d H6. g A8. |",
+      "newText": "| JF-01 | Journal duty | 8 | 1 | 0 | 1 | 0 | 6 | Legal opinion on a, b, e, h and f's journalhandling limb, after a PI precedent check. f staff side robust (C6, OD-12). c H12; d H6. g A8. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-04",
+        "C-04"
+      ],
+      "oldText": "| JF-03 | Disclosure on referral | 7 | 1 | 2 | 0 | 1 | 3 | e, f stricter (B11, A10). c A11. a OSL 12:2–3 once VER-signed. b decision (H29; B10 default). d, g H3. |",
+      "newText": "| JF-03 | Disclosure on referral | 7 | 1 | 2 | 0 | 0 | 4 | e, f stricter (B11, A10). c A11. a: adults and form step 1 (OSL 12:2); 16–17 limb open for the AR (OSL 12:3 with FB 6:11). b decision (H29, with its recommended default). d, g H3. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-17",
+        "M-23"
+      ],
+      "oldText": "| JF-04 | Orosanmälan | 8 | 2 | 1 | 0 | 2 | 3 | d stricter (B6). e, g entries (F4, B5). a, c by VER, with fact 17. b fact 17. f PI text. h mandatory part H3. |",
+      "newText": "| JF-04 | Orosanmälan | 8 | 1 | 1 | 0 | 3 | 3 | d stricter (B6b; the personal duty by practice, B6a). g entry (B5). a, c by VER, with fact 17; e by SoL 3 kap. 1 § (barn = under 18) with 19 kap. 1 §, once VER-signed. b fact 17. f PI text. h mandatory part H3. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-04"
+      ],
+      "oldText": "| JF-06 | GDPR basis etc. | 10 | 3 | 2 | 0 | 1 | 4 | d, h stricter (B28, B3).",
+      "newText": "| JF-06 | GDPR basis etc. | 10 | 3 | 1 | 1 | 1 | 4 | h stricter (B3); d robust (B28, OD-12)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-08"
+      ],
+      "oldText": "| JF-07 | Archive law | 7 | 2 | 2 | 0 | 1 | 2 | a, f stricter (C11). e, g entries (C19, A6). d ARK 2026/92 §6.3–6.4 once verified, with fact 30. b, c Regionarkivet and huvudman (H34). |",
+      "newText": "| JF-07 | Archive law | 7 | 2 | 2 | 0 | 0 | 3 | a, f stricter (C11). e, g entries (C19, A6). d: format limb step 1 under a Region huvudman once ARK 2026/92 §6.3–6.4 is VER-signed (fact 30 for SQ-02, SQ-03); which archive authority stays with Q-02 (H1); which records are preserved and acceptance of the package go to the samråd (BG-plan, gallringsframställan); a key deposit is a PUA decision only if the PUA wants a dump (conditional). b, c Regionarkivet and huvudman (H34). |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-20",
+        "N-21",
+        "M-04"
+      ],
+      "oldText": "| 5 | 1 | 3 | 1 | 0 | 0 | Closed. a, e (A14); d (B27); c robust annex (A15); b entry (A15 flow-down). |",
+      "newText": "| 5 | 1 | 3 | 1 | 0 | 0 | Proposed closed (pending confirmation). a, e (A14); d (B27a); c robust annex (A15); b entry (A15 flow-down). |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-20",
+        "C-07",
+        "N-21"
+      ],
+      "oldText": "| 5 | 0 | 4 | 1 | 0 | 0 | Closed. b, c, d, e (A27, A28, B14). a robust: participant pages (A28) plus staff web (A26, OD-12). |",
+      "newText": "| 5 | 0 | 4 | 1 | 0 | 0 | Proposed closed (pending confirmation), if OD-12 chooses A26. b, c, d, e (A27, A28, B14). a robust: participant pages (A28) plus staff web (A26, OD-12); if A26 is declined, a's staff part goes to the AR (step 5). |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-14"
+      ],
+      "oldText": "| 5 | 0 | 1 | 1 | 0 | 3 | b stricter, a robust (F9). c–e facts. |",
+      "newText": "| 5 | 0 | 1 | 1 | 0 | 3 | b stricter (F9), a robust (F12). c–e facts. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "a–c fact 28; d only if utlån. |",
+      "newText": "a–c legal opinion under G0 criterion 16 (Regionarkivet's view asked in the samråd as context); d only if utlån. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-02",
+        "M-20",
+        "N-21"
+      ],
+      "oldText": "| JF-22 | Transfers | 4 | 2 | 2 | 0 | 0 | 0 | Closed. a, d (C14); b, c (D4, B8). |",
+      "newText": "| JF-22 | Transfers | 4 | 1 | 2 | 0 | 0 | 1 | a, d (C14); c (B8). b conditional (only if the huvudman changes after data exist; plan default: no change): moving originals Region→KI needs avhändande by regionfullmäktige decision (arkivlagen 15 §; RS 2019-0549 §2.9; RDR-18 pt 13), plus samråd (RS §2.1); KI→Region needs a statute, a föreskrift or a regeringsbeslut (arkivlagen 12 §); a copy disclosure after secrecy review avoids both. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05"
+      ],
+      "oldText": "| JF-23 | DSL 4:3 | 6 | 0 | 1 | 0 | 0 | 5 | d (A9). a, b non-acute, c, e, f H3. |",
+      "newText": "| JF-23 | DSL 4:3 | 6 | 0 | 0 | 0 | 0 | 6 | d (F02 SOP line: advice to contact FHV treated as an åtgärd; effective only with H3). a–f H3. |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "M-08",
+        "N-04",
+        "M-17",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-08"
+      ],
+      "oldText": "| **Total** | | **153** | **19** | **41** | **12** | **14** | **67** | Open: legal 4, decisions 40, facts 15, conditional 8 |",
+      "newText": "| **Total** | | **153** | **17** | **38** | **14** | **13** | **71** | Open: legal 7, decisions 43, facts 12, conditional 9 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03",
+        "S-02",
+        "C-15"
+      ],
+      "oldText": "Facts (15): JF-04 b; JF-11 b, c, e; JF-13 c, d, e; JF-15 c; JF-17 a, b, c; JF-20 c; JF-21 b, c, d. Conditional (8): JF-02 f, JF-08 b, JF-10 c, d, g, JF-16 c, JF-17 d, JF-21 e.",
+      "newText": "Facts (12): JF-04 b; JF-11 b, c, e; JF-13 c, d, e; JF-15 c; JF-20 c; JF-21 b, c, d. Conditional (9): JF-02 f, JF-08 b, JF-10 c, d, g, JF-16 c, JF-17 d, JF-21 e, JF-22 b. Legal opinion (7): JF-01 a, b, e, h; JF-17 a, b, c. JF-01 f is counted closed for its staff side (C6); its journalhandling limb is part of the legal opinion (§e3)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-24"
+      ],
+      "oldText": "R1–R40 from run 1 and R41–R54 from run 2, with status after the gap fill.",
+      "newText": "R1–R40 from run 1, R41–R54 from run 2 and R55–R57 from the gap fill, with status after the gap fill."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-06"
+      ],
+      "oldText": "behind a default-off flag; SQ-05 decides (C16) |",
+      "newText": "behind a default-off flag; the arkivansvarig and the AR decide before the first production consent, on SQ-05's answer if it has come (C16) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "| R14 | Audit log ≥5 years | Stricter, HSLF-FS 4:2–3 too (C6) |",
+      "newText": "| R14 | Audit log ≥5 years | Robust by owner choice (OD-12), HSLF-FS 4:2–3 too (C6) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| R20 | IPS wording for PAUS and F-14 | Kept (G5, G8) |\n| R21 | Memo lines under either JF-01 answer | Kept (G6) |",
+      "newText": "| R20 | IPS wording for PAUS and F-14 | Kept (MD5, MD8) |\n| R21 | Memo lines under either JF-01 answer | Kept (MD6) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "checklist at feedback slots (G7);",
+      "newText": "checklist at feedback slots (MD7);"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-06",
+        "C-06",
+        "M-08",
+        "N-04",
+        "M-15",
+        "M-04",
+        "C-14"
+      ],
+      "oldText": "C16 (criterion 1: Regionarkivet decides the form); recurring effort above negligible A26, C18, F11, G2 (method §4 criterion 3). A26, C16, C18, F11 and G2 cost more than asking, so the owner chooses them (OD-12).",
+      "newText": "C16 (cost and dependency; owner choice); recurring effort above negligible A26, C18, F11, MD2 (method §4 criterion 3). A26, C16, C18, F11 and MD2 cost more than asking, so the owner chooses them (OD-12). The review added the robust entries B27b and F12 (splits) and reclassified A25, B28 and C6; B28 and C6 join OD-12."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-05",
+        "M-23",
+        "N-04",
+        "M-24",
+        "M-05",
+        "C-04",
+        "S-04",
+        "N-06",
+        "M-04"
+      ],
+      "oldText": "## (d) Run-1 assumptions and what happened to each\n\n| # | Run-1 assumption | Now |\n|---|---|---|\n| A1 | Teach-back maturity | Practice (F3) |\n| A2 | No re-consent at 18 | Practice (F4) |\n| A3 | EPL 14 § assurances | Approval settles it |\n| A4 | Orosanmälan personal; coded row | Stricter (B6); coded row robust (B5) |\n| A5 | Concern for any child | Practice (B7) |\n| A6 | Both sub-studies registered | Decision (H16) |\n| A7 | Identity by call plus SMS | Decision (H15) |\n| A8 | Swedish only | Stricter (B14) |\n| A9 | Neither confirm nor deny | Practice (B9) |\n| A10 | Notices without the provision | Reversed: both bases (B21) |\n| A11 | JF-06 b–d, f–j | b reopened; d, h stricter; c, f, g entry B29; i step 1; j robust |\n| A12 | Erasure normally refused | Robust (C1) |\n| A13 | Object Lock 90 days | Decision (H17); clause C3 |\n| A14 | One controller | H1 |\n| A15 | No KMS | H20 |\n| A16 | Art. 16/18/19 existing | Reversed: Art. 18 in full (B28) |\n| A17 | Staff data under employers | Reversed (A2) |\n| A18 | Projektavslut 2030-01-01 | H21 |\n| A19 | Statistician copy under a DTA | Reversed (C14) |\n| A20 | Operator executes gallring | H18 |\n| A21 | Repository a working copy | Robust (D15) |\n| A22 | Acute under vital interest | Acute stricter (A9); orosanmälan row H3 |\n| A23 | Oral consent (OSL 12:2) | Step 1 once VER-signed; scope per ground stricter (A10) |\n| A24 | 112 with code list per huvudman | Acute stricter (A9); non-acute cannot-consent case to AR and PI (H29, B10 default) |\n| A25 | Crisis numbers in STOPP confirmation | Kept |\n| A26 | “Under 18” marker | Kept |\n| A27 | Non-clinical caller hands over | Kept |\n| A28 | Feedback calendar, no DMC | Q-13 default |\n| A29 | No AE item set | Decision (H31) |\n| A30 | Arms at T1 lock | Q-34 default |\n| A31 | Annex from 4:4 | All of 4:1–4 as robust contract proposal (A15) |\n| A32 | Incident notice 8 h | Stricter runbook (B27); DPA figure H32 |\n| A33 | Lockout after 5 | Kept |\n| A34 | No eID | H22 |\n| A35 | No host antivirus | Reversed (A21) |\n| A36 | Alert relay and monitor | Kept |\n| A37 | Dedicated number | H19 |\n| A38 | Staff web outside DOS-lagen | Robust if the owner chooses it (A26, OD-12); else step 5 to the AR |\n| A39 | Ads by age and location | Stricter (B15, B16) |\n| A40 | No incentives | Kept |\n| A41 | Usability by interviews | Decision (H31) |\n| A42 | Applying huvudman issues IPS | H1 |\n| A43 | Klara sole processor | Fact (Q-03); role separation robust (A4) |\n| A44 | No payment, no contract | Stricter (A32) |\n| A45 | TMF is the studiepärm | Kept |\n| A46 | No monitor | H25 |\n| A47 | Push to WP branch | Kept |",
+      "newText": "## (d) Run-1 assumptions and what happened to each\n\nRA numbers are run-1 assumption numbers; labels in the right column (A…, B…, H…) are §l entries and §e decisions.\n\n| # | Run-1 assumption | Now |\n|---|---|---|\n| RA1 | Teach-back maturity | Practice (F3) |\n| RA2 | No re-consent at 18 | Practice (F4) |\n| RA3 | EPL 14 § assurances | Approval settles it |\n| RA4 | Orosanmälan personal; coded row | Personal duty practice (B6a); no third party told stricter (B6b); coded row robust (B5) |\n| RA5 | Concern for any child | Practice (B7) |\n| RA6 | Both sub-studies registered | Decision (H16) |\n| RA7 | Identity by call plus SMS | Decision (H15) |\n| RA8 | Swedish only | Stricter (B14) |\n| RA9 | Neither confirm nor deny | Practice (B9) |\n| RA10 | Notices without the provision | Reversed: both bases (B21) |\n| RA11 | JF-06 b–d, f–j | b reopened; h stricter; d robust (B28, OD-12); c, f, g entry B29; i step 1; j robust |\n| RA12 | Erasure normally refused | Robust (C1) |\n| RA13 | Object Lock 90 days | Decision (H17); clause C3 |\n| RA14 | One controller | H1 |\n| RA15 | No KMS | H20 |\n| RA16 | Art. 16/18/19 existing | Reversed: Art. 18 in full (B28, robust, OD-12) |\n| RA17 | Staff data under employers | Reversed: decision (H35; A2 default) |\n| RA18 | Projektavslut 2030-01-01 | H21 |\n| RA19 | Statistician copy under a DTA | Reversed (C14) |\n| RA20 | Operator executes gallring | H18 |\n| RA21 | Repository a working copy | Robust (D15) |\n| RA22 | Acute under vital interest | Acute ground table as H3 default; orosanmälan row H3 |\n| RA23 | Oral consent (OSL 12:2) | Step 1 once VER-signed for adults and form; 16–17 limb open for the AR; scope per ground stricter (A10) |\n| RA24 | 112 with code list per huvudman | Acute ground table as H3 default; non-acute cannot-consent case to AR and PI (H29, with its recommended default) |\n| RA25 | Crisis numbers in STOPP confirmation | Kept |\n| RA26 | “Under 18” marker | Kept |\n| RA27 | Non-clinical caller hands over | Kept |\n| RA28 | Feedback calendar, no DMC | Q-13 default |\n| RA29 | No AE item set | Decision (H31) |\n| RA30 | Arms at T1 lock | Proposed default for Q-34; departs from the plan's default (final lock); PI and statistician decide by G4 |\n| RA31 | Annex from 4:4 | All of 4:1–4 as robust contract proposal (A15) |\n| RA32 | Incident notice 8 h | Stricter runbook (B27a); annex clause robust (B27b); DPA figure H32 |\n| RA33 | Lockout after 5 | Kept |\n| RA34 | No eID | H22 |\n| RA35 | No host antivirus | Reversed (A21) |\n| RA36 | Alert relay and monitor | Kept |\n| RA37 | Dedicated number | H19 |\n| RA38 | Staff web outside DOS-lagen | Robust if the owner chooses it (A26, OD-12); else step 5 to the AR |\n| RA39 | Ads by age and location | Stricter (B15, B16) |\n| RA40 | No incentives | Kept |\n| RA41 | Usability by interviews | Decision (H31) |\n| RA42 | Applying huvudman issues IPS | H1 |\n| RA43 | Klara sole processor | Fact (Q-03); role separation robust (A4) |\n| RA44 | No payment, no contract | Stricter (A32) |\n| RA45 | TMF is the studiepärm | Kept |\n| RA46 | No monitor | H25 |\n| RA47 | Push to WP branch | Kept |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04",
+        "M-24"
+      ],
+      "oldText": "### (e1) Huvudman and controller decisions (34)",
+      "newText": "### (e1) Huvudman and controller decisions (36)"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-10"
+      ],
+      "oldText": "Afa not a controller once J-12 is filed",
+      "newText": "Afa not a controller if the grant conditions (J-12), once filed, give Afa no say over purposes and means"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05"
+      ],
+      "oldText": "| H3 | Q-41; JF-23 a, b, c, e, f; JF-03 d, g; JF-04 h | Purposes and basis for feedback and non-emergency measures; SoL via DSL 1:6 | Route B (6(1)(e) + 9(2)(g)); “yes” on 1:6; route C triggers JF-01 care branch |",
+      "newText": "| H3 | Q-41; JF-23 a–f; JF-03 d, g; JF-04 h | Purposes and basis for feedback and non-emergency measures; SoL via DSL 1:6 | Route B (6(1)(e) + 9(2)(g)); “yes” on 1:6; route C triggers JF-01 care branch; acute measures only under the 4 kap. 3 § vital-interest exception; 6(1)(d)/9(2)(c) only where the participant cannot consent; 9(2)(j) not relied on for safety measures (ground table in the handbook) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "N-05"
+      ],
+      "oldText": "ISI-only cut-offs: no computed sum (G4), hand sum with second check near the cut-off.",
+      "newText": "ISI-only cut-offs: F-16 not built (the IPS F-16 edit by the issuer with the PI under T19); the reviewer sums by hand and a second delegated person sums independently from the same raw data in the system before the decision is recorded; neither sum, distance to the cut-off nor the second check is recorded, only the decision per criterion with its reason code (recurring ≈1–2 min per eligibility review, ≈180 reviews)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-07"
+      ],
+      "oldText": "| H9 | Q-30 | Withdrawal keywords | No footer, no PAUS; STOPP always; alt. STOPP+PAUS in one segment | PI; EPM | G2 |",
+      "newText": "| H9 | Q-30 | Withdrawal keywords | No footer and no PAUS keyword; STOPP always recognised; pause via the self-service page or staff (RDR-15; F08); alt. STOPP+PAUS footer in one GSM-7 segment (the plan's default) | PI; EPM | G2 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-01"
+      ],
+      "oldText": "| H10 | RDR-09 | Reminders | Option B; if B, AR decides Art. 5(1)(c) | PI; AR | Before IPS v1.0 |",
+      "newText": "| H10 | RDR-09 | Reminders | Option B. B replaces RDR-09's decision (“Not built. Automated reminder jobs”) and F-13's re-send rule, so it needs a revised RDR-09 and a new IPS F-row (scheduled reminders fixed at activation, tier plan), written by a human (T19) and approved by the issuer with the PI in IPS v1.0. After IPS v1.0, IPS §5 applies (Kritisk-Studie). If B, the AR decides Art. 5(1)(c) | PI; IPS issuer with the PI (MDR); AR (Art. 5(1)(c)) | Before IPS v1.0 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-08"
+      ],
+      "oldText": "| H12 | RDR-11; JF-01 c | Safety-call note | Employer's journal, else safety file outside the system | Forskningshuvudman | Before G3 |",
+      "newText": "| H12 | RDR-11; JF-01 c | Safety-call note | The clinician's vårdgivare's journal if the clinician acts as its staff (never the participant's employer); else a brief note in the forskningshuvudman's safety file outside the system (archive check in the CHG) | Forskningshuvudman | Before G3 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-14"
+      ],
+      "oldText": "RCT: F-26 in rct-1.0; T1 on signal only once 46elks confirms",
+      "newText": "RCT: F-26 in rct-1.0; T1 on signal only (signal = a 46elks non-delivery receipt or a participant-reported change, seen by staff; no system flag from inbound content; does not detect recycled numbers) once 46elks confirms"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-01",
+        "M-02",
+        "S-03"
+      ],
+      "oldText": "| Opinions ordered | JF-01 core only; conditionally JF-04 b, JF-23, JF-16 c, JF-10 c | AR | G0 |",
+      "newText": "| Opinions ordered | JF-01 core and JF-17 a–c (G0 criterion 16); conditionally JF-04 b, JF-23, JF-16 c, JF-10 c; with the proposed amendment of plan §6 G0 row, G0 criteria 3 and 16 and JF list §5 (§l item 1) | AR | G0 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-04",
+        "S-05"
+      ],
+      "oldText": "minimum data, one code list (B10). Narrower than OSL 25:13: secrecy weighs over the care need in that case |",
+      "newText": "minimum data, one code list. For data under research secrecy (OSL 24:8) there is no care-need secrecy breaker (10 kap. 27 § does not apply to 24:8). OSL 25:12–13 lift only health-care secrecy at a health-care authority, so they could matter only if JF-01 finds care data at a Region health-care authority that 24:8 does not also cover (OSL 7 kap. 3 §) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-09"
+      ],
+      "oldText": "| Template licence by G3; chain settled at G0 |",
+      "newText": "| Template licence by G3; chain settled at G0; a non-tied decider for Klara matters, named in the roles instrument |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-07",
+        "M-24",
+        "M-04",
+        "N-15"
+      ],
+      "oldText": "| H34 | Q-17(b) | Framställan for NOT COVERED types incl. never-joiners (row A, SQ-19) | Row A tillstyrkt before the first prospect, or the milestone criterion; decliners as coded counts. See D1, fact 31 | Huvudman (gallringsbeslut); Regionarkivet; PI (EPM side) | Before the first prospect (G3) |",
+      "newText": "| H34 | Q-17(b) | Framställan for NOT COVERED types incl. never-joiners (row A, SQ-19) | Row A tillstyrkt before the first prospect, or the milestone criterion; decliners as in row A (coded per-person record) unless the arkivansvarig and PI decide counts only under T13. See D1, fact 31 | Huvudman (gallringsbeslut); Regionarkivet; PI (EPM side) | Before the first prospect (G3) |\n| H35 | Staff data | Staff data in the study system | Recorded as the controller's own processing (accounts, MFA, capabilities, audit rows; purpose: security and accountability) in the Art. 30 input, the processor's Art. 30(2) record and the DPIA input; a staff Art. 13 paragraph in the onboarding SOP (A2 default) | AR | Before staff accounts in production (G3) |\n| H36 | GDPR Art. 34 | Whether and how participants are told of a breach | admin_notice (F-08) as the route: one admin_notice per affected participant, each sent by a named clinician's own click, never batched or scheduled; wording by the PI, approved by EPM. A batched or system-sent breach notice needs a new RDR and IPS row first (T3, T7) | AR (Art. 34); PI (text) | Before the G2 texts |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-07",
+        "S-09",
+        "M-17"
+      ],
+      "oldText": "12 named verifier for load-bearing sources incl. every source a gate-relied entry cites: EPL 18 § both wordings, SFS 2026:1229 points 2–3, SoL 19:1, OSL 10:27–28 and 40:7 g §, BrB 24:4 (not on file; to be filed), C-427/24 paras 23 and 26–28;",
+      "newText": "12 named verifier for load-bearing sources: every source a step-1 closure in §b rests on (OSL 24:8, lag 2020:914, prop. 2022/23:97, OSL 12:2–3, GDPR Art. 20(3), ARK 2026/92 §6.3–6.4, TF 2 kap. 13 § st. 2, SoL 19:1 and 3 kap. 1 §, OSL 10:28, EPL 18 § in both wordings, SFS 2026:1229 points 2–3) and every source cited by an entry that a gate relies on (method §6; REQ-DOC-005), listed per entry in the register; also OSL 10:27 and 40:7 g §, BrB 24:4 (not on file; to be filed), C-427/24 paras 23 and 26–28; FL 16 § and KL 6 kap. 28 § (A35) and lag (2019:504) (F9), not on file: file each with SHA-256 and an SRC ID before the G0 batch; patientskadelagen (A34), not on file: file before the batch that confirms A34; LOU 1:15, 3:17, 5:3 (A32), on file: VER before G0; C-367/19 stays support only;"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03",
+        "S-06"
+      ],
+      "oldText": "28 utlån or technical storage (JF-17 a–c); 29 SQ-05 (decides C16's flag) and JF-21 d (AdES);",
+      "newText": "28 Regionarkivet's view on utlån (JF-17), asked in the samråd as context for the opinion; 29 SQ-05 (informs C16's flag) and JF-21 d (AdES);"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-09"
+      ],
+      "oldText": "33 at G4 JF-19 e, JF-20 d, e, SQ-12, Q-39.",
+      "newText": "33 at G4 SQ-12, Q-39. The conflicts JF-19 e (AR with Regionarkivet), JF-20 d (the authority; PI and PUA record the default) and JF-20 e (Regionarkivet, SQ-18) are decisions at G4 (§b)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "### (e3) Legal opinion (1)",
+      "newText": "### (e3) Legal opinions (2)"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "Conditional escalations: JF-04 b, JF-23, JF-16 c, JF-10 c.",
+      "newText": "Conditional escalations: JF-04 b, JF-23, JF-16 c, JF-10 c.\n\n**JF-17 a–c (utlån).** Whether the processor arrangement is utlån or technical storage is a legal characterisation, not a fact: RS 2019-0549 §2.8 can by its wording cover a private processor running and storing the system, and an utlån to a private actor needs regionfullmäktige's decision. G0 criterion 16 names JF-17, and plan G3 requires the utlån opinion. Regionarkivet's view is asked in the samråd as context (fact 28)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "are built either way (C6).",
+      "newText": "are built either way (C6, if the owner chooses it under OD-12)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-02",
+        "S-01",
+        "S-03",
+        "M-05"
+      ],
+      "oldText": "| 1 | 22 of 23 JF out of the paid order | ≈25–50 | Each sub-question leaves on entry confirmation or step 1 (H27) |",
+      "newText": "| 1 | 21 of 23 JF out of the paid order (JF-17 a–c now ordered) | ≈25–50, less the JF-17 opinion; conditional on the amendment | Under the current G0 criteria 3 and 16 a sub-question leaves the order only when a confirmed entry closes it. H27 (order only the JF-01 core and JF-17 a–c) also needs a recorded amendment of plan §6 G0 row, G0 pack criteria 3 and 16 and the JF list §5, so that sub-questions settled at step 1 or routed to an H decision or a fact also leave the order. Without that amendment, JF-02 (i)–(iv), c; JF-03 a, b, d, g; JF-04 a–c, h; JF-18 a–e and JF-23 a–f are still ordered, possibly from the huvudman's own legal function |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04"
+      ],
+      "oldText": "Plus notice within the annex deadline (B27) |",
+      "newText": "Plus notice within the annex deadline (B27a, B27b) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| ≈2.5–3.5 | Plus G1 |",
+      "newText": "| ≈2.5–3.5 | Plus MD1 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05"
+      ],
+      "oldText": "| 29 | Clinician handbook | ≈2–4 | A9, A10; H29 |",
+      "newText": "| 29 | Clinician handbook | ≈2–4 | A10; H3, H29 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| ≈4–8 cond. | G8 |",
+      "newText": "| ≈4–8 cond. | MD8 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03"
+      ],
+      "oldText": "Not built if cut-offs ISI-only (G4); else PI decides (H6)",
+      "newText": "Not built if cut-offs ISI-only (H6 default); else PI decides (H6)"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-01"
+      ],
+      "oldText": "| 40 | Reminder option B | ≈2–3 + 5–10 | H10 |",
+      "newText": "| 40 | Reminder option B | ≈2–3 + 5–10 | H10; only once the revised RDR-09 and the IPS v1.0 row are approved |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| ≈0.75 | Robust (G7) |",
+      "newText": "| ≈0.75 | Robust (MD7) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-03"
+      ],
+      "oldText": "| 61 | Token-open audit row | ≈1 | — |",
+      "newText": "| 61 | Token-open audit row (T12: removes an audit write; reverses REQ-AUD-002 and do-not-repeat BL-09) | ≈1 if adopted, not counted in the saving | OD-13 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| Project texts by owner choice (G2) |",
+      "newText": "| Project texts by owner choice (MD2) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-03"
+      ],
+      "oldText": "**Owner decisions (11):**",
+      "newText": "**Owner decisions (12):**"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "- **OD-0:** adopt the method (§2, §4, §6, §7, v0.2) with the ≈3 PD threshold.",
+      "newText": "- **OD-0:** adopt the method (§2, §4, §6, §7, v0.2) with the ≈3 PD threshold and “negligible recurring effort” = automated or at most about one hour of human time a year, with no fee (§k)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-11"
+      ],
+      "oldText": "- **OD-2:** adopt for the build the reading of the archive-rules non-negotiable (D12). Adoption only; the arkivansvarig and Regionarkivet confirm, and only Regionarkivet's written answer relaxes it.",
+      "newText": "- **OD-2:** adopt for the build the reading of the archive-rules non-negotiable (D12). Adoption for the build only; the arkivansvarig confirms, citing Regionarkivet's answer (fact 26) where there is one; a later relaxation is a superseding entry confirmed by the arkivansvarig (method §6, §7)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08",
+        "N-04",
+        "C-06",
+        "N-03"
+      ],
+      "oldText": "- **OD-12 (new):** choose the robust designs A26, C16, C18, F11 and G2, whose cost exceeds the cost of asking (method §3 step 4). Declining A26 sends Digg kap. 6 to the AR as a step-5 decision.",
+      "newText": "- **OD-12 (new):** choose the robust designs A26, B28, C6, C16, C18, F11 and MD2, whose cost exceeds the cost of asking (method §3 step 4). Declining A26 sends Digg kap. 6 to the AR as a step-5 decision.\n- **OD-13 (review):** whether token-page opens leave the hash-chained audit and stay only in sched.token_open (cut 61). This is a T12 stop condition and needs a REQ-AUD-002 change; default: keep the row."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-24",
+        "M-04",
+        "N-15"
+      ],
+      "oldText": "staff data (A2); Art. 34 via admin_notice (B27);",
+      "newText": "staff data (H35); Art. 34 via admin_notice, one clinician click per participant (H36);"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04"
+      ],
+      "oldText": "outage response (B27);",
+      "newText": "outage response (B27a, B27b);"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-01"
+      ],
+      "oldText": "3. **Reminders.** Option B with the AR's Art. 5(1)(c) decision (H10).",
+      "newText": "3. **Reminders.** Option B, which replaces RDR-09's no-automated-reminder decision and F-13: revised RDR-09, new IPS row (issuer with the PI), and the AR's Art. 5(1)(c) decision (H10)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-06",
+        "C-18"
+      ],
+      "oldText": "F11's objection holds: which form is accepted for an electronically signed consent is Regionarkivet's decision under ARK 2026/92 (SQ-05), so criterion 1 fails. F03's cost point also holds: rendering in the worker adds one direct runtime dependency to that app's budget of about 25 (plan §7; WP01-T05), with veraPDF in CI only. Resolution: C16 is a robust design. The REQ-DAT-016 renderer is built with a consent-time trigger behind a default-off flag; SQ-05 is answered before G3; with no answer the record is rendered at export as planned. Cost: one-off ≈1 PD against the plan (≈3 against run 1).",
+      "newText": "SQ-05 asks how ARK 2026/92 §3.2 (PDF/A for e-signed records to be preserved; conversion recommended inside the signing service) applies to a click consent. That is interpretive, so criterion 1 holds. F03's cost point holds: rendering in the worker adds one direct runtime dependency to that app's budget of about 25 (plan §7; WP01-T05), with veraPDF in CI only. Resolution: C16 is a robust design because of cost and the extra runtime dependency (criterion 3; OD-12). The REQ-DAT-016 renderer is built with a consent-time trigger behind a default-off flag. Before the first production consent (C16's point of no return), the arkivansvarig and the AR decide in writing, on Regionarkivet's answer if it has come; the recommended default is the consent-time trigger on. Silence never selects export-time rendering (B26). Cost: one-off ≈1 PD against the plan (≈2–3 against run 1)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04"
+      ],
+      "oldText": "23. **Incident notice.** B27 runbook; the DPA figure is the PUA's (H32).",
+      "newText": "23. **Incident notice.** B27a runbook; B27b annex clause; the DPA figure is the PUA's (H32); the Art. 34 route is H36."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-19"
+      ],
+      "oldText": "30. **G4 “file” date (2027-11-01):** Q-12 anchor, Q-16, B15, F-26, randomisation plan, crossover hold.",
+      "newText": "30. **G4 “file” date (2027-11-01):** Q-16, B15, F-26, randomisation plan, crossover hold; Q-12 anchor by 2027-10-01 (G4 entry)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06",
+        "M-03"
+      ],
+      "oldText": "31. **IPS v1.0:** F-14 wording (G8), keyword list (G5), checklist at slots (G7), STOPP confirmation, F-16 per H6 (G4). Human edits under T19.",
+      "newText": "31. **IPS v1.0:** F-14 wording (MD8), keyword list (MD5), checklist at slots (MD7), STOPP confirmation, F-16 per H6. Human edits under T19."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03"
+      ],
+      "oldText": "Resolution: G4 conditional; Q-07's displayed-sum part open until H6.",
+      "newText": "Resolution: H6 decides; “F-16 not built” is H6's recommended default, not an entry; Q-07's displayed-sum part open until H6."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-05",
+        "M-05",
+        "C-04"
+      ],
+      "oldText": "Fixing necessity_other to BrB 24:4 gives secrecy more weight than the participant's care need in the non-acute cannot-consent case that OSL 25:13 exists for. Resolution: acute table stricter (A9); the non-acute case to the AR and PI (H29), B10 the default.",
+      "newText": "Fixing necessity_other to BrB 24:4 reflects that OSL offers no care-need exception for research-secret data in the non-acute cannot-consent case. Resolution: acute table as H3's default; the non-acute case to the AR and PI (H29), with its recommended default."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01",
+        "C-14"
+      ],
+      "oldText": "letter E after F9.",
+      "newText": "letter E only after F9, F10 and F12 are confirmed (at once, method §7)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-23",
+        "N-03"
+      ],
+      "oldText": "**2. Owner decisions.** OD-1, OD-2, OD-3, OD-9, OD-10, OD-12 before the baseline;",
+      "newText": "**2. Owner decisions.** OD-1, OD-2, OD-3, OD-5, OD-8, OD-9, OD-10, OD-12, OD-13 before the baseline;"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01",
+        "M-02",
+        "S-01",
+        "M-07",
+        "C-14"
+      ],
+      "oldText": "Opinion order (H27); VER rule; watch list; G0 core and law flag; cuts; archive-checked CHG; 10-item samråd request; tag. G0 batch: D11, D12, D13, A32, A35, B26, F9, and H28 at PU-10.",
+      "newText": "Opinion order (H27); proposed amendment of plan §6 G0 row, G0 criteria 3 and 16 and JF list §5 to accept a recorded H27 decision not to order; VER rule; watch list; G0 core and law flag; cuts; archive-checked CHG; 10-item samråd request; tag. G0 batch: D11, D12, D13, A32, A35, B26, F9, F10 (its sentence travels in letter E), F12, and H28 at PU-10. A35 and F9 are confirmed at G0 only once their sources are filed and VER-signed; otherwise they, and letter E, wait."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01",
+        "C-11",
+        "N-20",
+        "N-04",
+        "C-06"
+      ],
+      "oldText": "G2 batch: B2, B21, B22, B23, C1, C3, C19, F10, G6.",
+      "newText": "G2 batch: B1, B2, B5, B12, B21, B22, B23, B24, B28, C1, C3, C19, MD6."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01",
+        "C-11",
+        "N-20",
+        "M-25",
+        "M-04"
+      ],
+      "oldText": "G3 batch before the first production record: C16, D6, E1, E2 (with H28), C4, C5, B12, C2, A16, A36; H14 before the first pilot T1 invite.",
+      "newText": "G3 batch before the first production record: C16, D6, E1, E2 (with H28), C4, C5, C2, A16, A36, B4, D1, D10, C10, C12, D4, D7, D8. Before the DPA signature (G3 at the latest; at once if it is signed earlier): A3, A15, A33, B27b, C13. Before the first pilot T1 invite: H14 with B20 and B13."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01"
+      ],
+      "oldText": "RDR-09b only under A; G4 batch.",
+      "newText": "RDR-09b only under A; G4 batch: B15, B16, B17; C14 before the first transfer; C17 before the pilot archive delivery (G5)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01"
+      ],
+      "oldText": "archive delivery only after D9, C8, C11, D2, A6 confirmed",
+      "newText": "archive delivery only after D3, D9, C8, C11, D2, A6 confirmed"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "**negligible recurring effort**, applied here as automated",
+      "newText": "**negligible recurring effort**, applied here (subject to OD-0) as automated"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "M-05",
+        "M-08",
+        "M-15",
+        "M-24",
+        "N-04"
+      ],
+      "oldText": "### Closed by stricter-default: 62 entries; 41 JF sub-questions",
+      "newText": "### Closed by stricter-default: 56 entries; 38 JF sub-questions"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-23",
+        "N-04",
+        "M-24",
+        "M-04"
+      ],
+      "oldText": "| B6 | JF-04 d, h | Personal duty; no third party told; no voluntary report | SOP | 0.1 | JF-04 d; h voluntary part |\n| B3 | JF-06 h | Reinstatement on own statement | Refusal rule | 0.25–0.5 | JF-06 h |\n| B28 | JF-06 d; Art. 18 | Art. 18 in full | restrict_processing | 1–1.5 | JF-06 d |\n| A2 | Staff data | Own processing | Art. 30, DPIA lines | 0.25 | Staff-data coverage |\n| B27 | JF-09 d; Q-23 | Processor awareness counts; 1-h threshold; threats count | Runbook 1 h / 8 h / 1-h outage; summary generated from patch log | 0.35–0.45 | JF-09 d; Q-23 response level |",
+      "newText": "| B6b | JF-04 d, h | No third party told; no voluntary report (the personal duty rests on practice, B6a) | SOP | 0.1 | JF-04 d (with B6a); h voluntary part |\n| B3 | JF-06 h | Reinstatement on own statement | Refusal rule | 0.25–0.5 | JF-06 h |\n| B27a | JF-09 d | Processor awareness counts; 1-h threshold; threats count | Runbook 1 h / 8 h / 1-h outage; summary generated from patch log | 0.35–0.45 | JF-09 d |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "N-17"
+      ],
+      "oldText": "| A9 | JF-23 d | Acute only under vital interest | Ground table | 0 | JF-23 d |\n| A10 | JF-03 f | Scope per ground | Handbook | 0.1 | JF-03 f |\n| B11 | JF-03 e | Advice only to FHV | None | 0 | JF-03 e |",
+      "newText": "| A10 | JF-03 f | Scope per ground | Handbook | 0.1 | JF-03 f |\n| B11 | JF-03 e | Participant only advised to contact FHV; nothing sent to FHV | None | 0 | JF-03 e |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08",
+        "M-03",
+        "C-06"
+      ],
+      "oldText": "| C6 | REQ-AUD-003 | HSLF-FS 4:2–3, 9–10 regardless | Analysis; follow-up | 1.0 | JF-01 f staff side |\n| G1 | MK-26 | Categories are statements | T-10 clause | 0.05 | T-10 scope |\n| G3 | IPS §5 | Every F-row change may touch integrity | One line per F-row | 0.1 (recurring ≈1–2 h over the project) | IPS §5 |\n| G4 | F-16 | Software sum is an MDCG step-3 “yes”; adopted only with ISI-only cut-offs | F-16 not built; hand sum | 0 | None until H6 |",
+      "newText": "| MD1 | MK-26 | Categories are statements | T-10 clause | 0.05 | T-10 scope |\n| MD3 | IPS §5 | Every F-row change may touch integrity | One line per F-row | 0.1 (recurring ≈1–2 h over the project) | IPS §5 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-14"
+      ],
+      "oldText": "| In scope; 4:3 duty to assess |",
+      "newText": "| In scope; MCFFS 2026:11 4 kap. 3 § duty to assess certification |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-15"
+      ],
+      "oldText": "\n| A25 | RDR-21 pt 8 | LEK binds 46elks | DPIA line | 0.1 | G3 LEK evidence |",
+      "newText": ""
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-14"
+      ],
+      "oldText": "| Letter E | 0.25 | JF-13 b (a robust) |",
+      "newText": "| Letter E | 0.25 | JF-13 b (a robust, F12) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-16"
+      ],
+      "oldText": "| Truthful description | AI sentence | 0.1 | Q-25 AI part |",
+      "newText": "| Truthful description | AI-assisted development sentence (the system itself uses no AI, RDR-07) | 0.1 | Q-25 AI part |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-04"
+      ],
+      "oldText": "| 4 | JF-06 d | “gäller dock inte” | B28 | 1–1.5 | Stricter |",
+      "newText": "| 4 | JF-06 d | “gäller dock inte” | B28 (OD-12) | 1–1.5 | Robust |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04"
+      ],
+      "oldText": "| Controller figure; 2 h | B27 runbook; DPA figure H32 |",
+      "newText": "| Controller figure; 2 h | B27a runbook (B27b annex clause robust); DPA figure H32 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-24"
+      ],
+      "oldText": "| 11 | Staff data | Employers' records | A2 | 0.25 | Stricter |",
+      "newText": "| 11 | Staff data | Employers' records | H35 (A2 default) | 0.25 | Reopened |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-04"
+      ],
+      "oldText": "| H29 (B10 default) |",
+      "newText": "| H29 (with its recommended default) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| 25 | MK-26 | Cut | G1 | 0.05 | Stricter |\n| 26 | RDR-01 item 4 | Gates only | G2 (OD-12) |",
+      "newText": "| 25 | MK-26 | Cut | MD1 | 0.05 | Stricter |\n| 26 | RDR-01 item 4 | Gates only | MD2 (OD-12) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "| 27 | IPS §5 | Not assessed | G3 |",
+      "newText": "| 27 | IPS §5 | Not assessed | MD3 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-12"
+      ],
+      "oldText": "| 38 | R13 | DPO chooses |",
+      "newText": "| 38 | Egenvård R13 ctrl 1; RDR-21 pt 8 (R36) | DPO chooses |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-04",
+        "M-24"
+      ],
+      "oldText": "31 stricter, 15 robust, 7 reopened.",
+      "newText": "29 stricter, 16 robust, 8 reopened."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-06"
+      ],
+      "oldText": "### Lenient assumptions still relied on",
+      "newText": "### Lenient defaults still relied on (step-6 decisions; a step-5 entry only for the staff web if OD-12 declines A26)"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-06"
+      ],
+      "oldText": "| BankID ≈20–30 PD | PI; EPM (H15) |",
+      "newText": "| BankID ≈20–30 PD | PI; EPM (H15); AR for the security side (H22) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-22",
+        "M-06"
+      ],
+      "oldText": "| REQ-ASM-009, pilot | No identity check before follow-ups | ≈3 dev PD and a participant step | PI at G4 |",
+      "newText": "| REQ-ASM-009, pilot | No birth-year check in the pilot (T0, T1 only; F-26 covers RCT T2–T4 from rct-1.0) | ≈3 dev PD and a participant step, only if the pilot adds T2–T4 | PI (Q-12(2), G2); AR (Art. 5(1)(f), 32) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-06"
+      ],
+      "oldText": "| 2–3 PD, sub-processor | Deferred |",
+      "newText": "| 2–3 PD, sub-processor | PUA, biträdet (G0 §7); AR decides the lenient reading |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "| JF-17 | Technical storage | Authority hosting ≫3 PD | Regionarkivet (fact 28) |",
+      "newText": "| JF-17 | Technical storage (plan working assumption; no filed practice) | Authority hosting ≫3 PD | Legal opinion (G0 crit. 16; G3), then AR and arkivansvarig; if utlån, regionfullmäktige decision before the first study record at the processor |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-07"
+      ],
+      "oldText": "| SQ-19 | Decliners as coded counts (EPM FAQ, level 2) | Per-person record under Samtycken: archive-strict, conflicts with minimisation and EPM | Arkivansvarig via samråd; PI (H34); before the first prospect (G3) |",
+      "newText": "| SQ-19 | Plan: coded per-person declined-consent record under Samtycken (row A; REQ-CON-002) | Counts only (EPM FAQ, level 2) would be a T13 change to rows 5 and 7 and row A | Arkivansvarig and PI (H34), before the first prospect |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06",
+        "M-08",
+        "S-06",
+        "N-04"
+      ],
+      "oldText": "recurring effort: G2, A26, C18, F11 (robust by owner choice) |",
+      "newText": "recurring effort: MD2, A26, C6, C18, F11 (robust by owner choice); C16 (cost and dependency); B28 (participant text and a new IPS F-row) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "JF-08 b; JF-17 a–d; JF-07 b, c;",
+      "newText": "JF-08 b; JF-17 d; JF-07 b, c;"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-06"
+      ],
+      "oldText": "Q-17(b); C16's form (SQ-05); A4, A16 (10:2a);",
+      "newText": "Q-17(b); A4, A16 (10:2a);"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "M-08",
+        "N-04",
+        "M-17",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-08",
+        "M-20",
+        "C-07",
+        "S-18",
+        "N-21",
+        "C-13",
+        "N-06",
+        "M-04",
+        "M-24",
+        "M-03",
+        "M-15",
+        "M-23",
+        "C-14"
+      ],
+      "oldText": "| JF (153) | 90 closed, 63 open | 72 proposed closed by entry (19 / 41 / 12), 14 step 1, 67 open |\n| Fully closed JFs | 8 | 3 (JF-09, 12, 22); JF-05 needs only VER and approvals |\n| Open by route | Legal 5 | Legal 4; decisions 40; facts 15; conditional 8 |\n| Q rows | 8 / 12 / 21 | 21 decision, 11 fact, 9 proposed closed (2 stricter); 7 partly closed |\n| Huvudman decisions | 15 | 34 |\n| Confirm-facts | 36 | 39 |\n| Entries | — | 119 (62 / 48 / 9 / 0) |",
+      "newText": "| JF (153) | 90 closed, 63 open | 69 proposed closed by entry (17 / 38 / 14), 13 step 1, 71 open |\n| JFs proposed closed in full | 8 | 1 (JF-09), 2 if OD-12 chooses A26 (JF-12); JF-05 needs VER, the approvals and confirmation of F1–F5 and A1 |\n| Open by route | Legal 5 | Legal 7; decisions 43; facts 12; conditional 9 |\n| Q rows | 8 / 12 / 21 | 23 decision, 10 fact, 8 proposed closed (2 stricter); 5 partly closed |\n| Huvudman decisions | 15 | 36 |\n| Confirm-facts | 36 | 39 |\n| Entries | — | 119 (56 / 53 / 10 / 0) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08",
+        "C-06",
+        "S-16"
+      ],
+      "oldText": "≈3 h/yr (C18), ≈0.5–1 PD over 2027–2029 (G2), any extra ändringsansökan (F11; 2 000 kr, ≤35 days) |",
+      "newText": "≈2 h/yr (C6), ≈3 h/yr (C18), ≈0.5–1 PD over 2027–2029 (MD2), any extra ändringsansökan (F11; 2 000 kr; normally decided within 35 days, longer in summer and at Christmas) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-13"
+      ],
+      "oldText": "- An adopted entry's Design names at least one REQ row, and that row cites the entry back. The row must be",
+      "newText": "- Every non-withdrawn, non-superseded entry, proposed included, has the REQ rows and RDRs in its Design and the plan §15 Q rows in its Question cite it back; an adopted entry names at least one REQ row. The row must be"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-25"
+      ],
+      "oldText": "or REQ-DOC-005 (gate snapshot). **Flagged",
+      "newText": "or REQ-DOC-005 (gate snapshot). Each such row then waits for every entry citing it (checkReqDbrGate): D4, D7 and D8 go in the G3 batch, or each process-only entry gets its own planned REQ row per document. **Flagged"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-26",
+        "M-13"
+      ],
+      "oldText": "- Cost states “one-off N PD” and “recurring: negligible” or “N PD per year”; a stricter-reading entry needs “recurring: negligible” and ≤3 PD.",
+      "newText": "- Cost states “one-off N PD” (a single number; write a range as its upper bound, e.g. “one-off 3 PD (2.5–3)”) and “recurring: negligible” or “recurring: N PD per year”; a stricter-reading entry needs “recurring: negligible” and ≤3 PD. When drafted: C18 “one-off 1.25 PD (1–1.25); recurring: 0.4 PD per year”; MD2 “one-off 0.25 PD; recurring: 0.33 PD per year”; A26 “one-off 3 PD (2.5–3); recurring: 0.25 PD per year”; F11 “one-off 0.5 PD; recurring: N PD per year”, with N estimated from ≈5 min per text plus any ändringsansökan; F8 “one-off 1 PD (run 1); recurring: negligible”; A6 “one-off 1 PD (run 1, 0.5–1); recurring: negligible”; B4 its run-1 one-off figure.\n- Change control names an existing CHG-nnnn or starts “n/a (”: before its CHG exists a proposed entry writes “n/a (CHG opened in the design PR; class …)”.\n- Confirmation needed from lists only “authorised representative”, “arkivansvarig”, “registrator”, “PI”, “issuer”, each with an optional parenthesis, separated by “;” (so “issuer; PI”, “authorised representative (of each controller)”).\n- The cells below are drafts; align them with these rules when the entries are drafted."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-10",
+        "M-24",
+        "N-13",
+        "S-04",
+        "C-14",
+        "C-06"
+      ],
+      "oldText": "| 91 | A (33), B (28), C (24), D4, D6, E (2), G2, G8 |\n| PI (ethics-approval scope; Q rows the PI answers) | 51 (+1 conditional, A27) | B (28), F (11), G (8), C1, C3, C17, C19 |\n| ark (Regionarkivet via samråd where plan §13 requires) | 38 | C (24), D (13), E2 |\n| iss+PI (MDR) | 9 | G (8), B28 |",
+      "newText": "| 92 | A (33), B (28), C (24), D4, D6, E (2), F1, MD2, MD8 |\n| PI (ethics-approval scope; Q rows the PI answers) | 52 | A27, B (28), F (12), MD (7), C1, C3, C17, C19 |\n| ark (Regionarkivet via samråd where plan §13 requires) | 39 | C (24), D (13), E1, E2 |\n| iss+PI (MDR) | 8 | MD (7), B28 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-09",
+        "M-04"
+      ],
+      "oldText": "Answers from Klara and the owner are Q-row facts; the entries resting on them (A4, A35, B27) are confirmed by the PUA's AR only.",
+      "newText": "Q-03 and Q-23 name the PUA beside Klara in G0 §7, so the entries resting on them (A4, B27b) need the AR. Q-21 names the owner, Klara and the forskningshuvudman, so its jäv decider is the forskningshuvudman's (H33), and A35 is confirmed by the forskningshuvudman's AR. The method has no rule for answerers who never confirm (owner, Klara); OD-0 can add one."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-24"
+      ],
+      "oldText": "| A2 | Staff data | stricter | Staff data named | Art. 30, DPIA, SOP | REQ-STU-002, REQ-DOC-006 | 0.25/n | Standard | AR | none |\n| A3 |",
+      "newText": "| A3 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16"
+      ],
+      "oldText": "| A4 | JF-02 h; Q-03 | robust |",
+      "newText": "| A4 | JF-02 h | robust |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16",
+        "M-05"
+      ],
+      "oldText": "| A8 | JF-01 c, d, g | robust | Vårdgivare journals its care | RDR-11 | REQ-STU-004, REQ-SAF-009 | 0/n | RDR-11 edit | AR | none |\n| A9 | JF-23 b acute, d | stricter | Acute ground table | Handbook | REQ-SAF-009, REQ-SAF-005 | 0/n | n/a | AR | none |",
+      "newText": "| A8 | JF-01 g | robust | Vårdgivare journals its care | RDR-11 | REQ-STU-004, REQ-SAF-009 | 0/n | RDR-11 edit | AR | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "| Table | REQ-DOC-004 | 0.5–1/n |",
+      "newText": "| Table | REQ-DOC-004 | 0.5–1/n (yearly 3:19 follow-up and SMS-outage exercise: hours a year to be stated and tested against OD-0) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-15"
+      ],
+      "oldText": "| A25 | LEK | stricter | LEK retention assumed | DPIA line | REQ-DOC-006 | 0.1/n | n/a | AR | none |",
+      "newText": "| A25 | LEK | robust | LEK retention assumed (holds whatever 46elks answers to letter A question 8); RDR-21 pt 8 G3 evidence becomes “46elks LEK status confirmed, or the DPIA records assumed LEK retention” (a plan change for the owner) | DPIA line (input to the controller's DPIA) | REQ-DOC-006 | 0.1/n | n/a | AR | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-10"
+      ],
+      "oldText": "| Normal; T9 | AR (PI if in G2 pack) | none |",
+      "newText": "| Normal; T9 | AR; PI | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-09"
+      ],
+      "oldText": "| A35 | JF-08 e; Q-21 | stricter | Jäv | Roles paragraph | REQ-DOC-006 | 0.25/n | n/a | AR | none |",
+      "newText": "| A35 | JF-08 e (jäv reading; revisit if Q-21) | stricter | Tied persons declare and take no huvudman decision on Klara | Roles-instrument paragraph; the decider is named by the forskningshuvudman (H33) | REQ-DOC-006 | 0.25/n | n/a | AR (of the forskningshuvudman) | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08",
+        "M-04"
+      ],
+      "oldText": "| A36 | REQ-GOV-008 | stricter | Staging synthetic | SIMs, aliases | REQ-GOV-008 | 1.5/n | Kritisk | AR | none |",
+      "newText": "| A36 | REQ-GOV-008 | stricter | Staging synthetic | SIMs, aliases | REQ-GOV-008 | 1.5/n (if the test SIMs carry a subscription fee: recurring fee, robust under OD-12) | Kritisk | AR | none |\n| B27a | JF-09 d | stricter | Processor runbook 1 h / 8 h / 1-h outage | Runbook | REQ-OPS-008, REQ-OPS-014 | 0.35–0.45/n | Standard | AR | none |\n| B27b | Q-27(b); Q-23 response level | robust (contract) | Annex and operator-agreement incident clauses | Annex | REQ-DOC-006 | 0.1/n | Contract | AR (H32) | DPA signature |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-20"
+      ],
+      "oldText": "| B1 | REQ-CON-001 | practice | 15–17 text | WP19-T07 | REQ-CON-001 | 0/n | Kritisk-Studie | PI; AR | none |",
+      "newText": "| B1 | REQ-CON-001 | practice | 15–17 text | WP19-T07 | REQ-CON-001 | 0/n | Kritisk-Studie | PI; AR | G2 submission |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16",
+        "N-20",
+        "M-23"
+      ],
+      "oldText": "| B5 | JF-04 a–g | robust | “kan vara skyldiga”; coded row | Youth text | REQ-CON-001, REQ-SAF-009 | 0/n | T9 | PI; AR | first orosanmälan |\n| B6 | JF-04 d, h | stricter | Personal duty | SOP | REQ-SAF-009 | 0.1/n | Kritisk-Studie | AR; PI | none |",
+      "newText": "| B5 | JF-04 g | robust | “kan vara skyldiga”; coded row | Youth text | REQ-CON-001, REQ-SAF-009 | 0/n | T9 | PI; AR | G2 submission (text); first orosanmälan (coded row) |\n| B6a | JF-04 d (personal duty) | practice | Personal duty (Socialstyrelsen handbook p.26, level 2, on file; strength to be recorded) | SOP | REQ-SAF-009 | 0/n | Kritisk-Studie | AR; PI | none |\n| B6b | JF-04 d (no third party told); JF-04 h voluntary part | stricter | No third party told; no voluntary report from research data | SOP | REQ-SAF-009 | 0.1/n | Kritisk-Studie | AR; PI | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-17"
+      ],
+      "oldText": "| B11 | JF-03 e | stricter | FHV advice only |",
+      "newText": "| B11 | JF-03 e | stricter | Participant only advised to contact FHV; nothing sent to FHV |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "N-20"
+      ],
+      "oldText": "| Normal; T9 | PI; AR | first pilot consent |",
+      "newText": "| Normal; T9 | PI; AR | G2 submission |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16"
+      ],
+      "oldText": "| B24 | JF-23; Q-41 | robust |",
+      "newText": "| B24 | JF-23 (design support; closes no sub-question; revisit if Q-41) | robust |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-04",
+        "N-04",
+        "M-22",
+        "C-21"
+      ],
+      "oldText": "| B27 | JF-09 d; Q-23 | stricter | 1 h / 8 h runbook | Runbook | REQ-OPS-008, REQ-OPS-014 | 0.35–0.45/n | Standard | AR (DPA figure H32); PI (Art. 34 SMS) | none |\n| B28 | JF-06 d | stricter | restrict_processing | Scope; tests | REQ-WDR-001, REQ-WDR-008, REQ-DAT-001 | 1–1.5/n | Kritisk; T3 (tier-B pause, F-20); RDR-15 pt 2 | AR; iss+PI | none |",
+      "newText": "| B28 | JF-06 d | robust (OD-12) | restrict_processing | Scope; tests; Art. 18(3) notice text | REQ-WDR-001, REQ-WDR-008, REQ-DAT-001 | 1–1.5/n | Kritisk; new IPS F-row superseding F-20 (restriction and export exclusion), written by a human under T19 and approved by the issuer with the PI before build; Art. 18(3) notice text by the PI through EPM (Normal before G2, Kritisk-Studie from G2); RDR-15 pt 2 | AR; iss+PI; PI (text) | G2 submission |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-04"
+      ],
+      "oldText": "| B29 | JF-06 c, f, g | robust | Run-1 designs recorded | None | REQ-ENR-003, REQ-WDR-001 | 0.1/n | n/a | AR; PI | none |",
+      "newText": "| B29 | JF-06 c, f, g | robust | Run-1 designs recorded | None | REQ-ENR-003, REQ-WDR-001 | 0.1/n | n/a | AR; PI | none |\n\nB10 is withdrawn: it is not an entry. The label names H29's recommended default (only a statutory duty or nödrätt, minimum data, one code list), built in dev and CI only until the AR and PI decide. B27 is split into B27a and B27b (group A); the Art. 34 route is H36."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-12"
+      ],
+      "oldText": "| C5 | R13 | robust |",
+      "newText": "| C5 | Egenvård R13 ctrl 1; RDR-21 pt 8 (R36) | robust |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "| C6 | REQ-AUD-003 | stricter | HSLF-FS staff side | REQ-AUD-003, REQ-OPS-009 | 1.0/n |",
+      "newText": "| C6 | REQ-AUD-003 | robust (OD-12) | HSLF-FS staff side (works under either JF-01 answer) | REQ-AUD-003, REQ-OPS-009 | 1.0/≈2 h per year |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| REQ-SAF-005, REQ-DAT-001 | 0/n | RDR-18 pt 11 row 18 |",
+      "newText": "| REQ-SAF-005, REQ-DAT-001 | 0/n | T13 if the restricted export enters the archive package (archive check); RDR-18 pt 11 row 18 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| 0.1/n | Kritisk; RDR-18 pt 11 row 27, row 21 | AR; ark | G7 record |",
+      "newText": "| 0.1/n | Kritisk; T13 with the archive check; RDR-18 pt 11 row 27, row 21 | AR; ark | G7 record |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| C9 | Row H | stricter | Row H keeps backups | REQ-DAT-015 | 0/n | RDR-18 pt 11 row 27 |",
+      "newText": "| C9 | Row H | stricter | Row H keeps backups | REQ-DAT-015 | 0/n | T13 with the archive check; RDR-18 pt 11 row 27 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| 0.25/n | RDR-18 pt 11 row 26, row 21 | ark; AR | G7 |",
+      "newText": "| 0.25/n | T13 with the archive check; RDR-18 pt 11 row 26, row 21 | ark; AR | G7 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "| Row B during conduct | REQ-DAT-007, REQ-DAT-015 | 0.25/n |",
+      "newText": "| Row B during conduct | REQ-DAT-007, REQ-DAT-015 | 0.25/n (quarterly two-person row-B runs: hours a year to be stated and tested against OD-0) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16"
+      ],
+      "oldText": "| C16 | JF-21 a; Q-17(d) | robust (OD-12) |",
+      "newText": "| C16 | JF-21 a (revisit if Q-17(d)) | robust (OD-12) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16"
+      ],
+      "oldText": "| A6 | Q-36; JF-07 g | robust |",
+      "newText": "| A6 | JF-07 g (revisit if Q-36) | robust |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| REQ-OPS-002 | 0/n | Kritisk; RDR-18 pt 11 row 27 | AR; ark | first locked backup |",
+      "newText": "| REQ-OPS-002 | 0/n | Kritisk; T13 (storage method) with the archive check; RDR-18 pt 11 row 27 | AR; ark | first locked backup |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| Real-data drill | REQ-OPS-002, REQ-OPS-011 | 0.5/n | Kritisk; RDR-18 pt 11 row 27 |",
+      "newText": "| Real-data drill | REQ-OPS-002, REQ-OPS-011 | 0.5/n | Kritisk; archive check; RDR-18 pt 11 row 27 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-12"
+      ],
+      "oldText": "| REQ-INT-001, REQ-DAT-008 | 0.25/n | RDR-18 pt 11 row 3 | ark | G7 |",
+      "newText": "| REQ-INT-001, REQ-DAT-008 | 0.25/n | T13 (archive format) with the archive check; RDR-18 pt 11 row 3 | ark | G7 |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-02"
+      ],
+      "oldText": "| D4 | RDR-18 pt 12; Q-37; JF-22 b | stricter |",
+      "newText": "| D4 | RDR-18 pt 12; Q-37 | stricter |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-25"
+      ],
+      "oldText": "| D11 | BG §5 | stricter | Fallback | REQ-DOC-006 |",
+      "newText": "| D11 | BG §5 | stricter | Fallback | REQ-DOC-006 (weak) |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-11",
+        "C-25"
+      ],
+      "oldText": "| D12 | Trigger | stricter | Any named Region huvudman | REQ-DOC-006 | 0.5/n | OD-2 adoption; RDR-18 pt 11 row 28 (flag) | ark; Regionarkivet (written answer) | first production record |",
+      "newText": "| D12 | Trigger | stricter | Any named Region huvudman; evidence: Regionarkivet's written answer (fact 26), when received | REQ-DOC-006 (weak) | 0.5/n | OD-2 adoption; RDR-18 pt 11 row 28 (flag) | ark | first production record |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-16",
+        "N-13"
+      ],
+      "oldText": "| E1 | JF-18 f; Q-38 | robust | Ledgers carry OSL 5:2 fields; neutral extract | REQ-DAT-014 | 0.15/n | Normal | reg; AR | none |",
+      "newText": "| E1 | JF-18 f | robust | Ledgers carry OSL 5:2 fields; neutral extract | REQ-DAT-014 | 0.15/n | Normal; plan §13 archive check (records-handling routine; RS 2019-0549 §2.6); RDR-18 pt 11 row 28 (flag: no type row for the register) | reg; AR; ark | none |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-14",
+        "M-14",
+        "M-17",
+        "S-04",
+        "M-03",
+        "C-06"
+      ],
+      "oldText": "### F. PI (11)\n\n| Entry | ID | Basis | Title | REQ | Cost | Change control | Confirm |\n|---|---|---|---|---|---|---|---|\n| F1 | Q-09; JF-05 c, e | practice | No guardian path | REQ-CON-008 | 0/n | Normal | PI |\n| F2 | JF-05 b | stricter | 2027 18 § | REQ-GOV-003 | 0/n | Normal | PI |\n| F3 | JF-05 d | practice | Teach-back | REQ-CON-008, REQ-STU-002 | 0/n | Kritisk | PI |\n| F4 | JF-05 i; JF-04 e | practice | No action at 18 | REQ-CON-009 | 0/n | none | PI |\n| F5 | JF-05 h | stricter | Lapse gate | REQ-GOV-001, REQ-GOV-003 | 0.25/n | Normal | PI |\n| F6 | REQ-CON-002 | practice | Fixed scopes | REQ-CON-002 | 0/n | Kritisk-Studie | PI |\n| F7 | Re-information | robust | Re-consent only if EPM requires | REQ-CON-001 | 0/n | Kritisk-Studie | PI |\n| F8 | Q-29 | stricter | Frozen phrase bank | REQ-FBK-002, REQ-INT-001 | run 1/n | Kritisk-Studie; T7 | PI |\n| F9 | JF-13 a, b | stricter | Afa told of departures | REQ-GOV-012 | 0.25/n | none | PI |\n| F10 | RDR-22 pt 6 | stricter | AI-development sentence | REQ-DOC-008, REQ-GOV-010 | 0.1/n | n/a | PI |\n| F11 | Formalia | robust (OD-12) | Narrow formalia | REQ-GOV-001, REQ-GOV-005 | 0.5/≈5 min per text plus any ändringsansökan | Kritisk (schema) | PI |\n\n### G. IPS issuer with the PI (8)\n\n| Entry | ID | Basis | Title | REQ | Cost | Change control | Confirm |\n|---|---|---|---|---|---|---|---|\n| G1 | MK-26 | stricter | Categories line | REQ-GOV-007 | 0.05/n | Normal | iss+PI |\n| G2 | RDR-01 item 4 | robust (OD-12) | Claims check on project texts | REQ-GOV-007, REQ-MDR-005 | 0.25/≈0.5–1 PD over 2027–2029 | Normal | iss+PI; AR; PI |\n| G3 | IPS §5 | stricter | Line per F-row | REQ-GOV-009 | 0.1/n | IPS bump | PI; iss+PI |\n| G4 | F-16 | stricter (conditional on ISI-only cut-offs) | No computed sum | REQ-ELG-002, REQ-DEV-004 | 0/n | T19 (human edit) | PI (H6); iss+PI |\n| G5 | Q-30 wording | robust | Fixed keyword list | REQ-GOV-009, REQ-WDR-002 | 0/n | T19 | iss+PI; PI |\n| G6 | JF-01 memo | robust | Memo under either answer | REQ-GOV-007 | 0/n | Normal | iss+PI |\n| G7 | RDR-10 pt 1 | robust | Checklist at slots | REQ-SAF-001, REQ-SAF-004 | 0/n | IPS edits | PI; iss+PI |\n| G8 | F-14 | robust | Optional interest form wording | REQ-ENR-002, REQ-GOV-009 | 0/n | Before IPS v1.0 | iss+PI; AR |",
+      "newText": "### F. PI (12)\n\n| Entry | ID | Basis | Title | REQ | Cost | Change control | Confirm | PoNR |\n|---|---|---|---|---|---|---|---|---|\n| F1 | Q-09; JF-05 c, e | practice | No guardian path | REQ-CON-008 | 0/n | Normal | PI; AR (OSL 12 kap. 3 § limb of JF-05 c) | none |\n| F2 | JF-05 b | stricter | 2027 18 § | REQ-GOV-003 | 0/n | Normal | PI | none |\n| F3 | JF-05 d | practice | Teach-back | REQ-CON-008, REQ-STU-002 | 0/n | Kritisk | PI | none |\n| F4 | JF-05 i | practice | No action at 18 | REQ-CON-009 | 0/n | n/a (no build change) | PI | none |\n| F5 | JF-05 h | stricter | Lapse gate | REQ-GOV-001, REQ-GOV-003 | 0.25/n | Normal | PI | none |\n| F6 | REQ-CON-002 | practice | Fixed scopes | REQ-CON-002 | 0/n | Kritisk-Studie | PI | none |\n| F7 | Re-information | robust | Re-consent only if EPM requires | REQ-CON-001 | 0/n | Kritisk-Studie | PI | none |\n| F8 | Q-29 | stricter | Frozen phrase bank | REQ-FBK-002, REQ-INT-001 | run 1/n | Kritisk-Studie; T7 | PI | none |\n| F9 | JF-13 b | stricter | Afa told of every departure | REQ-GOV-012 | 0.25/n | none | PI | sending letter E (January; cannot be recalled) |\n| F10 | RDR-22 pt 6 | stricter | AI-development sentence | REQ-DOC-008, REQ-GOV-010 | 0.1/n | n/a | PI | letter E if it carries the AI sentence, else G2 submission (v1.0 hash) |\n| F11 | Formalia | robust (OD-12) | Narrow formalia | REQ-GOV-001, REQ-GOV-005 | 0.5/≈5 min per text plus any ändringsansökan | Kritisk (schema) | PI | none |\n| F12 | JF-13 a | robust | Afa notified of the new system whatever the terms say | REQ-GOV-012 | 0/n (in F9's letter E) | none | PI | sending letter E (January) |\n\n### MD. IPS issuer with the PI (7)\n\n| Entry | ID | Basis | Title | REQ | Cost | Change control | Confirm | PoNR |\n|---|---|---|---|---|---|---|---|---|\n| MD1 | MK-26 | stricter | Categories line | REQ-GOV-007 | 0.05/n | Normal | iss+PI | none |\n| MD2 | RDR-01 item 4 | robust (OD-12) | Claims check on project texts | REQ-GOV-007, REQ-MDR-005 | 0.25/≈0.5–1 PD over 2027–2029 | Normal | iss+PI; AR; PI | none |\n| MD3 | IPS §5 | stricter | Line per F-row | REQ-GOV-009 | 0.1/n | IPS bump | PI; iss+PI | none |\n| MD5 | Q-30 wording | robust | Fixed keyword list | REQ-GOV-009, REQ-WDR-002 | 0/n | T19 | iss+PI; PI | none |\n| MD6 | JF-01 memo | robust | Memo under either answer | REQ-GOV-007 | 0/n | Normal | iss+PI | memo signature at G2 (after JF-01) |\n| MD7 | RDR-10 pt 1 | robust | Checklist at slots | REQ-SAF-001, REQ-SAF-004 | 0/n | IPS edits | PI; iss+PI | none |\n| MD8 | F-14 | robust | Optional interest form wording | REQ-ENR-002, REQ-GOV-009 | 0/n | Before IPS v1.0 | iss+PI; AR | none |\n\nMD4 (formerly G4, F-16) is withdrawn as an entry: “F-16 not built” is H6's recommended default, decided by the PI, with the IPS F-16 edit by the issuer with the PI under T19."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-02",
+        "S-01",
+        "S-03",
+        "S-04",
+        "S-08",
+        "M-17",
+        "C-10"
+      ],
+      "oldText": "1. **JF legal opinions.** The AR decides at G0 (H27): order only the JF-01 core. Each other sub-question leaves the order when its entry is confirmed, or at step 1 when its source is VER-signed or the approval issues: JF-02 a, b, (ii), d; JF-03 a; JF-04 a, c (with fact 17); JF-05 a, g, j, k; JF-06 i; JF-07 d; JF-14 d. Every run-1 closure now has a named entry (19) or a step-1 basis (10); none is left without one.",
+      "newText": "1. **JF legal opinions.** The AR decides at G0 (H27): order only the JF-01 core and JF-17 a–c. G0 criteria 3 and 16 as written accept one exception to ordering: a sub-question closed by a confirmed entry. No entry that closes a criteria-3/16 sub-question is in the G0 batch. H27 therefore needs a plan change, proposed in the baseline change set (§j 3): an amendment of plan §6 G0 row, G0 pack criteria 3 and 16 and JF list §5 under which the authorised representative may record, per sub-question in the svarsregister and dated, a decision not to order it. The reason given is the proposed entry, the H row or fact the sub-question is routed to, or its step-1 source (JF-02 a, b, (ii), d; JF-04 a, c with fact 17; JF-04 e; JF-05 a, g, j, k; JF-06 i; JF-14 d). A step-1 source settles the design question (method §3) but does not by itself take a sub-question off the G0 order; without the amendment these sub-questions are still ordered. JF-15 d and e (B8, A33), needed at G0 (FH-04), are recorded the same way. Of run 1's 90 closures, 53 now rest on a named entry (17 on their run-1 basis, 28 stricter, 8 robust), 9 on step 1, and 28 are reopened to a named role; none keeps a closure without a basis."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-13",
+        "N-06"
+      ],
+      "oldText": "Q-28 (PI; owner drafts); Q-34 (PI, statistician); Q-15 (PI, PUA); Q-25 (PI); Q-39 (PUA, deferred). Partly closed: Q-12, Q-14, Q-17 (c), Q-21, Q-23, Q-27, Q-37 (§b).",
+      "newText": "Q-28 (PI; owner drafts); Q-15 (PI, PUA); Q-25 (PI); Q-39 (PUA, deferred). Partly closed: Q-17 (c), Q-21, Q-23, Q-27, Q-37 (§b). Q-12 and Q-34 are decisions of the PI and the statistician (§b)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06",
+        "M-03",
+        "M-05",
+        "C-04",
+        "M-11"
+      ],
+      "oldText": "## Completeness check\n\n",
+      "newText": "## Completeness check\n\nThis table records the gap fill as made. Some counts and labels it names (for example 21/11/9, 91/51/38/9/3, B27, the G-labels of the MDR entries) were changed later by the review; see “Review corrections (2026-12-10)”.\n\n"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-11"
+      ],
+      "oldText": "D12: ark and Regionarkivet; D13: ark (KI).",
+      "newText": "D12: ark (Regionarkivet's answer as evidence); D13: ark (KI)."
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-03",
+        "C-06"
+      ],
+      "oldText": "| 6 | G4 vs F01 PSS-10 caveat | F01 REQ-ELG-002; CLAUDE.md (bare sum allowed) | G4 conditional; Q-07 sum part open (H6); §i 33; sheet 6 caveat |",
+      "newText": "| 6 | Entry G4 (later MD4) vs F01 PSS-10 caveat | F01 REQ-ELG-002; CLAUDE.md (bare sum allowed) | Entry conditional (the review withdrew it: “F-16 not built” is H6's default); Q-07 sum part open (H6); §i 33; sheet 6 caveat |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-11"
+      ],
+      "oldText": "LOU check unnecessary once no location is imposed",
+      "newText": "A LOU check is needed only if the authority pays for the backup service directly or through Klara (A32); the origin condition (SE or EU headquarters, no non-EU parent) then goes into that check"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-05",
+        "C-04"
+      ],
+      "oldText": "| Acute table stays (A9); non-acute case is H29 with B10 default; JF-03 b open |",
+      "newText": "| Acute table is H3's default; non-acute case is H29 with its recommended default; JF-03 b open |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-06",
+        "C-18"
+      ],
+      "oldText": "cost 1 PD against the plan (3 against run 1); §i 6 concedes criterion 1 |",
+      "newText": "cost 1 PD against the plan (2–3 against run 1); §i 6: criterion 1 holds; robust on cost |"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-06"
+      ],
+      "oldText": "G2, A26, C18, F11 robust by owner choice (OD-12). G3 kept:",
+      "newText": "MD2, A26, C18, F11 robust by owner choice (OD-12). MD3 kept:"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "S-02"
+      ],
+      "oldText": "A15 JF-09 b; D4 JF-22 b; B8 JF-22 c;",
+      "newText": "A15 JF-09 b; B8 JF-22 c;"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "C-03"
+      ],
+      "oldText": "≈79 carry a residual",
+      "newText": "92 carry a residual"
+    },
+    {
+      "file": "report.md",
+      "findingIds": [
+        "M-01",
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-07",
+        "M-08",
+        "M-09",
+        "M-10",
+        "M-11",
+        "M-12",
+        "M-13",
+        "M-14",
+        "M-15",
+        "M-16",
+        "M-17",
+        "M-18",
+        "M-19",
+        "M-20",
+        "M-21",
+        "M-22",
+        "M-23",
+        "M-24",
+        "M-25",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07",
+        "C-09",
+        "C-10",
+        "C-11",
+        "C-12",
+        "C-13",
+        "C-14",
+        "C-15",
+        "C-17",
+        "C-18",
+        "C-19",
+        "C-20",
+        "C-21",
+        "C-22",
+        "C-23",
+        "C-24",
+        "C-25",
+        "C-26",
+        "S-01",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-05",
+        "S-06",
+        "S-07",
+        "S-08",
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-14",
+        "S-15",
+        "S-16",
+        "S-18",
+        "N-01",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-10",
+        "N-11",
+        "N-12",
+        "N-13",
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-18",
+        "N-19",
+        "N-20",
+        "N-21",
+        "N-22",
+        "N-23",
+        "N-24",
+        "N-25",
+        "N-26",
+        "N-27"
+      ],
+      "oldText": "| 29 | Verification log count | 11 logs | 146 rows, 73 changed; row 12 an error correction outside the count |",
+      "newText": "| 29 | Verification log count | 11 logs | 146 rows, 73 changed; row 12 an error correction outside the count |\n\n## Review corrections (2026-12-10)\n\nAn adversarial review of the final documents raised findings. The verified ones are applied in this report, in frågor-till-PI.md and in one README line. The field-table parts of C-02, C-16, S-04, S-13 and S-17 were applied to `fields-strict/` separately (merged-tables.json, “reviewCorrections”). Nothing here is a VER, an approval, a gate record, a register entry or a decision.\n\n**Counts now.** Entries 119: 56 stricter, 53 robust, 10 practice, 0 practice-lenient (was 62/48/9). Roles: AR 92, PI 52, arkivansvarig 39, IPS issuer with the PI 8, registrator 3. JF: 69 proposed closed by an entry (17/38/14), 13 at step 1, 71 open (legal 7, decisions 43, facts 12, conditional 9). Q rows: 23 decisions, 10 facts, 8 proposed closed, 5 partly closed. Huvudman decisions 36; owner decisions 12. Run-1 closures: 17 kept, 28 stricter, 8 robust, 9 step 1, 28 reopened. Lenient reversals: 29 stricter, 16 robust, 8 reopened. Item rows: robust-design 60, defer 42; 92 rows carry a residual question (C-01, C-03).\n\n**Entries withdrawn, split or re-based.**\n- M-03: the entry for F-16 (formerly G4; MD4 is left unused) is withdrawn. It failed criteria 2 and 3 and is a T19 matter; “F-16 not built” is H6's default. N-05: H6 and sheet 6 now define the second check (an independent hand sum; nothing recorded). N-05's proposal to keep the entry as a robust design is superseded.\n- M-05: A9 is withdrawn, because the legal basis is reserved (method §5); its ground table is H3's default, and JF-23 d is open.\n- M-24: A2 is withdrawn, because purpose and Art. 30/DPIA content are reserved; it becomes the new decision H35.\n- M-04, N-15: B27 is split into B27a (processor runbook, stricter) and B27b (annex clauses, robust, DPA signature). The Art. 34 route is the new decision H36: one clinician click per participant, never batched.\n- M-08: OD-0 now defines negligible recurring effort. C6 (≈2 h a year) becomes robust under OD-12; A14, A36 and C12 are flagged for the hours or fee test.\n- N-04: B28 becomes robust under OD-12, because it adds participant text and a new IPS F-row (T19; issuer with the PI).\n- M-15: A25 becomes robust, because it rests partly on a fact and holds either way.\n- M-23: B6 is split into B6a (practice, handbook p.26, strength to be recorded) and B6b (stricter).\n- C-14: F9 is split; the new robust entry F12 closes JF-13 a.\n- M-09: A35 is narrowed to the jäv reading; the decider is the forskningshuvudman's (H33).\n- M-10: A27 needs the PI (Q-15).\n- M-11: D12 is confirmed by the arkivansvarig; Regionarkivet's answer is evidence; OD-2 is reworded.\n- N-13: E1 gets the archive check and the arkivansvarig.\n- M-12: T13 and the archive check are named for C7, C8, C9, C11, D3, A16 and A19.\n- M-16, S-02, M-17: entry IDs are narrowed to the questions they close (A4, A6, A8, B5, B24, C16, E1; D4 loses JF-22 b; F4 loses JF-04 e, which the statute settles at step 1).\n- C-12: C5's ID is corrected.\n- N-17: B11's wording is corrected.\n- C-25: D11 and D12 are marked weak fits.\n\n**Routes.**\n- M-02, S-01: H27 needs an amendment of the plan G0 row, G0 criteria 3 and 16 and JF list §5. A step-1 source does not by itself take a sub-question off the order, and the saving in §f row 1 is conditional.\n- S-02: JF-22 b needs a regionfullmäktige decision if the huvudman changes. It is conditional, not closed.\n- S-03: JF-17 a–c (utlån) is a legal characterisation, ordered under G0 criterion 16. Fact 28 is Regionarkivet's view as context, and sheet 47 no longer recommends “ja”.\n- S-04: JF-03 a's 16–17 limb is open for the AR (OSL 12:3 with FB 6:11), and F1 adds the AR.\n- S-08: JF-07 d is open beyond its format limb.\n- S-05: OSL 25:12–13 do not lift research secrecy (24:8); H29, §i 35 and sheet 25 are reworded.\n- S-06, C-18: C16's consent-time rendering is decided in writing by the arkivansvarig and the AR before the first production consent. Silence never selects export-time rendering. C16 costs 2–3 PD against run 1.\n- S-07: SQ-19 is restated as filed. Coded counts only would be a T13 change to REQ-CON-002 and row A.\n- C-09: fact 33 no longer lists the conflicts JF-19 e and JF-20 d, e.\n- C-13, N-06: Q-12 and Q-34 are decisions of the PI and the statistician; Q-34's T1-lock default departs from the plan.\n- C-15: JF-01 f's journalhandling limb is named in the legal core.\n- C-20, M-21, N-18: answerers follow G0 §7 (Q-02 by Region Stockholm/SLSO and KI; Q-12 and Q-34 with the statistician; the owner and Klara Q rows listed).\n- M-20, C-07, S-18, N-21: no JF row is shown as “Closed”. JF-12 depends on OD-12, JF-22 is no longer fully closed, and JF-05 needs its entries confirmed.\n- N-01: reminder option B replaces RDR-09 and F-13 and needs a new IPS row (issuer with the PI).\n\n**Schedule and register formalities.**\n- M-01, C-11, N-20, M-25: each entry now sits in a batch before its point of no return. At G2: B1, B5, B12, B24, B28. Before the DPA signature: A3, A15, A33, B27b, C13. At G3: B4, D1, D4, D7, D8, D10, C10, C12. B13 and B20 go with H14. The G4 batch is named, and D3 comes before archive delivery. F10 and F12 travel with F9 in letter E (G0).\n- M-14: groups F and MD have a PoNR column.\n- M-07, S-09: fact 12 lists every step-1 and gate-relied source, including FL 16 §, KL 6:28, lag 2019:504 and patientskadelagen, which are not on file; A35 and F9 wait for them.\n- M-13, C-26: the guard's rules on back-citation, change control, role names and cost form are stated.\n- C-23: OD-5 and OD-8 are placed in §j.\n- N-03: cut 61 is a T12 matter and needs the new owner decision OD-13.\n\n**Labels and wording.**\n- C-04: B10 is named as H29's default, not an entry.\n- C-05: run-1 assumptions are renumbered RA1–RA47.\n- C-06: the MDR entries are renamed MD1–MD8, so G0–G7 always mean gates.\n- C-10: the run-1 closure arithmetic is restated.\n- C-19: the Q-12 anchor is due by 2027-10-01.\n- C-24: R55–R57 are named.\n- S-10: Afa's role depends on the content of the grant conditions.\n- S-11: the backup-origin wording is aligned.\n- S-14: MCFFS 2026:11 4 kap. 3 § is named.\n- S-16: EPM's 35 days is a normal time, not a ceiling.\n- N-16: the AI sentence concerns development only.\n- N-07, N-08, N-14: the H9, H12 and H14 defaults are stated in full.\n\n**Question sheet.**\n- M-06, N-09, M-18, C-22, N-26: the last section holds decisions, not lenient-practice entries, and the sheet says which entries it shows and where the rest are.\n- M-19: silence no longer stands as a yes (question 45).\n- M-22, C-21: the confirmers match §l.\n- C-17: the effort is 25–31 person-days, not developer days.\n- N-10: the new question 15 a covers the missing address.\n- N-11, N-12, N-19, N-22, N-23, N-24, N-25, N-27, S-15: these questions are made answerable and accurate.\n\n**Not applied here.**\n- Field-table parts outside these three files: S-02 (F03 JF-22 b), S-07 (F01 decliner row), N-03 (F07 token-open row) and C-18 (F01 effortPD).\n- M-08's hour and fee figures for A14, A36 and C12 need facts not on file."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-11"
+      ],
+      "oldText": "**Så används bladet.** Varje fråga har ett rekommenderat svar, formulerat så att **ja** stänger den. Svara annars med en mening.",
+      "newText": "**Så används bladet.** Beslutsfrågor har ett rekommenderat svar, formulerat så att **ja** stänger dem. Faktafrågor och frågor som bara den tillfrågade kan bedöma (5, 19, 21 b, 22 första ledet, 24, 27 första och tredje ledet, 31, 32 tredje ledet, 33, 44, 46, 52) besvaras med uppgiften. Svara annars med en mening."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-18",
+        "N-09",
+        "C-22",
+        "N-26"
+      ],
+      "oldText": "**Registret för designunderlag.** Varje ”ja” till ett antagande och varje post i de tre sista avsnitten blir en post i `docs/regulatory/design-basis-register.md`.",
+      "newText": "**Registret för designunderlag.** Om ägaren antar metoden (OD-0) förs alla förslag i report.md §l in i `docs/regulatory/design-basis-register.md` som föreslagna poster. Bladet visar de strängare tolkningarna och ett urval av de robusta utformningarna; övriga poster (praxis och robusta utformningar) står i report.md §l och bekräftas samlat vid respektive grind. Svaren på frågorna och på de mildare tolkningarna i sista avsnittet är beslut eller fakta och förs in i planens Q-rader eller JF-listan; de blir poster bara där report.md §l har en post för dem (och Digg kap. 6, se sista avsnittet)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-25"
+      ],
+      "oldText": "arkivansvarig för arkiv;",
+      "newText": "arkivansvarig för arkiv, och Regionarkivet genom samråd där planens §13 kräver det;"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "C-20"
+      ],
+      "oldText": "Klaras och ägarens svar på Q-03, Q-21 och Q-23 är fakta",
+      "newText": "Klaras och ägarens svar på Q-03, Q-04, Q-21, Q-22, Q-23, Q-24 och Q-26 är fakta"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-10",
+        "M-21",
+        "N-18"
+      ],
+      "oldText": "Afa är inte personuppgiftsansvarig när anslagsvillkoren finns i akten. *Rek: ja; en personuppgiftsansvarig, en rekryterande huvudman, arkivklausul i januari.*",
+      "newText": "Afa är inte personuppgiftsansvarig om anslagsvillkoren, när de finns i akten (J-12), inte ger Afa inflytande över ändamål och medel. Svarar: Region Stockholm/SLSO och KI (G0 §7); du förbereder. *Rek: ja (du för frågan vidare; Region Stockholm/SLSO och KI beslutar genom sin gemensamma rutin): en personuppgiftsansvarig, en rekryterande huvudman, arkivklausul i januari.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "C-17"
+      ],
+      "oldText": "cirka 25–31 utvecklardagar,",
+      "newText": "cirka 25–31 persondagar (utveckling, dokumentation, arkiv och drift),"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-05"
+      ],
+      "oldText": "och en andra delegerad person kontrollerar fall nära gränsen.",
+      "newText": "och en andra delegerad person summerar självständigt från samma rådata i systemet innan beslutet registreras; varken summan, avståndet till gränsvärdet eller att en andra kontroll gjorts registreras i eller utanför systemet, bara beslutet per kriterium med dess orsakskod."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-07"
+      ],
+      "oldText": "9. **Avsluta (Q-30):** Ingen STOPP- eller PAUS-rad i varje sms; STOPP fungerar alltid. *Rek: ja (alternativ: STOPP och PAUS i samma sms-del).*",
+      "newText": "9. **Avsluta och pausa (Q-30):** Planens förslag i dag är en rad i varje program-sms med STOPP och PAUS. Förslaget här: ingen sådan rad och inget PAUS-ord; STOPP fungerar alltid; deltagaren pausar på självbetjäningssidan eller genom personalen. *Rek: ja (alternativ: STOPP och PAUS i samma sms-del).*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-01"
+      ],
+      "oldText": "10. **Påminnelser (RDR-09):** Två påminnelser till alla i båda armarna (alternativ B). *Rek: B; den behöriga företrädaren beslutar då om uppgiftsminimering (fråga 37).*",
+      "newText": "10. **Påminnelser (RDR-09):** Planen säger i dag: inga automatiska påminnelser. Koordinatorn bekräftar högst två nya utskick per mättillfälle, bara till dem som inte svarat (alternativ A). Alternativ B: två schemalagda påminnelser per mättillfälle till alla i båda armarna, oavsett svar. B ersätter planens beslut och kräver en reviderad RDR-09 och en ny rad i avsiktsförklaringen, som utfärdaren och du godkänner i IPS v1.0. *Rek: B, om utfärdaren tillsammans med dig godtar den nya raden; den behöriga företrädaren beslutar då om uppgiftsminimering (fråga 37).*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-11"
+      ],
+      "oldText": "11. **Annonser (Q-16):** Körs betalda annonser, och med vilka pengar? *Rek: ja, bara 18–25 år; beslut senast 2027-11-01.*",
+      "newText": "11. **Annonser (Q-16):** Körs betalda annonser, och med vilka pengar? (uppgift) Om de körs: bara till 18–25 år? *Rek: ja; beslut senast 2027-11-01.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-08",
+        "N-10"
+      ],
+      "oldText": "15. **Anteckning efter säkerhetssamtal (RDR-11):** Arbetsgivarens journal, annars en säkerhetsakt utanför systemet. *Rek: ja; före G3.*",
+      "newText": "15. **Anteckning efter säkerhetssamtal (RDR-11):** Arbetar klinikern som personal hos en vårdgivare dokumenteras samtalet i den vårdgivarens journal (aldrig hos deltagarens arbetsgivare); annars en kort anteckning i en säkerhetsakt hos forskningshuvudmannen utanför systemet, med arkivkontroll. Forskningshuvudmannen beslutar. *Rek: ja; före G3.*\n15 a. **Adress vid akut fara:** Systemet sparar ingen adress. Ringer en kliniker 112 för en deltagare i akut fara kan hen lämna förnamn och telefonnummer men ingen adress. Att samla in adresser vore en ny uppgift om varje deltagare. *Rek: ja, ingen adress; säkerhetsrutinen beskriver förfarandet och du godtar risken.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-21"
+      ],
+      "oldText": "ankaret för T2–T4 senast 2027-10-01 (Q-12).",
+      "newText": "ankaret för T2–T4 senast 2027-10-01 (Q-12; du och statistikern)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-23",
+        "N-06"
+      ],
+      "oldText": "    - REDCap-breven skickas inte; KTA-frågan ingår i Q-11 (Q-28; ägaren skriver, du skickar).\n    - Armkoderna till statistikern vid T1-låsningen (Q-34). Fokusgruppen egen ansökan (Q-01).",
+      "newText": "    - REDCap-breven skickas inte (Q-28; enligt planen skulle ägaren skriva och du skicka dem); KTA-frågan ingår i Q-11.\n    - Fokusgruppen egen ansökan (Q-01)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-27",
+        "N-19"
+      ],
+      "oldText": "    - Ingen jour på kvällstid; morgonkontroll och larm.\n    - Checklistveckorna granskas vid återkopplingstillfällena. Pilottexten nämner den hashade nummerkontrollen. Bris 116 111 i ungdomstexten.",
+      "newText": "    - Ingen teknisk driftjour på kvällstid: operatören kontrollerar utskicken varje dag, och ett driftlarm utan deltagaruppgifter går till operatören. Studien är ingen akuttjänst; deltagarsidorna visar 112 och 1177.\n    - Checklistveckorna granskas vid återkopplingstillfällena. Pilottexten nämner kontrollen mot tidigare deltagares telefonnummer (som hashvärde), som hindrar pilotdeltagare från att gå med i RCT:n. Bris 116 111 i ungdomstexten."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-06"
+      ],
+      "oldText": "    *Rek: ja till alla.*",
+      "newText": "    *Rek: ja till alla.*\n18 a. **Avblindning (Q-34; du och studiens statistiker):** Planen säger att armkoderna visas för statistikern först vid slutlig låsning. Förslaget är att visa dem redan vid T1-låsningen för primäranalysen; inget resultat per arm sprids till deltagare eller allmänhet före slutlig låsning. *Rek: ja; senast G4.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-09",
+        "M-07"
+      ],
+      "oldText": "(e) Vem verifierar källorna som signerade dokument, deltagartexter och registerposter vilar på: etikprövningslagen 18 § i båda lydelserna och SFS 2026:1229 punkterna 2–3, SoL 19 kap. 1 §, OSL 10 kap. 27–28 §§ och 40 kap. 7 g §, brottsbalken 24 kap. 4 § (finns inte i akten och ska arkiveras) och EU-domstolens mål C-427/24 punkterna 23 och 26–28?",
+      "newText": "(e) Vem verifierar källorna som signerade dokument, deltagartexter och registerposter vilar på, alltså varje källa som en stängning i steg 1 eller en post som en grind vilar på hänvisar till (fullständig lista i registret), bland annat etikprövningslagen 18 § i båda lydelserna, OSL 12 kap. 2–3 §§, 24 kap. 8 § och 10 kap. 27–28 §§, brottsbalken 24 kap. 4 § (finns inte i akten och ska arkiveras) och EU-domstolens mål C-427/24? FL 16 §, KL 6 kap. 28 §, lag (2019:504) och patientskadelagen finns inte heller i akten och arkiveras med SHA-256 innan posterna som vilar på dem bekräftas; LOU 1 kap. 15 §, 3 kap. 17 § och 5 kap. 3 § finns i akten och verifieras före G0."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-21"
+      ],
+      "oldText": "## B. Forskningshuvudmannens behöriga företrädare, jurister, registrator och stödfunktioner (dataskyddsombudet rådfrågat)",
+      "newText": "## B. PUA:s behöriga företrädare (och forskningshuvudmannens, om annan), jurister, registrator och stödfunktioner (dataskyddsombudet rådfrågat)"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-11"
+      ],
+      "oldText": "Vilken frist anger ert PUB-avtal? *Rek: ja.*",
+      "newText": "Vilken frist anger ert PUB-avtal? (uppgift) *Rek: ja till (a) och till fristen i (b).*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-11",
+        "S-03"
+      ],
+      "oldText": "*Rek: bara om JF-01:s kärna, och bara om er juridiska funktion avböjer eller svarar ”vård”.*",
+      "newText": "*Rek (bara för beställningen): rättsutlåtande bara om JF-01:s kärna, och bara om er juridiska funktion avböjer eller svarar ”vård”; om utlån, se fråga 47.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-05",
+        "N-24"
+      ],
+      "oldText": "med minsta möjliga uppgifter och en kodlista för alla huvudmän, eller får OSL 25 kap. 12–13 §§ användas när Regionen är huvudman? Det strängare valet skyddar sekretessen mer men ger deltagarens vårdbehov mindre vikt. *Rek: skyldighet eller nödrätt; beslutas av dig och PI före säkerhetsrutinen vid G3.*",
+      "newText": "med minsta möjliga uppgifter och en kodlista för alla huvudmän? OSL 25 kap. 12–13 §§ bryter bara hälso- och sjukvårdssekretess hos en vårdmyndighet; för uppgifter som också omfattas av forskningssekretessen (24 kap. 8 §) gäller den (7 kap. 3 §). *Rek: skyldighet eller nödrätt; beslutas av den behöriga företrädaren och PI (dataskyddsombudet rådfrågat) före säkerhetsrutinen vid G3.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-11"
+      ],
+      "oldText": "(svenskt datacenter eller annan EU-leverantör utan ägare utanför EU)",
+      "newText": "(leverantör i Sverige eller med huvudkontor i EU, utan ägare utanför EU)"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-11"
+      ],
+      "oldText": "Godtar ni avsiktsförklaringen genom en mening ovanför underskriften i Ethix? *Rek: ja.*",
+      "newText": "Godtar ni avsiktsförklaringen genom en mening ovanför underskriften i Ethix? *Rek: ja till delegationen och till meningen ovanför underskriften i Ethix; övriga led är uppgifter.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19"
+      ],
+      "oldText": "90 dagar i compliance-läge;",
+      "newText": "90 dagar i låst läge som ingen, inte ens leverantören, kan häva under låsperioden (Object Lock i compliance-läge);"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-14"
+      ],
+      "oldText": "I RCT:n kontrolleras T1 bara vid signal, om 46elks bekräftar att ett nummer vilar längre än glappet; full kontroll i RCT:n kostar cirka 4–8 koordinatordagar och 480 kontakter.",
+      "newText": "I RCT:n görs ingen kontroll före T1. Numret kontrolleras bara om ett utskick inte levereras eller om deltagaren själv anmäler nytt nummer, och det ser personalen, inte systemet. Det upptäcker inte ett nummer som gått till en ny innehavare. Förslaget gäller bara om 46elks (brev A) bekräftar att ett avslutat nummer inte delas ut igen förrän efter längre tid än mellan T0 och T1; annars beslutar ni om full kontroll, som kostar cirka 4–8 koordinatordagar och 480 kontakter."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-24"
+      ],
+      "oldText": "43. **Personaluppgifter:** Nya dokument anger roller; ska befintliga namn i kodförrådet tas upp i registerförteckningen? *Rek: ja.*",
+      "newText": "43. **Personaluppgifter (H35):** Personaluppgifterna i studiesystemet (konton, flerfaktor, behörigheter, loggrader) tas upp som er egen behandling för säkerhet och spårbarhet i registerförteckningen och DPIA:n, med ett stycke om information till personalen i introduktionsrutinen. Nya dokument anger roller; ska befintliga namn i kodförrådet tas upp i registerförteckningen? *Rek: ja till båda; före personalkonton i produktion (G3).*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-11",
+        "M-19"
+      ],
+      "oldText": "Ägarens inriktning för bygget är att reglerna gäller; arkivansvarig och Regionarkivet bekräftar. *Rek: ja, tills ni skriftligen svarar nej.*",
+      "newText": "Ägarens inriktning för bygget är att reglerna gäller; arkivansvarig bekräftar, med Regionarkivets svar som underlag. *Rek: ja. Bygget utgår från det tills ni svarat; ett skriftligt svar krävs före första produktionsposten (G3).*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "47. **Utlån (JF-17):** Teknisk lagring och inte utlån? *Rek: ja.*",
+      "newText": "47. **Utlån (JF-17):** Teknisk lagring och inte utlån? *Ingen rekommendation. Planens arbetsantagande är teknisk lagring, men RS 2019-0549 §2.8 kan enligt sin lydelse omfatta att ett privat biträde driver och lagrar systemet, och ingen arkiverad praxis stöder antagandet. Är det utlån krävs regionfullmäktiges beslut före första studiehandlingen hos biträdet.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-06"
+      ],
+      "oldText": "*Svar före G3; utan svar skapas dokumentet vid exporten.*",
+      "newText": "*Svar före G3. Utan svar beslutar arkivansvarig och behörig företrädare skriftligen före första samtycket i produktion; rekommendationen är att dokumentet skapas vid samtycket.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19"
+      ],
+      "oldText": "Raderna A, B, C, F, G, J och L nu.",
+      "newText": "Raderna A, B, C, F, G, J och L nu (F driftmätningar och larm, J kopior hos sms-leverantören, L den krypterade importfilen med lottningslistan)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-07"
+      ],
+      "oldText": "Avböjande (SQ-19): kodade räkningar eller en kodad post per person? *Rek: ja till raderna; kodade räkningar, svara nej om arkivreglerna kräver en post per person.*",
+      "newText": "SQ-19: Är anteckningar om informationssamtal, mognadsbedömningar och oanvända samtyckeslänkar för personer som aldrig går med rekryteringsuppgifter (rad A) och inte Samtycken? Ett avböjt samtycke sparas enligt planen som kodad post per person under Samtycken (rad A; REQ-CON-002). *Rek: ja till raderna och till SQ-19.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19"
+      ],
+      "oldText": "51. **Projektdokument (rad 28):** Plan, matris och playbook är projektplaner;",
+      "newText": "51. **Projektdokument (systemets och regelverkets dokumentation, RDR-18 p. 11 rad 28):** Genomförandeplanen, spårbarhetsmatrisen och utvecklingshandboken är projektplaner;"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19"
+      ],
+      "oldText": "52. **Vid G4:** JF-19 e, SQ-17, SQ-18, SQ-12, Q-39 i avvecklingssamrådet.",
+      "newText": "52. **Vid G4, i avvecklingssamrådet:** radering om någon begär det efter överlämnandet (JF-19 e), vad ”projektavslut” betyder (SQ-17), om RCT-databasen bevaras som unik (SQ-18), avställning av pilotens data (SQ-12) och var arkivpaketet förvaras 2030–2040 (Q-39)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-11"
+      ],
+      "oldText": "säkerhetskopior hos en annan leverantör i Sverige eller med huvudkontor i EU, som skriftligen",
+      "newText": "säkerhetskopior hos en annan leverantör i Sverige eller med huvudkontor i EU, utan ägare utanför EU, som skriftligen"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19"
+      ],
+      "oldText": "ägaren skriver utkastet och kontrollerar K-04/K-05.",
+      "newText": "ägaren skriver utkastet."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-12"
+      ],
+      "oldText": "55. **Kod och licens (Q-21):** Mallicens senast G3 och avtalskedjan vid G0 (ägaren, Klara, forskningshuvudmannen).",
+      "newText": "55. **Kod och licens (Q-21; ägaren, Klara och forskningshuvudmannen):** Ägaren erbjuder Klara och forskningshuvudmannen en evig licens med källkod enligt mall, med klausulen om användning efter projektet (senast G3). Avtalskedjan (vem undertecknar PUB-avtalet, om ägarens bolag blir underbiträde) bestäms vid G0. Hos forskningshuvudmannen beslutar en person utan koppling till Klara eller ägaren (A35). *Rek: ja.*"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-03",
+        "M-05",
+        "M-08",
+        "M-15",
+        "M-24",
+        "N-04"
+      ],
+      "oldText": "## Antaganden enligt strängare tolkning (62)",
+      "newText": "## Antaganden enligt strängare tolkning (56)"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-24",
+        "M-05",
+        "M-15",
+        "M-10",
+        "M-04"
+      ],
+      "oldText": "**Behörig företrädare:** personaluppgifter i registerförteckning och DPIA; uppgiftslämnande med fast uppgiftsmängd per grund; akuta åtgärder bara på vitalt intresse; telefonnumret efter loggad visning;",
+      "newText": "**Behörig företrädare:** uppgiftslämnande med fast uppgiftsmängd per grund; telefonnumret efter loggad visning;"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-15"
+      ],
+      "oldText": "blockerat sms skickas aldrig om; 46elks antas omfattas av LEK; alla deltagarsidor",
+      "newText": "blockerat sms skickas aldrig om; alla deltagarsidor"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-10"
+      ],
+      "oldText": "bedöms enligt 11 §; neutral tillgänglighetsredogörelse; båda versionerna",
+      "newText": "bedöms enligt 11 §; båda versionerna"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-04"
+      ],
+      "oldText": "testmiljön utan verkliga personers uppgifter.",
+      "newText": "testmiljön utan verkliga personers uppgifter; incidentunderrättelse inom en timme enligt biträdets rutin."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-23"
+      ],
+      "oldText": "anmälningsskyldigheten är personlig, ingen tredje part får veta, inga frivilliga anmälningar från forskningsdata;",
+      "newText": "ingen tredje part får veta, inga frivilliga anmälningar från forskningsdata (att anmälningsskyldigheten är personlig vilar på praxis);"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-04",
+        "N-04",
+        "M-10",
+        "M-22",
+        "C-21"
+      ],
+      "oldText": "tystnad stänger aldrig; incidentunderrättelse inom en timme enligt biträdets rutin; begränsning enligt art. 18 fullt ut.",
+      "newText": "tystnad stänger aldrig; neutral tillgänglighetsredogörelse."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-08"
+      ],
+      "oldText": "radering genom överskrivning; HSLF-FS 2016:40 för personalen oavsett JF-01; orosanmälningsposter",
+      "newText": "radering genom överskrivning; orosanmälningsposter"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-19",
+        "M-22",
+        "C-21"
+      ],
+      "oldText": "pilotens poster bort bara enligt rad K efter G5; instrumentlicenserna täcker arkivexemplaret;",
+      "newText": "pilotens poster bort bara enligt rad K (biträdets databas efter arkivöverlämnandet) efter G5; instrumentlicenserna täcker arkivexemplaret (PI med);"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-11"
+      ],
+      "oldText": "(ägarens inriktning för bygget; arkivansvarig och Regionarkivet bekräftar)",
+      "newText": "(ägarens inriktning för bygget; arkivansvarig bekräftar, med Regionarkivets svar som underlag)"
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-15",
+        "N-16"
+      ],
+      "oldText": "**PI:** 18 § i 2027 års lydelse; godkännandet förfaller två år efter beslutsdagen; frasbanken fryst; Afa informeras om varje avvikelse; systembeskrivningen anger AI-stöd.",
+      "newText": "**PI:** 18 § i 2027 års lydelse; systemet behandlar godkännandet som förfallet två år efter beslutsdagen (lagen räknar från laga kraft, som aldrig infaller tidigare); frasbanken fryst; Afa informeras om varje avvikelse; systembeskrivningen anger att koden skrivits med hjälp av ett AI-verktyg (Claude Code) under ägarens granskning, och att systemet självt inte innehåller någon AI och inte skickar studiedata till AI-tjänster."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-03"
+      ],
+      "oldText": "varje ändring av en funktionsrad får en bedömning av ändringsansökan; ingen behörighetssumma räknas ut om gränsvärdena bara gäller ISI (annars beslutar PI, fråga 6).",
+      "newText": "varje ändring av en funktionsrad får en bedömning av ändringsansökan."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "C-22",
+        "N-26",
+        "M-04",
+        "M-08",
+        "M-15",
+        "N-04",
+        "C-14",
+        "S-11",
+        "N-13",
+        "S-06",
+        "M-22",
+        "C-21",
+        "C-06"
+      ],
+      "oldText": "## Robusta utformningar som ersätter en tolkning\n\nFungerar oavsett svar; den angivna rollen bekräftar. Märkta (*) väljs av ägaren eftersom kostnaden överstiger kostnaden för att fråga.\n\n- Biträdesbilagans klausuler (åtkomst från Sverige/EU, tystnadsförbindelser, utdrag inom en arbetsdag, 4 kap. 1–4 §§, ett PUB-avtal per ansvarig, arkivbilaga): ni beslutar när ni undertecknar. Behörig företrädare (arkivansvarig för arkivbilagan).\n- Skilda personkretsar för drift och studie eller vård, med test. Behörig företrädare.\n- Säkerhetskopior hos en andra leverantör i Sverige eller med huvudkontor i EU, platsen i 10:2a-avsnittet. Behörig företrädare och arkivansvarig.\n- Rad C byggs men verkställs först efter tillstyrkan och er period. Arkivansvarig och behörig företrädare.\n- Liggarna bär registreringsuppgifterna för alla typer; båda tidsstämplarna sparas (fråga 29). Registrator och behörig företrädare.\n- Kopia av samtycket till deltagaren (fråga 17). PI och behörig företrädare.\n- (*) PDF/A per deltagare vid samtycket, avstängd tills fråga 48 besvarats. Arkivansvarig och behörig företrädare.\n- (*) Personalens webb under DOS-lagen. Behörig företrädare.\n- (*) Säkerhetstester varje månad och en granskning vid G6. Behörig företrädare och arkivansvarig.\n- (*) Formalia tolkas snävt. PI.\n- (*) Texter i projektets namn kontrolleras mot avsett ändamål. Utfärdaren med PI.",
+      "newText": "## Robusta utformningar som ersätter en tolkning (53; 21 visas här)\n\nFungerar oavsett svar; den angivna rollen bekräftar. Märkta (*) väljs av ägaren eftersom kostnaden överstiger kostnaden för att fråga. Listan är ett urval. Övriga 32 robusta poster (A1, A5, A6, A8, A11, A13, A17, B4, B5, B8, B12, B17–B24, B29, C1, C3, C4, C5, C19, D14, D15, F7, MD5–MD8) och de tio poster som vilar på praxis (A22, A29, B1, B6a, B7, B9, F1, F3, F4, F6) står i report.md §l, följer med registret som PDF/A och bekräftas där av den roll som anges; ett ja på mötet bekräftar dem inte.\n\n- Biträdesbilagans klausuler (åtkomst från Sverige/EU, tystnadsförbindelser, utdrag inom en arbetsdag, 4 kap. 1–4 §§, incidentfrister, ett PUB-avtal per ansvarig, arkivbilaga): ni beslutar när ni undertecknar. Behörig företrädare (arkivansvarig för arkivbilagan).\n- Skilda personkretsar för drift och studie eller vård, med test. Behörig företrädare.\n- Säkerhetskopior hos en andra leverantör i Sverige eller med huvudkontor i EU, utan ägare utanför EU, platsen i 10:2a-avsnittet. Behörig företrädare och arkivansvarig.\n- Rad C byggs men verkställs först efter tillstyrkan och er period. Arkivansvarig och behörig företrädare.\n- Liggarna bär registreringsuppgifterna för alla typer; båda tidsstämplarna sparas (fråga 29). Registrator, behörig företrädare och arkivansvarig.\n- Kopia av samtycket till deltagaren (fråga 17). PI och behörig företrädare.\n- 46elks antas omfattas av LEK; DPIA-raden gäller vad 46elks än svarar. Behörig företrädare.\n- Afa informeras om det nya systemet oavsett vad villkoren säger (JF-13 a). PI.\n- (*) PDF/A per deltagare vid samtycket, avstängd tills arkivansvarig och behörig företrädare beslutat (fråga 48). Arkivansvarig och behörig företrädare.\n- (*) Personalens webb under DOS-lagen. Behörig företrädare.\n- (*) HSLF-FS 2016:40 för personalen oavsett svaret på JF-01. Behörig företrädare och arkivansvarig.\n- (*) Begränsning enligt art. 18 fullt ut, med besked till deltagaren innan begränsningen hävs. Behörig företrädare; utfärdaren med PI; PI för texten.\n- (*) Säkerhetstester varje månad och en granskning vid G6. Behörig företrädare och arkivansvarig.\n- (*) Formalia tolkas snävt. PI.\n- (*) Texter i projektets namn kontrolleras mot avsett ändamål. Utfärdaren med PI; behörig företrädare."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "M-06",
+        "N-09"
+      ],
+      "oldText": "## Antaganden som vilar på mildare praxis — kräver ert beslut",
+      "newText": "## Mildare tolkningar som ni beslutar\n\nIngen post vilar i dag på mildare praxis. Följande läggs fram som beslut med rekommenderat svar och förs in i planens Q-rader eller JF-listan, inte i registret. Undantag: sista punkten (Digg kap. 6) blir en registerpost med grunden mildare praxis om ägaren inte väljer personalens webb."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-22"
+      ],
+      "oldText": "- Ingen identitetskontroll före pilotens uppföljningar (REQ-ASM-009): cirka 3 utvecklardagar och ett deltagarsteg. PI vid G4.",
+      "newText": "- Ingen födelseårskontroll i piloten: piloten har bara T0 och T1, och kontrollen (REQ-ASM-009) gäller T2–T4 i RCT:n. Före pilotens T1 bekräftas numret i stället (fråga 38). Lägger piloten till T2–T4 (Q-12) byggs kontrollen in i pilot-1.0 för cirka 3 utvecklardagar och ett deltagarsteg. PI vid G2."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-07"
+      ],
+      "oldText": "- Avböjande sparas bara som kodade räkningar (fråga 50): konflikt mellan arkivregler och minimering; sista tidpunkt första prospektet (G3).",
+      "newText": "- Om ni vill spara avböjanden bara som kodade räkningar (EPM:s vanliga fråga, nivå 2): det ändrar REQ-CON-002, gallringsframställan rad A och lagringskartans rader 5 och 7 (T13 med arkivkontroll); arkivansvarig och PI beslutar före första prospektet (G3)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "S-03"
+      ],
+      "oldText": "Teknisk lagring (47).",
+      "newText": "Teknisk lagring (47; vilar inte på arkiverad praxis, rättsutlåtande enligt G0-kriterium 16)."
+    },
+    {
+      "file": "frågor-till-PI.md",
+      "findingIds": [
+        "N-10"
+      ],
+      "oldText": "Ingen adress för 112.",
+      "newText": "Ingen adress för 112 (15 a)."
+    },
+    {
+      "file": "README.md",
+      "findingIds": [
+        "N-09"
+      ],
+      "oldText": "with lists of stricter readings, robust designs and lenient practices for the controller.",
+      "newText": "with lists of stricter readings, robust designs and lenient readings put to the controller as decisions."
+    }
+  ],
+  "notApplied": [
+    {
+      "findingId": "C-02",
+      "why": "The change is to fields-strict/F03-secrecy-records-archives.md and merged-tables.json, which are outside the three files. It has already been applied there: merged-tables.json \"reviewCorrections\" records the removal of the stale WP16-T10 row, and F03 now holds 54 rows and \"Kept open (20)\". The report counts in C-01 match that state."
+    },
+    {
+      "findingId": "C-16",
+      "why": "Field-table change (F03 JF-21 e, F02 JF-23 c), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+    },
+    {
+      "findingId": "S-13",
+      "why": "Field-table change (F07 JF-09 d citations), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+    },
+    {
+      "findingId": "S-17",
+      "why": "Field-table change (F02 RDR-21 pt 8 basis), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+    },
+    {
+      "findingId": "S-04",
+      "why": "Partly applied. The report and sheet parts are done. The F04 and F01 field-table parts are outside the three files; merged-tables.json \"reviewCorrections\" records them as already applied."
+    },
+    {
+      "findingId": "S-02",
+      "why": "Partly applied. The report parts are done. The F03 field row for JF-22 b (decision conditional, regionfullmäktige basis) is outside the three files and is not recorded as applied."
+    },
+    {
+      "findingId": "S-07",
+      "why": "Partly applied. The report and sheet parts are done. The alignment of F01's decliner row with its l.130 is a field-table edit outside the three files."
+    },
+    {
+      "findingId": "N-03",
+      "why": "Partly applied. Cut 61 and the new OD-13 are in the report. The change-control cell of F07's REQ-AUD-002 row (\"T12; owner decision (OD-13)\") is a field-table edit outside the three files."
+    },
+    {
+      "findingId": "C-18",
+      "why": "Partly applied. The report figures now read 2–3 PD against run 1. The F01 effortPD text in fields-strict and merged-tables.json is outside the three files."
+    },
+    {
+      "findingId": "N-05",
+      "why": "Partly applied. The sheet question 6 and H6 now define the second check, and H6 states the recurring effort. The reclassification of G4 as a robust OD-12 entry is not applied, because M-03 (high) withdraws G4 as an entry and makes 'F-16 not built' H6's default."
+    },
+    {
+      "findingId": "M-03",
+      "why": "Partly applied. The B28 part (append 'IPS F-20 wording CHG (existing row, no new function: no T19)') is superseded by N-04, which per IPS §5 makes the F-20 change a new F-row under T19, approved by the issuer with the PI. All other parts are applied."
+    },
+    {
+      "findingId": "M-08",
+      "why": "Partly applied. OD-0 now carries the rule, and C6 is reclassified as robust under OD-12. For A36, A14 and C12, the subscription-fee status and the hours a year are not on file, so no reclassification is made; their cost cells are flagged for the OD-0 test instead."
+    },
+    {
+      "findingId": "M-23",
+      "why": "Applied with a caveat in B6a ('strength to be recorded'). The finding's alternative is to keep B6 whole if handbook p.26 cannot be rated strong or moderate; that depends on a strength rating not on file."
+    }
+  ],
+  "changeLog": "- Counts realigned across report, sheet and README. Entries 119 = 56 stricter / 53 robust / 10 practice. Roles AR 92 / PI 52 / ark 39 / iss+PI 8 / reg 3. JF: 69 proposed closed (17/38/14), 13 step 1, 71 open (legal 7, decisions 43, facts 12, conditional 9). Q rows 23/10/8, 5 partly closed. H rows 36; owner decisions 12. Item rows: robust 60, defer 42; 92 residual questions.\n- Withdrawn as entries: G4/F-16 (M-03; now H6's default), A9 (M-05; H3 default) and A2 (M-24; new H35). Split: B27 into B27a/B27b plus new H36 for Art. 34 (M-04, N-15); B6 into B6a/B6b (M-23); F9 plus new F12 (C-14).\n- Re-based as robust: C6 and B28 (OD-12; M-08, N-04) and A25 (M-15).\n- Narrowed or corrected entries: A35 (M-09), A27 (M-10), D12 and OD-2 (M-11), E1 (N-13), T13 and archive-check cells (M-12), entry IDs (M-16, S-02, M-17), C5 (C-12), B11 (N-17), D11/D12 weak fits (C-25).\n- Routes: H27 needs a plan amendment, and its saving is conditional (M-02, S-01). JF-17 a–c go to a legal opinion (S-03). JF-22 b is conditional (S-02). JF-03 a's 16–17 limb and JF-07 d are open (S-04, S-08). OSL 25:12–13 do not lift research secrecy (S-05). C16 is decided by the arkivansvarig and the AR, and silence never selects export-time rendering (S-06). SQ-19 is restated (S-07). Q-12 and Q-34 are decisions (C-13, N-06). No JF row shows 'Closed' (M-20, C-07, S-18, N-21).\n- Schedule: every entry is batched before its point of no return, and F10/F12 travel with letter E (M-01, C-11, N-20, M-25). PoNR columns added for groups F and MD (M-14). Fact 12 source list completed (M-07, S-09). Guard formalities stated (M-13, C-26). OD-5/OD-8 placed (C-23). Cut 61 needs OD-13 (N-03). Reminder option B needs a revised RDR-09 and an IPS row (N-01).\n- Labels: RA1–RA47 for run-1 assumptions (C-05). MD1–MD8 for MDR entries (C-06). B10 named as H29's default (C-04). R55–R57 named (C-24). Q-12 anchor date (C-19). Run-1 closure arithmetic restated (C-10).\n- Sheet: lenient section reframed as decisions; the sheet says what it shows; silence is no longer a yes; confirmers aligned; person-days; new questions 15 a and 18 a; several questions made answerable (M-06, N-09, M-18, C-22, N-26, M-19, M-22, C-21, C-17, N-07, N-08, N-10, N-11, N-12, N-14, N-19, N-22, N-23, N-24, N-25, N-27, S-10, S-11, S-15, N-16, M-21, N-18, C-20).\n- report.md gains a 'Review corrections (2026-12-10)' section by finding ID, plus a note that the completeness-check table records the gap fill as made."
+}

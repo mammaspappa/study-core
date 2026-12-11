@@ -131,6 +131,24 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
   - **Content.** Step 1 needs an approved RDR or a VER row. Step 4 is weighed against the cost of asking. Practice needs a filed level 1–3 source rated strong or moderate. §5 reserves the controller's own decisions. The worked example now cites GDPR Art. 5(1)(e), 17(3)(b) and (d), and 89(1), each added to the verification checklist. The owner's possible sub-processor role under Q-23 is stated.
   - **Guard.** It was extended to cover per-role confirmation, clause-based adoption, the cost format and threshold, the evidence hash and dates, change control, revisit triggers, Q-row back-citation, gap-free numbering, the delivery table and version order. It has 24 tests in this file.
   - **Version bumps.** The plan is now v0.9, the RDRs v0.9, the matrix v0.8, the playbook v0.7, the G0 pack v0.5, the roles memo v0.5, the JF list v0.4 and the checklist v0.3. The PR and CHG templates carry DBR lines.
+- **2026-12-11** — The design simplification analysis is complete and archived. Every agent result is in `evidence/2026-12-10-design-simplification-analysis/`. Nothing in the plan set has been changed by it.
+  - **Run 2 (`wf_f7f5616d-2bf`).** Run 2 applied the owner's direction "stricter reading by design". For each field, a stricter-reading pass ran, followed by a verifier. A synthesis, a completeness critic and a gap fill then produced the final report, the Swedish question sheet for the PI and the README. These are filed with the field tables in `fields-strict/` (commit bd6c2e3).
+  - **Method update.** The method was written during run 2 and applied from its verifiers onward. `ARCHIVE.md` records how.
+  - **Review of the final documents (`wf_00d43287-c50`).** The final documents were then reviewed against method v0.2 through four lenses: conformance, counts, source accuracy, and non-negotiables with the question sheet. Each lens had a refuting verifier. Of 96 findings, 93 were upheld in full or in part. All were applied: 216 text replacements to the report, sheet and README, plus nine corrections to the field tables.
+  - **Main corrections:**
+    - G4, A9 and A2 are withdrawn as stricter readings.
+    - JF-17 a–c (utlån) go to a legal opinion.
+    - Ordering only the JF-01 core (H27) needs a recorded amendment of G0 criteria 3 and 16.
+    - Reminder option B would reverse RDR-09 and needs a revised RDR and a new IPS row.
+    - Cutting the token-open audit row is T12, and is now owner decision OD-13.
+    - Every proposed entry is now batched before its point of no return.
+  - **Result:**
+    - 119 proposed entries: 56 stricter readings, 53 robust designs and 10 practice.
+    - Of 153 JF sub-questions, 69 are proposed closed by an entry and 13 close at step 1. 71 stay open: 7 legal opinion, 43 decisions, 12 facts and 9 conditional.
+    - 36 huvudman decisions and 12 owner decisions.
+    - Estimated saving against the plan: about 215–355 PD.
+  - **Not yet adopted.** No proposal is adopted. The register stays empty until the owner adopts the method and then individual entries. No VER, approval or sign-off field was filled in, and `docs/gates.json` and `docs/regulatory/rdr-01-status.json` are unchanged.
+
 ## Issues / decisions
 
 - 2026-12-10 — **Owner decision needed (design basis).** Two things in `regulatory/design-basis-method.md` were drafted by Claude Code and still need the owner's adoption before any register entry can rest on them:

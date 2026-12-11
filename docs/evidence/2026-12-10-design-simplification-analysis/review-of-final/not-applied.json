@@ -1,0 +1,54 @@
+[
+ {
+  "findingId": "C-02",
+  "why": "The change is to fields-strict/F03-secrecy-records-archives.md and merged-tables.json, which are outside the three files. It has already been applied there: merged-tables.json \"reviewCorrections\" records the removal of the stale WP16-T10 row, and F03 now holds 54 rows and \"Kept open (20)\". The report counts in C-01 match that state."
+ },
+ {
+  "findingId": "C-16",
+  "why": "Field-table change (F03 JF-21 e, F02 JF-23 c), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+ },
+ {
+  "findingId": "S-13",
+  "why": "Field-table change (F07 JF-09 d citations), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+ },
+ {
+  "findingId": "S-17",
+  "why": "Field-table change (F02 RDR-21 pt 8 basis), outside the three files. merged-tables.json \"reviewCorrections\" records it as already applied."
+ },
+ {
+  "findingId": "S-04",
+  "why": "Partly applied. The report and sheet parts are done. The F04 and F01 field-table parts are outside the three files; merged-tables.json \"reviewCorrections\" records them as already applied."
+ },
+ {
+  "findingId": "S-02",
+  "why": "Partly applied. The report parts are done. The F03 field row for JF-22 b (decision conditional, regionfullmäktige basis) is outside the three files and is not recorded as applied."
+ },
+ {
+  "findingId": "S-07",
+  "why": "Partly applied. The report and sheet parts are done. The alignment of F01's decliner row with its l.130 is a field-table edit outside the three files."
+ },
+ {
+  "findingId": "N-03",
+  "why": "Partly applied. Cut 61 and the new OD-13 are in the report. The change-control cell of F07's REQ-AUD-002 row (\"T12; owner decision (OD-13)\") is a field-table edit outside the three files."
+ },
+ {
+  "findingId": "C-18",
+  "why": "Partly applied. The report figures now read 2–3 PD against run 1. The F01 effortPD text in fields-strict and merged-tables.json is outside the three files."
+ },
+ {
+  "findingId": "N-05",
+  "why": "Partly applied. The sheet question 6 and H6 now define the second check, and H6 states the recurring effort. The reclassification of G4 as a robust OD-12 entry is not applied, because M-03 (high) withdraws G4 as an entry and makes 'F-16 not built' H6's default."
+ },
+ {
+  "findingId": "M-03",
+  "why": "Partly applied. The B28 part (append 'IPS F-20 wording CHG (existing row, no new function: no T19)') is superseded by N-04, which per IPS §5 makes the F-20 change a new F-row under T19, approved by the issuer with the PI. All other parts are applied."
+ },
+ {
+  "findingId": "M-08",
+  "why": "Partly applied. OD-0 now carries the rule, and C6 is reclassified as robust under OD-12. For A36, A14 and C12, the subscription-fee status and the hours a year are not on file, so no reclassification is made; their cost cells are flagged for the OD-0 test instead."
+ },
+ {
+  "findingId": "M-23",
+  "why": "Applied with a caveat in B6a ('strength to be recorded'). The finding's alternative is to keep B6 whole if handbook p.26 cannot be rated strong or moderate; that depends on a strength rating not on file."
+ }
+]

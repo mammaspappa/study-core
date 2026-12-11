@@ -3,9 +3,11 @@
 Read-only analysis. Nothing in the plan set has been changed by it, and no
 VER, approval, gate or signature field has been touched.
 
-Two workflow runs. The final documents are at the top of this folder:
-`report.md`, `frågor-till-PI.md` and `README.md` (from run 2, after its
-completeness check), with the final field tables in `fields-strict/`.
+Two analysis workflow runs and one review run. The final documents sit at the
+top of this folder: `report.md`, `frågor-till-PI.md` and `README.md`. They are
+the run-2 documents after its completeness check and after the review of the
+final documents (`review-of-final/`). The final field tables are in
+`fields-strict/`.
 
 ## Run 1
 
@@ -136,6 +138,24 @@ critic flagged this, and the gap fill carried it into the final documents.
 - **`work/run2/`.** Item extracts the run-2 agents wrote while working
   (`f02items.txt` … `f08items.txt`, `items.txt`, `f04b.txt`, `f04c.txt`),
   both script versions, and the renderer.
+
+## Review of the final documents
+
+Workflow run `wf_00d43287-c50` checked the final documents against design
+basis method v0.2. Four reviewers each used one lens, a refuting verifier
+checked each reviewer's findings, and an edits agent then wrote exact
+replacements for the upheld findings.
+
+- **Findings.** 96 in total: 93 upheld in full or in part, 3 rejected.
+- **Report, sheet and README.** 216 replacements were applied to the three
+  documents.
+- **Field tables.** The orchestrator applied the corrections that belong in
+  the field tables to `fields-strict/merged-tables.json`, listed under
+  `reviewCorrections`, and re-rendered the tables.
+- **Before the review.** The documents as the agents returned them are in
+  `stages/4-final-as-returned/`.
+- **Everything else.** `review-of-final/README.md` describes the review,
+  what changed in substance and the folder layout.
 
 ## `work/`: agents' working files that are results
 
