@@ -1,0 +1,1819 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+	<head>
+		<!-- Mobile Specific Meta -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="index, follow" />
+		<!-- Author Meta -->
+		<meta name="author" content="CESSDA">
+		<!-- Meta Description -->
+				<!-- Meta Keyword -->
+		<meta name="keywords" content="">
+		<!-- meta character set -->
+		<meta charset="UTF-8">
+		<!-- Site Title -->
+<title>European diversity - Data Management Expert Guide</title>
+		
+		
+		<!-- CSS -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/fontawesome-all.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/linearicons.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-grid.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-reboot.css"> -->
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap.min.prod.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap46.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/cessda_prod.css?v=10">
+
+		
+		
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<script src="/design/dmeg/js/jquery-2.2.4.min.js"></script>	
+		<script src="/design/dmeg/js/popper.min.js"></script>	
+	<!-- <script src="/design/dmeg/js/bootstrap.min.prod.js"></script> -->
+	 <script src="/design/dmeg/js/bootstrap.bundle.min.js"></script>
+
+	</head>
+
+	<body>
+	<!--
+<div id="fb-root"></div>
+<script>
+
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src="//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.9&appId=1183844831727490";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+</script>-->
+
+  <header class="header-cessda training">
+	<div id="topbar">
+        <div class="container-lg">
+           
+                    <nav class="navbar navbar-expand-lg navbar-light bg-transparent justify-content-between">
+
+                        <a class="navbar-brand" href="/" id="dmeglogo">
+                            <svg viewBox="0 0 291 290" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+  <path d="M102.601 272.51 17.49 187.399c-23.319-23.32-23.319-61.479 0-84.799l85.112-85.11c23.32-23.32 61.478-23.32 84.798 0l85.111 85.11c23.32 23.32 23.32 61.479 0 84.799L187.4 272.51c-23.32 23.32-61.48 23.32-84.799 0" fill="#9F0074" fill-rule="nonzero"/>
+  <path d="M149.305 171.856c-.91 0-1.82.343-2.508 1.045l-22.887 22.872h-19.826v-2.255a3.552 3.552 0 0 0-3.553-3.553 3.54 3.54 0 0 0-3.538 3.553v3.404a5.938 5.938 0 0 0 5.941 5.942h13.885l-3.464 3.479a3.542 3.542 0 0 0 0 5.016 3.552 3.552 0 0 0 2.508 1.045c.911 0 1.807-.358 2.508-1.045l33.442-33.442c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M102.936 78.745c-3.18 0-5.957 2.777-5.942 5.942v44.37l-10.39 10.39a3.542 3.542 0 0 0 0 5.017 3.481 3.481 0 0 0 2.492 1.045 3.55 3.55 0 0 0 2.524-1.045l20.065-20.065a3.569 3.569 0 0 0 0-5.016 3.613 3.613 0 0 0-2.523-1.045c-.896 0-1.807.358-2.494 1.045l-2.582 2.582v-36.13h56.597c2.806 0 5.553 1.15 7.524 3.137l17.676 17.66h-14.645V96.81c0-1.956-1.583-3.554-3.538-3.554a3.563 3.563 0 0 0-3.554 3.554v11.002c0 1.583.612 3.076 1.732 4.196a5.937 5.937 0 0 0 4.18 1.716h19.916c.09.523.164 1.03.164 1.568v80.484H146.47a3.552 3.552 0 0 0-3.553 3.553 3.55 3.55 0 0 0 3.553 3.539h44.818a5.894 5.894 0 0 0 4.195-1.732 5.97 5.97 0 0 0 1.747-4.21v-81.634a17.64 17.64 0 0 0-5.196-12.541l-18.796-18.796a17.806 17.806 0 0 0-12.54-5.21h-57.762ZM79.068 148.443c-.91 0-1.82.343-2.508 1.045l-3.344 3.344c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l3.344-3.345a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M139.272 135.067c-.91 0-1.82.343-2.508 1.045l-32.68 32.665v-20.841a3.536 3.536 0 0 0-3.539-3.538h-.015a3.536 3.536 0 0 0-3.538 3.538v27.948l-12.078 12.063a3.569 3.569 0 0 0 0 5.016 3.605 3.605 0 0 0 2.508 1.045 3.61 3.61 0 0 0 2.523-1.045l51.835-51.835c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045M105.826 215.337c-.91 0-1.82.343-2.508 1.045l-5.016 5.016c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l5.016-5.017a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+</svg>
+                            <span class="logotitle">Data Management Expert Guide</span>
+							<span class="logotitlemobile">DMEG</span>
+                        </a>
+
+                        <a id="cessda" class="navbar-brand" href="https://www.cessda.eu/">
+                            <svg viewBox="0 0 2386 652" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd"
+                                clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
+                                aria-label="CESSDA Home Page">
+                                <path
+                                    d="M993.333 498.333h-92.5c-52.5 0-95-42.5-95-94.583V249.167c0-52.084 42.5-94.584 95-94.584l92.5-.416c9.584 0 17.5 7.916 17.5 17.5 0 9.583-7.916 17.5-17.5 17.916l-92.5.417c-32.916 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.667 59.583 59.583 59.583h92.5c9.584 0 17.5 7.917 17.5 17.5.417 9.167-7.5 17.083-17.5 17.083"
+                                    fill="#595959" fill-rule="nonzero" />
+                                <path
+                                    d="M1254.17 498.75h-109.584c-52.5 0-95-42.5-95-95V249.583c0-52.5 42.5-95 95-95h44.167c52.5 0 95 42.5 95 95v85.834h-165c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h130v-50.834c0-32.916-26.667-59.583-59.583-59.583h-44.167c-32.917 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.666 59.583 59.583 59.583h109.167c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5M2290.83 497.083h-54.583c-26.25 0-50.833-12.916-68.75-36.25-17.083-22.083-26.25-51.25-26.25-82.083 0-62.5 39.167-106.25 95-106.25h77.917c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5h-77.917c-35.833 0-59.583 28.333-59.583 70.833 0 45.834 26.666 82.917 59.583 82.917h54.583c32.917 0 59.584-26.667 59.584-59.583V247.5c0-32.917-26.667-59.583-59.584-59.583h-102.083c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h102.083c52.5 0 95 42.5 95 95V402.5c0 52.083-42.5 94.583-95 94.583M1997.92 498.75h-55.834c-52.5 0-95-42.5-95-95V249.167c0-52.5 42.5-95 95-95h79.167c9.583 0 17.5 7.916 17.5 17.5 0 9.583-7.917 17.5-17.5 17.5h-79.167c-32.916 0-59.583 26.666-59.583 59.583v154.583c0 32.917 26.667 59.584 59.583 59.584h55.834c32.916 0 59.583-26.667 59.583-59.584V17.5c0-9.583 7.917-17.5 17.5-17.5s17.5 7.917 17.5 17.5v386.25c0 52.5-42.5 95-94.583 95M1457.08 498.75h-101.25c-9.583 0-17.5-7.917-17.5-17.5s7.917-17.5 17.5-17.5h101.25c31.667 0 57.5-25.833 57.5-57.5 0-27.083-19.166-50.833-45.833-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.834-13.75-59.584-48.333-59.584-86.667 0-51.25 41.667-92.5 92.5-92.5h76.25c9.584 0 17.5 7.917 17.5 17.5 0 9.584-7.916 17.5-17.5 17.5h-76.25c-31.666 0-57.5 25.834-57.5 57.5 0 23.75 15 45 36.667 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c43.75 8.75 75 47.083 75 90.833 0 50.833-41.667 92.5-92.917 92.5M1704.17 498.75h-101.25c-9.584 0-17.5-7.917-17.5-17.5s7.916-17.5 17.5-17.5h101.25c31.666 0 57.5-25.833 57.5-57.5 0-27.083-19.167-50.833-45.834-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.833-13.75-59.583-48.333-59.583-86.667 0-51.25 41.666-92.5 92.5-92.5h76.25c9.583 0 17.5 7.917 17.5 17.5 0 9.584-7.917 17.5-17.5 17.5h-76.25c-31.667 0-57.5 25.834-57.5 57.5 0 23.75 15 45 37.083 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c42.917 8.75 74.167 47.083 74.167 90.833.416 50.833-41.25 92.5-92.5 92.5"
+                                    fill="#4d4d4d" fill-rule="nonzero" />
+                                <circle cx="325.417" cy="323.333" r="54.167" fill="#4d4d4d" />
+                                <path
+                                    d="M537.5 143.75l-95.417-95C416.25 22.5 383.333 6.25 347.5 1.667 340 .417 332.5 0 325 0c-44.583 0-86.25 17.083-117.5 48.333L48.75 207.5C17.5 238.75 0 280.417 0 325s17.083 86.25 48.75 117.5l95.417 95.833c10 10 23.333 15.417 37.5 15.417 14.166 0 27.5-5.417 37.5-15.417S235 515 235 500.417c0-14.167-5.417-27.917-15.417-37.917l-95-95.833c-11.25-11.25-17.5-25.834-17.5-41.667 0-15.833 5.834-30.417 17.084-41.667l159.166-159.166c11.25-11.25 25.834-17.084 41.667-17.084 15.833 0 30.417 6.25 41.667 17.084l95.416 95c10 10 23.75 15.833 37.917 15.833 14.167 0 27.917-5.417 37.917-15.833 10-10 15.833-23.75 15.833-37.917-.417-13.75-5.833-27.5-16.25-37.5z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                                <path
+                                    d="M602.917 209.583L507.5 113.75c-10-10-23.333-15.417-37.5-15.417-14.167 0-27.5 5.417-37.5 15.417s-15.833 23.333-15.833 37.917c0 14.166 5.416 27.916 15.416 37.916l95 95.834c11.25 11.25 17.5 25.833 17.5 41.666 0 15.834-5.833 30.417-17.083 41.667L368.333 527.917C357.083 539.167 342.5 545 326.667 545c-15.834 0-30.417-6.25-41.667-17.083l-95.417-95c-10-10-23.75-15.834-37.916-15.834-14.167 0-27.917 5.417-37.917 15.834-10 10-15.833 23.75-15.833 37.916 0 14.167 5.416 27.917 15.833 37.917l95.417 95c25.833 25.833 58.75 42.083 95 47.083 7.5.834 15 1.667 22.5 1.667 44.583 0 85.833-17.083 117.5-48.333L603.333 445c31.25-31.25 48.334-72.917 48.334-117.5-.417-45-17.5-86.667-48.75-117.917z"
+                                    fill="#83c6fa" fill-rule="nonzero" />
+                                <path
+                                    d="M181.667 553.333c-2.5 0-5 0-7.084-.416-11.666-1.667-22.5-6.667-30.833-15l-95.417-95C17.5 411.25 0 369.583 0 325s17.083-86.25 48.333-117.5l75.834-75.833 74.583 77.083-74.583 74.583c-11.25 11.25-17.084 25.834-17.084 41.667 0 15.833 6.25 30.417 17.084 41.667l95.416 95c10 10 15.834 23.75 15.834 37.916 0 14.167-5.417 27.917-15.834 37.917-10 10.417-23.333 15.833-37.916 15.833z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                            </svg>
+                        </a>
+
+
+                   </nav>
+
+
+
+
+
+             
+        </div>
+    </div>
+
+
+		</header>
+	
+												
+
+	
+
+	
+		
+	
+					
+							
+																																																																																						
+																																																					
+																																			
+											
+																																																																																																																																																								
+																																																																																																																																																											
+							
+																		
+																																																																																														
+																						
+																
+																									
+																
+																
+																																								
+																																																																																									
+																																																																																																																																																																																																																																																																																																																							
+																																																					
+							
+							
+																																																																																																																																																																																																					
+																																																																																																																																																																																
+																																			
+																																																																																															
+																																																																																			
+																										
+																																									
+																																												
+							
+							
+																																																																																																																																																																																															
+																																																																																																																																																																																			
+																																																														
+																																																																																																																										
+							
+							
+																																																											
+																																																																																																																																																																																																														
+																																																																						
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																																																	
+																																																																																																																																																																																																											
+																																																																																																																	
+																																																																																																																																																																									
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																									
+																
+																									
+																									
+																
+																
+																																																														
+							
+							
+																																																																																																																	
+																																																																	
+																																																																																																								
+																																																																																																																																																																																																																																																																																																																																											
+																						
+															
+																						
+															
+																						
+																
+																
+																																																																																																								
+																																																					
+							
+							
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														
+																																																																																																																																																																																																																																																																																																																																																																
+												
+																																																																																																																																																																																																																																																																																																																																							
+																																																																																											
+																																																					
+																																																																																																																																																																																																											
+																																																					
+							
+					
+									
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+		
+	
+	
+	
+	
+	<main class="basic-page expert-training-page animated fadeIn">
+
+		<!-- Start breadcrumbs -->
+		
+		<div id="breadcrumb">
+			<div class="container">
+	      		<div class="row pdb-10 pdt-10">
+	      	
+		  		<div class="breadcrumb col-sm-12">
+				  <ul class="breadcrumb">
+				
+														<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide</a></li>					<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan</a></li>					    <li class="breadcrumb-item active">European diversity</li>
+				  </ul>
+				</div>
+	  			</div>
+			</div>
+		</div>
+			
+		<!-- Stop breadcrumbs -->
+		<!-- Start sidebar -->
+		<!-- bloc-title-page -->
+		
+		<div class="Title-page mrb-40 bg-grey-light" id="bloc-0">
+			<div class="container bloc-lg">
+				<div class="row">
+										
+				</div>
+			</div>
+			
+			
+			
+		
+		
+		</div>
+		
+		<!-- bloc-title-page END -->
+	
+	<div class="container">
+			<div class="row services-tool-page">
+				<div class="col-lg-4 col-sm-12">
+					<div class="sidebar">
+
+		
+
+											 
+			  <div class="menu menu-services">
+								<ul>  
+
+									<li class="active"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide<span><i class="fas fa-angle-down"></i></span></a>
+
+									 									<ul class="second"> 
+																												<li><a href="/Data-Management-Expert-Guide/1.-Plan/" class="selected">1. Plan<span><i class="fas fa-angle-down"></i></span></a>
+										
+										 
+													  
+			   			  
+			 
+			  
+			  
+			  			  	<ul class="third"> 
+			  			  <li><a href="/Data-Management-Expert-Guide/1.-Plan/Benefits-of-data-management/">Benefits of data management</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/Research-data/">Research data </a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/Data-in-the-social-sciences/">Data in the social sciences</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">FAIR data</a>
+				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/European-diversity/" class="selected">European diversity</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Adapt your DMP: Part 1</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/1.-Plan/Sources-and-further-reading/">Sources and further reading</a>
+				  			  					</ul>								
+																		
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise & Document<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/3.-Process/">3. Process<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/4.-Store/">4. Store<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive & Publish<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																			
+									</ul>
+																		</li>
+								</ul>
+								
+							</div>
+							
+							</div>
+					</div>
+		
+				<!-- Stop sidebar -->
+				<div class="col-lg-8 col-sm-12">
+					<div class="content-body pub">
+						<div class="col-md-12">
+							<div class="row">
+							<div class="col-md-12">
+								<div id="toc" class="collapse">
+<h3>Table of Contents</h3>
+
+ <nav aria-label="Table of contents">
+ 
+		
+	<a class="toc level1" aria-label="TOC - 1. Plan" href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan</a>
+		
+	<a class="toc level2" aria-label="TOC - Benefits of data management" href="/Data-Management-Expert-Guide/1.-Plan/Benefits-of-data-management/">Benefits of data management</a>
+		
+	<a class="toc level2" aria-label="TOC - Research data " href="/Data-Management-Expert-Guide/1.-Plan/Research-data/">Research data </a>
+		
+	<a class="toc level2" aria-label="TOC - Data in the social sciences" href="/Data-Management-Expert-Guide/1.-Plan/Data-in-the-social-sciences/">Data in the social sciences</a>
+		
+	<a class="toc level2" aria-label="TOC - FAIR data" href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">FAIR data</a>
+		
+	<a class="toc level2 selected" aria-label="TOC - European diversity" href="/Data-Management-Expert-Guide/1.-Plan/European-diversity/">European diversity</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: Part 1" href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Adapt your DMP: Part 1</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/1.-Plan/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 2. Organise &amp; Document" href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise &amp; Document</a>
+		
+	<a class="toc level2" aria-label="TOC - Designing a data file structure " href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/">Designing a data file structure </a>
+		
+	<a class="toc level3" aria-label="TOC - Organisation of variables" href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/Organisation-of-variables/">Organisation of variables</a>
+		
+	<a class="toc level2" aria-label="TOC - File naming and folder structure" href="/Data-Management-Expert-Guide/2.-Organise-Document/File-naming-and-folder-structure/">File naming and folder structure</a>
+		
+	<a class="toc level2" aria-label="TOC - Documentation and metadata" href="/Data-Management-Expert-Guide/2.-Organise-Document/Documentation-and-metadata/">Documentation and metadata</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 2" href="/Data-Management-Expert-Guide/2.-Organise-Document/Adapt-your-DMP-part-2/">Adapt your DMP: part 2</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/2.-Organise-Document/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 3. Process" href="/Data-Management-Expert-Guide/3.-Process/">3. Process</a>
+		
+	<a class="toc level2" aria-label="TOC - Data entry and integrity " href="/Data-Management-Expert-Guide/3.-Process/Data-entry-and-integrity/">Data entry and integrity </a>
+		
+	<a class="toc level2" aria-label="TOC - Quantitative coding" href="/Data-Management-Expert-Guide/3.-Process/Quantitative-coding/">Quantitative coding</a>
+		
+	<a class="toc level2" aria-label="TOC - Qualitative coding " href="/Data-Management-Expert-Guide/3.-Process/Qualitative-coding/">Qualitative coding </a>
+		
+	<a class="toc level2" aria-label="TOC - Weights of survey data" href="/Data-Management-Expert-Guide/3.-Process/Weights-of-survey-data/">Weights of survey data</a>
+		
+	<a class="toc level2" aria-label="TOC - File formats and data conversion" href="/Data-Management-Expert-Guide/3.-Process/File-formats-and-data-conversion/">File formats and data conversion</a>
+		
+	<a class="toc level2" aria-label="TOC - Data authenticity" href="/Data-Management-Expert-Guide/3.-Process/Data-authenticity/">Data authenticity</a>
+		
+	<a class="toc level2" aria-label="TOC - Wrap up: Data quality" href="/Data-Management-Expert-Guide/3.-Process/Wrap-up-Data-quality/">Wrap up: Data quality</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 3" href="/Data-Management-Expert-Guide/3.-Process/Adapt-your-DMP-part-3/">Adapt your DMP: part 3</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/3.-Process/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 4. Store" href="/Data-Management-Expert-Guide/4.-Store/">4. Store</a>
+		
+	<a class="toc level2" aria-label="TOC - Storage" href="/Data-Management-Expert-Guide/4.-Store/Storage/">Storage</a>
+		
+	<a class="toc level2" aria-label="TOC - Backup" href="/Data-Management-Expert-Guide/4.-Store/Backup/">Backup</a>
+		
+	<a class="toc level2" aria-label="TOC - Security" href="/Data-Management-Expert-Guide/4.-Store/Security/">Security</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 4" href="/Data-Management-Expert-Guide/4.-Store/Adapt-your-DMP-part-4/">Adapt your DMP: part 4</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/4.-Store/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 5. Protect" href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethics and data protection" href="/Data-Management-Expert-Guide/5.-Protect/Ethics-and-data-protection/">Ethics and data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethical review process" href="/Data-Management-Expert-Guide/5.-Protect/Ethical-review-process/">Ethical review process</a>
+		
+	<a class="toc level2" aria-label="TOC - Processing personal data" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/">Processing personal data</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in data protection" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/Diversity-in-data-protection/">Diversity in data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Informed consent" href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">Informed consent</a>
+		
+	<a class="toc level2" aria-label="TOC - Anonymisation" href="/Data-Management-Expert-Guide/5.-Protect/Anonymisation/">Anonymisation</a>
+		
+	<a class="toc level2" aria-label="TOC - Copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Copyright</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/Diversity-in-copyright/">Diversity in copyright</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 5" href="/Data-Management-Expert-Guide/5.-Protect/Adapt-your-DMP-part-5/">Adapt your DMP: part 5</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/5.-Protect/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 6. Archive &amp; Publish" href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive &amp; Publish</a>
+		
+	<a class="toc level2" aria-label="TOC - Towards archiving &amp; publication" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Towards-archiving-publication/">Towards archiving &amp; publication</a>
+		
+	<a class="toc level2" aria-label="TOC - Selecting data for publication " href="/Data-Management-Expert-Guide/6.-Archive-Publish/Selecting-data-for-publication/">Selecting data for publication </a>
+		
+	<a class="toc level2" aria-label="TOC - Data publishing routes" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Data-publishing-routes/">Data publishing routes</a>
+		
+	<a class="toc level2" aria-label="TOC - Publishing with CESSDA archives" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/">Publishing with CESSDA archives</a>
+		
+	<a class="toc level3" aria-label="TOC - Citing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Citing-your-data/">Citing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Licensing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Licensing-your-data/">Licensing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Access categories" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Access-categories/">Access categories</a>
+		
+	<a class="toc level2" aria-label="TOC - Promoting your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Promoting-your-data/">Promoting your data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 6" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Adapt-your-DMP-part-6/">Adapt your DMP: part 6</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 7. Discover" href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover</a>
+		
+	<a class="toc level2" aria-label="TOC - The process of data discovery" href="/Data-Management-Expert-Guide/7.-Discover/The-process-of-data-discovery/">The process of data discovery</a>
+		
+	<a class="toc level2" aria-label="TOC - Data repositories as data resources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/">Data repositories as data resources</a>
+		
+	<a class="toc level3" aria-label="TOC - International surveys" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/International-surveys/">International surveys</a>
+		
+	<a class="toc level3" aria-label="TOC - Data resources for ageing" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Data-resources-for-ageing/">Data resources for ageing</a>
+		
+	<a class="toc level3" aria-label="TOC - Other curated data sources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Other-curated-data-sources/">Other curated data sources</a>
+		
+	<a class="toc level2" aria-label="TOC - Resources for social media data" href="/Data-Management-Expert-Guide/7.-Discover/Resources-for-social-media-data/">Resources for social media data</a>
+		
+	<a class="toc level2" aria-label="TOC - Access, use and cite data" href="/Data-Management-Expert-Guide/7.-Discover/Access-use-and-cite-data/">Access, use and cite data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 7" href="/Data-Management-Expert-Guide/7.-Discover/Adapt-your-DMP-part-7/">Adapt your DMP: part 7</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/7.-Discover/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 8. Contributors" href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors</a>
+	</nav>
+</div>							
+							
+							
+							<nav class="next" aria-label="Paging">
+
+<ul class="pager">									<li><a href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Next &raquo;</a></li>  	   
+																																																													</ul>
+</nav>
+															
+								<h2>European diversity</h2>
+																					<div class="row">
+								<div class="col-md-12">
+								
+<div class="embed-center">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/europeandiversityv21200px/32508-1-eng-GB/Europeandiversityv21200px_medium.png" width="400" height="213"  style="border: 0px  ;" alt="Europeandiversityv21200px" />
+            
+    
+    
+      
+
+</div><h3>Data management requirements in Europe</h3><p>There are many different local, national and international DMP templates and tools that you can use to create a DMP for your own research project. At this stage, it might be good for you to check for templates or tools that best fit your own specific situation. You can ask at your university or department whether they have a DMP template. Or maybe your research funder requires a DMP in a specific format. </p><p>In the accordion below we sum up European diversity in funder requirements on Data Management Planning and provide links to DMP templates if they are available. </p><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion3544" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3545">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3545" aria-controls="collapse3545">
+												EU 
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3545" class="collapse" role="tabpanel" aria-labelledby="heading3545">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>EU funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en" target="_blank">Horizon Europe</a> </p>
+  </td>
+<td>  
+<ul>
+
+<li><p><strong>Open Science &amp; FAIR Data</strong><br />Approved projects that take part in <a href="https://data.europa.eu/doi/10.2777/18252" target="_blank">Horizon Europe</a> are required to produce a DMP as a deliverable within the first six months of the project period. </p><p>The DMP should include information on:</p>
+<ul>
+
+<li>the handling of research data during and after the end of the project</li>
+
+<li>what data will be collected, processed and/or generated</li>
+
+<li>which methodology and standards will be applied</li>
+
+<li>whether data will be shared/made open access and</li>
+
+<li>how data will be curated and preserved (including after the end of the project).</li>
+
+</ul>
+</li>
+
+</ul>
+
+  </td>
+<td>  <p>Yes - <a href="https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/report/data-management-plan_he_en.docx" target="_self">download here</a> (.docx)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.esf.org/" target="_blank">European Science Foundation </a></p>
+  </td>
+<td>  <p>No.</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://erc.europa.eu/" target="_blank">European Research Council</a> </p>
+  </td>
+<td>  <p>Yes, at least 6 months after the start of the project.</p><p>See <a href="https://erc.europa.eu/sites/default/files/document/file/ERC_info_document-Open_Research_Data_and_Data_Management_Plans.pdf" target="_blank">Open Research Data and Data Management Plans - Information for ERC grantees (European Research Council, 2022)</a>.</p>
+  </td>
+<td>  <p><a href="https://erc.europa.eu/sites/default/files/document/file/ERC_DataManagementPlan_template.docx" target="_blank">Template</a> (European Research Council, n.d.)</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading5307">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse5307" aria-controls="collapse5307">
+												Austria
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse5307" class="collapse" role="tabpanel" aria-labelledby="heading5307">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table" ><tbody>
+
+<tr>
+<td>  <p><strong>Austrian funding institution </strong></p>
+  </td>
+<td>  <p><strong>DMP requirements</strong></p>
+  </td>
+<td>  <p><strong>DMP template</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.fwf.ac.at/en/" target="_blank">Austrian Science Fund (FWF)</a></p>
+  </td>
+<td>  <p>Yes, at project start</p>
+  </td>
+<td>  <p><a href="https://www.fwf.ac.at/en/about-us/what-we-do/open-science/research-data-management" target="_blank">Yes</a>, (<a href="https://www.fwf.ac.at/en/about-us/what-we-do/open-science/research-data-management" target="_blank">FWF 2022 DMT Template</a>)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.ffg.at/en" target="_blank">Austrian Research Promotion Agency (FFG)</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.oenb.at/en/About-Us/Research-Promotion/The-OeNB-Anniversary-Fund.html" target="_blank">Anniversary Fund of the Osterreichische Nationalbank (OeNB Jubiläumsfonds)</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.wwtf.at/index.php?lang=EN" target="_blank">Vienna Science and Technology Fund (WWTF)</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.oeaw.ac.at/en/" target="_blank">Austrian Academy of Sciences</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3555">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3555" aria-controls="collapse3555">
+												Belgium
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3555" class="collapse" role="tabpanel" aria-labelledby="heading3555">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table" ><tbody>
+
+<tr>
+<td>  <p><strong>Belgian funding institution </strong></p>
+  </td>
+<td>  <p><strong>DMP requirements</strong></p>
+  </td>
+<td>  <p><strong>DMP template</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.fwo.be/en/" target="_blank">Fonds voor Wetenschappelijk Onderzoek</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>Yes, applicants should provide detailed information following the requirements described here: <a href="https://www.fwo.be/en/the-fwo/organisation/data-management-plan/" target="_blank">https://www.fwo.be/en/the-fwo/organisation/data-management-plan/</a> </p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.belspo.be/" target="_blank">Federal State – Belgian Federal Science Policy Office (BELSPO)</a></p>
+  </td>
+<td>  <p>Yes, see guidance: <a href="https://www.belspo.be/belspo/openscience/doc/BELSPO_DMPtemplate.docx" target="_self">Required data and data management plan</a> (.doc)</p>
+  </td>
+<td>  <p>Yes, see <a href="https://www.belspo.be/belspo/openscience/doc/BELSPO_DMPtemplate.docx" target="_self">template</a> (.doc) or <a href="https://dmponline.be/" target="_blank">DMPOnline</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.frs-fnrs.be/fr/" target="_blank">Fédération Wallonie-Bruxelles – Fonds de la Recherche scientifique (F.R.S.-FNRS)/Federation Wallonia-Brussels – Fund for Scientific Research</a></p>
+  </td>
+<td>  <p>Yes, see <a href="https://www.frs-fnrs.be/docs/DMP/Guide_DMP_EN.pdf" target="_self">Open Science - Data Management Plan (DMP)</a> (.pdf)</p>
+  </td>
+<td>  <p>Yes, see <a href="https://www.frs-fnrs.be/docs/DMP/FRS-FNRS_Data_management_plan_EN.docx%7C" target="_self">template</a> (.doc)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.enseignement.be/index.php?page=24808&amp;navi=2087" target="_blank">Fédération Wallonie-Bruxelles – Direction générale de l’Enseignement supérieur, de l’Enseignement tout au long de la vie et de la Recherche scientifique (DGESVR)/Federation Wallonia-Brussels– Directorate General of Higher Education, Lifelong Education, and Scientific Research</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.frdn.be/" target="_blank">Flemish Research Data Network (FRDN)</a></p>
+  </td>
+<td>  <p>Yes. <a href="https://www.frdn.be/topics/flemish-data-management-plan/" target="_blank">See additional information</a></p>
+  </td>
+<td>  <p>Yes, see <a href="https://www.frdn.be/media/slrbpbs4/flemish-dmp-template.pdf" target="_self">template</a> (.pdf)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.ewi-vlaanderen.be/en" target="_blank">Vlaamse Overheid – Departement Economie, Wetenschap &amp; Innovatie (EWI)/Government of Flanders – Department of Economy, Science, and Innovation</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading5078">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse5078" aria-controls="collapse5078">
+												Croatia
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse5078" class="collapse" role="tabpanel" aria-labelledby="heading5078">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table" ><tbody>
+
+<tr>
+<td>  <p><strong>Croatian funding institution </strong></p>
+  </td>
+<td>  <p><strong>DMP requirements</strong></p>
+  </td>
+<td>  <p><strong>DMP template</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.hrzz.hr" id="docs-internal-guid-dc0181d1-7fff-3e19-1ddf-982208f0fc71" target="_blank">Croatian Science Foundation</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>Yes,<a href="https://hrzz.hr/wp-content/uploads/HRZZ_IPCH-RDMP.docx" target="_self"> a DMP template is available</a> (.docx)</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3550">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3550" aria-controls="collapse3550">
+												Czech Republic
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3550" class="collapse" role="tabpanel" aria-labelledby="heading3550">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Czech funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://gacr.cz/en/" target="_blank">Czech Science Foundation</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.tacr.cz/index.php/en/" target="_blank">Technology Agency of the Czech Republic</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.msmt.cz/vyzkum-a-vyvoj-2/pro-odborniky" target="_blank">Ministry of Education Youth and Sports - R&amp;D support programmes</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.msmt.cz/" target="_blank">Operational Programme Research, Development and Education (EU Funds, managed at the Ministry of Education, Youth and Sports)</a> </p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.mkcr.cz/?lang=en.html" target="_blank">Ministry of Culture - Applied research programmes</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3551">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3551" aria-controls="collapse3551">
+												Finland
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3551" class="collapse" role="tabpanel" aria-labelledby="heading3551">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong> Finnish funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.aka.fi/en" target="_blank">The Academy of Finland</a></p>
+  </td>
+<td>  <p>Highly recommended. <br />The Academy of Finland requires that the data management plan is made using the DMP tool DMPTuuli.</p>
+  </td>
+<td>  <p>Yes, via <a href="https://www.dmptuuli.fi/" target="_blank">DMPTuuli (2017)</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.businessfinland.fi/en/" target="_blank">Business Finland</a></p>
+  </td>
+<td>  <p>Highly recommended.</p>
+  </td>
+<td>  <p>Yes, via <a href="https://www.dmptuuli.fi/" target="_blank"> </a><a href="https://www.dmptuuli.fi/" target="_blank">DMPTuuli</a><a href="https://www.dmptuuli.fi/" target="_blank"> (2017)</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://alkoholitutkimussaatio.fi/en/" target="_blank">The Finnish Foundation for Alcohol Studies</a></p>
+  </td>
+<td>  <p>Highly recommended.</p>
+  </td>
+<td>  <p>Recommends a DMP based on the requirements of the Finnish Academy<br />See '<a href="https://www.aka.fi/en/research-funding/apply-for-funding/how-to-apply-for-funding/az-index-of-application-guidelines2/data-management-plan/data-management-plan/" target="_blank">best practices</a>' (Academy of Finland, 2022)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://koneensaatio.fi/en/" target="_blank">Kone Foundation</a> </p>
+  </td>
+<td>  <p>Highly recommended.</p>
+  </td>
+<td>  <p>No, but see more information <a href="https://koneensaatio.fi/en/grants/forgrantrecipients/" target="_blank">Koneen Säätiö (n.d)</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.tsr.fi/en/frontpage" target="_blank">The Finnish Work Environment Fund</a></p>
+  </td>
+<td>  <p>Highly recommended.</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3548">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3548" aria-controls="collapse3548">
+												Germany
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3548" class="collapse" role="tabpanel" aria-labelledby="heading3548">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>German funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.dfg.de/en/" target="_blank">Deutsche Forschungsgemeinschaft (DFG)</a></p>
+  </td>
+<td>  <p>There is a general recommendation, but not a requirement. Requirements may be (and are) made on an individual program level.</p><p>See <a href="https://www.dfg.de/en/research_funding/proposal_review_decision/applicants/research_data/index.html" target="_blank">DFG Guidelines on the Handling of Research Data</a> (n.d.).</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.bmbf.de/EN/Home/home_node.html" target="_blank">Bundesministerium für Bildung und Forschung (BMBF)</a></p>
+  </td>
+<td>  <p>There are no general requirements. Requirements are made on a &quot;per call&quot; basis (some calls have requirements, others don't).</p><p>See <a href="https://www.empirische-bildungsforschung-bmbf.de/en/Expansion-of-research-data-infrastructure-1834.html" target="_blank">Bundesministerium für Bildung und Forschung</a> (n.d.).</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.volkswagenstiftung.de/en" target="_blank">Volkswagen Stiftung</a></p>
+  </td>
+<td>  <p>If your project generates large amounts of data, the Foundation requires you to provide a data management plan (RTF) as an attachment to your application. This may also be included as a topic of the review.</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.fritz-thyssen-stiftung.de/en/" target="_blank">Fritz-Thyssen-Stiftung</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.boeckler.de/36912.htm" target="_blank">Hans-Böckler-Stiftung</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3549">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3549" aria-controls="collapse3549">
+												The Netherlands
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3549" class="collapse" role="tabpanel" aria-labelledby="heading3549">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Dutch funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.nwo.nl/en" target="_blank">NWO</a></p>
+  </td>
+<td>  <p>Yes, both at grant submission and when the grant has been awarded.</p>
+  </td>
+<td>  <p><a href="https://www.nwo.nl/sites/nwo/files/media-files/NWO-DMP-Template-version-September-2020.docx" target="_self">Yes, see Netherlands Organisation for Scientific Research (2020)</a> (.docx)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://knaw.nl/en?set_language=en" target="_blank">KNAW</a></p>
+  </td>
+<td>  <p>Yes, both at grant submission and when the grant has been awarded.</p>
+  </td>
+<td>  <p><a href="https://www.knaw.nl/over-de-instituten/open-science" target="_blank">No, but for more information see Koninklijke Nederlandse Akademie van Wetenschappen (n.d.)</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.zonmw.nl/en/" target="_blank">ZonMw</a></p>
+  </td>
+<td>  <p>At grant submission information on whether data will be reused or collected needs to be provided. Also, a final DMP is required when the grant has been awarded. </p>
+  </td>
+<td>  <p><a href="https://www.zonmw.nl/en/research-and-results/fair-data-and-data-management/" target="_blank">Yes, see ZonMW (n.d.)</a></p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading5079">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse5079" aria-controls="collapse5079">
+												North Macedonia
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse5079" class="collapse" role="tabpanel" aria-labelledby="heading5079">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table" ><tbody>
+
+<tr>
+<td>  <p><strong>North Macedonia funding institution </strong></p>
+  </td>
+<td>  <p><strong>DMP requirements</strong></p>
+  </td>
+<td>  <p><strong>DMP template</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.mon.gov.mk/" target="_blank">Ministry of education and science of North Macedonia </a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3553">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3553" aria-controls="collapse3553">
+												Norway
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3553" class="collapse" role="tabpanel" aria-labelledby="heading3553">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Norwegian funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td width="20%">  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.forskningsradet.no/en/" target="_blank">Research council of Norway </a></p>
+  </td>
+<td width="50%">  <p>Starting in 2018, all Research Council-funded projects that generate data will as a general rule need to have a data management plan (DMP). </p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.forskningsradet.no/en/skattefunn/" target="_blank">SkatteFUNN</a></p>
+  </td>
+<td>  <p>Yes, during the  project</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+<p>The Research Council of Norway published their revised policy in December 2017, announcing that DMP requirements will be incorporated into calls for proposals starting in 2018. The main rule is that all Research Council-funded research projects that generate data must have a DMP. The DMP should be a living document that is updated throughout the project period, and should cover: which data are to be generated, how the data are to be described, where the data will be stored and whether and how they may be shared. The plan should be made public. The DMPs must be in place when projects submit their revised grant applications, but they will not be part of the Research Council’s application review process.<br />The institutions are responsible for determining how they will provide access to the data. Under certain circumstances, the Research Council will require storage of the data in specific national or international archives (e.g. at NSD - Norwegian Centre for Research Data).</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading4934">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse4934" aria-controls="collapse4934">
+												Serbia
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse4934" class="collapse" role="tabpanel" aria-labelledby="heading4934">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong> Serbian funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p>Ministarstvo prosvete, nauke i tehnološkog razvoja Republike Srbije (Ministry of Education, Science and Technological Development of the Republic of Serbia), <br />Fond za nauku Republike Srbije (<a href="http://fondzanauku.gov.rs/?lang=en" target="_blank">Science Fund of the Republic of Serbia</a>)</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3552">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3552" aria-controls="collapse3552">
+												Slovenia
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3552" class="collapse" role="tabpanel" aria-labelledby="heading3552">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Slovenian funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.arrs.si/en/" target="_blank">Slovenian Research Agency</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3547">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3547" aria-controls="collapse3547">
+												Sweden
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3547" class="collapse" role="tabpanel" aria-labelledby="heading3547">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Swedish funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.formas.se/en/start-page.html" target="_blank">Formas</a></p>
+  </td>
+<td>  <p>Anyone applying for funding from Formas needs to have a data management plan that explains how the data produced in the project will be handled after the project has ended. The plan should not be submitted us unless specifically required in the relevant call text, but you should be able to present the plan upon request. <a href="https://formas.se/en/start-page/about-formas/what-we-do/open-science.html" target="_blank">More information</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.rj.se/en/" target="_blank">Riksbankens Jubileumsfond (RJ)</a></p>
+  </td>
+<td>  <p>'A data management plan must be in place for data generated within the project when the project begins. <a href="https://www.rj.se/en/about-rj2/guidelines/policy-for-open-access/data-management-plan-for-rj/" target="_blank">More information</a></p>
+  </td>
+<td>  <p>Recommend Swedish Research Council's national template for data management plans. <a href="https://dmponline.dcc.ac.uk/template_export/1424594839.pdf" target="_blank">Template - Swedish Research Council via DMPOnline</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://forte.se/en/" target="_blank">Forte</a></p>
+  </td>
+<td>  <p>Recommended in accordance with the recommendations of administrating organisation.</p>
+  </td>
+<td>  <p>Yes, <a href="https://dmponline.dcc.ac.uk/template_export/1824870589.pdf" target="_blank">DMP Online</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.vr.se/english.html" target="_blank">Vetenskapsrådet (VR)</a></p>
+  </td>
+<td>  <p>Yes</p>
+  </td>
+<td>  <p>Yes, <a href="https://www.vr.se/download/18.4c08ead31757c17bc54c48/1606492498847/Data%20management%20plan%20template_VR2020.pdf" target="_self">see template</a> (.pdf) or <a href="https://dmponline.dcc.ac.uk/" target="_blank">DMP Online</a></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://kaw.wallenberg.org/en" target="_blank">Knut and Alice Wallenberg Foundation</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://mmw.wallenberg.org/en" target="_blank">Marianne and Marcus Wallenberg Foundation </a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://maw.wallenberg.org/en" target="_blank">Marcus and Amalia Wallenberg Foundation </a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.stint.se/en/" target="_blank">Stint</a></p>
+  </td>
+<td>  <p>No</p>
+  </td>
+<td>  <p>No</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+<p>In Sweden, good data management is considered a key component for open access to research data, as well as a foundation for FAIR data. For the Swedish Research Council (Vetenskapsrådet, VR), a data management plan is a requirement for an approved application for funding, for all applications as of 2019. Other national public research funding bodies also require data management plans in new calls for applications. This applies to Formas, Forte, and Riksbankens Jubileumsfond, which require a DMP to be set up when funding is granted.</p><p>VR has appointed a national reference group, consisting of researchers, representatives for universities, archives, libraries, and research funding bodies, to collaborate on the work on data management plans. The national reference group has four working groups. These groups address concepts and definitions, stakeholders, DMP users, and specifications for a national tool for data management plans. Work is already in progress for a national DMP tool, and the plan is to implement a first “light” version of the tool in December 2019.</p><p>The Swedish National Data Service provides a guide and a <a href="https://snd.gu.se/en/manage-data/guides/dmp-checklist" target="_blank">checklist for a data management plan</a>.</p><p>Some universities across Sweden have, on their websites, recommendations on using SND’s checklist or other organisations’ DMP tools.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3554">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3554" aria-controls="collapse3554">
+												Switzerland
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3554" class="collapse" role="tabpanel" aria-labelledby="heading3554">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Swiss funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.snf.ch/en/Pages/default.aspx" target="_blank">The Swiss National Science Foundation</a></p>
+  </td>
+<td>  <p>Yes, as of October (2017), data management plans are an integral part of project funding applications submitted to the SNSF. The data management plans do not need to be finalised by the submission deadline. The submitted DMP is considered a notice of intention. It is a requirement for any transfer of funding. Researchers are encouraged to adapt its contents as the project evolves. A final version must be made available at the end of the grant and will then been made available on the SNSF’s P3 database. See the <a href="http://www.snf.ch/en/theSNSF/research-policies/open_research_data/Pages/data-management-plan-dmp-guidelines-for-researchers.aspx" target="_blank">Guidelines for researchers</a> (SNF, 2017).   </p>
+  </td>
+<td>  <p>Yes, see <a href="http://www.snf.ch/SiteCollectionDocuments/DMP_content_mySNF-form_en.pdf" target="_blank">Data Management Plan</a> (SNF, 2017)</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3546">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3544" href="#collapse3546" aria-controls="collapse3546">
+												UK
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3546" class="collapse" role="tabpanel" aria-labelledby="heading3546">
+										<div class="pcard-block">
+									 
+ 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>UK funding institution</strong></p>
+  </td>
+<td>  <p><strong>DMP requirements </strong></p>
+  </td>
+<td>  <p><strong>DMP template?</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://wellcome.ac.uk/" target="_blank">Wellcome Trust</a></p>
+  </td>
+<td>  
+<ul>
+
+<li><strong>At grant submission</strong><br />A DMP should be provided for grant applications for projects that aim to create a database resource or will generate significant datasets that could be shared. For such an application, you need to include:
+<ul>
+
+<li>The data outputs your research will generate</li>
+
+<li>When you intend to share your data</li>
+
+<li>Where your data will be made available</li>
+
+<li>How your data will be accessible to others</li>
+
+<li>Whether limits to data sharing are required</li>
+
+<li>How key datasets will be preserved</li>
+
+<li>Resources required</li>
+
+</ul>
+</li>
+
+</ul>
+<p>See '<a href="https://wellcome.ac.uk/funding/managing-grant/developing-outputs-management-plan" target="_blank">Developing an outputs management plan</a>' (Wellcome (n.d.))</p>
+  </td>
+<td>  <p>Yes, <a href="https://dmponline.dcc.ac.uk/" target="_blank">via DMP Online</a> (Digital Curation Centre, 2017)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="http://www.esrc.ac.uk/" target="_blank">Economic and Social Research Council</a></p>
+  </td>
+<td>  <p>Yes, at grant submission. See the <a href="https://www.ukri.org/wp-content/uploads/2021/07/ESRC-200721-ResearchDataPolicy.pdf" target="_blank">ESRC Research Data Policy</a> (ESRC, n.d.)    </p>
+  </td>
+<td>  <p>Yes, <a href="https://dmponline.dcc.ac.uk/" target="_blank">via DMPOnline</a> (Digital Curation Centre, 2017)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.cancerresearchuk.org/" target="_blank">Cancer Research UK</a> </p>
+  </td>
+<td>  <p>Yes, at grant submission</p>
+  </td>
+<td>  <p><a href="http://www.cancerresearchuk.org/funding-for-researchers/applying-for-funding/practical-guidance-for-researchers-on-writing-data-sharing-plans#qanda3" target="_blank">Yes </a>(Cancer Research (n.d.)</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p><a href="https://www.gov.uk/government/organisations/department-for-international-development" target="_blank">Department for International Development</a></p>
+  </td>
+<td>  <p>Yes, at grant submission</p>
+  </td>
+<td>  <p><a href="https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/181176/DFIDResearch-Open-and-Enhanced-Access-Policy.pdf" target="_blank">Yes</a> (Department of International Development (2013))</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div><h3 class="padtop30px">Open Data and Open Science policies in Europe</h3><p>For a snapshot of various Open Data and Open Science policies, as they currently stand throughout Europe, you can have a look at <a href="https://zenodo.org/records/4725817" target="_self">this report by SPARCEurope and the Digital Curation Centre</a> (Sveinsdottir et al. 2021).</p>				
+				<nav class="next" aria-label="Paging - bottom">
+
+<ul class="pager">									<li><a href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Next &raquo;</a></li>  	   
+																																																													</ul>
+</nav>
+</div>
+				</div>				
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+	
+			</main>				
+
+
+    
+		<footer class="section-footer pdb-30 pdt-30 footer-dmeg">
+			<div class="container">
+			
+		
+		
+				<div class="row">
+				
+				
+					<div class="col-md-4"><h3>LICENCE</h3>
+				<img id="cc" src="/design/dmeg/images/cc-by-sa.png" alt="Licence" />
+											<p>
+					The Data Management Expert Guide by CESSDA ERIC is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+					All material under this licence can be freely used, as long as CESSDA ERIC is credited as the author.
+						</p>
+					</div>
+					
+										<div class="col-md-4 quick-link">
+		
+							
+			<h3>CITATION</h3>
+						<p>
+						
+						CESSDA Training Team (2017 - 2022). <em>CESSDA Data Management Expert Guide.</em>
+						<br>
+						Bergen, Norway: CESSDA ERIC. Retrieved from <a href="/">https://dmeg.cessda.eu/</a>
+						
+						</p>
+							
+					</div>
+					<div class="col-md-4">
+					
+					   <h3>CONTACT</h3>
+                            
+                            <address>
+							<span class="fa fa-envelope"></span>
+							<a href="mailto:training@cessda.eu">training@cessda.eu</a>
+							</address>
+					
+						<p>The Data Management Expert Guide is created for CESSDA ERIC by
+						<a href="https://www.adp.fdv.uni-lj.si/eng/" target="_blank">ADP</a>, 
+						<a href="https://aussda.at/en/" target="_blank">AUSSDA</a>, 
+						<a href="http://archiv.soc.cas.cz/en" target="_blank">CSDA</a>, 
+						<a href="https://dans.knaw.nl/en" target="_blank">DANS</a>, 
+						<a href="http://forscenter.ch/en/" target="_blank">FORS</a>, 
+						<a href="http://www.fsd.uta.fi/en/" target="_blank">FSD</a>, 
+						<a href="https://www.gesis.org/en/home/" target="_blank">GESIS</a>, 
+						<a href="https://sikt.no/en/home" target="_blank">NSD (Sikt)</a>, 
+						<a href="https://snd.se/en" target="_blank">SND</a>, 
+						<a href="https://sodanet.gr/" target="_blank">So.Da.Net</a>
+						
+						and 
+						<a href="http://ukdataservice.ac.uk/" target="_blank">UKDS</a> 
+						and is illustrated and edited by 
+						<a href="http://www.verbeeldingskr8.nl/#home" target="_blank">Verbeeldingskr8</a>. </p>
+						
+					
+					</div>
+					
+					
+					
+				</div>
+			</div>
+		</footer>
+
+
+ 
+					
+		<!-- JavaScripts
+		========================== -->
+	
+	
+		<script src="/design/dmeg/js/fontawesome-all.js"></script>
+		<script src="/design/dmeg/js/jquery.sticky.js"></script>
+		<script src="/design/dmeg/js/owl.carousel.min.js"></script>
+				<script src="/design/dmeg/js/TweenMax.min.js"></script>
+		<script src="/design/dmeg/js/mainV11.js"></script>
+
+
+
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//analytics.cessda.eu/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '11']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+
+
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+

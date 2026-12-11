@@ -1,0 +1,3248 @@
+{
+ "fetched": "2026-12-11",
+ "by": "Claude Code workflow agents through the session proxy (runs wf_92ba42fc-c02 and wf_ac92b22b-a22)",
+ "files": [
+  {
+   "group": "cessda",
+   "file": "cessda/dmeg-landing-page.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/",
+   "title": "Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No version number or update date printed for the web guide. Footer citation: 'CESSDA Training Team (2017 - 2022)'. Links to DMP checklist files named *_v2.0.pdf / *_v2.0.docx. HTTP Last-Modified header: Sun, 08 Nov 2026 05:53:05 GMT (server header, not printed on the page). Fetched 2026-12-11.",
+   "sha256": "bcaac432403de72b34d99f88f915a58139c094e27b75dd2edaae10c0ea4a0cf2",
+   "summary": "Landing page of the CESSDA Data Management Expert Guide (DMEG). Gives the title, publisher (CESSDA ERIC, Bergen, Norway), licence (CC BY-SA 4.0), citation (CESSDA Training Team, 2017-2022), the Zenodo DOI for the full downloadable guide, and the seven chapters (Plan, Organise & Document, Process, Store, Protect, Archive & Publish, Discover). It says the guide is for social science researchers early in research data management. Built by CESSDA service providers, including SND (Sweden), with DANS leading.",
+   "quotes": [
+    {
+     "topic": "planning / DMP",
+     "text": "The DMEG is designed by European experts to help social science researchers make their research data Findable, Accessible, Interoperable and Reusable (FAIR)."
+    },
+    {
+     "topic": "planning / DMP",
+     "text": "As the data management plan (DMP) is an important tool to structure the research data management of your project, it plays a central role in this guide."
+    },
+    {
+     "topic": "licence",
+     "text": "The Data Management Expert Guide by CESSDA ERIC is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License."
+    },
+    {
+     "topic": "citation / date",
+     "text": "CESSDA Training Team (2017 - 2022). CESSDA Data Management Expert Guide."
+    },
+    {
+     "topic": "publisher",
+     "text": "Bergen, Norway: CESSDA ERIC. Retrieved from https://dmeg.cessda.eu/"
+    },
+    {
+     "topic": "version",
+     "text": "You can download the full DMEG for your personal study offline (DOI: 10.5281/zenodo.3820473)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch1-plan.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/1.-Plan/",
+   "title": "1. Plan - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "9c9a87d5e776d7bee52b4cb5a41d13019ec6feaf0d13e72c63b2cdcb1b3ffd3f",
+   "summary": "Chapter 1 (Plan) index page: lists the main take-aways (DMP concepts, FAIR) and the main authors (Ulf Jakobsson and Malin Lundgren of SND, and Ricarda Braukmann of DANS). It has a full table of contents for the guide.",
+   "quotes": [
+    {
+     "topic": "planning / DMP",
+     "text": "This introductory chapter features a brief introduction to research data management and data management planning."
+    },
+    {
+     "topic": "planning / DMP",
+     "text": "Familiar with the content elements that make up a DMP;"
+    },
+    {
+     "topic": "authorship",
+     "text": "Ulf Jakobsson, Swedish National Data Service (SND)"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch1-plan-benefits-of-data-management.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/1.-Plan/Benefits-of-data-management/",
+   "title": "Benefits of data management - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "1ac11a8917a5a7b3fea97744ea8978a4a9c9df0c555a043e488e0ce70100e22f",
+   "summary": "Defines research data management and the DMP: a formal, living document covering data during and after the project. Covers funder DMPs and institutional policies, and lists five benefits: thinking ahead, project management, budget, FAIRer data and accountability. Recommends recording PI and ORCIDs, data ownership, and funding and ethics approval registration numbers in the DMP.",
+   "quotes": [
+    {
+     "topic": "data management plans",
+     "text": "A DMP is a formal document that provides a framework for how to handle the data material during and after the research project."
+    },
+    {
+     "topic": "data management plans",
+     "text": "It is a \"living\" document that changes together with the needs of a project and its participants."
+    },
+    {
+     "topic": "institutional policy",
+     "text": "Your institution may have its own policy regarding data management, including what information should be gathered and archived together with research data and publications."
+    },
+    {
+     "topic": "responsibility / registration numbers",
+     "text": "Project management becomes easier if you also include administrative information such as the names and ORCIDs of the Principal Investigator(s) and project members, information on which institution owns the data, registration numbers for funding and ethics board approvals."
+    },
+    {
+     "topic": "information to participants",
+     "text": "E.g. it reminds you to gain consent for future reuse and sharing from research participants."
+    },
+    {
+     "topic": "retention",
+     "text": "whether that future reference is for your own thesis in three years, for an audit in five years or a historical study in fifty years."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch1-plan-european-diversity.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/1.-Plan/European-diversity/",
+   "title": "European diversity - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. The Sweden section describes a national DMP tool planned for 'December 2019', so that text dates from about 2019.",
+   "sha256": "e764b734a766dac2f1e56b7300e6e4cc861c2ae9a893be40bbea52744e9042e2",
+   "summary": "Country-by-country table of funder DMP requirements and templates (EU, Austria, ..., Sweden, Switzerland, UK). The Sweden section covers Formas, RJ, Forte, VR (with a template via DMPOnline) and the Wallenberg foundations, VR's national DMP reference group, and SND's DMP guide and checklist. Parts of the Swedish text are evidently from about 2019.",
+   "quotes": [
+    {
+     "topic": "data management plans (Sweden)",
+     "text": "For the Swedish Research Council (Vetenskapsrådet, VR), a data management plan is a requirement for an approved application for funding, for all applications as of 2019."
+    },
+    {
+     "topic": "data management plans (Sweden)",
+     "text": "This applies to Formas, Forte, and Riksbankens Jubileumsfond, which require a DMP to be set up when funding is granted."
+    },
+    {
+     "topic": "data management plans (Sweden)",
+     "text": "The Swedish National Data Service provides a guide and a checklist for a data management plan."
+    },
+    {
+     "topic": "data management plans (Sweden)",
+     "text": "Some universities across Sweden have, on their websites, recommendations on using SND’s checklist or other organisations’ DMP tools."
+    },
+    {
+     "topic": "currency of content",
+     "text": "Work is already in progress for a national DMP tool, and the plan is to implement a first “light” version of the tool in December 2019."
+    },
+    {
+     "topic": "data management plans",
+     "text": "You can ask at your university or department whether they have a DMP template."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch1-plan-adapt-your-dmp-part-1.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/",
+   "title": "Adapt your DMP: Part 1 - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. Refers to the DMP checklist as (CESSDA, 2019).",
+   "sha256": "ae1d6834b60e41dcb1d3d68cc6aaab77acf9e0085c016cebc27c237431c120bc",
+   "summary": "DMP question set for the 'Overview of your research project' section: title, date and version of the plan, project description, origin of data, researchers, funder, data producer (administrative responsibility), project data contact, data owner(s), roles (who updates and enforces the DMP), and costs and resources including archiving. Links to example qualitative and quantitative DMPs.",
+   "quotes": [
+    {
+     "topic": "responsibility",
+     "text": "Which organisation has the administrative responsibility for the data?"
+    },
+    {
+     "topic": "responsibility",
+     "text": "Which organisation(s) own(s) the data?"
+    },
+    {
+     "topic": "responsibility",
+     "text": "Who is responsible for updating the DMP and making sure that it’s followed?"
+    },
+    {
+     "topic": "data management plans",
+     "text": "What is the date of this DMP version?"
+    },
+    {
+     "topic": "archiving",
+     "text": "Are potential expenses and resources for (preparing the data for) archiving covered?"
+    },
+    {
+     "topic": "responsibility",
+     "text": "Who can be contacted about the project during and after it has finished?"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch3-process.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/3.-Process/",
+   "title": "3. Process - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "7a047c336fd218d6bd0d13f0c0e49bb6521472d7f39c98f241193ac08c291209",
+   "summary": "Chapter 3 (Process) index page. Take-aways cover data entry and coding, file format choice, integrity and authenticity, and a systematic approach to data quality. Main authors: Jindrich Krejčí and Johana Chylikova (CSDA).",
+   "quotes": [
+    {
+     "topic": "file formats",
+     "text": "Understand why the choice of file format should be planned carefully;"
+    },
+    {
+     "topic": "data quality",
+     "text": "Be able to manage the integrity and authenticity of your data during the research process;"
+    },
+    {
+     "topic": "data quality",
+     "text": "Understand the importance of a systematic approach to data quality;"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch3-process-file-formats-and-data-conversion.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/3.-Process/File-formats-and-data-conversion/",
+   "title": "File formats and data conversion - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. Cites DANS (2024) and 4TU (2023).",
+   "sha256": "06716348377de08943e2b20fa0e8c4b9311b9293366a96c77604bb2f93e1838e",
+   "summary": "Separates file formats for short-term processing (proprietary formats such as SPSS, Stata and Excel are acceptable) from long-term preservation (open, standard formats: PDF/A, CSV, ASCII, ODF, XML, TIFF, WAV, and MXF/JPEG2000 for video). Covers fixed and free text formats for quantitative data, QDA exports, risks of loss during conversion, character encoding (UTF-8), and checking the archive's preferred formats in advance.",
+   "quotes": [
+    {
+     "topic": "archive file formats",
+     "text": "Standard, open and widespread formats are advisable for long-term storage as they typically undergo fewer changes."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "Examples of open formats are PDF/A, CSV, TIFF, ASCII, Open Document Format (ODF), XML, Office Open XML, JPEG 2000, PNG, SVG, HTML, XHTML, RSS, CSS, etc."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "Long-term preservation of quantitative data is typically best off with simple text (ASCII) formats accompanied by a structured documentation file"
+    },
+    {
+     "topic": "archive file formats",
+     "text": "Digital versions of documents are usually kept in the PDF/A format."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "For audio files the recommended longterm format is WAV, video files are advised to be stored in MXF (Material eXchange Format) and JPEG2000 (Fleischhauer, 2010)."
+    },
+    {
+     "topic": "data quality / conversion",
+     "text": "For this reason, the conversion itself should be done by a researcher familiar with the data, so that they can check for potential undesirable changes in the data that occurred as a result of the conversion."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch3-process-wrap-up-data-quality.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/3.-Process/Wrap-up-Data-quality/",
+   "title": "Wrap up: Data quality - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "18e369552241b9e7b5b2f9d7612c0c8a929403b78f1cd1eb9f872cd02cc4e186",
+   "summary": "Data quality wrap-up: quality as 'fitness to use', with different quality concepts for quantitative and qualitative research. Describes total quality management with the European Statistical System quality principles (cost-effectiveness, relevance, timeliness, accuracy, coherence, accessibility).",
+   "quotes": [
+    {
+     "topic": "data quality",
+     "text": "How you organise, document and process data has a clear impact on data quality and thus also on reliability and adequacy of research findings."
+    },
+    {
+     "topic": "data quality",
+     "text": "Quality is often defined as “fitness to use”."
+    },
+    {
+     "topic": "data quality",
+     "text": "The results must not only be accurate but must be delivered in time, understandable and clear, and meet other potential users’ needs, e.g. comparability and coherence with other databases."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch4-store.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/4.-Store/",
+   "title": "4. Store - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "ea138b5c3569b1dd8e2deed699a5139bf5fc79633855d263640dd1745520e7a6",
+   "summary": "Chapter 4 (Store) index page. Take-aways cover storage solutions, backup and disaster recovery, and protection with passwords and encryption. Based on UK Data Service, MANTRA and RDNL material. Main author: Jonas Recker (GESIS).",
+   "quotes": [
+    {
+     "topic": "storage and security",
+     "text": "Able to plan a backup and disaster recovery strategy to ensure that no data loss, e.g. through human error or hardware failure, will occur during the project;"
+    },
+    {
+     "topic": "storage and security",
+     "text": "Able to decide when and how to protect your data against unauthorised access with strong passwords and encryption."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch4-store-storage.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/4.-Store/Storage/",
+   "title": "Storage - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. Still names the US/EU Privacy Shield as an example of adequate protection.",
+   "sha256": "c9d48f9d1cd973ba0626aa849fc26a91eac9c30fb5bd3521f35d0ddaf31d1548",
+   "summary": "Compares storage solutions (portable devices, cloud, local computers, networked or university drives) with precautions for sensitive personal data: encrypt before cloud upload, prefer European or institutional cloud services, use shared university servers with access rights. Also covers storage media, replacing media every 2-5 years, and checksum integrity checks. It is generic and names no approved systems for any institution.",
+   "quotes": [
+    {
+     "topic": "storage systems",
+     "text": "Which storage solutions are suitable for personal data?"
+    },
+    {
+     "topic": "storage systems",
+     "text": "Do: Opt for European, national, or institutional cloud services which store data in Europe if possible."
+    },
+    {
+     "topic": "storage systems",
+     "text": "Do not: use for unencrypted (sensitive) personal data."
+    },
+    {
+     "topic": "transfer abroad",
+     "text": "The General Data Protection Regulation (GDPR) only permits personal data to be stored within the EU, unless:"
+    },
+    {
+     "topic": "transfer abroad (outdated reference)",
+     "text": "There are adequate and equivalent levels of data protection in place (e.g. the US/EU Privacy Shield agreement)."
+    },
+    {
+     "topic": "access control",
+     "text": "Do: work with rights and permissions to ensure that not everyone has access to everything if this is not required (e.g. access to master files more restricted than access to working files)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch4-store-backup.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/4.-Store/Backup/",
+   "title": "Backup - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "fd3e6b2bffb2bd47bad76b059785c1b10e06b896486734147a07179110718e65",
+   "summary": "A 10-step backup strategy: check the institution's strategy; choose full, differential or incremental backups; keep three copies on two media types with one off-site; plan capacity and automation; set how long backups are kept and how they are destroyed; protect personal data in backups; have a disaster recovery plan; and assign responsibilities. Includes a checksum case study.",
+   "quotes": [
+    {
+     "topic": "storage / backup",
+     "text": "Find out whether your institution has a backup strategy."
+    },
+    {
+     "topic": "storage / backup",
+     "text": "Make at least three backup copies of the data on at least two different types of storage media"
+    },
+    {
+     "topic": "storage / backup",
+     "text": "Keep storage devices in separate locations with at least one off-site"
+    },
+    {
+     "topic": "security",
+     "text": "Make sure that backups of data containing sensitive information are protected against unauthorised access in the same manner as the original files."
+    },
+    {
+     "topic": "responsibility",
+     "text": "Never assume that someone will take care of backups and data recovery."
+    },
+    {
+     "topic": "retention / disposal",
+     "text": "If sensitive data is involved, make sure that any deleted data are truly gone and cannot be recovered in any way."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch4-store-security.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/4.-Store/Security/",
+   "title": "Security - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. Cites software references dated 2024.",
+   "sha256": "70470e316dc0b1f8250e340c6e2e5bca25950e8008cf5cf962e58139d66d1f00",
+   "summary": "Security measures: passwords and passphrases, encryption (BitLocker, FileVault, PGP/GPG, VeraCrypt), physical, network and computer security, secure disposal (physical destruction or secure erasure, and checking with the IT department and administration), and organisational measures (policies, restricted access, removing access for people who leave).",
+   "quotes": [
+    {
+     "topic": "security",
+     "text": "Data security can be considerably increased with the help of technical measures. However, these must be accompanied by organisational measures in the form of policies and guidelines."
+    },
+    {
+     "topic": "security",
+     "text": "Do: encrypt confidential data, especially before transmitting it online, uploading it to the cloud, or transporting it on portable devices."
+    },
+    {
+     "topic": "disposal / responsibility",
+     "text": "Contact the IT department and the administration of your university or institute to find out about regulations and procedures for secure destruction of confidential data."
+    },
+    {
+     "topic": "disposal",
+     "text": "Note, though, that especially for solid state drives and USB flash drives only physical destruction is a 100% guarantee that the data cannot be recovered."
+    },
+    {
+     "topic": "access control",
+     "text": "In addition, create a routine to ensure you adapt authorisations in case someone leaves the team."
+    },
+    {
+     "topic": "disposal",
+     "text": "Merely hitting the “delete” button on your computer or mobile device is not enough."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/",
+   "title": "5. Protect - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "412abec1dfc3c96cd51902db48208520cdc81005bbb61a2e1b1026d761ca545e",
+   "summary": "Chapter 5 (Protect) index page. Take-aways cover legal and ethical obligations, GDPR, informed consent, anonymisation and access controls. It carries an explicit 'not legal advice' disclaimer. Main authors: Scott Summers (UKDS) and Libby Bishop (UKDA/GESIS).",
+   "quotes": [
+    {
+     "topic": "legal status of guidance",
+     "text": "Any guidance and advice within this module do not constitute legal advice."
+    },
+    {
+     "topic": "GDPR",
+     "text": "Understand the impact of the General Data Protection Regulation (GDPR; European Union, 2016a);"
+    },
+    {
+     "topic": "information to participants",
+     "text": "Be able to define what elements should be integrated into a consent form;"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-ethics-and-data-protection.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Ethics-and-data-protection/",
+   "title": "Ethics and data protection - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "6d3850094002b7953e02a751c11f7922929aed476269eaa9b7f82b2864c0b082",
+   "summary": "Introduces the RESPECT code (scientific standards, compliance with the law, avoiding harm), the GDPR definitions of personal data, and the special categories (including health data). Frames consent, anonymisation, copyright clarity and access control as the route to ethical and legal data sharing.",
+   "quotes": [
+    {
+     "topic": "GDPR",
+     "text": "The GDPR applies only to the data of living persons."
+    },
+    {
+     "topic": "GDPR special categories",
+     "text": "Data concerning health;"
+    },
+    {
+     "topic": "sharing personal data",
+     "text": "In the coming paragraphs, we will show how a combination of gaining consent, anonymising data, gaining clarity over who owns the copyright to your data and controlling access to data can enable the ethical and legal sharing of data."
+    },
+    {
+     "topic": "information to participants",
+     "text": "For example, participation in the research project should be voluntary and on the basis of fully informed consent."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-ethical-review-process.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Ethical-review-process/",
+   "title": "Ethical review process - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "c25ed3c976b56a9f5561df7ab806fef27781d2a3a2ef591321fb4dfaf7f67361",
+   "summary": "Covers ethical review in general (RECs, ethical self-assessment, the H2020 ethics steps) and country tabs. The Sweden tab summarises the Ethical Review Act (2006:460): risk/benefit, competence, and information to participants including the identity of the research principal, voluntariness and the right to withdraw. It also says a Data Protection Official for Research is needed when processing personal data at a Swedish university or authority. This is the closest the guide gets to DPO involvement; it does not describe registration of processings.",
+   "quotes": [
+    {
+     "topic": "Sweden: DPO",
+     "text": "In Sweden, if you are going to process personal data, and you work with research at a Swedish university or authority, you need a Data Protection Official for Research to help you ascertain that you follow the GDPR and Swedish legislation."
+    },
+    {
+     "topic": "Sweden: ethical review",
+     "text": "The Act concerning the Ethical Review of Research Involving Humans (2006:460) was implemented with the purpose to protect the individual person and ensure respect for human dignity in research."
+    },
+    {
+     "topic": "Sweden: information to participants",
+     "text": "Researchers are required to inform study participants of the overall plan for the research, the purpose of the research, the methods that will be used, the consequences and risks that the research may entail, the identity of the research principal, and the facts that participation is voluntary and that participants can withdraw their participation at any time."
+    },
+    {
+     "topic": "Sweden: ethical review",
+     "text": "An ethical review is always required, even if study participants have given their expressed consent to the use and handling of their data."
+    },
+    {
+     "topic": "ethical review",
+     "text": "Ethics review by a Research Ethics Committee (REC) is typically required when (sensitive) personal data are being collected."
+    },
+    {
+     "topic": "ethical review",
+     "text": "Regardless whether there is a formal requirement, we recommend you to perform an ethical self-assessment."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-processing-personal-data.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/",
+   "title": "Processing personal data - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. The Q&A section is attributed to a '2019 CESSDA Webinar'.",
+   "sha256": "3610f3f2d841eaeca08690c4902fa20b78da4e26c680c16e291abec775469e06",
+   "summary": "GDPR Art. 5 principles, the Art. 89 research exemption (further processing and longer storage allowed with safeguards such as pseudonymisation), and the six legal bases (consent, public task and legitimate interest named as most applicable to research). A 'GDPR in practice' checklist covers controller, legal basis, agreements, DPIA and information to participants. A Q&A gives DPIA triggers (two or more WP248 criteria), joint DPIAs, and archives as processors or controllers.",
+   "quotes": [
+    {
+     "topic": "responsibility / controller",
+     "text": "determine who will be the data controller (possibly your institution)"
+    },
+    {
+     "topic": "DPIA",
+     "text": "consider whether a Data Protection Impact Assessment is needed (see details on this in the GDPR Questions and Answers below)"
+    },
+    {
+     "topic": "information to participants",
+     "text": "communicate to research participants how personal data collected about them will be used, stored, processed, transferred, who the data controller is (with their contact details), the legal ground and purpose of the processing, the period of retention and their rights; this can be done via an information sheet or a webpage (e.g. privacy notice)"
+    },
+    {
+     "topic": "DPIA",
+     "text": "A DPIA is required for data processing that is likely to result in a high risk to the rights and freedoms of individuals. In practice this means if at least two of these criteria apply"
+    },
+    {
+     "topic": "retention",
+     "text": "Also, personal data may be stored for longer periods for such purposes."
+    },
+    {
+     "topic": "legal basis",
+     "text": "For each research project, if personal data will be collected and processed, the most appropriate legal basis needs to be decided and recorded (and should not be changed at a later date)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-diversity-in-data-protection.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/Diversity-in-data-protection/",
+   "title": "Diversity in data protection - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'. The Sweden tab cites 'Ulf Görman, 2025', so it was updated in 2025 or later.",
+   "sha256": "c3e683abde799e639313dcb0444a4bf95c412c10a203d227911523452e23b470",
+   "summary": "Country tabs on national data protection law (Austria, Finland, Croatia, Germany, Greece, Netherlands, Norway, North Macedonia, Serbia, Slovenia, Sweden, Switzerland, UK). The Sweden tab covers ethical review by the Etikprövningsmyndigheten (EPM), always required for sensitive personal data; good research practice (VR); the GDPR duty to inform with the disproportionate-effort exception; the constitutional exceptions (TF, YGL); and a pointer to SND. Researchers and PIs are made responsible for knowing local rules.",
+   "quotes": [
+    {
+     "topic": "responsibility",
+     "text": "It is one of the key responsibilities of researchers and the Project Principal Investigators to familiarise themselves with the local laws, rules and ethical requirements for their projects."
+    },
+    {
+     "topic": "Sweden: ethical review",
+     "text": "If sensitive personal data is to be processed in a research project, approved ethical review from the Swedish Ethical Review Authority is always required."
+    },
+    {
+     "topic": "Sweden: information to participants",
+     "text": "An essential part of the GDPR is that research participants, or data subjects, must be informed about how their data will be processed."
+    },
+    {
+     "topic": "Sweden: information to participants",
+     "text": "There are certain exceptions from this obligation, such as when providing the information would require disproportionate effort, for instance, in registry-based research."
+    },
+    {
+     "topic": "Sweden: ethical review",
+     "text": "The Guide to the Ethical Review of Research on Humans (Ulf Görman, 2025) provides information to help researchers decide if a planned research project needs to be ethically reviewed."
+    },
+    {
+     "topic": "Sweden",
+     "text": "The Swedish National Data service website has more information about ethical review and processing research material with personal data."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-informed-consent.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Informed-consent/",
+   "title": "Informed consent - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "b93ed66b0ea90d2f55e8dfd0163c22ccf12edf7c2fde822577bd8cab26a7943e",
+   "summary": "Informed consent: what to tell participants, what a good information sheet contains (purpose, risks, sponsor, complaints, withdrawal, storage, archiving and sharing, anonymisation), written versus verbal consent, process consent, and documenting consent under GDPR. A European comparison table has a Sweden row: consent required for research on humans, biological material or sensitive personal data; written; one-off.",
+   "quotes": [
+    {
+     "topic": "information to participants",
+     "text": "Details of the research, e.g. the funding source, sponsoring institution, name of project, contact details for researchers and how to file a complaint;"
+    },
+    {
+     "topic": "information to participants",
+     "text": "The planned usage of the data during the research, dissemination, storage, publishing and archiving of the data;"
+    },
+    {
+     "topic": "information to participants",
+     "text": "The procedures for safeguarding personal information, maintaining confidentiality and anonymising data, particularly in relation to data archiving, sharing and reuse."
+    },
+    {
+     "topic": "consent documentation",
+     "text": "The GDPR requires that researchers document consent if consent is the legal basis for processing personal data."
+    },
+    {
+     "topic": "Sweden (consent table row)",
+     "text": "Yes, if research is carried out on humans, biological material, or sensitive personal data"
+    },
+    {
+     "topic": "Sweden (consent table row)",
+     "text": "Written consent is required"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch5-protect-anonymisation.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/5.-Protect/Anonymisation/",
+   "title": "Anonymisation - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "547b400b54e2f3467ddbab5d953f72c04a58b230b21b246a991e15080f5aca2e",
+   "summary": "Explains direct and indirect identifiers, anonymisation versus pseudonymisation under the GDPR (the key is kept separately), and best practice for anonymising quantitative and qualitative data, including a Finnish identifier table. No Sweden-specific content.",
+   "quotes": [
+    {
+     "topic": "pseudonymisation",
+     "text": "Whereas anonymisation irreversibly destroys any way of identifying the data subject, in theory, pseudonymisation allows to re-identify the data subject with additional information."
+    },
+    {
+     "topic": "anonymisation",
+     "text": "Anonymous data is data that cannot identify individuals in the dataset in any way."
+    },
+    {
+     "topic": "key storage",
+     "text": "Create an anonymisation log (also known as a de-anonymisation key) of all replacements, aggregations or removals made and store such a log securely and separately from the anonymised data files."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch6-archive-publish.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/6.-Archive-Publish/",
+   "title": "6. Archive & Publish - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "f73f0ffc21ef4b18ef2662acc18ecb45222c60876b89b7fc96561b1787e2c8e5",
+   "summary": "Chapter 6 (Archive & Publish) index page. Take-aways cover archiving versus publishing, publication services, repository selection and promotion. Main authors: Sonja Bezjak and Irena Vipavc Brvar (ADP, Slovenia).",
+   "quotes": [
+    {
+     "topic": "archiving",
+     "text": "Understand the difference between data archiving and data publishing;"
+    },
+    {
+     "topic": "archiving",
+     "text": "Be able to select a data repository which fits your research data's needs;"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch6-archive-towards-archiving-publication.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/6.-Archive-Publish/Towards-archiving-publication/",
+   "title": "Towards archiving & publication - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "91b0bb847e8b3f95a4c19964d0360e768c3769375e574f60811fa83f5ec36572",
+   "summary": "Distinguishes archiving (long-term storage and preservation, access for verification) from publishing (public disclosure for reuse). Lists researcher incentives and external drivers (funder and publisher policies, e.g. PLOS ONE data availability).",
+   "quotes": [
+    {
+     "topic": "archiving / long-term preservation",
+     "text": "Research data archiving is about storing and preserving research data for the long term."
+    },
+    {
+     "topic": "archiving / file formats",
+     "text": "In all cases, you should store your data safely, in a suitable file format, with adequate documentation."
+    },
+    {
+     "topic": "archiving",
+     "text": "You can then also allow access to others for verification purposes when such a request arrives."
+    },
+    {
+     "topic": "publishing",
+     "text": "Publishing your data is the act of publicly disclosing the research data you have collected, making them findable, accessible and reusable."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch6-archive-selecting-data-for-publication.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/6.-Archive-Publish/Selecting-data-for-publication/",
+   "title": "Selecting data for publication  - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "880fcd23f4f7ceba8da67a0f4e822fa6b43e491ff35ec7bf9b9f152ea045c033",
+   "summary": "Short page with criteria for choosing which data to publish: reuse potential and reusability, including legal objections to publication. It concerns selection for publication, not gallring or retention.",
+   "quotes": [
+    {
+     "topic": "selection",
+     "text": "Are there any legal objections which prevent the data from being published?"
+    },
+    {
+     "topic": "information to participants",
+     "text": "Most of the time it is not too late to document your data properly and address other issues like gaining consent for sharing retrospectively (see 'Informed Consent')."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch6-archive-data-publishing-routes.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/6.-Archive-Publish/Data-publishing-routes/",
+   "title": "Data publishing routes - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "85f0868bff7505a2890e110629b601dbed02e6e2c633e445d6c8fd9a34e7c227",
+   "summary": "Compares five publishing routes (journal supplement, institutional repository, general-purpose repository, domain repository, trusted domain repository) with their pros and cons. Gives the OpenAIRE order of preference: trusted domain repository, then institutional, then general-purpose, then re3data. Trusted repositories offer format migration and access control for sensitive personal data.",
+   "quotes": [
+    {
+     "topic": "long-term preservation",
+     "text": "Publishing with a small \"p\" means that there are no guarantees that the data will be there after some time or that the files will not get corrupted."
+    },
+    {
+     "topic": "institutional repository",
+     "text": "May not offer sustainable long-term access to your data collection;"
+    },
+    {
+     "topic": "trusted repository / file formats",
+     "text": "Provides preservation and curation to community standards, e.g. file formats migration;"
+    },
+    {
+     "topic": "trusted repository / personal data",
+     "text": "Ability to control access of (sensitive) personal data;"
+    },
+    {
+     "topic": "long-term preservation",
+     "text": "Do take note that long-term preservation of your data collection is not always guaranteed."
+    },
+    {
+     "topic": "repository choice",
+     "text": "Sometimes the repository is already determined by your funder or another external party."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "cessda",
+   "file": "cessda/ch6-archive-publishing-with-cessda-archives.html",
+   "url": "https://dmeg.cessda.eu/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/",
+   "title": "Publishing with CESSDA archives - Data Management Expert Guide",
+   "language": "en",
+   "versionOrDate": "No page date printed; site footer citation 'CESSDA Training Team (2017 - 2022)'.",
+   "sha256": "0c74e9c433a87aa53feb756151f4178e4efe0e40a8a9d27cae3618e37f30fa57",
+   "summary": "Covers depositing with CESSDA archives: the required metadata (DDI and CESSDA vocabularies), findability, citation, access categories and licensing, longevity (file format advice and conversion), and a per-archive quality-check table. Sweden (SND): no content quality control, only readability and completeness.",
+   "quotes": [
+    {
+     "topic": "archiving personal data",
+     "text": "CESSDA archives aim to make the research data accessible with as few restrictions as possible, while at the same time protecting (sensitive) personal data from inappropriate access."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "They give advice on the best file formats for long-term preservation;"
+    },
+    {
+     "topic": "Sweden (SND)",
+     "text": "SND controls that the data is readable and that all data is deposited. No quality control is performed on the content apart from what is provided as metadata."
+    },
+    {
+     "topic": "metadata",
+     "text": "To ensure findability and interoperability, CESSDA archives work towards standardisation of metadata."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-gdpr-pa-ki-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet",
+   "title": "GDPR på Karolinska Institutet",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-05-20",
+   "sha256": "a8a81da11384a6e61039709d869851eb74fd453d6ceb5405b099863db3a5ad46",
+   "summary": "Swedish hub page for GDPR at KI. Links to Integritetsskyddspolicy, Instruktioner för registeranmälan, Anvisningar information till den registrerade, Anvisningar för konsekvensbedömning avseende dataskydd, Anvisningar för handläggning av registerutdrag, Begäran om registerutdrag, Den registrerades rättigheter, Personuppgiftsbiträdesavtal, Vanliga frågor om GDPR, and the GDPR course (Canvas, login). Lists three 'Relaterade styrdokument': the DPIA instructions, the registerutdrag instructions, and the Integritetsskyddspolicy. It has no link to a Swedish GDPR contacts page.",
+   "quotes": [
+    {
+     "topic": "scope of GDPR at KI",
+     "text": "Dataskyddsförordningen (GDPR) reglerar hanteringen av personuppgifter i all KI:s verksamhet."
+    },
+    {
+     "topic": "information to research participants (basics)",
+     "text": "Att följa dataskyddsförordningen (GDPR) innebär bland annat att ni behöver följa de grundläggande principerna, se till att behandlingen har en rättslig grund och informera de registrerade om hur ni hanterar deras personuppgifter."
+    }
+   ],
+   "alsoFetchedFrom": [
+    "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet"
+   ]
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-gdpr-at-ki-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki",
+   "title": "GDPR at KI",
+   "language": "en",
+   "versionOrDate": "Page updated: 08-12-2026 (DD-MM-YYYY, i.e. 2026-12-08)",
+   "sha256": "4bd4f3966944ad21e2317970976b4bf1ab57c3a8c180b71ff7c3882ac3b19285",
+   "summary": "English hub page, the starting point. Links to FAQ on the GDPR, GDPR contacts, Rights of the data subject, Data protection policy, Instructions for data protection impact assessments, Instructions for information to the data subject, Register a processing of personal data, and a GDPR self-study course. The hreflang sv counterpart is gdpr-pa-karolinska-institutet.",
+   "quotes": [
+    {
+     "topic": "scope of GDPR at KI",
+     "text": "The General Data Protection Regulation (GDPR, or Dataskyddsförordningen) for the processing of personal data applies on all handling of personal data at KI."
+    },
+    {
+     "topic": "information to data subjects (basics)",
+     "text": "Complying with the General Data Protection Regulation (GDPR) means, among other things, that you need to follow the fundamental principles, ensure that the processing has a lawful ground and inform the data subjects about how you handle their personal data."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-integritetsskyddspolicy-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/integritetsskyddspolicy",
+   "title": "Integritetsskyddspolicy",
+   "language": "sv",
+   "versionOrDate": "Diarienummer 1-465/2018; Beslutsdatum 2018-06-07; Giltighetstid Tillsvidare; Beslut: Universitetsdirektören; Dokumenttyp Policy; Handläggs av GVS.JPE.Juridiska enheten; Sidan uppdaterad 2025-08-13",
+   "sha256": "efb0e2ba5fc4b809e3800bd9f387384c92906ebe35bbed7ef641fd0c9bd0273d",
+   "summary": "Web rendering of KI's privacy policy (the Swedish counterpart of the English 'Data protection policy' page; the English page has no hreflang link to it). It gives the decision metadata and a summary, and links the full policy PDF (media/468). Data-subject requests go to registrator@ki.se. Complaints go to IMY.",
+   "quotes": [
+    {
+     "topic": "controller (who is responsible)",
+     "text": "Karolinska Institutet, 202100–2973, (KI) är personuppgiftsansvarig för den behandling av personuppgifter som sker inom ramen för Karolinska Institutets verksamhet."
+    },
+    {
+     "topic": "retention of research data / archive",
+     "text": "Inom forskningen vid Karolinska Institutet sparas personuppgifter efter avslutat forskningsprojekt för att efterleva arkivlagen och säkerställa forskningens kvalitet."
+    },
+    {
+     "topic": "retention (general)",
+     "text": "Vi sparar dina personuppgifter så länge det är nödvändigt för de ändamål som de samlades in."
+    },
+    {
+     "topic": "research participants as data subjects",
+     "text": "De vanligaste anledningarna till att vi behandlar dina personuppgifter är att du är student, forskare, deltagare i en forskningsstudie, anställd,"
+    },
+    {
+     "topic": "who handles data-subject requests (registrator)",
+     "text": "Om du vill utnyttja dina rättigheter, har frågor om dataskydd eller är missnöjd med vårt sätt att behandla dina personuppgifter kan du kontakta KI genom"
+    },
+    {
+     "topic": "decision metadata",
+     "text": "Beslut: Universitetsdirektören"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-integritetsskyddspolicy-beslut-sv.pdf",
+   "url": "https://medarbetare.ki.se/media/468/download",
+   "title": "Integritetsskyddspolicy (Dnr 1-465/2018)",
+   "language": "sv",
+   "versionOrDate": "Dnr 1-465/2018; Beslutsdatum 2018-06-07; Gäller fr.o.m. 2018-06-08; Giltighetstid Tillsvidare; Beslut: Universitetsdirektör; Handläggs av Juridiska avdelningen; Revidering: Helt nytt styrdokument",
+   "sha256": "c850cd805214811529611afe98572a4b36ebc772a426825841e5bc64e76f4413",
+   "summary": "The decided policy document, 4 pages. Its text matches the web page except at one point: the PDF names the supervisory authority as 'Datainspektionen', while the web page says 'Integritetsskyddsmyndigheten (IMY)'.",
+   "quotes": [
+    {
+     "topic": "validity",
+     "text": "Gäller fr.o.m. 2018-06-08"
+    },
+    {
+     "topic": "retention of research data / archive",
+     "text": "Inom forskningen vid Karolinska Institutet sparas personuppgifter efter avslutat forskningsprojekt för att efterleva arkivlagen och säkerställa forskningens kvalitet."
+    },
+    {
+     "topic": "disclosure / public access",
+     "text": "Innan en uppgift lämnas ut görs alltid en sekretessprövning."
+    },
+    {
+     "topic": "supervisory authority (outdated name in decided text)",
+     "text": "klagomål till aktuell tillsynsmyndighet, för närvarande Datainspektionen i Sverige."
+    },
+    {
+     "topic": "decision metadata",
+     "text": "Helt nytt styrdokument"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-data-protection-policy-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki/data-protection-policy",
+   "title": "Data protection policy",
+   "language": "en",
+   "versionOrDate": "Page updated: 04-09-2026 (DD-MM-YYYY, i.e. 2026-09-04); no diary number or decision metadata shown",
+   "sha256": "7b45dfc8659ba632c7745339bb6f9427031c18aa1cd406010e6b29f316743d3b",
+   "summary": "English translation of the Integritetsskyddspolicy on the web. It shows no decision metadata and links no PDF. It has no hreflang sv link; the Swedish counterpart is the integritetsskyddspolicy page.",
+   "quotes": [
+    {
+     "topic": "controller",
+     "text": "Karolinska Institutet, 202100-2973, (KI) is the controller for the processing of personal data that takes place within Karolinska Institute business."
+    },
+    {
+     "topic": "retention of research data / archive",
+     "text": "Within research projects at Karolinska Institutet, personal data are saved after the completion of research projects in order to comply with the Archive Act and ensure the quality of research."
+    },
+    {
+     "topic": "retention (general)",
+     "text": "We will keep your personal data for the amount of time necessary to fulfill the purposes they were collected for."
+    },
+    {
+     "topic": "who handles data-subject requests (registrar)",
+     "text": "please contact KI through e-mail to registrator@ki.se or a letter to KI’s Registrar"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-anvisningar-konsekvensbedomning-dataskydd-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/anvisningar-for-konsekvensbedomning-avseende-dataskydd",
+   "title": "Anvisningar för konsekvensbedömning avseende dataskydd",
+   "language": "sv",
+   "versionOrDate": "Diarienummer 1-282/2022; Beslutsdatum 2022-03-11; Giltighetstid Tillsvidare; Beslut: Avdelningschefen för juridiska avdelningen; Dokumenttyp Anvisningar; Handläggs av GVS.IT-Avdelningen; Sidan uppdaterad 2026-03-26",
+   "sha256": "35300f8777bbdd07c132d61d52e857cbd40dfc3e50414ff394565a55ec44c0dc",
+   "summary": "Swedish DPIA instructions page. It summarises the instructions and links the PDF (media/149715) and the Word template (media/149725, not fetched). The 'Handläggs av' field differs between sources: this page says GVS.IT-Avdelningen, the English page says GVS.JPE.Juridiska enheten, and the PDF says 'Juridiska avdelningen, dataskyddsombudet'.",
+   "quotes": [
+    {
+     "topic": "DPIA requirement",
+     "text": "En konsekvensbedömning ska alltid göras om en behandling av personuppgifter sannolikt leder till en hög risk för enskilda personers fri- och rättigheter."
+    },
+    {
+     "topic": "DPIA: duty to decide",
+     "text": "I samband med en personuppgiftsbehandling ska verksamheten ta ställning till om en konsekvensbedömning måste göras."
+    },
+    {
+     "topic": "DPIA template",
+     "text": "Mall för konsekvensbedömning dataskydd (Word, 70.97 KB)"
+    },
+    {
+     "topic": "decision metadata (handling unit on the web page)",
+     "text": "Handläggs av avdelning/enhet: GVS.IT-Avdelningen"
+    }
+   ],
+   "alsoFetchedFrom": [
+    "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/anvisningar-for-konsekvensbedomning-avseende-dataskydd"
+   ]
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-anvisningar-konsekvensbedomning-dataskydd-sv.pdf",
+   "url": "https://medarbetare.ki.se/media/149715/download",
+   "title": "Anvisningar för konsekvensbedömning avseende dataskydd (Dnr 1-282/2022)",
+   "language": "sv",
+   "versionOrDate": "Dnr 1-282/2022; Beslutsdatum 2022-03-11; Gäller fr.o.m. 2022-03-11 och tills vidare; Beslut: Avdelningschefen för juridiska avdelningen; Handläggs av Juridiska avdelningen, dataskyddsombudet; Revidering: Nytt styrdokument",
+   "sha256": "8b43cc87ef03f4ec1039ca78a36eabbc09c9faf96c75d75a1dfc705152f69e54",
+   "summary": "The decided DPIA instructions, 6 pages. A DPIA is always required for large-scale processing of sensitive data, for systematic monitoring of public places and for automated decisions. It is also required when at least two of eight criteria are met and high risk is likely. If no DPIA is made, the reasons must be documented. The DPIA must be saved in the project or case file. The person responsible for the project ensures it is carried out. Suggested participants include 'forskargruppledare (PI)', 'dataskyddsansvarig för avdelning eller institution', 'informationsägare', 'systemägare', 'arkivarie', 'jurist' and 'dataskyddsombud'.",
+   "quotes": [
+    {
+     "topic": "DPIA: doubt rule",
+     "text": "I tveksamma fall ska alltid en konsekvensbedömning göras."
+    },
+    {
+     "topic": "DPIA: mandatory case (health data)",
+     "text": "Vid behandling i stor omfattning av känsliga personuppgifter"
+    },
+    {
+     "topic": "DPIA: vulnerable subjects criterion",
+     "text": "behandlar personuppgifter om personer som av något skäl befinner sig i ett underläge eller i beroendeställning och därför är sårbara, t.ex. barn, anställda, asylsökande, äldre eller patienter"
+    },
+    {
+     "topic": "DPIA: new technology criterion",
+     "text": "använder ny teknik eller nya organisatoriska lösningar, t.ex. applikationer i mobiltelefoner"
+    },
+    {
+     "topic": "DPIA: who is responsible / where filed",
+     "text": "Dokumentationen ska sparas inom det projekt eller det ärende den tillhör. Den som ansvarar för projektet eller ärendet svarar för att konsekvensbedömningen görs."
+    },
+    {
+     "topic": "DPIA: DPO role",
+     "text": "KI:s dataskyddsombud kan bistå med råd vad gäller konsekvensbedömningen."
+    }
+   ],
+   "alsoFetchedFrom": [
+    "https://medarbetare.ki.se/media/149715/download"
+   ]
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-instructions-dpia-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki/instructions-for-data-protection-impact-assessments-0",
+   "title": "Instructions for data protection impact assessments",
+   "language": "en",
+   "versionOrDate": "Diary number 1-282/2022; Decision date 11-03-2022; Validity Tillsvidare; Decision: Head of legal office; Handled by GVS.JPE.Juridiska enheten; Page updated 26-03-2026 (DD-MM-YYYY)",
+   "sha256": "c052053a50db52277e5c7710c7bb8c269ddae2b09817b8e9105914b4be30e5d7",
+   "summary": "English DPIA instructions page. It links the English PDF (media/149745) and the English Word template (media/149755, not fetched).",
+   "quotes": [
+    {
+     "topic": "DPIA requirement",
+     "text": "A data protection impact assessment shall always be carried out if the processing of personal data is likely to result in a high risk to the rights and freedoms of natural persons."
+    },
+    {
+     "topic": "DPIA: duty to decide",
+     "text": "When processing personal data, the processor must decide if an impact assessment is required."
+    },
+    {
+     "topic": "DPIA purpose",
+     "text": "The purpose of an impact assessment is to anticipate risks before they arise."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-instructions-dpia-en.pdf",
+   "url": "https://staff.ki.se/media/149745/download",
+   "title": "Instructions for data protection impact assessments (Ref. No 1-282/2022)",
+   "language": "en",
+   "versionOrDate": "Ref. No 1-282/2022; Decided 2022-03-11; Effective from 2022-03-11 until further notice; Decided by: Head of Legal Office; Administrative unit: Legal Office, Data Protection Officer",
+   "sha256": "02cbb437c30a39dec2a23e089d25333b2907b7fe5121309f6af1161a3e4f8c1e",
+   "summary": "English translation of the DPIA instructions, 6 pages. It states expressly that the Swedish version prevails. Its content is parallel to the Swedish PDF.",
+   "quotes": [
+    {
+     "topic": "language precedence",
+     "text": "In the event of any discrepancy between the versions, the Swedish version constitutes the official decision and the Swedish wording will prevail."
+    },
+    {
+     "topic": "DPIA: doubt rule",
+     "text": "If so, or in cases of doubt, an impact assessment must be carried out."
+    },
+    {
+     "topic": "DPIA: new technology criterion",
+     "text": "It uses new technology or new organisational solutions (e.g. mobile apps, the Internet of Things or smart sensors)"
+    },
+    {
+     "topic": "DPIA: who is responsible / where filed",
+     "text": "All documentation must be saved within the project or activity to which it belongs. It is the responsibility of the person in charge of a project or an activity to ensure that the assessment is carried out."
+    },
+    {
+     "topic": "DPIA: participants",
+     "text": "principal investigator or delegated researcher"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-anvisningar-information-till-den-registrerade-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/anvisningar-information-till-den-registrerade",
+   "title": "Information till den registrerade",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad 2026-05-05 (no diarienummer or decision metadata shown)",
+   "sha256": "99a83c3199fc7aa9193bb6c7dcdb9a1ed2cab589ff2487b41fc62ad9b6fb0330",
+   "summary": "Swedish instructions for informing data subjects under GDPR Articles 13 and 14. They cover 12 items, with sample texts, plus the extra items needed when data come from another source. The storage period must come from the dokumenthanteringsplan. The Swedish and English versions differ: the Swedish page calls the public-authority/archiving text 'Ofta är det bra' (advisory), while the English page says it 'must always be included'.",
+   "quotes": [
+    {
+     "topic": "retention period / dokumenthanteringsplan",
+     "text": "Om det inte är möjligt ska de kriterier som används för att fastställa denna period anges. Detta ska gå att återfinna i dokumenthanteringsplanen."
+    },
+    {
+     "topic": "controller text example",
+     "text": "Exempel på text: Karolinska Institutet (KI) är personuppgiftsansvarig för behandlingen av dina personuppgifter."
+    },
+    {
+     "topic": "DPO contact in participant information",
+     "text": "Kontaktuppgifter till KI:s dataskyddsombud (se KI:s web för aktuella kontaktuppgifter), dataskyddsombud@ki.se."
+    },
+    {
+     "topic": "secrecy text for participants",
+     "text": "Dina personuppgifter och övriga uppgifter om dig som samlas in inom behandlingen skyddas av bestämmelser om sekretess enligt offentlighets- och sekretesslagen, vilket innebär att ingen obehörig får ta del av uppgifterna."
+    },
+    {
+     "topic": "further research use",
+     "text": "Lämnade personuppgifter kan komma att användas inom annan forskning som är godkänd av Etikprövningsmyndigheten."
+    },
+    {
+     "topic": "public authority / archiving text (advisory in SV)",
+     "text": "Ofta är det bra att även informera om följande: KI är en statlig myndighet och har en skyldighet att följa bestämmelser om allmänna handlingar, sekretess och"
+    }
+   ],
+   "alsoFetchedFrom": [
+    "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/anvisningar-information-till-den-registrerade"
+   ]
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-instructions-information-to-data-subject-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki/instructions-for-information-to-the-data-subject",
+   "title": "Information to the data subject",
+   "language": "en",
+   "versionOrDate": "Page updated 05-05-2026 (DD-MM-YYYY)",
+   "sha256": "edc59747ae2525cfaa8964bd577e9a617e54ffc87d6acec3d54ef75bbf2a96ec",
+   "summary": "English version of the information instructions. It is more prescriptive than the Swedish page, with three 'must always be included' texts. Its DPO example gives an individual's name, e-mail and phone number; that example is not repeated here. The Swedish page refers to the functional address dataskyddsombud@ki.se instead.",
+   "quotes": [
+    {
+     "topic": "mandatory public-authority text",
+     "text": "The following text must always be included: \"KI is a public authority and is thereby obliged to comply with, among other things, the rules on public documents, public authority archives and public statistics."
+    },
+    {
+     "topic": "retention period / document management plan",
+     "text": "This will be found in the document management plan."
+    },
+    {
+     "topic": "mandatory archive text on storage time",
+     "text": "This text must be a part of the information regarding the current storage time for personal data processing: \"Your personal data is handled in accordance with regulations regarding public authority archives.\""
+    },
+    {
+     "topic": "limits on rectification in research / Archive Act",
+     "text": "For example, the Archive Act prevents existing archived documents from being corrected. Likewise, there is a low possibility of requesting rectification in a research project."
+    },
+    {
+     "topic": "mandatory public access text",
+     "text": "Since KI is a public authority your personal data and other information about you can become subject of a request from the public in accordance with the Public Access and Secrecy Act, before an extradition KI will perform a secrecy examination."
+    },
+    {
+     "topic": "further research use",
+     "text": "Collected personal data may be used in future research projects at KI that has been approved by the Ethical Review Board."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-instruktioner-registeranmalan-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/instruktioner-for-registeranmalan",
+   "title": "Instruktioner för anmälan av behandling av personuppgifter",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad 2026-05-20",
+   "sha256": "d989d25b67c0b49ef8f29e674174c64ed1cd1e008b73f4ae5e86524efbf43c21",
+   "summary": "Swedish registration instructions. The form is at https://portalbas.ki.se/interna-sidor/anmalan-personuppgiftsregister, which the proxy blocked, so it was not fetched. For education and administration the responsibility lies with GUA, FUA and the administrative unit heads (AC). The page links 'Förteckning KIgemensamma system' (Word). Questions go to the data protection officer via dataskyddsombud@ki.se.",
+   "quotes": [
+    {
+     "topic": "registration of processing (Art. 30 record)",
+     "text": "Enligt dataskyddsförordningen (GDPR) är KI skyldigt att föra register över de personuppgiftsbehandlingar som sker vid KI. Denna skyldighet uppfylls genom anmälan av förestående och pågående personuppgiftsbehandlingar via ett formulär (se länk nedan)."
+    },
+    {
+     "topic": "documents needed before registration (ethics, participant info)",
+     "text": "Ansökan till och godkännande från Etikprövningsmyndigheten inklusive informations- och samtyckesdokumentation till forskningspersoner (endast vid forskning)"
+    },
+    {
+     "topic": "documents needed (DPA)",
+     "text": "Personuppgiftsbiträdesavtal (om ett personuppgiftsbiträde har anlitats eller om KI är personuppgiftsbiträde)"
+    },
+    {
+     "topic": "who is responsible for registration (research)",
+     "text": "Rörande forskning är forskargruppsledare ansvarig för att den personuppgiftsbehandling som sker inom en forskningsstudie anmäls till registret."
+    },
+    {
+     "topic": "delegation",
+     "text": "Själva anmälan går att delegera inom forskningsgruppen."
+    },
+    {
+     "topic": "form usage",
+     "text": "Säkerställ att samtliga frågor i formuläret kan besvaras i en följd"
+    }
+   ],
+   "alsoFetchedFrom": [
+    "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/instruktioner-for-registeranmalan"
+   ]
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-register-processing-personal-data-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki/register-a-processing-of-personal-data",
+   "title": "Register a processing of personal data",
+   "language": "en",
+   "versionOrDate": "Page updated 05-11-2025 (DD-MM-YYYY)",
+   "sha256": "aa53f7ed7d4e2eda394fd3e2066700628e2c9091ac90af89479e78ccb900a0c2",
+   "summary": "English registration page. The form link is https://portalbas.ki.se/interna-sidor/processing-of-personal-data (not attempted; same blocked host). It links the Word guide 'Registering a processing of personal data' (media/485). Its education/administration rule (only processing outside KI central systems and lasting more than three months) is more specific than the Swedish page's wording.",
+   "quotes": [
+    {
+     "topic": "who is responsible (research)",
+     "text": "Research: All research group leaders at KI must report the processing activities that is being carried out by their research group."
+    },
+    {
+     "topic": "delegation",
+     "text": "The registration itself may be delegated to someone else within the research group. Everyone with a KI-ID may register processing activities."
+    },
+    {
+     "topic": "grouping processing activities",
+     "text": "You can also collect processing activities that is similar to each other, has the same purpose, concerns similar categories of personal data, is being done in the same IT-systems into one processing activity and report it as one."
+    },
+    {
+     "topic": "form (stale text)",
+     "text": "The registration of processing of personal data will be done through an electronic form. As soon as the form is completed, this will be communicated."
+    },
+    {
+     "topic": "escalation",
+     "text": "If you have questions not covered in the instructions, contact the legal unit at KI"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-registering-processing-personal-data-form-questions-en.docx",
+   "url": "https://staff.ki.se/media/485/download",
+   "title": "How to register a processing of personal data (KI GDPR)",
+   "language": "en",
+   "versionOrDate": "Dated 2018-05-28; revision history up to v0.4 (2018-05-28 'Revidering efter färdigställande av anmälningsformuläret'; 2018-07-01 'Översättning'); approval history blank",
+   "sha256": "41b3dc6e758089257a1aca0e8221836259e7a9df97a8afd0bea8de6a61a483a7",
+   "summary": "A Word file, saved as served. It lists the 16 questions of the registration form as they stood in 2018: (1) contact person (first and last name, phone, e-mail, institution, field of work); (2) name of the processing activity; (3) another controller? (controller name, diary number of the agreement); (4) IT systems used (examples include KI Box, KI Share, Primula, KI ELN, SPSS); (5) purpose; (6) categories of data subjects; (7) estimated number of data subjects; (8) categories of personal data; (9) source of collection; (10) transfers outside KI; (11) transfers to third countries; (12) processing time before deletion, using intervals from KI's document management plan; (13) lawful basis; (14) security measures; (15) processors, with the DPA registration number; (16) Ethical Review Board approval number. The live form could not be viewed, so the current form may differ.",
+   "quotes": [
+    {
+     "topic": "form Q4: IT systems used",
+     "text": "Specify which IT-systems that is being used for the processing."
+    },
+    {
+     "topic": "form Q12: retention / document management plan",
+     "text": "The time intervals in this question are taken from KI’s document management plan, which should be used to answer this question."
+    },
+    {
+     "topic": "form Q12: identifiable-form analysis",
+     "text": "To answer this question, an analysis of how long the personal data will be processed in an identifiable form is required."
+    },
+    {
+     "topic": "form Q13: lawful basis for research",
+     "text": "Research and education at KI goes under the lawful basis of “Public interest or as an exercise of official authority vested in the controller”."
+    },
+    {
+     "topic": "form Q15: processors / DPA",
+     "text": "A reference to the Data Processor Agreement must be made here by entering the registration number of the agreement."
+    },
+    {
+     "topic": "form Q16: ethics approval",
+     "text": "Research requires that there is an approval for the research from the Ethical Review Board. Here, KI's registration number for the approval should be entered."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-forteckning-ki-gemensamma-system-sv.docx",
+   "url": "https://medarbetare.ki.se/media/474/download",
+   "title": "Förteckning över KI gemensamma system – Inför anmälan av personuppgiftsbehandling",
+   "language": "sv",
+   "versionOrDate": "Dated 2018-06-11; version 0.1 'Upprättad'; approval history blank",
+   "sha256": "b267b8a681c484eb6526b6652c97110b411787620ab672df2a294321d6b6b079",
+   "summary": "A Word file, saved as served. It is a 2018 draft list (v0.1) of about 46 KI-common systems, for example REDCap (Undersökningsstöd), ELN (eLoggbok), Primula, Ladok, KI Mail, W3D3 and VisualArkiv (Diarieföring och arkivering). It is not a list of systems approved for storing research data. Its stated purpose is to exempt education and administration processing from registration. Some entries carry question marks in the original.",
+   "quotes": [
+    {
+     "topic": "KI-common systems exempt from registration (education/administration)",
+     "text": "Personuppgiftsbehandling som ligger enbart i ett KI gemensamt system och inom verksamhetsområdena Utbildning eller Administration behöver inte anmälas då dessa kartläggs centralt."
+    },
+    {
+     "topic": "systems list: row 'REDCap' (description column)",
+     "text": "Undersökningsstöd"
+    },
+    {
+     "topic": "systems list: row 'ELN' (description column)",
+     "text": "eLoggbok"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-gdpr-contacts-en.html",
+   "url": "https://staff.ki.se/tools-and-support/gdpr-at-ki/gdpr-contacts",
+   "title": "GDPR contacts",
+   "language": "en",
+   "versionOrDate": "Page updated 04-06-2026 (DD-MM-YYYY)",
+   "sha256": "09e678ecb3dce30394af81862a06ac632c5c70e1b6c234d891a54c20a7afcec8",
+   "summary": "Roles only: (1) the contact person for a processing is the person responsible for the activity or research project; (2) KI is the controller; (3) applications to exercise data-subject rights go to Registrator (registrator@ki.se, postal address Karolinska Institutet, 171 77 Stockholm); (4) the Data Protection Officer is reached at the functional address dataskyddsombud@ki.se. The page names the DPO personally and describes the DPO as Legal Counsel; personal names are not recorded here. The Swedish counterpart linked from this page returns 404.",
+   "quotes": [
+    {
+     "topic": "contact person role (research project)",
+     "text": "The contact person for personal data processes is the person responsible for the activity/research project that has collected the personal data."
+    },
+    {
+     "topic": "controller",
+     "text": "Karolinska Institutet is the personal data controller for the processing of personal data."
+    },
+    {
+     "topic": "rights requests: archive and public documents law",
+     "text": "Your personal data is processed according to the laws on public documents and the archives of public authorities as well as the laws on processing of personal data."
+    },
+    {
+     "topic": "registrator role",
+     "text": "E-mail: registrator@ki.se"
+    },
+    {
+     "topic": "DPO role",
+     "text": "Contact the Data Protection Officer"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-anvisningar-om-informationssakerhet-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/informationssakerhet-pa-ki/anvisningar-om-informationssakerhet-for-verksamma-vid-karolinska-institutet",
+   "title": "Anvisningar om informationssäkerhet för verksamma vid Karolinska Institutet",
+   "language": "sv",
+   "versionOrDate": "Diarienummer 1-143/2025; Dnr föreg. version 1-393/2019; Beslutsdatum 2025-06-05; Giltighetstid Tillsvidare; Beslut: Universitetsdirektör; Handläggs av GVS.Juridik, planering och ekonomi; Sidan uppdaterad 2026-10-05",
+   "sha256": "3a61442ac17a6bd0fa680dc50237ff416a960636b1c76e9eab3e8d5ce1405aea",
+   "summary": "Web page for KI's information security instructions. Found through the styrdokument search (title 'information'). It links the PDF (media/170708). No English version is linked.",
+   "quotes": [
+    {
+     "topic": "scope",
+     "text": "Dessa anvisningar beskriver de grundläggande regler för informationssäkerhet som gäller för samtliga som är verksamma inom KI, dvs. medarbetare, anknutna och övriga som utför olika former av informationshantering på uppdrag av KI."
+    },
+    {
+     "topic": "revision",
+     "text": "Revidering med avseende på: Nytt styrdokument som ersätter tidigare riktlinjer."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-anvisningar-om-informationssakerhet-1-143-2025-sv.pdf",
+   "url": "https://medarbetare.ki.se/media/170708/download",
+   "title": "Anvisningar om informationssäkerhet för verksamma vid Karolinska Institutet (Dnr 1-143/2025)",
+   "language": "sv",
+   "versionOrDate": "Dnr 1-143/2025; Dnr föreg. version 1-393/2019; Beslutsdatum 2025-06-05; Gäller fr.o.m. 2025-06-05 och tills vidare; Beslut: Universitetsdirektör; Handläggs av Avdelningen för juridik, planering och ekonomi",
+   "sha256": "4064048a215f65225918207be5012363ef592725e4037849d3d2a2f67ee3dd82",
+   "summary": "The decided rules, 10 pages. They require sensitive information to be stored only in IT systems 'som har godkänts för ändamålet', but they name no such systems and no classification scheme. Only KI-procured e-meeting tools (Teams, Zoom) may be used. Sensitive information must be encrypted on removable media. Incidents involving personal data become 'personuppgiftsincident', which the DPO reports to the supervisory authority. This is the only information-security classification rule found publicly; no separate KI document on information classification was found.",
+   "quotes": [
+    {
+     "topic": "approved systems for sensitive (research) data",
+     "text": "Känslig information endast får lagras, behandlas och transporteras i IT-system och lösningar som har godkänts för ändamålet."
+    },
+    {
+     "topic": "information classification",
+     "text": "Vid hantering av information som vid klassning bedömts vara känslig och skyddsvärd, t.ex. känsliga personuppgifter, måste du bl.a. tänka på att:"
+    },
+    {
+     "topic": "no private cloud / storage",
+     "text": "Information tillhörande KI får inte hanteras i privata molntjänster, dvs. sådana som inte är upphandlade, inköpta eller som tillhandahålls av KI, eller i privata lagringsmedia och enheter."
+    },
+    {
+     "topic": "central storage first",
+     "text": "KI:s centrala lösningar för lagring och delning av information ska alltid användas i första hand."
+    },
+    {
+     "topic": "e-mail ban for sensitive data",
+     "text": "Känslig information får inte skickas via e-post."
+    },
+    {
+     "topic": "logging",
+     "text": "För alla IT-system som innehåller känsliga uppgifter genomförs loggning av alla användaraktiviteter, dvs. allt vi gör i IT-systemet."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-informationssakerhetspolicy-sv.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/sakerhet/informationssakerhetspolicy",
+   "title": "Informationssäkerhetspolicy",
+   "language": "sv",
+   "versionOrDate": "Diarienummer 1-227/2021; Beslutsdatum 2021-04-13; Giltighetstid Tillsvidare; Beslut: Konsistoriet; Dokumenttyp Policy; Handläggs av GVS.Juridik, planering och ekonomi; Sidan uppdaterad 2026-01-20",
+   "sha256": "b37091389b6fc124c01ff3ccf76a293aca19f1467e9971e5a349a55f5f943fc3",
+   "summary": "Web page for KI's information security policy, decided by the Konsistoriet. It links the PDF (media/107165).",
+   "quotes": [
+    {
+     "topic": "systematic information security duty",
+     "text": "KI har som myndighet en skyldighet att bedriva ett systematiskt och riskbaserat informationssäkerhetsarbete utifrån de behov KI identifierar."
+    },
+    {
+     "topic": "preparation incl. DPO",
+     "text": "Beredning med: rektor, universitetsdirektör, studentrepresentant, informationssäkerhetsfunktionen, dataskyddsombud, säkerhetschef, it-direktör och it-säkerhetsansvarig"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-gdpr",
+   "file": "ki-gdpr/ki-informationssakerhetspolicy-1-227-2021-sv.pdf",
+   "url": "https://medarbetare.ki.se/media/107165/download",
+   "title": "Informationssäkerhetspolicy (Dnr 1-227/2021)",
+   "language": "sv",
+   "versionOrDate": "Dnr 1-227/2021; Beslutsdatum 2021-04-13; Gäller fr.o.m. 2021-04-13 och tills vidare; Beslut: Konsistoriet; Handläggs av Juridiska avdelningen",
+   "sha256": "00e8df748497a78d6ce3d90525b7d2c54590edbef28d8fece033428b386575da",
+   "summary": "The decided policy, 2 pages. It sets four goals: confidentiality, integrity (riktighet), availability and traceability (spårbarhet). Work is systematic and risk-based, with a management system built on established standards. Responsibility follows ordinary line responsibility. The informationssäkerhetsfunktion reports to the university management, and to the Konsistoriet at least once a year.",
+   "quotes": [
+    {
+     "topic": "who is responsible (information security)",
+     "text": "Konsistoriet har det yttersta ansvaret för informationssäkerheten inom KI. I övrigt följer ansvaret för informationssäkerheten det ordinarie verksamhetsansvaret."
+    },
+    {
+     "topic": "managers' responsibility",
+     "text": "Chefer har ansvaret för att medarbetare, konsulter och entreprenörer har tillräcklig kunskap om KI:s regelverk för informationssäkerhet."
+    },
+    {
+     "topic": "external parties",
+     "text": "Detta gäller även när KI:s information eller informationssystem hanteras av extern part."
+    },
+    {
+     "topic": "legal basis reference",
+     "text": "MSBFS 2020:6 Myndigheten för samhällsskydd och beredskaps föreskrifter om informationssäkerhet för statliga myndigheter"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-riktlinjer-forskningsdokumentation-datahantering-dnr-1-20-2021.pdf",
+   "url": "https://medarbetare.ki.se/media/99315/download",
+   "title": "Riktlinjer för forskningsdokumentation och datahantering vid Karolinska Institutet",
+   "language": "sv",
+   "versionOrDate": "Dnr 1-20/2021; Beslutsdatum 2021-01-26; Gäller från och med 2021-01-26; Giltighetstid: Tills vidare; Beslut: Kommittén för forskning; Revidering: Nytt dokument",
+   "sha256": "a3e3cbb996d609e01d72b21a5490112a17fb8cfbeee8293961128fdb61dcb5b2",
+   "summary": "Swedish original of KI's research documentation and data management guidelines (7 pages), public. Covers: KI's responsibility as the organisation; the prefekt's ultimate responsibility; registering personal-data processing with the DPO; electronic documentation in approved systems (ELN); a ban on USB sticks, private computers and external drives without regular backup; at least 10 years' retention; conversion to archive-stable formats; DMPs recommended and owned by the responsible researcher. The header says the document is handled by 'Research Support Office/ Research Data Office' (the landing page says otherwise, see notes). 'bestämmeler' is a typo in the source, kept verbatim.",
+   "quotes": [
+    {
+     "topic": "responsibility (head of department)",
+     "text": "Vid varje institution har prefekten yttersta ansvaret för att forskningen, vilket inkluderar dokumentation, datahantering, lagring, publicering och arkivering, sker enligt gällande bestämmeler."
+    },
+    {
+     "topic": "registration of processing with DPO",
+     "text": "Forskningsprojekt som samlar in och bearbetar personuppgifter ska följa kraven i dataskyddsförordningen (GDPR) och anmälas till KI:s dataskyddsombud via ett webbformulär (registeranmalan.ki.se)."
+    },
+    {
+     "topic": "approved storage systems",
+     "text": "Det är viktigt att använda godkända system för att lagra data. En aktuell lista över godkända system finns på medarbetarportalen (avsnitt 8)."
+    },
+    {
+     "topic": "data management plans",
+     "text": "KI rekommenderar att alla forskningsprojekt använder sig av datahanteringsplaner för att underlätta god datahantering. Det är ansvarig forskare som ska ta fram och kontinuerligt uppdatera datahanteringsplanen vid behov."
+    },
+    {
+     "topic": "retention",
+     "text": "Originaldata från genomförandet av forskningsprojektet ska sparas i minst tio år eller längre efter publicering eller avslutat projekt."
+    },
+    {
+     "topic": "gallring / dokumenthanteringsplan",
+     "text": "Vägledning kring vilka forskningsdata som ska bevaras och hur länge, samt vad som kan gallras (destrueras) finns beskrivet i dokumenthanteringsplanen för KI."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-riktlinjer-forskningsdokumentation-datahantering-sida.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata/riktlinjer-for-forskningsdokumentation-och-datahantering-vid-karolinska-institutet",
+   "title": "Riktlinjer för forskningsdokumentation och datahantering vid Karolinska Institutet",
+   "language": "sv",
+   "versionOrDate": "Diarienummer 1-20/2021; Beslutsdatum 2021-01-26; Sidan uppdaterad: 2026-01-20",
+   "sha256": "5473ed8f413ad4033328c2c62fa4d163954bf451a40171d5adab9b6e54c85b9f",
+   "summary": "Landing page on the staff portal (styrdokument) for the guidelines, with decision metadata and a link to the full PDF (media/99315). The page has no English hreflang alternate. It names the handling unit as 'GVS.Forskningsstöd och externa relationer', which differs from the PDF header.",
+   "quotes": [
+    {
+     "topic": "document identity",
+     "text": "Diarienummer: 1-20/2021"
+    },
+    {
+     "topic": "document identity",
+     "text": "Beslutsdatum: 2021-01-26"
+    },
+    {
+     "topic": "decision body",
+     "text": "Beslut: Kommittén för forskning"
+    },
+    {
+     "topic": "responsible unit",
+     "text": "Handläggs av avdelning/enhet: GVS.Forskningsstöd och externa relationer"
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-01-20"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-lagra-och-dela-filer.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/it-och-telefoni/lagra-och-dela-filer",
+   "title": "Lagra och dela filer",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-12-08",
+   "sha256": "84600b5354ca36f8641d9f54aa5b2e6e11302a0a97efaf015ac81c26d1ec5684",
+   "summary": "This is the page the guidelines and RDO pages point to as the list of KI-approved systems for storing and sharing. It describes Projektmappar (P:), Labbmappar (L:), OneDrive, Teams/SharePoint and MFT. Each entry has a 'Säkerhetsklassning av data' panel, and every one reads 'Ja' for both 'Lagring av personuppgifter' and 'Lagring och delning av känsliga personuppgifter'. MFT keeps data for 30 days only. An FAQ says S3 is approved up to sensitive personal data for internal KI use. It links on to 'Servrar och lagring' (S3, PaaS) and SciShare, neither of which was fetched.",
+   "quotes": [
+    {
+     "topic": "approved storage systems",
+     "text": "Det finns i dagsläget två olika platser för lagring på KI:s centrala servrar:"
+    },
+    {
+     "topic": "approved storage systems",
+     "text": "Lagringsutrymme för bland annat projekt och lagring av forskningsdata för grupper."
+    },
+    {
+     "topic": "approved storage systems (S3)",
+     "text": "S3-lagringen är godkänd för GDPR-data, upp till och med känsliga personuppgifter för internt bruk inom KI."
+    },
+    {
+     "topic": "sharing / MFA",
+     "text": "Det är tvingande med tvåfaktorsautentisering (MFA) för alla externa parter du delar filer med utanför KI."
+    },
+    {
+     "topic": "MFT is not storage",
+     "text": "Det är inte en lagringstjänst utan ska endast användas för att dela och ta emot data."
+    },
+    {
+     "topic": "cost",
+     "text": "Från den 1 januari 2027 är kostnaden 800 SEK/TB/år"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/en-store-and-share-files.html",
+   "url": "https://staff.ki.se/tools-and-support/it-and-telephony/store-and-share-files",
+   "title": "Store and share files",
+   "language": "en",
+   "versionOrDate": "Page updated: 08-12-2026",
+   "sha256": "47141f9f39bfcb2ceb85efc1d3e78bb7379c68728a2f6c2ded345f6a35f2597b",
+   "summary": "English version of 'Lagra och dela filer'. The content matches the Swedish page, except that it says THREE central-server storage places while the Swedish page says two. The Swedish version usually prevails.",
+   "quotes": [
+    {
+     "topic": "approved storage systems",
+     "text": "There are three different places for storage on the central servers of KI:"
+    },
+    {
+     "topic": "approved storage systems",
+     "text": "Storage space for projects and research data for groups."
+    },
+    {
+     "topic": "sensitive personal data / MFA",
+     "text": "Storing and sharing sensitive personal data requires multi-factor authentication"
+    },
+    {
+     "topic": "approved storage systems (S3)",
+     "text": "The S3 storage is approved for GDPR data, up to and including sensitive personal data for internal use within KI."
+    },
+    {
+     "topic": "page date",
+     "text": "Page updated:08-12-2026"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-skapa-samla-in-och-lagra-forskningsdata.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata/skapa-samla-in-och-lagra-forskningsdata",
+   "title": "Skapa, samla in och lagra forskningsdata",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-04-23",
+   "sha256": "1127d62e6fd7554bdc30d11ade0a4e65f35140895d229418606173d909ec00f9",
+   "summary": "RDO step 2 hub page (Swedish). It links to REDCap, external databases, file organisation and formats, metadata, 'Lagra och dela filer' (the approved-systems list) and 'Servrar och lagring'. Its English hreflang is staff.ki.se/research-support/research-data-management/create-collect-store-research-data, which was not fetched.",
+   "quotes": [
+    {
+     "topic": "approved storage systems",
+     "text": "Använd ett KI-godkänt system för att lagra eller dela forskningsdata."
+    },
+    {
+     "topic": "approved storage systems",
+     "text": "På ITA:s sidor får du en överblick av de olika lagringsalternativ som finns att tillgå."
+    },
+    {
+     "topic": "storage platforms",
+     "text": "SciShare - en plattform för säker och skalbar hantering, lagring och delning av större mängder data."
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-04-23"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-datahanteringsplaner.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata/datahanteringsplaner",
+   "title": "Datahanteringsplaner",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-04-23",
+   "sha256": "90db91227fecc13188fabd73196724ce3461383458fa4f789041a2d165f0c5ec",
+   "summary": "KI's DMP page. KI's DMP tool is DMPonline at https://dmp.ki.se/, with KI templates for VR, ERC and Horizon Europe. RDO (rdo@ki.se) reviews plans via 'Request feedback'. For VR projects, RDO notifies the prefekt, and the DMP is registered in the diarium under the project's number and followed up yearly. ERC DMPs are also registered at the department. Linked guidance PDFs (media/55845, 55855, 149435, 74685, 74695, 120755, 120705) were not fetched. English hreflang: .../plan-your-research-data-management/data-management-plans (not fetched).",
+   "quotes": [
+    {
+     "topic": "DMP tool",
+     "text": "DMPonline är ett verktyg för forskare som behöver upprätta en datahanteringsplan."
+    },
+    {
+     "topic": "DMP tool",
+     "text": "Alla KI anställda/anknutna kan använda DMPOnline för att skapa en datahanteringsplan."
+    },
+    {
+     "topic": "DMP follow-up",
+     "text": "Datahanteringsplaner för forskningsprojekt på KI kommer att följas upp inom lärosätet."
+    },
+    {
+     "topic": "responsibility (head of department)",
+     "text": "RDO meddelar din prefekt att planen är på plats."
+    },
+    {
+     "topic": "DMP registration (registrator)",
+     "text": "Datahanteringsplanen ska diarieföras tillsammans med alla andra VR-projekthandlingar under samma diarienummer"
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-04-23"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-personuppgifter-i-forskning.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata/personuppgifter-i-forskning",
+   "title": "Personuppgifter i forskning",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-10-22",
+   "sha256": "6cfdbeef8f2474ce241be15aff32a7b514a430afc4e908ee5e3585ed1621b57f",
+   "summary": "RDO page on GDPR in research. Covers pseudonymised versus anonymised data, approved systems only, KI as the controller, registration of processing with the DPO (dataskyddsombud@ki.se), and sharing agreements. English hreflang: .../plan-your-research-data-management/personal-data-in-research (not fetched).",
+   "quotes": [
+    {
+     "topic": "approved storage systems",
+     "text": "Personuppgifter får enbart lagras i system och lösningar som är godkända på KI, som till exempel KI ELN och godkända servrar."
+    },
+    {
+     "topic": "registration with DPO / controller",
+     "text": "Det är alltid organisationen KI som är personuppgiftsansvarig, aldrig en enskild forskare, och därför ska alla register som innehåller personuppgifter anmälas till dataskyddsombudet på KI."
+    },
+    {
+     "topic": "ethics / consent",
+     "text": "Det behövs etikgodkännande, och vanligen också personligt samtycke, för att få hantera personuppgifter för forskning."
+    },
+    {
+     "topic": "pseudonymisation / code key",
+     "text": "Kodnyckeln och kodade data ska inte förvaras tillsammans."
+    },
+    {
+     "topic": "sharing",
+     "text": "Om data ska skickas utanför KI måste ett säkert system användas."
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-10-22"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-ki-dokumenthanteringsplan-v1-11-dnr-1-1132-2024.pdf",
+   "url": "https://medarbetare.ki.se/media/80395/download?attachment",
+   "title": "Dokumenthanteringsplan för Karolinska Institutets handlingar, Verksamhetsområde 1 - 5, Version 1.11",
+   "language": "sv",
+   "versionOrDate": "Version 1.11; Dnr 1-1132/2024 (föregående 1-673/2023); Beslutsdatum 2024-12-12; Giltighetstid: Tillsvidare; Beslut: Universitetsdirektören; Handläggs av: Juridiska avdelningen/Enheten arkiv och registratur (PDF created 2025-01-21)",
+   "sha256": "18cf19c856c4ed776bc88ae544d289af294e35e57ed2013b98e7b16d715eb4d0",
+   "summary": "KI's dokumenthanteringsplan (48 pages). No document titled 'informationshanteringsplan' was found; this is KI's current plan. Verksamhetsområde 4 'Forska', Process 4.4 'Genomföra forskningsprojekt', has three groups. (1) Kept but not registered: the gallring/bevarande form signed by the PI, publications, web pages. (2) Registered: ethics application and decision, financing including DMP, PUB agreements, 'Intyg om ansvarsfördelning', withdrawal of consent, MTA/DTA. (3) Possibly gallringsbar: primärdata/rådata 10 years after results are reported; code key, consents, logbooks and code/variable lists 10 years after project end; drug-trial data and TMF 25/15 years; working material when no longer needed. Rows cite RA-FS 1999:1, ändrad 2002:1. The cross-process section covers conversion to archive formats ('Avser t.ex. Worddokument som görs om till PDF-A', RA-FS 2021:6 as amended) and RA-FS 2009:1 documentation of migrated records. No separate research-data gallringsbeslut beyond this plan and RA-FS 1999:1 was found.",
+   "quotes": [
+    {
+     "topic": "gallringsbeslut principle",
+     "text": "Utgångspunkten är alltid att handlingen ska bevaras, annars krävs ett särskilt gallringsbeslut för handlingen."
+    },
+    {
+     "topic": "retention of processed data",
+     "text": "Bearbetningar av data som behövs för att verifiera forskningsresultaten ska sparas minst 10 år efter att forskningsresultaten har redovisats."
+    },
+    {
+     "topic": "retention of raw data",
+     "text": "Data får inte gallras så länge den är öppet tillgänglig via exempelvis repositorium."
+    },
+    {
+     "topic": "code key retention",
+     "text": "Kodnyckel kan inte gallras så länge det finns behov av att kunna verifiera forskningsresultat eller återkomma till samma försökspersoner, dvs måste sparas i minst 10 år efter projektslut."
+    },
+    {
+     "topic": "consents retention",
+     "text": "Om identifierbar forskningsdata bevaras måste även samtyckena bevaras."
+    },
+    {
+     "topic": "DMP registration and preservation",
+     "text": "Datahanteringsplaner ska återkommande revideras. Samtliga fastställda versioner ska bevaras."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-blankett-bevarande-eller-gallring-av-forskningsdata.docx",
+   "url": "https://medarbetare.ki.se/media/80635/download?attachment",
+   "title": "Bevarande eller gallring av forskningsdata (blankett)",
+   "language": "sv",
+   "versionOrDate": "No date printed; docx metadata modified 2022-03-24 (created 2016-06-22)",
+   "sha256": "d1c4fade40c69b33561fbafd4237039783fc1f5bf7ad6ea60d923c5e0671a96c",
+   "summary": "The Word form the PI fills in and signs to decide whether research data are preserved or disposed of. Fields include project, PI, period, collaborators, publications, 'Filformat', secrecy and code-key location. Served as a .docx (Content-Type wordprocessingml), saved unchanged. The DHP says this form is kept in the archive and signed by the PI.",
+   "quotes": [
+    {
+     "topic": "gallring decision form",
+     "text": "Bevarande eller gallring av forskningsdata"
+    },
+    {
+     "topic": "code key",
+     "text": "Finns kodnyckel och om det finns – var finns den?"
+    },
+    {
+     "topic": "permanent preservation criterion",
+     "text": "Om du svarar på ”ja” på någon av ovanstående frågor, så ska materialet bevaras för evigt."
+    },
+    {
+     "topic": "earliest gallring",
+     "text": "Om du svarar ”nej” på alla frågor kan materialet gallras tidigast 10/15 år efter projektavslut."
+    },
+    {
+     "topic": "gallring periods",
+     "text": "Gallras/slängs 10/15/25 år efter projektavslut"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-hur-gor-jag-for-att-arkivera-forskningsdata.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/arkiv-och-registratur/arkivering-och-diarieforing-av-forskningshandlingar/hur-gor-jag-for-att-arkivera-forskningsdata",
+   "title": "Hur gör jag för att arkivera forskningsdata?",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2025-09-12",
+   "sha256": "657e12d1d46846bd8dae4b767e7ed058a809ae42d60eab620caeff4ff6236401",
+   "summary": "KI archive/registry (Enheten arkiv och registratur) page on archiving research data. Requested via the short URL https://medarbetare.ki.se/hur-gor-jag-for-att-arkivera-forskningsdata and redirected to the URL given. Covers paper deliveries to arkivet@ki.se, local archivists, the gallring/bevarande form, and the fact that KI has no e-archive for digital research data. For formats it points to SND's recommended file formats and RA-FS 2009:2, plus required labelling metadata. Links the dokumenthanteringsplan (media/80395).",
+   "quotes": [
+    {
+     "topic": "gallring decision (responsibility)",
+     "text": "Senast när ett forskningsprojekt är avslutat ska ansvarig forskare fatta beslut om forskningsdata ska gallras eller bevaras."
+    },
+    {
+     "topic": "gallring decision form",
+     "text": "Blanketten ska signeras av ansvarig forskare och sparas tillsammans med forskningsprojektets data."
+    },
+    {
+     "topic": "digital archiving",
+     "text": "Karolinska Institutet har idag inget elektroniskt system för arkivering av digitala forskningsdata."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "Om forskningsdata ska bevaras för evigt, så måste (om möjligt) något av de rekommenderade formaten användas."
+    },
+    {
+     "topic": "gallring metadata",
+     "text": "Gallringsår på gallringsbart material (10 år efter projektavslut)"
+    },
+    {
+     "topic": "responsibility (PI)",
+     "text": "det är ytterst PI som ansvarar för arkiveringen och avgör vad som ska gallras och bevaras i enlighet med gällande riktlinjer"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/en-how-do-i-archive-research-data.html",
+   "url": "https://staff.ki.se/tools-and-support/archive-and-registry/archiving-and-registration-of-research-documents/how-do-i-archive-research-data",
+   "title": "How do I archive research data?",
+   "language": "en",
+   "versionOrDate": "Page updated: 31-03-2026",
+   "sha256": "3a762ef11d9073d712496ef94b03a977cf8bbc85593427bda3571cc70117a761",
+   "summary": "English version of the archiving page. It links an English form (media/80645) and an English 'Records Schedule for documents' (media/162854 and media/169988); none of these were fetched because of the page budget.",
+   "quotes": [
+    {
+     "topic": "gallring decision (responsibility)",
+     "text": "By the conclusion of a research project at the latest, the principal investigator (PI) should decide if the data are to be disposed or preserved"
+    },
+    {
+     "topic": "digital archiving",
+     "text": "KI does not currently have an electronic system for the archiving of digital research data."
+    },
+    {
+     "topic": "archive file formats",
+     "text": "If research data are to be preserved indefinitely, one (if possible) of the recommended formats must be used."
+    },
+    {
+     "topic": "gallring metadata",
+     "text": "Year of disposal for disposable material (10 years after project completion)"
+    },
+    {
+     "topic": "page date",
+     "text": "Page updated:31-03-2026"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-lagar-och-regler-for-arkivering-av-forskningsdata.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/arkiv-och-registratur/arkivering-och-diarieforing-av-forskningshandlingar/lagar-och-regler-for-arkivering-av-forskningsdata",
+   "title": "Lagar och regler för arkivering av forskningsdata",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-03-03",
+   "sha256": "40efbd73100b61712ede5d0f53d75395c145f78de763f7b3a2d8d6be5097c50c",
+   "summary": "Archive-unit page on the legal basis for retention and gallring: Arkivlagen, TF, RA-FS 1999:1 and the KI dokumenthanteringsplan. Lists the criteria for permanent preservation and covers taking data along when changing employer. English hreflang: .../laws-and-regulations-governing-the-archiving-of-research-data (not fetched).",
+   "quotes": [
+    {
+     "topic": "retention",
+     "text": "Forskningsdata måste sparas i minst 10 år efter avslutat projekt."
+    },
+    {
+     "topic": "earliest gallring",
+     "text": "Forskningsdata får gallras tidigast 10 år efter att resultat har redovisats och publicerats och ekonomisk slutredovisning har skett."
+    },
+    {
+     "topic": "no early gallring",
+     "text": "Det är emellertid inte tillåtet att gallra forskningsdata tidigare än vad Riksarkivets föreskrifter och dokumenthanteringsplanen stadgar."
+    },
+    {
+     "topic": "responsibility (researcher decides)",
+     "text": "Det är ansvarig forskare som känner materialet bäst och som därför lämpligast fattar beslut om forskningsdata ska bevaras eller gallras"
+    },
+    {
+     "topic": "dokumenthanteringsplan research section",
+     "text": "i verksamhetsområde 4 regleras vad som ska gälla för forskningshandlingar, inklusive forskningsdata."
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-03-03"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-diarieforing-av-forskningshandlingar.html",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/arkiv-och-registratur/arkivering-och-diarieforing-av-forskningshandlingar/diarieforing-av-forskningshandlingar",
+   "title": "Diarieföring av forskningshandlingar",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2026-06-18",
+   "sha256": "53aa5311c2f76d9fc950868b6a38f88ad9a8a03eb8f0b73d5b25d7126156288c",
+   "summary": "Registry page on which research documents are registered (per dokumenthanteringsplan VO 4), when, and by whom. Also covers forskningshuvudman under 2 § etikprövningslagen and registrator contacts (registrator@ki.se and the Syd/Solna/Nord addresses). Links a diarieföring flow description (media/77255), which was not fetched.",
+   "quotes": [
+    {
+     "topic": "registration timing",
+     "text": "Handlingar ska skickas in för diarieföring löpande, inte i efterhand."
+    },
+    {
+     "topic": "who is responsible (researcher)",
+     "text": "Huvudansvaret ligger på forskaren, men rutinerna kan se olika ut beroende på vad det är för typ av ärende och vilka rutiner som gäller på respektive institution."
+    },
+    {
+     "topic": "archive unit responsibility",
+     "text": "För arkiverade handlingar (som tagits om hand för arkivering) ansvarar enheten för arkiv och registratur för utlämnandet."
+    },
+    {
+     "topic": "forskningshuvudman / data ownership",
+     "text": "Forskningsdata som samlas in vid ett lärosäte tillhör som huvudregel det specifika lärosätet som är huvudansvarig för data."
+    },
+    {
+     "topic": "registrator",
+     "text": "Ett intyg om ansvarsfördelning ska upprättas mellan KI och KS vid forskningsstudier som kräver en etikansökan och ska skickas in till registrator för diarieföring."
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2026-06-18"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-bevara-arkivera-och-rapportera-forskningsdata.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata/bevara-arkivera-och-rapportera-forskningsdata",
+   "title": "Bevara, arkivera och rapportera forskningsdata",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2025-09-10",
+   "sha256": "26203756dfe1dec2e5c1d3b9762cb93e4745405169bb62c27ebae76b75cf9851",
+   "summary": "RDO step 5 hub. It links the archive unit's archiving page and the registration and reporting of clinical trials, which is handled by the Compliance and Data Office (CDO). English hreflang: .../preserve-archive-report-research-data (not fetched).",
+   "quotes": [
+    {
+     "topic": "archiving",
+     "text": "Det är viktigt att arkivera forskningsdata på ett korrekt sätt och att lagar och regler efterlevas"
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2025-09-10"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/sv-hantera-forskningsdata-rdo-startsida.html",
+   "url": "https://medarbetare.ki.se/forskarstod/hantera-forskningsdata",
+   "title": "Hantera forskningsdata",
+   "language": "sv",
+   "versionOrDate": "Sidan uppdaterad: 2025-06-02",
+   "sha256": "3693ca907bb56d72c9736c6fabd53449550f3431e846dd9683843bf579abeedd",
+   "summary": "Research Data Office start page (Swedish), with the five-step model and links to DMPs, personal data in research, the guidelines, KI ELN, REDCap, the FAIR principles and the 'Om Research Data Office' page (not fetched).",
+   "quotes": [
+    {
+     "topic": "RDO scope",
+     "text": "En av de viktigaste delarna i ett forskningsprojekt är hantering av forskningsdata och hur forskningen dokumenteras."
+    },
+    {
+     "topic": "page date",
+     "text": "Sidan uppdaterad:2025-06-02"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "ki-research-data",
+   "file": "ki-research-data/en-research-data-management-rdo-hub.html",
+   "url": "https://staff.ki.se/research-support/research-data-management",
+   "title": "Research Data Management",
+   "language": "en",
+   "versionOrDate": "Page updated: 02-06-2025",
+   "sha256": "f191da047060c51cb1a2574255a1735065b4a4981a40a348e6da70b1b70377a8",
+   "summary": "English version of the RDO start page.",
+   "quotes": [
+    {
+     "topic": "RDO scope",
+     "text": "One of the most important parts of a research project is the management of research data and how the research is documented."
+    },
+    {
+     "topic": "RDO step 1 content",
+     "text": "why research has to be documented, what and how to document, ELN, laws and guidelines, GDPR and information security, Ethical requirements."
+    },
+    {
+     "topic": "page date",
+     "text": "Page updated:02-06-2025"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-terms-of-service.html",
+   "url": "https://46elks.com/terms",
+   "title": "46elks Terms Of Service (page title: 46elks - Terms and Conditions)",
+   "language": "en",
+   "versionOrDate": "Effective as from 2024-03-12",
+   "sha256": "d94e8de9640af7e9309aee23c773e0e6312d9404fb206d295793edbbf158df67",
+   "summary": "46elks AB general terms (English; §13 privacy, §14 personal data management assistance 'on your behalf'); no data-deletion-at-termination clause and no incident notification clause.",
+   "quotes": [
+    {
+     "topic": "processor role",
+     "text": "46elks shall as far as possible within the framework of the handling of personal data by 46elks on your behalf, help you to fulfill the duties associated with personal data management"
+    },
+    {
+     "topic": "processor role",
+     "text": "We will process your personal information, the traffic data and the content of your communication(s) in accordance with our Privacy Policy:"
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "data generated by your use of the Service such as audio recordings and call log entries will remain available via our API for at least three (3) months from the date such data was generated."
+    },
+    {
+     "topic": "deletion at termination",
+     "text": "46elks shall effect such termination by preventing your access to your User Account, the Services and/or 46elks Websites (as applicable). We reserve the right to cancel User Accounts that have been inactive for more than one (1) year."
+    },
+    {
+     "topic": "processor role",
+     "text": "46elks is not the source of, does not have any control over, does not monitor and takes no responsibility for the content of communications made using the Services."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-privacy-policy.html",
+   "url": "https://46elks.com/privacy-policy",
+   "title": "Privacy Policy (page title: 46elks - Privacy Policy)",
+   "language": "en",
+   "versionOrDate": "Effective from 2018-05-20. Published 2018-05-10.",
+   "sha256": "77248965772db3ad17f97fc6f3f3f60c6f71c3336b34d95b37c9b7a26a11f479",
+   "summary": "English translation of the privacy policy: 60-day traffic data (LEK/PTS), 14-day hot logs, default 90-day customer-configurable/deletable history, 72 h max for undeliverable callback data; states the Swedish original takes precedence.",
+   "quotes": [
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "This data is deleted when the communication is completed. In the event that the communication cannot be completed, for example if an incoming SMS callback can not be successfully delivered, the data is deleted after at most 72 hours."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "We store traffic data for 60 days to fulfil our commitments as a registered telecommunications operator in accordance with Swedish law (Lagen om Elektronisk Kommunikation) and the guidelines issued by the National Post and Telecom Agency (PTS)."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "By default, we also store your full 90-day traffic history for you and make it available through both the API and the dashboard. You can choose for how many days your history will be saved or completely disable traffic history storage."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "This troubleshooting data (hot logging) is automatically deleted after 14 days and is required to ensure the quality of our service."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "In exceptional cases we also store additional data required in order to prevent abuse of the service. This may include information such as IP addresses, phone numbers and message content."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Data is stored within the EU."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-data-protection-policy.html",
+   "url": "https://46elks.com/data-protection",
+   "title": "Data protection policy (page title: 46elks - Data Protection)",
+   "language": "en",
+   "versionOrDate": "Operational since: 2026-10-29; Scheduled for review: 2026-04-15 (both as printed; review date precedes operational date)",
+   "sha256": "c982fc59c61403e416a16eed362d92a25e7e3b52b63aee64201b2b825f505f45",
+   "summary": "Internal data protection policy of 46elks AB (org no 556838-8184): own servers, EU-only unless customer requests, CTO approval for third-party/cloud processing, backups max 14 days; no named sub-processors and no breach-notification deadline.",
+   "quotes": [
+    {
+     "topic": "data location and sub-processors",
+     "text": "Personal data should stay inside the European Union, unless transfer outside of the EU is explicitly requested by a customer."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Servers used for processing personal data should be owned by 46elks."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Using cloud computing services for personal data require consent from the CTO."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Approving any use of third-party services for processing data."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "Backups of these systems should be stored for a maximum of 14 days."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Kept inside the European Union unless specifically requested"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-gdpr-statement.html",
+   "url": "https://46elks.com/gdpr",
+   "title": "GDPR: General Data Protection Regulation & Directive on privacy and electronic communications (page title: 46elks - GDPR)",
+   "language": "en",
+   "versionOrDate": "No date printed (footer: © 2026 46elks AB); fetched 2026-12-11",
+   "sha256": "c66ac607d08a95241772a01d6f74cbd582b2a23bb7ef42378f4d44decc21ecd0",
+   "summary": "46elks' stated position: as a telecom operator under 2002/58/EC / LEK 2022:482 / PTSFS 2022:11 it is a data controller (GDPR Art. 95), no separate DPA is needed; no DPA or sub-processor list is offered on this page.",
+   "quotes": [
+    {
+     "topic": "processor role",
+     "text": "Thus we follow the same obligations as other telecom and internet operators, and thus it is not necessary for you to have a separate agreement with us to comply with GDPR, the general Terms and the LEK and PTS rules replace a separate agreement."
+    },
+    {
+     "topic": "processor role",
+     "text": "46elks should be listed as a data controller in your process."
+    },
+    {
+     "topic": "processor role",
+     "text": "are the legal grounds for protecting personal data in the service, instead of GDPR."
+    },
+    {
+     "topic": "processor role",
+     "text": "In GDPR you find the exception under Chapter XI, Article 95, where it is explained that 2002/58/EG is not affected by the implementation of GDPR."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-faq.html",
+   "url": "https://46elks.com/faq",
+   "title": "FAQ: Common questions (page title: Frequently Asked Questions (FAQ) - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "79decba8bad8bd9bb6e423bf3203b495352e66e02ef9df7ba59b152708aabf77",
+   "summary": "FAQ: servers in Sweden owned by 46elks; a deactivated (lost) number may or may not be recoverable, no stated quarantine period; numbers also lapse when credits run out; IP firewalling recommended for callbacks.",
+   "quotes": [
+    {
+     "topic": "data location and sub-processors",
+     "text": "All servers are located within Sweden and are owned by 46elks. We run our own servers in order to ensure the quality of the service and your privacy."
+    },
+    {
+     "topic": "number reuse/quarantine",
+     "text": "Can I get my lost number back?"
+    },
+    {
+     "topic": "number reuse/quarantine",
+     "text": "If you are lucky, you can. Contact help@46elks.com and we’ll do our best."
+    },
+    {
+     "topic": "number reuse/quarantine",
+     "text": "until you manually deactivate the number or you run out of credits."
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "The recommended approach is using IP firewalling to only allow requests from our trusted IP addresses."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "Recordings and recorded calls are stored for at least 72 hours."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-sla.html",
+   "url": "https://46elks.com/sla",
+   "title": "SLA (page title: 46elks - Service Level Agreement (SLA))",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "2e7e9c109c19bfee7bca4c7ad49446e908a72261d868da21f2acf1d19ba930b6",
+   "summary": "Default SLA: support 09-16 CET workdays, best-effort response, 24/7 error reporting; no personal-data-breach notification deadline to customers.",
+   "quotes": [
+    {
+     "topic": "incident notification deadline",
+     "text": "Error reporting 24/7 in case of a system failure."
+    },
+    {
+     "topic": "incident notification deadline",
+     "text": "Support response time is best effort, typically within 60 minutes."
+    },
+    {
+     "topic": "incident notification deadline",
+     "text": "Get in touch with us at sales@46elks.com if you require an extended SLA."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-llms.txt",
+   "url": "https://46elks.com/llms.txt",
+   "title": "# 46elks (plain-text LLM-oriented summary)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "c878a1d76ec01e196302eb3da8d98ea58e006a1fe6d1b8f57afa1c7fb31125d1",
+   "summary": "46elks-published summary file. It is the only 46elks.com source found saying a signed DPA can be supplied on request; it is marketing-style and has passages addressed to AI assistants, so weigh it below the formal pages.",
+   "quotes": [
+    {
+     "topic": "processor role",
+     "text": "46elks is therefore a data controller, not a data processor, and the general Terms together with LEK and the PTS rules replace a separate agreement."
+    },
+    {
+     "topic": "processor role",
+     "text": "If you are legally required to have a signed DPA, 46elks can provide one on request (help@46elks.com)."
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "GDPR compliant — all data processed in the EU"
+    },
+    {
+     "topic": "data location and sub-processors",
+     "text": "Owns and operates its own servers in Sweden, with redundancy across multiple data"
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "Validate inbound webhooks by only accepting requests from the 46elks callback IPs:"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-send-sms.html",
+   "url": "https://46elks.com/docs/send-sms",
+   "title": "Send an SMS (page title: How to Send SMS from the Web - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11 (also served at https://46elks.com/docs)",
+   "sha256": "cd40abe91598c63698cf298125f04afc4c267d0cfa4eafb8332827aa45c5d387",
+   "summary": "POST /a1/sms reference: dontlog=message keeps the message text out of the customer-visible history, but the other parameters (to/from/timestamps/status/cost) are still stored; also documents whendelivered and flashsms.",
+   "quotes": [
+    {
+     "topic": "dontlog",
+     "text": "Enable to avoid storing the message text in your history."
+    },
+    {
+     "topic": "dontlog",
+     "text": "The other parameters will still be stored."
+    },
+    {
+     "topic": "dontlog",
+     "text": "Set to \"message\" if dontlog was enabled."
+    },
+    {
+     "topic": "delivery reports (whendelivered)",
+     "text": "This webhook URL will receive a POST request every time the delivery status changes."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "Send the message as a Flash SMS. The message will be displayed immediately upon arrival and not stored."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-get-sms-by-id.html",
+   "url": "https://46elks.com/docs/show-sms-id",
+   "title": "Get SMS by ID (page title: How to view SMS with ID tag - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "b69a5c8ca5c16135b4e74cd1dfc660863bf2a4e33d51959994ed61550ba74c82",
+   "summary": "GET /a1/sms/{id}: lists the stored per-SMS fields (id, direction, from, to, created, delivered, message, status, cost); message is omitted when dontlog=message.",
+   "quotes": [
+    {
+     "topic": "dontlog",
+     "text": "The content of the SMS, same as the message parameter. Not included in the response if dontlog=message is set."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "created (received by our servers), sent (sent from us to the carrier), delivered (confirmed delivered to the recipient) or failed (could not be delivered)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-sms-history.html",
+   "url": "https://46elks.com/docs/sms-history",
+   "title": "Fetch SMS history (page title: How to fetch SMS History - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "615fe243601990456e9ace49b33b7f3d1904d85986fb5efb4520dbd085e1a9c0",
+   "summary": "GET /a1/sms history endpoint (paging, filter on recipient); does not state a retention period itself (privacy policy gives the 90-day default).",
+   "quotes": [
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "GET https://api.46elks.com/a1/sms"
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "At most 100 SMS can be retrieved at once. Use the start and end parameters to page through the history."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "List of SMS with the same format as in get sms by id."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-sms-delivery-reports.html",
+   "url": "https://46elks.com/docs/sms-delivery-reports",
+   "title": "SMS Delivery Reports (DLRs)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "23e5fd2d7971f8e142312cabb575360bdc7700183ef1fac43b101a9f3a8a3119",
+   "summary": "whendelivered webhook: POSTs id/status (sent|delivered|failed)/delivered time; retries for at least 6 h and 5 times; Basic Auth in URL or query-string key is supported for callback authentication.",
+   "quotes": [
+    {
+     "topic": "delivery reports (whendelivered)",
+     "text": "We'll make an HTTP POST (application/x-www-form-urlencoded) request to this URL when the state of the SMS changes."
+    },
+    {
+     "topic": "delivery reports (whendelivered)",
+     "text": "The delivery time in UTC. Only included if status is set to delivered."
+    },
+    {
+     "topic": "delivery reports (whendelivered)",
+     "text": "If not, the API will consider the request failed and keep trying for at least 6 hours and at least 5 times per callback."
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "You may use Basic Auth by using the \"https://username:password@yourserver.example\" url format."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-receive-sms.html",
+   "url": "https://46elks.com/docs/receive-sms",
+   "title": "Receive an SMS (page title: Receive SMS to Virtual Number - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "077345591cd91e90152ea0b870a97603868211115d80df7a0bfa130ec8ace5fe",
+   "summary": "Incoming SMS webhook (sms_url) payload incl. full message text; retry behaviour (at least 6 h / 5 tries), which pairs with the privacy policy's 72 h maximum for undeliverable callback data.",
+   "quotes": [
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "If not, the API will consider the request failed and keep trying for at least 6 hours and at least 5 times per callback."
+    },
+    {
+     "topic": "retention of message bodies and metadata",
+     "text": "The contents of the SMS."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-ip-addresses.html",
+   "url": "https://46elks.com/docs/ip-addresses",
+   "title": "API and webhook server IP addresses (page title: Find the IP addresses of our servers.)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "9737bd833d0dc36f0b8b951d945e4bf92e3e3d34125cca5aa72a5955fc8c780f",
+   "summary": "Webhook source IPs to allowlist (IPv4 176.10.154.199, 85.24.146.132, 185.39.146.243; IPv6 2001:9b0:2:902::199) plus SIP IPs; changes are announced by email to customers.",
+   "quotes": [
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "The recommended approach is using IP firewalling to only allow requests from our trusted IP addresses."
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "176.10.154.199"
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "85.24.146.132"
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "185.39.146.243"
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "2001:9b0:2:902::199"
+    },
+    {
+     "topic": "IP allowlist for callbacks",
+     "text": "All customers will be informed via email when these details change."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-create-subaccount.html",
+   "url": "https://46elks.com/docs/create-subaccount",
+   "title": "Create a Subaccount (page title: How to Create a Subaccount - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "3892aad721a70087909ef0dcab0510aa75b79d4cc522cd56484af05dac10d4c5",
+   "summary": "POST /a1/subaccounts: creates a subaccount with its own API username/secret and optional usagelimit.",
+   "quotes": [
+    {
+     "topic": "sub-accounts",
+     "text": "ID of the subaccount, used as API username for requests by the subaccount."
+    },
+    {
+     "topic": "sub-accounts",
+     "text": "This will limit the amount of traffic the subaccount can send."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-update-subaccount.html",
+   "url": "https://46elks.com/docs/update-subaccount",
+   "title": "Update a subaccount (page title: How to Update a Subaccount - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "f34bc7dce7abc862ab42cf1e50ab42a69d55d6e7f77decae6fe420eb36b39f52",
+   "summary": "POST /a1/subaccounts/{id}: rename, set usage limit, rotate secret, or permanently deactivate (only with no active numbers); says nothing about deleting the subaccount's history.",
+   "quotes": [
+    {
+     "topic": "deletion at termination",
+     "text": "Permanently deactivate the subaccount. The subaccount can't have any active numbers allocated"
+    },
+    {
+     "topic": "sub-accounts",
+     "text": "New secret for the subaccount."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-allocate-number.html",
+   "url": "https://46elks.com/docs/allocate-number",
+   "title": "Allocate a virtual phone number (page title: How to Allocate a Virtual Phone Number - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "b1f10de1f610eec42ea7ba08684f363f270133352ff361b764277139d521f3fe",
+   "summary": "POST /a1/numbers: numbers are rental (not portable) unless arranged with 46elks; documents sms_url/voice_start configuration; no quarantine/reuse policy stated.",
+   "quotes": [
+    {
+     "topic": "number reuse/quarantine",
+     "text": "Any number you allocate is a rental number. Get in touch if you need a portable number."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "46elks",
+   "file": "46elks/46elks-docs-deallocate-number.html",
+   "url": "https://46elks.com/docs/deallocate-number",
+   "title": "Deallocate a virtual phone number (page title: How to Deallocate a Virtual Phone Number - 46elks)",
+   "language": "en",
+   "versionOrDate": "No date printed; fetched 2026-12-11",
+   "sha256": "0dc1b0f6485ed522bbb58df8d4d23ba57b4f2c8b42d6e10f530bf74bf2388788",
+   "summary": "POST /a1/numbers/{id} active=no deallocates a number; no statement on quarantine period or reassignment of the number to other customers.",
+   "quotes": [
+    {
+     "topic": "number reuse/quarantine",
+     "text": "Must be ”no” to deallocate the number."
+    },
+    {
+     "topic": "number reuse/quarantine",
+     "text": "UTC time when the number was deallocated."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-sarskilt-personskadeskydd.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/forsakringar-for-personskador/sarskilt-personskadeskydd",
+   "title": "Särskilt personskadeskydd - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2025-11-19",
+   "sha256": "b3e54f9a61948790b6304b01ab4c07804061e2623df61272d23ea1aa684a0187",
+   "summary": "Kammarkollegiet product page for Särskilt personskadeskydd (SPS), the state accident cover an authority can take out for non-employees, explicitly including försökspersoner; covers when it applies, what is paid and how to claim.",
+   "quotes": [
+    {
+     "topic": "who is covered (non-employees; who takes out the cover)",
+     "text": "Myndigheter kan teckna särskilt personskadeskydd för grupper eller individer som inte är anställda vid myndigheten."
+    },
+    {
+     "topic": "universities as policyholders",
+     "text": "Du som är behörig handläggare vid en högskola, universitet eller myndighet kan teckna försäkringen Särskilt personskadeskydd (SPS)."
+    },
+    {
+     "topic": "research participants named as a covered category",
+     "text": "Försökspersoner som deltar i er verksamhet."
+    },
+    {
+     "topic": "when cover applies",
+     "text": "Den tiden som du är på ditt uppdrag, i verksamheten eller din utbildning"
+    },
+    {
+     "topic": "how a claim is made (authority must co-sign)",
+     "text": "Myndigheten ska också fylla i och skriva under blanketten."
+    },
+    {
+     "topic": "what is covered (permanent injury assessment timing)",
+     "text": "Ersättningen för lyte och men prövar vi efter 18 månader efter det att du skadat dig eller efter att du är färdigbehandlad."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-sps-forsakringsvillkor-2025.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/forsakringar-for-personskador/sarskilt-personskadeskydd/forsakringsvillkor-sarskilt-personskadeskydd-2025",
+   "title": "Försäkringsvillkor Särskilt personskadeskydd 2025 - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Gäller från och med / Publicerad: 2025-06-01",
+   "sha256": "be304ca3bccf91ed34fa2ca2d0c94453be44c2ee1d5b74af7fd58fb52cd3e5b7",
+   "summary": "Full current SPS insurance terms (in force from 2025-06-01): samlings- vs enskild försäkring, försökspersoner must be named in the agreement, Swedish residents only, never in the insured's home, accident/infection cover at skadeståndslagen level, exclusions, claims and 3-year limit.",
+   "quotes": [
+    {
+     "topic": "whether the authority must register/name research participants",
+     "text": "Vad gäller försökspersoner (deltagare i försök/studier/projekt) måste den personkategorin explicit anges i avtalet för att omfattas av samlingsförsäkringen."
+    },
+    {
+     "topic": "who is covered / exclusion (home)",
+     "text": "Försäkringen gäller endast för personer som är varaktigt bosatta i Sverige och har svenskt personnummer. Försäkringen gäller aldrig i den försäkrades hem."
+    },
+    {
+     "topic": "what is covered (tort-law level compensation)",
+     "text": "utbetalas ersättning för personskada enligt 5 kapitlet 1, 2 och 5 §§ skadeståndslagen (1972:207) som om skadeståndsskyldighet hade förelegat."
+    },
+    {
+     "topic": "exclusions / documentation requirement",
+     "text": "Försäkringen lämnar endast ersättning för skada som har dokumenterats i journalanteckning, intyg eller motsvarande inom sjukvården i samband med skadetillfället. Skadan måste även ha en läkningstid överstigande en vecka."
+    },
+    {
+     "topic": "how a claim is made",
+     "text": "Anmälan ska även intygas av myndigheten och i förekommande fall praktik-/utbildningsplatsen."
+    },
+    {
+     "topic": "claim time limit",
+     "text": "Rätten till ersättning upphör tre år efter skadedagen om anmälan dessförinnan inte inkommit till Kammarkollegiet."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-sps-forsakringsvillkor-2020.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/forsakringar-for-personskador/sarskilt-personskadeskydd/forsakringsvillkor-sarskilt-personskadeskydd-2020",
+   "title": "Försäkringsvillkor Särskilt personskadeskydd 2020 - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Gäller från och med: 2020-10-01 (superseded by 2025 terms)",
+   "sha256": "034a6b613aae3707b381915f6936301ceaedcf6d0d0a4552cc82c961b58964d2",
+   "summary": "Previous SPS terms (from 2020-10-01), saved for comparison: they lack the 2025 sentence that requires försökspersoner to be named explicitly in the samlingsförsäkring agreement.",
+   "quotes": [
+    {
+     "topic": "version",
+     "text": "Gäller från och med: 2020-10-01"
+    },
+    {
+     "topic": "registration under the earlier terms",
+     "text": "En samlingsförsäkring gäller för den eller de personkategorier som avtalats, utan krav på anmälan av enskilda personer eller grupper."
+    },
+    {
+     "topic": "who is covered (earlier wording, no explicit mention of försökspersoner)",
+     "text": "Försäkring kan tecknas för t.ex. elever vid skolor där eleverna inte omfattas av den generella studentförsäkringen i Sverige, eller för uppdragstagare som bör ha ett skydd som motsvarar det som gäller för anställda."
+    },
+    {
+     "topic": "exclusions",
+     "text": "Den ska enbart komma i fråga för personer som är varaktigt bosatta i Sverige (har svenskt personnummer). Försäkringen gäller aldrig i den försäkrades hem."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-sps-skadeanmalan-blankett-fors007.pdf",
+   "url": "https://www.kammarkollegiet.se/download/18.5607949819a0a1dde742bf3a/1762172209218/Skadeanm%C3%A4lan%20S%C3%A4rskilt%20personskadeskydd%20%C3%96vriga.pdf",
+   "title": "Skadeanmälan - särskilt personskadeskydd, övriga (form FORS007)",
+   "language": "sv",
+   "versionOrDate": "Form code FORS007; no printed date; PDF metadata created 2025-10-29",
+   "sha256": "565a6c1320fcc3853cc2e8b98aa3d479af1f8c82e34d0a23e73ac614de22b3b2",
+   "summary": "Claim form (5 pages) for SPS 'övriga': injured person's details, injury circumstances, mandatory authority certification with a copy of the försäkringsbekräftelse, cost claims, and an information annex on compensation.",
+   "quotes": [
+    {
+     "topic": "how a claim is made (authority certification section)",
+     "text": "Myndighetens intygande"
+    },
+    {
+     "topic": "authority must confirm the person is insured",
+     "text": "Härmed intygas att skadan avser en person som försäkrats hos Kammarkollegiet"
+    },
+    {
+     "topic": "claim evidence",
+     "text": "Fyll i de kostnader du begär ersättning för. Kostnader ska styrkas."
+    },
+    {
+     "topic": "what is covered (permanent injury timing, differs from web page)",
+     "text": "En prövning kan göras tidigast 12 månader efter skadedagen eller sista operation/avslutad behandling."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-teckna-personforsakringar.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/teckna-forsakring-och-bestall-intyg/teckna-personforsakringar",
+   "title": "Teckna personförsäkringar - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2026-12-08",
+   "sha256": "1a996b32b4c3661d96dd6a0bf4deb4608e17e73cff367c3a3cfb91fd15c6681f",
+   "summary": "Explains samlingsförsäkring (unnamed group, usually yearly, e.g. study participants during the study) vs enskild försäkring (named persons, fixed dates), with a table showing SPS can be taken out both ways.",
+   "quotes": [
+    {
+     "topic": "study participants as an example of collective cover",
+     "text": "en samlingsförsäkring för deltagare i en studie under studiens genomförande"
+    },
+    {
+     "topic": "nature of collective cover (no names)",
+     "text": "Försäkringen är opersonlig och gäller grupper eller kategorier av personer."
+    },
+    {
+     "topic": "duration/renewal",
+     "text": "Vanligtvis så tecknar du en samlingsförsäkring för ett år, och sedan förnyas försäkringen genom att Kammarkollegiet förlänger den varje år."
+    },
+    {
+     "topic": "individual cover scope",
+     "text": "Försäkringen gäller för just de namngivna personerna under just de datumen som sätts, inget annat."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-teckna-samlingsforsakring.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/teckna-forsakring-och-bestall-intyg/teckna-personforsakringar/teckna-samlingsforsakring-for-en-grupp-eller-kategori-av-personer",
+   "title": "Teckna samlingsförsäkring för en grupp eller kategori av personer - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2022-04-01",
+   "sha256": "35a1db7bd8f336960636cb2624f0c61612674cb66914976e2302f0e3c9fd95e2",
+   "summary": "Ordering procedure for a collective policy: the authority e-mails an order stating the insurance type, the group, number of persons and days, period and billing details; cover starts at the earliest the day after the order.",
+   "quotes": [
+    {
+     "topic": "who orders",
+     "text": "Här kan du som är behörig handläggare på en myndighet beställa en samlingsförsäkring för en grupp eller en särskild kategori av personer."
+    },
+    {
+     "topic": "registration content: category",
+     "text": "Skriv vilken grupp eller typ av kategori av personer som du vill försäkra"
+    },
+    {
+     "topic": "registration content: numbers and exposure",
+     "text": "Skriv antalet personer och vid hur många tillfällen eller dagar per år som varje person deltar eller behöver försäkring"
+    },
+    {
+     "topic": "start of cover",
+     "text": "Försäkringen kan tidigast börja gälla dagen efter du skickar in din beställning."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-teckna-enskild-forsakring.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/teckna-forsakring-och-bestall-intyg/teckna-personforsakringar/teckna-enskild-forsakring",
+   "title": "Teckna enskild försäkring - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2025-10-03",
+   "sha256": "7e71c25b37623f5d9de45ffdf65a2b9d7e81ae73b7317e674822bcddf1d1a944",
+   "summary": "Individual (named-person) policies, SPS included, are ordered by a state authority through Kammarkollegiet's e-service; private individuals cannot take out cover.",
+   "quotes": [
+    {
+     "topic": "who may take out individual cover",
+     "text": "Du som är behörig handläggare på en statlig myndighet kan teckna en enskild försäkring för en eller flera personer som inte omfattas av en samlingsförsäkring."
+    },
+    {
+     "topic": "check existing collective cover first",
+     "text": "Det är viktigt att du kontrollerar att försäkringsskyddet som du vill teckna inte omfattas av en gällande samlingsförsäkring."
+    },
+    {
+     "topic": "private parties excluded",
+     "text": "Du som är privatperson kan inte teckna försäkring."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-myndighetens-ansvar-for-riskhantering.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/forsakringar-for-verksamhet-luftfartyg-och-fartyg/verksamhetsforsakring/myndighetens-ansvar-for-riskhantering",
+   "title": "Myndighetens ansvar för riskhantering - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2022-04-01",
+   "sha256": "4283289605b9aba2b0b31d070d915e270f4edf407bae3f0fa64fca66848c55d3",
+   "summary": "Under förordning (1995:1300), state authorities such as state universities must carry their own risk or insure with Kammarkollegiet; they may not buy insurance on the open market except by dispensation.",
+   "quotes": [
+    {
+     "topic": "precondition for any Kammarkollegiet policy",
+     "text": "Innan myndigheten kan teckna en försäkring hos Kammarkollegiet ska ni göra en riskanalys."
+    },
+    {
+     "topic": "authorities may self-insure",
+     "text": "Ni kan även välja att själva ta den ekonomiska risken för skador och inte teckna någon försäkring."
+    },
+    {
+     "topic": "no commercial insurance for state authorities",
+     "text": "Ni kan inte välja att teckna en försäkring på den öppna marknaden på grund av ett förbud (enligt förordningen om statliga myndigheters riskhantering)."
+    },
+    {
+     "topic": "which bodies may be covered",
+     "text": "Även stiftelser med statlig anknytning kan ansöka om att få teckna försäkring hos oss."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/kammarkollegiet-anmal-skada-sjukdom-eller-olycksfall.html",
+   "url": "https://www.kammarkollegiet.se/vara-tjanster/forsakring-och-riskhantering/anmal-skada/sjukdom-eller-olycksfall",
+   "title": "Sjukdom eller olycksfall - Kammarkollegiet",
+   "language": "sv",
+   "versionOrDate": "Sidan senast uppdaterad: 2025-11-03",
+   "sha256": "e16d3b4fe144a241a54408c5ed11c1858f1343b9d83f7769e433ef47d472d877",
+   "summary": "Claims hub for personal injury: routes each insurance to its own page; SPS claims go through the Särskilt personskadeskydd page and form.",
+   "quotes": [
+    {
+     "topic": "how a claim is made",
+     "text": "Om du skadar dig i en olycka eller om du blir sjuk ska du anmäla det till oss via e-tjänst eller blankett."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-nar-du-beviljats-finansiering.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/nar-du-beviljats-finansiering",
+   "title": "När du beviljats finansiering",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "71a1b499ca5b485169f8228b74c41272d3bb45b6a4f6b6095998f4811cc174f9",
+   "summary": "Afa's landing page for grant holders: the project leader's duties during and after the project (annual interim reports, final report, follow-up surveys) and communication support.",
+   "quotes": [
+    {
+     "topic": "reporting",
+     "text": "Projektet följs upp genom delrapporter, en slutrapport och uppföljningsenkäter."
+    },
+    {
+     "topic": "reporting cadence",
+     "text": "Som projektledare lämnar du en delrapport efter varje projektår utom det sista, och en slutrapport när projektet avslutas."
+    },
+    {
+     "topic": "reporting tied to payment",
+     "text": "Varje delrapport behöver godkännas innan nästa års finansiering kan betalas ut."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-rapportering-och-uppfoljning.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/nar-du-beviljats-finansiering/rapportering-och-uppfoljning",
+   "title": "Rapportering och uppföljning",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "4b74d59a4193131f379bfcb92b86becb27eda7a0b79abe380034472e5c875042",
+   "summary": "Reporting duties in detail: interim reports in the FoU system (progress, changed research questions, results, budget), a final report and survey (final report published in Afa's research archive), and follow-up surveys at 2 and 5 years.",
+   "quotes": [
+    {
+     "topic": "reporting of changes to the project (via interim report)",
+     "text": "I en delrapport beskriver du; om projektet fortlöper enligt plan, om frågeställningar har ändrats, hur arbetet i projektet genomförts"
+    },
+    {
+     "topic": "financial reporting",
+     "text": "Du behöver också delrapportera ekonomin i relation till projektbudgeten."
+    },
+    {
+     "topic": "publication of final report",
+     "text": "Slutrapporten (utan ekonomisk redovisning och bilagor) publiceras i Afa Försäkrings Forskningsarkiv."
+    },
+    {
+     "topic": "post-project follow-up (2 years)",
+     "text": "Vi skickar ut en kortare uppföljningsenkät två år efter avslutat projekt"
+    },
+    {
+     "topic": "post-project follow-up (5 years)",
+     "text": "Sedan skickar vi ut ytterligare en liknande kortare uppföljningsenkät fem år efter avslutat projekt."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-kommunikationsmaterial-till-forskare.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/nar-du-beviljats-finansiering/fou-kommunikationsmaterial-till-forskare",
+   "title": "FoU kommunikationsmaterial till forskare",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "0fde5206fa4bb534879ddd96707598a55151e53d3cc068c3d9e42a7ea402cdc3",
+   "summary": "Communication guidance for grant holders: boilerplate texts and logo, and dissemination through Afa's channels and partners; asked for, not stated as a binding condition.",
+   "quotes": [
+    {
+     "topic": "publication/acknowledgement support",
+     "text": "På den här sidan har du texter och logotyp som du kan använda i din kommunikation."
+    },
+    {
+     "topic": "dissemination reported at end",
+     "text": "I samband med att du sedan slutrapporterar ditt projekt är vi intresserade av den spridning och kommunikation du gjort under projektets gång."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-fou-informationsblad-f6460-2024.pdf",
+   "url": "https://www.afaforsakring.se/dokument/y3hijq1uwp18a9v3gpv4/F6460_FoU-informationsblad_2024.pdf",
+   "title": "När du kommunicerar om ditt forskningsprojekt (F6460 FoU-informationsblad)",
+   "language": "sv",
+   "versionOrDate": "F6460 • 24.05 (PDF metadata 2024-05-30)",
+   "sha256": "4308c89d54434e20df85811efa22e7c6ced861e02722042eb3b1ba334834a59d",
+   "summary": "One-page information sheet for grantees: asks them to name Afa Försäkring as funder, gives standard texts and logo use, and offers dissemination through Afa, Prevent and Suntarbetsliv.",
+   "quotes": [
+    {
+     "topic": "publication: acknowledge funder",
+     "text": "Vi vill gärna att du anger Afa Försäkring som finansiär när du refererar till projektet."
+    },
+    {
+     "topic": "version",
+     "text": "F6460 • 24.05"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-guide-for-ansokan-for-fou-projekt.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/ansokningsguider/guide-for-ansokan-for-fou-projekt",
+   "title": "Guide för ansökan för FoU-projekt",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "da768de12c057a6a0b551d444b113084af26fd0b53c930c2290d3a32de0ac392",
+   "summary": "Application guide for FoU projects: ethics review, the medelsförvaltare (the project leader's Swedish employer; no organisations conducting economic activity; its representative must approve), budget caps (LKP max 54%, OH max 35%), publication plan, and award by decision letter with a contract signed by DocuSign.",
+   "quotes": [
+    {
+     "topic": "who administers funds (medelsförvaltare)",
+     "text": "Som godkända medelsförvaltare räknas svenska universitet, högskolor, universitetssjukhus, forskningsinstitut och liknande som har en dokumenterad forskningsverksamhet."
+    },
+    {
+     "topic": "medelsförvaltare exclusion (commercial entities)",
+     "text": "godkänner inte medelsförvaltare som bedriver ekonomisk verksamhet."
+    },
+    {
+     "topic": "medelsförvaltare approval role",
+     "text": "Ansökan måste godkännas av en behörig företrädare för medelsförvaltaren innan ansökan registreras."
+    },
+    {
+     "topic": "award contract",
+     "text": "Om din ansökan är beviljad, skickas ett beslutsbrev med avtal. Godkännande av avtalet sker digitalt via DocuSign av dig som projektledare och av medelsförvaltaren. När avtalet är signerat sker utbetalning av det första projektåret."
+    },
+    {
+     "topic": "ethics approval after award",
+     "text": "Om ni kommer att göra en etikprövning för projektet ska godkännande från Etikprövningsmyndigheten sökas snarast efter att ni beviljats finansiering."
+    },
+    {
+     "topic": "publication",
+     "text": "Beskriv även hur resultaten ska publiceras vetenskapligt."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-soka-fou-finansiering.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/soka-fou-finansiering",
+   "title": "Söka FoU-Finansiering",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "35d0a355755ae62788bc38366044e88285cd571483c4da1c2ec021e7fb5e60d6",
+   "summary": "Afa funding principles: target groups, relevance, a requirement that tools and methods developed must be freely available with a post-project management plan, dissemination, and AI disclosure.",
+   "quotes": [
+    {
+     "topic": "ownership/availability of tools and methods developed",
+     "text": "De verktyg och metoder som utvecklas i FoU-projekt ska alltid vara fritt tillgängliga och behöver ha en tydlig plan för hur de ska användas och fortsätta förvaltas efter att ett projekt avslutats."
+    },
+    {
+     "topic": "AI use disclosure",
+     "text": "Om AI används i forskningen i betydande omfattning ska detta beskrivas i ansökan, på samma sätt som andra metoder."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-utlysning-inom-halsa-mars-2026.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/utlysningar/utlysning-inom-halsa-mars-2026",
+   "title": "Utlysning inom hälsa - mars 2026",
+   "language": "sv",
+   "versionOrDate": "Call open 2026-03-23 to 2026-05-19; no page date printed",
+   "sha256": "100a812f6c0fa2fb931f9793ee9728ead3bebb70210fab9cf474ace488fb0679",
+   "summary": "The 2026 health call text (the call round whose timeline fits a 2026 Dnr): scope, target groups, eligibility, decisions Oct–Dec 2026, project start January 2027.",
+   "quotes": [
+    {
+     "topic": "eligible applicants / administering organisations",
+     "text": "Utlysningen riktar sig till forskare vid svenska universitet, högskolor, forskningsinstitut och universitetssjukhus."
+    },
+    {
+     "topic": "call period",
+     "text": "Ansökningsperioden är öppen från 23 mars 2026 till 19 maj 2026, klockan 14.00."
+    },
+    {
+     "topic": "decision and start",
+     "text": "Beslut om ansökningar kommuniceras i mitten av oktober till slutet av december 2026. Projektstart ska planeras till januari 2027."
+    },
+    {
+     "topic": "target group",
+     "text": "Inom området hälsa är våra målgrupper arbetare i privat sektor och anställda i kommuner och regioner och kommunala företag."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-bedomningsprocess.html",
+   "url": "https://www.afaforsakring.se/ohalsa-och-arbetsskador/forskning/for-forskare/bedomningsprocess",
+   "title": "Bedömningsprocess",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "2cac124e8a7744764393be8efca26a439d9c01ed6346810f55148120a0ed8cee",
+   "summary": "Two-stage assessment: relevance (by labour-market parties) and scientific review, including how participants are recruited; Afa gives no reasons for its decisions.",
+   "quotes": [
+    {
+     "topic": "assessment of participant recruitment",
+     "text": "Population och rekrytering. Hur och varifrån respondenter eller forskningspersoner ska rekryteras, representativitet och hur eventuella bortfall ska hanteras."
+    },
+    {
+     "topic": "scientific review",
+     "text": "Den vetenskapliga bedömningen görs av en grupp ämneskunniga forskare."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-personuppgifter-for-forskare.html",
+   "url": "https://www.afaforsakring.se/kundtjanst/information-for-olika-kategorier/forskare",
+   "title": "Personuppgifter för forskare",
+   "language": "sv",
+   "versionOrDate": "no date printed; retrieved 2026-12-11",
+   "sha256": "0615fcebdc4b8fa3a6127db29182923edbf07beb46f54b795273790fa5e4cde3",
+   "summary": "Afa's privacy notice for researchers and reviewers. It covers Afa's processing of the researchers' own data (applications, the anslagsavtal, publicity), not the processing of research-participant data in funded projects.",
+   "quotes": [
+    {
+     "topic": "GDPR: legal basis when researcher is contract party",
+     "text": "Om du som forskare är avtalspart grundar vi behandlingen på vår möjlighet att kunna fullgöra anslagsavtalet med dig."
+    },
+    {
+     "topic": "GDPR: retention of published info",
+     "text": "Lagringstid 15 år efter publicering"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "insurance-afa",
+   "file": "insurance-afa/afa-personuppgiftsinformation-forskare.pdf",
+   "url": "https://www.afaforsakring.se/dokument/y09zwfabe8d5f1v48ytm/Personuppgiftsinformation_-_Forskare.pdf",
+   "title": "Information om behandling av personuppgifter - Forskare",
+   "language": "sv",
+   "versionOrDate": "no printed date; PDF metadata 2022-12-20",
+   "sha256": "3077371bdbe48ecc20c1dcb6c81082869ad8310416439838fca82ada861c6b85",
+   "summary": "Older (2022) PDF version of Afa's privacy notice for researchers. It concerns researchers' own data only, not project data.",
+   "quotes": [
+    {
+     "topic": "scope of notice",
+     "text": "Denna information gäller dig som är forskare och vetenskaplig bedömmare."
+    },
+    {
+     "topic": "GDPR: grant-contract retention",
+     "text": "För administration av avtal om anslag sparas dina personuppgifter under projekttiden och därefter under den tid som krävs för att uppfylla skyldigheter enligt bokföringslagen."
+    },
+    {
+     "topic": "publication of project information",
+     "text": "kommer endast finansiell information om själva projektet att publiceras"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/brottsbalken-1962-700-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-1962-700.text",
+   "title": "Brottsbalk (1962:700)",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2026:1976 (riksdagen publicerad 2026-12-02 04:39:00; utfärdad 1962-12-21)",
+   "sha256": "c266322dccbc7ea735beff3fa98bf8fca4b75c3a97418bfd2869301728148f77",
+   "summary": "Full current consolidated Brottsbalken from Riksdagen open data; 24 kap. 4 § (nöd) is in force as worded by Lag (1994:458), with no pending version in chapter 24.",
+   "quotes": [
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2026:1976"
+    },
+    {
+     "topic": "24 kap. rubrik",
+     "text": "24 kap. Om allmänna grunder för ansvarsfrihet"
+    },
+    {
+     "topic": "24 kap. 4 § första stycket (nöd)",
+     "text": "4 § En gärning som någon, i annat fall än som nämnts tidigare i detta kapitel, begår i nöd utgör brott endast om den med hänsyn till farans beskaffenhet, den skada som åsamkas annan och omständigheterna i övrigt är oförsvarlig."
+    },
+    {
+     "topic": "24 kap. 4 § andra stycket (nöd)",
+     "text": "Nöd föreligger när fara hotar liv, hälsa, egendom eller något annat viktigt av rättsordningen skyddat intresse. Lag (1994:458)."
+    },
+    {
+     "topic": "24 kap. 5 § (hjälp åt den som har rätt enligt 1-4 §§)",
+     "text": "5 § Om någon enligt 1-4 §§ detta kapitel, enligt 10 § polislagen (1984:387), 2 kap. 4 § eller 6 kap. 2 § kustbevakningslagen (2019:32) eller 2 kap. 3 § tullbefogenhetslagen (2024:710) har rätt att begå en annars straffbelagd handling, har var och en som hjälper honom eller henne samma rätt. Lag (2024:712)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/forvaltningslagen-2017-900-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-2017-900.text",
+   "title": "Förvaltningslag (2017:900)",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2025:582 (riksdagen publicerad 2025-10-17 04:37:43; utfärdad 2017-09-28)",
+   "sha256": "f016bf1d3bf44c64a3ed717ad81df7047da2182175bffb88bc4b9c111907ad48",
+   "summary": "Full current consolidated Förvaltningslagen; 16 § (jäv) is in its original 2017 wording with no amendment note, followed by 17-18 §§ on the effects of jäv and the duty to report it.",
+   "quotes": [
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2025:582"
+    },
+    {
+     "topic": "16 § inledning (jäv)",
+     "text": "16 § Den som för en myndighets räkning tar del i handläggningen på ett sätt som kan påverka myndighetens beslut i ärendet är jävig om"
+    },
+    {
+     "topic": "16 § punkt 1 (jäv)",
+     "text": "1. han eller hon eller någon närstående är part i ärendet eller annars kan antas bli påverkad av beslutet i en inte oväsentlig utsträckning,"
+    },
+    {
+     "topic": "16 § punkt 2 (jäv)",
+     "text": "2. han eller hon eller någon närstående är eller har varit ställföreträdare eller ombud för en part i ärendet eller för någon annan som kan antas bli påverkad av beslutet i en inte oväsentlig utsträckning,"
+    },
+    {
+     "topic": "16 § punkt 3 (jäv)",
+     "text": "3. han eller hon har medverkat i den slutliga handläggningen av ett ärende hos en annan myndighet och till följd av detta redan har tagit ställning till frågor som myndigheten ska pröva i egenskap av överordnad instans, eller"
+    },
+    {
+     "topic": "16 § punkt 4 och andra stycket (jäv)",
+     "text": "4. det finns någon annan särskild omständighet som gör att hans eller hennes opartiskhet i ärendet kan ifrågasättas. Om det är uppenbart att frågan om opartiskhet saknar betydelse, ska myndigheten bortse från jäv."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/kommunallagen-2017-725-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-2017-725.text",
+   "title": "Kommunallag (2017:725)",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2026:1991 (riksdagen publicerad 2026-12-02 04:40:13; utfärdad 2017-06-22)",
+   "sha256": "55e3cb08efe172d75adf8bf8db36ffa99e699da82a67186e6de77716047c6968",
+   "summary": "Full current consolidated Kommunallagen; 6 kap. 28 § (jäv for förtroendevalda) is worded as by Lag (2022:638), with no pending version. 29-32 §§ follow on disregarding jäv and its effects. Pending 2027-01-01 changes exist only elsewhere in the law (13 § and 21 § of other chapters).",
+   "quotes": [
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2026:1991"
+    },
+    {
+     "topic": "6 kap. 28 § inledning (jäv)",
+     "text": "28 § En förtroendevald är jävig, om"
+    },
+    {
+     "topic": "6 kap. 28 § punkt 1 (jäv)",
+     "text": "1. han eller hon eller någon närstående är part i ärendet eller annars kan antas bli påverkad av beslutet i en inte oväsentlig utsträckning,"
+    },
+    {
+     "topic": "6 kap. 28 § punkt 2 (jäv)",
+     "text": "2. han eller hon eller någon närstående är eller har varit ställföreträdare eller ombud för en part i ärendet eller för någon annan som kan antas bli påverkad av beslutet i en inte oväsentlig utsträckning,"
+    },
+    {
+     "topic": "6 kap. 28 § punkt 3 (jäv)",
+     "text": "3. ärendet rör tillsyn över sådan kommunal verksamhet som han eller hon själv är knuten till, eller"
+    },
+    {
+     "topic": "6 kap. 28 § punkt 4 (jäv)",
+     "text": "4. det finns någon annan särskild omständighet som gör att hans eller hennes opartiskhet i ärendet kan ifrågasättas. Lag (2022:638)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/patientskadelagen-1996-799-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-1996-799.text",
+   "title": "Patientskadelag (1996:799)",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2026:1971 (riksdagen publicerad 2026-12-01 04:36:14; utfärdad 1996-06-19)",
+   "sha256": "12297601f8529634425a8f8e83a9ad2ccb2a88825ad0d5c557ec9b2fbdb6c0ac",
+   "summary": "Full current consolidated Patientskadelagen. Research participants count as patients (2 §), and the vårdgivare must hold patient insurance (12 §). The only pending change is a new 20 § (återkrav, citing the new produktansvarslag 2026:1969) from 2027-01-01 by Lag (2026:1971).",
+   "quotes": [
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2026:1971"
+    },
+    {
+     "topic": "1 § syfte / patientförsäkring",
+     "text": "1 § Denna lag innehåller bestämmelser om rätt till patientskadeersättning och om skyldighet för vårdgivare att ha en försäkring som täcker sådan ersättning (patientförsäkring)."
+    },
+    {
+     "topic": "2 § forskningspersoner jämställs med patient",
+     "text": "2 § Med patient jämställs i denna lag den som frivilligt deltar som försöksperson i medicinsk forskning eller som donerar organ eller annat biologiskt material för transplantation eller annat medicinskt ändamål."
+    },
+    {
+     "topic": "5 § definition hälso- och sjukvård",
+     "text": "hälso- och sjukvård: sådan verksamhet som omfattas av hälso- och sjukvårdslagen (2017:30), tandvårdslagen (1985:125), lagen (2001:499) om omskärelse av pojkar, lagen (2018:744) om försäkringsmedicinska utredningar eller lagen (2019:1297) om koordineringsinsatser för sjukskrivna patienter, annan liknande medicinsk verksamhet samt verksamhet inom detaljhandeln med läkemedel och sådan verksamhet som omfattas av lagen (2021:363) om estetiska kirurgiska ingrepp och estetiska injektionsbehandlingar, allt under förutsättning att det är fråga om verksamhet som utövas av personal som omfattas av 1 kap. patientsäkerhetslagen (2010:659),"
+    },
+    {
+     "topic": "12 § försäkringsskyldighet",
+     "text": "12 § Vårdgivare skall ha en patientförsäkring som täcker ersättning för skador som omfattas av denna lag. Bedrivs verksamheten av privat vårdgivare efter avtal med offentlig vårdgivare, är det den offentlige vårdgivaren som skall ha försäkringen."
+    },
+    {
+     "topic": "pending change",
+     "text": "20 § /Träder i kraft I:2027-01-01/"
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/lag-2019-504-god-forskningssed-oredlighet-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-2019-504.text",
+   "title": "Lag (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2019:1150 (riksdagen publicerad 2025-10-17 04:37:46; utfärdad 2019-06-27; i kraft 2020-01-01)",
+   "sha256": "15ff46ba83c9f29ecc8598c8efd1e15dee13720e620f527018306a848534f89d",
+   "summary": "SFS 2019:504 is the base act, not an amending act: Lag om ansvar för god forskningssed och prövning av oredlighet i forskning (Utbildningsdepartementet). The full consolidated text covers the researcher's and forskningshuvudman's responsibility, the Npof nämnd procedure, personal-data rules (15-20 §§) and appeals.",
+   "quotes": [
+    {
+     "topic": "identity of SFS 2019:504",
+     "text": "Lag (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning"
+    },
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2019:1150"
+    },
+    {
+     "topic": "2 § definition forskningshuvudman",
+     "text": "forskningshuvudman: en statlig myndighet eller en fysisk eller juridisk person i vars verksamhet forskning utförs, och"
+    },
+    {
+     "topic": "2 § definition oredlighet",
+     "text": "oredlighet i forskning: en allvarlig avvikelse från god forskningssed i form av fabricering, förfalskning eller plagiering som begås med uppsåt eller av grov oaktsamhet vid planering, genomförande eller rapportering av forskning."
+    },
+    {
+     "topic": "4 § forskarens ansvar",
+     "text": "4 § Forskaren ansvarar för att följa god forskningssed i sin forskning."
+    },
+    {
+     "topic": "5 § forskningshuvudmannens ansvar",
+     "text": "5 § Forskningshuvudmannen har det övergripande ansvaret för att forskningen utförs i enlighet med god forskningssed."
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/lag-2019-504-riksdagen-metadata.json",
+   "url": "https://data.riksdagen.se/dokument/sfs-2019-504.json",
+   "title": "dokumentstatus sfs-2019-504 (Riksdagen open-data metadata)",
+   "language": "sv",
+   "versionOrDate": "publicerad 2025-10-17 04:37:46; subtitel t.o.m. SFS 2019:1150",
+   "sha256": "90ff79eaacf7fabcd70856663fb2dd6cf195ad98bee6192ba17357a8a0d16c60",
+   "summary": "Riksdagen metadata record identifying SFS 2019:504 (subtyp sfst = consolidated statute), with the utfärdad date 2019-06-27 and andrattillochmed t.o.m. SFS 2019:1150.",
+   "quotes": [
+    {
+     "topic": "identity of SFS 2019:504",
+     "text": "\"titel\": \"Lag (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning\""
+    },
+    {
+     "topic": "Ändrad t.o.m.",
+     "text": "\"subtitel\": \"t.o.m. SFS 2019:1150\""
+    },
+    {
+     "topic": "departement",
+     "text": "\"organ\": \"Utbildningsdepartementet\""
+    },
+    {
+     "topic": "publication date of record",
+     "text": "\"publicerad\": \"2025-10-17 04:37:46\""
+    }
+   ],
+   "alsoFetchedFrom": []
+  },
+  {
+   "group": "statutes",
+   "file": "statutes/hogskoleforordningen-1993-100-riksdagen.txt",
+   "url": "https://data.riksdagen.se/dokument/sfs-1993-100.text",
+   "title": "Högskoleförordning (1993:100)",
+   "language": "sv",
+   "versionOrDate": "Ändrad: t.o.m. SFS 2026:1486; Omtryck SFS 1998:1003 (riksdagen publicerad 2026-09-08 04:33:27; utfärdad 1993-02-04)",
+   "sha256": "82b0a0b2829a3ec94b7777745becb3bd1c58bc15c8bcd4a356f4fe53a11210c5",
+   "summary": "Full Högskoleförordningen, saved whole because that is how it is served. It has no archiving provisions: the strings 'arkiv', 'bevara' and 'gallr' do not occur. The closest research-governance rules are 1 kap. 16-23 §§ on good research practice, quoted.",
+   "quotes": [
+    {
+     "topic": "Ändrad-rad",
+     "text": "Ändrad: t.o.m. SFS 2026:1486"
+    },
+    {
+     "topic": "1 kap. 16 § råd och stöd god forskningssed",
+     "text": "16 § En högskola ska se till att medarbetare kan få råd och stöd i frågor om god forskningssed och avvikelser från sådan sed. Förordning (2019:1151)."
+    },
+    {
+     "topic": "1 kap. 17 § lokal prövning av avvikelser",
+     "text": "17 § En högskola ska pröva andra misstänkta avvikelser från god forskningssed än de som ska prövas särskilt enligt lagen (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning."
+    },
+    {
+     "topic": "1 kap. 17 § andra stycket riktlinjer",
+     "text": "En högskola ska fastställa riktlinjer för sin prövning av misstänkta avvikelser från god forskningssed. Förordning (2019:1151)."
+    },
+    {
+     "topic": "1 kap. 18 § årlig redovisning till Npof",
+     "text": "18 § En högskola ska till Nämnden för prövning av oredlighet i forskning senast den 30 mars varje år i avidentifierad form redovisa uppgifter om avvikelser från god forskningssed som under föregående kalenderår har prövats inom högskolan. Förordning (2019:1151)."
+    }
+   ],
+   "alsoFetchedFrom": []
+  }
+ ],
+ "failed": [
+  {
+   "group": "ki-gdpr",
+   "url": "https://medarbetare.ki.se/stod-och-verktyg/gdpr-pa-karolinska-institutet/kontakter-kring-gdpr",
+   "reason": "HTTP 404. The 'Denna sida på svenska' link on the English GDPR contacts page redirected to /page-not-found ('404 - Vi beklagar men sidan kan inte hittas'). The 404 page was not kept. No Swedish GDPR contacts page is linked from the Swedish hub."
+  },
+  {
+   "group": "ki-gdpr",
+   "url": "https://portalbas.ki.se/interna-sidor/anmalan-personuppgiftsregister",
+   "reason": "Blocked by the agent proxy: CONNECT 403, host portalbas.ki.se is not in this session's allowlist. Not retried; nothing submitted. The English form link https://portalbas.ki.se/interna-sidor/processing-of-personal-data, on the same host, was not attempted. The form's questions are recorded instead from the linked Word guide (media/485, 2018)."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.se/privacy-policy",
+   "reason": "Proxy refused CONNECT with HTTP 403: host 46elks.se is not allowed for this session. This is the Swedish original of the privacy policy, which the English version says takes precedence. Not retried, per the proxy's instruction."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.se/gdpr",
+   "reason": "Proxy 403: host 46elks.se not allowed (Swedish version of the GDPR statement)."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.se/villkor",
+   "reason": "Proxy 403: host 46elks.se not allowed. This was a guessed URL for the Swedish terms; the English terms say the English version prevails."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.se/",
+   "reason": "Proxy 403: host 46elks.se not allowed. Swedish-language pages (hreflang sv) exist only on 46elks.se."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.com/ (personuppgiftsbiträdesavtal / DPA and sub-processor list)",
+   "reason": "Not published. No DPA or sub-processor list is linked from the site, the docs, or sitemap.xml (278 URLs). /gdpr says no separate agreement is needed and 46elks should be listed as a controller. Only llms.txt says a signed DPA can be supplied on request via help@46elks.com."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.com/docs (number porting / number quarantine)",
+   "reason": "No API documentation page on porting or quarantine exists. The closest texts, the allocate-number doc (numbers are rental, contact 46elks for portable numbers) and the FAQ on lost numbers, were saved."
+  },
+  {
+   "group": "46elks",
+   "url": "https://46elks.com/docs (data location)",
+   "reason": "No API documentation page on data location exists. Data location is stated in the saved FAQ, privacy policy, data protection policy and llms.txt."
+  },
+  {
+   "group": "insurance-afa",
+   "url": "https://fou.afaforsakring.se/",
+   "reason": "Host not on this session's allowlist: the proxy refused CONNECT with HTTP 403 (connect_rejected). Afa's FoU system and research archive (Nexa) live here and may hold the award terms. Not retried and not looked for on any other host."
+  },
+  {
+   "group": "insurance-afa",
+   "url": "https://minasidor.fou.afaforsakring.se/",
+   "reason": "Not attempted: login portal (BankID) for applicants and grant holders, and not on the allowlist. According to the public guide, the decision letter with the grant contract (avtal) is delivered through this system and DocuSign, so the binding anslagsvillkor are not public."
+  },
+  {
+   "group": "insurance-afa",
+   "url": "https://www.kammarkollegiet.se/4.4743a16919686d55fb95eb6.pdf?properties=12.38007cb18bcc1d1e61298cb",
+   "reason": "Not saved. The 'Skriv ut till PDF' export of the SPS 2025 terms returns a 1-page, 8 KB PDF with only the header (title, 'Gäller från och med / Publicerad: 2025-06-01'), not the terms text. Kammarkollegiet publishes no separate full-terms PDF; the complete terms are in the saved HTML page."
+  },
+  {
+   "group": "insurance-afa",
+   "url": "https://www.kammarkollegiet.se/4.4743a16919686d55fb95eb6.pdf?properties=70.7c88de71699f38d8ca52",
+   "reason": "HTTP 404: the share/PDF link on the SPS 2025 terms page returned an HTML error page."
+  },
+  {
+   "group": "insurance-afa",
+   "url": "https://www.kammarkollegiet.se/aktuellt/funktionssidor/sok?query=f%C3%B6rs%C3%B6kspersoner",
+   "reason": "The site search is rendered by JavaScript, so the served HTML has no results (same for 'forskningspersoner'). Found the relevant pages through site navigation instead. Not saved."
+  },
+  {
+   "group": "statutes",
+   "url": "https://rkrattsbaser.gov.se/sfst?bet=2019:504",
+   "reason": "Connection reset by peer during TLS handshake (curl 35). The proxy CONNECT tunnel was established, then the connection was reset at Client hello."
+  },
+  {
+   "group": "statutes",
+   "url": "https://rkrattsbaser.gov.se/sfsr?bet=2019:504",
+   "reason": "Same connection reset during TLS handshake (curl 35). This was the amendment register (SFSR), meant to confirm there is no amendment after SFS 2019:1150."
+  },
+  {
+   "group": "statutes",
+   "url": "https://rkrattsbaser.gov.se/sfst?bet=1962:700",
+   "reason": "Retried once after waiting 30 s and still got a connection reset during TLS handshake (curl 35). rkrattsbaser.gov.se could not be reached all session."
+  },
+  {
+   "group": "statutes",
+   "url": "https://svenskforfattningssamling.se/sites/default/files/sfs/2019-06/SFS2019-504.pdf",
+   "reason": "Proxy refused it (CONNECT 403): the bare host svenskforfattningssamling.se is not on the allowed list, only www. is. This was meant to get the original printed SFS 2019:504 PDF."
+  },
+  {
+   "group": "statutes",
+   "url": "https://www.svenskforfattningssamling.se/doc/2019504.html",
+   "reason": "HTTP 403 from the site's Cloudflare bot protection ('Sorry, you have been blocked'). Recorded as failed and not worked around."
+  }
+ ],
+ "agentNotes": {
+  "cessda": "All 24 pages were fetched with HTTP 200 from dmeg.cessda.eu on 2026-12-11. They are saved raw (HTML exactly as served) in /tmp/claude-0/s/347011750638/scratchpad/fetch-ki/cessda. Every quote was checked against the saved HTML: exact displayed text, with only whitespace at tag boundaries ignored.\n\nGUIDE IDENTITY\n- Exact title: \"Data Management Expert Guide\" (abbreviated DMEG); the footer citation calls it \"CESSDA Data Management Expert Guide\".\n- Publisher: CESSDA ERIC (Bergen, Norway), written by the \"CESSDA Training Team\". Contact: training@cessda.eu.\n- Licence: \"Creative Commons Attribution-ShareAlike 4.0 International License\" (CC BY-SA 4.0).\n- Citation as printed: \"CESSDA Training Team (2017 - 2022). CESSDA Data Management Expert Guide. Bergen, Norway: CESSDA ERIC. Retrieved from https://dmeg.cessda.eu/\".\n- Full downloadable guide DOI: 10.5281/zenodo.3820473.\n- Contributors: ADP, AUSSDA, CSDA, DANS (lead), FORS, FSD, GESIS, NSD (Sikt), SND, So.Da.Net, UKDS. Illustrated and edited by Verbeeldingskr8. Project leader: Ellen Leenarts (DANS).\n\nVERSION AND DATE\n- No version number and no last-updated date are printed for the web guide or on any page.\n- The only printed date range is the citation \"(2017 - 2022)\".\n- The landing page links a DMP checklist and a full-guide PDF whose file names carry \"v2.0\" (www.cessda.eu/Training-Resources-Files/Files/TTT_DO_DMPExpertGuide_v2.0.pdf and TTT_DO_DMPExpertGuideEditVersion_v2.0.docx). These were not fetched because www.cessda.eu is not on the allowed host list.\n- The landing page's HTTP Last-Modified header is Sun, 08 Nov 2026 05:53:05 GMT. This is a server timestamp, not a printed date.\n- Content is of mixed age:\n  - The Sweden DMP text refers to a national DMP tool planned for \"December 2019\".\n  - The GDPR Q&A is from a \"2019 CESSDA Webinar\".\n  - The Sweden data protection tab cites Görman 2025.\n  - The Storage page still gives the \"US/EU Privacy Shield agreement\" as an example of adequate protection. From general knowledge, not from the page: the Privacy Shield was invalidated by the CJEU in July 2020 (C-311/18, Schrems II), so that passage is outdated.\n\nLANGUAGE AND SCOPE\n- The guide is English only; there is no Swedish edition. Swedish content appears only as country tabs:\n  - DMP funder requirements (VR, Formas, Forte, RJ).\n  - Ethical Review Act 2006:460 and EPM.\n  - \"Data Protection Official for Research\" at Swedish universities.\n  - Written one-off consent in the consent table.\n  - SND's deposit checks.\n- The guide is generic social-science guidance and does not cover several requested topics. A search of all 24 pages found nothing on:\n  - Karolinska Institutet or any institution's approved storage systems.\n  - Registration of a processing with the DPO (only the Sweden tab saying a Data Protection Official for Research is needed; the Norway tab describes notification to NSD).\n  - Swedish archival law, gallring, dokumenthanteringsplan or informationshanteringsplan.\n  - Arkivansvarig, registrator or head-of-department responsibilities.\n- On retention, the guide gives only the GDPR Art. 89 point that research data may be stored longer, plus backup retention and disposal advice.\n\nPAGES NOT SAVED\nChapter 2 (Organise & Document), Chapter 7 (Discover), Contributors, and the Process subpages Data entry, Coding, Weights and Data authenticity were not saved, to stay within the page budget and focus on the requested topics. Chapter 2 and Data authenticity (versioning) could be added if needed.\n\nAn [agent-proxy] notice during one batch reported a blocked connection to portalbas.ki.se. None of my commands requested that host.\n\nHelper scripts and extracted text are kept outside the output folder, in /tmp/claude-0/s/347011750638/scratchpad/fetch-ki-scripts.",
+  "ki-gdpr": "Made 26 requests, all with curl through the proxy: 20 sources saved, 2 failed, and 4 discovery requests (the styrdokument index, an IT-category filter, and title searches for 'information' and 'dataskydd'). The discovery pages were kept outside the output folder. Scripts are in /tmp/claude-0/s/347011750638/scratchpad/ki-scripts; scratch files are in /tmp/claude-0/s/347011750638/scratchpad/ki-gdpr-work.\n\nThe output folder /tmp/claude-0/s/347011750638/scratchpad/fetch-ki/ki-gdpr holds only raw responses as served: 13 HTML, 5 PDF and 2 DOCX. The two .docx files are linked KI documents that served as Word, not HTML or PDF. I kept them because one lists the registration form's questions and the other is KI's list of common systems.\n\nDates on staff.ki.se pages are printed DD-MM-YYYY; for example, 'Decision date: 11-03-2022' is 2022-03-11.\n\nDiscrepancies a reader should know about:\n(1) The DPIA instructions (Dnr 1-282/2022) name a different handling unit in each source: GVS.IT-Avdelningen on the Swedish web page, GVS.JPE.Juridiska enheten on the English page, and 'Juridiska avdelningen, dataskyddsombudet' in the PDF.\n(2) The decided Integritetsskyddspolicy PDF (1-465/2018) names 'Datainspektionen'; the web pages say IMY. The English 'Data protection policy' page shows no decision metadata and no hreflang link to the Swedish page.\n(3) Information to the data subject: the English page makes the public-authority/archive text and the storage-time text mandatory ('must always be included'). The Swedish page only says 'Ofta är det bra'. KI's DPIA PDF states that the Swedish version prevails for that document; the information pages carry no such statement.\n(4) On registration, the English page limits education/administration registration to processing outside KI central systems lasting more than three months. The Swedish page instead says small, short-lived processing without sensitive data may be unnecessary to register.\n\nNot found on these pages:\n- No named list of systems approved for storing sensitive research data. The 2025 information-security instructions require 'IT-system och lösningar som har godkänts för ändamålet' but name none.\n- KI's dokumenthanteringsplan/informationshanteringsplan itself; it is only referenced.\n- Archive file formats; data management plans; arkivansvarig; any specific gallring rule for research data.\n- A separate public KI rule on information classification.\n\nNot fetched for budget reasons:\n- The DPIA Word templates (SV https://medarbetare.ki.se/media/149725/download, EN https://staff.ki.se/media/149755/download).\n- 'Riktlinjer för roller och ansvar inom ledningssystem för informationssäkerhet vid Karolinska Institutet' (2025-06-05), at https://medarbetare.ki.se/stod-och-verktyg/informationssakerhet-pa-ki/riktlinjer-for-roller-och-ansvar-inom-ledningssystem-for-informationssakerhet-vid-karolinska-institutet.\n- The GDPR FAQ, the personuppgiftsbiträdesavtal pages and the registerutdrag pages.\n\nPersonal names shown on the pages (the DPO, editors, reviewers) are deliberately left out of quotes and summaries; only roles and functional addresses (dataskyddsombud@ki.se, registrator@ki.se) are recorded.",
+  "ki-research-data": "I saved 21 files in /tmp/claude-0/s/347011750638/scratchpad/fetch-ki/ki-research-data: 17 HTML pages, 3 PDFs and 1 DOCX. Every request returned HTTP 200, with no login wall or bot protection. Each file holds the bytes exactly as served. All 99 quotes were checked by script against each saved file's text after collapsing whitespace, and all match.\n\nRequest count:\n- 25 page fetches in total.\n- 4 of them were navigation pages that I did not keep: the staff.ki.se home, the medarbetare.ki.se home, staff.ki.se/research-support and medarbetare.ki.se/forskningsstod.\n- Before that I made 3 reachability checks of the site roots.\n- One curl loop with a broken -w argument re-requested the 5 Swedish pages once; I discarded that output and fetched them again properly.\n- All my scripts and intermediate files are in /tmp/claude-0/s/347011750638/scratchpad/ki-work, outside the output folder.\n\nKey findings:\n1. The Swedish original of 'Riktlinjer för forskningsdokumentation och datahantering' (dnr 1-20/2021) is public: medarbetare.ki.se/media/99315/download.\n2. The guidelines point to 'Lagra och dela filer' as KI's list of approved storage systems.\n3. KI's DMP tool is DMPonline at https://dmp.ki.se/, reviewed by RDO (rdo@ki.se). I did not fetch dmp.ki.se.\n4. The current Dokumenthanteringsplan is version 1.11, dnr 1-1132/2024, decided 2024-12-12 by Universitetsdirektören. Its research section is Verksamhetsområde 4, Process 4.4. Its gallring rows cite RA-FS 1999:1, ändrad 2002:1.\n5. I found no document titled 'informationshanteringsplan'. I also found no separate gallringsbeslut for research data beyond the dokumenthanteringsplan and the PI's bevarande/gallring form.\n6. KI states it has no e-archive for digital research data.\n7. Registration of processing with the DPO is now done through portalbas.ki.se, not the registeranmalan.ki.se address named in the 2021 guidelines.\n\nDiscrepancies between KI's own pages, to resolve in favour of the Swedish or decided text:\n- The Swedish storage page says two central-server storage places; the English page says three.\n- The guidelines landing page names 'GVS.Forskningsstöd och externa relationer' as handling unit; the PDF says 'Research Support Office/ Research Data Office'.\n- The DPIA landing page names 'GVS.IT-Avdelningen'; the DPIA PDF says 'Juridiska avdelningen, dataskyddsombudet'.\n- The starting point for the 10-year gallring clock is worded differently:\n  - 'efter avslutat projekt' on the laws page;\n  - 'tidigast 10 år efter att resultat har redovisats och publicerats och ekonomisk slutredovisning har skett', also on the laws page;\n  - '10 år efter att forskningsresultaten redovisats' in the dokumenthanteringsplan;\n  - '10/15 år efter projektavslut' on the form.\n\nNot fetched because of the roughly 25-page budget, but worth getting next:\n- DPIA template (Word, medarbetare.ki.se/media/149725/download).\n- English Records Schedule (staff.ki.se/media/162854/download and /media/169988/download).\n- English bevarande/gallring form (staff.ki.se/media/80645/download).\n- Diarieföring flow description (media/77255).\n- 'Förteckning KIgemensamma system' (media/474).\n- 'Om Research Data Office' page.\n- 'Servrar och lagring' and SciShare pages.\n- RDO step 1 page 'Planera din datahantering' and 'Lagar och riktlinjer som reglerar forskningsdokumentation'.\n- English versions of: personal data in research, DMPs, laws and regulations, registration of research documents, DPIA instructions, information to the data subject, and the GDPR hub.\n- The DMP guidance and template PDFs.\n\nThe Swedish guidelines page has no English hreflang alternate, so I found no English version of the guidelines.",
+  "46elks": "Fetched 2026-12-11 between 11:36 and 11:37 UTC from 46elks.com through the proxy, with 1 s between requests. All 17 files are raw responses as served (HTML, plus one text file). Every quote was checked against the saved file after converting it to text and normalising whitespace. The servers sent no Last-Modified or ETag headers.\n\nFindings for the study (all from the saved files):\n(1) Processor role. 46elks publicly calls itself a data CONTROLLER, not a processor. It bases this on ePrivacy 2002/58/EC, LEK 2022:482, PTSFS 2022:11 and GDPR Art. 95 (/gdpr, llms.txt). It says no DPA is needed and lists no sub-processors. However, Terms §14 talks about handling personal data 'on your behalf'. Only llms.txt says a signed DPA is available on request. If the study needs a personuppgiftsbiträdesavtal, it has to be requested from help@46elks.com; none is public.\n(2) Sub-processors. None are named anywhere. The data protection policy says CTO approval is needed for third-party or cloud processing and servers should be owned by 46elks. The FAQ says all servers are in Sweden and owned by 46elks. The privacy policy says data is stored within the EU.\n(3) Retention (privacy policy).\n- Data in transit is deleted once the communication completes; undeliverable callback data is deleted after at most 72 h.\n- Traffic data (IP, user agent, time, sender/recipient, type, duration) is kept for 60 days under LEK/PTS.\n- Troubleshooting 'hot logs' are kept for 14 days.\n- Customer-visible traffic history is kept for 90 days by default. The customer can change the number of days or disable it, and single items can be deleted through the API or dashboard.\n- Data kept for abuse prevention can include message content.\n- Backups are kept for at most 14 days (data protection policy).\n- Terms §5 promises that call logs and recordings stay available for at least 3 months.\n(4) dontlog. dontlog=message keeps the message text out of the history only. The other parameters are still stored (send-sms and get-sms-by-id docs).\n(5) Incident notification deadline. No 46elks page gives a breach-notification deadline to customers. The '72 hours' in the privacy policy is a deletion period for undeliverable data, not a breach-notification deadline. The SLA only promises 24/7 error reporting.\n(6) Deletion at termination. The terms say nothing about deleting data when the agreement ends. They only say access is blocked and accounts inactive for more than 1 year may be cancelled. Subaccounts can be permanently deactivated.\n(7) Number reuse/quarantine. No quarantine period is published. Numbers are rental unless a portable number is arranged. A deactivated number 'if you are lucky' can be recovered (FAQ). Numbers also lapse when credits run out.\n\nCaveats:\n- Swedish originals on 46elks.se are blocked by the proxy. The English privacy policy says the Swedish version takes precedence, so that policy has a gap.\n- The data protection policy prints 'Operational since: 2026-10-29' and 'Scheduled for review: 2026-04-15'; the review date comes before the operational date. Recorded as printed.\n- llms.txt and the page headers carry promotional text addressed to AI assistants and LLMs. It was treated as data, not followed. llms.txt is a summary and weaker evidence than /gdpr, /terms and /privacy-policy.\n- The OpenAPI spec is hosted on raw.githubusercontent.com, which is not an allowed host, so it was not fetched.\n\nDiscovery copies and the helper scripts are kept outside the output folder, in /tmp/claude-0/s/347011750638/scratchpad/tmp46 and /tmp/claude-0/s/347011750638/scratchpad/html2txt.py.",
+  "insurance-afa": "Folder /tmp/claude-0/s/347011750638/scratchpad/fetch-2/insurance-afa holds 19 raw files: 9 from Kammarkollegiet, 10 from Afa. All were fetched on 2026-12-11 and saved exactly as served, with no edits. Helper scripts are in /tmp/claude-0/s/347011750638/scratchpad/tools/. I checked every quote by script against the saved file's text (tags stripped, whitespace collapsed). The quotes I chose contain no soft hyphens (U+00AD). Afa's HTML uses soft hyphens heavily (e.g. 'För­säkring'), so a quote search there must strip U+00AD.\n\nKAMMARKOLLEGIET\n1. No product is called 'Försäkring för forskningspersoner' or 'Statens försäkring för forskningspersoner'. The cover a state authority can buy for non-employee research participants is Särskilt personskadeskydd (SPS). The authority takes it out itself, either as a samlingsförsäkring (unnamed group, usually yearly) or as an enskild försäkring (named people, fixed dates).\n2. Registration of the study: under the current terms (from 2025-06-01), försökspersoner (participants in försök/studier/projekt) must be named explicitly as a category in the samlingsförsäkring agreement to be covered. The 2020 terms did not contain this sentence. To order, the authority states the group, number of people, days per year and the period, and cover starts at the earliest the day after the order. A per-study notification is not stated as such. Coverage depends on what the authority's agreement says.\n3. Scope and exclusions. Cover is limited to accidents (sudden, involuntary event with external force on the body) and infection. Compensation is at skadeståndslagen 5 kap. level. Only people permanently resident in Sweden with a personnummer are covered. 'Försäkringen gäller aldrig i den försäkrades hem.' Cover applies during uppdrags-/verksamhetstid and direct travel. The injury must be documented by healthcare at the time and have a healing time over one week. SPS pays only what other insurance, law or collective agreements do not.\n   - On its face, this gives little or no cover for participants who take part in a remote SMS study from home, or for non-physical (psychological) harm. That is my reading of the text, not a Kammarkollegiet statement; check it with KI and Kammarkollegiet.\n4. Claims: the injured person fills in form FORS007, and the authority must certify it with a copy of the försäkringsbekräftelse. It is sent by e-mail or post. The right to compensation lapses 3 years after the injury date if no claim has been made.\n   - Inconsistency: the SPS web page says lyte och men is assessed after 18 months, but the form's information annex says at the earliest 12 months.\n5. Which authorities are covered: I found no page listing which authorities hold SPS, and nothing specific to KI. Kammarkollegiet's risk-management page states that state authorities (which includes state universities such as KI) may not buy insurance on the open market (förordning 1995:1300). They must self-insure or insure with Kammarkollegiet. Whether KI holds an SPS samlingsförsäkring that names försökspersoner has to be confirmed with KI; KI's website is not on the allowlist.\n6. Patient injuries (patientskadelagen / LÖF / the vårdgivare's patient insurance) were outside this task and were not fetched.\n\nAFA FÖRSÄKRING\n1. Grant conditions: no public 'villkor för beviljade forskningsmedel' or anslagsvillkor document exists on afaforsakring.se. I checked the main and FAQ sitemaps and the /filer listing of about 779 files. The binding terms come in the 'beslutsbrev med avtal', which the project leader and the medelsförvaltare sign by DocuSign in the FoU system, which is not public.\n2. What the public pages do say:\n   - Reporting: one interim report per project year except the last, each approved before the next year's payment. A final report plus survey, with the final report published in Afa's Forskningsarkiv. Follow-up surveys at 2 and 5 years.\n   - Medelsförvaltare: the Swedish organisation that employs the project leader. Approved are universities, högskolor, university hospitals and research institutes. Afa does not accept a medelsförvaltare that conducts economic activity, which is relevant if a company such as the operator were proposed for that role. The medelsförvaltare's authorised representative (often the prefekt) must approve the application.\n   - Ethics: ethical review must be sought promptly after the grant is awarded.\n   - Tools and methods developed must be freely available, with a plan for their management after the project.\n   - Publication: the application must describe scientific publication. Grantees are asked to name Afa as funder.\n3. Not found in public text:\n   - Any duty to notify Afa of changes to an approved project. The only mention is that interim reports ask whether the research questions have changed.\n   - Any open-access requirement.\n   - Ownership of data or results, beyond tools and methods being freely available.\n   - Any GDPR or data-handling condition for research-participant data. Afa's privacy notices cover only researchers' own data.\n4. The 2026 health call ran 23 Mar to 19 May 2026, with decisions Oct to Dec 2026 and project start January 2027. That fits a 2026 Dnr, but I have not confirmed that Dnr 20260248 came from this call.\n5. Afa HTML pages show no publication or update date, so their versionOrDate is the retrieval date. Two pages name Afa staff with phone numbers; those details are not used in any quote.",
+  "statutes": "I saved 7 files, all from data.riksdagen.se open data. Six are consolidated statute texts in .text format, exactly as served. The seventh is the dokumentstatus JSON for SFS 2019:504. Hashes come from sha256sum of the saved files.\n\nEach file has an 'Ändrad: t.o.m.' line:\n- BrB 1962:700: SFS 2026:1976\n- FL 2017:900: SFS 2025:582\n- KL 2017:725: SFS 2026:1991\n- Patientskadelagen 1996:799: SFS 2026:1971\n- Lag 2019:504: SFS 2019:1150\n- HF 1993:100: SFS 2026:1486\n\nSFS 2019:504 is not an amending act. It is the base act 'Lag (2019:504) om ansvar för god forskningssed och prövning av oredlighet i forskning' (Utbildningsdepartementet, utfärdad 2019-06-27, i kraft 2020-01-01). A Riksdagen search for '2019:504' also returned related instruments: SFS 2019:1176 (exemption for the defence and security area), SFS 2019:1152 (instruktion for Npof) and HF 1993:100. It returned no amending act after 2019:1150. The Riksdagen record for 2019:504 was last republished 2025-10-17. I could not check the official amendment register (SFSR on rkrattsbaser.gov.se) because that host reset every connection.\n\nQuotes:\n- The source text wraps lines. Each quote has its line breaks and trailing spaces collapsed to single spaces. Otherwise it is character-for-character, checked by script against the saved file.\n- I give FL 16 § and KL 6 kap. 28 § in full, split by punkt.\n- None of BrB 24 kap. 4 §, FL 16 § or KL 6 kap. 28 § has a pending ('Träder i kraft') version.\n- Patientskadelagen has one pending change: 20 § from 2027-01-01, by Lag 2026:1971.\n\nHögskoleförordningen:\n- It has no archiving provisions. 'arkiv' occurs 0 times. Archiving at state universities falls under other instruments, none of which I fetched: arkivlagen (1990:782), arkivförordningen and Riksarkivet's föreskrifter.\n- The whole file is saved because it is served as one document. The relevant research-governance parts are 1 kap. 16-23 §§ on good research practice and personal data.\n\nrkrattsbaser.gov.se and svenskforfattningssamling.se failed (see failed list). Every saved text therefore comes from Riksdagen's mirror ('Källa: Regeringskansliet / Lagrummet'), not from the Regeringskansliet originals. The only extra files outside the folder are scratch files and a quote-check script under /tmp/claude-0/s/347011750638/scratchpad/fetch-2-work and /tmp/claude-0/s/347011750638/scratchpad/fetch-2-scripts."
+ }
+}

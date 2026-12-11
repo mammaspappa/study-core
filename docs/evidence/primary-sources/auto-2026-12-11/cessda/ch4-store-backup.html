@@ -1,0 +1,1170 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+	<head>
+		<!-- Mobile Specific Meta -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="index, follow" />
+		<!-- Author Meta -->
+		<meta name="author" content="CESSDA">
+		<!-- Meta Description -->
+				<!-- Meta Keyword -->
+		<meta name="keywords" content="">
+		<!-- meta character set -->
+		<meta charset="UTF-8">
+		<!-- Site Title -->
+<title>Backup - Data Management Expert Guide</title>
+		
+		
+		<!-- CSS -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/fontawesome-all.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/linearicons.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-grid.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-reboot.css"> -->
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap.min.prod.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap46.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/cessda_prod.css?v=10">
+
+		
+		
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<script src="/design/dmeg/js/jquery-2.2.4.min.js"></script>	
+		<script src="/design/dmeg/js/popper.min.js"></script>	
+	<!-- <script src="/design/dmeg/js/bootstrap.min.prod.js"></script> -->
+	 <script src="/design/dmeg/js/bootstrap.bundle.min.js"></script>
+
+	</head>
+
+	<body>
+	<!--
+<div id="fb-root"></div>
+<script>
+
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src="//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.9&appId=1183844831727490";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+</script>-->
+
+  <header class="header-cessda training">
+	<div id="topbar">
+        <div class="container-lg">
+           
+                    <nav class="navbar navbar-expand-lg navbar-light bg-transparent justify-content-between">
+
+                        <a class="navbar-brand" href="/" id="dmeglogo">
+                            <svg viewBox="0 0 291 290" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+  <path d="M102.601 272.51 17.49 187.399c-23.319-23.32-23.319-61.479 0-84.799l85.112-85.11c23.32-23.32 61.478-23.32 84.798 0l85.111 85.11c23.32 23.32 23.32 61.479 0 84.799L187.4 272.51c-23.32 23.32-61.48 23.32-84.799 0" fill="#9F0074" fill-rule="nonzero"/>
+  <path d="M149.305 171.856c-.91 0-1.82.343-2.508 1.045l-22.887 22.872h-19.826v-2.255a3.552 3.552 0 0 0-3.553-3.553 3.54 3.54 0 0 0-3.538 3.553v3.404a5.938 5.938 0 0 0 5.941 5.942h13.885l-3.464 3.479a3.542 3.542 0 0 0 0 5.016 3.552 3.552 0 0 0 2.508 1.045c.911 0 1.807-.358 2.508-1.045l33.442-33.442c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M102.936 78.745c-3.18 0-5.957 2.777-5.942 5.942v44.37l-10.39 10.39a3.542 3.542 0 0 0 0 5.017 3.481 3.481 0 0 0 2.492 1.045 3.55 3.55 0 0 0 2.524-1.045l20.065-20.065a3.569 3.569 0 0 0 0-5.016 3.613 3.613 0 0 0-2.523-1.045c-.896 0-1.807.358-2.494 1.045l-2.582 2.582v-36.13h56.597c2.806 0 5.553 1.15 7.524 3.137l17.676 17.66h-14.645V96.81c0-1.956-1.583-3.554-3.538-3.554a3.563 3.563 0 0 0-3.554 3.554v11.002c0 1.583.612 3.076 1.732 4.196a5.937 5.937 0 0 0 4.18 1.716h19.916c.09.523.164 1.03.164 1.568v80.484H146.47a3.552 3.552 0 0 0-3.553 3.553 3.55 3.55 0 0 0 3.553 3.539h44.818a5.894 5.894 0 0 0 4.195-1.732 5.97 5.97 0 0 0 1.747-4.21v-81.634a17.64 17.64 0 0 0-5.196-12.541l-18.796-18.796a17.806 17.806 0 0 0-12.54-5.21h-57.762ZM79.068 148.443c-.91 0-1.82.343-2.508 1.045l-3.344 3.344c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l3.344-3.345a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M139.272 135.067c-.91 0-1.82.343-2.508 1.045l-32.68 32.665v-20.841a3.536 3.536 0 0 0-3.539-3.538h-.015a3.536 3.536 0 0 0-3.538 3.538v27.948l-12.078 12.063a3.569 3.569 0 0 0 0 5.016 3.605 3.605 0 0 0 2.508 1.045 3.61 3.61 0 0 0 2.523-1.045l51.835-51.835c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045M105.826 215.337c-.91 0-1.82.343-2.508 1.045l-5.016 5.016c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l5.016-5.017a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+</svg>
+                            <span class="logotitle">Data Management Expert Guide</span>
+							<span class="logotitlemobile">DMEG</span>
+                        </a>
+
+                        <a id="cessda" class="navbar-brand" href="https://www.cessda.eu/">
+                            <svg viewBox="0 0 2386 652" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd"
+                                clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
+                                aria-label="CESSDA Home Page">
+                                <path
+                                    d="M993.333 498.333h-92.5c-52.5 0-95-42.5-95-94.583V249.167c0-52.084 42.5-94.584 95-94.584l92.5-.416c9.584 0 17.5 7.916 17.5 17.5 0 9.583-7.916 17.5-17.5 17.916l-92.5.417c-32.916 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.667 59.583 59.583 59.583h92.5c9.584 0 17.5 7.917 17.5 17.5.417 9.167-7.5 17.083-17.5 17.083"
+                                    fill="#595959" fill-rule="nonzero" />
+                                <path
+                                    d="M1254.17 498.75h-109.584c-52.5 0-95-42.5-95-95V249.583c0-52.5 42.5-95 95-95h44.167c52.5 0 95 42.5 95 95v85.834h-165c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h130v-50.834c0-32.916-26.667-59.583-59.583-59.583h-44.167c-32.917 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.666 59.583 59.583 59.583h109.167c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5M2290.83 497.083h-54.583c-26.25 0-50.833-12.916-68.75-36.25-17.083-22.083-26.25-51.25-26.25-82.083 0-62.5 39.167-106.25 95-106.25h77.917c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5h-77.917c-35.833 0-59.583 28.333-59.583 70.833 0 45.834 26.666 82.917 59.583 82.917h54.583c32.917 0 59.584-26.667 59.584-59.583V247.5c0-32.917-26.667-59.583-59.584-59.583h-102.083c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h102.083c52.5 0 95 42.5 95 95V402.5c0 52.083-42.5 94.583-95 94.583M1997.92 498.75h-55.834c-52.5 0-95-42.5-95-95V249.167c0-52.5 42.5-95 95-95h79.167c9.583 0 17.5 7.916 17.5 17.5 0 9.583-7.917 17.5-17.5 17.5h-79.167c-32.916 0-59.583 26.666-59.583 59.583v154.583c0 32.917 26.667 59.584 59.583 59.584h55.834c32.916 0 59.583-26.667 59.583-59.584V17.5c0-9.583 7.917-17.5 17.5-17.5s17.5 7.917 17.5 17.5v386.25c0 52.5-42.5 95-94.583 95M1457.08 498.75h-101.25c-9.583 0-17.5-7.917-17.5-17.5s7.917-17.5 17.5-17.5h101.25c31.667 0 57.5-25.833 57.5-57.5 0-27.083-19.166-50.833-45.833-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.834-13.75-59.584-48.333-59.584-86.667 0-51.25 41.667-92.5 92.5-92.5h76.25c9.584 0 17.5 7.917 17.5 17.5 0 9.584-7.916 17.5-17.5 17.5h-76.25c-31.666 0-57.5 25.834-57.5 57.5 0 23.75 15 45 36.667 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c43.75 8.75 75 47.083 75 90.833 0 50.833-41.667 92.5-92.917 92.5M1704.17 498.75h-101.25c-9.584 0-17.5-7.917-17.5-17.5s7.916-17.5 17.5-17.5h101.25c31.666 0 57.5-25.833 57.5-57.5 0-27.083-19.167-50.833-45.834-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.833-13.75-59.583-48.333-59.583-86.667 0-51.25 41.666-92.5 92.5-92.5h76.25c9.583 0 17.5 7.917 17.5 17.5 0 9.584-7.917 17.5-17.5 17.5h-76.25c-31.667 0-57.5 25.834-57.5 57.5 0 23.75 15 45 37.083 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c42.917 8.75 74.167 47.083 74.167 90.833.416 50.833-41.25 92.5-92.5 92.5"
+                                    fill="#4d4d4d" fill-rule="nonzero" />
+                                <circle cx="325.417" cy="323.333" r="54.167" fill="#4d4d4d" />
+                                <path
+                                    d="M537.5 143.75l-95.417-95C416.25 22.5 383.333 6.25 347.5 1.667 340 .417 332.5 0 325 0c-44.583 0-86.25 17.083-117.5 48.333L48.75 207.5C17.5 238.75 0 280.417 0 325s17.083 86.25 48.75 117.5l95.417 95.833c10 10 23.333 15.417 37.5 15.417 14.166 0 27.5-5.417 37.5-15.417S235 515 235 500.417c0-14.167-5.417-27.917-15.417-37.917l-95-95.833c-11.25-11.25-17.5-25.834-17.5-41.667 0-15.833 5.834-30.417 17.084-41.667l159.166-159.166c11.25-11.25 25.834-17.084 41.667-17.084 15.833 0 30.417 6.25 41.667 17.084l95.416 95c10 10 23.75 15.833 37.917 15.833 14.167 0 27.917-5.417 37.917-15.833 10-10 15.833-23.75 15.833-37.917-.417-13.75-5.833-27.5-16.25-37.5z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                                <path
+                                    d="M602.917 209.583L507.5 113.75c-10-10-23.333-15.417-37.5-15.417-14.167 0-27.5 5.417-37.5 15.417s-15.833 23.333-15.833 37.917c0 14.166 5.416 27.916 15.416 37.916l95 95.834c11.25 11.25 17.5 25.833 17.5 41.666 0 15.834-5.833 30.417-17.083 41.667L368.333 527.917C357.083 539.167 342.5 545 326.667 545c-15.834 0-30.417-6.25-41.667-17.083l-95.417-95c-10-10-23.75-15.834-37.916-15.834-14.167 0-27.917 5.417-37.917 15.834-10 10-15.833 23.75-15.833 37.916 0 14.167 5.416 27.917 15.833 37.917l95.417 95c25.833 25.833 58.75 42.083 95 47.083 7.5.834 15 1.667 22.5 1.667 44.583 0 85.833-17.083 117.5-48.333L603.333 445c31.25-31.25 48.334-72.917 48.334-117.5-.417-45-17.5-86.667-48.75-117.917z"
+                                    fill="#83c6fa" fill-rule="nonzero" />
+                                <path
+                                    d="M181.667 553.333c-2.5 0-5 0-7.084-.416-11.666-1.667-22.5-6.667-30.833-15l-95.417-95C17.5 411.25 0 369.583 0 325s17.083-86.25 48.333-117.5l75.834-75.833 74.583 77.083-74.583 74.583c-11.25 11.25-17.084 25.834-17.084 41.667 0 15.833 6.25 30.417 17.084 41.667l95.416 95c10 10 15.834 23.75 15.834 37.916 0 14.167-5.417 27.917-15.834 37.917-10 10.417-23.333 15.833-37.916 15.833z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                            </svg>
+                        </a>
+
+
+                   </nav>
+
+
+
+
+
+             
+        </div>
+    </div>
+
+
+		</header>
+	
+												
+
+	
+
+	
+		
+	
+					
+							
+																																																																																						
+																																																					
+																																			
+											
+																																																																																																																																																								
+																																																																																																																																																											
+							
+																		
+																																																																																														
+																						
+																
+																									
+																
+																
+																																								
+																																																																																									
+																																																																																																																																																																																																																																																																																																																							
+																																																					
+							
+							
+																																																																																																																																																																																																					
+																																																																																																																																																																																
+																																			
+																																																																																															
+																																																																																			
+																										
+																																									
+																																												
+							
+							
+																																																																																																																																																																																															
+																																																																																																																																																																																			
+																																																														
+																																																																																																																										
+							
+							
+																																																											
+																																																																																																																																																																																																														
+																																																																						
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																																																	
+																																																																																																																																																																																																											
+																																																																																																																	
+																																																																																																																																																																									
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																									
+																
+																									
+																									
+																
+																
+																																																														
+							
+							
+																																																																																																																	
+																																																																	
+																																																																																																								
+																																																																																																																																																																																																																																																																																																																																											
+																						
+															
+																						
+															
+																						
+																
+																
+																																																																																																								
+																																																					
+							
+							
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														
+																																																																																																																																																																																																																																																																																																																																																																
+												
+																																																																																																																																																																																																																																																																																																																																							
+																																																																																											
+																																																					
+																																																																																																																																																																																																											
+																																																					
+							
+					
+					
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+									
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+		
+	
+	
+	
+	
+	<main class="basic-page expert-training-page animated fadeIn">
+
+		<!-- Start breadcrumbs -->
+		
+		<div id="breadcrumb">
+			<div class="container">
+	      		<div class="row pdb-10 pdt-10">
+	      	
+		  		<div class="breadcrumb col-sm-12">
+				  <ul class="breadcrumb">
+				
+														<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide</a></li>					<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/4.-Store/">4. Store</a></li>					    <li class="breadcrumb-item active">Backup</li>
+				  </ul>
+				</div>
+	  			</div>
+			</div>
+		</div>
+			
+		<!-- Stop breadcrumbs -->
+		<!-- Start sidebar -->
+		<!-- bloc-title-page -->
+		
+		<div class="Title-page mrb-40 bg-grey-light" id="bloc-0">
+			<div class="container bloc-lg">
+				<div class="row">
+										
+				</div>
+			</div>
+			
+			
+			
+		
+		
+		</div>
+		
+		<!-- bloc-title-page END -->
+	
+	<div class="container">
+			<div class="row services-tool-page">
+				<div class="col-lg-4 col-sm-12">
+					<div class="sidebar">
+
+		
+
+											 
+			  <div class="menu menu-services">
+								<ul>  
+
+									<li class="active"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide<span><i class="fas fa-angle-down"></i></span></a>
+
+									 									<ul class="second"> 
+																												<li><a href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise & Document<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/3.-Process/">3. Process<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/4.-Store/" class="selected">4. Store<span><i class="fas fa-angle-down"></i></span></a>
+										
+										 
+													  
+			   			  
+			 
+			  
+			  
+			  			  	<ul class="third"> 
+			  			  <li><a href="/Data-Management-Expert-Guide/4.-Store/Storage/">Storage</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/4.-Store/Backup/" class="selected">Backup</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/4.-Store/Security/">Security</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/4.-Store/Adapt-your-DMP-part-4/">Adapt your DMP: part 4</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/4.-Store/Sources-and-further-reading/">Sources and further reading</a>
+				  			  					</ul>								
+																		
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive & Publish<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																			
+									</ul>
+																		</li>
+								</ul>
+								
+							</div>
+							
+							</div>
+					</div>
+		
+				<!-- Stop sidebar -->
+				<div class="col-lg-8 col-sm-12">
+					<div class="content-body pub">
+						<div class="col-md-12">
+							<div class="row">
+							<div class="col-md-12">
+								<div id="toc" class="collapse">
+<h3>Table of Contents</h3>
+
+ <nav aria-label="Table of contents">
+ 
+		
+	<a class="toc level1" aria-label="TOC - 1. Plan" href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan</a>
+		
+	<a class="toc level2" aria-label="TOC - Benefits of data management" href="/Data-Management-Expert-Guide/1.-Plan/Benefits-of-data-management/">Benefits of data management</a>
+		
+	<a class="toc level2" aria-label="TOC - Research data " href="/Data-Management-Expert-Guide/1.-Plan/Research-data/">Research data </a>
+		
+	<a class="toc level2" aria-label="TOC - Data in the social sciences" href="/Data-Management-Expert-Guide/1.-Plan/Data-in-the-social-sciences/">Data in the social sciences</a>
+		
+	<a class="toc level2" aria-label="TOC - FAIR data" href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">FAIR data</a>
+		
+	<a class="toc level2" aria-label="TOC - European diversity" href="/Data-Management-Expert-Guide/1.-Plan/European-diversity/">European diversity</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: Part 1" href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Adapt your DMP: Part 1</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/1.-Plan/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 2. Organise &amp; Document" href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise &amp; Document</a>
+		
+	<a class="toc level2" aria-label="TOC - Designing a data file structure " href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/">Designing a data file structure </a>
+		
+	<a class="toc level3" aria-label="TOC - Organisation of variables" href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/Organisation-of-variables/">Organisation of variables</a>
+		
+	<a class="toc level2" aria-label="TOC - File naming and folder structure" href="/Data-Management-Expert-Guide/2.-Organise-Document/File-naming-and-folder-structure/">File naming and folder structure</a>
+		
+	<a class="toc level2" aria-label="TOC - Documentation and metadata" href="/Data-Management-Expert-Guide/2.-Organise-Document/Documentation-and-metadata/">Documentation and metadata</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 2" href="/Data-Management-Expert-Guide/2.-Organise-Document/Adapt-your-DMP-part-2/">Adapt your DMP: part 2</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/2.-Organise-Document/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 3. Process" href="/Data-Management-Expert-Guide/3.-Process/">3. Process</a>
+		
+	<a class="toc level2" aria-label="TOC - Data entry and integrity " href="/Data-Management-Expert-Guide/3.-Process/Data-entry-and-integrity/">Data entry and integrity </a>
+		
+	<a class="toc level2" aria-label="TOC - Quantitative coding" href="/Data-Management-Expert-Guide/3.-Process/Quantitative-coding/">Quantitative coding</a>
+		
+	<a class="toc level2" aria-label="TOC - Qualitative coding " href="/Data-Management-Expert-Guide/3.-Process/Qualitative-coding/">Qualitative coding </a>
+		
+	<a class="toc level2" aria-label="TOC - Weights of survey data" href="/Data-Management-Expert-Guide/3.-Process/Weights-of-survey-data/">Weights of survey data</a>
+		
+	<a class="toc level2" aria-label="TOC - File formats and data conversion" href="/Data-Management-Expert-Guide/3.-Process/File-formats-and-data-conversion/">File formats and data conversion</a>
+		
+	<a class="toc level2" aria-label="TOC - Data authenticity" href="/Data-Management-Expert-Guide/3.-Process/Data-authenticity/">Data authenticity</a>
+		
+	<a class="toc level2" aria-label="TOC - Wrap up: Data quality" href="/Data-Management-Expert-Guide/3.-Process/Wrap-up-Data-quality/">Wrap up: Data quality</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 3" href="/Data-Management-Expert-Guide/3.-Process/Adapt-your-DMP-part-3/">Adapt your DMP: part 3</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/3.-Process/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 4. Store" href="/Data-Management-Expert-Guide/4.-Store/">4. Store</a>
+		
+	<a class="toc level2" aria-label="TOC - Storage" href="/Data-Management-Expert-Guide/4.-Store/Storage/">Storage</a>
+		
+	<a class="toc level2 selected" aria-label="TOC - Backup" href="/Data-Management-Expert-Guide/4.-Store/Backup/">Backup</a>
+		
+	<a class="toc level2" aria-label="TOC - Security" href="/Data-Management-Expert-Guide/4.-Store/Security/">Security</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 4" href="/Data-Management-Expert-Guide/4.-Store/Adapt-your-DMP-part-4/">Adapt your DMP: part 4</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/4.-Store/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 5. Protect" href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethics and data protection" href="/Data-Management-Expert-Guide/5.-Protect/Ethics-and-data-protection/">Ethics and data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethical review process" href="/Data-Management-Expert-Guide/5.-Protect/Ethical-review-process/">Ethical review process</a>
+		
+	<a class="toc level2" aria-label="TOC - Processing personal data" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/">Processing personal data</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in data protection" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/Diversity-in-data-protection/">Diversity in data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Informed consent" href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">Informed consent</a>
+		
+	<a class="toc level2" aria-label="TOC - Anonymisation" href="/Data-Management-Expert-Guide/5.-Protect/Anonymisation/">Anonymisation</a>
+		
+	<a class="toc level2" aria-label="TOC - Copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Copyright</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/Diversity-in-copyright/">Diversity in copyright</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 5" href="/Data-Management-Expert-Guide/5.-Protect/Adapt-your-DMP-part-5/">Adapt your DMP: part 5</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/5.-Protect/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 6. Archive &amp; Publish" href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive &amp; Publish</a>
+		
+	<a class="toc level2" aria-label="TOC - Towards archiving &amp; publication" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Towards-archiving-publication/">Towards archiving &amp; publication</a>
+		
+	<a class="toc level2" aria-label="TOC - Selecting data for publication " href="/Data-Management-Expert-Guide/6.-Archive-Publish/Selecting-data-for-publication/">Selecting data for publication </a>
+		
+	<a class="toc level2" aria-label="TOC - Data publishing routes" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Data-publishing-routes/">Data publishing routes</a>
+		
+	<a class="toc level2" aria-label="TOC - Publishing with CESSDA archives" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/">Publishing with CESSDA archives</a>
+		
+	<a class="toc level3" aria-label="TOC - Citing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Citing-your-data/">Citing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Licensing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Licensing-your-data/">Licensing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Access categories" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Access-categories/">Access categories</a>
+		
+	<a class="toc level2" aria-label="TOC - Promoting your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Promoting-your-data/">Promoting your data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 6" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Adapt-your-DMP-part-6/">Adapt your DMP: part 6</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 7. Discover" href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover</a>
+		
+	<a class="toc level2" aria-label="TOC - The process of data discovery" href="/Data-Management-Expert-Guide/7.-Discover/The-process-of-data-discovery/">The process of data discovery</a>
+		
+	<a class="toc level2" aria-label="TOC - Data repositories as data resources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/">Data repositories as data resources</a>
+		
+	<a class="toc level3" aria-label="TOC - International surveys" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/International-surveys/">International surveys</a>
+		
+	<a class="toc level3" aria-label="TOC - Data resources for ageing" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Data-resources-for-ageing/">Data resources for ageing</a>
+		
+	<a class="toc level3" aria-label="TOC - Other curated data sources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Other-curated-data-sources/">Other curated data sources</a>
+		
+	<a class="toc level2" aria-label="TOC - Resources for social media data" href="/Data-Management-Expert-Guide/7.-Discover/Resources-for-social-media-data/">Resources for social media data</a>
+		
+	<a class="toc level2" aria-label="TOC - Access, use and cite data" href="/Data-Management-Expert-Guide/7.-Discover/Access-use-and-cite-data/">Access, use and cite data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 7" href="/Data-Management-Expert-Guide/7.-Discover/Adapt-your-DMP-part-7/">Adapt your DMP: part 7</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/7.-Discover/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 8. Contributors" href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors</a>
+	</nav>
+</div>							
+							
+							
+							<nav class="next" aria-label="Paging">
+
+<ul class="pager">																															<li><a href="/Data-Management-Expert-Guide/4.-Store/Storage/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/4.-Store/Security/">Next &raquo;</a></li>  	   
+																																							</ul>
+</nav>
+															
+								<h2>Backup</h2>
+																					<div class="row">
+								<div class="col-md-12">
+								
+<p class="padtop15px">Backups are an important instrument to ensure that data and related files can be restored in case of loss or damage. Among the most common causes of data loss are: </p><div class="embed-right">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/dataloss700px/32598-1-eng-GB/DataLoss700px_small.png" width="320" height="151"  style="border: 0px  ;" alt="DataLoss700px" />
+            
+    
+    
+      
+
+</div>
+<ul>
+
+<li>Hardware failure;</li>
+
+<li>Software malfunction;</li>
+
+<li>Malware or hacking;</li>
+
+<li>Human error (research data accidentally gets deleted or overwritten or is lost in transport);</li>
+
+<li>Theft, natural disaster or fire; </li>
+
+<li>Degradation of storage media.</li>
+
+</ul>
+<h3 class="padtop30px"><strong>Creating a backup strategy in 10 steps</strong></h3><h4><strong>A backup strategy in short</strong></h4>
+<ul>
+
+<li>Make at least three backup copies of the data on at least two different types of storage media</li>
+
+<li>Keep storage devices in separate locations with at least one off-site</li>
+
+<li>Regularly check whether they work</li>
+
+<li>Ensure you know the process and follow it</li>
+
+</ul>
+<p>In the tabs below, the steps to create a backup strategy are outlined in more detail. <br /></p><div class="embed-center">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/ctrl-c600px/32433-1-eng-GB/CTRL-C600px_small.png" width="320" height="80"  style="border: 0px  ;" alt="CTRL-C600px" />
+            
+    
+    
+      
+
+</div><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion3165" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3166">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3166" aria-controls="collapse3166">
+												1. Find out whether your institution has a backup strategy
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3166" class="collapse" role="tabpanel" aria-labelledby="heading3166">
+										<div class="pcard-block">
+									 
+<p>Find out whether your institution has a backup strategy. If so, backups may automatically be taken care of for any files stored on institutional servers. However, it is necessary that you check if the backup strategy in place sufficiently meets your requirements. </p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3167">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3167" aria-controls="collapse3167">
+												2. Determine what you want to back up 
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3167" class="collapse" role="tabpanel" aria-labelledby="heading3167">
+										<div class="pcard-block">
+									 
+<p>The three common options for backups are: </p>
+<ol>
+
+<li>Full backup of the entire system and files;</li>
+
+<li>Differential backups, where everything is recorded that was changed since the last full backup. To restore your data and/or system, you will require the last full backup and the last differential backup;</li>
+
+<li>Incremental backups, where only changes since the last backup are recorded. To restore your data and/or system, the last full backup and the entire series of incremental backups is required.</li>
+
+</ol>
+<p>Differential and incremental backups are also called &quot;intelligent&quot; backups. If only a small percentage of your data changes on a daily basis, it's a waste of time and disk space to run a full backup every day. </p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3168">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3168" aria-controls="collapse3168">
+												3. Decide how many backups you will need and how frequently to back up
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3168" class="collapse" role="tabpanel" aria-labelledby="heading3168">
+										<div class="pcard-block">
+									 
+<p>It is recommended that you make three backup copies. This will greatly minimise the risk of data loss, even in the case that one of the backups is damaged or lost. However, if storage capacity is an issue and/or if sensitive data is involved, it may be necessary to work with fewer copies.</p><p>You should clearly state in your backup strategy how often backups will be made. The frequency of backups will depend on the frequency and amount of changes to your data and documents.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3169">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3169" aria-controls="collapse3169">
+												4. Decide where backups will be stored
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3169" class="collapse" role="tabpanel" aria-labelledby="heading3169">
+										<div class="pcard-block">
+									 
+<p>We recommend that you store at least some of the backups in (physically) different places. For example, backing up to two servers standing in the same room or building may cause you to lose both backups in case of a fire. Having an offsite copy of your backup mitigates this risk.</p><p>Backups can be made to networked drives, cloud storage, and to local or portable devices (see '<a href="/Data-Management-Expert-Guide/4.-Store/Storage/" target="_blank">Storage</a>'). What works best for your project depends on the amount of data that needs to be backed up, the required frequency of backups, the level of automation, and the sensitivity of the data.  </p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3170">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3170" aria-controls="collapse3170">
+												5. Determine how much storage capacity will be needed
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3170" class="collapse" role="tabpanel" aria-labelledby="heading3170">
+										<div class="pcard-block">
+									 
+<p>Estimate which amount of data and documentation you will collect and create in your project. Then determine the corresponding approximate amount of storage capacity needed for backups. If your institution has an IT department, they will be able to help you with this.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3171">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3171" aria-controls="collapse3171">
+												6. Determine if there are tools you could use to automate backup
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3171" class="collapse" role="tabpanel" aria-labelledby="heading3171">
+										<div class="pcard-block">
+									 
+<p>Automating backups can help to ensure that backups are created at the correct time and that they are saved to the correct location, reducing the risk of human errors. Both Microsoft and Apple operating systems have software to support automatic backups. Cloud storage solutions often also have backup functionality. However, make sure to check frequently that functional backups were indeed created.</p>
+<ul>
+
+<li><strong>OS X</strong><br />Have a look at <a href="https://www.youtube.com/watch?v=hlsQaVj7WtA" target="_blank">the video tutorial on creating backups for your Mac</a> using Time Machine (UK Data Service, 2016b). </li>
+
+</ul>
+
+<ul>
+
+<li><strong>Windows 10</strong><br />Windows 10 includes two different backup programs: 
+<ul>
+
+<li><strong>File history</strong><br />The File History tool automatically saves multiple versions of a given file, so you can “go back in time” and restore a file before it was changed or deleted. That’s useful for files that change frequently.</li>
+
+<li><strong>Windows Backup and Restore </strong><br />The Backup and Restore tool creates a single backup of the latest version of your files on a schedule.</li>
+
+</ul>
+</li>
+
+</ul>
+<p>Of course, you would still need an off-site backup as well. </p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3172">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3172" aria-controls="collapse3172">
+												7. Determine how long backups will be kept and how they will be destroyed
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3172" class="collapse" role="tabpanel" aria-labelledby="heading3172">
+										<div class="pcard-block">
+									 
+<p>It is generally recommended that you do not overwrite one backup with another. However, if you have to back up large amounts of data frequently it may not be feasible to retain all backups for the entire duration of the project.</p><p>If sensitive data is involved, make sure that any deleted data are truly gone and cannot be recovered in any way. For suitable procedures, see '<a href="/Data-Management-Expert-Guide/4.-Store/Security/" target="_blank">Security</a>'.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3173">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3173" aria-controls="collapse3173">
+												8. Determine how personal data will be protected
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3173" class="collapse" role="tabpanel" aria-labelledby="heading3173">
+										<div class="pcard-block">
+									 
+<p>Make sure that backups of data containing sensitive information are protected against unauthorised access in the same manner as the original files. For suitable measures, see the chapter on <a href="/Data-Management-Expert-Guide/4.-Store/Security/" target="_blank">Security</a>.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3174">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3174" aria-controls="collapse3174">
+												9. Devise a disaster recovery plan
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3174" class="collapse" role="tabpanel" aria-labelledby="heading3174">
+										<div class="pcard-block">
+									 
+<p>A disaster recovery plan defines the steps to take if a data loss occurred and thus helps you to restore data as quickly as possible. The plan should also assign responsibilities for data recovery tasks and list persons (or functions) to contact when a data loss occurs.</p><p>To ensure that data recovery will run as smoothly as possible in the event of an actual data loss, make sure to regularly test whether restoring lost files from your backups is actually possible.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3175">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3175" aria-controls="collapse3175">
+												10. Assign responsibilities
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3175" class="collapse" role="tabpanel" aria-labelledby="heading3175">
+										<div class="pcard-block">
+									 
+<p>Never assume that someone will take care of backups and data recovery. Assign responsibilities for making manual backups, for checking those automatic backups actually happened, for testing data recovery, and for restoring any lost data.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3176">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3165" href="#collapse3176" aria-controls="collapse3176">
+												Determine how to check the integrity of backed-up files
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3176" class="collapse" role="tabpanel" aria-labelledby="heading3176">
+										<div class="pcard-block">
+									 
+<p>Errors can happen when backups are written or copied. We recommend that you frequently check the integrity of your backed up files. This can be done with so-called checksum tools such as <a href="http://www.md5summer.org/" target="_blank">MD5summer</a>.</p><p>The UKDS compares checksums to <a href="https://www.ukdataservice.ac.uk/manage-data/store/checksums" target="_blank">digital fingerprints</a>. Available tools create such a fingerprint with the help of an algorithm that computes the fingerprint - a string of numbers - from the bit values (the ones and the zeros) of a file. Monitoring whether the fingerprint of a given file changes allows you to detect if a file was changed in any way intentionally or unintentionally.</p><p>Video tutorial on using MD5summer: <a href="https://www.youtube.com/watch?v=VcBfkB6N7-k" target="_blank">https://www.youtube.com/watch?v=VcBfkB6N7-k</a></p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div><h3 class="padtop30px">Case study</h3><p>The following scenario is used to illustrate the importance of backups and to highlight some of the key points to consider when planning a backup strategy. </p><p>After reading through the scenario, take a few minutes to think about what could have been done to prevent data loss. Afterwards, you can open the tab to see our analysis.</p><div class="embed">
+
+
+
+<!-- Nav tabs -->
+<div class="tabs clearfix">
+ <ul class="nav nav-tabs" role="tablist">                   
+                        <li class="nav-item"><a href="#tab3164" class="nav-link active" data-toggle="tab">Master copy gets overwritten</a></li>
+                    
+    </ul>
+   <!-- Tab panes -->
+   
+                    <div class="tab-content">
+					
+										
+                        <div class="tab-pane fade show active" id="tab3164">
+                        	<div class="row">
+                                
+                              
+    							
+                                <div class="col-sm-12">
+                                     
+                                    
+<div class="embed-left">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/mastercopy600px/32623-1-eng-GB/Mastercopy600px_medium.png" width="400" height="182"  style="border: 0px  ;" alt="Mastercopy600px" />
+            
+    
+    
+      
+
+</div><p>A group of researchers collaboratively works on quantitative survey data. They use a shared working space on a networked drive where a master copy of the data and a working copy are stored. Two backups exist, stored separately from the working and master files: one copy on an external hard drive and one in the university’s own Cloud system.</p><p>A new researcher enters the project, who is not aware of the way files are named and organised and accidentally works on the master copy of the data. In this process, a number of variables get overwritten when the new team member recodes variable values and forgets to save them into a new variable. Fortunately, two backups exist.</p><p>The researchers know that sometimes copies can get changed due to write or transmission errors, so they decide to check with a checksum tool if the two copies are identical. They discover that the checksums for the two files are not identical. This means that either one or both of the files were altered in some way.</p><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion3180" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3181">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3180" href="#collapse3181" aria-controls="collapse3181">
+												Analysis: Measures employed to protect the data
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3181" class="collapse" role="tabpanel" aria-labelledby="heading3181">
+										<div class="pcard-block">
+									 
+
+<ul>
+
+<li class="small">The master copy is kept as a separate file from working files;</li>
+
+<li class="small">Two backup copies on different media and in different locations exist;</li>
+
+<li class="small">No frequent integrity checks of the backups were made and no additional protection for the master copy of the data was in place to prevent it from being overwritten.</li>
+
+</ul>
+										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading3182">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion3180" href="#collapse3182" aria-controls="collapse3182">
+												Measures that could have reduced the negative effects of data loss
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse3182" class="collapse" role="tabpanel" aria-labelledby="heading3182">
+										<div class="pcard-block">
+									 
+<p class="small"><strong>1. Versioning and file naming rules</strong></p><p class="small">Errors such as accidentally overwriting a file can always happen, but they are less likely to occur if clear rules for versioning and file naming are in place and if folders are clearly labeled. Such policies and guidelines help to avoid confusion about what files contain and where they should be saved. See '<a href="/Data-Management-Expert-Guide/3.-Process/Data-authenticity/" target="_blank">Data authenticity, versions and editions</a>'.</p><p class="small"><strong>2. Restricting access to important files</strong></p><p class="small">As mentioned above, human error is one of the most common causes of data loss. Therefore, consider restricting the access to important files, for example with the help of passwords or by using systems with read and access rights management. By giving fewer people access to important files, the risk of data loss caused by human error can be minimised.</p><p class="small"><strong>3. Creating three backup copies rather than only two</strong></p><p class="small">If three copies rather than only two had been created, this would have increased the chances of identifying the unaltered copy: if two out of three copies are identical, this suggests that these are unharmed. This would have saved the project laborious work of trying to identify the correct copy.</p><p class="small"><strong>4. Checking the integrity of files</strong></p><p class="small">Errors can happen when backups are written or copied. These can sometimes make a copy entirely unusable, but sometimes they are small enough to go unnoticed initially but then cause problems further down the line. This could lead to you losing access to the data entirely - for example because a software can suddenly no longer render the files - or it can cause the data to contain errors, thus impacting the results of your research negatively. Learn more about integrity checks <a href="https://www.youtube.com/watch?v=VcBfkB6N7-k&amp;feature=youtu.be" target="_blank">in this video about performing a checksum check</a> for your files (UK Data Service, 2016a). </p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div>                                </div>
+                                                                
+                            </div>         	                        
+                        </div>
+						
+						                         
+                    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+					
+
+
+</div>				
+				<nav class="next" aria-label="Paging - bottom">
+
+<ul class="pager">																															<li><a href="/Data-Management-Expert-Guide/4.-Store/Storage/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/4.-Store/Security/">Next &raquo;</a></li>  	   
+																																							</ul>
+</nav>
+</div>
+				</div>				
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+	
+			</main>				
+
+
+    
+		<footer class="section-footer pdb-30 pdt-30 footer-dmeg">
+			<div class="container">
+			
+		
+		
+				<div class="row">
+				
+				
+					<div class="col-md-4"><h3>LICENCE</h3>
+				<img id="cc" src="/design/dmeg/images/cc-by-sa.png" alt="Licence" />
+											<p>
+					The Data Management Expert Guide by CESSDA ERIC is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+					All material under this licence can be freely used, as long as CESSDA ERIC is credited as the author.
+						</p>
+					</div>
+					
+										<div class="col-md-4 quick-link">
+		
+							
+			<h3>CITATION</h3>
+						<p>
+						
+						CESSDA Training Team (2017 - 2022). <em>CESSDA Data Management Expert Guide.</em>
+						<br>
+						Bergen, Norway: CESSDA ERIC. Retrieved from <a href="/">https://dmeg.cessda.eu/</a>
+						
+						</p>
+							
+					</div>
+					<div class="col-md-4">
+					
+					   <h3>CONTACT</h3>
+                            
+                            <address>
+							<span class="fa fa-envelope"></span>
+							<a href="mailto:training@cessda.eu">training@cessda.eu</a>
+							</address>
+					
+						<p>The Data Management Expert Guide is created for CESSDA ERIC by
+						<a href="https://www.adp.fdv.uni-lj.si/eng/" target="_blank">ADP</a>, 
+						<a href="https://aussda.at/en/" target="_blank">AUSSDA</a>, 
+						<a href="http://archiv.soc.cas.cz/en" target="_blank">CSDA</a>, 
+						<a href="https://dans.knaw.nl/en" target="_blank">DANS</a>, 
+						<a href="http://forscenter.ch/en/" target="_blank">FORS</a>, 
+						<a href="http://www.fsd.uta.fi/en/" target="_blank">FSD</a>, 
+						<a href="https://www.gesis.org/en/home/" target="_blank">GESIS</a>, 
+						<a href="https://sikt.no/en/home" target="_blank">NSD (Sikt)</a>, 
+						<a href="https://snd.se/en" target="_blank">SND</a>, 
+						<a href="https://sodanet.gr/" target="_blank">So.Da.Net</a>
+						
+						and 
+						<a href="http://ukdataservice.ac.uk/" target="_blank">UKDS</a> 
+						and is illustrated and edited by 
+						<a href="http://www.verbeeldingskr8.nl/#home" target="_blank">Verbeeldingskr8</a>. </p>
+						
+					
+					</div>
+					
+					
+					
+				</div>
+			</div>
+		</footer>
+
+
+ 
+					
+		<!-- JavaScripts
+		========================== -->
+	
+	
+		<script src="/design/dmeg/js/fontawesome-all.js"></script>
+		<script src="/design/dmeg/js/jquery.sticky.js"></script>
+		<script src="/design/dmeg/js/owl.carousel.min.js"></script>
+				<script src="/design/dmeg/js/TweenMax.min.js"></script>
+		<script src="/design/dmeg/js/mainV11.js"></script>
+
+
+
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//analytics.cessda.eu/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '11']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+
+
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+

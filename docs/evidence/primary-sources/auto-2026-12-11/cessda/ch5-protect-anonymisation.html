@@ -1,0 +1,1842 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+	<head>
+		<!-- Mobile Specific Meta -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="index, follow" />
+		<!-- Author Meta -->
+		<meta name="author" content="CESSDA">
+		<!-- Meta Description -->
+				<!-- Meta Keyword -->
+		<meta name="keywords" content="">
+		<!-- meta character set -->
+		<meta charset="UTF-8">
+		<!-- Site Title -->
+<title>Anonymisation - Data Management Expert Guide</title>
+		
+		
+		<!-- CSS -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/fontawesome-all.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/linearicons.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-grid.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/owl.carousel.css">
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap-reboot.css"> -->
+		<!-- <link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap.min.prod.css"> -->
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/bootstrap46.min.css">
+		<link type="text/css" rel="stylesheet" href="/design/dmeg/css/cessda_prod.css?v=10">
+
+		
+		
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<script src="/design/dmeg/js/jquery-2.2.4.min.js"></script>	
+		<script src="/design/dmeg/js/popper.min.js"></script>	
+	<!-- <script src="/design/dmeg/js/bootstrap.min.prod.js"></script> -->
+	 <script src="/design/dmeg/js/bootstrap.bundle.min.js"></script>
+
+	</head>
+
+	<body>
+	<!--
+<div id="fb-root"></div>
+<script>
+
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src="//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.9&appId=1183844831727490";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+</script>-->
+
+  <header class="header-cessda training">
+	<div id="topbar">
+        <div class="container-lg">
+           
+                    <nav class="navbar navbar-expand-lg navbar-light bg-transparent justify-content-between">
+
+                        <a class="navbar-brand" href="/" id="dmeglogo">
+                            <svg viewBox="0 0 291 290" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+  <path d="M102.601 272.51 17.49 187.399c-23.319-23.32-23.319-61.479 0-84.799l85.112-85.11c23.32-23.32 61.478-23.32 84.798 0l85.111 85.11c23.32 23.32 23.32 61.479 0 84.799L187.4 272.51c-23.32 23.32-61.48 23.32-84.799 0" fill="#9F0074" fill-rule="nonzero"/>
+  <path d="M149.305 171.856c-.91 0-1.82.343-2.508 1.045l-22.887 22.872h-19.826v-2.255a3.552 3.552 0 0 0-3.553-3.553 3.54 3.54 0 0 0-3.538 3.553v3.404a5.938 5.938 0 0 0 5.941 5.942h13.885l-3.464 3.479a3.542 3.542 0 0 0 0 5.016 3.552 3.552 0 0 0 2.508 1.045c.911 0 1.807-.358 2.508-1.045l33.442-33.442c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M102.936 78.745c-3.18 0-5.957 2.777-5.942 5.942v44.37l-10.39 10.39a3.542 3.542 0 0 0 0 5.017 3.481 3.481 0 0 0 2.492 1.045 3.55 3.55 0 0 0 2.524-1.045l20.065-20.065a3.569 3.569 0 0 0 0-5.016 3.613 3.613 0 0 0-2.523-1.045c-.896 0-1.807.358-2.494 1.045l-2.582 2.582v-36.13h56.597c2.806 0 5.553 1.15 7.524 3.137l17.676 17.66h-14.645V96.81c0-1.956-1.583-3.554-3.538-3.554a3.563 3.563 0 0 0-3.554 3.554v11.002c0 1.583.612 3.076 1.732 4.196a5.937 5.937 0 0 0 4.18 1.716h19.916c.09.523.164 1.03.164 1.568v80.484H146.47a3.552 3.552 0 0 0-3.553 3.553 3.55 3.55 0 0 0 3.553 3.539h44.818a5.894 5.894 0 0 0 4.195-1.732 5.97 5.97 0 0 0 1.747-4.21v-81.634a17.64 17.64 0 0 0-5.196-12.541l-18.796-18.796a17.806 17.806 0 0 0-12.54-5.21h-57.762ZM79.068 148.443c-.91 0-1.82.343-2.508 1.045l-3.344 3.344c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l3.344-3.345a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+  <path d="M139.272 135.067c-.91 0-1.82.343-2.508 1.045l-32.68 32.665v-20.841a3.536 3.536 0 0 0-3.539-3.538h-.015a3.536 3.536 0 0 0-3.538 3.538v27.948l-12.078 12.063a3.569 3.569 0 0 0 0 5.016 3.605 3.605 0 0 0 2.508 1.045 3.61 3.61 0 0 0 2.523-1.045l51.835-51.835c1.39-1.388 1.39-3.642 0-5.016a3.488 3.488 0 0 0-2.508-1.045M105.826 215.337c-.91 0-1.82.343-2.508 1.045l-5.016 5.016c-1.389 1.374-1.389 3.628 0 5.017a3.537 3.537 0 0 0 2.508 1.03 3.54 3.54 0 0 0 2.508-1.03l5.016-5.017a3.54 3.54 0 0 0 0-5.016 3.488 3.488 0 0 0-2.508-1.045" fill="#FAFCFF" fill-rule="nonzero"/>
+</svg>
+                            <span class="logotitle">Data Management Expert Guide</span>
+							<span class="logotitlemobile">DMEG</span>
+                        </a>
+
+                        <a id="cessda" class="navbar-brand" href="https://www.cessda.eu/">
+                            <svg viewBox="0 0 2386 652" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd"
+                                clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
+                                aria-label="CESSDA Home Page">
+                                <path
+                                    d="M993.333 498.333h-92.5c-52.5 0-95-42.5-95-94.583V249.167c0-52.084 42.5-94.584 95-94.584l92.5-.416c9.584 0 17.5 7.916 17.5 17.5 0 9.583-7.916 17.5-17.5 17.916l-92.5.417c-32.916 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.667 59.583 59.583 59.583h92.5c9.584 0 17.5 7.917 17.5 17.5.417 9.167-7.5 17.083-17.5 17.083"
+                                    fill="#595959" fill-rule="nonzero" />
+                                <path
+                                    d="M1254.17 498.75h-109.584c-52.5 0-95-42.5-95-95V249.583c0-52.5 42.5-95 95-95h44.167c52.5 0 95 42.5 95 95v85.834h-165c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h130v-50.834c0-32.916-26.667-59.583-59.583-59.583h-44.167c-32.917 0-59.583 26.667-59.583 59.583v154.584c0 32.916 26.666 59.583 59.583 59.583h109.167c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5M2290.83 497.083h-54.583c-26.25 0-50.833-12.916-68.75-36.25-17.083-22.083-26.25-51.25-26.25-82.083 0-62.5 39.167-106.25 95-106.25h77.917c9.583 0 17.5 7.917 17.5 17.5s-7.917 17.5-17.5 17.5h-77.917c-35.833 0-59.583 28.333-59.583 70.833 0 45.834 26.666 82.917 59.583 82.917h54.583c32.917 0 59.584-26.667 59.584-59.583V247.5c0-32.917-26.667-59.583-59.584-59.583h-102.083c-9.583 0-17.5-7.917-17.5-17.5 0-9.584 7.917-17.5 17.5-17.5h102.083c52.5 0 95 42.5 95 95V402.5c0 52.083-42.5 94.583-95 94.583M1997.92 498.75h-55.834c-52.5 0-95-42.5-95-95V249.167c0-52.5 42.5-95 95-95h79.167c9.583 0 17.5 7.916 17.5 17.5 0 9.583-7.917 17.5-17.5 17.5h-79.167c-32.916 0-59.583 26.666-59.583 59.583v154.583c0 32.917 26.667 59.584 59.583 59.584h55.834c32.916 0 59.583-26.667 59.583-59.584V17.5c0-9.583 7.917-17.5 17.5-17.5s17.5 7.917 17.5 17.5v386.25c0 52.5-42.5 95-94.583 95M1457.08 498.75h-101.25c-9.583 0-17.5-7.917-17.5-17.5s7.917-17.5 17.5-17.5h101.25c31.667 0 57.5-25.833 57.5-57.5 0-27.083-19.166-50.833-45.833-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.834-13.75-59.584-48.333-59.584-86.667 0-51.25 41.667-92.5 92.5-92.5h76.25c9.584 0 17.5 7.917 17.5 17.5 0 9.584-7.916 17.5-17.5 17.5h-76.25c-31.666 0-57.5 25.834-57.5 57.5 0 23.75 15 45 36.667 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c43.75 8.75 75 47.083 75 90.833 0 50.833-41.667 92.5-92.917 92.5M1704.17 498.75h-101.25c-9.584 0-17.5-7.917-17.5-17.5s7.916-17.5 17.5-17.5h101.25c31.666 0 57.5-25.833 57.5-57.5 0-27.083-19.167-50.833-45.834-56.25l-49.583-10.417c-7.917-1.25-19.167-4.583-22.5-5.833-35.833-13.75-59.583-48.333-59.583-86.667 0-51.25 41.666-92.5 92.5-92.5h76.25c9.583 0 17.5 7.917 17.5 17.5 0 9.584-7.917 17.5-17.5 17.5h-76.25c-31.667 0-57.5 25.834-57.5 57.5 0 23.75 15 45 37.083 53.75 1.667.834 10.833 3.334 16.25 4.167h.417l49.583 10.417c42.917 8.75 74.167 47.083 74.167 90.833.416 50.833-41.25 92.5-92.5 92.5"
+                                    fill="#4d4d4d" fill-rule="nonzero" />
+                                <circle cx="325.417" cy="323.333" r="54.167" fill="#4d4d4d" />
+                                <path
+                                    d="M537.5 143.75l-95.417-95C416.25 22.5 383.333 6.25 347.5 1.667 340 .417 332.5 0 325 0c-44.583 0-86.25 17.083-117.5 48.333L48.75 207.5C17.5 238.75 0 280.417 0 325s17.083 86.25 48.75 117.5l95.417 95.833c10 10 23.333 15.417 37.5 15.417 14.166 0 27.5-5.417 37.5-15.417S235 515 235 500.417c0-14.167-5.417-27.917-15.417-37.917l-95-95.833c-11.25-11.25-17.5-25.834-17.5-41.667 0-15.833 5.834-30.417 17.084-41.667l159.166-159.166c11.25-11.25 25.834-17.084 41.667-17.084 15.833 0 30.417 6.25 41.667 17.084l95.416 95c10 10 23.75 15.833 37.917 15.833 14.167 0 27.917-5.417 37.917-15.833 10-10 15.833-23.75 15.833-37.917-.417-13.75-5.833-27.5-16.25-37.5z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                                <path
+                                    d="M602.917 209.583L507.5 113.75c-10-10-23.333-15.417-37.5-15.417-14.167 0-27.5 5.417-37.5 15.417s-15.833 23.333-15.833 37.917c0 14.166 5.416 27.916 15.416 37.916l95 95.834c11.25 11.25 17.5 25.833 17.5 41.666 0 15.834-5.833 30.417-17.083 41.667L368.333 527.917C357.083 539.167 342.5 545 326.667 545c-15.834 0-30.417-6.25-41.667-17.083l-95.417-95c-10-10-23.75-15.834-37.916-15.834-14.167 0-27.917 5.417-37.917 15.834-10 10-15.833 23.75-15.833 37.916 0 14.167 5.416 27.917 15.833 37.917l95.417 95c25.833 25.833 58.75 42.083 95 47.083 7.5.834 15 1.667 22.5 1.667 44.583 0 85.833-17.083 117.5-48.333L603.333 445c31.25-31.25 48.334-72.917 48.334-117.5-.417-45-17.5-86.667-48.75-117.917z"
+                                    fill="#83c6fa" fill-rule="nonzero" />
+                                <path
+                                    d="M181.667 553.333c-2.5 0-5 0-7.084-.416-11.666-1.667-22.5-6.667-30.833-15l-95.417-95C17.5 411.25 0 369.583 0 325s17.083-86.25 48.333-117.5l75.834-75.833 74.583 77.083-74.583 74.583c-11.25 11.25-17.084 25.834-17.084 41.667 0 15.833 6.25 30.417 17.084 41.667l95.416 95c10 10 15.834 23.75 15.834 37.916 0 14.167-5.417 27.917-15.834 37.917-10 10.417-23.333 15.833-37.916 15.833z"
+                                    fill="#46aef1" fill-rule="nonzero" />
+                            </svg>
+                        </a>
+
+
+                   </nav>
+
+
+
+
+
+             
+        </div>
+    </div>
+
+
+		</header>
+	
+												
+
+	
+
+	
+		
+	
+					
+							
+																																																																																						
+																																																					
+																																			
+											
+																																																																																																																																																								
+																																																																																																																																																											
+							
+																		
+																																																																																														
+																						
+																
+																									
+																
+																
+																																								
+																																																																																									
+																																																																																																																																																																																																																																																																																																																							
+																																																					
+							
+							
+																																																																																																																																																																																																					
+																																																																																																																																																																																
+																																			
+																																																																																															
+																																																																																			
+																										
+																																									
+																																												
+							
+							
+																																																																																																																																																																																															
+																																																																																																																																																																																			
+																																																														
+																																																																																																																										
+							
+							
+																																																											
+																																																																																																																																																																																																														
+																																																																						
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																																																	
+																																																																																																																																																																																																											
+																																																																																																																	
+																																																																																																																																																																									
+																						
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																
+																									
+																									
+																
+																									
+																									
+																
+																
+																																																														
+							
+							
+																																																																																																																	
+																																																																	
+																																																																																																								
+																																																																																																																																																																																																																																																																																																																																											
+																						
+															
+																						
+															
+																						
+																
+																
+																																																																																																								
+																																																					
+							
+							
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														
+																																																																																																																																																																																																																																																																																																																																																																
+												
+																																																																																																																																																																																																																																																																																																																																							
+																																																																																											
+																																																					
+																																																																																																																																																																																																											
+																																																					
+							
+					
+					
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+					
+									
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+						
+						
+						
+						
+						
+						
+						
+						
+						
+					
+					
+		
+	
+	
+	
+	
+	<main class="basic-page expert-training-page animated fadeIn">
+
+		<!-- Start breadcrumbs -->
+		
+		<div id="breadcrumb">
+			<div class="container">
+	      		<div class="row pdb-10 pdt-10">
+	      	
+		  		<div class="breadcrumb col-sm-12">
+				  <ul class="breadcrumb">
+				
+														<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide</a></li>					<li class="breadcrumb-item"><a href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect</a></li>					    <li class="breadcrumb-item active">Anonymisation</li>
+				  </ul>
+				</div>
+	  			</div>
+			</div>
+		</div>
+			
+		<!-- Stop breadcrumbs -->
+		<!-- Start sidebar -->
+		<!-- bloc-title-page -->
+		
+		<div class="Title-page mrb-40 bg-grey-light" id="bloc-0">
+			<div class="container bloc-lg">
+				<div class="row">
+										
+				</div>
+			</div>
+			
+			
+			
+		
+		
+		</div>
+		
+		<!-- bloc-title-page END -->
+	
+	<div class="container">
+			<div class="row services-tool-page">
+				<div class="col-lg-4 col-sm-12">
+					<div class="sidebar">
+
+		
+
+											 
+			  <div class="menu menu-services">
+								<ul>  
+
+									<li class="active"><a href="/Data-Management-Expert-Guide/">Data Management Expert Guide<span><i class="fas fa-angle-down"></i></span></a>
+
+									 									<ul class="second"> 
+																												<li><a href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise & Document<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/3.-Process/">3. Process<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/4.-Store/">4. Store<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/5.-Protect/" class="selected">5. Protect<span><i class="fas fa-angle-down"></i></span></a>
+										
+										 
+													  
+			   			  
+			 
+			  
+			  
+			  			  	<ul class="third"> 
+			  			  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Ethics-and-data-protection/">Ethics and data protection</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Ethical-review-process/">Ethical review process</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/">Processing personal data</a>
+				  				   				   			  <li><a class="indent15" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/Diversity-in-data-protection/">Diversity in data protection</a>
+			  				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">Informed consent</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Anonymisation/" class="selected">Anonymisation</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Copyright</a>
+				  				   				   			  <li><a class="indent15" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/Diversity-in-copyright/">Diversity in copyright</a>
+			  				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Adapt-your-DMP-part-5/">Adapt your DMP: part 5</a>
+				  				   				   				  			  				  <li><a href="/Data-Management-Expert-Guide/5.-Protect/Sources-and-further-reading/">Sources and further reading</a>
+				  			  					</ul>								
+																		
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive & Publish<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																												<li><a href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors<span><i class="fas fa-angle-right"></i></span></a>
+										
+																				
+										</li>
+										
+
+																			
+									</ul>
+																		</li>
+								</ul>
+								
+							</div>
+							
+							</div>
+					</div>
+		
+				<!-- Stop sidebar -->
+				<div class="col-lg-8 col-sm-12">
+					<div class="content-body pub">
+						<div class="col-md-12">
+							<div class="row">
+							<div class="col-md-12">
+								<div id="toc" class="collapse">
+<h3>Table of Contents</h3>
+
+ <nav aria-label="Table of contents">
+ 
+		
+	<a class="toc level1" aria-label="TOC - 1. Plan" href="/Data-Management-Expert-Guide/1.-Plan/">1. Plan</a>
+		
+	<a class="toc level2" aria-label="TOC - Benefits of data management" href="/Data-Management-Expert-Guide/1.-Plan/Benefits-of-data-management/">Benefits of data management</a>
+		
+	<a class="toc level2" aria-label="TOC - Research data " href="/Data-Management-Expert-Guide/1.-Plan/Research-data/">Research data </a>
+		
+	<a class="toc level2" aria-label="TOC - Data in the social sciences" href="/Data-Management-Expert-Guide/1.-Plan/Data-in-the-social-sciences/">Data in the social sciences</a>
+		
+	<a class="toc level2" aria-label="TOC - FAIR data" href="/Data-Management-Expert-Guide/1.-Plan/FAIR-data/">FAIR data</a>
+		
+	<a class="toc level2" aria-label="TOC - European diversity" href="/Data-Management-Expert-Guide/1.-Plan/European-diversity/">European diversity</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: Part 1" href="/Data-Management-Expert-Guide/1.-Plan/Adapt-your-DMP-Part-1/">Adapt your DMP: Part 1</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/1.-Plan/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 2. Organise &amp; Document" href="/Data-Management-Expert-Guide/2.-Organise-Document/">2. Organise &amp; Document</a>
+		
+	<a class="toc level2" aria-label="TOC - Designing a data file structure " href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/">Designing a data file structure </a>
+		
+	<a class="toc level3" aria-label="TOC - Organisation of variables" href="/Data-Management-Expert-Guide/2.-Organise-Document/Designing-a-data-file-structure/Organisation-of-variables/">Organisation of variables</a>
+		
+	<a class="toc level2" aria-label="TOC - File naming and folder structure" href="/Data-Management-Expert-Guide/2.-Organise-Document/File-naming-and-folder-structure/">File naming and folder structure</a>
+		
+	<a class="toc level2" aria-label="TOC - Documentation and metadata" href="/Data-Management-Expert-Guide/2.-Organise-Document/Documentation-and-metadata/">Documentation and metadata</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 2" href="/Data-Management-Expert-Guide/2.-Organise-Document/Adapt-your-DMP-part-2/">Adapt your DMP: part 2</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/2.-Organise-Document/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 3. Process" href="/Data-Management-Expert-Guide/3.-Process/">3. Process</a>
+		
+	<a class="toc level2" aria-label="TOC - Data entry and integrity " href="/Data-Management-Expert-Guide/3.-Process/Data-entry-and-integrity/">Data entry and integrity </a>
+		
+	<a class="toc level2" aria-label="TOC - Quantitative coding" href="/Data-Management-Expert-Guide/3.-Process/Quantitative-coding/">Quantitative coding</a>
+		
+	<a class="toc level2" aria-label="TOC - Qualitative coding " href="/Data-Management-Expert-Guide/3.-Process/Qualitative-coding/">Qualitative coding </a>
+		
+	<a class="toc level2" aria-label="TOC - Weights of survey data" href="/Data-Management-Expert-Guide/3.-Process/Weights-of-survey-data/">Weights of survey data</a>
+		
+	<a class="toc level2" aria-label="TOC - File formats and data conversion" href="/Data-Management-Expert-Guide/3.-Process/File-formats-and-data-conversion/">File formats and data conversion</a>
+		
+	<a class="toc level2" aria-label="TOC - Data authenticity" href="/Data-Management-Expert-Guide/3.-Process/Data-authenticity/">Data authenticity</a>
+		
+	<a class="toc level2" aria-label="TOC - Wrap up: Data quality" href="/Data-Management-Expert-Guide/3.-Process/Wrap-up-Data-quality/">Wrap up: Data quality</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 3" href="/Data-Management-Expert-Guide/3.-Process/Adapt-your-DMP-part-3/">Adapt your DMP: part 3</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/3.-Process/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 4. Store" href="/Data-Management-Expert-Guide/4.-Store/">4. Store</a>
+		
+	<a class="toc level2" aria-label="TOC - Storage" href="/Data-Management-Expert-Guide/4.-Store/Storage/">Storage</a>
+		
+	<a class="toc level2" aria-label="TOC - Backup" href="/Data-Management-Expert-Guide/4.-Store/Backup/">Backup</a>
+		
+	<a class="toc level2" aria-label="TOC - Security" href="/Data-Management-Expert-Guide/4.-Store/Security/">Security</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 4" href="/Data-Management-Expert-Guide/4.-Store/Adapt-your-DMP-part-4/">Adapt your DMP: part 4</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/4.-Store/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 5. Protect" href="/Data-Management-Expert-Guide/5.-Protect/">5. Protect</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethics and data protection" href="/Data-Management-Expert-Guide/5.-Protect/Ethics-and-data-protection/">Ethics and data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Ethical review process" href="/Data-Management-Expert-Guide/5.-Protect/Ethical-review-process/">Ethical review process</a>
+		
+	<a class="toc level2" aria-label="TOC - Processing personal data" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/">Processing personal data</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in data protection" href="/Data-Management-Expert-Guide/5.-Protect/Processing-personal-data/Diversity-in-data-protection/">Diversity in data protection</a>
+		
+	<a class="toc level2" aria-label="TOC - Informed consent" href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">Informed consent</a>
+		
+	<a class="toc level2 selected" aria-label="TOC - Anonymisation" href="/Data-Management-Expert-Guide/5.-Protect/Anonymisation/">Anonymisation</a>
+		
+	<a class="toc level2" aria-label="TOC - Copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Copyright</a>
+		
+	<a class="toc level3" aria-label="TOC - Diversity in copyright" href="/Data-Management-Expert-Guide/5.-Protect/Copyright/Diversity-in-copyright/">Diversity in copyright</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 5" href="/Data-Management-Expert-Guide/5.-Protect/Adapt-your-DMP-part-5/">Adapt your DMP: part 5</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/5.-Protect/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 6. Archive &amp; Publish" href="/Data-Management-Expert-Guide/6.-Archive-Publish/">6. Archive &amp; Publish</a>
+		
+	<a class="toc level2" aria-label="TOC - Towards archiving &amp; publication" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Towards-archiving-publication/">Towards archiving &amp; publication</a>
+		
+	<a class="toc level2" aria-label="TOC - Selecting data for publication " href="/Data-Management-Expert-Guide/6.-Archive-Publish/Selecting-data-for-publication/">Selecting data for publication </a>
+		
+	<a class="toc level2" aria-label="TOC - Data publishing routes" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Data-publishing-routes/">Data publishing routes</a>
+		
+	<a class="toc level2" aria-label="TOC - Publishing with CESSDA archives" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/">Publishing with CESSDA archives</a>
+		
+	<a class="toc level3" aria-label="TOC - Citing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Citing-your-data/">Citing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Licensing your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Licensing-your-data/">Licensing your data</a>
+		
+	<a class="toc level3" aria-label="TOC - Access categories" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Access-categories/">Access categories</a>
+		
+	<a class="toc level2" aria-label="TOC - Promoting your data" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Promoting-your-data/">Promoting your data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 6" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Adapt-your-DMP-part-6/">Adapt your DMP: part 6</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/6.-Archive-Publish/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 7. Discover" href="/Data-Management-Expert-Guide/7.-Discover/">7. Discover</a>
+		
+	<a class="toc level2" aria-label="TOC - The process of data discovery" href="/Data-Management-Expert-Guide/7.-Discover/The-process-of-data-discovery/">The process of data discovery</a>
+		
+	<a class="toc level2" aria-label="TOC - Data repositories as data resources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/">Data repositories as data resources</a>
+		
+	<a class="toc level3" aria-label="TOC - International surveys" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/International-surveys/">International surveys</a>
+		
+	<a class="toc level3" aria-label="TOC - Data resources for ageing" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Data-resources-for-ageing/">Data resources for ageing</a>
+		
+	<a class="toc level3" aria-label="TOC - Other curated data sources" href="/Data-Management-Expert-Guide/7.-Discover/Data-repositories-as-data-resources/Other-curated-data-sources/">Other curated data sources</a>
+		
+	<a class="toc level2" aria-label="TOC - Resources for social media data" href="/Data-Management-Expert-Guide/7.-Discover/Resources-for-social-media-data/">Resources for social media data</a>
+		
+	<a class="toc level2" aria-label="TOC - Access, use and cite data" href="/Data-Management-Expert-Guide/7.-Discover/Access-use-and-cite-data/">Access, use and cite data</a>
+		
+	<a class="toc level2" aria-label="TOC - Adapt your DMP: part 7" href="/Data-Management-Expert-Guide/7.-Discover/Adapt-your-DMP-part-7/">Adapt your DMP: part 7</a>
+		
+	<a class="toc level2" aria-label="TOC - Sources and further reading" href="/Data-Management-Expert-Guide/7.-Discover/Sources-and-further-reading/">Sources and further reading</a>
+		
+	<a class="toc level1" aria-label="TOC - 8. Contributors" href="/Data-Management-Expert-Guide/8.-Contributors/">8. Contributors</a>
+	</nav>
+</div>							
+							
+							
+							<nav class="next" aria-label="Paging">
+
+<ul class="pager">																																									<li><a href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Next &raquo;</a></li>  	   
+																													</ul>
+</nav>
+															
+								<h2>Anonymisation</h2>
+																					<div class="row">
+								<div class="col-md-12">
+								
+
+   <blockquote>
+
+      <div class="embed-right">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/dilemmaanonymisation800px/32828-1-eng-GB/DilemmaAnonymisation800px_thumbnail.png" width="78" height="100"  style="border: 0px  ;" alt="DilemmaAnonymisation800px" />
+            
+    
+    
+      
+
+</div><p>I am collecting data on asylum seekers' and refugees' experiences of forced labour. These participants can be considered &quot;doubly vulnerable&quot;. We want to share these data. How should we protect our participant's anonymity?  </p><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion2930" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2931">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2930" href="#collapse2931" aria-controls="collapse2931">
+												A possible approach
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2931" class="collapse" role="tabpanel" aria-labelledby="heading2931">
+										<div class="pcard-block">
+									 
+<p>Consider: </p>
+<ul>
+
+<li>not recording any official identifying data (e.g. Home Office numbers);</li>
+
+<li>letting participants choose their own pseudonyms (which should not be disclosive in any way); </li>
+
+<li>password-protecting interviewee contact details; </li>
+
+<li>not connecting pseudonyms to these password protected interviewee contact details. </li>
+
+</ul>
+<p>Read more about the ethical considerations of this real-life project <a href="http://www.esrc.ac.uk/funding/guidance-for-applicants/research-ethics/ethics-case-studies/case-study-anonymity-and-consent-in-research-with-asylum-seekers/" target="_blank">at the site of the Economic and Social Research Council</a> (ESRC, 2017c).</p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div>
+
+   </blockquote>
+<p class="padtop15px">The best way to protect your participant's privacy may be not to collect certain identifiable information at all. The second best is anonymisation which allows data to be shared whilst protecting participant’s personal information. Anonymisation should be considered in the context of the whole project and how it can be utilised alongside informed consent and access controls. For example, if a participant consents to their data being shared then the use of anonymisation may not be required. </p><p>Personal data can be disclosed through two categories of identifiers.</p>
+<ul>
+
+<li><strong>Direct identifiers</strong> are ones like the participant’s name, address, or telephone numbers that specifically identify them; </li>
+
+<li><strong>Indirect identifiers</strong> are ones that when they are placed with other information could also reveal an individual, for example, by cross-referencing occupation, salary, age, and location.<strong> </strong></li>
+
+</ul>
+<div class="embed-center">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/deindentify1000px/32528-1-eng-GB/Deindentify1000px_large.png" width="600" height="235"  style="border: 0px  ;" alt="Deindentify1000px" />
+            
+    
+    
+      
+
+</div><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion2928" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2929">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2928" href="#collapse2929" aria-controls="collapse2929">
+												Anonymisation versus pseudonimisation
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2929" class="collapse" role="tabpanel" aria-labelledby="heading2929">
+										<div class="pcard-block">
+									 
+<p>Pseudonymisation and anonymisation are two distinct terms which fall under different categories in the <a href="https://gdpr-info.eu/" target="_blank">General Data Protection Regulation</a> (GDPR; European Union, 2016a). Whereas anonymisation irreversibly destroys any way of identifying the data subject, in theory, pseudonymisation allows to re-identify the data subject with additional information. </p><p>The GDPR defines pseudonimisation as &quot;the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information&quot;. To pseudonymise a dataset &quot;the additional information must be kept separately and is subject to technical and organisational measures to ensure that the personal data are not attributed to an identified or identifiable natural person&quot;. Directly identifying data is held separately and securely from processed data to ensure non-attribution.</p><p>Anonymous data is data that cannot identify individuals in the dataset in any way. Neither directly through name or social security number, indirectly through background variables, nor through a list of names or through an encryption formula and code/scrambling key. </p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div><h3 class="padtop30px">Anonymisation methods</h3><p>When anonymising, data identifiers need to be removed, generalised, aggregated or distorted. Below, best practices for anonymising quantitative and qualitative data are given. </p><div class="embed">
+
+
+
+<!-- Nav tabs -->
+<div class="tabs clearfix">
+ <ul class="nav nav-tabs" role="tablist">                   
+                        <li class="nav-item"><a href="#tab2923" class="nav-link active" data-toggle="tab">Quantitative data</a></li>
+                    
+                    
+                        <li class="nav-item"><a href="#tab2922" class="nav-link" data-toggle="tab">Qualitative data</a></li>
+                    
+    </ul>
+   <!-- Tab panes -->
+   
+                    <div class="tab-content">
+					
+										
+                        <div class="tab-pane fade show active" id="tab2923">
+                        	<div class="row">
+                                
+                              
+    							
+                                <div class="col-sm-12">
+                                     
+                                    
+<div class="embed-right">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/qauntguide/32093-1-eng-GB/QauntGuide_small.png" width="211" height="200"  style="border: 0px  ;" alt="QauntGuide" />
+            
+    
+    
+      
+
+</div><p><strong>Best practices for anonymising quantitative data</strong><strong> </strong></p>
+<ul>
+
+<li>This may involve removing or aggregating variables or reducing the precision or detailed textual meaning of a variable; </li>
+
+<li>Aggregate or reduce the precision of a variable such as age or place of residence. As a general rule, report the lowest level of geo-referencing that will not potentially breach respondent confidentiality; </li>
+
+<li>Generalise the meaning of a detailed text variable by replacing potentially disclosive free-text responses with more general text; </li>
+
+<li>Restrict the upper or lower ranges of a continuous variable to hide outliers if the values for certain individuals are unusual or atypical within the wider group researched.</li>
+
+</ul>
+                                </div>
+                                                                
+                            </div>         	                        
+                        </div>
+						
+						 					
+                        <div class="tab-pane fade" id="tab2922">
+                        	<div class="row">
+                                
+                              
+    							
+                                <div class="col-sm-12">
+                                     
+                                    
+<div class="embed-right">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/qualguide/32088-1-eng-GB/QualGuide_small.png" width="211" height="200"  style="border: 0px  ;" alt="QualGuide" />
+            
+    
+    
+      
+
+</div><p><strong>Best practices for anonymising qualitative data</strong></p>
+<ul>
+
+<li>Using pseudonyms or generic descriptors to edit identifying information, rather than blanking-out that information;</li>
+
+<li>Plan anonymisation at the time of transcription or initial write-up, (longitudinal studies may be an exception if relationships between waves of interviews need special attention for harmonised editing);</li>
+
+<li>Use pseudonyms or replacements that are consistent throughout the research team and the project. For example, using the same pseudonyms in publications and follow-up research;</li>
+
+<li>Use &quot;search and replace&quot; techniques carefully so that unintended changes are not made, and misspelt words are not missed;</li>
+
+<li>Identify replacements in text clearly, for example with [brackets] or using XML tags such as &lt;seg&gt;word to be anonymised&lt;/seg&gt;;</li>
+
+<li>Create an anonymisation log (also known as a de-anonymisation key) of all replacements, aggregations or removals made and store such a log securely and separately from the anonymised data files.</li>
+
+</ul>
+                                </div>
+                                                                
+                            </div>         	                        
+                        </div>
+						
+						                         
+                    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+					
+
+
+</div><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion2932" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2933">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2932" href="#collapse2933" aria-controls="collapse2933">
+												Example: anonymisation methods in Finland
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2933" class="collapse" role="tabpanel" aria-labelledby="heading2933">
+										<div class="pcard-block">
+									 
+<p class="small">Different types of identifiers have been listed in the table below. Information that is deemed to be sensitive according to the Finnish Personal Data Act has been marked with an asterisk (*).  Each identifier has been characterised (direct identifier, strong indirect identifier, indirect identifier).</p><p class="small">The last column notes the easiest methods for dealing with that type of identifier. Remove means removing, Change means changing to pseudonyms and Categorise means categorisation/classification. In the case of qualitative data, Categorising means coarsening identifying information, that is, categorising it.</p><p class="small">Some identifiers may be both indirect identifiers and strong indirect identifiers. An unusual occupation or occupational status is a strong indirect identifier while a common occupation is just an indirect identifier.</p> 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td>  <p><strong>Identifier type</strong></p>
+  </td>
+<td>  <p class="small"><strong>Direct identifier</strong></p>
+  </td>
+<td>  <p class="small"><strong>Strong indirect identifier</strong></p>
+  </td>
+<td>  <p class="small"><strong>Indirect identifier</strong></p>
+  </td>
+<td>  <p class="small"><strong>Anonymisation method</strong></p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Personal identification number</p>
+  </td>
+<td>  <p class="small">x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Full name</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove/Change</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Email address</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Phone number</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Postal code</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Remove/Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">District/part of town</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Municipality of residence</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Region</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Major region</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Municipality type</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Audio file</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Video file displaying person(s)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Photograph of person(s)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Year of birth</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Age</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Gender</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Marital status</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Household composition</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Occupation</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Industry of employment</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Employment status</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Education</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Field of education</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Mother tongue</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Nationality</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Workplace/Employer</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Vehicle registration number</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Title of publication</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p>Web page address</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Student ID number</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Insurance number</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Bank account number</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">IP address</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Health-related information *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Ethnic group *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Crime or punishment *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Membership in a trade union *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Political or religious allegiance *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Other position of trust or membership</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>(x)</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Need for social welfare *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Social welfare services and benefits received *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Categorise/Remove</p>
+  </td>
+
+</tr>
+
+<tr>
+<td>  <p class="small">Sexual orientation *</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>&nbsp;</p>
+  </td>
+<td>  <p>x</p>
+  </td>
+<td>  <p class="small">Remove</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+<p class="small">Source: <a href="http://www.fsd.uta.fi/aineistonhallinta/en/anonymisation-and-identifiers.html#tidentifier-type-table" target="_blank">Finnish Social Science Data Archive</a> (2017b). </p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div><h3 class="padtop30px">Expert tips</h3>
+<ul class="tip">
+
+<li><div class="embed-left">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/experttip400px/32443-1-eng-GB/ExpertTip400px_small.png" width="304" height="200"  style="border: 0px  ;" alt="ExpertTip400px" />
+            
+    
+    
+      
+
+</div></li>
+
+<li><p class="padtop30px"><strong>1. Data access controls</strong><br />In situations where (sensitive) personal data are not fully anonymised, data can still be archived and shared by regulating or limiting access to the data. Access controls can permit control down to an individual file level, meaning that mixed levels of access control can be applied to a data collection. You will learn more about choosing the appropriate data access category for your data files in the chapter on archiving and publishing data (see '<a href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Access-categories/" target="_blank">Access categories</a>').  </p><p><strong>2. Irreversible anonymisation</strong><br />In some countries, anonymisation needs to be irreversible and the original data deleted. Be sure to check the national requirements.</p><p><strong>3. Anonymisation tools </strong><br />The UK Data Archive (n.d.) has developed a <a href="https://ukdataservice.ac.uk/app/uploads/md5_94fc0c2a25f3a75396059826a23b8224_textanonymisationhelpertool.zip" target="_blank">Text anonymisation helper tool</a> (downloads in a .zip file). It is an add-on MS Word macro for aiding anonymisation of qualitative data. Instructions on how to install the tool are with inclued in the zip file.</p><p><strong>4. Reading tip </strong><br />In <a href="/content/download/3846/35043/file/personal_data_factsheet_updated_April17.pdf" target="_blank">this factsheet by OpenAIRE</a> (2017) you are guided in how to balance open access and data protection and advised on what to do when anonymisation isn't possible. </p></li>
+
+</ul>
+<h3 class="padtop30px">Case study</h3><p>In <a href="https://discover.ukdataservice.ac.uk/catalogue/?sn=7657&amp;type=Data%20catalogue" target="_blank">a research study</a> on investigating how couples manage their households during recessions (Gush and Laury, 2015), finding the right balance between confidentiality and usefulness of the data <a href="https://ukdataservice.ac.uk/deposit-data/sharing-experiences/" target="_blank">was a real challenge</a> (UK Data Service, n.d.). Archiving challenges with this project were to anonymise the data and apply optimal access conditions. </p><p>Careful judgement was required to apply the level of anonymisation most appropriate for this particular data. The research team members went through the transcripts and removed certain types of identifying data such as names, places of work, and geographic areas. Regarding access conditions, it was decided to make the data available using a <a href="https://ukdataservice.ac.uk/help/access-policy/types-of-data-access/" title="Special Licence" target="_blank">Special Licence</a> (UK Data Service, n.d.; see '<a href="/Data-Management-Expert-Guide/6.-Archive-Publish/Publishing-with-CESSDA-archives/Licensing-your-data/" target="_blank">Licensing your data</a>' for other possible licences). Under this kind of licence, a potential user is required not only to register with the UK Data Service, but also to complete a detailed application form and agree to additional restrictions on data handling and usage. The use of the Special Licence then made it possible to apply a minimal level of anonymisation, thus reducing the loss of data quality.</p><h3 class="padtop30px">A practice in anonymising qualitative data</h3><p>Follow the steps to see whether you recognise direct and indirect identifiers in an interview transcript and whether you know how to deal with them accordingly. <br /></p><div class="embed-center">
+	      
+
+    
+        
+    
+                                                                                                                                            <img src="/var/cessda/storage/images/cessda-training/expert-tour-guide/a-training/anonymisation/32043-1-eng-GB/Anonymisation_small.gif" width="320" height="152"  style="border: 0px  ;" alt="Anonymisation" />
+            
+    
+    
+      
+
+</div><div class="embed">
+
+				
+				
+				
+				
+				
+				<!-- accordion -->
+
+
+								<div id="accordion2924" class="pubacc" role="tablist" aria-multiselectable="true">
+
+								
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2925">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2924" href="#collapse2925" aria-controls="collapse2925">
+												Step 1. Read the study background.
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2925" class="collapse" role="tabpanel" aria-labelledby="heading2925">
+										<div class="pcard-block">
+									 
+<p>Mr Tom Jeavons, aged 63, was suffering from metastatic cancer resulting from a primary site in the bladder. His wife, Sue (58), had been his main carer for many months as he struggled with severe pain, anxiety and other symptoms. Eventually, she received support from the hospice at home team, based at their nearby hospice – St Barbara. 11 days before his death, he was admitted to their inpatient unit, where he died. The case was identified by the staff there as a “critical case”, involving palliative sedation and the difficulties staff experienced in controlling his complex symptoms. Other interviews carried out were with the hospice consultant, Dr Jane O’Connor and three nurses: Elaine McDonald, Claire Smith, and Mark Ferguson. Mr and Mrs Jeavons’ GP, Dr Paul Hyde, was also interviewed which added a different medical perspective, making this an unusual case.</p><p>Central themes in all of the interviews were his intractable and distressing symptoms and the repeated requests from Mr Jeavons for euthanasia. His wife mentions earlier discussions with Mr Jeavons about the possibility of going to a Dignitas clinic, but he was already too ill to travel. She also expresses how concerned she was about what Mr Jeavons’s adult children might witness when he was dying in the hospice.</p><p>Source: Data collection by Seymour (2010-2012).</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2926">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2924" href="#collapse2926" aria-controls="collapse2926">
+												Step 2. Read the transcript and uncover direct and indirect identifiers
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2926" class="collapse" role="tabpanel" aria-labelledby="heading2926">
+										<div class="pcard-block">
+									 
+<p>Read through the interview script and consider what anonymisation would be needed before archiving this transcript for future sharing.</p><table class="table" ><tbody>
+
+<tr>
+<td class="info" colspan="2">  <p class="small">TRANSCRIPT SYMBOLS:</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">INT</p>
+  </td>
+<td class="active">  <p class="small">Interviewer</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">RESP</p>
+  </td>
+<td class="active">  <p class="small">Respondent</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">[?]</p>
+  </td>
+<td class="active">  <p class="small">Unintelligible</p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+<p>INT:         So, really, it’s as I said to you: I want you to tell me what you can remember about Mr Jeavons’ care in the last week of his life ... or about Mr Jeavons in the last week of his life.</p><p>RESP:      Yeah, erm, 11 days, Tom was in St Barbara’s Hospice for the last 11 days of his life so...</p><p>INT:         So if you’d like to talk about that period...</p><p>RESP:      Yeah.</p><p>INT:         ...that’d be great.</p><p>RESP:      Prior to him going in, and we was coping with his care at home, but then he was becoming less and less mobile: he couldn’t go to the toilet; he had a frame, and everything that you added in that was, it was a step to help him but a downward step to the end of how he could cope. We had a Bariatric bed brought into the other room but he insisted in sleeping in his chair. We had St Barbara’s here and, erm, the GP, and, er, we also had him assessed at home as to whether or not we could care for him completely at home. And Tom was about 20-something stone, so he wasn’t easy to manoeuvre and, and the one thing that concerned me was the fact that, erm, they needed four people to move him, you know, if he wanted to go to the toilet or if he wanted to go on a bedpan or anything, and we had the bed in there – which he wouldn’t sleep in. And, erm, basically the, logistically trying to be able to do everything for him and keep him comfortable, we’d have to wait for an on-call four nurses – could be in the middle of the night – and, and sort of the idea of being able to cope, erm, for his safety and wellbeing was, was really compromised. He didn’t want to go into St Barbara’s, he didn’t want to die in hospital, erm, but I just felt I had to take that decision to say, erm, when the guy came out to assess him, erm, he said, ‘We can do it but, you know, you’ve got to say what you’re going to do at three o’clock on Saturday, early hours of Saturday morning, and he wants to go on the bedpan or you need to change him or whatever.’ And, and it, I had to let logic and let my heart... be ruled by my head.</p><p>INT:         Mm.</p><p>RESP:      So we got him into St Barbara’s., and he went in on the Friday, 11 days before he died, and, erm... when, when he went in – because he couldn’t move – from, from a few days before that he wasn’t able to move to get to the toilet or anything and we got commodes and things like that and, you know, with having young, young girls in here, we couldn’t find him somewhere that he could be private...</p><p>INT:         Mm.</p><p>RESP:     ...and that was a bit of a problem for him, because he was a very private man in that, in that way. Erm, so we went into St Barbara’s on the Friday and they decided that what they were going to do was going to fit him with a catheter. Well, unfortunately, it was so traumatic for him because all Tom’s waterworks had retracted...</p><p>INT:         Ah.</p><p>RESP:      ...so much, but there was a determination on the, on the part of the staff to try and make it easier for him to have this catheter put in. Well, it wasn’t, it was counter-productive really because, erm, his son came to see his dad, and I was there, and we went out the room and this nurse had spent about an hour and a half trying to get this catheter in. They tried to do it at home, erm, and failed...</p><p>INT:         Mm.</p><p>RESP:      ...and of course he was incredibly sensitive, incredibly tender and everything else, and everything had shrunken and retracted so far back it was nigh impossible to actually, to do it without causing him any distress.</p><p>INT:         Mm.</p><p>RESP:      So they left it at home but we tried to get it done, erm, in the hospital, they tried to do it, and this lady, erm, had succeeded in getting a catheter in, but he was traumatised by it – there was no other word, he was traumatised – and when myself and his son went back into the room after about an hour and a half, waiting for this thing to, to be finished, er, he actually said to me and to his son, ‘Just go away and leave me alone.’ And that, unfortunately, was the last time his son saw him, so, Darren lives way over in Seatown. So unfortunate his son’s last memory was that. So he stuck with the catheter but the catheter didn’t really feel that comfortable, and every time he passed water he was actually yelling in pain. Er, two or three days later they actually took the catheter out and just put him on a pad and, and let him just wee, because, to be honest, did it matter? You know, and to put him through it, he was traumatised with his catheter fitting, and, you know, obviously they’re trying to make life easier and more comfortable, erm, but it was, as I say, it was counter-productive.</p><p>                  Anyway, erm... I came home, had a shower, went back in and he was a little bit calmer. Erm... before he went in, erm, he wasn’t eating very much or drinking very much, because his, his requirement for food – he kept asking for, for help to die, because he’d enough – he was, he was really, there was no quality; he was in such a lot of pain; he was on such a lot of drugs, and he, he just really, there was no value to him just languishing as he was. Erm, and so it was basically decided that if, if he wanted a drink... a drink would always be there if he wanted one, but there’d be no encouragement, erm, because as, as St Barbara’s said, ‘We can’t kill him,’ you know, quite [?], ‘We can’t...’ you know, ‘There’s nothing we can’t... we can keep him out of pain; we can keep him calm, erm, but we can’t kill him.’ Erm, and I remember him saying to Dr O’Connor ‘Just put the boot in, Dr O’ Connor.’ ... ‘Just put the boot...’ [?], he’d had enough. Anyway ...  [  ] I cannot criticise the care that they gave him at St Barbara’s because it was, you know, fantastic.</p>										</div>
+									</div>
+								</div>
+								     
+								<div class="pcard">
+									<div class="pcard-header" role="tab" id="heading2927">
+										<h5>
+											<a data-toggle="collapse" class="collapsed" data-parent="#accordion2924" href="#collapse2927" aria-controls="collapse2927">
+												Step 3. Have a look at the answers to this exercise
+									 <span class="minus"><span class="lnr lnr-circle-minus"></span></span>
+                                <span class="plus"><span class="lnr lnr-plus-circle"></span></span>
+											</a>
+										</h5>
+									</div>
+
+									<div id="collapse2927" class="collapse" role="tabpanel" aria-labelledby="heading2927">
+										<div class="pcard-block">
+									 
+<p>Here you find the answer to what direct and indirect identifiers need to be anonymised. They are underlined and given a number in brackets. At the bottom of the page, you see how anonymisation can be done for each case. </p> 
+<table class="table table-striped" ><tbody>
+
+<tr>
+<td class="info" colspan="2">  <p class="small">TRANSCRIPT SYMBOLS:</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">INT</p>
+  </td>
+<td class="active">  <p class="small">Interviewer</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">RESP</p>
+  </td>
+<td class="active">  <p class="small">Respondent</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small">[?]</p>
+  </td>
+<td class="active">  <p class="small">Unintelligible</p>
+  </td>
+
+</tr>
+
+<tr>
+<td class="active">  <p class="small"><strong>[ ]</strong></p>
+  </td>
+<td class="active">  <p class="small">Edited to maintain anonymity <strong>[1- Added to clarify anonymisation of transcript]</strong></p>
+  </td>
+
+</tr>
+
+</tbody>
+</table>
+<p><u>Mr Tom Jeavons</u> <strong>[2 - Delete and replace with [This gentleman]]</strong>, aged <u>63</u>, <strong>[3 - Delete]</strong> was suffering from metastatic cancer<u> resulting from a primary site in the bladder</u> <strong>[4 - Delete]</strong>.  His wife, <u>Sue</u> <strong>[5 - Delete]</strong> (<u>58</u>), <strong>[6 - Delete]</strong> had been his main carer for many months as he struggled with severe pain, anxiety and other symptoms. Eventually, she received support from the hospice at home team, based at their nearby hospice – <u>St Barbara</u>. <strong>[7 - Delete]</strong> 11 days before his death, he was admitted to their inpatient unit, where he died. The case was identified by the staff there as a “critical case”, involving palliative sedation and the difficulties staff experienced in controlling his complex symptoms. Other interviews carried out were with the hospice consultant, <u>Dr Jane O’Connor</u> <strong>[8 - Delete]</strong> and three nurses: <u>Elaine McDonald</u>, <u>Claire Smith</u> and <u>Mark Ferguson</u> <strong>[9 - Delete]</strong>.  Mr and Mrs Jeavons’ <strong>[10 - Delete and replace with [The </strong>couple’s<strong>]]</strong> GP, <u>Dr Paul Hyde</u>, <strong>[11 - Delete]</strong> was also interviewed which added a different medical perspective, making this an unusual case.</p><p>Central themes in all of the interviews were his intractable and distressing symptoms and the repeated requests from <u>Mr Jeavons</u> <strong>[12 - Delete and replace with [the patient]]</strong> for euthanasia. His wife mentions earlier discussions with <u>Mr Jeavons</u> <strong>[13 - Delete and replace with [her husband]]</strong> about the possibility of going to a Dignitas clinic, but he was already too ill to travel. She also expresses how concerned she was about what <u>Mr Jeavons’s</u> <strong>[14 - Delete and replace with [his]]</strong> adult children might witness when he was dying in the hospice.</p><p>INT:         So, really, it’s as I said to you: I want you to tell me what you can remember about <u>Mr Jeavons’</u> <strong>[15 - Delete and replace with [your husband’s]]</strong> care in the last week of his life ... or about <u>Mr Jeavons</u> <strong>[16 - Delete and replace with [your husband]]</strong> in the last week of his life.</p><p>RESP:      Yeah, erm, 11 days, <u>Tom</u><strong> [17 - Delete and replace with [he]]</strong> was in <u>St Barbara’s Hospice</u><strong> [18 - Delete and replace with [the hospice]]</strong> for the last 11 days of his life so...</p><p>INT:        So if you’d like to talk about that period...</p><p>RESP:      Yeah.</p><p>INT:         ...that’d be great.</p><p>RESP:      Prior to him going in, and we was coping with his care at home, but then he was becoming less and less mobile: he couldn’t go to the toilet; he had a frame, and everything that you added in that was, it was a step to help him but a downward step to the end of how he could cope. We had a Bariatric bed brought into the other room but he insisted in sleeping in his chair. We had <u>St Barbara’s</u> <strong>[19 - Delete and add [hospice at home]]</strong>  here and, erm, the GP, and, er, we also had him assessed at home as to whether or not we could care for him completely at home. And <u>Tom</u> <strong>[20 - Delete and replace with [he]]</strong>  was about 20-something stone, so he wasn’t easy to manoeuvre and, and the one thing that concerned me was the fact that, erm, they needed four people to move him, you know, if he wanted to go to the toilet or if he wanted to go on a bedpan or anything, and we had the bed in there – which he wouldn’t sleep in. And, erm, basically the, logistically trying to be able to do everything for him and keep him comfortable, we’d have to wait for an on-call four nurses – could be in the middle of the night – and, and sort of the idea of being able to cope, erm, for his safety and wellbeing was, was really compromised. He didn’t want to go into <u>St Barbara’s</u> <strong>[21 - Delete and replace with [the hospice]]</strong> , he didn’t want to die in hospital, erm, but I just felt I had to take that decision to say, erm, when the guy came out to assess him, erm, he said, ‘We can do it but, you know, you’ve got to say what you’re going to do at three o’clock on Saturday, early hours of Saturday morning, and he wants to go on the bedpan or you need to change him or whatever.’ And, and it, I had to let logic and let my heart... be ruled by my head.</p><p>INT:         Mm.</p><p>RESP:      So we got him into <u>St Barbara’s</u> <strong>[22 Delete and replace with [the hospice]]</strong>, and he went in on the Friday, 11 days before he died, and, erm... when, when he went in – because he couldn’t move – from, from a few days before that he wasn’t able to move to get to the toilet or anything and we got commodes and things like that and, you know, with having young, young girls in here, we couldn’t find him somewhere that he could be private...</p><p>INT:         Mm.</p><p>RESP:      ...and that was a bit of a problem for him, because he was a very private man in that, in that way. Erm, so we went into <u>St Barbara’s</u> <strong>[23 Delete and replace with [the hospice]]</strong> on the Friday and they decided that what they were going to do was going to fit him with a catheter. Well, unfortunately, it was so traumatic for him because all <u>Tom’s</u> <strong>[24 - Delete and replace with [his]]</strong> waterworks had retracted...</p><p>INT:         Ah.</p><p>RESP:      ...so much, but there was a determination on the, on the part of the staff to try and make it easier for him to have this catheter put in. Well, it wasn’t, it was counter-productive really because, erm, his son came to see his dad, and I was there, and we went out the room and this nurse had spent about an hour and a half trying to get this catheter in. They tried to do it at home, erm, and failed...</p><p>INT:         Mm.</p><p>RESP:      ...and of course he was incredibly sensitive, incredibly tender and everything else, and everything had shrunken and retracted so far back it was nigh impossible to actually, to do it without causing him any distress.</p><p>INT:         Mm.</p><p>RESP:      So they left it at home but we tried to get it done, erm, in the hospital, they tried to do it, and this lady, erm, had succeeded in getting a catheter in, but he was traumatised by it – there was no other word, he was traumatised – and when myself and his son went back into the room after about an hour and a half, waiting for this thing to, to be finished, er, he actually said to me and to his son, ‘Just go away and leave me alone.’ And that, unfortunately, was the last time his son saw him, so, <u>Darren</u> <strong>[25 - Delete and replace with [his son]]</strong> lives way over in <u>Seatown</u> <strong>[26 - Delete and replace with [he lives some distance away]]</strong>. So unfortunate his son’s last memory was that. So he stuck with the catheter but the catheter didn’t really feel that comfortable, and every time he passed water he was actually yelling in pain. Er, two or three days later they actually took the catheter out and just put him on a pad and, and let him just wee, because, to be honest, did it matter? You know, and to put him through it, he was traumatised with his catheter fitting, and, you know, obviously they’re trying to make life easier and more comfortable, erm, but it was, as I say, it was counter-productive.</p><p>               Anyway, erm... I came home, had a shower, went back in and he was a little bit calmer. Erm... before he went in, erm, he wasn’t eating very much or drinking very much, because his, his requirement for food – he kept asking for, for help to die, because he’d enough – he was, he was really, there was no quality; he was in such a lot of pain; he was on such a lot of drugs, and he, he just really, there was no value to him just languishing as he was. Erm, and so it was basically decided that if, if he wanted a drink... a drink would always be there if he wanted one, but there’d be no encouragement, erm, because as, as <u>St Barbara’s</u> <strong>[27 - Delete and replace with [the hospice]]</strong> said, ‘We can’t kill him,’ you know, quite [?], ‘We can’t...’ you know, ‘There’s nothing we can’t... we can keep him out of pain; we can keep him calm, erm, but we can’t kill him.’ Erm, and I remember him saying to <u>Dr O’Connor</u> <strong>[28 -Delete and replace with [the doctor]]</strong> ‘Just put the boot in, <u>Dr O’ Connor</u> <strong>[29 - Delete and replace with [</strong>doctor<strong>]]</strong> .’ ... ‘Just put the boot...’ [?], he’d had enough. Anyway ...  [  ] I cannot criticise the care that they gave him at <u>St Barbara’s</u> <strong>[30 - Delete and replace with [the hospice]]</strong> because it was, you know, fantastic.</p>										</div>
+									</div>
+								</div>
+																
+							</div>
+						
+
+
+<!-- stop accordion -->
+
+
+
+
+
+
+
+
+
+
+
+				
+                 </div><h5> </h5>				
+				<nav class="next" aria-label="Paging - bottom">
+
+<ul class="pager">																																									<li><a href="/Data-Management-Expert-Guide/5.-Protect/Informed-consent/">&laquo; Previous</a></li>
+					 <li><a href="/Data-Management-Expert-Guide/5.-Protect/Copyright/">Next &raquo;</a></li>  	   
+																													</ul>
+</nav>
+</div>
+				</div>				
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+	
+			</main>				
+
+
+    
+		<footer class="section-footer pdb-30 pdt-30 footer-dmeg">
+			<div class="container">
+			
+		
+		
+				<div class="row">
+				
+				
+					<div class="col-md-4"><h3>LICENCE</h3>
+				<img id="cc" src="/design/dmeg/images/cc-by-sa.png" alt="Licence" />
+											<p>
+					The Data Management Expert Guide by CESSDA ERIC is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+					All material under this licence can be freely used, as long as CESSDA ERIC is credited as the author.
+						</p>
+					</div>
+					
+										<div class="col-md-4 quick-link">
+		
+							
+			<h3>CITATION</h3>
+						<p>
+						
+						CESSDA Training Team (2017 - 2022). <em>CESSDA Data Management Expert Guide.</em>
+						<br>
+						Bergen, Norway: CESSDA ERIC. Retrieved from <a href="/">https://dmeg.cessda.eu/</a>
+						
+						</p>
+							
+					</div>
+					<div class="col-md-4">
+					
+					   <h3>CONTACT</h3>
+                            
+                            <address>
+							<span class="fa fa-envelope"></span>
+							<a href="mailto:training@cessda.eu">training@cessda.eu</a>
+							</address>
+					
+						<p>The Data Management Expert Guide is created for CESSDA ERIC by
+						<a href="https://www.adp.fdv.uni-lj.si/eng/" target="_blank">ADP</a>, 
+						<a href="https://aussda.at/en/" target="_blank">AUSSDA</a>, 
+						<a href="http://archiv.soc.cas.cz/en" target="_blank">CSDA</a>, 
+						<a href="https://dans.knaw.nl/en" target="_blank">DANS</a>, 
+						<a href="http://forscenter.ch/en/" target="_blank">FORS</a>, 
+						<a href="http://www.fsd.uta.fi/en/" target="_blank">FSD</a>, 
+						<a href="https://www.gesis.org/en/home/" target="_blank">GESIS</a>, 
+						<a href="https://sikt.no/en/home" target="_blank">NSD (Sikt)</a>, 
+						<a href="https://snd.se/en" target="_blank">SND</a>, 
+						<a href="https://sodanet.gr/" target="_blank">So.Da.Net</a>
+						
+						and 
+						<a href="http://ukdataservice.ac.uk/" target="_blank">UKDS</a> 
+						and is illustrated and edited by 
+						<a href="http://www.verbeeldingskr8.nl/#home" target="_blank">Verbeeldingskr8</a>. </p>
+						
+					
+					</div>
+					
+					
+					
+				</div>
+			</div>
+		</footer>
+
+
+ 
+					
+		<!-- JavaScripts
+		========================== -->
+	
+	
+		<script src="/design/dmeg/js/fontawesome-all.js"></script>
+		<script src="/design/dmeg/js/jquery.sticky.js"></script>
+		<script src="/design/dmeg/js/owl.carousel.min.js"></script>
+				<script src="/design/dmeg/js/TweenMax.min.js"></script>
+		<script src="/design/dmeg/js/mainV11.js"></script>
+
+
+
+
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//analytics.cessda.eu/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '11']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+
+
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
