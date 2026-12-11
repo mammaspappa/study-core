@@ -1343,7 +1343,7 @@
      "designChange": "",
      "effortPD": "0",
      "residualQuestion": "",
-     "whoAnswersNow": "nobody (entry F1, practice, PI confirms)"
+     "whoAnswersNow": "PI (EPL limb, entry F1); authorised representative (OSL 12 kap. 3 § limb)"
     },
     {
      "jf": "JF-05",
@@ -1760,7 +1760,7 @@
      "questionType": "mixed",
      "decision": "keep-question-not-interpretive",
      "reversesLenient": false,
-     "stricterReading": "Considered: under GDPR minimisation, the provider copy is deleted once the body is stored. Under the stricter archive reading (TF 2 kap.; Dir. 2026:116), the provider copy may be an allmän handling, so deletion waits for row J to be tillstyrkt.",
+     "stricterReading": "Considered: under GDPR minimisation, the provider copy is deleted once the body is stored. Under the stricter archive reading (TF 2 kap. 9 § första stycket med 6 §; H28; Dir. 2026:116 only as an open inquiry, W-19), the provider copy may be an allmän handling, so deletion waits for row J to be tillstyrkt.",
      "conflictNote": "Minimisation vs archive retention: one design meets both (build now; enable after letter A and row J). What stays open is a 46elks API fact and Regionarkivet's tillstyrkan, both outside criterion 1.",
      "designChange": "",
      "effortPD": "0 extra (the 0.5 PD build is in run 1)",
@@ -3100,13 +3100,13 @@
      "sub": "c",
      "question": "Does the SoL 19 kap. 1 § reporting duty prevail through 1 kap. 6 §?",
      "run1Status": "assume-default: yes, by statute; 6(1)(c)",
-     "decision": "no-open-question",
+     "decision": "keep-question-conflict",
      "reversesLenient": false,
      "stricterReading": "",
      "designChange": "",
      "effortPD": "0",
-     "residualQuestion": "",
-     "whoAnswersNow": "nobody (statute on file; VER under REQ-DOC-005; F04 owns JF-04 h)"
+     "residualQuestion": "Whether 1 kap. 6 § gives the SoL report precedence while Q-41 is open; VER of SRC-LAW-03 does not settle it (report §i 12).",
+     "whoAnswersNow": "PUA authorised representative (H3)"
     },
     {
      "jf": "JF-23",
@@ -3827,37 +3827,6 @@
      "confirmationNeededFrom": "none",
      "changeControl": "none",
      "pointOfNoReturn": "none"
-    },
-    {
-     "id": "JF-21; Q-17(d); REQ-DAT-016; WP16-T10",
-     "previousProposal": "defer",
-     "questionType": "interpretation",
-     "decision": "keep-question-not-minor",
-     "reversesLenient": false,
-     "stricterReading": "Considered: the tick plus 'Jag samtycker' is a simple electronic signature (eIDAS art. 3.10), so ARK 92 §3.2 PDF/A applies, and §1.3 ('bör upprättas omedelbart') puts it at consent time.",
-     "conflictNote": "No framework conflict (PDF/A-2b and -2u are approved). Not minor: about 3–4 PD at consent time or 2–3 PD at export, a runtime PDF dependency and veraPDF in CI.",
-     "designChange": "JF-21 d only: the WP16-T07 consent CSV carries the ledger row ID and the covering audit-anchor ID. The chain description is already in row E's package content.",
-     "effortPD": "≈0.1 PD now; the stricter reading would cost ≈2–4 PD",
-     "questionsClosed": [
-      "JF-21 d"
-     ],
-     "residualQuestion": "SQ-05 to Regionarkivet in the first request, answered before G3 (hard trigger).",
-     "newProposal": "defer",
-     "newHandling": "The ledger row plus the text version is the original. It is exported as CSV with the anchors; PDF/A is rendered only if SQ-05 requires it.",
-     "riskIfStricterIsWrong": "",
-     "basisIfEntry": "stricter-reading",
-     "confirmationNeededFrom": "arkivansvarig",
-     "changeControl": "T13 (archive format: consent CSV columns) with the archive check; RDR-18 pt 8 and pt 11 (Samtycken).",
-     "pointOfNoReturn": "b/c: the first pilot consent at G3 (SQ-05 must be answered before). d: G7 delivery.",
-     "scopeTests": {
-      "withinExistingFunctions": true,
-      "noNewParticipantData": true,
-      "noNewParticipantTextOrStep": true,
-      "noNewDataFlowOrRecipient": true,
-      "noNonNegotiableBreach": true,
-      "withinEffortThreshold": false,
-      "reversible": true
-     }
     },
     {
      "id": "JF-22; RDR-18 pt 13",
@@ -5201,13 +5170,13 @@
      "sub": "e",
      "question": "If BankID signing is introduced, keeping validation possible.",
      "run1Status": "moot: no BankID signature planned",
-     "decision": "no-open-question",
+     "decision": "keep-question-not-interpretive",
      "reversesLenient": false,
      "stricterReading": "",
      "designChange": "",
      "effortPD": "0",
-     "residualQuestion": "",
-     "whoAnswersNow": "nobody"
+     "residualQuestion": "Conditional: arises only if BankID signing is introduced (report §b).",
+     "whoAnswersNow": "arkivansvarig, if triggered"
     },
     {
      "jf": "JF-22",
@@ -6629,8 +6598,8 @@
      "stricterReading": "",
      "designChange": "",
      "effortPD": "0",
-     "residualQuestion": "Step 1 once SRC-LAW-17 (OSL 12:2–3) is VER-signed.",
-     "whoAnswersNow": "named verifier"
+     "residualQuestion": "Adults and form: step 1 once OSL 12 kap. 2 § (SRC-LAW-17) is VER-signed. 16–17 limb: interpretive (OSL 12 kap. 3 § with FB 6 kap. 11 §), open for the authorised representative.",
+     "whoAnswersNow": "named verifier (adult limb); authorised representative (16–17 limb)"
     },
     {
      "jf": "JF-03",
@@ -6720,7 +6689,7 @@
      "id": "JF-03(a)(f); RDR-10 pt 5 (`consent` code)",
      "stage1Decision": "stricter-default (reversesLenient false)",
      "finalDecision": "stricter-default (reversesLenient true)",
-     "reason": "Run 1 closed JF-03(f) on the lenient reading 'the coded record is enough'; the fixed per-ground scope replaces it. (a) stays on the statute reading, because involving the guardian conflicts with OSL 12 kap. 3 §."
+     "reason": "Run 1 closed JF-03(f) on the lenient reading 'the coded record is enough'; the fixed per-ground scope replaces it. (a) The adult limb, and the absence of a form requirement, are step 1 once OSL 12 kap. 2 § is VER-signed. The 16–17 limb is interpretive (OSL 12 kap. 3 § with FB 6 kap. 11 §): open for the authorised representative, with the EPM FAQ \"vem ska lämna samtycke\" (level 2) as context."
     },
     {
      "id": "JF-03(b); RDR-10 pt 5 (`necessity_other`); REQ-SAF-005 legal-ground reference",
@@ -9291,7 +9260,7 @@
      "questionType": "mixed",
      "decision": "stricter-default-plus-confirm",
      "reversesLenient": true,
-     "stricterReading": "The 24 h run from kännedom (Cybersäkerhetslagen 2 kap. 5 §, on file), not from MCFFS 2026:8 2 kap. 3 §'s identification as significant, and the processor's awareness counts. The strictest plausible sector threshold applies: vårdgivare, 1 h (MCFFS 2026:8 4 kap. 7 §; offentlig förvaltning is 4 h). Threats and vulnerabilities count (3 kap. 2, 4 and 7 §§; 4:4 allmänt råd).",
+     "stricterReading": "The 24 h run from kännedom (Cybersäkerhetslagen 2 kap. 5 §, on file), not from MCFFS 2026:8 2 kap. 3 §'s identification as significant, and the processor's awareness counts. The strictest plausible sector threshold applies: vårdgivare, 1 h (MCFFS 2026:8 4 kap. 7 §; offentlig förvaltning is 4 h). Threats and vulnerabilities count (MCFFS 2026:8 3 kap. 2, 4 and 7 §§; MCFFS 2026:11 4 kap. 4 § allmänt råd).",
      "conflictNote": "GDPR Art. 33(2) is met. Notices carry categories and counts, no participant data. The controller still decides significance and Art. 33 (method §5). No secrecy or burden issue. No conflict.",
      "designChange": "Runbook (WP05-T09, REQ-OPS-008) and annex:\n- First notice by phone and e-mail within 1 h of a named operator's suspicion; an unattended alarm alone does not start the clock.\n- Written notice within 8 h, or the shorter PUB-avtal figure.\n- Triggers: every suspected confidentiality or integrity incident; incidents at sub-suppliers; any outage of participant pages or the send path over 1 h (was 2 h); an exploited vulnerability, or a critical one not mitigated within the 72-h start target.\n- Other vulnerabilities and system changes go in a monthly summary.",
      "effortPD": "0.1 one-off; recurring negligible (monthly summary from the patch log)",
@@ -10842,7 +10811,7 @@
      "run1Status": "assume-default (item JF-09 (d)): written notice within 8 h, kind-based trigger, 2-h outage trigger",
      "decision": "stricter-default-plus-confirm",
      "reversesLenient": true,
-     "stricterReading": "The 24 h run from kännedom (2 kap. 5 §), and the processor's awareness counts. The vårdgivare 1-h threshold applies (MCFFS 2026:8 4 kap. 7 §). Threats and vulnerabilities count (MCFFS 2026:8 3 kap. 2, 4, 7 §§; 4:4 allmänt råd).",
+     "stricterReading": "The 24 h run from kännedom (2 kap. 5 §), and the processor's awareness counts. The vårdgivare 1-h threshold applies (MCFFS 2026:8 4 kap. 7 §). Threats and vulnerabilities count (MCFFS 2026:8 3 kap. 2, 4, 7 §§; MCFFS 2026:11 4 kap. 4 § allmänt råd).",
      "designChange": "First notice within 1 h of a named operator's suspicion. Written notice within 8 h, or the shorter PUB-avtal figure. 1-h outage trigger. Exploited or unmitigated critical vulnerabilities trigger a notice; the rest go in a monthly summary.",
      "effortPD": "0.1",
      "residualQuestion": "The PUB-avtal figure (the shorter of it and 8 h applies).",
@@ -17414,7 +17383,7 @@
   "F03-secrecy-records-archives: item RDR-18 pt 9; REQ-DAT-011 replaced",
   "F03-secrecy-records-archives: item RDR-21 pt 13; WP19-T05 (archive clauses) replaced",
   "F03-secrecy-records-archives: item WP16-T06 (type-level gallring engine); ARK 2026/112 rules 5–6 replaced",
-  "F03-secrecy-records-archives: item JF-21; Q-17(d); REQ-DAT-016; WP16-T07 added",
+  "F03-secrecy-records-archives: item JF-21; Q-17(d); REQ-DAT-016; WP16-T10 replaced (the replacement row cites WP16-T07)",
   "F03-secrecy-records-archives: item RDR-18 pt 12; Q-37; WP19-T15; samrådsunderlag-regionarkivet.md; G0 criterion 15; G3 tillstyrkan criterion replaced",
   "F03-secrecy-records-archives: item RSK-25 replaced",
   "F03-secrecy-records-archives: item PROC-gallringsframställan rows B–N replaced",
@@ -17482,5 +17451,16 @@
   "F09-accessibility-ux-content-recruitment: JF-12 a replaced",
   "F09-accessibility-ux-content-recruitment: JF-12 c replaced",
   "F10-governance-contracts-budget: JF-15 e replaced"
- ]
+ ],
+ "reviewCorrections": {
+  "run": "wf_00d43287-c50",
+  "note": "Applied by the orchestrator to the final tables after the adversarial review of the final documents; see ../review-of-final/.",
+  "corrections": [
+   "C-02: removed the stale F03 row \"JF-21; Q-17(d); REQ-DAT-016; WP16-T10\" (it still closed JF-21 d on a stricter reading); the gap-fill row citing WP16-T07 is the final one; correctionsApplied entry reworded.",
+   "C-16: F03 JF-21 e set to open and conditional (arkivansvarig, if BankID signing is introduced); F02 JF-23 c set to keep-question-conflict (H3), as the report counts them.",
+   "S-04: OSL 12 kap. 3 § gives guardians a possible role (FB 6 kap. 11 §) rather than excluding them; F04 JF-03 a and its log row split into an adult limb (step 1) and an open 16–17 limb for the authorised representative; F01 JF-05 c names the authorised representative for the OSL limb.",
+   "S-13: F07 JF-09 d: the allmänt råd on reporting threats and vulnerabilities is MCFFS 2026:11 4 kap. 4 §, not MCFFS 2026:8 (which has none).",
+   "S-17: F02 RDR-21 pt 8: the basis is TF 2 kap. 9 § with 6 § (H28); Dir. 2026:116 is only an open inquiry."
+  ]
+ }
 }
