@@ -13,7 +13,7 @@
 3. Implementation: take the lowest WP whose dependencies are done (Work packages table) and work its first unchecked task in `implementation-plan.md` §11.
 4. Results from background workflows are kept under `evidence/` once they arrive.
 5. Forskningshuvudman: KI (owner direction 2026-12-11, below). The next task is a re-base of the plan set on KI, which needs no OD-0 because it applies a Q-02 answer, not a regulatory reading.
-6. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11). Its corrected report, `evidence/2026-12-10-design-simplification-analysis/report.md`, lists 119 proposed register entries, 36 huvudman decisions and twelve owner decisions (§f: OD-0 to OD-5 and OD-8 to OD-13). Nothing may be drafted as a register entry or cut from the plan until the owner adopts the method (OD-0, "Owner decision needed (design basis)" below) and then the individual proposals. The next step after OD-0 is the baseline change set before G0 (report §j step 3). The question sheet for the PI meeting is `frågor-till-PI.md` in the same folder.
+6. Design basis (as of 2026-12-11): the design simplification analysis is finished (P11), and the owner has taken every decision in its corrected report (`evidence/2026-12-10-design-simplification-analysis/report.md` §f): the method is adopted, all 77 cuts are approved and OD-1 to OD-13 are decided. See the owner directions of 2026-12-11 below, decisions 1–14 of the walk-through. Order of work: (a) the KI re-base (step 5); (b) apply the approved cuts, skipping the cuts that rest only on Region archive rules and flagging cuts 1 and 40; (c) draft the report's proposals as `proposed` register entries in the same PRs as their design changes, each then adopted by an "Adopts: DBR-nnn" clause in an owner direction; (d) the baseline change set before G0 (report §j step 3). The question sheet for the PI meeting is `frågor-till-PI.md` in the same folder; re-check it for Region-only questions during the KI re-base.
 
 ## Planning status
 
@@ -155,6 +155,8 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 - **2026-12-11** — A short summary of the study system for nontechnical researchers was written: `system-description/summary-for-researchers.md`, also kept as a shared doc. It describes the product only and makes no therapeutic claim. Against the plan and the intended-purpose statement, it was checked for accuracy, plain language and claims, and the corrections were applied. It states the age range as 16–25, which rests on the PI confirming 16–17-year-olds at G0 (Q-09).
 
 ## Issues / decisions
+
+- 2026-12-11 — **Owner direction (decision 14 of the walk-through, OD-13).** After a fuller explanation, the owner chose "Keep the audit row". Token-page opens keep one hash-chained audit row per token per day (REQ-AUD-002, do-not-repeat BL-09). Cut 61 is not made, and T12 is not triggered. All owner decisions in report §(f) are now taken; OD-6 and OD-7 were withdrawn earlier.
 
 - 2026-12-11 — **Owner direction (decision 13 of the walk-through, OD-12).** The owner ticked all seven robust designs in the decision dialog, so each is built rather than put to the controller:
   - A26: the staff web meets DOS-lagen;
