@@ -1,9 +1,11 @@
 # Underlag till informationsredovisningen — forskningsprojektet Afa Dnr 20260248 och studiesystemet
 
+> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02), så Regionarkivets mall och anvisningar för informationsredovisning gäller inte för studiens handlingar (OD-2, OD-3). WP19-T16 är återkallad. KI:s arkivarie för in bevarade forskningsdata i KI:s arkivredovisning (KI:s dokumenthanteringsplan v1.11, rad 2.7.1 Arkivredovisning, SRC-LAW-29; arkivlagen 6 § 2, SRC-LAW-05; RA-FS 1991:1 6 kap., SRC-LAW-25). Om KI begär det lämnar projektet PI:s blankett om bevarande eller gallring, bevarandekartan (RDR-18 p. 11) och schemadokumentet (REQ-DOC-009) som underlag (fråga KA-11 i [`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)). Fälten IR-01–IR-14 utgår: arkivbildare är KI (IR-01), arkivansvarig följer roll-PM:ets P-36 (IR-02), ärendenummer hör till KI:s registrator (IR-12; Q-38) och KI:s plan finns i underlaget (IR-14; SRC-LAW-29). Behålls som arkivexemplar; texten nedan är oförändrad.
+
 **Titel:** Underlag till informationsredovisningen — forskningsprojektet Afa Dnr 20260248 och studiesystemet
-**Version:** 0.4 (UTKAST)
-**Datum:** 2026-12-10
-**Status:** utkast. Inte infört i myndighetens informationsredovisning.
+**Version:** 0.5 (UTKAST; utgår)
+**Datum:** 2026-12-11
+**Status:** utgår – används inte (se ovan). Inte infört i myndighetens informationsredovisning.
 **Myndighet (arkivbildare):** [ATT FYLLA I: IR-01]
 **Arkivansvarig och arkivredogörare:** [ATT FYLLA I: IR-02]
 **Hör till:** `governance/samrådsunderlag-regionarkivet.md` (bilaga 3); WP19-T16
@@ -195,3 +197,4 @@ Kolumnen "Registrering" är ett förslag som registratorn tar ställning till (R
 | 2026-12-10 | 0.2 | Rättelser efter kontroll mot källorna: regeln om unika rådata (bevaras) skild från regeln om databaser (kan förvaras längre), BG avsnitt 5.1; personer som inte deltar; protokollraden som villkorad; registrering av lottningslistan som bedömning; "inklusion" i stället för "behörighet"; egen plan och plan för personalhandlingar. |
 | 2026-12-10 | 0.3 | Infört i repot som G0/G2-utkast; ID:n fastställda (JF-17–JF-22, Q-37–Q-40, SRC-LAW-05 och SRC-LAW-22–25); hänvisningar till planen v0.5 |
 | 2026-12-10 | 0.4 | Ny rad under P6: incident- och avbrottslogg (drifthändelser) som biträdet för utanför studiesystemet (REQ-OPS-014; RDR-18 p. 11 rad 31) |
+| 2026-12-11 | 0.5 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11). Statusrad under titeln: KI:s arkivarie för in bevarade forskningsdata i KI:s arkivredovisning (SRC-LAW-29; arkivlagen 6 § 2; RA-FS 1991:1 6 kap.), WP19-T16 är återkallad och fälten IR-01–IR-14 utgår. Övrig text oförändrad och behållen som arkivexemplar. |

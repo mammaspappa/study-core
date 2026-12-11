@@ -23,6 +23,7 @@ export const T19_RULE =
  * against the CONSORT-C/SPIRIT-C scope (0–19 years, SRC-GUIDE-14); the
  * dated progress.md entry with the earlier wording is kept and a restated
  * entry carries the current wording.
+ * Round 5 (KI re-base, owner direction 2026-12-11): SAMRAD-POINTS replaced by ARCHIVE-POINTS.
  */
 export const AGE_RANGE_DIRECTION =
   "Age range (owner direction, 2026-12-10): plan for the approved range of 16–25 years, with 16–17-year-olds included (option C). This is the owner's direction, to be confirmed by the PI for the forskningshuvudman at G0; it is not a PI or sponsor approval. Options considered: A, 18–25 in the pilot and the RCT; B, 18–25 in the pilot and a decision at G4; C, 16–25 as approved. Option A would have removed the maturity assessment, the youth texts, any guardian path and the orosanmälan duty for participants under 18; CONSORT-C and SPIRIT-C (scope 0–19 years) might still have applied to 18–19-year-olds, which the PI would decide from the statement articles (SRC-GUIDE-14, EXT); but it would have departed from the approved application (SRC-APP-10) and narrowed its target group.";
@@ -30,14 +31,14 @@ export const AGE_RANGE_DIRECTION =
 export const TRANSITIONAL_RULE =
   "SFS 2026:1229 transitional rule (primary text on file; EXT until a named human verifies): the amended Etikprövningslagen enters into force on 2027-07-01. Research approved before that date keeps the older provisions, except that the new 27 and 35 §§ and the new 35 a § apply. Research whose application was submitted to Etikprövningsmyndigheten before that date also keeps the older provisions, except that the new 18, 27 and 35 §§ and the new 35 a § apply. The trigger is the date the ethics application is submitted and, for approved research, the approval date, not the consent date or the start of the research. The pilot application (G2, target 2027-03-31) therefore falls under the older provisions, with the new 18 § if it is approved on or after 2027-07-01. The RCT application (G4, 2027-10 to 2027-12) falls under the new law in full. An ändringsansökan for the pilot stays under the pilot's rules.";
 
-export const SAMRAD_POINTS =
-  "Samråd with Regionarkivet applies only if a Region Stockholm authority is forskningshuvudman (Q-02; RS 2019-0549 §2.1 and ARK 2026/112 §1, SRC-LAW-24 and SRC-LAW-22, EXT). It is requested at G0, before the operator agreement is signed, and must be tillstyrkt before the system is taken into use at G3; the production instance holds no study record before then. A new samråd is needed before a change of storage (hosting, backup or SMS provider, a database major-version migration or the archive export format), before an authority-specific gallring decision, before records are lent to another authority, before a change of huvudman or operating arrangement, and before decommissioning at G7, with the archive plan submitted at G4. If KI is forskningshuvudman, KI's own rules and Riksarkivet's föreskrifter apply instead (SRC-LAW-25).";
+export const ARCHIVE_POINTS =
+  "Under the owner direction of 2026-12-11 (Karolinska Institutet is forskningshuvudman; KI confirms at G0, Q-02), the study records are treated as KI's allmänna handlingar in KI's own archive (arkivlagen 3 and 4 §§, SRC-LAW-05; JF-07 a). Region Stockholm, the medelsförvaltare named in the application, is not their huvudman, so Region Stockholm's archive rules, a samråd with Regionarkivet and its tillstyrkan, a gallringsframställan and an informationsredovisning do not apply. KI may gallra the records only under Riksarkivet's föreskrifter or decisions, unless a lag or förordning has special gallring rules (arkivförordningen 14 §). For research records that is RA-FS 1999:1 (SRC-LAW-25): KI sets the time or frist for gallring itself, always keeps the records that hold the basic facts on the project's purpose, method and results, executes no gallring before it has tried whether records must be kept for their lasting scientific, historical or public-interest value, and, when setting a frist, takes into account that records are not gallrade before the results are reported and published or otherwise made public, a reasonable time for verifying them has passed and the financial account is done (5–8 §§). KI applies these rules through its dokumenthanteringsplan v1.11, process 4.4, whose starting point is that a record is kept unless a gallring decision covers it (SRC-LAW-29); KI's arkivansvarig confirms how each study record type maps to it (RDR-18 pt 11). Before KI procures or takes the system into operation, KI makes sure that the system allows records to be transferred to other systems and gallrade (arkivförordningen 19 a §), and KI's preservation strategy states the formats before operation (RA-FS 2009:1 3 kap. 2 §); the archive export shows the transfer and the formats on synthetic data before G3 (WP16-T07). A change to the storage method (hosting, backup or SMS provider, a database major-version migration or the archive export format), to records-handling routines, to retention, to the huvudman or to the operating arrangement is not applied before its CHG records the answer of KI's arkivansvarig, who decides whether KI consults Riksarkivet first (arkivförordningen 6 §: samråd bör precede a change of organisation or working methods, and ska take place in good time if activity is to be transferred to a private body; plan §13). No record is gallrad without a recorded KI decision, and until KI's arkivansvarig confirms the accepted formats, archive exports contain no JSON or Markdown.";
 
 const TIER_DOCS = ["docs/intended-purpose-statement.md", "docs/implementation-plan.md", "CLAUDE.md", "docs/claude-code-playbook.md"];
 const T19_DOCS = ["docs/claude-code-playbook.md", "CLAUDE.md"];
 const AGE_DOCS = ["docs/implementation-plan.md", "docs/regulatory-decision-records.md", "docs/progress.md"];
 const TRANSITIONAL_DOCS = ["docs/implementation-plan.md", "docs/regulatory-decision-records.md", "docs/traceability-matrix.md"];
-const SAMRAD_DOCS = ["docs/implementation-plan.md", "docs/regulatory-decision-records.md"];
+const ARCHIVE_DOCS = ["docs/implementation-plan.md", "docs/regulatory-decision-records.md"];
 
 describe("REQ-DOC-001 REQ-GOV-009: shared wording is identical across documents", () => {
   it.each(TIER_DOCS)("REQ-DOC-001 REQ-GOV-009: %s states the two-tier response-independence rule verbatim", (doc) => {
@@ -58,8 +59,8 @@ describe("REQ-DOC-001: round-3 shared wording is identical across documents", ()
     expect(containsWording(readRepoFile(doc), TRANSITIONAL_RULE)).toBe(true);
   });
 
-  it.each(SAMRAD_DOCS)("REQ-DOC-001 REQ-DAT-008: %s states the samråd points verbatim", (doc) => {
-    expect(containsWording(readRepoFile(doc), SAMRAD_POINTS)).toBe(true);
+  it.each(ARCHIVE_DOCS)("REQ-DOC-001 REQ-DAT-008: %s states the archive points verbatim", (doc) => {
+    expect(containsWording(readRepoFile(doc), ARCHIVE_POINTS)).toBe(true);
   });
 });
 
@@ -79,6 +80,13 @@ describe("REQ-DOC-001: the shared-wording check catches drift (fixtures)", () =>
     const caveat = "to be confirmed by the PI for the forskningshuvudman at G0";
     expect(AGE_RANGE_DIRECTION).toContain(caveat);
     expect(containsWording(AGE_RANGE_DIRECTION.replace(caveat, ""), AGE_RANGE_DIRECTION)).toBe(false);
+  });
+
+  it("REQ-DOC-001 REQ-DAT-008: rejects the archive points with a Region tillstyrkan inserted (fixture)", () => {
+    const anchor = "is not applied before its CHG records";
+    expect(ARCHIVE_POINTS).toContain(anchor);
+    const drifted = ARCHIVE_POINTS.replace(anchor, "is not applied before Regionarkivet's tillstyrkan and before its CHG records");
+    expect(containsWording(drifted, ARCHIVE_POINTS)).toBe(false);
   });
 
   it("REQ-DOC-001: does not normalise quote style", () => {

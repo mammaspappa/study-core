@@ -1,10 +1,10 @@
 # Design basis method — Afa Dnr 20260248 study system
 
-**Version:** 0.2 (DRAFT)
+**Version:** 0.3 (DRAFT)
 
 The method follows the owner's directions of 2026-12-10. The working criteria in §4 and the decision rules in §2, §6 and §7 were drafted by Claude Code and await the owner's adoption (see `../progress.md`). Nothing in this document is a legal opinion, an approval or a decision for the controller.
 
-**Date:** 2026-12-10
+**Date:** 2026-12-11
 
 **Binds to:**
 
@@ -44,7 +44,7 @@ This method says when each way may be proposed, who decides, and how each choice
 - Integritetsskyddsmyndigheten;
 - Överklagandenämnden för etikprövning, which supervises compliance with the ethics review act and with approval conditions (34 §; SRC-LAW-01, PRIM);
 - Etikprövningsmyndigheten, which reviews applications and amendments;
-- the archive authority (Regionarkivet or Riksarkivet);
+- the archive authority (Riksarkivet);
 - the funder, Afa Försäkring, under its grant conditions;
 - the sponsor's internal audit;
 - Läkemedelsverket, if the MDR position (RDR-01) is ever questioned.
@@ -108,8 +108,8 @@ For each question about what a rule requires, take the first step that applies.
 
 **Where practice comes from.** In falling order of weight:
 
-1. The forskningshuvudman's own guidance, routines, templates and decisions (KI or Region Stockholm).
-2. Guidance from the authority that supervises the rule: IMY, Överklagandenämnden or Etikprövningsmyndigheten, Riksarkivet or Regionarkivet, MDCG.
+1. The forskningshuvudman's own guidance, routines, templates and decisions (KI).
+2. Guidance from the authority that supervises the rule: IMY, Överklagandenämnden or Etikprövningsmyndigheten, Riksarkivet, MDCG.
 3. Published comparable trials (protocols and papers).
 4. The owner's systems in production (Egenvård, journalsystem). These systems are code donors and run in a different legal setting: care and commercial delivery, not a public-authority research controller. A level-4 source never supports step 2 or step 5 on its own.
 
@@ -177,12 +177,12 @@ A question is closed by design with the stricter reading only when all five crit
 - **Criterion 2.**
   - Preserving the field is the stricter archive reading.
   - GDPR does not stand against it where archive law requires preservation. GDPR allows longer storage for archiving in the public interest under Art. 89(1) (Art. 5(1)(e)). The right to erasure gives way to a legal obligation and to archiving in the public interest (Art. 17(3)(b) and (d); SRC-LAW-02, EXT).
-  - So there is a single stricter reading only if no gallringsbeslut and no planned gallringsframställan row covers the field. If one does, keeping the field is a different decision, and the question stays open.
+  - So there is a single stricter reading only if no gallringsbeslut and no planned KI gallring decision covers the field. If one does, keeping the field is a different decision, and the question stays open.
 - **Criterion 3.**
   - The field is already collected, so there is no new data item.
   - The archive package already exists, so there is no new flow.
   - One more column in the export takes well under a day.
-  - The change does alter the retention map and the archive export, so T13 applies. RDR-18 scopes it, and the change goes through the archive check with the arkivansvarig's "samråd needed: yes/no" in the CHG. That check is a records routine, not legal advice. The entry cites the RDR-18 pt 11 row that covers the field.
+  - The change does alter the retention map and the archive export, so T13 applies. RDR-18 scopes it, and the change goes through the archive check with the arkivansvarig's answer in the CHG, including whether KI consults Riksarkivet first. That check is a records routine, not legal advice. The entry cites the RDR-18 pt 11 row that covers the field.
 - **Criterion 4.** The entry is confirmed and the column enabled before the archive package is delivered (§7).
 - **Confirmation.** The arkivansvarig confirms the archive reading, and the authorised representative the GDPR side. The cheapest route is for both to sign the archive-check answer in the CHG, which the entry cites.
 
@@ -268,7 +268,7 @@ An entry never lifts the gate rule. A gate that relies on an entry still needs t
 | Framework or question | Confirming role |
 |---|---|
 | GDPR and dataskyddslagen | The controller's authorised representative (behörig företrädare). The DPO is consulted and never confirms (plan §3; GDPR Art. 38(6)). |
-| Arkivlagen and the huvudman's archive rules | The arkivansvarig; Regionarkivet through samråd where plan §13 requires it |
+| Arkivlagen and the huvudman's archive rules | The arkivansvarig, who also decides whether KI consults Riksarkivet in the archive check of plan §13 |
 | OSL 5 kap. registration (Q-38) | The registrator |
 | Secrecy and disclosure (OSL, TF), including OSL 10 kap. 2 a § | The authorised representative |
 | The scope of the ethics approval | The PI, under the recorded delegation, for the forskningshuvudman |
@@ -437,3 +437,4 @@ An inquiry to the forskningshuvudman or the controller is answered by them. The 
 | 2026-12-10 | 0.1 | First draft, on the owner's directions of 2026-12-10 (stricter reading by design; document the design basis so that a later inquiry can be answered). Decision order, the five criteria, reserved decisions, recording duty, controller visibility, inquiry procedure, Swedish summary. |
 | 2026-12-10 | 0.1 | Review before first use (adversarial review, three lenses, each verified), still a draft. Changes: <br>• who decides: the developer proposes, the owner adopts for the build only, the controller confirms by framework role (never the DPO), and nothing runs in production before confirmation (parity with RDRs); <br>• Q rows and JF legal opinions stay the forskningshuvudman's decision; <br>• change control, tripwires and the archive check apply under every step; <br>• worked example corrected (T13, the archive check, the point of no return, the minimisation conflict); <br>• definition of "stricter", with more conflict pairs; <br>• Art. 25(1) quoted in full, and the limited role of cost stated; <br>• practice weight and evidence standard; <br>• statuses: `relaxed` removed, entries frozen after adoption, supersession and withdrawal rules; <br>• delivery to the controller as PDF/A at each gate and in the archive package; <br>• revisit triggers checked at each gate; <br>• Överklagandenämnden added as an inquirer; <br>• the owner's practice and budget direction added; <br>• Swedish summary made faithful to the English. |
 | 2026-12-10 | 0.2 | Fix verification after the review (closure check of the 48 findings; fresh adversarial pass, 22 findings). <br>• Who decides: the owner's possible sub-processor role under the Q-23 default; confirming roles by framework (Q rows per the G0 pack §7; secrecy to the authorised representative; MDR to the issuer with the PI; lenient practice always includes the authorised representative), anchored in the roles memo. <br>• Statuses and lifecycle: supersession only once the replacement reaches the same status; adoption and withdrawal by "Adopts:" and "Withdraws:" clauses, and only after the method itself is adopted; no merge into main before adoption. <br>• Gates and delivery: points of no return confirmed in time; delivery table; owner directions delivered with the register; JF sub-questions closed by a confirmed entry leave the G0 legal-opinion order. <br>• Content: step 1 needs an approved RDR or a VER row; step 4 compared with the cost of asking; practice needs a filed level 1–3 source rated strong or moderate; step-6 records state the route; the controller's own decisions reserved (§5); a completion exception to the freeze; criterion 5 reworded; worked example aligned with GDPR Art. 5(1)(e), 17(3)(b) and (d), and 89(1); a sentence on who answers an inquiry. <br>• Wording: §1 lists four ways; Swedish corrections (prospekt, stoppvillkor, utveckling och CI, T19). <br>• Version labels now change with every change of text. |
+| 2026-12-11 | 0.3 | KI re-base only (owner direction 2026-12-11, "Karolinska Institutet is forskningshuvudman"): Region-specific wording removed in §1 (archive authority), §3 (source levels 1 and 2), §4 (worked example: a planned KI gallring decision; the arkivansvarig's archive-check answer) and §6 (archive row: the arkivansvarig, who decides whether KI consults Riksarkivet). No rule of the method changes: the decision order, the five criteria, the threshold, the statuses, the confirming roles and the production gate stay as the owner adopted them at v0.2 (owner direction 2026-12-11, decisions 1–4) |

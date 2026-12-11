@@ -1,9 +1,11 @@
 # Framställan om gallring av informationstyper som saknas i BG-plan Forskningsverksamhet 3.0 — studiesystemet för Afa Dnr 20260248
 
+> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02). Framställan lämnas inte in, eftersom Regionarkivets regler inte gäller för KI:s handlingar (OD-2, OD-3). Den ersätts av KI:s egna instrument: KI:s dokumenthanteringsplan v1.11, process 4.4, vars utgångspunkt är att en handling bevaras om inte ett gallringsbeslut omfattar den, och den ansvariga forskarens blankett "Bevarande eller gallring av forskningsdata" (SRC-LAW-29), samt ett särskilt gallringsbeslut av KI för informationstyper som ingen rad i planen täcker (RA-FS 1999:1 5 och 8 §§; SRC-LAW-25). Raderna A–N nedan används bara som förslag till sådana beslut av KI (fråga KA-02 i [`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)). Rad M täcks nu av planens rad Kodnyckel, och RA-FS 2021:6 prövas som möjlig grund för raderna C, F och G. Fälten G-01–G-13 utgår; G-06 förs till J-30, G-09 till Q-17 a och G-10 och G-12 till biträdesavtalets bilaga. Behålls som arkivexemplar; texten nedan är oförändrad.
+
 **Titel:** Framställan om gallring av informationstyper som saknas i BG-plan Forskningsverksamhet 3.0 — studiesystemet för Afa Dnr 20260248
-**Version:** 0.3 (UTKAST)
-**Datum:** 2026-12-10
-**Status:** utkast. Inget beslut är fattat och ingen framställan är inlämnad.
+**Version:** 0.4 (UTKAST; utgår)
+**Datum:** 2026-12-11
+**Status:** utgår – används inte (se ovan). Inget beslut är fattat och ingen framställan är inlämnad.
 **Myndighet (forskningshuvudman):** [ATT FYLLA I: G-01]
 **Myndighetens diarienummer:** [ATT FYLLA I: G-02]
 **Regionarkivets diarienummer:** [ATT FYLLA I: G-03]
@@ -113,3 +115,4 @@ Fälten fylls i endast av behöriga personer. Utvecklingsverktyget fyller aldrig
 | 2026-12-10 | 0.1 | Första utkast, byggt på BG-plan Forskningsverksamhet 3.0 (ARK 2026/179), ARK 2026/112, ARK 2026/92 version 1.0, RS 2019-0549 och kartläggningen av informationstyper. |
 | 2026-12-10 | 0.2 | Rättelser efter kontroll mot källorna: rad A (rekryteringsuppgifter som bedömning, inga skäl, kodat nej sparas), rad B (möjlig korrespondens), rad M (bara separat nyckelfil), avsnitt 2 (egen plan och plan för personalhandlingar; gränsen för kortare frister som bedömning), terminologi i rad C och N. |
 | 2026-12-10 | 0.3 | Infört i repot som G0/G2-utkast; ID:n fastställda (JF-17–JF-22, Q-37–Q-40, SRC-LAW-05 och SRC-LAW-22–25); hänvisningar till planen v0.5 |
+| 2026-12-11 | 0.4 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11), och framställan lämnas inte in (OD-2, OD-3). Statusrad under titeln: raderna A–N är bara förslag till KI:s särskilda gallringsbeslut för typer som ingen rad i KI:s dokumenthanteringsplan täcker (SRC-LAW-29; KA-02); fälten G-01–G-13 utgår. Övrig text oförändrad och behållen som arkivexemplar. |

@@ -251,12 +251,22 @@ export function clauseIds(text: string, verb: "Adopts" | "Withdraws"): Set<strin
 
 const idIn = (text: string, id: string) => new RegExp(`\\b${id}\\b`).test(text);
 
+/**
+ * Frameworks that make an entry an archive entry (method §6): archive law and
+ * gallring, Riksarkivet's föreskrifter (RA-FS), KI's dokumenthanteringsplan and
+ * the archive source rows SRC-LAW-05, SRC-LAW-25 and SRC-LAW-29 (KI re-base,
+ * owner direction 2026-12-11). Such an entry needs the arkivansvarig and an
+ * "RDR-18 pt 11 row N". The Region patterns (BG-plan, ARK 20nn) stay, so that an
+ * entry drafted under the Region regime is still caught.
+ */
+export const ARCHIVE_FRAMEWORK_RE = /arkiv|BG-plan|\bARK 20|gallring|RA-FS|dokumenthanteringsplan|SRC-LAW-(?:05|25|29)\b/i;
+
 /** Roles method §6 requires for the entry's frameworks, Q rows and basis. */
 export function requiredRoles(e: DbrEntry, ctx: DbrContext): Set<Role> {
   const fw = e.fields.get("Frameworks") ?? "";
   const need = new Set<Role>();
   if (/GDPR|dataskydd|2016\/679|SRC-LAW-0[23]\b/i.test(fw)) need.add("authorised representative");
-  if (/arkiv|BG-plan|\bARK 20|gallring|SRC-LAW-05\b/i.test(fw)) need.add("arkivansvarig");
+  if (ARCHIVE_FRAMEWORK_RE.test(fw)) need.add("arkivansvarig");
   if (/OSL 5 kap|registrering/i.test(fw)) need.add("registrator");
   if (/ethics approval|etikgodkännande|etikprövning|2003:460|SRC-LAW-01\b/i.test(fw)) need.add("PI");
   if (/\bMDR\b|intended purpose|avsiktsförklaring/i.test(fw)) {
@@ -268,6 +278,8 @@ export function requiredRoles(e: DbrEntry, ctx: DbrContext): Set<Role> {
     const who = ctx.qAnswerers.get(q) ?? "";
     if (/registrator/i.test(who)) need.add("registrator");
     else if (/\bPUA\b/.test(who)) need.add("authorised representative");
+    // Separate test: "KI:s arkivansvarig" maps to the arkivansvarig; "(PUA)" still adds the authorised representative.
+    if (/arkivansvarig/i.test(who)) need.add("arkivansvarig");
     if (/\bPI\b/.test(who)) need.add("PI");
   }
   return need;
@@ -411,7 +423,7 @@ export function checkDbrEntry(e: DbrEntry, all: Map<string, DbrEntry>, ctx: DbrC
     }
     if (!/\bCHG-\d{4}\b|^n\/a \(/i.test(cc)) v.push(`${e.id}: Change control names no CHG and is not "n/a (…)"`);
   }
-  if (/arkiv|BG-plan|\bARK 20|gallring/i.test(f("Frameworks")) && !/RDR-18 pt 11 row \d+/.test(`${cc} ${f("Design")}`)) {
+  if (ARCHIVE_FRAMEWORK_RE.test(f("Frameworks")) && !/RDR-18 pt 11 row \d+/.test(`${cc} ${f("Design")}`)) {
     v.push(`${e.id}: archive entry names no RDR-18 pt 11 row`);
   }
   const rev = f("Revisit if");

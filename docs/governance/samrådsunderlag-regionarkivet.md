@@ -1,9 +1,11 @@
 # Underlag för samråd med Regionarkivet om införande av studiesystemet för Afa Dnr 20260248
 
+> **Utgår – används inte.** Ej tillämpligt: Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11; KI bekräftar vid G0, Q-02); samrådet begärs inte (OD-2, OD-3). Region Stockholm är medelsförvaltare enligt ansökan men inte huvudman för studiens handlingar, så Regionarkivets regler, samrådet och tillstyrkan gäller inte. Ersätts av frågelistan till KI:s arkivansvarig ([`frågor-till-KI-arkivansvarig.md`](frågor-till-KI-arkivansvarig.md)), där motsvarande frågor till KI finns, och av arkivkontrollen i varje ändringspost (genomförandeplanen §13; OD-9). Behålls som arkivexemplar och för det fall att KI inte bekräftar sin roll; texten nedan är oförändrad.
+
 **Titel:** Underlag för samråd med Regionarkivet om införande av studiesystemet för Afa Dnr 20260248
-**Version:** 0.4 (UTKAST)
-**Datum:** 2026-12-10
-**Status:** utkast. Inget beslut är fattat och inget samråd är begärt.
+**Version:** 0.5 (UTKAST; utgår)
+**Datum:** 2026-12-11
+**Status:** utgår – används inte (se ovan). Inget beslut är fattat och inget samråd är begärt.
 **Myndighet (forskningshuvudman):** [ATT FYLLA I: S-01]
 **Myndighetens diarienummer:** [ATT FYLLA I: S-02]
 **Regionarkivets diarienummer:** [ATT FYLLA I: S-03]
@@ -397,3 +399,4 @@ Fälten fylls i endast av behöriga personer. Utvecklingsverktyget fyller aldrig
 | 2026-12-10 | 0.2 | Rättelser efter kontroll mot källorna: arkivansvar "i regel"; PDF/A-krav skilda från egna val och rekommendationer; underskriftsregler (s. 14 och 15) åtskilda; webbarkivering; förvaring utan kryptering på filnivå men skyddad; juridisk bedömning ännu inte beställd; nya frågor SQ-18–SQ-20; protokollraden och okända avsändare i SQ-06 och SQ-08; terminologi. |
 | 2026-12-10 | 0.3 | Infört i repot som G0/G2-utkast; ID:n fastställda (JF-17–JF-22, Q-37–Q-40, SRC-LAW-05 och SRC-LAW-22–25); hänvisningar till planen v0.5 |
 | 2026-12-10 | 0.4 | Ny informationstyp Drifthändelser: daterad incident- och avbrottslogg som biträdet för utanför studiesystemet (REQ-OPS-014; RDR-18 p. 11 rad 31), med förslaget Loggböcker [bedömning]; SQ-06 omfattar även incident- och avbrottsloggen |
+| 2026-12-11 | 0.5 | Markerat ej tillämpligt (KI): Karolinska Institutet är forskningshuvudman (ägarens inriktning 2026-12-11), och samrådet med Regionarkivet begärs inte (OD-2, OD-3). Statusrad under titeln; ersätts av `frågor-till-KI-arkivansvarig.md` och arkivkontrollen (planen §13, OD-9). Övrig text oförändrad och behållen som arkivexemplar. |

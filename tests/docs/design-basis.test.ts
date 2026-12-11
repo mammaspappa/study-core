@@ -395,6 +395,51 @@ describe("REQ-DOC-010: entry content (fixtures)", () => {
       'DBR-001: plan §15 Q-38 does not cite DBR-001 back ("proposed closed by DBR-001")',
     ]);
   });
+
+  it("REQ-DOC-010: an entry citing RA-FS, KI's dokumenthanteringsplan or SRC-LAW-05, -25 or -29 is an archive entry: arkivansvarig and an RDR-18 pt 11 row", () => {
+    const raFs = { Frameworks: "RA-FS 1999:1 (SRC-LAW-25, PRIM)" };
+    expect(run(one("DBR-001", { ...raFs, "Confirmation needed from": "arkivansvarig" }))).toEqual([]);
+    expect(run(one("DBR-001", { ...raFs, "Confirmation needed from": "authorised representative" }))).toEqual([
+      'DBR-001: "Confirmation needed from" lacks the arkivansvarig (method §6)',
+    ]);
+    expect(run(one("DBR-001", { ...raFs, "Confirmation needed from": "arkivansvarig", Design: "REQ-DAT-016" }))).toEqual(["DBR-001: archive entry names no RDR-18 pt 11 row"]);
+    for (const fw of ["KI:s dokumenthanteringsplan v1.11, process 4.4 (SRC-LAW-29, EXT)", "SRC-LAW-29", "SRC-LAW-05", "Riksarkivets föreskrifter RA-FS 2009:1"]) {
+      expect(run(one("DBR-001", { Frameworks: fw, "Confirmation needed from": "authorised representative", Design: "REQ-DAT-016" })), fw).toEqual([
+        "DBR-001: archive entry names no RDR-18 pt 11 row",
+        'DBR-001: "Confirmation needed from" lacks the arkivansvarig (method §6)',
+      ]);
+    }
+    // Not archive entries: GDPR alone, or a source row whose number only starts like an archive row.
+    for (const fw of ["GDPR Art. 5(1)(e) (SRC-LAW-02, EXT)", "Högskolelagen 1 kap. 2 § (SRC-LAW-20, PRIM)", "SRC-LAW-250"]) {
+      expect(run(one("DBR-001", { Frameworks: fw, "Confirmation needed from": "authorised representative", Design: "REQ-DAT-016" })), fw).toEqual([]);
+    }
+  });
+
+  it('REQ-DOC-010: a plan §15 Q row answered by "KI:s arkivansvarig" needs the arkivansvarig; "(PUA)" still adds the authorised representative', () => {
+    const qRow = (q: string) => `| ${q} | Archive custody and frist; proposed closed by DBR-001 | … |`;
+    const kiCtx: DbrContext = {
+      ...ctx,
+      qRows: new Map<string, string>([...ctx.qRows, ["Q-39", qRow("Q-39")], ["Q-40", qRow("Q-40")]]),
+      qAnswerers: new Map<string, string>([...ctx.qAnswerers, ["Q-39", "KI:s arkivansvarig"], ["Q-40", "PI och KI:s arkivansvarig; PUA för informationstexterna"]]),
+    };
+    // A framework that needs no role of its own, so that only the Q row decides.
+    const base = { Frameworks: "Högskolelagen 1 kap. 2 § (SRC-LAW-20, PRIM)", Design: "REQ-DAT-016" };
+    const q39 = { ...base, Question: "Which KI storage receives the archive package? (Q-39)" };
+    const ix39 = { items: "Q-39; REQ-DAT-016" };
+    expect(run(one("DBR-001", { ...q39, "Confirmation needed from": "authorised representative" }, ix39), kiCtx)).toEqual([
+      'DBR-001: "Confirmation needed from" lacks the arkivansvarig (method §6)',
+    ]);
+    expect(run(one("DBR-001", { ...q39, "Confirmation needed from": "arkivansvarig" }, ix39), kiCtx)).toEqual([]);
+    const pua = { ...kiCtx, qAnswerers: new Map<string, string>([...kiCtx.qAnswerers, ["Q-39", "KI:s arkivansvarig (PUA)"]]) };
+    expect(run(one("DBR-001", { ...q39, "Confirmation needed from": "arkivansvarig" }, ix39), pua)).toEqual([
+      'DBR-001: "Confirmation needed from" lacks the authorised representative (method §6)',
+    ]);
+    const q40 = { ...base, Question: "When does the frist start? (Q-40)" };
+    expect(run(one("DBR-001", { ...q40, "Confirmation needed from": "arkivansvarig" }, { items: "Q-40; REQ-DAT-016" }), kiCtx)).toEqual([
+      'DBR-001: "Confirmation needed from" lacks the authorised representative (method §6)',
+      'DBR-001: "Confirmation needed from" lacks the PI (method §6)',
+    ]);
+  });
 });
 
 describe("REQ-DOC-010: adoption, confirmation and lifecycle (fixtures)", () => {

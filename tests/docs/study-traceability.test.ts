@@ -146,7 +146,10 @@ describe("REQ-DOC-005: source verification status (traceability-matrix §2 legen
       .map((r) => r.id)
       .filter((id) => /^SRC-(?:LAW|GUIDE)-/.test(id));
     // 51 rows after round 4; SRC-GUIDE-24, -25 and -26 (KI guidelines, SND DMP checklist, KI data protection policy) added 2026-12-11.
-    expect(ids.length).toBe(54);
+    // SRC-LAW-29 (KI dokumenthanteringsplan v1.11) added 2026-12-11 in the KI re-base, with SRC-LAW-30…33 (brottsbalken 24 kap. 4 §,
+    // förvaltningslagen 16 §, patientskadelagen, lag (2019:504)) and SRC-GUIDE-27…32 (KI data protection instructions, KI information
+    // security, 46elks, Kammarkollegiet SPS, Afa's public pages, CESSDA DMEG) from the sources filed 2026-12-11: 54 + 11 = 65.
+    expect(ids.length).toBe(65);
     const sections = checklistSections(checklist);
     const missing = ids.filter((id) => parseSignOff(sections.get(id) ?? "") === null);
     expect(missing).toEqual([]);

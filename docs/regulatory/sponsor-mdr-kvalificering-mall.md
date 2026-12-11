@@ -2,8 +2,8 @@
 
 - Titel: Sponsorns kvalificeringsbedömning enligt MDR (EU) 2017/745 — SMS-stöd för återhämtnings- och sömnvanor (Afa Dnr 20260248)
 - Dokumenttyp: MALL. Dokumentet är sponsorns (forskningshuvudmannens). Plattformsoperatören har bara tagit fram mallen.
-- Version: 0.3 (UTKAST)
-- Datum: 2026-12-10
+- Version: 0.4 (UTKAST)
+- Datum: 2026-12-11
 - Status: utkast — ej godkänt
 - Ägare/undertecknare: Ägare är forskningshuvudmannen [ATT FYLLA I: MK-01]. Undertecknas av forskningshuvudmannens företrädare och av ansvarig forskare (PI) Martin Kraepelien. Mallen är framtagen av plattformsoperatören (Q-03) med Claude Code som skrivhjälp. Operatören undertecknar inte och tar inte ställning i sakfrågan.
 - Hör till: Afa Dnr 20260248
@@ -714,7 +714,7 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 
 | ID | Vad | Var | Kopplat till |
 |---|---|---|---|
-| MK-01 | Forskningshuvudman eller forskningshuvudmän och deras företrädare: Region Stockholm/SLSO och/eller KI; vid gemensamt ansvar GDPR art. 26 | Huvud, §1.2, §8.3 | Q-02 |
+| MK-01 | Forskningshuvudman och dess företrädare: KI (ägarens inriktning 2026-12-11; KI bekräftar vid G0); Region Stockholm (Centrum för psykiatriforskning) är medelsförvaltare enligt ansökan (s. 3) | Huvud, §1.2, §8.3 | Q-02 |
 | MK-02 | Vilka delstudier och etikansökningar promemorian bifogas eller hänvisas till | §1.3 | Q-01 |
 | MK-03 | Versioner och SHA-256 för forskningsplan, forskningspersonsinformation, annonser, registerutkast, systembeskrivning och innehållsrelease | §1.5 | SRC-PROT-01, SRC-FPI-01, SRC-REG-01, REQ-DOC-004 |
 | MK-04 | Inklusions- och exklusionskriterier, inklusive om gränsvärden på instrument används | §3.1, §3.5, §4.6 | Q-07, RDR-08 |
@@ -795,3 +795,4 @@ Vi har tagit del av underlaget i §1.5, prövat förslagen i §3–§6 och valt 
 | 2026-12-10 | 0.1 | Intern granskning (Claude Code, inte sponsorn): preliminär ståndpunkt vid G1 och full lista över spärrade kravområden enligt RDR-01; sömnrestriktion i återkopplingen som öppet beslut D-07 (RDR-16; frågan heter nu Q-29); akut risk bedöms efter samtycke (RDR-12); C-427/24 återgiven utan primärtext (rättat i 0.2); Läkemedelsverkets "räcker ofta" som motargument; komponentlistan och valideringsbevisen enligt RDR-22; DSA som plattformarnas skyldighet; forskningsplan och etikansökan med i påståendegranskningen; D-03 enligt RDR-08; inaktuell filnamnsnot struken. |
 | 2026-12-10 | 0.2 | Fälten omdöpta från F-nn till MK-nn så att de inte förväxlas med avsiktsförklaringens rader F-nn; den tidigare frågan om sömnrestriktion heter nu Q-29. Vägen vid slutsatsen MDSW beskriven neutralt med hänsyn till COM(2025) 1023, och det felaktiga påståendet om ett startdatum för tillståndskravet i maj 2024 struket (lag (2021:600) 2 kap. 6 § gäller i ursprunglig lydelse sedan 2021-07-15; art. 70.7 a och b; lag (2021:603); samtycke från vårdnadshavare vid MDSW). C-427/24 återgiven ur primärtexten (punkt 22, 28, 44 och 45; SRC-GUIDE-16), med förbehållet att målet gällde hårdvara. Kommissionens manual om gränsdragning v5 som motfall till den rena summan (SRC-GUIDE-23). Ägarens inriktning om åldersspannet, SPIRIT-C och CONSORT-C (SRC-GUIDE-14). Övergångsregeln i SFS 2026:1229; inget undantag enligt 6 a §. Uppföljningspunkter som planen v0.5 löst markerade. |
 | 2026-12-10 | 0.3 | Källkontroll mot primärtexterna (omgång 4; `../verification/source-verification-checklist.md`): vägen vid MDSW med undantagen i HSLF-FS 2021:32 6 kap. och förslagets lydelse (art. 70 ändras inte); art. 82.2 ("ska fastställa"); egentillverkningsvillkoret ur MDR art. 5.5 själv; skäl 19 återgivet ur EUT-texten ("purposes", inte "applications"); manualen om gränsdragning tillskriven MDCG:s arbetsgrupp, inte kommissionen, och räknarens bedömning (steg 3 och 4); alternativ A och CONSORT-C/SPIRIT-C (0–19 år); WHO TRDS v1.3.1 aktuell 2026-12-10 och fältet för hälsotillstånd (K-14, V-13); V-04, V-06, V-10, V-16 och V-17 uppdaterade. Inget fält för underskrift eller verifiering ifyllt; tidigare versionsrader är oförändrade |
+| 2026-12-11 | 0.4 | KI-ombasering (ägarens inriktning 2026-12-11: Karolinska Institutet är forskningshuvudman): MK-01 anger KI, som bekräftar vid G0 (Q-02), och Region Stockholm (Centrum för psykiatriforskning) som medelsförvaltare enligt ansökan (s. 3). Inget annat fält är ändrat. Inget fält för underskrift eller verifiering är ifyllt; tidigare versionsrader är oförändrade |

@@ -22,7 +22,7 @@
 - [ ] From G2: changes participant-facing content, timing, measures, eligibility or data flow → Kritisk-Studie, CHG with the forskningshuvudman's ändringsansökan assessment (written by the PI under a recorded delegation) attached
 - [ ] Touches participant-data paths → per-participant audit verified
 - [ ] Touches retention, deletion or export → RDR cited
-- [ ] Changes storage, records routines, retention, archive format, the huvudman or the operating arrangement → archive check: the CHG records the arkivansvarig's samråd needed: yes/no (plan §13)
+- [ ] Changes storage, records routines, retention, archive format, the huvudman or the operating arrangement → archive check: the CHG records KI's arkivansvarig's answer (consult Riksarkivet: yes/no) before the change is applied (plan §13; OD-9)
 - [ ] Rests on a regulatory reading that no source row, approved RDR or approval settles → a `proposed` design-basis entry in this PR, cited back from its REQ rows; not merged before the owner's adoption (playbook §2.9)
 
 ## Docs updated
