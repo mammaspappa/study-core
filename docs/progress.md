@@ -156,6 +156,17 @@ Matrix rule 3: a REQ may be `verified` only with a row here naming the checker, 
 
 ## Issues / decisions
 
+- 2026-12-11 — **Owner direction (decision 13 of the walk-through, OD-12).** The owner ticked all seven robust designs in the decision dialog, so each is built rather than put to the controller:
+  - A26: the staff web meets DOS-lagen;
+  - B28: GDPR Art. 18 restriction of processing in full, with its new IPS row written by a human under T19;
+  - C6: the HSLF-FS 2016:40 staff-side safeguards, built whatever the answer to JF-01;
+  - C16: the consent PDF/A renderer with a default-off consent-time trigger, switched on only if KI's archive requires it;
+  - C18: monthly automated security re-tests from 2027 to 2029, and a review at G6;
+  - F11: an enumerated coverage reason for every edit to an approved text, or an ändringsansökan;
+  - MD2: a claims check on project texts.
+
+  OD-13 (the token-open audit row) is still open: the owner asked for more detail.
+
 - 2026-12-11 — **Owner direction (decisions 9–12 of the walk-through).** The owner answered in the decision dialog, choosing these options (report §f):
   - **OD-8:** "Switches, off by default". Functions resting on unconfirmed entries or unapproved RDRs ship behind flags (REQ-GOV-011). The flags stay off outside dev and CI until confirmation.
   - **OD-9:** "Keep the check under KI". The plan §13 archive check applies under KI, on arkivförordningen and Riksarkivet's rules (D13). KI's arkivansvarig confirms it.
