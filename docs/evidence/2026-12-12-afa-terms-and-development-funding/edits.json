@@ -1,0 +1,408 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "IT costs have no budget line (Q-22; departures table, RDR-22 point 5)",
+  "newText": "Operating IT costs (hosting, the external pen test and the monthly security re-tests) have no budget line (Q-22; departures table, RDR-22 point 5)",
+  "task": "2",
+  "note": "plan §5 budget row: operating IT costs only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "(e.g. perpetual licence, source access, open licence such as EUPL-1.2; Afa's public funding page says that tools and methods developed in FoU projects must always be freely available, with a plan for their use and management after the project, SRC-GUIDE-31; the application answers this in its section \"Beskrivning hur verktyg/metoder kommer förvaltas efter projektets slut\", p.8, SRC-APP-24; Afa's general terms require open-access publication of the projektresultat (§14), let Afa use the results freely (§15; protecting a result needs Afa's exemption from §14) and forbid agreements that hinder publication (§5 i), SRC-APP-29. Whether the study system's code is a tool or project result in Afa's sense, and whether the default licence meets these texts, is for the PI and the owner with KI's authorised representative; the PI decides whether to ask Afa); the owner's legal relationship",
+  "newText": "(e.g. perpetual licence, source access, open licence such as EUPL-1.2; the licence question concerns Klara Psykiatri's right to maintain the system after the project, the role the application's section \"Beskrivning hur verktyg/metoder kommer förvaltas efter projektets slut\" gives it (p.8, SRC-APP-24), and KI's access to the source. The plan reads Afa's openness and IP terms as binding the project's results (the intervention and method material, publications and the other projektresultat), not the study system's code: the general terms require open-access publication of the projektresultat (§14), let Afa use the results freely (§15; protecting a result needs Afa's exemption from §14) and forbid agreements that hinder publication (§5 i), and they do not mention software (SRC-APP-29); the application bases the intervention on \"en redan existerande infrastruktur\" and makes the method support and guidelines developed in the project available to external actors (pp.8–9, SRC-APP-24); Afa's public funding page says that tools and methods developed in FoU projects must always be freely available, with a plan for their use and management after the project (SRC-GUIDE-31), which the plan reads as speaking of those results. Whether Afa reads its terms the same way is for the PI, with the departures-table row \"Post-project scope narrowed to code\" (Q-25; RDR-22 point 5), and is not decided here); the owner's legal relationship",
+  "task": "1",
+  "note": "plan §15 Q-21: Afa's openness and IP terms read as binding the project's results, not the code; the licence question is about Klara's post-project maintenance right and KI's source access; Afa's reading for the PI (Q-25); kept inside the item's parenthesis so the Q-21 list stays intact"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| Q-22 | Owner capacity January–July 2027 and who funds it; funding for one external pen test",
+  "newText": "| Q-22 | Owner capacity January–July 2027; funding for one external pen test",
+  "task": "2",
+  "note": "plan §15 Q-22: drop 'and who funds it'"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "If Klara or another party funds part of the work, is that funding",
+  "newText": "If Klara or another party funds part of these costs, is that funding",
+  "task": "2",
+  "note": "plan §15 Q-22: the §7 question concerns the operating costs, not 'the work'"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| ≈ 0.8 FTE; costs in the project budget, any reallocation",
+  "newText": "| ≈ 0.8 FTE; the costs of the pen test, the security re-tests, hosting, Klara Psykiatri as operator, PDF/A tooling and web capture in the project budget, any reallocation",
+  "task": "2",
+  "note": "plan §15 Q-22 default: the project-budget default kept for the operating costs only"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Version:** 0.14 (DRAFT) — in-document versions",
+  "newText": "**Version:** 0.15 (DRAFT) — in-document versions",
+  "task": "versions",
+  "note": "plan 0.14 -> 0.15 (Date already 2026-12-12)"
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| 2026-12-12 | 0.14 | Owner decisions (i) and (j) (owner direction 2026-12-12, decisions (i) and (j); the recommended defaults of the two questions in `progress.md`). (i) Keys for `studyctl seed`: §7.2 states a written exception below the key-custody table: in dev, CI and staging only, `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock, and never a production key; the studyctl row cites it. WP02-T10: the key-custody ADR records the exception. WP05-T14: the compose/env test of REQ-SEC-007 (`tests/ops/env-parity.test.ts`) proves that the production `studyctl` secret set contains no seed key, and WP05 Traces contributes to REQ-SEC-007. (j) M1 schedule: WP08-T01 to T06 (pilot prospects, the call and oral-information record with the maturity assessment, consent invite, consent page, age at consent, eligibility) and WP09-T01 (the materialiser, plan activation) are M1 slices dated 2027-03-24, so seeded participants have active plans on staging before the short real-time run across the 2027-03-28 DST switch; the §11 M1-slices paragraph, the WP08 row of the §11 table and the task headings say so. No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |",
+  "newText": "| 2026-12-12 | 0.14 | Owner decisions (i) and (j) (owner direction 2026-12-12, decisions (i) and (j); the recommended defaults of the two questions in `progress.md`). (i) Keys for `studyctl seed`: §7.2 states a written exception below the key-custody table: in dev, CI and staging only, `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock, and never a production key; the studyctl row cites it. WP02-T10: the key-custody ADR records the exception. WP05-T14: the compose/env test of REQ-SEC-007 (`tests/ops/env-parity.test.ts`) proves that the production `studyctl` secret set contains no seed key, and WP05 Traces contributes to REQ-SEC-007. (j) M1 schedule: WP08-T01 to T06 (pilot prospects, the call and oral-information record with the maturity assessment, consent invite, consent page, age at consent, eligibility) and WP09-T01 (the materialiser, plan activation) are M1 slices dated 2027-03-24, so seeded participants have active plans on staging before the short real-time run across the 2027-03-28 DST switch; the §11 M1-slices paragraph, the WP08 row of the §11 table and the task headings say so. No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |\n| 2026-12-12 | 0.15 | Owner direction 2026-12-12, Afa terms and development funding. Q-21: the licence question concerns Klara Psykiatri's right to maintain the system after the project (application p.8) and KI's access to the source; the plan reads Afa's openness and IP terms (general terms §14, §15 and §5 i) as binding the project's results (the intervention and method material, publications and the other projektresultat), not the study system's code; whether Afa reads its terms the same way is for the PI (Q-25), not decided here. §5 budget row: operating IT costs only (hosting, the external pen test and the monthly security re-tests). Q-22: owner capacity, and the funding of the operating costs only (the external pen test, the monthly security re-tests, hosting, Klara Psykiatri as operator, archive storage, PDF/A tooling and web capture), in the question and in the default. No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |",
+  "task": "versions",
+  "note": "plan history row 0.15"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "the licence is checked against Afa's expectation that tools are freely available with a post-project plan (SRC-GUIDE-31) and terms §5 i, §14, §15 (SRC-APP-29; Q-21) | — |",
+  "newText": "the licence gives Klara Psykiatri the right to maintain the system after the project and KI access to the source (Q-21); the plan reads Afa's openness and IP terms (§5 i, §14, §15, SRC-APP-29) as binding the project's results (the intervention and method material, publications and the other projektresultat), not the study system's code, and Afa's public page on tools and methods developed in FoU projects (SRC-GUIDE-31) as speaking of those results: the terms do not mention software, and the agreement binds Region Stockholm as medelsförvaltare to them and says nothing about a system (SRC-APP-28); whether Afa reads its terms the same way is for the PI with this row (Q-25) | — |",
+  "task": "1",
+  "note": "RDR-22 pt 5 departures row 'Post-project scope narrowed to code', consequence cell"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| Unbudgeted IT costs | Budget pp.9–11 has no such line | Q-22 | Q-22 | Development, hosting and pen tests need funding (the accessibility review",
+  "newText": "| Unbudgeted operating IT costs | Budget pp.9–11 has no such line | Q-22 | Q-22 | Hosting, the external pen test and the monthly security re-tests need funding (the accessibility review",
+  "task": "2",
+  "note": "RDR-22 pt 5 departures row: operating IT costs only (label and consequence cell)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Version:** 0.14 (DRAFT — every RDR below",
+  "newText": "**Version:** 0.15 (DRAFT — every RDR below",
+  "task": "versions",
+  "note": "RDRs 0.14 -> 0.15 (Date already 2026-12-12)"
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| 2026-12-12 | 0.14 | Owner decision (i) (owner direction 2026-12-12, decisions (i) and (j); (j) changes no RDR text). RDR-21 pt 7: each service receives only its own secret set, with one written exception for dev, CI and staging only: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls, and never a production key (plan §7.2 and WP05-T14). Every RDR stays `proposed`; no approval field is touched. |",
+  "newText": "| 2026-12-12 | 0.14 | Owner decision (i) (owner direction 2026-12-12, decisions (i) and (j); (j) changes no RDR text). RDR-21 pt 7: each service receives only its own secret set, with one written exception for dev, CI and staging only: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls, and never a production key (plan §7.2 and WP05-T14). Every RDR stays `proposed`; no approval field is touched. |\n| 2026-12-12 | 0.15 | Owner direction 2026-12-12, Afa terms and development funding. RDR-22 pt 5, departures table: in the row \"Post-project scope narrowed to code\" the licence gives Klara Psykiatri the right to maintain the system after the project and KI access to the source (Q-21), and the plan reads Afa's openness and IP terms (§5 i, §14, §15, SRC-APP-29) as binding the project's results, not the study system's code, and Afa's page on tools and methods (SRC-GUIDE-31) as speaking of those results, leaving Afa's own reading to the PI (Q-25); the row \"Unbudgeted IT costs\" becomes \"Unbudgeted operating IT costs\": hosting, the external pen test and the monthly security re-tests. Every RDR stays `proposed`; no approval field is touched. |",
+  "task": "versions",
+  "note": "RDR history row 0.15"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**Version:** 0.10 (UTKAST)",
+  "newText": "**Version:** 0.11 (UTKAST)",
+  "task": "versions",
+  "note": "G0 pack 0.10 -> 0.11 (Datum already 2026-12-12)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`governance/roller-och-dataflöden.md` v0.9 (roll-",
+  "newText": "`governance/roller-och-dataflöden.md` v0.10 (roll-",
+  "task": "versions",
+  "note": "G0 §1 list: roles memo v0.10"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`governance/frågor-till-juridisk-bedömning.md` v0.8 (frågor",
+  "newText": "`governance/frågor-till-juridisk-bedömning.md` v0.9 (frågor",
+  "task": "versions",
+  "note": "G0 §1 list: JF list v0.9"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`correspondence/utkast-2026-12-10.md` v0.6 (brevutkast",
+  "newText": "`correspondence/utkast-2026-12-10.md` v0.7 (brevutkast",
+  "task": "versions",
+  "note": "G0 §1 list: letters v0.7"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`regulatory/design-basis-method.md` v0.7 och `regulatory/design-basis-register.md` v0.6 (metoden",
+  "newText": "`regulatory/design-basis-method.md` v0.8 och `regulatory/design-basis-register.md` v0.7 (metoden",
+  "task": "versions",
+  "note": "G0 §1 list: method v0.8, register v0.7"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Utkast v0.9; KI är forskningshuvudman",
+  "newText": "| Utkast v0.10; KI är forskningshuvudman",
+  "task": "versions",
+  "note": "G0 criterion 1 status: roles memo v0.10"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Frågelista v0.8; inget beställt.",
+  "newText": "| Frågelista v0.9; inget beställt.",
+  "task": "versions",
+  "note": "G0 criterion 3 status: JF list v0.9"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Frågorna finns i frågelistan v0.8; inget beställt.",
+  "newText": "| Frågorna finns i frågelistan v0.9; inget beställt.",
+  "task": "versions",
+  "note": "G0 criterion 16 status: JF list v0.9"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "    Registret v0.6 har 27 poster",
+  "newText": "    Registret v0.7 har 27 poster",
+  "task": "versions",
+  "note": "G0 PU-13: register v0.7"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Afas sida \"Söka FoU-finansiering\" anger att verktyg och metoder som utvecklas i FoU-projekt \"ska alltid vara fritt tillgängliga\" och ha en plan för förvaltningen efter projektet (SRC-GUIDE-31); villkoren kräver öppen publicering av projektresultatet (punkt 14), ger Afa fri rätt att använda resultatet (punkt 15) och förbjuder avtal som hindrar publicering (punkt 5 i) (SRC-APP-29). Om koden räknas som ett sådant verktyg eller resultat, och om licensen räcker, avgör PI och ägaren med KI:s behöriga företrädare; PI avgör om Afa tillfrågas.",
+  "newText": "Licensen ger Klara Psykiatri rätt att förvalta systemet efter projektet, som ansökan anger (s. 8, SRC-APP-24), och KI tillgång till källkoden. Planen läser Afas villkor om öppen publicering och immateriella rättigheter som bindande för projektresultatet (interventions- och metodmaterialet, publikationerna och övrigt projektresultat), inte för studiesystemets kod: villkoren kräver öppen publicering av projektresultatet (punkt 14), ger Afa fri rätt att använda resultatet (punkt 15) och förbjuder avtal som hindrar publicering (punkt 5 i), men nämner inte programvara (SRC-APP-29), och ansökan baserar interventionen på en \"redan existerande infrastruktur\" (s. 8, SRC-APP-24). Afas sida \"Söka FoU-finansiering\" anger att verktyg och metoder som utvecklas i FoU-projekt \"ska alltid vara fritt tillgängliga\" (SRC-GUIDE-31), och planen läser även den meningen som att den gäller projektresultatet. Om Afa läser villkoren på samma sätt är en fråga för PI (Q-25) och avgörs inte här.",
+  "task": "1",
+  "note": "G0 ÄG-01 Standardantagande: Afa's terms read as binding the project's results; Afa's reading for the PI"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] **ÄG-02 · Kapacitet och finansiering (Q-22)** · *senast G0*",
+  "newText": "- [ ] **ÄG-02 · Kapacitet och finansiering av driften (Q-22)** · *senast G0*",
+  "task": "2",
+  "note": "G0 ÄG-02 heading"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Bekräfta ägarens kapacitet januari–juli 2027 och vem som finansierar den. Bestäm också hur",
+  "newText": "Bekräfta ägarens kapacitet januari–juli 2027. Bestäm också hur",
+  "task": "2",
+  "note": "G0 ÄG-02 Vad: drop 'och vem som finansierar den'"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Ansökans budget (s. 9–11) har ingen post för utveckling, drift eller penetrationstester.",
+  "newText": "Ansökans budget (s. 9–11) har ingen post för drift eller penetrationstester.",
+  "task": "2",
+  "note": "G0 ÄG-02 Vad: budget sentence names operating costs only"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - **Standardantagande:** Cirka 0,8 heltid; kostnaderna tas i projektbudgeten, med en eventuell",
+  "newText": "  - **Standardantagande:** Cirka 0,8 heltid. Kostnaderna för penetrationstestet, säkerhetstesterna, driften och Klara Psykiatri som operatör tas i projektbudgeten, med en eventuell",
+  "task": "2",
+  "note": "G0 ÄG-02 Standardantagande: project budget for the operating costs only"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "  - *Varför människa: finansiering och personlig kapacitet.*",
+  "newText": "  - *Varför människa: finansiering av driften och personlig kapacitet.*",
+  "task": "2",
+  "note": "G0 ÄG-02 why human"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-21 | Kod och licens, prövad mot Afas krav på fritt tillgängliga verktyg (SRC-GUIDE-31) och villkoren punkt 5 i, 14 och 15 (SRC-APP-29); ägarens förhållande till Klara; jäv; avtalskedja |",
+  "newText": "| Q-21 | Kod och licens: Klaras rätt att förvalta systemet efter projektet och KI:s tillgång till källkoden; planen läser Afas villkor punkt 5 i, 14 och 15 (SRC-APP-29) och Afas sida om verktyg och metoder (SRC-GUIDE-31) som gällande projektresultatet, inte koden, och om Afa läser dem på samma sätt är en fråga för PI (Q-25); ägarens förhållande till Klara; jäv; avtalskedja |",
+  "task": "1",
+  "note": "G0 §7 row Q-21"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Q-22 | Ägarens kapacitet och finansiering; ett externt penetrationstest och månatliga säkerhetstester, drift; vem som betalar",
+  "newText": "| Q-22 | Ägarens kapacitet; finansiering av ett externt penetrationstest, månatliga säkerhetstester och drift; vem som betalar",
+  "task": "2",
+  "note": "G0 §7 row Q-22 question"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| Cirka 0,8 heltid; kostnader i projektbudgeten, med en eventuell omfördelning begärd skriftligt hos Afa (villkoren punkt 9)",
+  "newText": "| Cirka 0,8 heltid; kostnaderna för penetrationstestet, säkerhetstesterna, driften, Klara Psykiatri som operatör och verktygen för PDF/A och webbarkivering i projektbudgeten, med en eventuell omfördelning begärd skriftligt hos Afa (villkoren punkt 9)",
+  "task": "2",
+  "note": "G0 §7 row Q-22 default: operating costs only"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "- [ ] Kapacitet och finansiering bekräftade (ÄG-02).",
+  "newText": "- [ ] Kapacitet och finansiering av driften bekräftade (ÄG-02).",
+  "task": "2",
+  "note": "G0 §8 checklist line"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| GB-16 | Ägarens kapacitet och finansiering januari–juli 2027; finansiering av",
+  "newText": "| GB-16 | Ägarens kapacitet januari–juli 2027; finansiering av",
+  "task": "2",
+  "note": "G0 GB-16 descriptor (field not filled)"
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 2026-12-12 | 0.10 | Ägarens inriktning 2026-12-12, beslut (i) och (j). §1: rubrikens datum (Läget 2026-12-12) och, i listan över G0-utkast, versionerna av metoden (v0.7) och registret (v0.6); PU-13: registrets version (v0.6). Beslut (j) ändrar bara planen: uppgifterna WP08-T01–T06 och WP09-T01 blir M1-delleveranser med datum 2027-03-24 (planen §11). ÄG-06, datumtabellen i §2 och kill-kriterietabellen i §5 anger inga datum för delleveranserna och är oförändrade. Beslut (i) ändrar inget i underlaget. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "newText": "| 2026-12-12 | 0.10 | Ägarens inriktning 2026-12-12, beslut (i) och (j). §1: rubrikens datum (Läget 2026-12-12) och, i listan över G0-utkast, versionerna av metoden (v0.7) och registret (v0.6); PU-13: registrets version (v0.6). Beslut (j) ändrar bara planen: uppgifterna WP08-T01–T06 och WP09-T01 blir M1-delleveranser med datum 2027-03-24 (planen §11). ÄG-06, datumtabellen i §2 och kill-kriterietabellen i §5 anger inga datum för delleveranserna och är oförändrade. Beslut (i) ändrar inget i underlaget. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |\n| 2026-12-12 | 0.11 | Ägarens inriktning 2026-12-12, Afas villkor och finansiering av utvecklingen. ÄG-01 (standardantagandet) och §7 Q-21: licensen ger Klara Psykiatri rätt att förvalta systemet efter projektet och KI tillgång till källkoden; planen läser Afas villkor om öppen publicering och immateriella rättigheter (punkt 5 i, 14 och 15) som bindande för projektresultatet, inte för studiesystemets kod, och om Afa läser villkoren på samma sätt är en fråga för PI (Q-25). ÄG-02 (rubrik, Vad, standardantagande, varför människa), §7 Q-22, checklistan i §8 och GB-16: ägarens kapacitet och finansieringen av penetrationstestet, säkerhetstesterna och driften, i §7 Q-22 också av verktygen för PDF/A och webbarkivering. §1 och §3 (kriterierna 1, 3 och 16) samt PU-13: versionerna av roll-PM:et (v0.10), frågelistan (v0.9), brevutkasten (v0.7), metoden (v0.8) och registret (v0.7). Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "task": "versions",
+  "note": "G0 history row 0.11"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "**Version:** 0.9 (UTKAST)\n**Datum:** 2026-12-11",
+  "newText": "**Version:** 0.10 (UTKAST)\n**Datum:** 2026-12-12",
+  "task": "versions",
+  "note": "roles memo 0.9 -> 0.10, Datum 2026-12-12"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "- Ägarens kapacitet och finansiering januari–juli 2027 (Q-22) [ATT FYLLA I: P-12].",
+  "newText": "- Ägarens kapacitet januari–juli 2027 (Q-22) [ATT FYLLA I: P-12].",
+  "task": "2",
+  "note": "roles memo §6.1: capacity only; the [ATT FYLLA I] field untouched"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| P-12 | Ägarens kapacitet och finansiering januari–juli 2027; finansiering av",
+  "newText": "| P-12 | Ägarens kapacitet januari–juli 2027; finansiering av",
+  "task": "2",
+  "note": "roles memo P-12 descriptor (field not filled)"
+ },
+ {
+  "file": "docs/governance/roller-och-dataflöden.md",
+  "oldText": "| 2026-12-11 | 0.9 | Ägarens beslut (c) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)): rekryteringsdomänen byggs för RCT:n vid G4 oavsett vad Q-16 ger. §11.2 F0: RCT:ns informationssida om studien ligger på rekryteringsdomänen, med ett intresseformulär bara om betalda annonser används (Q-16; DBR-027). Den korta informationen enligt artikel 13 finns på RCT:ns informationssida och i ett eventuellt intresseformulär, och inga tredjepartsskript eller spårare används på rekryteringsdomänen (REQ-PRV-002). §3.3 p. 11: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. Piloten är oförändrad. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: §8.2 anger att valet mellan (a) och (b) inte ensamt avgör journalplikten, att plikten följer av att en yrkesutövare enligt patientdatalagen 3 kap. 3 § ger vård av patienter och att forskningshuvudmannen själv kan vara vårdgivare (1 kap. 3 §; prop. 2007/08:126 s. 50 och 224); §8.2, §8.3 och §11.2 F8 anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; patientdatalagen 3 kap. 1 § i §8.2 märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\", och §13 tar upp de bestämmelser som §8.2 hänvisar till. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering ifyllt. |",
+  "newText": "| 2026-12-11 | 0.9 | Ägarens beslut (c) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)): rekryteringsdomänen byggs för RCT:n vid G4 oavsett vad Q-16 ger. §11.2 F0: RCT:ns informationssida om studien ligger på rekryteringsdomänen, med ett intresseformulär bara om betalda annonser används (Q-16; DBR-027). Den korta informationen enligt artikel 13 finns på RCT:ns informationssida och i ett eventuellt intresseformulär, och inga tredjepartsskript eller spårare används på rekryteringsdomänen (REQ-PRV-002). §3.3 p. 11: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. Piloten är oförändrad. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: §8.2 anger att valet mellan (a) och (b) inte ensamt avgör journalplikten, att plikten följer av att en yrkesutövare enligt patientdatalagen 3 kap. 3 § ger vård av patienter och att forskningshuvudmannen själv kan vara vårdgivare (1 kap. 3 §; prop. 2007/08:126 s. 50 och 224); §8.2, §8.3 och §11.2 F8 anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; patientdatalagen 3 kap. 1 § i §8.2 märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\", och §13 tar upp de bestämmelser som §8.2 hänvisar till. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering ifyllt. |\n| 2026-12-12 | 0.10 | Ägarens inriktning 2026-12-12, Afas villkor och finansiering av utvecklingen. §6.1 och P-12: punkten gäller ägarens kapacitet januari–juli 2027; P-12 behåller finansieringen av penetrationstestet, de månatliga säkerhetstesterna och driften (Q-22). §6.3 om licensen är oförändrad. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |",
+  "task": "versions",
+  "note": "roles memo history row 0.10"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "**Version:** 0.8 (UTKAST)\n**Datum:** 2026-12-11",
+  "newText": "**Version:** 0.9 (UTKAST)\n**Datum:** 2026-12-12",
+  "task": "versions",
+  "note": "JF list 0.8 -> 0.9, Datum 2026-12-12"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "Ställer villkoren krav som påverkar systemet, till exempel på äganderätt och spridning av resultat och verktyg, öppen tillgång, eller på hur anslaget får användas för systemutveckling och drift (Q-21, Q-22)?",
+  "newText": "Ställer villkoren krav som påverkar systemet, till exempel på hur anslaget får användas för driften (Q-22)? Planen läser villkoren om öppen publicering och immateriella rättigheter (punkt 5 i, 14 och 15) som bindande för projektresultatet, det vill säga interventions- och metodmaterialet, publikationerna och övrigt projektresultat, och inte för studiesystemets kod: villkoren nämner inte programvara, och avtalet binder Region Stockholm som medelsförvaltare till villkoren utan att nämna något system (SRC-APP-28, SRC-APP-29). Om Afa läser villkoren på samma sätt är en fråga för PI (Q-25) och avgörs inte här.",
+  "task": "1",
+  "note": "JF-13 e: operating funds only (task 2) and the plan's reading of the openness and IP terms (task 1)"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "- Villkoren om äganderätt och användning av anslaget påverkar licensfrågan (Q-21) och finansieringen av driften (Q-22).",
+  "newText": "- Villkoren om användning av anslaget påverkar finansieringen av driften (Q-22). Licensfrågan (Q-21) gäller Klara Psykiatris rätt att förvalta systemet efter projektet (ansökan s. 8) och KI:s tillgång till källkoden, inte villkoren om projektresultatet (planens läsning, se e).",
+  "task": "1",
+  "note": "JF-13 'Varför det spelar roll': licence no longer tied to Afa's ownership terms"
+ },
+ {
+  "file": "docs/governance/frågor-till-juridisk-bedömning.md",
+  "oldText": "| 2026-12-11 | 0.8 | Ägarens beslut (c) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)). JF-12, Bakgrund: RCT:ns informationssida om studien byggs vid G4 på rekryteringsdomänen och har ett intresseformulär bara om betalda annonser används (Q-16), och planen kräver en publicerad tillgänglighetsredogörelse också för rekryteringsdomänen när den byggs vid G4. Delfråga a gäller RCT:ns öppna informationssida och ett eventuellt intresseformulär i stället för den öppna intressesidan. JF-01 (ägarens inriktning 2026-12-11, kopplingen till journalen): ny delfråga i om en envägskopia som klinikern själv utlöser, eller en länk utan överföring, och en ny punkt under \"Varför det spelar roll för systemet\"; ingen koppling byggs innan JF-01 är besvarad och ägaren har valt. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: JF-01 f, g, \"Varför det spelar roll för systemet\" och standardantagandet samt JF-23 f anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; g återger 3 kap. 17 § ordagrant (minst tio år efter den sista uppgiften); JF-01:s källor och §7 tar upp 1 kap. 3 §, 3 kap. 4 och 10 §§, prop. 2007/08:126 s. 50, 78, 106 och 224 och HSL 2 kap. 1 och 3 §§ (SRC-LAW-21); de inaktuella noterna \"ej i källregistret\" om OSL 12 kap. 3 § (JF-03 a, JF-05 c och JF-05:s källor) och om OSL 2 kap. 1 §, HSL och PDL 2 kap. 6 § och 3 kap. 17 § (JF-01:s källor och §7) är rättade. Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |",
+  "newText": "| 2026-12-11 | 0.8 | Ägarens beslut (c) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)). JF-12, Bakgrund: RCT:ns informationssida om studien byggs vid G4 på rekryteringsdomänen och har ett intresseformulär bara om betalda annonser används (Q-16), och planen kräver en publicerad tillgänglighetsredogörelse också för rekryteringsdomänen när den byggs vid G4. Delfråga a gäller RCT:ns öppna informationssida och ett eventuellt intresseformulär i stället för den öppna intressesidan. JF-01 (ägarens inriktning 2026-12-11, kopplingen till journalen): ny delfråga i om en envägskopia som klinikern själv utlöser, eller en länk utan överföring, och en ny punkt under \"Varför det spelar roll för systemet\"; ingen koppling byggs innan JF-01 är besvarad och ägaren har valt. Kontrollen av formuleringarna om patientdatalagen 2026-12-11: JF-01 f, g, \"Varför det spelar roll för systemet\" och standardantagandet samt JF-23 f anger att klinikern dokumenterar i journalen hos den vårdgivare i vars verksamhet vården ges; g återger 3 kap. 17 § ordagrant (minst tio år efter den sista uppgiften); JF-01:s källor och §7 tar upp 1 kap. 3 §, 3 kap. 4 och 10 §§, prop. 2007/08:126 s. 50, 78, 106 och 224 och HSL 2 kap. 1 och 3 §§ (SRC-LAW-21); de inaktuella noterna \"ej i källregistret\" om OSL 12 kap. 3 § (JF-03 a, JF-05 c och JF-05:s källor) och om OSL 2 kap. 1 §, HSL och PDL 2 kap. 6 § och 3 kap. 17 § (JF-01:s källor och §7) är rättade. Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |\n| 2026-12-12 | 0.9 | Ägarens inriktning 2026-12-12, Afas villkor och finansiering av utvecklingen. JF-13 e gäller hur anslaget får användas för driften (Q-22) och anger planens läsning: villkoren om öppen publicering och immateriella rättigheter (punkt 5 i, 14 och 15) binder projektresultatet, inte studiesystemets kod, och om Afa läser villkoren på samma sätt är en fråga för PI (Q-25). JF-13, \"Varför det spelar roll för systemet\": licensfrågan (Q-21) gäller Klara Psykiatris rätt att förvalta systemet efter projektet och KI:s tillgång till källkoden. Ingen fråga besvarad, och inga fält för underskrift, verifiering eller uppgifter att fylla i är ifyllda. |",
+  "task": "versions",
+  "note": "JF list history row 0.9"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "**Version:** 0.6 (UTKAST)\n**Datum:** 2026-12-11",
+  "newText": "**Version:** 0.7 (UTKAST)\n**Datum:** 2026-12-12",
+  "task": "versions",
+  "note": "letters 0.6 -> 0.7, Datum 2026-12-12"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Kostnader för utveckling, säkerhetstester och drift kan enligt planen hamna i projektets budget (Q-22; JF-13 e)",
+  "newText": "Kostnader för säkerhetstester och drift kan enligt planen hamna i projektets budget (Q-22; JF-13 e)",
+  "task": "2",
+  "note": "letter E.3: operating costs only"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "Budgeten kan påverkas av kostnader för utveckling, säkerhetstester och drift (Q-22; JF-13 e)",
+  "newText": "Budgeten kan påverkas av kostnader för säkerhetstester och drift (Q-22; JF-13 e)",
+  "task": "2",
+  "note": "K-20 descriptor (field not filled): operating costs only"
+ },
+ {
+  "file": "docs/correspondence/utkast-2026-12-10.md",
+  "oldText": "| 2026-12-11 | 0.6 | Designförenklingarna 9, 13, 17, 24, 28, 52 och 71 tillämpade (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"). §1: breven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget §8 a, och brev A skickas första veckan i januari 2027 (förenkling 17). REDCap-breven B och C skickas inte som standard; PI avgör (Q-28), och texterna behålls (förenkling 71). Brev D ber bara om en färdig, krypterad listfil och skickas bara om PI inte hittar en oberoende listframtagare i forskargruppen (Q-11); frågorna om tilldelning i KTA:s verktyg är strukna, frågorna är omnumrerade och K-13 utgår (förenkling 13). Brev A: fråga 4 a gäller en slumpmässig referens i sökvägen i stället för frågeparametrar, A.4 rad 4 kräver ingen HMAC-nyckel för återanropen, och A.3 och A.4 hänvisar till kontrollen i testmiljön (WP03-T06) i stället för ett prov på en personaltelefon (förenkling 52); fråga 5 b gäller kontots historik i webbgränssnittet i stället för uppslag via API:t, och A.4 rad 5 anger hur efterkontrollen sker (förenkling 24); ny fråga 13 om återanvända nummer, med rad 13 i A.4 (förenkling 9). Brev E och K-20: den externa tillgänglighetsgranskningen är struken ur kostnaderna (förenkling 28). Inget fält för underskrift och inget fält att fylla i ifyllt |",
+  "newText": "| 2026-12-11 | 0.6 | Designförenklingarna 9, 13, 17, 24, 28, 52 och 71 tillämpade (ägarens inriktning 2026-12-11, beslut 1–4, \"Approve all 77\"). §1: breven A och E ingår i de fem samlade utskicken i G0-beslutsunderlaget §8 a, och brev A skickas första veckan i januari 2027 (förenkling 17). REDCap-breven B och C skickas inte som standard; PI avgör (Q-28), och texterna behålls (förenkling 71). Brev D ber bara om en färdig, krypterad listfil och skickas bara om PI inte hittar en oberoende listframtagare i forskargruppen (Q-11); frågorna om tilldelning i KTA:s verktyg är strukna, frågorna är omnumrerade och K-13 utgår (förenkling 13). Brev A: fråga 4 a gäller en slumpmässig referens i sökvägen i stället för frågeparametrar, A.4 rad 4 kräver ingen HMAC-nyckel för återanropen, och A.3 och A.4 hänvisar till kontrollen i testmiljön (WP03-T06) i stället för ett prov på en personaltelefon (förenkling 52); fråga 5 b gäller kontots historik i webbgränssnittet i stället för uppslag via API:t, och A.4 rad 5 anger hur efterkontrollen sker (förenkling 24); ny fråga 13 om återanvända nummer, med rad 13 i A.4 (förenkling 9). Brev E och K-20: den externa tillgänglighetsgranskningen är struken ur kostnaderna (förenkling 28). Inget fält för underskrift och inget fält att fylla i ifyllt |\n| 2026-12-12 | 0.7 | Ägarens inriktning 2026-12-12, Afas villkor och finansiering av utvecklingen. E.3 och K-20: budgeten kan påverkas av kostnader för säkerhetstester och drift (Q-22; JF-13 e). Inget fält för underskrift och inget fält att fylla i ifyllt |",
+  "task": "versions",
+  "note": "letters history row 0.7"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "**Version:** 0.7 (DRAFT)",
+  "newText": "**Version:** 0.8 (DRAFT)",
+  "task": "versions",
+  "note": "method 0.7 -> 0.8 (Date already 2026-12-12)"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `design-basis-register.md` v0.6;",
+  "newText": "- `design-basis-register.md` v0.7;",
+  "task": "versions",
+  "note": "method Binds-to: register v0.7"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../implementation-plan.md` v0.14:",
+  "newText": "- `../implementation-plan.md` v0.15:",
+  "task": "versions",
+  "note": "method Binds-to: plan v0.15"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../regulatory-decision-records.md` v0.14:",
+  "newText": "- `../regulatory-decision-records.md` v0.15:",
+  "task": "versions",
+  "note": "method Binds-to: RDRs v0.15"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../governance/g0-beslutsunderlag.md` v0.10:",
+  "newText": "- `../governance/g0-beslutsunderlag.md` v0.11:",
+  "task": "versions",
+  "note": "method Binds-to: G0 pack v0.11"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../governance/roller-och-dataflöden.md` v0.9:",
+  "newText": "- `../governance/roller-och-dataflöden.md` v0.10:",
+  "task": "versions",
+  "note": "method Binds-to: roles memo v0.10"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `../governance/frågor-till-juridisk-bedömning.md` v0.8:",
+  "newText": "- `../governance/frågor-till-juridisk-bedömning.md` v0.9:",
+  "task": "versions",
+  "note": "method Binds-to: JF list v0.9"
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "| 2026-12-12 | 0.7 | Binds-to only, after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)): register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10; playbook v0.11, roles memo v0.9, JF list v0.8 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |",
+  "newText": "| 2026-12-12 | 0.7 | Binds-to only, after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)): register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10; playbook v0.11, roles memo v0.9, JF list v0.8 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |\n| 2026-12-12 | 0.8 | Binds-to only, after the owner direction of 2026-12-12 was applied (owner direction 2026-12-12, Afa terms and development funding): register v0.7, plan v0.15, RDRs v0.15, G0 pack v0.11, roles memo v0.10, JF list v0.9; playbook v0.11, matrix v0.15 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |",
+  "task": "versions",
+  "note": "method history row 0.8"
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "**Version:** 0.6 (DRAFT: 27 entries, all proposed)",
+  "newText": "**Version:** 0.7 (DRAFT: 27 entries, all proposed)",
+  "task": "versions",
+  "note": "register 0.6 -> 0.7 (Date already 2026-12-12)"
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "**Binds to:** `design-basis-method.md` v0.7;",
+  "newText": "**Binds to:** `design-basis-method.md` v0.8;",
+  "task": "versions",
+  "note": "register Binds-to: method v0.8"
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "| 2026-12-12 | 0.6 | Binds-to updated (method v0.7, matrix v0.15) after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |",
+  "newText": "| 2026-12-12 | 0.6 | Binds-to updated (method v0.7, matrix v0.15) after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |\n| 2026-12-12 | 0.7 | Binds-to updated (method v0.8) after the owner direction of 2026-12-12 was applied (owner direction 2026-12-12, Afa terms and development funding). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |",
+  "task": "versions",
+  "note": "register history row 0.7 (no ';')"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "timeline, open questions, risks | draft v0.14 |",
+  "newText": "timeline, open questions, risks | draft v0.15 |",
+  "task": "versions",
+  "note": "README: plan v0.15"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.14 (all `proposed`) |",
+  "newText": "| draft v0.15 (all `proposed`) |",
+  "task": "versions",
+  "note": "README: RDRs v0.15"
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "method v0.7 (rules adopted by the owner at v0.2, 2026-12-11, and v0.4 adopted the same day; per its history, v0.3 and v0.4 change wording only, and v0.5, v0.6 and v0.7 only its Binds-to list); register v0.6 (27 entries, all `proposed`)",
+  "newText": "method v0.8 (rules adopted by the owner at v0.2, 2026-12-11, and v0.4 adopted the same day; per its history, v0.3 and v0.4 change wording only, and v0.5, v0.6, v0.7 and v0.8 only its Binds-to list); register v0.7 (27 entries, all `proposed`)",
+  "task": "versions",
+  "note": "README: method v0.8, register v0.7"
+ }
+]

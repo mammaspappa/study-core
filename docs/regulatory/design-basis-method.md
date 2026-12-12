@@ -1,6 +1,6 @@
 # Design basis method — Afa Dnr 20260248 study system
 
-**Version:** 0.7 (DRAFT)
+**Version:** 0.8 (DRAFT)
 
 The method follows the owner's directions of 2026-12-10. The working criteria in §4 and the decision rules in §2, §6 and §7 were drafted by Claude Code and adopted by the owner on 2026-12-11 at v0.2 (`../progress.md`, decisions 1–4); v0.3 and v0.4 change wording only (history). Nothing in this document is a legal opinion, an approval or a decision for the controller.
 
@@ -9,14 +9,14 @@ The method follows the owner's directions of 2026-12-10. The working criteria in
 **Binds to:**
 
 - `../progress.md`: the owner's directions of 2026-12-10, "practice and budget", "stricter reading by design" and "document the design basis";
-- `design-basis-register.md` v0.6;
-- `../implementation-plan.md` v0.14: §3, §4 pt 8, §6, §13 and WP19-T17;
-- `../regulatory-decision-records.md` v0.14: rule 5 and RDR-18 pts 8 and 11;
+- `design-basis-register.md` v0.7;
+- `../implementation-plan.md` v0.15: §3, §4 pt 8, §6, §13 and WP19-T17;
+- `../regulatory-decision-records.md` v0.15: rule 5 and RDR-18 pts 8 and 11;
 - `../claude-code-playbook.md` v0.11: §2.9, §6 and §8;
 - `../traceability-matrix.md` v0.15: REQ-DOC-010, REQ-GOV-011 and REQ-DOC-005;
-- `../governance/g0-beslutsunderlag.md` v0.10: criteria 3, 16 and 18, PU-13, §6, §7 and §8;
-- `../governance/roller-och-dataflöden.md` v0.9: §3.3 pt 12, §3.6 and §6.1;
-- `../governance/frågor-till-juridisk-bedömning.md` v0.8: §5;
+- `../governance/g0-beslutsunderlag.md` v0.11: criteria 3, 16 and 18, PU-13, §6, §7 and §8;
+- `../governance/roller-och-dataflöden.md` v0.10: §3.3 pt 12, §3.6 and §6.1;
+- `../governance/frågor-till-juridisk-bedömning.md` v0.9: §5;
 - `../verification/source-verification-checklist.md` v0.9.
 
 ---
@@ -442,3 +442,4 @@ An inquiry to the forskningshuvudman or the controller is answered by them. The 
 | 2026-12-11 | 0.5 | Binds-to only, after the design simplification cuts were applied (owner direction 2026-12-11, decisions 1–4, "Approve all 77"): register v0.4, plan v0.12, RDRs v0.12, playbook v0.10, matrix v0.13, G0 pack v0.8, roles memo v0.8, JF list v0.7, checklist v0.8. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction "method v0.3 and v0.4") covers this version |
 | 2026-12-11 | 0.6 | Binds-to only, after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)): register v0.5, plan v0.13, RDRs v0.13, playbook v0.11, matrix v0.14, G0 pack v0.9, roles memo v0.9, JF list v0.8, checklist v0.9 (after the PDL wording check of 2026-12-11). No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction "method v0.3 and v0.4") covers this version |
 | 2026-12-12 | 0.7 | Binds-to only, after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)): register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10; playbook v0.11, roles memo v0.9, JF list v0.8 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction "method v0.3 and v0.4") covers this version |
+| 2026-12-12 | 0.8 | Binds-to only, after the owner direction of 2026-12-12 was applied (owner direction 2026-12-12, Afa terms and development funding): register v0.7, plan v0.15, RDRs v0.15, G0 pack v0.11, roles memo v0.10, JF list v0.9; playbook v0.11, matrix v0.15 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction "method v0.3 and v0.4") covers this version |

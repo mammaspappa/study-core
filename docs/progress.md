@@ -2,7 +2,7 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.14 (draft)
+- **Plan:** `implementation-plan.md` v0.15 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
@@ -158,6 +158,28 @@ Matrix rules 2 and 3 (REQ status is derived, OD-1; owner direction 2026-12-11, d
 - **2026-12-11** — A short summary of the study system for nontechnical researchers was written: `system-description/summary-for-researchers.md`, also kept as a shared doc. It describes the product only and makes no therapeutic claim. Against the plan and the intended-purpose statement, it was checked for accuracy, plain language and claims, and the corrections were applied. It states the age range as 16–25, which rests on the PI confirming 16–17-year-olds at G0 (Q-09).
 
 ## Issues / decisions
+
+- 2026-12-12 — **Owner direction: Afa's terms and development funding.** The owner's words: "Record both, and also remove anything dealing with funding development of the system." When asked how far, the owner added: "My point is that the cost of development should never hinder the development of the system. The funding is not a concern of this project." Scope chosen: "Development only", so operating costs stay.
+  - **Afa's terms.** The filed documents show the following:
+    - The Afa agreement (SRC-APP-28) binds Region Stockholm, as medelsförvaltare, to Afa's general terms and says nothing about a system.
+    - The terms (SRC-APP-29) require the projektresultat to be published openly (§14) and need Afa's exemption to protect it (§15). They do not mention software.
+    - The application bases the intervention on "en redan existerande infrastruktur" (p. 8).
+
+    The plan now reads Afa's openness and IP terms as binding the project's results (the intervention and method material, publications and the other projektresultat), not the study system's code. The licence question (Q-21) is about Klara Psykiatri's right to maintain the system after the project and KI's access to the source. Whether Afa reads its terms the same way is for the PI, through the departures-table row "Post-project scope narrowed to code" (Q-25). Changed: plan Q-21, RDR-22 pt 5, G0 pack ÄG-01 and §7 Q-21, and JF-13 e.
+  - **Development funding.** No plan text deals with funding the system's development any more. The changes:
+    - Q-22, ÄG-02, GB-16, P-12 and the roles memo §6.1 keep the owner's capacity (a schedule question) but drop "who funds it".
+    - The departures row becomes "Unbudgeted operating IT costs": hosting, the external pen test and the monthly security re-tests.
+    - Plan §5 says "Operating IT costs".
+    - Letter E.3 and the K-20 descriptor drop "utveckling".
+
+    Operating costs (pen test, security re-tests, hosting, Klara as operator, PDF/A tooling and web capture) stay with their defaults. No new text about development funding was added.
+  - **Versions.**
+    - Plan 0.15, RDRs 0.15, G0 pack 0.11, roles memo 0.10, JF list 0.9 and letters 0.7.
+    - Method 0.8 and register 0.7 change their Binds-to only, so the owner's adoption of the method at v0.4 still covers its wording.
+  - **Checks.** Guards: 135 tests, typecheck clean. No field filled in; `docs/gates.json`, `rdr-01-status.json`, CLAUDE.md and the IPS unchanged. Run records: `evidence/2026-12-12-afa-terms-and-development-funding/`.
+  - **Left as they are.**
+    - The checklist row "M SRC-GUIDE-31; P Q-21" ends "the licence is checked against the grant terms, Q-21"; it goes to the citation check.
+    - The method quotes the owner's direction of 2026-12-10 ("a small project with a limited budget"). That concerns the cost of regulatory debate, not development funding, and the method's wording is adopted.
 
 - 2026-12-12 — **Owner direction: decisions (i) and (j).** The owner's words: "I and j as recommend". Applied as the recommended defaults of the two questions in the entry of 2026-12-11 below:
   - **(i) Keys for `studyctl seed`.** In dev, CI and staging only, `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock. It never receives a production key, and the production `studyctl` secret set holds no seed key, proven by the compose/env test of REQ-SEC-007. The exception is written below the plan §7.2 key-custody table and in the `studyctl` row, REQ-SEC-007 and RDR-21 pt 7. WP02-T10 has the key-custody ADR record it, and WP05-T14 carries the test.

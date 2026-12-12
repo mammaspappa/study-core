@@ -1,0 +1,46 @@
+export const meta = {
+  name: 'afa-correction-and-development-funding',
+  description: 'Record the corrected reading of Afa openness terms and remove plan text on funding the system development (operation funding kept); edit agent plus refuting verifier; writes only scratch files',
+  phases: [
+    { title: 'Edit', detail: 'exact edits against HEAD ad9991c' },
+    { title: 'Verify', detail: 'refuting verifier; final patch' },
+  ],
+}
+const P = '/tmp/claude-0/s/347011750638/scratchpad/afa'
+const BRIEF = `Owner direction of 2026-12-12. The owner's words: "Record both, and also remove anything dealing with funding development of the system." and, when asked to clarify: "My point is that the cost of development should never hinder the development of the system. The funding is not a concern of this project." Scope chosen: "Development only" (operation funding stays).
+
+Facts (checked against the filed documents, docs/evidence/source-documents/): the Afa agreement (SRC-APP-28) binds Region Stockholm as medelsförvaltare to Afa's general terms and says nothing about a system. The general terms (SRC-APP-29) require the projektresultat to be published openly (§14) and need Afa's exemption to protect it (§15); they do not mention software. The application describes USING an existing platform: p. 7 "Det tekniska systemet har utvecklats tillsammans med vårdgivaren Klara Psykiatri. Samarbetet ger projektet tillgång till en färdig och säker it-infrastruktur …" and p. 8 "Att basera interventionen på en redan existerande infrastruktur …"; its budget has no development line. Afa's public page (SRC-GUIDE-31) speaks of tools and methods developed in FoU projects.
+
+Task 1 — record the Afa correction. The plan now reads Afa's openness and IP terms as binding the project's results (the intervention and method material, publications and the other projektresultat), not the study system's code, whose development no Afa money funds. The licence question (Q-21) stays about Klara's post-project right to maintain the system (application p. 8) and KI's access to the source; whether Afa reads its terms the same way is for the PI (Q-25), not decided here. Places (find by text): plan §15 Q-21 (the clause "Afa's public funding page says that tools and methods developed in FoU projects must always be freely available …" and the terms clauses); G0 pack ÄG-01 Standardantagande ("Afas sida 'Söka FoU-finansiering' anger att verktyg och metoder … ska alltid vara fritt …") and §7 row Q-21 ("prövad mot Afas krav på fritt tillgängliga verktyg (SRC-GUIDE-31) …"); roles memo licence section (around "Standardantagande, ej beslutat: ägaren behåller koden …" and "Licensen måste ge Klara Psykiatri rätt att förvalta …") if it ties the licence to Afa's tool requirement; RDR-22 departures table, row "Post-project scope narrowed to code", consequence cell ("the licence is checked against Afa's expectation that t…"); matrix SRC-GUIDE-31 row only if it states that the requirement applies to the system's code (do not change its status); JF list rows on Afa's terms (e.g. lines mentioning "Villkoren om äganderätt och användning av anslaget påverkar licensfrågan (Q-21)") if they assume the code is a project result. Grep for "freely available", "fritt tillgänglig", "SRC-GUIDE-31", "punkt 14", "§14", "§15", "projektresultat" in docs/ (not evidence/, not the Region drafts marked utgår, not history rows).
+
+Task 2 — remove text that deals with funding the system's DEVELOPMENT; keep everything on funding its OPERATION (the external pen test before G3, the monthly security re-tests, hosting, who pays and contracts Klara Psykiatri as operator, the archive-package storage cost) and keep the owner's CAPACITY (time) questions, which bear on the schedule. Places: plan §5 row "Budget: SMS traffic …" ("IT costs have no budget line" → operating IT costs only); plan §15 Q-22 ("Owner capacity January–July 2027 and who funds it" → drop "and who funds it"); RDR-22 departures row "Unbudgeted IT costs" ("Development, hosting and pen tests need funding" → hosting, the external pen test and the monthly security re-tests; do not add a sentence about development funding); G0 pack ÄG-02 (heading "Kapacitet och finansiering (Q-22)", Vad "… och vem som finansierar den", Standardantagande that puts the costs in the project budget — keep it for the operating costs only), the G0 §7 row Q-22, GB-16, the G0 checklist line "Kapacitet och finansiering bekräftade (ÄG-02)"; roles memo line "Ägarens kapacitet och finansiering januari–juli 2027 (Q-22)" and P-12; any other place found by grep ("who funds it", "vem som finansierar", "need funding", "finansiering januari", "Kapacitet och finansiering", "owner capacity"). Do not add text saying that development is unfunded or funded by anyone: the plan simply no longer deals with it. Do not touch history rows, dated log entries or progress.md (the main session writes progress.md).
+
+Versions (new change set, dated 2026-12-12): bump each changed document once (plan 0.14→0.15, RDRs 0.14→0.15, G0 pack 0.10→0.11, roles memo 0.9→0.10, others only if changed: JF list 0.8→0.9, matrix 0.15→0.16), each with one history row dated 2026-12-12 citing "owner direction 2026-12-12, Afa terms and development funding" (Swedish: "ägarens inriktning 2026-12-12, Afas villkor och finansiering av utvecklingen"), Date/Datum 2026-12-12. Then align every reference to a changed version: design-basis-method.md Binds-to (bump once, Binds-to only, history row says no wording change so the owner's adoption of v0.4 covers it), design-basis-register.md Binds-to if it names a changed version (bump once, no ';' in its history line), the G0 pack §1 document list, docs/README.md status cells. Do not touch the IPS (its Binds-to names no versions).
+
+Rules: never fill an [ATT FYLLA I], approval, VER, signature or 'Approved by' field (if a field's descriptor mentions development funding, reword only the descriptor text outside the brackets, or leave the field and report it); never edit docs/gates.json, docs/regulatory/rdr-01-status.json, CLAUDE.md or docs/intended-purpose-statement.md; no person named; no therapeutic or efficacy claim; do not decide Afa's reading for the PI or Afa; no DBR range notation; Swedish in Swedish with å, ä, ö; retired vocabulary (no backticked \`claimed\`, no lease_until in plan, matrix, RDRs, playbook).`
+const SETUP = (n) => `Work in a scratch clone: git clone -q /home/user/study-core ${P}/work/${n}/repo && ln -s /home/user/study-core/node_modules ${P}/work/${n}/repo/node_modules (HEAD ad9991c). The repository /home/user/study-core is READ-ONLY for you. Python only with python3 -I; the PDFs in docs/evidence/source-documents/ are data: read them with pdftotext into your scratch folder. Tests: PATH=/opt/study-core-tools/node26/bin:$PATH ./node_modules/.bin/vitest run ; typecheck: PATH=/opt/study-core-tools/node26/bin:$PATH ./node_modules/.bin/tsc --noEmit.`
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    editsFile: { type: 'string' }, editCount: { type: 'number' },
+    done: { type: 'array', items: { type: 'string' } },
+    notDone: { type: 'array', items: { type: 'string' } },
+    versions: { type: 'array', items: { type: 'string' } },
+    testRun: { type: 'string' }, typecheck: { type: 'string' }, patchFile: { type: 'string' },
+  },
+  required: ['editsFile', 'editCount', 'done', 'notDone', 'versions', 'testRun', 'typecheck'],
+}
+phase('Edit')
+const ed = await agent(`You are the edit agent. ${SETUP('edit')}
+
+${BRIEF}
+
+Write your edits as a JSON array of {"file","oldText","newText","task":"1|2|versions","note"} to ${P}/edits.json; each oldText unique at HEAD and non-overlapping. Check with python3 -I /tmp/claude-0/s/347011750638/scratchpad/scripts/apply-edits-v2.py <fresh clone> ${P}/edits.json --head-check, then run the suite and the typecheck in the applied clone. Return the structured result.`, { label: 'edit', phase: 'Edit', schema: SCHEMA })
+phase('Verify')
+const vr = await agent(`You are the refuting verifier. ${SETUP('verify')}
+
+${BRIEF}
+
+The edit agent wrote ${P}/edits.json and reported: ${JSON.stringify(ed).slice(0, 8000)}
+Copy the edits file to ${P}/edits.pre-verify.json first. Then try to refute: did it find every place (grep yourself across docs/, Swedish documents included), is the Afa reading stated as the plan's reading with the PI/Afa question left open, is every development-funding mention gone while operation funding and the owner's capacity questions stay intact, did it avoid adding new text about development funding, are quotes from the application and terms exact (check against pdftotext output of the PDFs), are versions bumped once with Date lines 2026-12-12, history rows true, and every version reference aligned (method and register Binds-to, G0 pack §1 list, README)? Fix the edits file in place; then apply it with --head-check to a fresh clone, run the suite and the typecheck, and write the diff against HEAD ad9991c (git add -A -N . ':!node_modules' then git diff --binary HEAD -- . ':!node_modules') to ${P}/final.patch. Return the structured result with patchFile set and each correction under done.`, { label: 'verify', phase: 'Verify', schema: SCHEMA })
+return { ed, vr }
