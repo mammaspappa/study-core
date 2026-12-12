@@ -1,0 +1,144 @@
+{
+  "summary": "Apply owner decisions (i) seed-key exception and (j) M1 slice dating, with version bumps, history rows and Binds-to alignment; edit agent plus refuting verifier; writes only scratch files",
+  "agentCount": 2,
+  "logs": [],
+  "result": {
+    "ed": {
+      "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json",
+      "editCount": 37,
+      "patchFile": "/tmp/claude-0/s/347011750638/scratchpad/ij/ij.patch",
+      "done": [
+        "(i) Plan §7.2: the paragraph after the key-custody table (\"Each service receives only its own column (§7.6)\") now carries a written exception for dev, CI and staging only. `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock (WP05-T14). It never receives a production key, and the production `studyctl` secret set holds no seed key (owner direction 2026-12-12, decision (i)).",
+        "(i) Plan §7.2 `studyctl` row, Holds-secrets cell: adds 'never a production key' and cites the exception and decision (i).",
+        "(i) Plan WP02-T10: one sentence appended after the 'Alternatively …' sentence, so that 'Alternatively' still refers to the list of flows. It says the key-custody ADR also records the dev/CI/staging exception.",
+        "(i) Plan WP05-T14: adds the key rule and a test. The compose/env test of REQ-SEC-007 in `tests/ops/env-parity.test.ts` (the matrix Verification target, unchanged) proves that the production `studyctl` secret set holds no seed key, that is no key outside the `studyctl` column of the §7.2 table.",
+        "(i) Plan WP05 Traces: 'Contributes to' now also lists REQ-SEC-007, because WP05-T14 now carries a test for it. Its primary WP stays WP02. This traceability change was not in the brief.",
+        "(i) Matrix REQ-SEC-007: only the Requirement cell changed. It adds the dev/CI/staging exception and says production keys are never given to `studyctl seed`. The Verification and Status cells are untouched.",
+        "(i) The grep step found one more place: RDR-21 pt 7 says 'Each service receives only its own secret set.', which would be false for staging without the exception. The exception was added there and the RDRs were bumped.",
+        "(j) Plan WP08-T01 to T06 headings now read '(M1 slice, 2027-03-24)'; T01 reads '**T01 (pilot; M1 slice, 2027-03-24).**'. The WP09-T01 materialiser heading is marked as an M1 slice too, for clarity.",
+        "(j) Plan §11 'M1 slices (dated 2027-03-24)' paragraph: lists WP08-T01 to T06 and WP09-T01. The short-staging-DST-run sentence now says these functions are M1 slices on 2027-03-24 (owner direction 2026-12-12, decision (j)).",
+        "(j) Plan §11 table, WP08 row: 'pilot part 2027-03-31 (T01–T06 as M1 slices by 2027-03-24); RCT page 2027-11-15'.",
+        "(j) Checked the G0 pack ÄG-06, the §2 date table, the §5 kill-criteria row and the ADR kill-criteria row. None states slice dates, so none was changed (the ADR says only 'dated M1 slices in plan §11').",
+        "Versions: plan 0.13→0.14, matrix 0.14→0.15 (its 'Status of this draft' line also gained the change set), RDRs 0.13→0.14. Each has one history row dated 2026-12-12 citing 'owner direction 2026-12-12, decisions (i) and (j)' and its Date set to 2026-12-12.",
+        "Versions: method 0.6→0.7, Binds-to only (register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10). Its history row says there is no wording change, so the owner's adoption of v0.4 covers it.",
+        "Versions: register 0.5→0.6, Binds-to only (method v0.7, matrix v0.15). Its history row has no ';'.",
+        "Versions: G0 pack 0.9→0.10. §1 document list now names method v0.7 and register v0.6, and PU-13 says 'Registret v0.6'. Its Swedish history row cites 'ägarens inriktning 2026-12-12, beslut (i) och (j)'.",
+        "Versions: docs/README.md status cells updated for plan v0.14, matrix v0.15, RDRs v0.14, method v0.7 (v0.5, v0.6 and v0.7 change only its Binds-to list) and register v0.6.",
+        "Edits were checked with apply-edits-v2.py --head-check on a fresh clone at 1e6465c: all 37 applied to 7 files. The applied clone is /tmp/claude-0/s/347011750638/scratchpad/ij/work/check/repo."
+      ],
+      "notDone": [
+        "progress.md was not written (left to the main session). Its question (j) text still says the WP08 pilot part is dated 2027-03-31.",
+        "Not touched, as instructed: IPS, CLAUDE.md, docs/gates.json, docs/regulatory/rdr-01-status.json. No [ATT FYLLA I], approval, VER, signature or 'Approved by' field was filled.",
+        "Source-verification checklist not bumped. Its §3 column header still reads 'Status (matrix v0.14)'. No source status changed in matrix v0.15, and earlier matrix bumps (v0.7–v0.10) also left that header alone. The method's Binds-to therefore still names checklist v0.9.",
+        "Plan §7.6 'Secrets' bullet and WP02-T09 not changed. They tie only the compose services (web-participant, web-staff, worker, migrate) to their columns and say '`studyctl` secrets per command', which stays true in staging.",
+        "Roles memo F1a ('Endast worker har 46elks-nycklarna') not changed. It describes the production data flow, and a backdated seed is not expected to call the 46elks dispatch path. If seeds ever dispatch through 46elks on staging, this line would need the exception too.",
+        "G0 pack heading '## 1. Läget 2026-12-11' left as is. Only the Datum line was set to 2026-12-12, as instructed.",
+        "No other Swedish document (G0 pack, roles memo, JF list, system description, summary) states that each service gets only its own keys, so none needed the exception."
+      ],
+      "versions": [
+        "docs/implementation-plan.md 0.13 -> 0.14 (Date 2026-12-12)",
+        "docs/traceability-matrix.md 0.14 -> 0.15 (Date 2026-12-12)",
+        "docs/regulatory-decision-records.md 0.13 -> 0.14 (Date 2026-12-12; RDR-21 pt 7)",
+        "docs/regulatory/design-basis-method.md 0.6 -> 0.7 (Date 2026-12-12; Binds-to only)",
+        "docs/regulatory/design-basis-register.md 0.5 -> 0.6 (Date 2026-12-12; Binds-to only)",
+        "docs/governance/g0-beslutsunderlag.md 0.9 -> 0.10 (Datum 2026-12-12; §1 list and PU-13 versions)",
+        "docs/README.md status cells aligned (no version of its own)"
+      ],
+      "testRun": "vitest run in the applied clone (/tmp/claude-0/s/347011750638/scratchpad/ij/work/check/repo): 9 test files passed, 135 tests passed (the baseline at HEAD was also 135 of 135).",
+      "typecheck": "tsc --noEmit in the applied clone: exit 0, no errors."
+    },
+    "vr": {
+      "editsFile": "/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json",
+      "editCount": 38,
+      "patchFile": "/tmp/claude-0/s/347011750638/scratchpad/ij/final.patch",
+      "done": [
+        "Copied the edits file before verifying, to /tmp/claude-0/s/347011750638/scratchpad/ij/edits.pre-verify.json (37 edits).",
+        "Correction (G0 pack): added one edit that changes the §1 heading '## 1. Läget 2026-12-11' to '## 1. Läget 2026-12-12'. That heading has always followed the Datum line: e02c3c1 moved both from 2026-12-10 to 2026-12-11. §1 now lists method v0.7 and register v0.6, both dated 2026-12-12, so a §1 headed 2026-12-11 would contradict itself. Every other §1 statement is still true on 2026-12-12.",
+        "Correction (G0 pack): rewrote the start of the v0.10 history row. It now reads 'Ägarens inriktning 2026-12-12, beslut (i) och (j). §1: rubrikens datum (Läget 2026-12-12) och, i listan över G0-utkast, versionerna av metoden (v0.7) och registret (v0.6); PU-13: registrets version (v0.6).' The old row said '§1 och PU-13: versionerna av metoden … och registret', but PU-13 names only the register, and the row did not record the heading date. The rest of the row is unchanged and true: (j) changes only the plan; ÄG-06, the §2 date table and the §5 kill-criteria table state no slice dates; (i) changes nothing in the G0 pack.",
+        "Verified (i) is complete. The written exception is in all of these places: plan §7.2 below the key-custody table; the studyctl Holds-secrets cell, which says 'never a production key' and cites decision (i); WP02-T10, which records it in the ADR; WP05-T14, which states the key rule and adds the REQ-SEC-007 compose/env test in tests/ops/env-parity.test.ts (this matches the unchanged Verification cell 'T:tests/ops/env-parity.test.ts'); the REQ-SEC-007 Requirement cell only, with Verification and Status unchanged; and RDR-21 pt 7.",
+        "Verified the RDR-21 pt 7 edit is in scope. 'Each service receives only its own secret set' says the same as the plan and REQ-SEC-007 statements, and it would be false for staging without the exception.",
+        "Grep for (i) across docs/, the Swedish documents included: no other statement that each service gets only its own keys exists in the roles memo, JF list, G0 pack, system description, summary, playbook, ADR, CHG records or letters (the IPS has none either and was not touched). Plan §7.6 Secrets and WP02-T09 tie only the compose services (web-participant, web-staff, worker, migrate; WP05-T01 has no studyctl service) to their columns, and both say 'studyctl secrets per command'. Both stay true in staging.",
+        "Kept the WP05 Traces 'Contributes to: … ; REQ-SEC-007' addition. WP05-T14 now carries a REQ-SEC-007 test, so the trace is true. The plan↔matrix rule in tests/lib/trace.ts allows any existing REQ under Contributes to, and the primary WP stays WP02.",
+        "Verified (j) is complete and faithful. WP08-T01 reads '**T01 (pilot; M1 slice, 2027-03-24).**'. T02–T06 and WP09-T01 read '**Tnn (M1 slice, 2027-03-24).**', the same form as the existing WP11-T01/T03, WP12-T01 and WP15-T00 headings. The §11 'M1 slices (dated 2027-03-24)' paragraph lists WP08-T01 to T06 and WP09-T01, and its DST-run sentence now says they are M1 slices on 2027-03-24. The §11 WP08 row reads 'pilot part 2027-03-31 (T01–T06 as M1 slices by 2027-03-24); RCT page 2027-11-15'. The WP09 row was already 2027-03-24. The ADR kill-criteria row ('dated M1 slices in plan §11') and the G0 pack's ÄG-06, §2 date table and §5 table state no slice dates, so leaving them unchanged is correct. No other document dates the WP08 pilot part or lists the M1 slices.",
+        "Verified the versions. Plan 0.14, matrix 0.15, RDRs 0.14, method 0.7 (Binds-to only), register 0.6 (Binds-to only; no ';' in its history row) and G0 pack 0.10 were each bumped once, with one history row dated 2026-12-12 and the Date/Datum line set to 2026-12-12. Method Binds-to: register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10. Register Binds-to: method v0.7, matrix v0.15. G0 pack §1 list and PU-13: method v0.7, register v0.6. docs/README.md cells: plan v0.14, matrix v0.15, RDRs v0.14, method v0.7, register v0.6. No other file outside docs/evidence and progress.md names a changed version.",
+        "Checked the rules on the added lines: no [ATT FYLLA I], approval, VER, signature or 'Approved by' field is filled; no person is named; there is no therapeutic or efficacy claim; there is no DBR range notation; there is no backticked `claimed` and no lease_until; the Swedish text uses å, ä and ö. IPS, CLAUDE.md, docs/gates.json and docs/regulatory/rdr-01-status.json are untouched.",
+        "Applied the final edits file with --head-check to a fresh clone at 1e6465c: 38 edits in 7 files. Wrote the diff against HEAD to /tmp/claude-0/s/347011750638/scratchpad/ij/final.patch and confirmed that git apply --check accepts it at 1e6465c."
+      ],
+      "notDone": [
+        "progress.md was not written; the main session writes it. Its line 5 still says plan v0.13, and its question (j) text still says the WP08 pilot part is dated 2027-03-31.",
+        "Source-verification checklist: its §3 header still reads 'Status (matrix v0.14)'. Left as is because no source status changed in matrix v0.15, and an earlier header update always came with a content change to the checklist. Changing it would mean a checklist bump to v0.10 and another method Binds-to change.",
+        "Not changed, as out of scope: three per-key statements. Plan §7.6 Tokens says 'token-derivation key (worker only)'; roles memo F1a says 'Endast worker har 46elks-nycklarna'; the roles memo diagram says 'enda processen med 46elks-nycklar'. None of them says that each service gets only its own keys, and the roles memo describes production flows of personal data. If `studyctl seed` on staging ever calls worker functions that need the token key or the 46elks credentials, these three lines will need the same exception.",
+        "Pre-existing and not touched: WP04-T01 is listed among the M1 slices, but its heading carries no '(M1 slice, 2027-03-24)' annotation."
+      ],
+      "versions": [
+        "docs/implementation-plan.md 0.13 -> 0.14 (Date 2026-12-12)",
+        "docs/traceability-matrix.md 0.14 -> 0.15 (Date 2026-12-12)",
+        "docs/regulatory-decision-records.md 0.13 -> 0.14 (Date 2026-12-12; RDR-21 pt 7)",
+        "docs/regulatory/design-basis-method.md 0.6 -> 0.7 (Date 2026-12-12; Binds-to only)",
+        "docs/regulatory/design-basis-register.md 0.5 -> 0.6 (Date 2026-12-12; Binds-to only)",
+        "docs/governance/g0-beslutsunderlag.md 0.9 -> 0.10 (Datum 2026-12-12; §1 heading 'Läget 2026-12-12', §1 list and PU-13 versions)",
+        "docs/README.md status cells aligned (no version of its own)"
+      ],
+      "testRun": "vitest run in a fresh clone with the final edits applied (/tmp/claude-0/s/347011750638/scratchpad/ij/work/final/repo): 9 test files and 135 of 135 tests passed, the same as the baseline at HEAD.",
+      "typecheck": "tsc --noEmit in the same clone: exit 0, no errors."
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Edit"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "edit",
+      "phaseIndex": 1,
+      "phaseTitle": "Edit",
+      "agentId": "a1fa4edba1eb4954c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797051637722,
+      "queuedAt": 1797051637715,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json",
+      "promptPreview": "You are the edit agent. Work in a scratch clone: git clone -q /home/user/study-core /tmp/claude-0/s/347011750638/scratchpad/ij/work/edit/repo && ln -s /home/user/study-core/node_modules /tmp/claude-0/s/347011750638/scratchpad/ij/work/edit/repo/node_modules (HEAD 1e6465c). The repository /home/user/study-core is READ-ONLY for you. Python only with python3 -I. Tests: PATH=/opt/study-core-tools/node2…",
+      "promptFramed": true,
+      "lastProgressAt": 1797052144847,
+      "tokens": 251954,
+      "toolCalls": 71,
+      "durationMs": 507125,
+      "resultPreview": "{\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json\",\"editCount\":37,\"patchFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ij/ij.patch\",\"done\":[\"(i) Plan §7.2: the paragraph after the key-custody table (\\\"Each service receives only its own column (§7.6)\\\") now carries a written exception for dev, CI and staging only. `studyctl seed` receives the dev, CI or staging keys of each servic…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "verify",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a3e1f7e6495c0d6d2",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797052144861,
+      "queuedAt": 1797052144858,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json",
+      "promptPreview": "You are the refuting verifier. Work in a scratch clone: git clone -q /home/user/study-core /tmp/claude-0/s/347011750638/scratchpad/ij/work/verify/repo && ln -s /home/user/study-core/node_modules /tmp/claude-0/s/347011750638/scratchpad/ij/work/verify/repo/node_modules (HEAD 1e6465c). The repository /home/user/study-core is READ-ONLY for you. Python only with python3 -I. Tests: PATH=/opt/study-core-…",
+      "promptFramed": true,
+      "lastProgressAt": 1797052503430,
+      "tokens": 233722,
+      "toolCalls": 55,
+      "durationMs": 358569,
+      "resultPreview": "{\"editsFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ij/edits.json\",\"editCount\":38,\"patchFile\":\"/tmp/claude-0/s/347011750638/scratchpad/ij/final.patch\",\"done\":[\"Copied the edits file before verifying, to /tmp/claude-0/s/347011750638/scratchpad/ij/edits.pre-verify.json (37 edits).\",\"Correction (G0 pack): added one edit that changes the §1 heading '## 1. Läget 2026-12-11' to '## 1. Läget 2026-12-12…"
+    }
+  ],
+  "totalTokens": 485676,
+  "totalToolCalls": 126
+}

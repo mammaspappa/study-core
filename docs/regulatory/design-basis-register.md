@@ -1,8 +1,8 @@
 # Design basis register — Afa Dnr 20260248 study system
 
-**Version:** 0.5 (DRAFT: 27 entries, all proposed)
-**Date:** 2026-12-11
-**Binds to:** `design-basis-method.md` v0.6; `../traceability-matrix.md` v0.14 (REQ-DOC-010); `../progress.md` (owner directions)
+**Version:** 0.6 (DRAFT: 27 entries, all proposed)
+**Date:** 2026-12-12
+**Binds to:** `design-basis-method.md` v0.7; `../traceability-matrix.md` v0.15 (REQ-DOC-010); `../progress.md` (owner directions)
 
 ---
 
@@ -802,3 +802,4 @@ Copy the block below for a new entry. It sits in a code fence, which the guard i
 | 2026-12-11 | 0.3 | KI re-base review: Binds-to corrected (method v0.4, matrix v0.12); no content change, still no entry. |
 | 2026-12-11 | 0.4 | Design simplification cuts applied (owner direction 2026-12-11, decisions 1–4, "Approve all 77"). 27 entries drafted from the analysis are filed as proposed, with their index rows, for cuts 3, 8 (the consent-record renderer only), 9, 10, 14, 15, 17, 20, 26, 28, 29, 35, 46 (DBR-017, which reverses the cut), 54, 55, 62, 65, 68 and 75. None is adopted: each needs an "Adopts:" clause in an owner direction. Cut 5: the template's Revisit if names only an active or conditional W- row. Draft entries C2 (cut 7) and A19 (cut 60) are not filed and have no number, because their cuts are held for the archive check in `../changes/CHG-0001.md`. Binds-to updated (method v0.5, matrix v0.13). No adoption, confirmation or delivery field filled in. |
 | 2026-12-11 | 0.5 | Binds-to updated (method v0.6, matrix v0.14) after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |
+| 2026-12-12 | 0.6 | Binds-to updated (method v0.7, matrix v0.15) after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |

@@ -2,7 +2,7 @@
 
 **Living status doc.** If a session ends, read this file first to resume.
 
-- **Plan:** `implementation-plan.md` v0.13 (draft)
+- **Plan:** `implementation-plan.md` v0.14 (draft)
 - **Branch for planning work only:** `claude/kind-newton-x64czl`; WP branches start from `main` after WP00-T02b. (Earlier planning history is on the same branch in `mammaspappa/egenvard`.)
 - **Scope rule:** commit and push planning documents as they are produced, so that a lost container loses nothing.
 
@@ -159,6 +159,19 @@ Matrix rules 2 and 3 (REQ status is derived, OD-1; owner direction 2026-12-11, d
 
 ## Issues / decisions
 
+- 2026-12-12 — **Owner direction: decisions (i) and (j).** The owner's words: "I and j as recommend". Applied as the recommended defaults of the two questions in the entry of 2026-12-11 below:
+  - **(i) Keys for `studyctl seed`.** In dev, CI and staging only, `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock. It never receives a production key, and the production `studyctl` secret set holds no seed key, proven by the compose/env test of REQ-SEC-007. The exception is written below the plan §7.2 key-custody table and in the `studyctl` row, REQ-SEC-007 and RDR-21 pt 7. WP02-T10 has the key-custody ADR record it, and WP05-T14 carries the test.
+  - **(j) M1 schedule.** WP08-T01 to T06 (prospect, call record, consent link, consent page, age at consent, eligibility) and WP09-T01 (plan activation) are M1 slices dated 2027-03-24, so the short real-time staging run across 2027-03-28 has seeded participants with active plans. They are named in the §11 M1-slices paragraph, the task headings and the WP08 row of the §11 table. The G0 pack and the ADR state no slice dates and are unchanged.
+  - **Versions.**
+    - Plan 0.14, matrix 0.15 (Requirement cell only) and RDRs 0.14.
+    - Method 0.7 and register 0.6 change their Binds-to only, so the owner's adoption of the method at v0.4 still covers its wording.
+    - G0 pack 0.10 updates its §1 list and PU-13, and README status cells are updated.
+  - **Checks.** Guards: 135 tests, typecheck clean. The IPS, CLAUDE.md, `docs/gates.json` and `rdr-01-status.json` are unchanged, and no field was filled in. Run records: `evidence/2026-12-12-owner-decisions-i-j/`.
+  - **Left as they are.**
+    - The checklist §3 header still says "Status (matrix v0.14)": matrix v0.15 changes no source status.
+    - WP04-T01's heading has no M1-slice tag, although the M1-slices paragraph lists it; this was already so before.
+    - Three per-key statements (token-derivation key "worker only"; roles memo F1a and its diagram on the 46elks keys) describe production flows and stay true.
+
 - 2026-12-11 — **Owner direction: decisions (a)–(h), the journal conduit and the PDL wording.**
   - **Decisions (a)–(h).** The owner chose one option for each of the eight questions in the entry "Design cuts applied" (below), in a decision dialog:
 
@@ -184,7 +197,7 @@ Matrix rules 2 and 3 (REQ status is derived, OD-1; owner direction 2026-12-11, d
     - (h) The crisis block is its own versioned content item. Each activation is an append-only row, and every `sched.token_open` row stores the version rendered (REQ-INT-012; RDR-18 pt 11 row 3, so no new information type).
   - **Journal conduit.** The owner asked whether a conduit between the study system and the clinicians' journal system would spare clinicians from switching between two systems. Answer: keep the study system journal-free, and if JF-01 finds journal duty, plan either a link with no data transfer (journaling rare) or a one-way copy triggered by one deliberate click of the named clinician (routine feedback is care). Never a two-way sync. The owner's words: "yes, draft those three additions" and "good, apply them with a–h and commit". Added: JF-01 i) and its "Varför" bullet, a paragraph in RDR-11 "Revisit when", plan §15 Q-08 (question and default) and G0 pack FH-05 and §7 Q-08. Nothing is decided or built. A built conduit needs an IPS §3 row and the T19 steps, a roles-memo data flow and a DPIA line, and the copy also needs the legal basis JF-01 i asks for. If it is ever chosen, REQ-STU-004 ("no … integration APIs") and the roles memo §8.3 bullet "Ingen journalmodul och ingen journalintegration" change with it.
   - **PDL wording check.** The owner's words: "You wrote above that under PDL 'a journal belongs to a care provider' can you double check" and "fix the wording in the plan texts too". The check (two independent checkers and a refuting verifier, against the PDL, HSL, OSL and prop. 2007/08:126 texts on file) found the following. The duty to keep a journal rests on the treating professional (PDL 3 kap. 3, 4 and 10 §§). The vårdgivare is controller and carries the organisational duties (2 kap. 6 §; HSLF-FS 2016:40). Each journalhandling stays tied to the vårdgivare in whose activity the care is given (prop. s. 78, 106). A state authority such as KI is a vårdgivare for care it is responsible for (1 kap. 3 §; prop. s. 50, 224). "KI is not a care provider" therefore holds only while nothing KI is responsible for in the study is care (JF-01). Retention is at least ten years after the last entry (3 kap. 17 §). Fixed: RDR-11, RDR-10 pt 5, RDR-05 pt 8, plan §3, §4 pt 4 and Q-08, JF-01 f, g, sources and §7, JF-03, JF-05, JF-23 f, roles memo §8.2, §8.3, F8 and §13, G0 pack FH-05 and §7 Q-08, system description §5, summary v0.3, matrix SRC-LAW-07 and SRC-LAW-21 (statuses unchanged), and checklist rows quoting the provisions. The IPS wording is listed under the pending IPS items below. In the same conversation the owner discussed building a journal into the study system and making the study system a module of journalsystem run by Klara. No decision was taken; the advice given was to keep separate systems, with Klara as operator of both if it runs the journal, connected by single sign-on and the conduit.
-  - **New questions for the owner** (none applied; recommended default given):
+  - **New questions for the owner.** Both were decided on 2026-12-12 as recommended; see the owner direction "decisions (i) and (j)" above. The questions are kept as asked:
     - **(i) Keys for `studyctl seed`.** It calls the production functions with the dev, CI or staging keys of the service that owns each function, while REQ-SEC-007 and the key-custody table give `studyctl` only its own column. Default: a written dev/CI/staging exception in the key-custody table; production keys never.
     - **(j) M1 schedule.** The short staging run across 2027-03-28 needs seeded participants with active plans before that date, so the consent, eligibility, enrolment and activation functions of the WP08 and WP09 pilot parts must be on staging by about 2027-03-27. The §11 table dates the WP08 pilot part 2027-03-31. Default: date those functions as an M1 slice on 2027-03-24.
   - **Notes left (low).**

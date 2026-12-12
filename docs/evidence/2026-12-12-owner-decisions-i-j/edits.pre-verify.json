@@ -1,0 +1,261 @@
+[
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Each service receives only its own column (§7.6).",
+  "newText": "Each service receives only its own column (§7.6), with one written exception for dev, CI and staging only: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock (WP05-T14). It never receives a production key, and the production `studyctl` secret set holds no seed key (owner direction 2026-12-12, decision (i)).",
+  "decision": "i",
+  "note": "Plan §7.2 paragraph after the key-custody table: the written dev/CI/staging exception; production keys never."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "`studyctl seed` uses the dev, CI or staging keys of the service whose function it calls |",
+  "newText": "`studyctl seed` uses the dev, CI or staging keys of the service whose function it calls, never a production key (the written exception below the key-custody table; owner direction 2026-12-12, decision (i)) |",
+  "decision": "i",
+  "note": "Plan §7.2 studyctl row, Holds-secrets cell: cites decision (i)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "with the residual risk recorded in RDR-21 pt 7 and the DPIA input.\n- [ ] **T11.**",
+  "newText": "with the residual risk recorded in RDR-21 pt 7 and the DPIA input. The ADR also records the written dev, CI and staging exception of §7.2: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls, and never a production key (owner direction 2026-12-12, decision (i)).\n- [ ] **T11.**",
+  "decision": "i",
+  "note": "WP02-T10 lists what the key-custody ADR decides and records; the exception is added at the end of the task."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "no marker or with no environment configuration; no clock-offset setting is read.",
+  "newText": "no marker or with no environment configuration; no clock-offset setting is read. Keys (owner direction 2026-12-12, decision (i)): in dev, CI and staging the command receives the dev, CI or staging keys of each service whose domain functions it calls (the written exception in §7.2), never a production key. The compose/env test of REQ-SEC-007 in `tests/ops/env-parity.test.ts` proves that the production `studyctl` secret set contains no seed key, that is no key outside the `studyctl` column of the §7.2 key-custody table.",
+  "decision": "i",
+  "note": "WP05-T14: the test that the production studyctl secret set holds no seed key (REQ-SEC-007's compose/env test, whose matrix Verification target is tests/ops/env-parity.test.ts)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "Contributes to: REQ-OPS-004, -007, -010, -014. RDR-21 must be approved.",
+  "newText": "Contributes to: REQ-OPS-004, -007, -010, -014; REQ-SEC-007. RDR-21 must be approved.",
+  "decision": "i",
+  "note": "WP05 Traces: WP05-T14 now carries a REQ-SEC-007 test, so WP05 contributes to REQ-SEC-007 (its primary WP stays WP02)."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| WP08 | Recruitment, information, consent, eligibility, enrolment | pilot part 2027-03-31; RCT page 2027-11-15 | G3 / G5 |",
+  "newText": "| WP08 | Recruitment, information, consent, eligibility, enrolment | pilot part 2027-03-31 (T01–T06 as M1 slices by 2027-03-24); RCT page 2027-11-15 | G3 / G5 |",
+  "decision": "j",
+  "note": "Plan §11 WP table, WP08 Target cell."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**M1 slices (dated 2027-03-24)** keep the golden path reachable by 2027-03-31: WP15-T00 core withdrawal; WP12-T01 review items with a minimal list view; WP11-T01 and T03 guarded insert, notice and read token; WP04-T01 placeholder screening/T0 instrument (marked `[PLATSHÅLLARE]`). The short staging run across the DST switch starts before 2027-03-28, on seeded participants whose plans are already active, so the functions the seeds call to get there (from the WP08 and WP09 pilot parts) must be on staging by then.",
+  "newText": "**M1 slices (dated 2027-03-24)** keep the golden path reachable by 2027-03-31: WP08-T01 to T06 staff-entered prospects, the call record (oral information and maturity assessment), consent invite, consent page, age at consent and eligibility; WP09-T01 materialiser (plan activation); WP15-T00 core withdrawal; WP12-T01 review items with a minimal list view; WP11-T01 and T03 guarded insert, notice and read token; WP04-T01 placeholder screening/T0 instrument (marked `[PLATSHÅLLARE]`). The short staging run across the DST switch starts before 2027-03-28, on seeded participants whose plans are already active, so the consent, eligibility, enrolment and activation functions the seeds call to get there (WP08-T01 to T06 and WP09-T01) are M1 slices on 2027-03-24 (owner direction 2026-12-12, decision (j)).",
+  "decision": "j",
+  "note": "Plan §11 M1-slices paragraph: the WP08 and WP09 slices added; the DST-run sentence now says they are M1 slices on 2027-03-24."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01 (pilot).** Staff-entered prospects",
+  "newText": "- [ ] **T01 (pilot; M1 slice, 2027-03-24).** Staff-entered prospects",
+  "decision": "j",
+  "note": "WP08-T01 pilot prospects: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T02.** Oral-information record",
+  "newText": "- [ ] **T02 (M1 slice, 2027-03-24).** Oral-information record",
+  "decision": "j",
+  "note": "WP08-T02 call/oral-information record and maturity assessment: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T03.** Consent invite:",
+  "newText": "- [ ] **T03 (M1 slice, 2027-03-24).** Consent invite:",
+  "decision": "j",
+  "note": "WP08-T03 consent invite: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T04.** Consent page:",
+  "newText": "- [ ] **T04 (M1 slice, 2027-03-24).** Consent page:",
+  "decision": "j",
+  "note": "WP08-T04 consent page: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T05.** Age at consent",
+  "newText": "- [ ] **T05 (M1 slice, 2027-03-24).** Age at consent",
+  "decision": "j",
+  "note": "WP08-T05 age at consent: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T06.** Eligibility decision per criterion",
+  "newText": "- [ ] **T06 (M1 slice, 2027-03-24).** Eligibility decision per criterion",
+  "decision": "j",
+  "note": "WP08-T06 eligibility: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "- [ ] **T01.** Materialiser in `packages/core`",
+  "newText": "- [ ] **T01 (M1 slice, 2027-03-24).** Materialiser in `packages/core`",
+  "decision": "j",
+  "note": "WP09-T01 materialiser (plan activation), already in the WP09 pilot part dated 2027-03-24; marked for clarity: task heading carries the M1-slice date."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "**Version:** 0.13 (DRAFT) — in-document versions end at the G0 baseline tag (§13); from then on this working document is versioned by git commit and tag (design simplification cut 49)\n**Date:** 2026-12-11\n",
+  "newText": "**Version:** 0.14 (DRAFT) — in-document versions end at the G0 baseline tag (§13); from then on this working document is versioned by git commit and tag (design simplification cut 49)\n**Date:** 2026-12-12\n",
+  "decision": "versions",
+  "note": "Plan header: 0.13 → 0.14, Date 2026-12-12."
+ },
+ {
+  "file": "docs/implementation-plan.md",
+  "oldText": "| 2026-12-11 | 0.13 | Owner decisions (a), (b), (c), (g) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h); (d), (e) and (f) change no plan text). (a) M1 and the DST leg: §11 M1 is green in CI and on staging. The 28 sends across a DST date run in the CI simulation inside the release's built image (WP09-T07; REQ-SCH-015); staging runs the rest of the golden path in real time on backdated seeds, plus a short real-time run across the 2027-03-28 DST switch; M1 is green when both parts are, and no image gets a clock offset (cut 33). The M1 slices note that the seeded participants need active plans on staging before 2027-03-28. Also the §7.7 staging row, WP09-T07 (the harness also runs the M1 DST leg and the soak's compressed 28 days), WP18-T02 and the WP18 Acceptance (soak and chaos in the CI simulation on the release tag's built image, not on staging). (b) `studyctl seed`: the §7.2 studyctl row adds it for dev, CI and staging only, with no role or grant of its own: it calls the production domain functions with an injected Clock inside the studyctl process, under the owning service's role and with that service's dev, CI or staging keys, and refuses unless the environment configuration and the environment marker in the database both say dev, CI or staging. New WP05-T14 holds the guard, the marker written at provisioning and the tests in `tests/ops/env-guards.test.ts`; WP09-T07 and WP18-T08 name it. (c) RCT study page host: the recruitment host of RDR-21 pt 6 is built for the RCT at G4 in any case, with a static study-information page (new WP08-T10), and carries the interest form only if the PI chooses paid ads (WP08-T07; DBR-027); the pilot is unchanged (§7.6, §6 G4). The CSP is stated for every host built, the pilot's fallback page included (§7.6, WP02-T07). A third accessibility statement, for the recruitment host, is drafted for G4, and its page joins the own-review sample from the rct-1.0 OQ (WP17-T03, T04, Acceptance and Human; §14 phase C; the Q-15 default). (g) Claims check: the §6 G3 row adds the 7-point claims check on the registry text before registration if Q-18 registers the pilot, and the G4 row adds it on the RCT protocol, the information text and its under-18 section, the Ethix form text, the registry text, the ad texts and system description v2.0 (RDR-01 item 4; DBR-025). (h) Crisis-block version: `ref.crisis_block` (text, SHA-256, the PI's approval reference) is its own content item, each activation is an append-only `ops.crisis_block_activation` row (version, activated_at, activated_by, CHG id), and the version a page rendered is stored on its `sched.token_open` row (§7.5, §7.6 Tokens, §8.1, WP04-T02, and WP04-T04 with its tests). Owner direction 2026-12-11, journal conduit: §15 Q-08 asks which journal system the clinicians would write in and whether it can receive a draft entry through an interface or open a person from a link (RDR-11; JF-01 i), and its default adds that no conduit to a journal is built before JF-01 is answered. The PDL wording check of 2026-12-11: §3 (study clinicians), §4 pt 4 and §15 Q-08 say that the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself, and that the journal duty follows care given by a professional listed in PDL 3 kap. 3 §, not the employer alone. Leftover of decision (c): WP18-T03's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |\n",
+  "newText": "| 2026-12-11 | 0.13 | Owner decisions (a), (b), (c), (g) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h); (d), (e) and (f) change no plan text). (a) M1 and the DST leg: §11 M1 is green in CI and on staging. The 28 sends across a DST date run in the CI simulation inside the release's built image (WP09-T07; REQ-SCH-015); staging runs the rest of the golden path in real time on backdated seeds, plus a short real-time run across the 2027-03-28 DST switch; M1 is green when both parts are, and no image gets a clock offset (cut 33). The M1 slices note that the seeded participants need active plans on staging before 2027-03-28. Also the §7.7 staging row, WP09-T07 (the harness also runs the M1 DST leg and the soak's compressed 28 days), WP18-T02 and the WP18 Acceptance (soak and chaos in the CI simulation on the release tag's built image, not on staging). (b) `studyctl seed`: the §7.2 studyctl row adds it for dev, CI and staging only, with no role or grant of its own: it calls the production domain functions with an injected Clock inside the studyctl process, under the owning service's role and with that service's dev, CI or staging keys, and refuses unless the environment configuration and the environment marker in the database both say dev, CI or staging. New WP05-T14 holds the guard, the marker written at provisioning and the tests in `tests/ops/env-guards.test.ts`; WP09-T07 and WP18-T08 name it. (c) RCT study page host: the recruitment host of RDR-21 pt 6 is built for the RCT at G4 in any case, with a static study-information page (new WP08-T10), and carries the interest form only if the PI chooses paid ads (WP08-T07; DBR-027); the pilot is unchanged (§7.6, §6 G4). The CSP is stated for every host built, the pilot's fallback page included (§7.6, WP02-T07). A third accessibility statement, for the recruitment host, is drafted for G4, and its page joins the own-review sample from the rct-1.0 OQ (WP17-T03, T04, Acceptance and Human; §14 phase C; the Q-15 default). (g) Claims check: the §6 G3 row adds the 7-point claims check on the registry text before registration if Q-18 registers the pilot, and the G4 row adds it on the RCT protocol, the information text and its under-18 section, the Ethix form text, the registry text, the ad texts and system description v2.0 (RDR-01 item 4; DBR-025). (h) Crisis-block version: `ref.crisis_block` (text, SHA-256, the PI's approval reference) is its own content item, each activation is an append-only `ops.crisis_block_activation` row (version, activated_at, activated_by, CHG id), and the version a page rendered is stored on its `sched.token_open` row (§7.5, §7.6 Tokens, §8.1, WP04-T02, and WP04-T04 with its tests). Owner direction 2026-12-11, journal conduit: §15 Q-08 asks which journal system the clinicians would write in and whether it can receive a draft entry through an interface or open a person from a link (RDR-11; JF-01 i), and its default adds that no conduit to a journal is built before JF-01 is answered. The PDL wording check of 2026-12-11: §3 (study clinicians), §4 pt 4 and §15 Q-08 say that the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself, and that the journal duty follows care given by a professional listed in PDL 3 kap. 3 §, not the employer alone. Leftover of decision (c): WP18-T03's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |\n| 2026-12-12 | 0.14 | Owner decisions (i) and (j) (owner direction 2026-12-12, decisions (i) and (j); the recommended defaults of the two questions in `progress.md`). (i) Keys for `studyctl seed`: §7.2 states a written exception below the key-custody table: in dev, CI and staging only, `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock, and never a production key; the studyctl row cites it. WP02-T10: the key-custody ADR records the exception. WP05-T14: the compose/env test of REQ-SEC-007 (`tests/ops/env-parity.test.ts`) proves that the production `studyctl` secret set contains no seed key, and WP05 Traces contributes to REQ-SEC-007. (j) M1 schedule: WP08-T01 to T06 (pilot prospects, the call and oral-information record with the maturity assessment, consent invite, consent page, age at consent, eligibility) and WP09-T01 (the materialiser, plan activation) are M1 slices dated 2027-03-24, so seeded participants have active plans on staging before the short real-time run across the 2027-03-28 DST switch; the §11 M1-slices paragraph, the WP08 row of the §11 table and the task headings say so. No [ATT FYLLA I], approval, VER, ethics, registry or signature field filled |\n",
+  "decision": "versions",
+  "note": "Plan history row 0.14."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "equal to its column of the plan §7.2 key-custody table (decided by `docs/adr/2027-02-key-custody.md`, WP02-T10), proven by a compose test. Env parity",
+  "newText": "equal to its column of the plan §7.2 key-custody table (decided by `docs/adr/2027-02-key-custody.md`, WP02-T10), proven by a compose test. The one exception, in dev, CI and staging only: `studyctl seed` gets the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock (plan WP05-T14); production keys are never given to it, so the production `studyctl` secret set holds no seed key (owner direction 2026-12-12, decision (i)). Env parity",
+  "decision": "i",
+  "note": "REQ-SEC-007, Requirement cell only; Verification and Status untouched."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "**Version:** 0.14 (DRAFT) — in-document versions end at the G0 baseline tag (plan §13); from then on this working document is versioned by git commit and tag (design simplification cut 49)\n**Date:** 2026-12-11\n",
+  "newText": "**Version:** 0.15 (DRAFT) — in-document versions end at the G0 baseline tag (plan §13); from then on this working document is versioned by git commit and tag (design simplification cut 49)\n**Date:** 2026-12-12\n",
+  "decision": "versions",
+  "note": "Matrix header: 0.14 → 0.15, Date 2026-12-12."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "among them the evidence convention of §1 (owner direction 2026-12-11, decision (d)).",
+  "newText": "among them the evidence convention of §1 (owner direction 2026-12-11, decision (d)). Owner decisions (i) and (j) applied 2026-12-12 (§6, v0.15): the written dev, CI and staging key exception for `studyctl seed` in REQ-SEC-007 (owner direction 2026-12-12, decision (i)).",
+  "decision": "versions",
+  "note": "Matrix 'Status of this draft' line, which lists each applied change set."
+ },
+ {
+  "file": "docs/traceability-matrix.md",
+  "oldText": "| 2026-12-11 | 0.14 | Owner decisions (a), (b), (c), (d) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h)). (d) Evidence convention: §1 adds the `H:` kind to the chain and to the §4 legend. Rule 2: an `H:` target (evidence that is not a file in this repository, or any sign-off or approval) is human-checked only through a `progress.md` Verification evidence row that counts under rule 3 and names the document reference, so an existing draft never completes a sign-off row. Rule 3: such a row counts only if its Result reads exactly `verified`, its Date cell holds a date and its Checked by cell names a person (not empty, a dash, Claude Code or another non-human marker). Rule 8: `I:`/`D:` targets are repository-root paths, a recurring record is a folder ending in `/` that counts once it holds a file (a folder named without the `/` never counts), never a wildcard, and the form of a target fails CI. The status text says what each derived status means. Verification cells rewritten: repository-root paths in REQ-GOV-009, -010, REQ-RND-005, REQ-SCH-015, REQ-SAF-008, REQ-DAT-006, -008, REQ-PRV-006, REQ-SEC-010, REQ-OPS-007, -013, REQ-ACC-001, REQ-DOC-004 and -005; folders instead of wildcards in REQ-SEC-010, REQ-OPS-002 and -011; `H:` targets in REQ-GOV-007, -009, -012, REQ-CON-006, REQ-SAF-009, REQ-ASM-007, REQ-DAT-010, REQ-PRV-001, -008, REQ-SEC-005, -009, REQ-OPS-006, -009, -012, REQ-ACC-001, -002, -003, REQ-DOC-004 and -006. Requirement cells: REQ-SCH-015, the same CI simulation runs milestone M1's 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak (a); REQ-GOV-008, `studyctl seed` runs only when the environment configuration and the environment marker in the database both say dev, CI or staging, backdates only by a Clock injected into the production domain functions, and a test proves the refusal (b); REQ-SEC-011, every host built sends the CSP, and REQ-ACC-002, three accessibility statements, the recruitment host's for G4 (c); REQ-INT-012, the crisis block is its own content item with append-only activation rows, and the version a page showed is recorded on its `sched.token_open` row, which REQ-PRV-004 now names (h). Derived status (`pnpm trace:report`): REQ-GOV-009 and REQ-DOC-004 move to in-progress; REQ-GOV-007 and REQ-GOV-012 no longer have complete evidence until their sign-off is human-checked. The PDL wording check of 2026-12-11: SRC-LAW-07 glosses 1 kap. 3 § (a state authority is the vårdgivare for the care it is responsible for), 3 kap. 3 § (the journal duty rests on individual professionals), 3 kap. 4 and 10 §§ and prop. 2007/08:126 pp. 50, 78, 106 and 224; SRC-LAW-21 adds HSL 2 kap. 1 § (definition of hälso- och sjukvård); both stay PRIM, the new citations quoted in checklist v0.9. Leftover of decision (c): REQ-SEC-009's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |\n",
+  "newText": "| 2026-12-11 | 0.14 | Owner decisions (a), (b), (c), (d) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h)). (d) Evidence convention: §1 adds the `H:` kind to the chain and to the §4 legend. Rule 2: an `H:` target (evidence that is not a file in this repository, or any sign-off or approval) is human-checked only through a `progress.md` Verification evidence row that counts under rule 3 and names the document reference, so an existing draft never completes a sign-off row. Rule 3: such a row counts only if its Result reads exactly `verified`, its Date cell holds a date and its Checked by cell names a person (not empty, a dash, Claude Code or another non-human marker). Rule 8: `I:`/`D:` targets are repository-root paths, a recurring record is a folder ending in `/` that counts once it holds a file (a folder named without the `/` never counts), never a wildcard, and the form of a target fails CI. The status text says what each derived status means. Verification cells rewritten: repository-root paths in REQ-GOV-009, -010, REQ-RND-005, REQ-SCH-015, REQ-SAF-008, REQ-DAT-006, -008, REQ-PRV-006, REQ-SEC-010, REQ-OPS-007, -013, REQ-ACC-001, REQ-DOC-004 and -005; folders instead of wildcards in REQ-SEC-010, REQ-OPS-002 and -011; `H:` targets in REQ-GOV-007, -009, -012, REQ-CON-006, REQ-SAF-009, REQ-ASM-007, REQ-DAT-010, REQ-PRV-001, -008, REQ-SEC-005, -009, REQ-OPS-006, -009, -012, REQ-ACC-001, -002, -003, REQ-DOC-004 and -006. Requirement cells: REQ-SCH-015, the same CI simulation runs milestone M1's 28 sends across a DST date and the compressed 28 days of the WP18-T02 soak (a); REQ-GOV-008, `studyctl seed` runs only when the environment configuration and the environment marker in the database both say dev, CI or staging, backdates only by a Clock injected into the production domain functions, and a test proves the refusal (b); REQ-SEC-011, every host built sends the CSP, and REQ-ACC-002, three accessibility statements, the recruitment host's for G4 (c); REQ-INT-012, the crisis block is its own content item with append-only activation rows, and the version a page showed is recorded on its `sched.token_open` row, which REQ-PRV-004 now names (h). Derived status (`pnpm trace:report`): REQ-GOV-009 and REQ-DOC-004 move to in-progress; REQ-GOV-007 and REQ-GOV-012 no longer have complete evidence until their sign-off is human-checked. The PDL wording check of 2026-12-11: SRC-LAW-07 glosses 1 kap. 3 § (a state authority is the vårdgivare for the care it is responsible for), 3 kap. 3 § (the journal duty rests on individual professionals), 3 kap. 4 and 10 §§ and prop. 2007/08:126 pp. 50, 78, 106 and 224; SRC-LAW-21 adds HSL 2 kap. 1 § (definition of hälso- och sjukvård); both stay PRIM, the new citations quoted in checklist v0.9. Leftover of decision (c): REQ-SEC-009's G5 delta review covers the recruitment host's pages (the study-information page and, if built, the interest form). No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |\n| 2026-12-12 | 0.15 | Owner decisions (i) and (j) (owner direction 2026-12-12, decisions (i) and (j)). (i) REQ-SEC-007, Requirement cell only: the one exception to each service getting only its own secret set, in dev, CI and staging only, is `studyctl seed`, which gets the dev, CI or staging keys of each service whose domain functions it calls in-process with an injected Clock (plan WP05-T14); production keys are never given to it, so the production `studyctl` secret set holds no seed key. Its Verification and Status cells are unchanged. (j) changes no matrix text (the M1 slices are dated in plan §11). No REQ added or withdrawn; no VER set; no [ATT FYLLA I] or signature field filled. |\n",
+  "decision": "versions",
+  "note": "Matrix history row 0.15."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "Each service receives only its own secret set.",
+  "newText": "Each service receives only its own secret set, with one written exception for dev, CI and staging only: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls, and never a production key (implementation-plan §7.2 and WP05-T14; owner direction 2026-12-12, decision (i)).",
+  "decision": "i",
+  "note": "RDR-21 pt 7 states that each service receives only its own secret set; without the exception it would be false for staging (found by the grep step)."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "**Version:** 0.13 (DRAFT — every RDR below is `proposed`; none is approved)\n**Date:** 2026-12-11\n",
+  "newText": "**Version:** 0.14 (DRAFT — every RDR below is `proposed`; none is approved)\n**Date:** 2026-12-12\n",
+  "decision": "versions",
+  "note": "RDR header: 0.13 → 0.14, Date 2026-12-12."
+ },
+ {
+  "file": "docs/regulatory-decision-records.md",
+  "oldText": "| 2026-12-11 | 0.13 | Owner decisions (c) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h); the others change no RDR text). RDR-10 pt 4 (h): the crisis block in the page footer is its own content item (text, SHA-256, the PI's approval reference); each activation is an append-only row (version, time, by whom, CHG id) that records when each version was live, and the version a page showed is recorded on its `sched.token_open` row instead of being derived. RDR-18 pt 11 row 3 (h): the crisis-block versions and their activations are named among the release activations (REQ-INT-012), with no new information type. RDR-12 pt 1, RCT bullet (c): the static study information page is on the recruitment host of RDR-21 pt 6, built at G4 in any case. RDR-21 pt 6 (c): for the RCT the recruitment host is built at G4 in any case, with a static study-information page whose text is in the RCT application (WP08-T10); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027), serves as the ad landing page if ads run, and later as the post-close notice. The pilot text is unchanged. RDR-11, Revisit when (owner direction 2026-12-11, journal conduit): if the clinicians must journal, the planned answer is a conduit that keeps the study system journal-free, either a link with no data transferred or a one-way copy triggered by one deliberate click of the named clinician, with nothing flowing back; neither is built until JF-01 is answered and the owner has chosen, and either first needs a row in intended-purpose-statement §3 and the T19 steps. RDR-05 pt 8, RDR-10 pt 5 and RDR-11 (the PDL wording check of 2026-12-11): the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself (PDL 1 kap. 3 §, 3 kap. 3, 4 and 10 §§; prop. 2007/08:126 pp. 50, 78, 106 and 224); the employer or capacity does not by itself decide the journal duty; PDL retention is at least ten years after the last entry (3 kap. 17 §). Every RDR stays `proposed`; no approval field is touched. |\n",
+  "newText": "| 2026-12-11 | 0.13 | Owner decisions (c) and (h) of the walk-through after the cut change set (owner direction 2026-12-11, decisions (a)–(h); the others change no RDR text). RDR-10 pt 4 (h): the crisis block in the page footer is its own content item (text, SHA-256, the PI's approval reference); each activation is an append-only row (version, time, by whom, CHG id) that records when each version was live, and the version a page showed is recorded on its `sched.token_open` row instead of being derived. RDR-18 pt 11 row 3 (h): the crisis-block versions and their activations are named among the release activations (REQ-INT-012), with no new information type. RDR-12 pt 1, RCT bullet (c): the static study information page is on the recruitment host of RDR-21 pt 6, built at G4 in any case. RDR-21 pt 6 (c): for the RCT the recruitment host is built at G4 in any case, with a static study-information page whose text is in the RCT application (WP08-T10); it carries the interest form only if the PI chooses paid ads under Q-16 (WP08-T07; DBR-027), serves as the ad landing page if ads run, and later as the post-close notice. The pilot text is unchanged. RDR-11, Revisit when (owner direction 2026-12-11, journal conduit): if the clinicians must journal, the planned answer is a conduit that keeps the study system journal-free, either a link with no data transferred or a one-way copy triggered by one deliberate click of the named clinician, with nothing flowing back; neither is built until JF-01 is answered and the owner has chosen, and either first needs a row in intended-purpose-statement §3 and the T19 steps. RDR-05 pt 8, RDR-10 pt 5 and RDR-11 (the PDL wording check of 2026-12-11): the clinician documents care in the journal of the vårdgivare in whose activity the care is given, which can be the forskningshuvudman itself (PDL 1 kap. 3 §, 3 kap. 3, 4 and 10 §§; prop. 2007/08:126 pp. 50, 78, 106 and 224); the employer or capacity does not by itself decide the journal duty; PDL retention is at least ten years after the last entry (3 kap. 17 §). Every RDR stays `proposed`; no approval field is touched. |\n| 2026-12-12 | 0.14 | Owner decision (i) (owner direction 2026-12-12, decisions (i) and (j); (j) changes no RDR text). RDR-21 pt 7: each service receives only its own secret set, with one written exception for dev, CI and staging only: `studyctl seed` receives the dev, CI or staging keys of each service whose domain functions it calls, and never a production key (plan §7.2 and WP05-T14). Every RDR stays `proposed`; no approval field is touched. |\n",
+  "decision": "versions",
+  "note": "RDR history row 0.14."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "**Version:** 0.6 (DRAFT)",
+  "newText": "**Version:** 0.7 (DRAFT)",
+  "decision": "versions",
+  "note": "Method header 0.6 → 0.7."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "**Date:** 2026-12-11",
+  "newText": "**Date:** 2026-12-12",
+  "decision": "versions",
+  "note": "Method Date 2026-12-12."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "- `design-basis-register.md` v0.5;\n- `../implementation-plan.md` v0.13: §3, §4 pt 8, §6, §13 and WP19-T17;\n- `../regulatory-decision-records.md` v0.13: rule 5 and RDR-18 pts 8 and 11;\n- `../claude-code-playbook.md` v0.11: §2.9, §6 and §8;\n- `../traceability-matrix.md` v0.14: REQ-DOC-010, REQ-GOV-011 and REQ-DOC-005;\n- `../governance/g0-beslutsunderlag.md` v0.9: criteria 3, 16 and 18, PU-13, §6, §7 and §8;\n",
+  "newText": "- `design-basis-register.md` v0.6;\n- `../implementation-plan.md` v0.14: §3, §4 pt 8, §6, §13 and WP19-T17;\n- `../regulatory-decision-records.md` v0.14: rule 5 and RDR-18 pts 8 and 11;\n- `../claude-code-playbook.md` v0.11: §2.9, §6 and §8;\n- `../traceability-matrix.md` v0.15: REQ-DOC-010, REQ-GOV-011 and REQ-DOC-005;\n- `../governance/g0-beslutsunderlag.md` v0.10: criteria 3, 16 and 18, PU-13, §6, §7 and §8;\n",
+  "decision": "versions",
+  "note": "Method Binds-to: register, plan, RDRs, matrix and G0 pack versions."
+ },
+ {
+  "file": "docs/regulatory/design-basis-method.md",
+  "oldText": "| 2026-12-11 | 0.6 | Binds-to only, after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)): register v0.5, plan v0.13, RDRs v0.13, playbook v0.11, matrix v0.14, G0 pack v0.9, roles memo v0.9, JF list v0.8, checklist v0.9 (after the PDL wording check of 2026-12-11). No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |\n",
+  "newText": "| 2026-12-11 | 0.6 | Binds-to only, after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)): register v0.5, plan v0.13, RDRs v0.13, playbook v0.11, matrix v0.14, G0 pack v0.9, roles memo v0.9, JF list v0.8, checklist v0.9 (after the PDL wording check of 2026-12-11). No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |\n| 2026-12-12 | 0.7 | Binds-to only, after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)): register v0.6, plan v0.14, RDRs v0.14, matrix v0.15, G0 pack v0.10; playbook v0.11, roles memo v0.9, JF list v0.8 and checklist v0.9 unchanged. No wording change, so the owner's adoption of v0.4 on 2026-12-11 (owner direction \"method v0.3 and v0.4\") covers this version |\n",
+  "decision": "versions",
+  "note": "Method history row 0.7 (Binds-to only, no wording change)."
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "**Version:** 0.5 (DRAFT: 27 entries, all proposed)\n**Date:** 2026-12-11\n**Binds to:** `design-basis-method.md` v0.6; `../traceability-matrix.md` v0.14 (REQ-DOC-010)",
+  "newText": "**Version:** 0.6 (DRAFT: 27 entries, all proposed)\n**Date:** 2026-12-12\n**Binds to:** `design-basis-method.md` v0.7; `../traceability-matrix.md` v0.15 (REQ-DOC-010)",
+  "decision": "versions",
+  "note": "Register header: 0.5 → 0.6, Date 2026-12-12, Binds-to method v0.7 and matrix v0.15."
+ },
+ {
+  "file": "docs/regulatory/design-basis-register.md",
+  "oldText": "| 2026-12-11 | 0.5 | Binds-to updated (method v0.6, matrix v0.14) after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |\n",
+  "newText": "| 2026-12-11 | 0.5 | Binds-to updated (method v0.6, matrix v0.14) after the owner decisions (a)–(h) of the walk-through after the cut change set were applied (owner direction 2026-12-11, decisions (a)–(h)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |\n| 2026-12-12 | 0.6 | Binds-to updated (method v0.7, matrix v0.15) after the owner decisions (i) and (j) were applied (owner direction 2026-12-12, decisions (i) and (j)). No entry added, changed, adopted or confirmed, and no adoption, confirmation or delivery field filled in. |\n",
+  "decision": "versions",
+  "note": "Register history row 0.6 (no ';')."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "**Version:** 0.9 (UTKAST)\n**Datum:** 2026-12-11\n",
+  "newText": "**Version:** 0.10 (UTKAST)\n**Datum:** 2026-12-12\n",
+  "decision": "versions",
+  "note": "G0 pack header: 0.9 → 0.10, Datum 2026-12-12."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "`regulatory/design-basis-method.md` v0.6 och `regulatory/design-basis-register.md` v0.5",
+  "newText": "`regulatory/design-basis-method.md` v0.7 och `regulatory/design-basis-register.md` v0.6",
+  "decision": "versions",
+  "note": "G0 pack §1 document list: method and register versions."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "Registret v0.5 har 27 poster",
+  "newText": "Registret v0.6 har 27 poster",
+  "decision": "versions",
+  "note": "G0 pack PU-13 names the register version."
+ },
+ {
+  "file": "docs/governance/g0-beslutsunderlag.md",
+  "oldText": "| 2026-12-11 | 0.9 | Ägarens beslut (a), (c) och (g) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)). (a) M1 och sommartidsbytet: §2 den kritiska vägen och datumtabellen, ÄG-06 och raden 2027-03-31 i kill-kriterietabellen i §5. De 28 utskicken över ett sommartidsbyte körs i CI-simuleringen av den byggda releasen med injicerad klocka (REQ-SCH-015), och staging kör resten av vägen i realtid på bakåtdaterade syntetiska data och dessutom en kort körning i realtid över sommartidsbytet 2027-03-28. M1 är grön när båda delarna är gröna, och ingen byggd version innehåller någon klockförskjutning (förenkling 33). (c) Studiesidan: i §4.1 byggs rekryteringsdomänen för RCT:n vid G4 oavsett vad Q-16 ger, med en statisk informationssida om studien, och ett intresseformulär läggs till bara om PI väljer betalda annonser (Q-16; DBR-027). Q-15 i §4.4 och §7: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. (g) Påståendekontrollen: ny rad i tabellen Senare grindar i §4.1 (vid G3 om Q-18 registrerar piloten, och vid G4) och raderna G3 och G4 i §B. §1, kriterierna 1, 3, 4 och 16 och PU-13: versionerna av roll-PM:et (v0.9), frågelistan (v0.8), MDR-dispositionen (v0.6), systembeskrivningen (v0.7), metoden (v0.6) och registret (v0.5). FH-05 och §7 Q-08 (ägarens inriktning 2026-12-11, kopplingen till journalen): vilket journalsystem klinikerna skulle skriva i, och om det kan ta emot ett utkast till journalanteckning eller öppnas på rätt person via en länk (RDR-11; JF-01 i); standardantagandet för Q-08 i §7 anger att ingen koppling till en journal byggs innan JF-01 är besvarad. FH-05, §7 Q-08 och källtabellen (kontrollen av formuleringarna om patientdatalagen 2026-12-11): klinikern journalför hos den vårdgivare i vars verksamhet vården ges, egenskapen avgör inte ensam journalplikten och forskningshuvudmannen kan själv vara vårdgivare (1 kap. 3 §); patientdatalagen 3 kap. 1 § märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\". Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |\n",
+  "newText": "| 2026-12-11 | 0.9 | Ägarens beslut (a), (c) och (g) från genomgången efter förenklingarna (ägarens inriktning 2026-12-11, beslut (a)–(h)). (a) M1 och sommartidsbytet: §2 den kritiska vägen och datumtabellen, ÄG-06 och raden 2027-03-31 i kill-kriterietabellen i §5. De 28 utskicken över ett sommartidsbyte körs i CI-simuleringen av den byggda releasen med injicerad klocka (REQ-SCH-015), och staging kör resten av vägen i realtid på bakåtdaterade syntetiska data och dessutom en kort körning i realtid över sommartidsbytet 2027-03-28. M1 är grön när båda delarna är gröna, och ingen byggd version innehåller någon klockförskjutning (förenkling 33). (c) Studiesidan: i §4.1 byggs rekryteringsdomänen för RCT:n vid G4 oavsett vad Q-16 ger, med en statisk informationssida om studien, och ett intresseformulär läggs till bara om PI väljer betalda annonser (Q-16; DBR-027). Q-15 i §4.4 och §7: PUA publicerar också rekryteringsdomänens tillgänglighetsredogörelse, från G4. (g) Påståendekontrollen: ny rad i tabellen Senare grindar i §4.1 (vid G3 om Q-18 registrerar piloten, och vid G4) och raderna G3 och G4 i §B. §1, kriterierna 1, 3, 4 och 16 och PU-13: versionerna av roll-PM:et (v0.9), frågelistan (v0.8), MDR-dispositionen (v0.6), systembeskrivningen (v0.7), metoden (v0.6) och registret (v0.5). FH-05 och §7 Q-08 (ägarens inriktning 2026-12-11, kopplingen till journalen): vilket journalsystem klinikerna skulle skriva i, och om det kan ta emot ett utkast till journalanteckning eller öppnas på rätt person via en länk (RDR-11; JF-01 i); standardantagandet för Q-08 i §7 anger att ingen koppling till en journal byggs innan JF-01 är besvarad. FH-05, §7 Q-08 och källtabellen (kontrollen av formuleringarna om patientdatalagen 2026-12-11): klinikern journalför hos den vårdgivare i vars verksamhet vården ges, egenskapen avgör inte ensam journalplikten och forskningshuvudmannen kan själv vara vårdgivare (1 kap. 3 §); patientdatalagen 3 kap. 1 § märks \"primärtext finns i evidence; EXT tills en namngiven person verifierat\". Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |\n| 2026-12-12 | 0.10 | §1 och PU-13: versionerna av metoden (v0.7) och registret (v0.6), efter ägarens inriktning 2026-12-12, beslut (i) och (j). Beslut (j) ändrar bara planen: uppgifterna WP08-T01–T06 och WP09-T01 blir M1-delleveranser med datum 2027-03-24 (planen §11). ÄG-06, datumtabellen i §2 och kill-kriterietabellen i §5 anger inga datum för delleveranserna och är oförändrade. Beslut (i) ändrar inget i underlaget. Inget fält att fylla i och inget fält för underskrift, godkännande eller verifiering är ifyllt. |\n",
+  "decision": "versions",
+  "note": "G0 pack history row 0.10 (Swedish)."
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "open questions, risks | draft v0.13 |",
+  "newText": "open questions, risks | draft v0.14 |",
+  "decision": "versions",
+  "note": "README: plan status cell."
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "status codes VER, PRIM, EXT, INT, PEND | draft v0.14 |",
+  "newText": "status codes VER, PRIM, EXT, INT, PEND | draft v0.15 |",
+  "decision": "versions",
+  "note": "README: matrix status cell."
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "| draft v0.13 (all `proposed`) |",
+  "newText": "| draft v0.14 (all `proposed`) |",
+  "decision": "versions",
+  "note": "README: RDR status cell."
+ },
+ {
+  "file": "docs/README.md",
+  "oldText": "method v0.6 (rules adopted by the owner at v0.2, 2026-12-11, and v0.4 adopted the same day; per its history, v0.3 and v0.4 change wording only, and v0.5 and v0.6 only its Binds-to list); register v0.5 (27 entries",
+  "newText": "method v0.7 (rules adopted by the owner at v0.2, 2026-12-11, and v0.4 adopted the same day; per its history, v0.3 and v0.4 change wording only, and v0.5, v0.6 and v0.7 only its Binds-to list); register v0.6 (27 entries",
+  "decision": "versions",
+  "note": "README: regulatory/ status cell (method and register versions)."
+ }
+]
